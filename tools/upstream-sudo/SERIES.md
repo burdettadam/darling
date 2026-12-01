@@ -154,14 +154,27 @@ host CTests pass.
 ## Current evidence and newly identified dependencies
 
 The [credential cohort report](CREDENTIAL-COHORT-2026-12-01.md) records the
-completed `5548ff6a` run: 119 host CTests, 7 unchanged-sudo recipe tests and
-4 ordinary guest IPC cases passed, while file/privilege/sudo gates failed.
-It diagnoses the shellspawn UID-before-GID regression, preserves the failed
-results and links the recovered group, fork and storage checkpoints. The
-current cohort composes the independent shellspawn repair, result-runner
-repair, guest group matrix, early RPC body validation, and relative-directory
-descriptor validation. These changes do not qualify ownership or real sudo
-execution until the matching guest run establishes their results.
+completed `95b284c7` run and preserves the preceding credential/group runs.
+Full CLI build/install, all 8 unchanged-sudo recipe tests and all 4 ordinary IPC
+cases passed. Required host CTests passed 125/126; the enabled token-activation
+fixture retained three failed assertions, now visible in full CI output. The
+fortified resolver and new ownership-input fixtures passed.
+
+The unchanged 98-check guest file suite now retains two ownership failures;
+the three invalid descriptor/path assertions repaired by general input
+validation pass. The 24 directory-descriptor assertions also pass. The ordinary
+group lane passed 22 checks with an explicitly empty core group list; missing
+set-ID transitions keep root mutation and changed-list inheritance unqualified.
+Privilege lanes retain 6/7/9/14 failures out of 57 checks, and direct sudo still
+rejects guest-visible ownership. Both fresh prefixes shut down cleanly.
+
+The report preserves the shellspawn startup diagnosis, recovered group/fork/
+storage checkpoints and separate component review evidence. It also links the
+documentation-only token-policy audit, which identifies conflicting historical
+preparation expectations and the trusted kernel/guest initialization boundary.
+No host pass, shim bootstrap or unreviewed saved-ID observation is replacement
+qualification. Main integration remains at the exact tested `95b284c7` source;
+the results documentation is published separately.
 
 The [2026-12-01 matched runtime run](INTEGRATION-2026-12-01.md) completed the full
 CLI build/install and unchanged sudo build. The latest baseline passed all 105

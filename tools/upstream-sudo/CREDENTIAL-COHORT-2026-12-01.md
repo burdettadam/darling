@@ -1,9 +1,109 @@
 # Credential cohort qualification, December 1, 2026
 
-**Replacement remains unqualified.** This report preserves the completed
-credential-cohort result and the separately reviewed follow-up work. It does
-not convert host fixtures, shim execution, or missing set-ID transitions into
-replacement evidence. Development and CI remain on the public forks.
+**Replacement remains unqualified.** This report records the completed
+ownership-input cohort, earlier credential/group results and separately
+reviewed components. It does not convert host fixtures, shim execution, or
+missing set-ID transitions into replacement evidence. Development and CI remain
+on the public forks.
+
+## Latest completed ownership-input cohort
+
+[Run 46757311624][ownership-run], job `143036282201`, completed on December 1,
+2026, at 3:37:42 PM MST (22:37:42 UTC), without cancellation. It tested:
+
+| Component | Exact revision |
+|---|---|
+| Main integration | `95b284c7f9a7e7f120f3533a18db19f40bd7e672` |
+| Main tree | `86a5042f3a3c1ca299dea9a49e87b3dd5bc42377` |
+| darlingserver | `f49bb60910dc7661624235d4ab63b33e69efdc7d` |
+| XNU | `625ede4977af783d58729b985982a60b9d32d786` |
+| Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
+| libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
+
+The standard `ubuntu-26.04` GitHub-hosted runner used the existing `ci-approval`
+environment. The full CLI compilation, normal install and unchanged sudo recipe
+completed. The combined build/test step remained failed because the required
+token-activation fixture failed; independent guest stages still ran. No Actions
+cache or artifact upload was added.
+
+| Gate | Observed result |
+|---|---|
+| Complete CLI build and normal install | Passed |
+| Required host CTests | 125/126 passed; only `darlingserver_task_credential_tokens` failed |
+| Fortified resolver and ownership-input host fixtures | Both passed |
+| Unchanged sudo recipe | 8/8 passed |
+| Ordinary guest Mach IPC | 4/4 passed |
+| Core groups, normal lane | 22 checks, 0 failures |
+| Core groups, setuid lane | 2 checks, 2 failures; required EUID zero absent |
+| Core groups, setgid lane | 22 checks, 1 failure; required EGID zero absent |
+| Core groups, combined set-ID lane | 2 checks, 2 failures; required root identity absent |
+| File identity and directory descriptors | 98 checks, 2 failures |
+| Privilege lanes, normal/setuid/setgid/both | 6/7/9/14 failed assertions out of 57 each |
+| Both prefix shutdowns and survivor checks | Passed |
+| Direct upstream sudo | Rejected configuration/executable ownership |
+| Real authentication, policy success and authorized command execution | Not reached |
+
+### Ownership-input repair confirmed in the guest
+
+The unchanged file suite improved from 98 checks/5 failures in `34379800` to
+98 checks/2 failures. All three previously failed input assertions now pass:
+unchanged-ID sentinels do not hide an invalid descriptor or missing pathname,
+and relative ownership calls validate their directory descriptor. All 24 added
+`openat`/`fstatat` directory-descriptor assertions still pass.
+
+The two remaining ownership assertions fail unchanged: giving an object to
+another UID through a descriptor or another pathname returns success instead
+of `EPERM`. Reported metadata stays unchanged. This confirms the exercised
+input-error fixes, not ownership mutation, persistent ownership authority or
+privileged access. The new host fixture and repaired fortified resolver fixture
+both passed in the full source build. No new unexpected runtime failure, abort,
+timeout or surviving-process failure appeared in the independently reviewed log.
+
+### Group coverage and native boundary
+
+Verbose group output now records an initial core group count of zero and a
+maximum of 16 in both the normal and setgid lanes. Those lanes exercised count
+queries, negative-capacity rejection, denied identical/empty/replacement SETs,
+unchanged state after denial, failed exec, and sequential fork/exec preservation
+of the empty list. They did not exercise nonempty-output `EFAULT` or positive
+short-buffer cases. Both root lanes stopped at failed identity prerequisites,
+so no root mutation, changed-list inheritance, privileged copy fault or native
+isolation under guest root was exercised. The setgid lane's actual EGID remained
+1001; its denial messages do not qualify an effective-GID-zero case.
+
+The visible native helpers retained all six native IDs at 1001 and this runner's
+supplementary multiset `4,100,112,999,1001`, compared with the list captured before
+guest startup. The previous runner's `111` entry below is separate historical
+evidence. Every privilege lane retained the native ID state and received
+`EACCES` for the unrelated native-host private file, for the ordinary guest
+identity actually reached. The distinct directory-membership getter selected
+by unchanged sudo remains outside this core-list fixture.
+
+### Retained activation and replacement failures
+
+Complete failed-CTest output now exposes the token fixture's three CI failures:
+the initial guest security-token IDs, security-token effective IDs after its
+direct internal legacy-helper update, and audit-token real IDs after that
+update. Its audit-token effective-ID assertion passes. These are actual results
+from this CI run; the older clipped log below remains described separately.
+The [token policy audit][token-activation-audit] explains the conflicting
+preparation expectations and trusted kernel/guest initialization prerequisite.
+That documentation-only branch is separate from the tested server revision.
+
+All privilege lanes still start with real/effective UID/GID
+`1001:1001/1001:1001`. Set-ID effective identities remain absent, and the
+ordinary lane's ownership/taint failures remain unchanged. The host verified
+sudo as `0:0:4755` and sudoers as `0:0:0440`; guest stat still reported
+`1001:1001`. Direct unchanged sudo rejected `sudo.conf` and executable ownership.
+Every shim-dependent diagnostic failed at the prohibited `setuid(0)` request,
+including the labeled policy and command cases. No authentication or command
+success is inferred from those labels. Both fresh prefixes shut down cleanly.
+
+The exact tested main integration head remains `95b284c7`; this results update
+is published on a separate documentation branch so it does not trigger another
+build or change the tested source. The protected
+`fix/sudo-command-listing-path-iteration` branch remains at
+`e90c7efd507719a14f83a31f6870991bb04a01ad`.
 
 ## Completed reviewed cohort
 
@@ -46,6 +146,18 @@ transition: the expected effective IDs were absent, and inherited startup taint
 can satisfy that boolean. Failed saved-root-ID restoration after missing root
 execution is retained, but does not independently diagnose saved-ID semantics.
 
+The four ordinary taint failures are repeated observations of the same missing
+clean-exec reset: the fixture expects zero initially, after failed exec, and
+after rejected unrelated UID and GID changes. The latter checks compare against
+that expected zero rather than a separately captured before/after value; they
+do not establish that those failed operations changed taint. The existing
+[taint design][taint-design] deliberately retains a known flag when the exec
+path cannot prove a qualifying clean image transition. Startup's successful UID
+change already set that flag before the shellspawn ordering repair. The repair
+does not introduce this exec gap. A general exec transition with trusted image
+provenance is still required; clearing the flag in shellspawn or inferring a
+clean execution solely from equal IDs would not resolve that prerequisite.
+
 The setgid group lane continued ordinary-user checks after recording its failed
 identity prerequisite. It visibly preserved an empty core group list through
 rejected SET operations and sequential fork/exec. It did not exercise the
@@ -78,7 +190,7 @@ allowances remain unchanged. An oversized resolved fixture root is rejected
 with exit status 2. The same production CTest registration passed under
 CMake/CTest 3.13.2 with fortification enabled.
 
-Dependency installation took about 22 minutes, while the actual source
+Project dependency installation took about 22 minutes, while the actual source
 compilation took about 15 minutes. The separately published ownership-input
 and log follow-ups below were not part of this completed candidate.
 
@@ -228,6 +340,29 @@ retained exit status 8 while restoring an early failure followed by 250 lines.
 The typed credential and current-token-reader fixtures remain independent
 evidence.
 
+[A separate source audit][token-activation-audit] of this composition found no
+production call to the internal
+`dtape_task_uidgid` writer; only its definition and host-fixture uses remain.
+Guest legacy RPC writes still return `EOPNOTSUPP`, and the accepted read-only
+query uses checked Process credentials. The older internal-reader list in
+`tests/legacy-uidgid.md` predates that migration. The pending fixture invokes
+the helper directly, so its failure does not show that guest legacy writes
+have reopened.
+
+The activation fixture's coherent-token expectations also conflict with two
+preparation-era expectations in the existing credential fixture: preservation
+of stale legacy token fields and a stale-root-token reader setup. One consistent
+helper policy cannot satisfy both phases unchanged. A reviewed activation must
+explicitly migrate those obsolete preparation expectations while preserving the
+historical failure evidence and the original activation requirements. It must
+retain the true kernel's distinguished token and distinguish kernel from guest
+construction at a trusted boundary: a parentless first guest is not the kernel.
+The current initializer applies kernel tokens to either parentless case.
+Guest tokens must instead follow their authoritative credential snapshot, with
+unrelated audit fields preserved. The now-unused writer's future contract and
+the full guest creation/fork/exec token behavior remain coordinated work; no
+test-specific branch or token constant change was introduced.
+
 ## Relative directory descriptors
 
 [A separate XNU resolver fix][dirfd-validation] validates relative directory
@@ -249,9 +384,9 @@ object. This was not a linked or executed guest test.
 `fstatat` assertions to the unchanged 74-check file-identity suite. It compiles
 with the source SDK. Native ASan/UBSan controls retain two unmapped-UID failures
 in both the original 74-check and expanded 98-check fixture; those runs both
-exit 1, and they do not qualify the guest fix. The matching guest run must test
-the errno conversion and resolver while retaining the five prior guest
-ownership failures.
+exit 1, and they do not qualify the guest fix. The completed reviewed guest run
+passed all 24 added assertions through the guest errno conversion and resolver
+while retaining the five prior guest ownership failures.
 
 The reviewed server composition is `f49bb60910dc7661624235d4ab63b33e69efdc7d`,
 tree `b4bbaa6d4c359be88719fa351c6c654c05f6a905`. The reviewed XNU composition is
@@ -278,19 +413,21 @@ stat payload type before publication and explicitly limited the native fixture
 to Linux x86_64. The [component report][ownership-input-report] preserves the
 initial fixture-build, missing-define and mistaken-CTest attempts as failures.
 
-These results do not qualify guest execution. The original file-identity
-assertions remain unchanged: the two unauthorized ownership-change successes
-still require the actual ownership/access model. Read-only volumes, mode-bit
-clearing, timestamps, socket restrictions, arbitrary bad-address pathname
-handling, and descriptor/object races remain unqualified. The changed lookup
-path also requires fresh-prefix regression testing.
+Those focused host results do not qualify guest execution. The later `95b284c7`
+run above confirms the three exercised input-error fixes in a fresh prefix,
+with the original file-identity assertions unchanged. The two unauthorized
+ownership-change successes still require the actual ownership/access model.
+Read-only volumes, mode-bit clearing, timestamps, socket restrictions,
+arbitrary bad-address pathname handling, and descriptor/object races remain
+unqualified.
 
 The reviewed XNU follow-up composition is
 `625ede4977af783d58729b985982a60b9d32d786`, tree
 `4c4ace9f93418f552e1227e8750851b0bf968491`, combining ownership-input commit
 `fc162968` with fixture-only repair `af37aec1`. Its 35 ownership-input assertions
-also passed with fortification level 3 and ASan/UBSan. This remains a candidate
-for the next full run, not a replacement result.
+also passed with fortification level 3 and ASan/UBSan. This composition was
+selected in the completed `95b284c7` run above; its passing input-error cases do
+not constitute a replacement result.
 
 [The separate group-log follow-up][group-log-detail] prints the initial group
 count and retains verbose CTest output for successful lanes as well as failures.
@@ -345,6 +482,7 @@ policy/session/PTY behavior, and fresh/existing-prefix packaging validation.
 The native saved-ID observations remain unapproved for implementation.
 
 [credential-run]: https://github.com/burdettadam/darling/actions/runs/46731643595/job/142944326988
+[ownership-run]: https://github.com/burdettadam/darling/actions/runs/46757311624/job/143036282201
 [reviewed-run]: https://github.com/burdettadam/darling/actions/runs/46746692399/job/142998290428
 [group-only-run]: https://github.com/burdettadam/darling/actions/runs/46741342659/job/142979045701
 [shellspawn]: https://github.com/burdettadam/darling/commit/121b1002c93f1e7ce842b34aff320b972b96d8b4
@@ -357,6 +495,8 @@ The native saved-ID observations remain unapproved for implementation.
 [fork-design]: https://github.com/burdettadam/darlingserver/blob/5d09c138fb3cea84988f7ffeeaa805a91142d354/tests/fork-activation-design.md
 [storage-observations]: https://github.com/burdettadam/darling/blob/9cc434798822babfcac6079c33cd187b0b79b6ca/tools/upstream-sudo/storage-experiment/OBSERVATIONS.md
 [paired-design]: https://github.com/burdettadam/darlingserver/blob/f49bb60910dc7661624235d4ab63b33e69efdc7d/tests/credential-operations.md#deliberately-incomplete-pair-operations
+[taint-design]: https://github.com/burdettadam/darlingserver/blob/f49bb60910dc7661624235d4ab63b33e69efdc7d/tests/credential-taint.md
+[token-activation-audit]: https://github.com/burdettadam/darlingserver/blob/48ab1ff6954d047f5ba44e7045a18444539da77f/tests/task-credentials.md#current-token-activation-contract
 [posix-pair-user]: https://man7.org/linux/man-pages/man3/setreuid.3p.html
 [posix-pair-group]: https://man7.org/linux/man-pages/man3/setregid.3p.html
 [sudo-permissions]: https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/plugins/sudoers/set_perms.c
