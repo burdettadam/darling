@@ -5,6 +5,23 @@ credential-cohort result and the separately reviewed follow-up work. It does
 not convert host fixtures, shim execution, or missing set-ID transitions into
 replacement evidence. Development and CI remain on the public forks.
 
+## Reviewed full-build candidate
+
+[Run 46746692399][reviewed-run], job `142998290428`, tests root
+`3437980009123b99932f01dc2b3509cecc3f6ddf`, tree
+`fe2729645113b9f888ec6238293f5c98157dd7e8`, with server
+`f49bb60910dc7661624235d4ab63b33e69efdc7d` and XNU
+`bc58cffb9997de77076583f8a00b94192ca0ac16`. It includes the reviewed groups,
+shellspawn identity order, request-size validation, resolver validation,
+unchanged file/privilege expectations, public guest group matrix, and required
+pending token-activation fixture described below.
+
+At December 1, 2026, 2:52 PM MST (21:52 UTC), the standard `ubuntu-26.04` hosted
+runner had completed preparation and remained in the full build/install/host
+CTest/sudo step. No completed guest result from this exact cohort was yet
+available. It was not cancelled or superseded. The separately published
+ownership-input and group-log follow-ups below are not part of this candidate.
+
 ## Completed credential cohort
 
 [Run 46731643595][credential-run], job `142944326988`, tested root
@@ -176,6 +193,38 @@ tree `b4bbaa6d4c359be88719fa351c6c654c05f6a905`. The reviewed XNU composition is
 `c5fe9b227abd88c336187b76d97f734d58fc5a7e`. Their component branches remain
 separate. The ownership stubs and their five failed assertions remain intact.
 
+## Separately reviewed ownership-input follow-up
+
+[The input-validation component][ownership-inputs] is published independently
+at XNU `fc16296851a5f996594903721659131ab476719c`, tree
+`905d50cf8aeeba5918b6b02cf0303f9f80106005`. It follows the reviewed group/resolver
+composition. It validates ownership-call descriptors and paths through the
+existing explicit stat64 helpers, preserves final-symlink no-follow behavior,
+and rejects empty paths and unsupported flag bits. It neither enables native
+ownership mutation nor supplies guest ownership or access authority.
+
+The same new real-path host fixture failed 21 of 35 assertions against the
+unchanged stubs and passed all 35 with the repair under ASan/UBSan, including
+an independent repeat. CMake/CTest 3.13.2 discovered and passed the standalone
+fixture and extracted production registration. All three changed adapters
+compiled without diagnostics to Mach-O x86_64 objects. Review corrected the
+stat payload type before publication and explicitly limited the native fixture
+to Linux x86_64. The [component report][ownership-input-report] preserves the
+initial fixture-build, missing-define and mistaken-CTest attempts as failures.
+
+These results do not qualify guest execution. The original file-identity
+assertions remain unchanged: the two unauthorized ownership-change successes
+still require the actual ownership/access model. Read-only volumes, mode-bit
+clearing, timestamps, socket restrictions, arbitrary bad-address pathname
+handling, and descriptor/object races remain unqualified. The changed lookup
+path also requires fresh-prefix regression testing.
+
+[The separate group-log follow-up][group-log-detail] prints the initial group
+count and retains verbose CTest output for successful lanes as well as failures.
+It changes no assertion or exit handling. This exposes which list-dependent
+getter checks actually ran, without artifact uploads. Independent review,
+shell syntax checks and strict source-SDK object compilation passed.
+
 ## Recovered design checkpoints
 
 The [fork-activation design][fork-design] remains inactive. Capturing a server
@@ -192,6 +241,30 @@ has been selected. Managed-object authority must bind a server credential
 snapshot and pinned object to the operation while preserving native-host
 restrictions.
 
+### Paired-ID contract review
+
+The existing server [paired-operation design][paired-design] remains the source
+of truth for the reserved operations. The public POSIX.1-2017
+[user-ID][posix-pair-user] and [group-ID][posix-pair-group] specifications give
+a conditional saved-ID update rule; always preserving saved authority would
+not implement that standard. The available Apple manuals do not specify those
+saved-ID effects, and their permission descriptions do not establish the same
+complete matrix. A standards-based experiment could state its policy explicitly,
+but would not establish Darwin parity. The directly hosted Open Group pages
+returned HTTP 403 during this review; the inspected reproductions identify
+themselves as IEEE 1003.1-2017 / Issue 7, 2018 Edition, not Issue 8.
+
+The pinned unchanged sudo [permission path][sudo-permissions] retains real UID
+zero during its temporary user, runas, sudoers and timestamp states. When
+restoring root, it first attempts effective UID zero if needed, then calls
+`setuid(0)` before restoring the recorded pair. Therefore a saved-ID difference
+alone does not establish that
+this path cannot restore privilege. This is source-based reasoning, not runtime
+qualification. No paired-ID implementation or undocumented saved-ID rule was
+adopted in this review. A complete fix still needs the server transaction, XNU
+adapter and selected Libc wrappers together; sequential single-ID setters cannot
+substitute for an atomic pair operation.
+
 The [full replacement gate](SERIES.md#replacement-acceptance-gate) still requires
 reviewed paired-ID semantics, fork-time inheritance, trusted set-ID/exec,
 persistent ownership with matching access enforcement, real PAM/account tests,
@@ -199,6 +272,7 @@ policy/session/PTY behavior, and fresh/existing-prefix packaging validation.
 The native saved-ID observations remain unapproved for implementation.
 
 [credential-run]: https://github.com/burdettadam/darling/actions/runs/46731643595/job/142944326988
+[reviewed-run]: https://github.com/burdettadam/darling/actions/runs/46746692399/job/142998290428
 [group-only-run]: https://github.com/burdettadam/darling/actions/runs/46741342659/job/142979045701
 [shellspawn]: https://github.com/burdettadam/darling/commit/121b1002c93f1e7ce842b34aff320b972b96d8b4
 [xnu-registration]: https://github.com/burdettadam/darling-xnu/commit/54a66e46c095b257f97124dfd8257b4bab6a50e3
@@ -209,3 +283,10 @@ The native saved-ID observations remain unapproved for implementation.
 [guest-dirfd]: https://github.com/burdettadam/darling/commit/a400bae8aae150a6ecba24e6f8737f62472715bc
 [fork-design]: https://github.com/burdettadam/darlingserver/blob/5d09c138fb3cea84988f7ffeeaa805a91142d354/tests/fork-activation-design.md
 [storage-observations]: https://github.com/burdettadam/darling/blob/9cc434798822babfcac6079c33cd187b0b79b6ca/tools/upstream-sudo/storage-experiment/OBSERVATIONS.md
+[paired-design]: https://github.com/burdettadam/darlingserver/blob/f49bb60910dc7661624235d4ab63b33e69efdc7d/tests/credential-operations.md#deliberately-incomplete-pair-operations
+[posix-pair-user]: https://man7.org/linux/man-pages/man3/setreuid.3p.html
+[posix-pair-group]: https://man7.org/linux/man-pages/man3/setregid.3p.html
+[sudo-permissions]: https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/plugins/sudoers/set_perms.c
+[ownership-inputs]: https://github.com/burdettadam/darling-xnu/commit/fc16296851a5f996594903721659131ab476719c
+[ownership-input-report]: https://github.com/burdettadam/darling-xnu/blob/fc16296851a5f996594903721659131ab476719c/darling/tests/ownership-inputs/README.md
+[group-log-detail]: https://github.com/burdettadam/darling/commit/ca130b4565846521d39913fead6b8a2b1f32b613
