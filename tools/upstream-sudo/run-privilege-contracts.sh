@@ -262,7 +262,7 @@ if (( group_status == 0 )); then
         cat "$work/logs/groups-discovery.log"
         printf '%s\n' "$group_discovery_status" >"$SUDO_DARLING_EXPERIMENT/results/groups-discovery.status"
         group_ctest_status=0
-        ctest --test-dir "$work/group-ctest" --output-on-failure --no-tests=error \
+        ctest --test-dir "$work/group-ctest" --verbose --output-on-failure --no-tests=error \
             --output-junit "$work/results/groups.xml" >"$work/logs/groups-ctest.log" 2>&1 || group_ctest_status=$?
         cat "$work/logs/groups-ctest.log"
         printf '%s\n' "$group_ctest_status" >"$SUDO_DARLING_EXPERIMENT/results/groups-ctest.status"

@@ -39,6 +39,12 @@ case runs when the initial list contains at least two entries. The root lane
 also installs the maximum-length list and tests its short-buffer error
 unconditionally.
 
+The fixture prints the initial count, and the integration runner uses verbose
+CTest output for every group lane, including successful ones. This keeps the
+count-dependent coverage and the actual identity prerequisites visible in the
+job log without artifact uploads. A passed case does not imply that its
+positive short-buffer or nonempty-output fault assertion was exercised.
+
 The two non-root effective-UID cases require `EPERM` for an unchanged SET, an
 empty SET, and a replacement list. Each rejection must leave the group state
 unchanged. The set-group-ID case specifically establishes that effective GID

@@ -27,6 +27,7 @@ plan, not a limit on the number of fixes the experiment may uncover.
 | Credential activation | Coordinated server/XNU/Libc branches | Token readers, fork-time inheritance, exec, groups, taint and the legacy thread-identity interface remain gates. Activate as one tested cohort. |
 | Ownership and access contracts | `darling:experiment/guest-file-metadata` | Reproduce the guest ownership, private-file access, set-ID exec and native-host boundary independently of sudo. |
 | File object lifetime | `darling:feature/guest-file-identity` | CTest for descriptors, hard links, rename, unlink/name reuse, mutation failures and mode enforcement; independent of the backend choice. |
+| Ownership input errors | `darling-xnu:fix/ownership-input-validation` | Validate descriptors, paths and supported flags through existing stat/resolver code; ownership and access authority remain separate. |
 | Ownership backend | Component branches after the backend is selected | One persistent object model for metadata queries, creation, ownership changes, descriptors, hard links, rename and copy-up. |
 | Prefix ownership | Server component branch after the backend is selected | Seed guest system ownership, preserve a host-manageable writable prefix and specify existing-prefix migration. |
 | Set-ID execution | Coordinated loader/server/XNU changes | Use the executed object's validated identity and mode; preserve real IDs, commit saved IDs only after successful exec and implement taint rules. |
@@ -62,7 +63,7 @@ explicit so checkout cannot resolve their fork-only commits against upstream.
 | Selected component | Exact revision |
 |---|---|
 | darlingserver | `f49bb60910dc7661624235d4ab63b33e69efdc7d` |
-| XNU | `bc58cffb9997de77076583f8a00b94192ca0ac16` |
+| XNU | `fc16296851a5f996594903721659131ab476719c` |
 | Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
 | libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
 
@@ -81,6 +82,8 @@ The cohort also includes these independently reviewable checkpoints:
 | Unsupported thread identity | [ab20d1ad](https://github.com/burdettadam/darling-xnu/commit/ab20d1ad3435131caf9fbed11f4e4eb9105dd096) | Return the public unsupported error rather than altering process identity. |
 | Server-backed `issetugid` | [f2d607ed](https://github.com/burdettadam/darling-xnu/commit/f2d607ed426c6343187f21f05b7f2943ec5dcf4b) | Query current stored taint without a client cache. |
 | Ordinary IPC guest tests | [d6cca508](https://github.com/burdettadam/darling/commit/d6cca508bf88b3c3b82bddec35495fdddcda466b) | Four failure-preserving CTests before the independent file and privilege suites. |
+| Ownership input validation | [fc162968](https://github.com/burdettadam/darling-xnu/commit/fc16296851a5f996594903721659131ab476719c) | Reuse typed stat64 helpers for input errors; no native ownership mutation or guest-root authority. |
+| Group coverage details | [ca130b45](https://github.com/burdettadam/darling/commit/ca130b4565846521d39913fead6b8a2b1f32b613) | Keep successful lane identities and initial counts visible in logs without changing any assertion. |
 
 The recursive gitlink receipt in each run records the exact composed server,
 XNU and remaining component commits. No dependency is selected by a moving
