@@ -67,6 +67,13 @@ if (COMPONENT_dev_gui_common)
 	add_subdirectory(CoreVideo)
 endif()
 
+# hdiutil also links DiskArbitration when only the CLI components are built.
+if (COMPONENT_cli OR COMPONENT_dev_gui_stubs_common)
+	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli_gui_common")
+
+	add_subdirectory(DiskArbitration)
+endif()
+
 # same here, except this is for stubs that Xcode needs
 if (COMPONENT_dev_gui_stubs_common)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli_dev_gui_stubs_common")
@@ -78,7 +85,6 @@ if (COMPONENT_dev_gui_stubs_common)
 	add_subdirectory(BackgroundAssets)
 	add_subdirectory(Contacts)
 	add_subdirectory(CoreMedia)
-	add_subdirectory(DiskArbitration)
 	add_subdirectory(GLKit)
 	add_subdirectory(LinkPresentation)
 	add_subdirectory(NaturalLanguage)
