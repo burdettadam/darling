@@ -60,7 +60,14 @@ run_logged() {
     if (( status == 0 )); then
         tail -n 15 "$work/logs/$label.log"
     else
-        tail -n 180 "$work/logs/$label.log"
+        case "$label" in
+            darling-ctest|sudo-recipe-ctest)
+                # A final tail can discard an early failed test's diagnostics.
+                # Keep the complete CTest result when any case fails.
+                cat "$work/logs/$label.log"
+                ;;
+            *) tail -n 180 "$work/logs/$label.log" ;;
+        esac
     fi
     return "$status"
 }
