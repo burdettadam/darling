@@ -103,6 +103,7 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+        -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
 run_logged darling-build cmake --build "$build" --parallel "$JOBS"
 # A normal complete install qualifies the matched server, libraries and dyld.
