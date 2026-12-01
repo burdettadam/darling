@@ -110,6 +110,12 @@ links, rename, inode reuse and open-but-unlinked descriptors must still work.
 No metadata backend is implemented by this branch. Choosing a backend before
 those tests would lock the rest of the series to an unqualified assumption.
 
+The subsequent [backend evaluation](FILESYSTEM-BACKEND.md) pins the inspected
+fuse-overlayfs source and identifies why its native credential checks cannot
+serve as guest authorization. The [object-lifecycle contract](file-identity/README.md)
+adds an independent ordinary-user regression for descriptor/path agreement,
+links, rename, chmod, unlink, name reuse and rejected ownership changes.
+
 ## Trusted executable transition
 
 [Apple's public execve contract](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html)
