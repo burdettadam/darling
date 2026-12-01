@@ -210,6 +210,20 @@ target_link_options(shellspawn_accept_test PRIVATE
 	-Wl,--wrap=accept,--wrap=usleep,--wrap=perror,--wrap=fork)
 add_test(NAME shellspawn_accept COMMAND shellspawn_accept_test)
 
+# The real shellspawn command handler must establish the requested GID while
+# it still has UID zero, and stop before launching on any identity error.
+add_executable(shellspawn_identity_test
+	${CMAKE_SOURCE_DIR}/tests/shellspawn/identity.c
+	${CMAKE_SOURCE_DIR}/src/shellspawn/shellspawn.c
+	${CMAKE_SOURCE_DIR}/src/shellspawn/duct_signals.c)
+target_include_directories(shellspawn_identity_test PRIVATE
+	${CMAKE_SOURCE_DIR}/src/shellspawn
+	${CMAKE_CURRENT_BINARY_DIR}/shellspawn-host-include)
+target_link_options(shellspawn_identity_test PRIVATE
+	-Wl,--wrap=setuid,--wrap=setgid,--wrap=fork)
+add_test(NAME shellspawn_identity COMMAND shellspawn_identity_test)
+set_tests_properties(shellspawn_identity PROPERTIES TIMEOUT 10 FAIL_REGULAR_EXPRESSION "FAIL:")
+
 # darling-prefsd runs inside the prefix (src/prefsd); its checks on the
 # preferences files and values are plain C and are tested on the host
 add_executable(prefsd_validate_test ${CMAKE_SOURCE_DIR}/tests/prefsd/validate.c ${CMAKE_SOURCE_DIR}/src/prefsd/prefsd-validate.c)

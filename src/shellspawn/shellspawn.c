@@ -345,14 +345,23 @@ void spawnShell(int fd)
 			case SHELLSPAWN_SETUIDGID:
 			{
 				int* ids = (int*) param;
-				if (cmd.data_length < 2*sizeof(int))
+				if (cmd.data_length != 2*sizeof(int))
 				{
 					free(param);
-					break;
+					errno = EINVAL;
+					goto err;
 				}
 
-				setuid(ids[0]);
-				setgid(ids[1]);
+				// An arbitrary group change requires the root UID we are about
+				// to drop. Neither a failed change nor a partial identity setup
+				// may proceed to launching the requested command.
+				if (setgid(ids[1]) == -1 || setuid(ids[0]) == -1)
+				{
+					int identity_error = errno;
+					free(param);
+					errno = identity_error;
+					goto err;
+				}
 				free(param);
 
 				break;
