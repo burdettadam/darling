@@ -61,6 +61,14 @@ object test, records its independent result, and retains sudo's generated
 credential feature macros so the selected fallback can be established from
 configuration rather than assumed from source conditionals.
 
+The [ordinary Mach IPC project](ordinary-ipc/README.md) adds four short CTests
+before the file and privilege suites, with a separate failure status. It reuses
+the existing port-set and out-of-line fixtures and checks payloads, trailers,
+timeouts and a child-to-parent message. It requires the public security-token
+task-info query. Public API success alone does not establish shared-queue
+refusal; that conclusion also requires the recorded server's unconditional
+refusal implementation and its host regressions. No IPC path override is used.
+
 ## Replacement acceptance gate
 
 All of the following must pass on the same recorded source/runtime cohort:

@@ -6,6 +6,7 @@ ulimit -c 0
 [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
 [[ ${GITHUB_REPOSITORY:-} == burdettadam/darling ]]
 [[ $(uname -m) == x86_64 && $(id -u) != 0 ]]
+[[ ! ${DARLING_MACH_SERVER+x} ]]
 : "${DARLING_SRC:?Set the matching Darling source}"
 : "${SUDO_DARLING_EXPERIMENT:?Set the isolated integration work directory}"
 : "${SIGNER:?Set the source-built native signer}"
@@ -126,7 +127,44 @@ native = work / 'bin/native-credentials'
 if native.read_bytes()[:4] != b'\x7fELF' or stat.S_IMODE(native.stat().st_mode) != 0o755:
     raise SystemExit('Native helper must be an ordinary ELF executable with mode 0755')
 PY
-sha256sum "$work/bin/guest-privileges" "$work/bin/file-identity" "$work/bin/native-credentials" >"$work/results/probes.sha256"
+# Keep an IPC build/staging failure separate from the remaining diagnostics.
+# Every step must explicitly propagate failure because this function is called
+# in a conditional context, where bash does not apply errexit.
+prepare_ipc() {
+    local fixture name source
+    local -a libraries
+    for fixture in mach-ipc-contract:mach_ipc_contract.c mach-portsets:mach_portset_extract_member.c mach-ool-descriptors:mach-ool-descriptors.c; do
+        name=${fixture%%:*}
+        source=${fixture#*:}
+        libraries=()
+        [[ $name != mach-ipc-contract ]] || libraries=(-lbsm)
+        BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+            "$DARLING_SRC/tests/src/$source" -Wl,-syslibroot,"$DARLING_ROOT" \
+            "${libraries[@]}" -o "$work/bin/$name" || return
+        "$SIGNER" "$work/bin/$name" || return
+        sudo -n install -o 0 -g 0 -m 0755 "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
+        cmp "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
+        file "$work/bin/$name" || return
+    done
+    python3 - "$DARLING_ROOT$guest_dir" <<'PY'
+from pathlib import Path
+import stat
+import sys
+for name in ('mach-ipc-contract', 'mach-portsets', 'mach-ool-descriptors'):
+    path = Path(sys.argv[1]) / name
+    st = path.lstat()
+    if not stat.S_ISREG(st.st_mode) or (st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)) != (0, 0, 0o755):
+        raise SystemExit(f'Invalid ordinary IPC fixture: {path}')
+    if path.read_bytes()[:4] != b'\xcf\xfa\xed\xfe':
+        raise SystemExit(f'IPC fixture is not x86_64 Mach-O: {path}')
+    print(f'Guest IPC fixture: {path} native=0:0:755')
+PY
+}
+ipc_status=0
+prepare_ipc >"$work/logs/ordinary-ipc-build.log" 2>&1 || ipc_status=$?
+cat "$work/logs/ordinary-ipc-build.log"
+printf '%s\n' "$ipc_status" >"$SUDO_DARLING_EXPERIMENT/results/ordinary-ipc.status"
+sha256sum "$work/bin/"* >"$work/results/probes.sha256"
 cat "$work/results/probes.sha256"
 
 started=true
@@ -136,6 +174,23 @@ started=true
     exit "$status"
 }
 cat "$work/logs/startup.log"
+# These public-API cases also run on a server that declines shared queues.
+# Record their result independently and continue even if configuration or
+# execution fails, so later filesystem and privilege gaps remain visible.
+if (( ipc_status == 0 )); then
+    if cmake -S "$recipe/ordinary-ipc" -B "$work/ipc-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" -DGUEST_IPC_DIR="$guest_dir" \
+        >"$work/logs/ordinary-ipc-configure.log" 2>&1; then
+        ctest --test-dir "$work/ipc-ctest" -N || ipc_status=$?
+        ctest --test-dir "$work/ipc-ctest" --output-on-failure --no-tests=error \
+            --output-junit "$work/results/ordinary-ipc.xml" >"$work/logs/ordinary-ipc.log" 2>&1 || ipc_status=$?
+        cat "$work/logs/ordinary-ipc.log"
+    else
+        ipc_status=$?
+    fi
+    cat "$work/logs/ordinary-ipc-configure.log"
+fi
+printf '%s\n' "$ipc_status" >"$SUDO_DARLING_EXPERIMENT/results/ordinary-ipc.status"
 # This ordinary-user object test has its own CTest project and result. Continue
 # to the privilege matrix on failure so both independent gaps remain visible.
 cmake -S "$recipe/file-identity" -B "$work/file-ctest" \
@@ -159,4 +214,4 @@ status=0
 ctest --test-dir "$work/ctest" --output-on-failure --no-tests=error \
     --output-junit "$work/results/ctest.xml" >"$work/logs/ctest.log" 2>&1 || status=$?
 cat "$work/logs/ctest.log"
-(( status == 0 && file_status == 0 ))
+(( ipc_status == 0 && status == 0 && file_status == 0 ))
