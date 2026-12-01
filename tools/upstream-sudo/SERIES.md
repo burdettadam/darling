@@ -49,6 +49,8 @@ tested. Branch names alone must never select a moving dependency during a run.
 - Credential client and 31 host assertions: [ac9f35ea](https://github.com/burdettadam/darling-xnu/commit/ac9f35ea22914a3584202dc331134c55651d81a8).
 - Native paired-ID suite: [9efd83b5](https://github.com/burdettadam/darling/commit/9efd83b54e060646aa3397c78b994aba024e4d40), [runner evidence](https://github.com/burdettadam/darling/actions/runs/46716686067). This does not qualify Darling or authorize an undocumented credential rule.
 - File object lifecycle suite and backend assessment: [0e50469e](https://github.com/burdettadam/darling/commit/0e50469e243c3edc3240f30475471984ec3177ee).
+- Coherent token readers: [d25c6fab](https://github.com/burdettadam/darlingserver/commit/d25c6fab8bd59e26dca0d9390c65cb9fad7aff9a), branch `fix/credential-token-readers`.
+- Inactive fork snapshot/reservation foundation: [075b701d](https://github.com/burdettadam/darlingserver/commit/075b701d611e4e157057a7106f69998a4d69d68f), branch `feature/fork-credential-reservations`.
 
 GitHub access to the component forks is confirmed and the checkpoints above are
 published. The integration runtime still uses the committed baseline
@@ -99,6 +101,13 @@ for reusable regression suites. Full guest tests remain necessary even when all
 host CTests pass.
 
 ## Current evidence and newly identified dependencies
+
+The [2026-12-01 matched runtime run](INTEGRATION-2026-12-01.md) completed the full
+CLI build/install and unchanged sudo build. It passed 103/105 existing host
+CTests and all 7 sudo recipe CTests, then recorded the expected baseline guest
+credential, set-ID, taint, ownership and access failures. Both fresh prefixes
+shut down without survivors. The report distinguishes actual build success,
+packaging test failures and the still-unqualified guest behavior.
 
 The [earlier experiment](FINDINGS.md) built upstream sudo v1.9.17p2, commit
 `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, against the pinned older Darling runtime.

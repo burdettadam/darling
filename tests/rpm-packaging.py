@@ -76,9 +76,12 @@ class SpecText(unittest.TestCase):
         deb_archs = re.search(r'^DARLING_DEB_ARCHS \?= (\S+)$', rules, re.M).group(1)
         spec_archs = re.search(r'%\{!\?darling_archs:%global darling_archs (\S+)\}', self.text).group(1)
         self.assertEqual(spec_archs, deb_archs)
-        for switch in ('-DJSC_UNIFIED_BUILD=ON', '-DDARLING_SWIFT_WMO=ON', '-DDEBIAN_PACKAGING=ON'):
+        for switch in ('-DDARLING_SWIFT_WMO=ON', '-DDEBIAN_PACKAGING=ON'):
             self.assertIn(switch, rules)
             self.assertIn(switch, self.text)
+        # WebKit's own build replaced the old JavaScriptCore build and its option.
+        self.assertNotIn('JSC_UNIFIED_BUILD', rules)
+        self.assertNotIn('JSC_UNIFIED_BUILD', self.text)
 
     def test_noarch_packages_are_the_debian_architecture_all_packages(self):
         control = (ROOT / 'debian/control').read_text()
@@ -115,7 +118,7 @@ NOARCH_PACKAGES = {
     'darling-core', 'darling-system', 'darling-cli', 'darling-ffi', 'darling-cli-gui-common',
     'darling-iokitd', 'darling-cli-devenv-gui-common', 'darling-cli-extra', 'darling-gui',
     'darling-python2', 'darling-cli-python2-common', 'darling-pyobjc', 'darling-ruby', 'darling-perl',
-    'darling-jsc-webkit-common', 'darling-jsc', 'darling-iosurface',
+    'darling-jsc', 'darling-iosurface',
     'darling-cli-devenv-gui-stubs-common', 'darling-gui-stubs',
 }
 
@@ -180,7 +183,7 @@ install(TARGETS darling DESTINATION bin PERMISSIONS OWNER_READ OWNER_WRITE OWNER
 	GROUP_EXECUTE WORLD_READ WORLD_EXECUTE SETUID)
 if (DARLING_BUILD_MACHO)
 	foreach (c core system cli ffi cli_gui_common iokitd cli_dev_gui_common cli_extra gui python
-			cli_python_common pyobjc ruby perl jsc_webkit_common jsc iosurface cli_dev_gui_stubs_common
+			cli_python_common pyobjc ruby perl jsc iosurface cli_dev_gui_stubs_common
 			gui_stubs cli_dev)
 		file(WRITE ${CMAKE_BINARY_DIR}/${c}.txt "${c}\n")
 		string(REPLACE ";" "+" slices "${DARLING_ARCHS}")
@@ -278,6 +281,7 @@ class SpecBuiltWithStub(unittest.TestCase):
 
     def test_slices_and_launcher_are_in_the_right_packages(self):
         self.assertEqual([Path(f).name for f in self.files('x86_64', 'darling-core')], ['core-i386+x86_64+arm64.txt'])
+        self.assertEqual([Path(f).name for f in self.files('x86_64', 'darling-jsc')], ['jsc-i386+x86_64+arm64.txt'])
         self.assertEqual(self.files('aarch64', 'darling-core-native'), ['/usr/bin/darling'])
 
     def test_every_dependency_resolves_on_both_architectures(self):
