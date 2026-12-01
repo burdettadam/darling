@@ -106,3 +106,51 @@ jobs:
           if [[ -f "$SUDO_DARLING_EXPERIMENT/runtime/runtime.sha256" ]]; then
             sha256sum --check --strict "$SUDO_DARLING_EXPERIMENT/runtime/runtime.sha256"
           fi
+
+  stat-ownership:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare the isolated core build
+        run: |
+          set -euo pipefail
+          # These are preinstalled unused SDKs on this disposable GitHub VM.
+          # Reclaim their space before the complete recursive source checkout.
+          sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends clang llvm cmake make libssl-dev unzip file
+          work=$(mktemp -d "$RUNNER_TEMP/stat-ownership.XXXXXX")
+          mkdir -p "$work/recipe"
+          cp -a tools/upstream-sudo/. "$work/recipe/"
+          {
+            echo "SUDO_DARLING_EXPERIMENT=$work"
+            echo 'DARLING_ROOT=/usr/libexec/darling'
+            echo "DARLING_SRC=$work/sdk/darling-baseline"
+          } >> "$GITHUB_ENV"
+      - name: Install the pinned baseline runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/prepare-runtime.sh" "$SUDO_DARLING_EXPERIMENT/runtime"
+      - name: Prepare the matching baseline source
+        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/bootstrap-sdk.sh"
+      - name: Rebuild all core targets and compare guest ownership before and after
+        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/qualify-stat-ownership.sh"
+      - name: Report retained core build diagnostics
+        if: always()
+        run: |
+          for name in configure baseline-build baseline-install baseline-startup fixed-build fixed-install fixed-startup; do
+            log="$SUDO_DARLING_EXPERIMENT/stat-ownership/logs/$name.log"
+            if [[ -f "$log" ]]; then
+              echo "::group::$name"
+              tail -n 65 "$log"
+              echo '::endgroup::'
+            fi
+          done
+          # The full core install replaces the pinned package images by design.
+          # qualify-stat-ownership.sh compares CMake outputs with installed bytes
+          # and records both image hashes; do not re-check the original DEB hashes.

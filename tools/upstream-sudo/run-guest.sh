@@ -95,11 +95,11 @@ run_case() {
     fi
 }
 
-run_case normal-stat /usr/bin/stat -f '%u:%g:%Lp %N' \
+run_case normal-stat /usr/bin/stat -f '%u:%g:%p %N' \
     /opt/sudo-upstream/bin/sudo /opt/sudo-upstream/etc/sudoers
 run_case normal-version /opt/sudo-upstream/bin/sudo -V
 run_case bootstrap-identity /usr/bin/sudo /usr/bin/id
-run_case bootstrap-stat /usr/bin/sudo /usr/bin/stat -f '%u:%g:%Lp %N' \
+run_case bootstrap-stat /usr/bin/sudo /usr/bin/stat -f '%u:%g:%p %N' \
     /opt/sudo-upstream/bin/sudo /opt/sudo-upstream/etc/sudoers
 run_case bootstrap-version /usr/bin/sudo /opt/sudo-upstream/bin/sudo -V
 run_case policy-validation /usr/bin/sudo /opt/sudo-upstream/sbin/visudo -c

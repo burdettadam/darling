@@ -76,6 +76,41 @@ ownership, and upstream security checks are retained. No permissive PAM service
 is injected. Guest startup and shutdown are bounded, and surviving runtime
 processes are reported.
 
+### File ownership regression
+
+The first [guest run](https://github.com/burdettadam/darling/actions/runs/46605281404)
+reproduced six failures in 48 credential/metadata assertions. Effective-only ID
+changes also changed real IDs, and `stat` reported the caller's IDs as the file
+owner and group. The native sudoers file remained root-owned with mode 0440;
+starting upstream sudo through fake guest root reached the policy plugin but
+failed to open that file with `EACCES`. Fake guest identity does not grant native
+filesystem access.
+
+`qualify-stat-ownership.sh` isolates the metadata defect. It performs a complete
+CMake `COMPONENTS=core` build and normal installation before and after applying
+only the conversion change from [XNU candidate 8a4314a](https://github.com/burdettadam/darling-xnu/commit/8a4314a58243fcf46c8680b15eda36b8e37a289c).
+This rebuilds both `libsystem_kernel.dylib` and the static copy in `dyld`; installed
+images must match their build outputs. The original pinned CLI packages supply
+the unchanged guest shell and bootstrap sudo. The baseline and fixed core must
+each start successfully in a fresh prefix and shut down completely.
+
+The canonical regression source is fetched from that component commit. It checks
+`stat`, `fstat`, `lstat` and `getattrlist`, using both stat ABIs, three caller
+identities and two files with different known owners. The baseline must reproduce
+an ownership mismatch while the existing `getattrlist` behavior succeeds. The
+fixed phase must pass all 156 checks and introduce no additional CTest failures or
+skips. A timeout, missing guest exit status or incomplete API coverage fails the
+experiment. This qualifies the small patch against the pinned runtime cohort,
+not the whole newer XNU revision.
+
+Darling's `getattrlist` already returns native file ownership. The stat conversion
+fix makes both stat layouts agree with that existing behavior, as required by
+Apple's public [getattrlist manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/getattrlist.2.html).
+It does not change credentials, file access enforcement, ownership setters or
+setuid execution. Those remain separate issues. Guest mode diagnostics use `%p`
+because `%Lp` masks off the set-ID bits and cannot establish whether they remain
+set.
+
 ## Provenance
 
 The header fix follows the public [FreeBSD openpty manual](https://man.freebsd.org/cgi/man.cgi?apropos=0&manpath=FreeBSD+13.5-RELEASE+and+Ports&query=openpty&sektion=3),
