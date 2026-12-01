@@ -61,8 +61,8 @@ explicit so checkout cannot resolve their fork-only commits against upstream.
 
 | Selected component | Exact revision |
 |---|---|
-| darlingserver | `ee0159316c3485c9125434e0ebe620c3c44398dc` |
-| XNU | `f2d607ed426c6343187f21f05b7f2943ec5dcf4b` |
+| darlingserver | `f49bb60910dc7661624235d4ab63b33e69efdc7d` |
+| XNU | `bc58cffb9997de77076583f8a00b94192ca0ac16` |
 | Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
 | libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
 
@@ -84,7 +84,9 @@ The cohort also includes these independently reviewable checkpoints:
 
 The recursive gitlink receipt in each run records the exact composed server,
 XNU and remaining component commits. No dependency is selected by a moving
-branch name. Supplementary-group enforcement, pre-fork activation, paired-ID
+branch name. The supplementary-group adapters have completed focused host
+review and tests; their ordinary and real set-ID guest lanes are now wired
+into this cohort and remain runtime gates. Pre-fork activation, paired-ID
 operations, set-ID/clean-exec transitions, filesystem authority and real PAM
 remain open work. Separate task identity reads also do not yet make a
 cross-process authorization/grant atomic across exec. The old shim's bootstrap
@@ -145,6 +147,16 @@ for reusable regression suites. Full guest tests remain necessary even when all
 host CTests pass.
 
 ## Current evidence and newly identified dependencies
+
+The [credential cohort report](CREDENTIAL-COHORT-2026-12-01.md) records the
+completed `5548ff6a` run: 119 host CTests, 7 unchanged-sudo recipe tests and
+4 ordinary guest IPC cases passed, while file/privilege/sudo gates failed.
+It diagnoses the shellspawn UID-before-GID regression, preserves the failed
+results and links the recovered group, fork and storage checkpoints. The
+current cohort composes the independent shellspawn repair, result-runner
+repair, guest group matrix, early RPC body validation, and relative-directory
+descriptor validation. These changes do not qualify ownership or real sudo
+execution until the matching guest run establishes their results.
 
 The [2026-12-01 matched runtime run](INTEGRATION-2026-12-01.md) completed the full
 CLI build/install and unchanged sudo build. The latest baseline passed all 105

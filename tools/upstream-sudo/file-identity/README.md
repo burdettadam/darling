@@ -18,6 +18,23 @@ The symlink assertions cover link type and traversal. They do not guess the
 ownership treatment of symlinks from an older manual: that requires a separately
 verified current Darwin contract before metadata activation.
 
+## Directory descriptor contracts
+
+The same fixture also calls public `openat` and `fstatat` directly. Relative
+paths must reject both a negative descriptor and a closed positive descriptor
+with `EBADF`. A regular file or pipe used as the directory must produce
+`ENOTDIR`; `..` cannot turn a regular-file descriptor into a directory. Absolute
+paths ignore a negative or regular-file directory argument and must still name
+the independently inspected fixture directory.
+
+These checks exercise guest errno conversion and the runtime path resolver
+without changing credentials or touching objects outside the existing private
+fixture. The original 74 object/ownership checks remain unchanged. A complete
+successful run now has 98 checks; an unexpected successful open adds its own
+descriptor-close check while retaining the original error assertion. Lower-level
+Linux `O_PATH` cases, descriptor-close/reuse races and atomic object authorization
+are outside this public guest test's coverage.
+
 ## Build and run
 
 Use the matched runtime's existing cross compiler and signer, as described in
@@ -64,6 +81,14 @@ one native UID may return `EINVAL` for an unmapped chown target. That is not a
 reason to change the guest's required `EPERM` assertions or to count the native
 run as successful. Real guest execution remains required.
 
+On December 1, 2026, strict source-SDK compilation produced an x86_64 Mach-O
+object for the expanded fixture; it was not linked, signed or executed as a
+guest. Linux-native runs with ASan/UBSan retained the baseline's two unmapped-UID
+`EINVAL` failures: the original had 74 checks/2 failures, and the expanded
+fixture had 98 checks/2 failures. Both exited 1. The 24 added descriptor checks
+passed in that native fixture run only. LeakSanitizer was disabled in this
+executor. These results validate fixture construction, not the Darling repair.
+
 This case does not yet cover identity changes between observers, both Darwin
 stat ABIs, `getattrlist`, root-authorized `chown`, copy-up, remount/restart,
 symlink ownership, ACLs or concurrent filesystem operations. The existing
@@ -80,4 +105,9 @@ The independently written test follows Apple's public manuals for
 [open](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html)
 and the corresponding
 [POSIX `chown`/`fchownat` contract](https://pubs.opengroup.org/onlinepubs/9799919799/functions/chown.html).
+The directory-descriptor cases also use the public
+[`openat` manual](https://github.com/burdettadam/darling-xnu/blob/19acbaf3afb44a7e4e90723f2648e7de393e6338/bsd/man/man2/open.2)
+and
+[`fstatat` manual](https://github.com/burdettadam/darling-xnu/blob/19acbaf3afb44a7e4e90723f2648e7de393e6338/bsd/man/man2/stat.2)
+retained in the pinned source checkout.
 No external implementation, fixture or restricted Apple material was used.
