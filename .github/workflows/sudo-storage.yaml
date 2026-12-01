@@ -1,0 +1,88 @@
+name: Sudo storage backend experiment
+
+on:
+  push:
+    branches: [feature/sudo-storage-experiment]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sudo-storage-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storage:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/feature/sudo-storage-experiment'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare and identify the distribution backend
+        run: |
+          set -euo pipefail
+          missing=false
+          for program in cc cmake fuse-overlayfs setpriv unshare findmnt; do
+            command -v "$program" || missing=true
+          done
+          if "$missing"; then
+            sudo -n apt-get update
+            sudo -n apt-get install -y --no-install-recommends --no-upgrade \
+              build-essential cmake fuse-overlayfs fuse3 util-linux
+          fi
+          backend=$(readlink -f "$(command -v fuse-overlayfs)")
+          dpkg-query -S "$backend"
+          dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' fuse-overlayfs
+          apt-cache policy fuse-overlayfs
+          sha256sum "$backend"
+          "$backend" --version
+          uname -r
+          id
+          ls -l /dev/fuse
+          printf 'Distribution binary above is the tested input; inspected source 9afb0e4 is not its source pin.\n'
+
+      - name: Build the independent storage fixture
+        id: build
+        run: |
+          set -euo pipefail
+          cmake -S tools/upstream-sudo/storage-experiment -B "$RUNNER_TEMP/sudo-storage-build"
+          cmake --build "$RUNNER_TEMP/sudo-storage-build" --parallel 2
+
+      - name: Run native control and both independent mount configurations
+        id: tests
+        if: success() && steps.build.outcome == 'success'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sudo-storage-build"
+          ctest --verbose --output-on-failure --parallel 1
+
+      - name: Record the scope and actual outcomes
+        if: always()
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '## Storage experiment: replacement NOT QUALIFIED\n\n'
+            printf 'Source: `%s`. Build: `%s`. Tests: `%s`.\n\n' "$GITHUB_SHA" "$BUILD_OUTCOME" "$TEST_OUTCOME"
+            printf 'Native control and two fresh fuse-overlayfs lanes are independent CTests. '
+            printf 'Default options and xattr_permissions=2 are tested separately. '
+            printf 'A failed assertion, unavailable option, timeout or cleanup failure remains a failure.\n\n'
+            printf 'The run records the installed distribution package and source versions plus executable hash. '
+            printf 'It does not test the inspected 9afb0e4 source tree, select a production metadata format, '
+            printf 'change Darling credentials, or provide a guest authorization broker. '
+            printf 'No caches or artifacts are uploaded.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          log="$RUNNER_TEMP/sudo-storage-build/Testing/Temporary/LastTestsFailed.log"
+          if [[ -f "$log" ]]; then
+            cat "$log"
+          fi
