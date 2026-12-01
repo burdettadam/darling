@@ -196,7 +196,7 @@ static void transient_case(int root, uid_t uid, gid_t gid)
     if (EXPECT(fstat(held, &current) == 0)) {
         show_stat("held-after-last-unlink", &current);
         EXPECT(same_object(&original, &current));
-        EXPECT(current.st_nlink == 0);
+        metadata(&current, uid, gid, 0640, 0);
     }
     data_at_fd(held, changed);
     create_file(root, "transient", replacement);

@@ -7,6 +7,9 @@ guest authorization, modify Darling, or choose a production storage format. A
 successful result would still leave the credential broker and trusted image
 installation unresolved. A failing result remains a failing CTest.
 
+[First mounted observations](OBSERVATIONS.md) record the exact distribution
+binary, original fixture source, failures and preserved native access boundary.
+
 ## Three independent lanes
 
 | CTest | Storage | Purpose |
