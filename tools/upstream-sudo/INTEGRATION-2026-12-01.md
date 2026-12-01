@@ -5,8 +5,8 @@ failures. Replacement is not qualified.** No upstream PR or issue was opened.
 
 ## Source and execution
 
-The [full public-fork run][run] used Darling root
-[`41436185eced37b0de1ddc1adf2fc392db05d9c2`][root], `COMPONENTS=cli`, x86_64,
+The [latest full public-fork run][run] used Darling root
+[`52c3a1947b6703e95482af48ba59d087d1832862`][root], `COMPONENTS=cli`, x86_64,
 and a normal complete source build and install on a standard Ubuntu 26.04
 runner. The run retained the recursive gitlink receipt, installed-image hashes,
 and the verified sudo input manifest in its log.
@@ -29,16 +29,24 @@ source SDK, installed runtime, linker and signer, with PAM enabled.
 | Gate | Observed result |
 |---|---|
 | Full CLI build and normal install | Passed. The earlier `hdiutil`/DiskArbitration link failure is resolved. |
-| Existing host CTests | 103 of 105 passed. `debian_packaging` and `rpm_packaging` failed. |
+| Existing host CTests | All 105 passed, including the repaired Debian and RPM packaging checks. |
 | Upstream sudo recipe | All 7 CTests passed, including the actual unchanged-source build, staging and signing. |
+| Ordinary file-object lifecycle | All 74 checks executed; 5 failed. The failures remain required assertions. |
 | Fresh-prefix ordinary-user contracts | All 4 cases executed and failed their required assertions; counts below. |
 | Separate fresh-prefix sudo diagnostics | Executed after the first runtime shut down. Ordinary sudo and bootstrap diagnostics expose ownership/access failures. |
 | Shutdown and survivor checks | Completed successfully for both prefixes. |
 | Successful authentication and command execution | Not reached. Policy access fails first. |
 
-The build workflow step is red because it also requires all host CTests. That
-aggregate failure must not be described as a compiler or linker failure.
-The recipe and guest stages retain their independent results.
+The build workflow step passed. The workflow is red because the file, privilege
+and sudo diagnostics failed. The recipe and guest stages retain their
+independent results.
+
+The [preceding full run][previous-run] at root `41436185` completed the build and
+all 7 sudo recipe tests but passed only 103/105 host CTests. The separate
+[packaging repair][packaging] corrects the component-list expectations and
+removes both host-test failures in this run. The baseline credential components
+are unchanged, so the repeated guest failures below are not regressions from
+the experimental server/XNU branches.
 
 | Guest fixture | Checks | Failed assertions |
 |---|---:|---:|
@@ -52,6 +60,26 @@ with effective IDs, missing executable set-ID transitions, incorrect taint,
 unstable reported file ownership and denied guest-root access to the guest
 private file. These counts include consequences of earlier failed transitions;
 they are not counts of independent bugs. None is treated as an expected pass.
+
+## File-object lifecycle evidence
+
+The new ordinary-user fixture reported `FILE_IDENTITY_RESULT checks=74
+failures=5`. It exposed these actual return-value errors:
+
+| Operation | Observed | Required |
+|---|---|---|
+| Give an owned file to another UID through its descriptor | Success | `EPERM` |
+| Give the same object to another UID through a hard-link pathname | Success | `EPERM` |
+| `fchown` with an invalid descriptor and unchanged UID/GID sentinels | Success | `EBADF` |
+| `chown` of a missing pathname with unchanged UID/GID sentinels | Success | `ENOENT` |
+| Relative ownership change with an invalid directory descriptor | Success | `EBADF` |
+
+The remaining checks passed, including path/descriptor agreement, hard links,
+rename, chmod, removal of all names while a descriptor remains open, and name
+reuse while that old object is still live. The success results from the rejected
+ownership-change cases did not actually change the reported metadata. This
+evidence does not qualify persistent guest ownership or a new storage backend;
+it identifies incorrect behavior in the current ownership-operation stubs.
 
 ## Concrete sudo failures
 
@@ -74,12 +102,28 @@ failures. `seteuid(1)` changed the real UID and apparent file owner;
 incorrect real UID and apparent owner. The initial bootstrap does not count as
 normal set-ID execution or successful authentication.
 
+## Sudo credential configuration
+
+The actual generated `config.h` has `HAVE_SETRESUID` undefined and defines both
+`HAVE_SETREUID` and `HAVE_SETEUID` as 1. This establishes the configured paired
+UID path in the pinned sudo source, rather than assuming it from conditional
+source text. The receipt also records that the queried `HAVE_SETRESGID`,
+`HAVE_SETREGID`, `HAVE_SETEGID` and `HAVE_SETGROUPS` names are not present in this
+configuration header. Their absence is not proof that the corresponding group
+APIs are unavailable or unused; the source's actual group calls must be checked
+separately. The selected `HAVE_SETREUID` branch in the pinned
+[`plugins/sudoers/set_perms.c`][sudo-perms] calls `setregid` for paired group
+changes and `sudo_setgroups` for supplementary groups. Both are therefore
+relevant implementation dependencies despite those absent macro names.
+
 ## Next comparison
 
-The next integration revision adds the ordinary file-object lifecycle CTest
-and prints the generated sudo credential feature macros. This run did not
-retain those macros, so the exact selected `setresuid`/`setreuid`/`seteuid`
-fallback must not be inferred solely from sudo's source conditionals.
+The next experimental cohort selects the server-backed credential and taint
+changes with matching XNU clients, closes the unchecked legacy setter, and
+declines the shared-memory Mach queue in favor of the existing RPC path. It
+also adds four ordinary Mach IPC CTests. Those components and tests are not
+part of the baseline results above. Their full build and guest behavior must be
+recorded independently before claiming any improvement.
 
 Keep the packaging correction separate from the credential/API branches. The
 full [replacement gate](SERIES.md#replacement-acceptance-gate) still requires
@@ -88,5 +132,8 @@ real positive and negative PAM tests, policy enforcement, sessions, signals,
 PTY behavior and fresh/existing-prefix packaging validation on one matched
 source/runtime cohort.
 
-[run]: https://github.com/burdettadam/darling/actions/runs/46712398156/job/142875146699
-[root]: https://github.com/burdettadam/darling/commit/41436185eced37b0de1ddc1adf2fc392db05d9c2
+[run]: https://github.com/burdettadam/darling/actions/runs/46724368988/job/142918128134
+[root]: https://github.com/burdettadam/darling/commit/52c3a1947b6703e95482af48ba59d087d1832862
+[previous-run]: https://github.com/burdettadam/darling/actions/runs/46712398156/job/142875146699
+[packaging]: https://github.com/burdettadam/darling/commit/f65aa3882c974f91f4bf14339633bd8b68ce5e5d
+[sudo-perms]: https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/plugins/sudoers/set_perms.c#L849-L1165

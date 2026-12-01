@@ -22,7 +22,7 @@ plan, not a limit on the number of fixes the experiment may uncover.
 | Reusable sudo build | `darling:build/upstream-sudo` | Build and sign unchanged sudo against a recorded, matching SDK/runtime; select the existing matching LibreSSL libraries. |
 | Server credential state | `darlingserver:feature/guest-credential-state` | Add six-ID storage and coherent snapshots while preserving the legacy protocol during preparation. |
 | Typed credential operations | `darlingserver:feature/guest-credential-operations` | Single-ID permission checks and transitions, serialized with task replacement. Paired operations remain unsupported pending reviewed evidence. |
-| Credential client | `darling-xnu:feature/server-backed-credentials` | Distinct real/effective getters, four typed setters, no client credential cache. Requires the matching server; not active in integration yet. |
+| Credential client | `darling-xnu:feature/server-backed-credentials` | Distinct real/effective getters, four typed setters, no client credential cache. Selected only with its matching server for experimental qualification. |
 | Native Darwin evidence | `darling:test/darwin-credential-contracts` | Independently observe public paired-ID calls on disposable macOS runners; saved-ID observations require review before adoption. |
 | Credential activation | Coordinated server/XNU/Libc branches | Token readers, fork-time inheritance, exec, groups, taint and the legacy thread-identity interface remain gates. Activate as one tested cohort. |
 | Ownership and access contracts | `darling:experiment/guest-file-metadata` | Reproduce the guest ownership, private-file access, set-ID exec and native-host boundary independently of sudo. |
@@ -53,13 +53,49 @@ tested. Branch names alone must never select a moving dependency during a run.
 - Inactive fork snapshot/reservation foundation: [075b701d](https://github.com/burdettadam/darlingserver/commit/075b701d611e4e157057a7106f69998a4d69d68f), branch `feature/fork-credential-reservations`.
 
 GitHub access to the component forks is confirmed and the checkpoints above are
-published. The integration runtime still uses the committed baseline
-server/XNU/Libc revisions and the PTY header fix. The credential components are
-not active in it. Do not claim that a baseline integration run tests an unapplied
-component patch. The integration runner now also stages the ordinary file
-object test, records its independent result, and retains sudo's generated
-credential feature macros so the selected fallback can be established from
-configuration rather than assumed from source conditionals.
+published. The completed baseline runs used the original server/XNU/Libc and
+the PTY header fix. They did not test the new credential components. This
+branch now selects a matching server/XNU cohort for an experimental full build
+and guest run; selection is not qualification. The component fork URLs are
+explicit so checkout cannot resolve their fork-only commits against upstream.
+
+| Selected component | Exact revision |
+|---|---|
+| darlingserver | `ee0159316c3485c9125434e0ebe620c3c44398dc` |
+| XNU | `f2d607ed426c6343187f21f05b7f2943ec5dcf4b` |
+| Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
+| libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
+
+The cohort also includes these independently reviewable checkpoints:
+
+| Component change | Published checkpoint | Boundary |
+|---|---|---|
+| Legacy UID/GID RPC closure | [90f69d27](https://github.com/burdettadam/darlingserver/commit/90f69d2777328810e8d45486a6c3221a90503426) | Reject unchecked legacy writes; keep an error-aware effective-ID query. |
+| Ordinary Mach transport | [c62b7fb7](https://github.com/burdettadam/darlingserver/commit/c62b7fb794fc5c26887fc7ec5e25cff506b8f699) | Decline shared-queue attachment globally and reuse the existing RPC path. |
+| Stored credential taint | [e1d6824a](https://github.com/burdettadam/darlingserver/commit/e1d6824a96a893ac27bf62a8e172afa789366a66) | Retain taint through identity restoration; exec behavior remains incomplete. |
+| Fork snapshot taint | [8d2c2172](https://github.com/burdettadam/darlingserver/commit/8d2c217273a9372e92e4e77897392bf42776abbb) | Capture taint with IDs/tokens/groups in the inactive reservation foundation. |
+| Taint RPC | [08d1da9b](https://github.com/burdettadam/darlingserver/commit/08d1da9be75228fb2bd21db89406633440cbe3ab) | Read the current task's stored taint through the credential boundary. |
+| Security-token task info | [fb451224](https://github.com/burdettadam/darlingserver/commit/fb4512245a6860d02f30e258d299c7665654c80b) | Implement the public flavor with the coherent token reader. |
+| Identity authorization readers | [0d143193](https://github.com/burdettadam/darlingserver/commit/0d1431933d1344b5318c2c49e308a9f890b400b0) | Release native locks before a credential wait and propagate unavailable identities. |
+| Complete process-memory transfers | [2a7964ac](https://github.com/burdettadam/darlingserver/commit/2a7964accae6aa0f5313def463c1f79ba9bc3325) | Reject short copies instead of accepting partially read objects or written replies. |
+| Unsupported thread identity | [ab20d1ad](https://github.com/burdettadam/darling-xnu/commit/ab20d1ad3435131caf9fbed11f4e4eb9105dd096) | Return the public unsupported error rather than altering process identity. |
+| Server-backed `issetugid` | [f2d607ed](https://github.com/burdettadam/darling-xnu/commit/f2d607ed426c6343187f21f05b7f2943ec5dcf4b) | Query current stored taint without a client cache. |
+| Ordinary IPC guest tests | [d6cca508](https://github.com/burdettadam/darling/commit/d6cca508bf88b3c3b82bddec35495fdddcda466b) | Four failure-preserving CTests before the independent file and privilege suites. |
+
+The recursive gitlink receipt in each run records the exact composed server,
+XNU and remaining component commits. No dependency is selected by a moving
+branch name. Supplementary-group enforcement, pre-fork activation, paired-ID
+operations, set-ID/clean-exec transitions, filesystem authority and real PAM
+remain open work. Separate task identity reads also do not yet make a
+cross-process authorization/grant atomic across exec. The old shim's bootstrap
+diagnostics can now fail when they request an unchecked identity change; such a
+failure is retained, never used to justify reopening the legacy setter.
+
+The integration runner stages the ordinary file-object test, records its
+independent result, and retains sudo's generated credential feature macros.
+The real memory-transfer regression cannot run in the restricted local executor
+because even self-directed `process_vm_readv`/`process_vm_writev` returns
+`EPERM`; it remains a required host CTest on the standard hosted runner.
 
 The [ordinary Mach IPC project](ordinary-ipc/README.md) adds four short CTests
 before the file and privilege suites, with a separate failure status. It reuses
@@ -111,11 +147,12 @@ host CTests pass.
 ## Current evidence and newly identified dependencies
 
 The [2026-12-01 matched runtime run](INTEGRATION-2026-12-01.md) completed the full
-CLI build/install and unchanged sudo build. It passed 103/105 existing host
-CTests and all 7 sudo recipe CTests, then recorded the expected baseline guest
-credential, set-ID, taint, ownership and access failures. Both fresh prefixes
-shut down without survivors. The report distinguishes actual build success,
-packaging test failures and the still-unqualified guest behavior.
+CLI build/install and unchanged sudo build. The latest baseline passed all 105
+existing host CTests after the separate packaging repair and all 7 sudo recipe
+CTests. The new ordinary file suite ran 74 checks with 5 failures; the four
+privilege fixtures repeated their 14/22/24/28 failed assertions. Both fresh
+prefixes shut down without survivors. The report distinguishes passing build
+gates and the still-unqualified guest behavior from the as-yet untested cohort.
 
 The [earlier experiment](FINDINGS.md) built upstream sudo v1.9.17p2, commit
 `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, against the pinned older Darling runtime.
