@@ -88,6 +88,32 @@ to reach shellspawn. Its 168-check ownership matrix never ran. The production
 substitution was withdrawn in [XNU commit 378f4a3](https://github.com/burdettadam/darling-xnu/commit/378f4a3c5da1476fe347eafc68a52e65725b1317); the pinned failed candidate and its regression
 are retained for reproducible investigation.
 
+The [final diagnostic run](https://github.com/burdettadam/darling/actions/runs/46615492111/job/142531372675)
+confirmed the cause with identical logging-only instrumentation in both phases:
+
+| Check | Baseline | Native-owner candidate |
+|---|---|---|
+| Full core build and normal installation | Passed | Passed |
+| Installed kernel and dyld match build outputs | Passed | Passed |
+| Registered CTests | 89/89 passed | 89/89 passed |
+| Fresh guest startup | Passed | Failed |
+| Ownership matrix | 168 checks; 60 expected stat-field mismatches | Not reached |
+| Shutdown and surviving-process check | Passed | Passed |
+
+In both phases the installed lower LaunchDaemons directories were owned by
+`0:0`, while their writable prefix upper directories were owned by `1001:1001`,
+all with mode `0755`. Only the candidate triggered launchctl's existing guard:
+
+```text
+ownership rejection: path=/System/Library/LaunchDaemons owner=1001:1001 mode=040755 caller_uid=0 caller_euid=0
+```
+
+The same rejection occurred for `/Library/LaunchDaemons`,
+`/Library/LaunchAgents`, and `/System/Library/LaunchAgents`. The baseline had no
+ownership rejection. The candidate prevented those directories from being
+loaded, so shellspawn never started. This confirms that stable guest filesystem
+ownership is a prerequisite; passing native IDs through is insufficient.
+
 The first [guest run](https://github.com/burdettadam/darling/actions/runs/46605281404)
 reproduced six failures in 48 credential/metadata assertions. Effective-only ID
 changes also changed real IDs, and `stat` reported the caller's IDs as the file
