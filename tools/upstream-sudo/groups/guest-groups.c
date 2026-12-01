@@ -147,6 +147,7 @@ int main(int argc, char **argv)
     }
 
     count = getgroups(NGROUPS_MAX, initial);
+    printf("Initial supplementary-group count=%d maximum=%d\n", count, NGROUPS_MAX);
     check(count >= 0 && count <= NGROUPS_MAX, "initial group list fits the documented maximum");
     if (count < 0 || count > NGROUPS_MAX) goto done;
     check(getgroups(0, NULL) == count, "zero capacity returns only the group count");
