@@ -1,0 +1,235 @@
+From 5eb8de0982c62643e2b694f53ad192a3ddbfcdae Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 1 Dec 2026 09:16:08 -0700
+Subject: [PATCH 2/2] process: retain the parent task during inheritance [skip
+ ci]
+
+---
+ src/process.cpp                               | 25 +++++-
+ tests/host/process_fork_architecture_test.cpp | 88 ++++++++++++++++++-
+ tests/task-credentials.md                     | 19 ++++
+ 3 files changed, 126 insertions(+), 6 deletions(-)
+
+diff --git a/src/process.cpp b/src/process.cpp
+index e46dde3ac3797973a48c0696016f8b8e78e5a3d6..31b2c637743f6f1d9801c268d9c90577a09fdba5 100644
+--- a/src/process.cpp
++++ b/src/process.cpp
+@@ -97,8 +97,26 @@ DarlingServer::Process::Process(ID id, NSID nsid, Architecture architecture, int
+ 		}
+ 	}
+ 
++	// Construction runs on the native server loop. The final task reference can
++	// require IPC teardown, so release it in a kernel microthread and keep its
++	// Process context alive until that release has completed.
++	auto releaseParentTask = [parentProcess](dtape_task_t* task) {
++		Thread::kernelAsync([task, parentProcess] { dtape_task_release(task); });
++	};
++	std::unique_ptr<dtape_task_t, decltype(releaseParentTask)> parentTask(nullptr, releaseParentTask);
++
+ 	if (parentProcess) {
+ 		std::shared_lock parentLock(parentProcess->_rwlock);
++		// notifyDead marks the process before scheduling its task's final release.
++		// A selected parent that has already died cannot supply a safe snapshot.
++		if (parentProcess->_dead || !parentProcess->_dtapeTask) {
++			throw std::system_error(ESRCH, std::generic_category(), "Parent exited before process registration");
++		}
++		// Exec replaces _dtapeTask under this lock. Retain one task for both
++		// inheritance calls below, without holding the Process lock while they
++		// acquire task locks. The guard also releases it if construction throws.
++		dtape_task_retain(parentProcess->_dtapeTask);
++		parentTask.reset(parentProcess->_dtapeTask);
+ 
+ 		// inherit vchroot from parent process
+ 		_vchrootDescriptor = parentProcess->_vchrootDescriptor;
+@@ -127,11 +145,12 @@ DarlingServer::Process::Process(ID id, NSID nsid, Architecture architecture, int
+ 	}
+ 
+ 	// NOTE: see thread.cpp for why it's okay to use `this` here
+-	_dtapeTask = dtape_task_create(parentProcess ? parentProcess->_dtapeTask : nullptr, _nspid, this, static_cast<dserver_rpc_architecture_t>(_architecture));
+-	if (parentProcess && forkChild) {
++	_dtapeTask = dtape_task_create(parentTask.get(), _nspid, this, static_cast<dserver_rpc_architecture_t>(_architecture));
++	if (parentTask && forkChild) {
+ 		// a fork child's dyld does not run again to report its image information (an exec reports it anew)
+-		dtape_task_inherit_dyld_info(_dtapeTask, parentProcess->_dtapeTask);
++		dtape_task_inherit_dyld_info(_dtapeTask, parentTask.get());
+ 	}
++	parentTask.reset();
+ 	_dtapeForkWaitSemaphore = dtape_semaphore_create(_dtapeTask, 0);
+ 
+ 	processLog.info() << "New process created with ID " << _pid << " and NSID " << _nspid;
+diff --git a/tests/host/process_fork_architecture_test.cpp b/tests/host/process_fork_architecture_test.cpp
+index 9d2853ebcc669757c25e966a3e1384bc14da1372..05868da9e3af074d11e94f7835e6605fd10c2ef1 100644
+--- a/tests/host/process_fork_architecture_test.cpp
++++ b/tests/host/process_fork_architecture_test.cpp
+@@ -2,11 +2,14 @@
+ // The Process constructor is the real one, cut out of src/process.cpp by tests/host/process-ctor-inc.sh
+ // into the file named by PROCESS_CTOR_INC; Process's other members, the registry and duct-tape are stand-ins.
+ // The parent is found the way the server finds it: through the PPid line of /proc/<pid>/status.
++#include <cerrno>
+ #include <cstdint>
+ #include <cstdio>
+ #include <fstream>
++#include <functional>
+ #include <map>
+ #include <memory>
++#include <mutex>
+ #include <optional>
+ #include <ostream>
+ #include <shared_mutex>
+@@ -18,16 +21,42 @@
+ 
+ typedef int dserver_rpc_architecture_t;
+ typedef struct { uint32_t darling_flags; } dserver_cs_state_t;
+-struct dtape_task_t { dserver_rpc_architecture_t architecture; };
++struct dtape_task_t {
++	dserver_rpc_architecture_t architecture;
++	unsigned int references = 1;
++	dtape_task_t* parent = nullptr;
++	dtape_task_t* dyld_parent = nullptr;
++};
+ struct dtape_semaphore_t {};
+ 
+ static std::vector<std::unique_ptr<dtape_task_t>> tasks;
+-static dtape_task_t* dtape_task_create(dtape_task_t*, int, void*, dserver_rpc_architecture_t architecture) {
++static std::function<void()> beforeTaskCreate;
++static std::vector<std::function<void()>> kernelWork;
++static void runKernelWork() {
++	while (!kernelWork.empty()) {
++		auto work = std::move(kernelWork.back());
++		kernelWork.pop_back();
++		work();
++	}
++}
++static void dtape_task_retain(dtape_task_t* task) { ++task->references; }
++static void dtape_task_release(dtape_task_t* task) { --task->references; }
++static dtape_task_t* dtape_task_create(dtape_task_t* parent, int, void*, dserver_rpc_architecture_t architecture) {
++	if (beforeTaskCreate) {
++		auto callback = std::move(beforeTaskCreate);
++		beforeTaskCreate = nullptr;
++		callback();
++	}
++	if (parent && !parent->references) throw std::runtime_error("inheriting from a retired task");
+ 	tasks.push_back(std::make_unique<dtape_task_t>(dtape_task_t{architecture}));
++	tasks.back()->parent = parent;
+ 	return tasks.back().get();
+ }
+ static dtape_semaphore_t* dtape_semaphore_create(dtape_task_t*, int) { return nullptr; }
+-static void dtape_task_inherit_dyld_info(dtape_task_t*, dtape_task_t*) {}
++static void dtape_task_inherit_dyld_info(dtape_task_t* task, dtape_task_t* parent) {
++	if (!parent->references) throw std::runtime_error("inheriting dyld info from a retired task");
++	task->dyld_parent = parent;
++}
+ 
+ struct NullBuf : std::streambuf { int overflow(int c) override { return c; } };
+ static NullBuf nullBuf;
+@@ -35,6 +64,10 @@ static std::ostream nullStream(&nullBuf);
+ static struct { std::ostream& info() const { return nullStream; } } processLog;
+ 
+ namespace DarlingServer {
++	struct Thread {
++		static void kernelAsync(std::function<void()> work) { kernelWork.push_back(std::move(work)); }
++	};
++
+ 	class FD {
+ 		int _fd;
+ 	public:
+@@ -60,6 +93,7 @@ namespace DarlingServer {
+ 		std::string _cachedVchrootPath;
+ 		std::shared_ptr<FD> _vchrootDescriptor;
+ 		dtape_task_t* _dtapeTask = nullptr;
++		bool _dead = false;
+ 		std::weak_ptr<Process> _parentProcess;
+ 		bool _forkParentGone = false;
+ 		dtape_semaphore_t* _dtapeForkWaitSemaphore = nullptr;
+@@ -130,6 +164,54 @@ int main(int, char**) {
+ 		CHECK(!unnamed._forkParentGone && unnamed._parentProcess.lock() == reaper, "a fork child that names no parent keeps the PPid lookup");
+ 	}
+ 
++	runKernelWork();
++	{
++		auto parent = registry.m[getppid()];
++		auto oldTask = parent->_dtapeTask;
++		beforeTaskCreate = [parent, oldTask] {
++			// Model an exec after the constructor's parent snapshot. Replacing the
++			// Process's reference must not retire the task while inheritance uses it.
++			std::unique_lock parentLock(parent->_rwlock);
++			parent->_dtapeTask = dtape_task_create(nullptr, 1, nullptr, static_cast<int>(Arch::x86_64));
++			dtape_task_release(oldTask);
++		};
++		Process overlappingExec(getpid(), 2, Arch::x86_64, -1, true);
++		CHECK(overlappingExec._dtapeTask->parent == oldTask && overlappingExec._dtapeTask->dyld_parent == oldTask,
++			"task and dyld inheritance use the same retained parent across a parent exec");
++		CHECK(oldTask->references == 1, "the inherited task stays live until kernel work releases it");
++		runKernelWork();
++		CHECK(oldTask->references == 0, "the inherited parent task is released in the queued kernel work");
++
++		auto currentTask = parent->_dtapeTask;
++		auto rejectsRetiredParent = [] {
++			try { Process retired(getpid(), 2, Arch::x86_64, -1, true); }
++			catch (const std::system_error& error) { return error.code().value() == ESRCH; }
++			return false;
++		};
++		// notifyDead marks the Process before releasing its task; _dispose clears
++		// the pointer after teardown. Neither state is safe to retain from.
++		parent->_dead = true;
++		CHECK(rejectsRetiredParent() && currentTask->references == 1 && kernelWork.empty(),
++			"an exited parent is rejected through the existing registration failure path");
++		parent->_dead = false;
++		parent->_dtapeTask = nullptr;
++		CHECK(rejectsRetiredParent() && kernelWork.empty(), "a parent without a task is rejected before inheritance");
++		parent->_dtapeTask = currentTask;
++
++		beforeTaskCreate = [] { throw std::runtime_error("task creation fixture failure"); };
++		bool failed = false;
++		try { Process failing(getpid(), 2, Arch::x86_64, -1, true); }
++		catch (const std::runtime_error&) { failed = true; }
++		CHECK(failed && currentTask->references == 2, "failed construction schedules its parent task release");
++		std::weak_ptr<Process> context = parent;
++		registry.m.erase(getppid());
++		parent.reset();
++		CHECK(!context.expired(), "queued task release keeps the parent Process context alive");
++		runKernelWork();
++		CHECK(currentTask->references == 1 && context.expired(),
++			"queued cleanup releases both the retained task and Process after a construction failure");
++	}
++
+ 	std::printf("%s (%d failures)\n", fails ? "FAILED" : "OK", fails);
+ 	return fails != 0;
+ }
+diff --git a/tests/task-credentials.md b/tests/task-credentials.md
+index 5e1725a8ad95cb8aed2c96dfc9c8af30caefc301..d5f967426d5efc161e5607afd3bc2bec68a37b17 100644
+--- a/tests/task-credentials.md
++++ b/tests/task-credentials.md
+@@ -24,6 +24,18 @@ until the RPC, client, lifecycle and privilege changes are tested together.
+ existing successful-exec branch in `Process::notifyCheckin()` calls it after
+ creating the replacement task. The checkout and failure paths do not call it.
+ 
++The process constructor retains its selected parent task while holding the
++parent Process lock. It uses that same retained task for credential/task and
++dyld inheritance. After dropping the Process lock, a scope guard schedules its
++release in a kernel microthread, including when construction throws, and keeps
++the parent Process context alive until cleanup completes. This protects the
++snapshot's storage if a parent exec replaces its current task or the parent
++exits after retention. A selected parent already marked dead or lacking a task
++is rejected with `ESRCH` through the existing registration failure path, before
++attempting to retain it. That path currently drops the check-in; it does not
++send the child a new error reply. This does not choose the credential state at
++the instant of the guest's fork; a fork-time reservation is still needed.
++
+ ## Tests
+ 
+ The CTest name is `darlingserver_task_credentials`:
+@@ -47,6 +59,13 @@ Concurrent reader/writer loops exercise complete UID/GID updates and parent
+ snapshot copying. The notification stub reacquires the task lock to catch a
+ notification sent while its caller still holds that lock.
+ 
++The existing `darlingserver_process_fork_architecture` test also runs the real
++process constructor with an injected parent-task replacement at the inheritance
++boundary. It checks that both inheritance operations use a live, retained task,
++that dead or taskless parents are rejected, and that normal completion and
++exceptions queue cleanup that retains the Process context and releases the
++extra reference.
++
+ The pending token contract is retained separately in
+ `task_credential_tokens_test.c`. It is an opt-in diagnostic at this stage:
+ 
