@@ -192,8 +192,16 @@ static int execute_sudo_request(const char *program_name,
 	if (!request->list_mode && apply_env_assignments(request->env_assignments))
 		return EXIT_FAILURE;
 
-	setuid(request->target_uid);
-	setgid(request->target_gid);
+	if (setuid(request->target_uid) != 0)
+	{
+		perror("Setting sudo user ID failed");
+		return EXIT_FAILURE;
+	}
+	if (setgid(request->target_gid) != 0)
+	{
+		perror("Setting sudo group ID failed");
+		return EXIT_FAILURE;
+	}
 
 	if (request->list_mode)
 		return print_command_listing(program_name, request->command_argv, lookup_path);

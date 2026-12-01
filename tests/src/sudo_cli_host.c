@@ -15,9 +15,11 @@
  along with Darling. If not, see <http://www.gnu.org/licenses/>.
 */
 
-/* Linux host adapter for sudo-cli.sh, run by the sudo_cli CTest test.
- * Identity calls are inert. execvpe supplies host command lookup and execution;
- * this does not test Darling's guest identity semantics or its libc execvP.
+/* Linux host adapter for sudo-cli.sh and sudo-identity.sh.
+ * Identity calls are inert unless DARLING_SUDO_TEST_FAIL_SETUID or
+ * DARLING_SUDO_TEST_FAIL_SETGID is present; the selected call fails with EPERM.
+ * execvpe supplies host command lookup and execution. This does not test
+ * Darling's guest identity semantics or its libc execvP.
  * Run standalone from the source root: sh tests/sudo-host.sh . cli
  */
 #define _GNU_SOURCE
@@ -30,12 +32,22 @@
 static int host_setuid(uid_t uid)
 {
 	(void)uid;
+	if (getenv("DARLING_SUDO_TEST_FAIL_SETUID"))
+	{
+		errno = EPERM;
+		return -1;
+	}
 	return 0;
 }
 
 static int host_setgid(gid_t gid)
 {
 	(void)gid;
+	if (getenv("DARLING_SUDO_TEST_FAIL_SETGID"))
+	{
+		errno = EPERM;
+		return -1;
+	}
 	return 0;
 }
 
