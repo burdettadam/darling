@@ -36,7 +36,9 @@ jobs:
     # actions/checkout fetches submodules one at a time, which is slow with the
     # number of submodules this repo has. Fetch them ourselves in parallel.
     - name: Checkout submodules
-      run: git submodule update --init --recursive --depth 1 --jobs 8
+      run: |
+        python3 tools/configure-submodule-remotes.py
+        git submodule update --init --recursive --depth 1 --jobs 8
 
     - name: Install dependencies
       run: |
@@ -118,7 +120,9 @@ jobs:
     # actions/checkout fetches submodules one at a time, which is slow with the
     # number of submodules this repo has. Fetch them ourselves in parallel.
     - name: Checkout submodules
-      run: git submodule update --init --recursive --depth 1 --jobs 8
+      run: |
+        python3 tools/configure-submodule-remotes.py
+        git submodule update --init --recursive --depth 1 --jobs 8
 
     - name: Install dependencies
       run: |
@@ -148,7 +152,9 @@ jobs:
 
     - name: Checkout submodules
       working-directory: source/darling
-      run: git submodule update --init --recursive --depth 1 --jobs 8
+      run: |
+        python3 tools/configure-submodule-remotes.py
+        git submodule update --init --recursive --depth 1 --jobs 8
 
     - name: Compress source
       run: |
