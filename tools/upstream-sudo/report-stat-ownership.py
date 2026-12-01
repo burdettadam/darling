@@ -23,7 +23,7 @@ for line in (work / "results" / f"{phase}-status.tsv").read_text().splitlines():
     matches = re.findall(r"^File ownership: (\d+) checks, (\d+) failures$", log, re.M)
     assert len(matches) == 1, f"Missing/ambiguous guest completion: {name}"
     checks, failures = map(int, matches[0])
-    assert checks == 13, f"An API call did not complete successfully: {name}"
+    assert checks == 14, f"An API call did not complete successfully: {name}"
     assert "FAIL: getattrlist" not in log, f"Existing getattrlist contract failed: {name}"
     assert int(guest) == bool(failures), f"Exit and assertion count disagree: {name}"
     assert int(launcher) in {0, int(guest)}, f"Launcher failed: {name}"
@@ -72,7 +72,7 @@ else:
                    if after[name] != before[name] and after[name] != "passed"}
     assert not regressions, f"New CTest failures/skips: {regressions}"
     existing = {name: status for name, status in after.items() if status != "passed"}
-    table += ["", "All 156 ownership checks passed. No additional CTest failures or skips.",
+    table += ["", "All 168 ownership checks passed. No additional CTest failures or skips.",
               f"Compared {len(after)} registered CTests; remaining baseline nonpasses: {existing}.",
               "This changes reported file metadata only. It does not establish privileged file access or setuid execution."]
 

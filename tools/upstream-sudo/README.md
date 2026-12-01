@@ -47,7 +47,8 @@ reproduces the compile failure with the baseline header and links successfully
 after applying the patch. The complete sudo build, staged install and signing
 also succeeded locally after this change. This patch is carried here for the
 experiment; a component PR should contain the small header fix and its focused
-regression coverage rather than this entire experiment.
+regression coverage rather than this entire experiment. The one-line component
+change is published as [libutil commit 1f2161f](https://github.com/burdettadam/darling-libutil/commit/1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955).
 
 ## Runtime qualification
 
@@ -88,7 +89,7 @@ filesystem access.
 
 `qualify-stat-ownership.sh` isolates the metadata defect. It performs a complete
 CMake `COMPONENTS=core` build and normal installation before and after applying
-only the conversion change from [XNU candidate 8a4314a](https://github.com/burdettadam/darling-xnu/commit/8a4314a58243fcf46c8680b15eda36b8e37a289c).
+only the conversion change from [XNU candidate 0bcc35a](https://github.com/burdettadam/darling-xnu/commit/0bcc35a4c73d270c88be2c044a35a9fb21f9a5e0).
 This rebuilds both `libsystem_kernel.dylib` and the static copy in `dyld`; installed
 images must match their build outputs. The original pinned CLI packages supply
 the unchanged guest shell and bootstrap sudo. The baseline and fixed core must
@@ -96,12 +97,24 @@ each start successfully in a fresh prefix and shut down completely.
 
 The canonical regression source is fetched from that component commit. It checks
 `stat`, `fstat`, `lstat` and `getattrlist`, using both stat ABIs, three caller
-identities and two files with different known owners. The baseline must reproduce
+identities and two files with different known owners. The attribute query requests
+`ATTR_CMN_RETURNED_ATTRS` and checks that both ownership fields are returned before
+comparing their values. The baseline must reproduce
 an ownership mismatch while the existing `getattrlist` behavior succeeds. The
-fixed phase must pass all 156 checks and introduce no additional CTest failures or
+fixed phase must pass all 168 checks and introduce no additional CTest failures or
 skips. A timeout, missing guest exit status or incomplete API coverage fails the
 experiment. This qualifies the small patch against the pinned runtime cohort,
 not the whole newer XNU revision.
+
+The [first full core run](https://github.com/burdettadam/darling/actions/runs/46609050934/job/142509233687)
+built and installed the baseline successfully, passed all 89 CTests, started the
+guest and reproduced caller-dependent ownership through all three stat APIs.
+It also showed that the initial probe used an unsupported legacy `getattrlist`
+request form. Darling implements these ownership attributes through the
+returned-mask request form documented in Apple's public
+[getattrlist manual](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/getattrlist.2).
+The corrected probe retains every ownership assertion and adds a support-mask
+assertion. The legacy query limitation remains separate from the stat fix.
 
 Darling's `getattrlist` already returns native file ownership. The stat conversion
 fix makes both stat layouts agree with that existing behavior, as required by
@@ -109,7 +122,13 @@ Apple's public [getattrlist manual](https://developer.apple.com/library/archive/
 It does not change credentials, file access enforcement, ownership setters or
 setuid execution. Those remain separate issues. Guest mode diagnostics use `%p`
 because `%Lp` masks off the set-ID bits and cannot establish whether they remain
-set.
+set. The [second clean sudo run](https://github.com/burdettadam/darling/actions/runs/46609050934/job/142509233319)
+reported full mode `104755` for the executable, confirming that its setuid bit
+remained set despite the incorrect ownership.
+
+[CREDENTIALS.md](CREDENTIALS.md) records the separate real/effective-ID defect,
+the server and library state involved, and the policy decisions needed for a
+coordinated fix. No credential implementation is changed by this experiment.
 
 ## Provenance
 

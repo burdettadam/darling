@@ -13,8 +13,8 @@ ulimit -c 0
 [[ $(. /etc/os-release; printf '%s:%s' "$ID" "$VERSION_ID") == ubuntu:26.04 ]]
 baseline=bfd3cae463fd45a4cfd1b164d438e68b73e35ab6
 baseline_xnu=bca1777f5070e5c477780861cda2346511f03043
-candidate=8a4314a58243fcf46c8680b15eda36b8e37a289c
-candidate_parent=721dad4c7d1d5f7b95ad7a74d7b7148deb97ea73
+candidate=0bcc35a4c73d270c88be2c044a35a9fb21f9a5e0
+candidate_base=721dad4c7d1d5f7b95ad7a74d7b7148deb97ea73
 [[ $(git -C "$DARLING_SRC" rev-parse HEAD) == "$baseline" ]]
 [[ $(git -C "$DARLING_SRC" remote get-url origin) == https://github.com/darlinghq/darling.git ]]
 DARLING_ROOT=${DARLING_ROOT:-/usr/libexec/darling}
@@ -116,14 +116,14 @@ run_logged submodule-lfs git -C "$DARLING_SRC" submodule foreach --recursive 'gi
 [[ $(git -C "$xnu" rev-parse HEAD) == "$baseline_xnu" ]]
 git -C "$xnu" diff --exit-code
 git -C "$xnu" diff --cached --exit-code
-run_logged candidate-fetch git -C "$xnu" fetch --no-tags --depth=2 \
+run_logged candidate-fetch git -C "$xnu" fetch --no-tags --depth=3 \
     https://github.com/burdettadam/darling-xnu.git "$candidate"
-[[ $(git -C "$xnu" rev-parse "$candidate^") == "$candidate_parent" ]]
-[[ $(git -C "$xnu" diff --name-only "$candidate_parent" "$candidate") == \
+git -C "$xnu" merge-base --is-ancestor "$candidate_base" "$candidate"
+[[ $(git -C "$xnu" diff --name-only "$candidate_base" "$candidate") == \
     "$(printf '%s\n%s' "$conversion" "$test_source")" ]]
 # Retain the runtime's original source cohort. Only the reviewed conversion
 # change is applied; no newer server protocol or unrelated XNU change enters.
-git -C "$xnu" diff "$candidate_parent" "$candidate" -- "$conversion" >"$work/stat-ownership.patch"
+git -C "$xnu" diff "$candidate_base" "$candidate" -- "$conversion" >"$work/stat-ownership.patch"
 git -C "$xnu" show "$candidate:$test_source" >"$work/stat-ownership.c"
 git -C "$xnu" apply --check "$work/stat-ownership.patch"
 [[ $(git -C "$xnu" apply --numstat "$work/stat-ownership.patch" | cut -f3) == "$conversion" ]]
@@ -134,11 +134,11 @@ free_bytes=$(df --output=avail -B1 "$work" | tail -n 1)
     exit 1
 }
 sha256sum "$work/stat-ownership.patch" "$work/stat-ownership.c" "$xnu/$conversion"
-printf 'Darling baseline %s; XNU baseline %s; reviewed XNU candidate %s (parent %s).\n' \
-    "$baseline" "$baseline_xnu" "$candidate" "$candidate_parent"
+printf 'Darling baseline %s; XNU baseline %s; reviewed XNU candidate %s (base %s).\n' \
+    "$baseline" "$baseline_xnu" "$candidate" "$candidate_base"
 if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
-    printf '## Source cohort\n\nDarling `%s`, XNU `%s`. Applied only the stat conversion diff from candidate `%s` (parent `%s`); its test is used unchanged. This qualifies that patch against the pinned runtime cohort, not the entire newer XNU revision.\n\n' \
-        "$baseline" "$baseline_xnu" "$candidate" "$candidate_parent" >>"$GITHUB_STEP_SUMMARY"
+    printf '## Source cohort\n\nDarling `%s`, XNU `%s`. Applied only the stat conversion diff from candidate `%s` (base `%s`); its test is used unchanged. This qualifies that patch against the pinned runtime cohort, not the entire newer XNU revision.\n\n' \
+        "$baseline" "$baseline_xnu" "$candidate" "$candidate_base" >>"$GITHUB_STEP_SUMMARY"
 fi
 
 # core contains the complete libSystem/dyld/native-runtime dependency closure.
