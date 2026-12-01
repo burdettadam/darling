@@ -63,6 +63,67 @@ static void unchanged(int fd, const struct stat *before)
             "a rejected ownership change leaves the object unchanged");
 }
 
+static void relative_descriptor_error(int directory, const char *path, int error,
+    const char *description)
+{
+    struct stat status;
+    int opened;
+
+    printf("Relative descriptor case: %s, path=%s\n", description, path);
+    errno = 0;
+    opened = openat(directory, path, O_RDONLY | O_CLOEXEC);
+    denied(opened, error, "openat reports the required directory-descriptor error");
+    if (opened >= 0)
+        check(close(opened) == 0, "an unexpectedly opened descriptor is closed");
+    errno = 0;
+    denied(fstatat(directory, path, &status, 0), error,
+        "fstatat reports the required directory-descriptor error");
+}
+
+static void absolute_descriptor_ignored(int directory, const char *path,
+    const struct stat *expected, const char *description)
+{
+    struct stat status;
+    int opened;
+
+    printf("Absolute descriptor case: %s\n", description);
+    check(fstatat(directory, path, &status, 0) == 0 && same_object(&status, expected),
+        "an absolute metadata query ignores the directory descriptor and finds the expected object");
+    opened = openat(directory, path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (check(opened >= 0, "an absolute open ignores the directory descriptor")) {
+        check(fstat(opened, &status) == 0 && same_object(&status, expected),
+            "the absolute open returns the expected object");
+        check(close(opened) == 0, "the absolute-path descriptor closes successfully");
+    }
+}
+
+static void descriptor_paths(int directory, int file, const char *absolute_path)
+{
+    struct stat expected;
+    int closed, pipes[2];
+
+    if (!check(fstat(directory, &expected) == 0,
+        "the fixture directory supplies an independent object reference"))
+        return;
+
+    relative_descriptor_error(-1, "file", EBADF, "negative descriptor");
+    absolute_descriptor_ignored(-1, absolute_path, &expected, "negative descriptor");
+    closed = dup(directory);
+    if (check(closed >= 0, "a live directory descriptor can be duplicated")) {
+        if (check(close(closed) == 0, "the duplicate is closed before the invalid-descriptor checks"))
+            relative_descriptor_error(closed, "file", EBADF, "closed positive descriptor");
+    }
+
+    relative_descriptor_error(file, "file", ENOTDIR, "regular-file descriptor");
+    relative_descriptor_error(file, "..", ENOTDIR, "regular-file parent traversal");
+    absolute_descriptor_ignored(file, absolute_path, &expected, "regular-file descriptor");
+    if (check(pipe(pipes) == 0, "a non-directory pipe descriptor is available")) {
+        relative_descriptor_error(pipes[0], "file", ENOTDIR, "pipe descriptor");
+        check(close(pipes[0]) == 0, "the pipe reader closes successfully");
+        check(close(pipes[1]) == 0, "the pipe writer closes successfully");
+    }
+}
+
 static void exercise(int directory, int fd)
 {
     struct stat original, current = {0}, link_status = {0};
@@ -192,14 +253,17 @@ int main(int argc, char **argv)
     }
     printf("Fixture directory (remove from the host after shutdown): %s\n", path);
     directory = open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-    free(path);
-    if (!check(directory >= 0, "the private fixture directory is open"))
+    if (!check(directory >= 0, "the private fixture directory is open")) {
+        free(path);
         return 1;
+    }
     fd = openat(directory, "file", O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
     if (check(fd >= 0, "the initial file is created exclusively")) {
+        descriptor_paths(directory, fd, path);
         exercise(directory, fd);
         check(close(fd) == 0, "the original object's final descriptor closes");
     }
+    free(path);
     check(close(directory) == 0, "the directory descriptor closes");
     printf("FILE_IDENTITY_RESULT checks=%u failures=%u\n", checks, failures);
     return failures ? 1 : 0;
