@@ -16,6 +16,7 @@ recipe="$DARLING_SRC/tools/upstream-sudo"
 contracts="$recipe/contracts"
 work="$SUDO_DARLING_EXPERIMENT/privilege-contracts"
 guest_dir=/opt/darling-privilege-contracts
+group_guest_dir=/opt/darling-group-contracts
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$guest_dir" ]]
 mkdir -p "$work/bin" "$work/logs" "$work/results" "$work/build/toolchain"
 export DPREFIX="$work/prefix"
@@ -164,6 +165,58 @@ ipc_status=0
 prepare_ipc >"$work/logs/ordinary-ipc-build.log" 2>&1 || ipc_status=$?
 cat "$work/logs/ordinary-ipc-build.log"
 printf '%s\n' "$ipc_status" >"$SUDO_DARLING_EXPERIMENT/results/ordinary-ipc.status"
+
+# Supplementary groups have an independent preparation/result path. A missing
+# root transition or a group fixture failure must not hide the other suites.
+# Capture native getgroups(), rather than id(1)'s combined primary/group list.
+host_groups=
+prepare_groups() {
+    local entry name mode
+    [[ ! -e "$DARLING_ROOT$group_guest_dir" && ! -L "$DARLING_ROOT$group_guest_dir" ]] || return 1
+    host_groups=$(python3 -c 'import os; print(",".join(map(str, os.getgroups())) or "none")') || return
+    printf 'Invoking native supplementary groups: %s\n' "$host_groups" || return
+    # The shared helper was already checked above as ordinary mode-0755 ELF.
+    # Its optional third argument checks the native supplementary list as well.
+    "$work/bin/native-credentials" "$host_uid" "$host_gid" "$host_groups" || return
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 \
+        -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS -Wall -Wextra -Werror \
+        "$recipe/groups/guest-groups.c" -Wl,-syslibroot,"$DARLING_ROOT" \
+        -o "$work/bin/guest-groups" || return
+    "$SIGNER" "$work/bin/guest-groups" || return
+    file "$work/bin/guest-groups" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$group_guest_dir" || return
+    for entry in normal:0755 setuid:4755 setgid:2755 setid:6755; do
+        name=${entry%%:*}
+        mode=${entry#*:}
+        sudo -n install -o 0 -g 0 -m "$mode" "$work/bin/guest-groups" "$DARLING_ROOT$group_guest_dir/$name" || return
+        cmp "$work/bin/guest-groups" "$DARLING_ROOT$group_guest_dir/$name" || return
+    done
+    python3 - "$DARLING_ROOT$group_guest_dir" <<'PY'
+from pathlib import Path
+import stat
+import sys
+for name, mode in [('normal', 0o755), ('setuid', 0o4755), ('setgid', 0o2755), ('setid', 0o6755)]:
+    path = Path(sys.argv[1]) / name
+    st = path.lstat()
+    if not stat.S_ISREG(st.st_mode) or (st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)) != (0, 0, mode):
+        raise SystemExit(f'Invalid guest group fixture: {path}')
+    if path.read_bytes()[:4] != b'\xcf\xfa\xed\xfe':
+        raise SystemExit(f'Group fixture is not x86_64 Mach-O: {path}')
+    print(f'Guest group fixture: {path} native={st.st_uid}:{st.st_gid}:{mode:o}')
+PY
+}
+group_status=0
+prepare_groups >"$work/logs/groups-build.log" 2>&1 || group_status=$?
+cat "$work/logs/groups-build.log"
+printf '%s\n' "$group_status" >"$SUDO_DARLING_EXPERIMENT/results/groups-build.status"
+if (( group_status == 0 )); then
+    printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/groups.status"
+else
+    printf '%s\n' "$group_status" >"$SUDO_DARLING_EXPERIMENT/results/groups.status"
+fi
+for phase in configure discovery ctest; do
+    printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/groups-$phase.status"
+done
 sha256sum "$work/bin/"* >"$work/results/probes.sha256"
 cat "$work/results/probes.sha256"
 
@@ -191,6 +244,34 @@ if (( ipc_status == 0 )); then
     cat "$work/logs/ordinary-ipc-configure.log"
 fi
 printf '%s\n' "$ipc_status" >"$SUDO_DARLING_EXPERIMENT/results/ordinary-ipc.status"
+
+if (( group_status == 0 )); then
+    group_configure_status=0
+    cmake -S "$recipe/groups" -B "$work/group-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_GROUP_PROBE_DIR="$group_guest_dir" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        -DNATIVE_CREDENTIAL_HELPER="/Volumes/SystemRoot$work/bin/native-credentials" \
+        -DHOST_UID="$host_uid" -DHOST_GID="$host_gid" -DHOST_GROUPS="$host_groups" \
+        >"$work/logs/groups-configure.log" 2>&1 || group_configure_status=$?
+    cat "$work/logs/groups-configure.log"
+    printf '%s\n' "$group_configure_status" >"$SUDO_DARLING_EXPERIMENT/results/groups-configure.status"
+    if (( group_configure_status == 0 )); then
+        group_discovery_status=0
+        ctest --test-dir "$work/group-ctest" -N >"$work/logs/groups-discovery.log" 2>&1 || group_discovery_status=$?
+        cat "$work/logs/groups-discovery.log"
+        printf '%s\n' "$group_discovery_status" >"$SUDO_DARLING_EXPERIMENT/results/groups-discovery.status"
+        group_ctest_status=0
+        ctest --test-dir "$work/group-ctest" --output-on-failure --no-tests=error \
+            --output-junit "$work/results/groups.xml" >"$work/logs/groups-ctest.log" 2>&1 || group_ctest_status=$?
+        cat "$work/logs/groups-ctest.log"
+        printf '%s\n' "$group_ctest_status" >"$SUDO_DARLING_EXPERIMENT/results/groups-ctest.status"
+        (( group_discovery_status == 0 && group_ctest_status == 0 )) || group_status=1
+    else
+        group_status=$group_configure_status
+    fi
+fi
+printf '%s\n' "$group_status" >"$SUDO_DARLING_EXPERIMENT/results/groups.status"
 # This ordinary-user object test has its own CTest project and result. Continue
 # to the privilege matrix on failure so both independent gaps remain visible.
 cmake -S "$recipe/file-identity" -B "$work/file-ctest" \
@@ -214,4 +295,4 @@ status=0
 ctest --test-dir "$work/ctest" --output-on-failure --no-tests=error \
     --output-junit "$work/results/ctest.xml" >"$work/logs/ctest.log" 2>&1 || status=$?
 cat "$work/logs/ctest.log"
-(( ipc_status == 0 && status == 0 && file_status == 0 ))
+(( ipc_status == 0 && group_status == 0 && status == 0 && file_status == 0 ))
