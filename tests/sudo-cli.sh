@@ -197,9 +197,11 @@ reject "missing executable" "$SUDO" DARLING_SUDO_TEST=value "$T/nonexistent"
 
 # Darling's existing -u/-g interface accepts numeric IDs, not account names.
 # Check both the ID range and strtoul overflow, with a command that must not run.
+# UINT_MAX is a reserved identity, including when written with leading zeroes.
+# https://github.com/sudo-project/sudo/blob/cc856f0fc2ce40994cf699b246dee57e4fcbb5aa/lib/util/strtoid.c
 for option in -u -g; do
     reject "missing $option operand after assignment" "$SUDO" DARLING_SUDO_TEST=value "$option"
-    for value in '' invalid +1 -1 ' 1' '1 ' 1x 4294967296 184467440737095516160; do
+    for value in '' invalid +1 -1 ' 1' '1 ' 1x 4294967295 0004294967295 4294967296 184467440737095516160; do
         reject "invalid $option operand <$value> after assignment" "$SUDO" \
             DARLING_SUDO_TEST=value "$option" "$value" /bin/sh -c 'printf unexpected'
     done

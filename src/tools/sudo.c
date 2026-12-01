@@ -50,7 +50,8 @@ static int parse_numeric_id(const char *value, unsigned int *id)
 		return 1;
 	errno = 0;
 	number = strtoul(value, &end, 10);
-	if (errno == ERANGE || *end != '\0' || number > UINT_MAX)
+	/* UINT_MAX denotes an unchanged identity, not a target user or group. */
+	if (errno == ERANGE || *end != '\0' || number >= UINT_MAX)
 		return 1;
 	*id = (unsigned int)number;
 	return 0;
@@ -194,12 +195,16 @@ static int execute_sudo_request(const char *program_name,
 
 	if (setuid(request->target_uid) != 0)
 	{
-		perror("Setting sudo user ID failed");
+		int saved_errno = errno;
+		fprintf(stderr, "Setting sudo user ID %u failed: %s\n",
+			request->target_uid, strerror(saved_errno));
 		return EXIT_FAILURE;
 	}
 	if (setgid(request->target_gid) != 0)
 	{
-		perror("Setting sudo group ID failed");
+		int saved_errno = errno;
+		fprintf(stderr, "Setting sudo group ID %u failed: %s\n",
+			request->target_gid, strerror(saved_errno));
 		return EXIT_FAILURE;
 	}
 

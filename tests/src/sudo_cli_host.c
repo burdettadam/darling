@@ -18,6 +18,7 @@
 /* Linux host adapter for sudo-cli.sh and sudo-identity.sh.
  * Identity calls are inert unless DARLING_SUDO_TEST_FAIL_SETUID or
  * DARLING_SUDO_TEST_FAIL_SETGID is present; the selected call fails with EPERM.
+ * A GID call after a failed UID call exits with status 2 to expose the error.
  * execvpe supplies host command lookup and execution. This does not test
  * Darling's guest identity semantics or its libc execvP.
  * Run standalone from the source root: sh tests/sudo-host.sh . cli
@@ -29,11 +30,14 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+static int host_setuid_failed;
+
 static int host_setuid(uid_t uid)
 {
 	(void)uid;
 	if (getenv("DARLING_SUDO_TEST_FAIL_SETUID"))
 	{
+		host_setuid_failed = 1;
 		errno = EPERM;
 		return -1;
 	}
@@ -43,6 +47,8 @@ static int host_setuid(uid_t uid)
 static int host_setgid(gid_t gid)
 {
 	(void)gid;
+	if (host_setuid_failed)
+		_exit(2);
 	if (getenv("DARLING_SUDO_TEST_FAIL_SETGID"))
 	{
 		errno = EPERM;

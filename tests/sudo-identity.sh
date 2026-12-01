@@ -47,17 +47,15 @@ EOF
 chmod +x "$T/command-probe" || exit 2
 
 check_failure() {
-    name=$1; flag=$2; operation=$3; shift 3
+    name=$1; flag=$2; operation=$3; target_id=$4; shift 4
     rm -f "$T/ran"
     actual_output=$(/usr/bin/env "$flag=1" "$SUDO" "$@" 2>"$T/stderr"); actual_status=$?
     actual_error=$(cat "$T/stderr")
-    case "$actual_error" in
-        "Setting sudo $operation ID failed: "?*) error_matches=1 ;;
-        *) error_matches=0 ;;
-    esac
+    printf 'Setting sudo %s ID %s failed: Operation not permitted\n' \
+        "$operation" "$target_id" >"$T/expected-error"
     checks=$((checks + 1))
     if [ "$actual_status" -eq 1 ] && [ -z "$actual_output" ] &&
-       [ ! -e "$T/ran" ] && [ "$error_matches" -eq 1 ]; then
+       [ ! -e "$T/ran" ] && cmp -s "$T/expected-error" "$T/stderr"; then
         printf 'PASS: %s\n' "$name"
     else
         fails=$((fails + 1))
@@ -67,16 +65,18 @@ check_failure() {
     fi
 }
 
+# The adapter exits with status 2 if a GID call follows a failed UID call,
+# so each user failure case also verifies that group setup is skipped.
 for operation in user group; do
     case "$operation" in
-        user) flag=DARLING_SUDO_TEST_FAIL_SETUID ;;
-        group) flag=DARLING_SUDO_TEST_FAIL_SETGID ;;
+        user) flag=DARLING_SUDO_TEST_FAIL_SETUID; target_id=123 ;;
+        group) flag=DARLING_SUDO_TEST_FAIL_SETGID; target_id=456 ;;
     esac
-    check_failure "$operation ID failure stops execution" "$flag" "$operation" \
+    check_failure "$operation ID failure stops execution" "$flag" "$operation" "$target_id" \
         -u 123 -g 456 "$T/command-probe" "$T/ran"
-    check_failure "$operation ID failure stops command listing" "$flag" "$operation" \
+    check_failure "$operation ID failure stops command listing" "$flag" "$operation" "$target_id" \
         -u 123 -g 456 -l "$T/command-probe" "$T/ran"
-    check_failure "$operation ID failure rejects a request without a command" "$flag" "$operation" \
+    check_failure "$operation ID failure rejects a request without a command" "$flag" "$operation" "$target_id" \
         -u 123 -g 456
 done
 

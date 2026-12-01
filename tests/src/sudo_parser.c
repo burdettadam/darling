@@ -162,6 +162,48 @@ int main(void)
 		next_request.env_assignments == first_assignments,
 		"preserve every field of a populated request on failure");
 
+	/* The reserved UINT_MAX ID is invalid; UINT_MAX - 1 remains usable.
+	 * https://github.com/sudo-project/sudo/blob/cc856f0fc2ce40994cf699b246dee57e4fcbb5aa/lib/util/regress/strtofoo/strtoid_test.c
+	 */
+	struct {
+		char *value;
+		unsigned int id;
+		int valid;
+	} id_cases[] = {
+		{"0", 0, 1},
+		{"2147483648", 2147483648U, 1},
+		{"4294967294", 4294967294U, 1},
+		{"4294967295", 0, 0},
+		{"0004294967295", 0, 0},
+	};
+	char *id_options[] = {"-u", "-g"};
+	char *id_argv[] = {"sudo", NULL, NULL, "/bin/echo", NULL};
+	char *id_assignments[4];
+	char id_check_name[128];
+	for (size_t option = 0; option < 2; option++)
+	{
+		id_argv[1] = id_options[option];
+		for (size_t value = 0; value < sizeof(id_cases) / sizeof(id_cases[0]); value++)
+		{
+			id_argv[2] = id_cases[value].value;
+			next_request = first_request;
+			status = parse_arguments(4, id_argv, id_assignments, &next_request);
+			snprintf(id_check_name, sizeof(id_check_name), "%s %s %s",
+				id_cases[value].valid ? "accept" : "reject without changing request",
+				id_options[option], id_cases[value].value);
+			if (id_cases[value].valid)
+				check(status == 0 &&
+					next_request.target_uid == (option == 0 ? id_cases[value].id : 0) &&
+					next_request.target_gid == (option == 1 ? id_cases[value].id : 0),
+					id_check_name);
+			else
+				check(status != 0 && next_request.target_uid == 123 &&
+					next_request.target_gid == 456 && next_request.list_mode &&
+					next_request.command_argv == &first_argv[8] &&
+					next_request.env_assignments == first_assignments, id_check_name);
+		}
+	}
+
 	char *last_argv[] = {"sudo", "-u", "42", "--", "NAME=command", "-g", "9", NULL};
 	char *last_assignments[7];
 	status = parse_arguments(7, last_argv, last_assignments, &next_request);
