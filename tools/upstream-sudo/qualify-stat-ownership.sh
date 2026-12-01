@@ -29,6 +29,7 @@ conversion=darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c
 test_source=darling/tests/stat-ownership.c
 active_prefix=
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD
+export DSERVER_LOG_LEVEL=debug
 
 run_logged() {
     local label=$1 status=0
@@ -68,13 +69,23 @@ PY
 }
 
 guest_diagnostics() {
-    local name
+    local name directory
     [[ -n $active_prefix ]] || return 0
-    for name in dserver.log shellspawn.log launchd-pid1.crash; do
-        if [[ -f "$active_prefix/private/var/log/$name" ]]; then
-            printf '\nGuest diagnostic: %s\n' "$name"
-            tail -c 32768 "$active_prefix/private/var/log/$name" || true
-        fi
+    printf '\nNative lower/upper ownership for %s\n' "$active_prefix"
+    for name in System/Library/LaunchDaemons Library/LaunchDaemons; do
+        stat -c '%u:%g:%a %F %n' "$DARLING_ROOT/$name" "$active_prefix/$name" || true
+    done
+    if [[ -s "$work/logs/launchctl-ownership.log" ]]; then
+        printf '\nGuest launchctl ownership rejection\n'
+        tail -c 32768 "$work/logs/launchctl-ownership.log" || true
+    fi
+    for directory in private/var/log var/log; do
+        for name in dserver.log shellspawn.log launchd-pid1.crash com.apple.launchd/launchd-debug.root.log; do
+            if [[ -f "$active_prefix/$directory/$name" ]]; then
+                printf '\nGuest diagnostic: %s/%s\n' "$directory" "$name"
+                tail -c 32768 "$active_prefix/$directory/$name" || true
+            fi
+        done
     done
 }
 
@@ -139,6 +150,14 @@ printf 'Darling baseline %s; XNU baseline %s; reviewed XNU candidate %s (base %s
 if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
     printf '## Source cohort\n\nDarling `%s`, XNU `%s`. Applied only the stat conversion diff from candidate `%s` (base `%s`); its test is used unchanged. This qualifies that patch against the pinned runtime cohort, not the entire newer XNU revision.\n\n' \
         "$baseline" "$baseline_xnu" "$candidate" "$candidate_base" >>"$GITHUB_STEP_SUMMARY"
+fi
+
+# Apply identical logging-only instrumentation before both full core builds.
+# Preserve launchctl's comparisons and rejection; this run diagnoses the failure.
+python3 "$(dirname "$0")/instrument-launchctl.py" \
+    "$DARLING_SRC/src/launchd/support/launchctl.c" "$work/logs/launchctl-ownership.log"
+if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
+    printf 'Both core phases include identical logging-only instrumentation at launchctl ownership rejection; no guard or acceptance behavior changes.\n\n' >>"$GITHUB_STEP_SUMMARY"
 fi
 
 # core contains the complete libSystem/dyld/native-runtime dependency closure.

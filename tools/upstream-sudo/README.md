@@ -77,7 +77,16 @@ ownership, and upstream security checks are retained. No permissive PAM service
 is injected. Guest startup and shutdown are bounded, and surviving runtime
 processes are reported.
 
-### File ownership regression
+### File ownership regression and rejected candidate
+
+**The native-owner stat candidate is not suitable for merging.** The complete
+[before/after run](https://github.com/burdettadam/darling/actions/runs/46611806618/job/142518672803)
+built and installed both cores, and both passed all 89 CTests. The baseline
+started and completed the ownership matrix, reproducing 60 incorrect stat
+ownership fields while `getattrlist` succeeded. The patched fresh prefix failed
+to reach shellspawn. Its 168-check ownership matrix never ran. The production
+substitution was withdrawn in [XNU commit 378f4a3](https://github.com/burdettadam/darling-xnu/commit/378f4a3c5da1476fe347eafc68a52e65725b1317); the pinned failed candidate and its regression
+are retained for reproducible investigation.
 
 The first [guest run](https://github.com/burdettadam/darling/actions/runs/46605281404)
 reproduced six failures in 48 credential/metadata assertions. Effective-only ID
@@ -103,8 +112,8 @@ comparing their values. The baseline must reproduce
 an ownership mismatch while the existing `getattrlist` behavior succeeds. The
 fixed phase must pass all 168 checks and introduce no additional CTest failures or
 skips. A timeout, missing guest exit status or incomplete API coverage fails the
-experiment. This qualifies the small patch against the pinned runtime cohort,
-not the whole newer XNU revision.
+experiment. This is the qualification gate the candidate failed, against the
+pinned runtime cohort rather than the whole newer XNU revision.
 
 The [first full core run](https://github.com/burdettadam/darling/actions/runs/46609050934/job/142509233687)
 built and installed the baseline successfully, passed all 89 CTests, started the
@@ -114,13 +123,27 @@ request form. Darling implements these ownership attributes through the
 returned-mask request form documented in Apple's public
 [getattrlist manual](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/getattrlist.2).
 The corrected probe retains every ownership assertion and adds a support-mask
-assertion. The legacy query limitation remains separate from the stat fix.
+assertion. The legacy query limitation remains a separate compatibility gap.
 
-Darling's `getattrlist` already returns native file ownership. The stat conversion
-fix makes both stat layouts agree with that existing behavior, as required by
+Darling's `getattrlist` already returns native file ownership for these fixtures.
+The candidate attempted to make stat agree with that existing behavior. The
+public API requires coherent file ownership, as described in
 Apple's public [getattrlist manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/getattrlist.2.html).
-It does not change credentials, file access enforcement, ownership setters or
-setuid execution. Those remain separate issues. Guest mode diagnostics use `%p`
+However, native ownership is not a complete guest ownership model: Darling
+deliberately mirrors system directories into a writable upper layer as the host
+user. [OverlayFS reports upper-directory metadata](https://docs.kernel.org/filesystems/overlayfs.html#directories).
+Guest ownership therefore needs stable object metadata initialized from the
+system image and maintained across creation, copy-up and `chown`. All stat
+variants and `getattrlist` must share that model, with native host access
+restrictions preserved.
+
+The diagnostic recipe adds the same temporary logging at launchctl's existing
+ownership rejection to both core phases, enables server debug logs, and records
+native lower/upper directory ownership. `instrument-launchctl.py` preserves the
+comparison, error and rejection; it records only which path and IDs triggered
+the guard. It changes no acceptance behavior and is not a production patch.
+
+Guest mode diagnostics use `%p`
 because `%Lp` masks off the set-ID bits and cannot establish whether they remain
 set. The [second clean sudo run](https://github.com/burdettadam/darling/actions/runs/46609050934/job/142509233319)
 reported full mode `104755` for the executable, confirming that its setuid bit
