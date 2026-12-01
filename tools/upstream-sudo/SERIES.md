@@ -1,0 +1,144 @@
+# Fork-only sudo replacement development
+
+The integration target is an unchanged upstream sudo running as Darling's guest
+sudo. All development, reviews and CI for this series stay in `burdettadam`'s
+forks. Do not open upstream pull requests, issues or comments, request upstream
+reviews, or update branches backing existing upstream pull requests as part of
+this work. Upstream submission waits for an end-to-end replacement and the
+owner's review of the complete scope and the proposed split.
+
+Develop the component branches in parallel and qualify their exact revisions
+together on `burdettadam/darling:integration/sudo-replacement`. A passing component
+test does not qualify the replacement. The initial eight-way split was a review
+plan, not a limit on the number of fixes the experiment may uncover.
+
+## Parallel tracks
+
+| Track | Fork and branch | Scope and dependency |
+|---|---|---|
+| Existing sudo identity fix | `darling:fix/sudo-identity-setup-failures` | Preserve the already-published shim fix independently of replacement work. |
+| PTY declarations | `darling-libutil:fix/pty-declarations` | Reuse `<util.h>` through `<libutil.h>`; unchanged sudo and the include-order probe must compile and link. |
+| Fork checkout | `darling:fix/fork-submodule-checkout` | Resolve unconfigured sibling submodules upstream while retaining recorded SHAs and explicit component forks. |
+| Reusable sudo build | `darling:build/upstream-sudo` | Build and sign unchanged sudo against a recorded, matching SDK/runtime; select the existing matching LibreSSL libraries. |
+| Server credential state | `darlingserver:feature/guest-credential-state` | Add six-ID storage and coherent snapshots while preserving the legacy protocol during preparation. |
+| Credential activation | XNU and Libc component branches, still to implement | Typed server operations, all getters/setters and libc wrappers, fork-time inheritance, exec, groups and taint. Activate as one tested cohort. |
+| Ownership and access contracts | `darling:experiment/guest-file-metadata` | Reproduce the guest ownership, private-file access, set-ID exec and native-host boundary independently of sudo. |
+| Ownership backend | Component branches after the backend is selected | One persistent object model for metadata queries, creation, ownership changes, descriptors, hard links, rename and copy-up. |
+| Prefix ownership | Server component branch after the backend is selected | Seed guest system ownership, preserve a host-manageable writable prefix and specify existing-prefix migration. |
+| Set-ID execution | Coordinated loader/server/XNU changes | Use the executed object's validated identity and mode; preserve real IDs, commit saved IDs only after successful exec and implement taint rules. |
+| Authentication and policy | Packaging and guest API fixes identified by tests | A real PAM service and account backend, positive and negative authentication, sudoers checks and session handling. |
+
+The last tracks are work identified by the replacement goal, not claims of
+implemented functionality or a predetermined number of upstream PRs. The
+integration manifest records the exact component revisions actually being
+tested. Branch names alone must never select a moving dependency during a run.
+
+### Published checkpoints
+
+- Fork checkout: [a2bda165](https://github.com/burdettadam/darling/commit/a2bda165b8b4ba7880b978bd7416a917fc1b2cf7).
+- Reusable build recipe: [8fd27b1e](https://github.com/burdettadam/darling/commit/8fd27b1ef901e6765c4dff66537f9111bdb2789d).
+- Ownership and privilege diagnostics: [4793ce65](https://github.com/burdettadam/darling/commit/4793ce65c6207b5575cfaae996471a2d5d32f301).
+- PTY header fix: [1f2161f2](https://github.com/burdettadam/darling-libutil/commit/1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955).
+
+The first integration run uses the committed baseline server/XNU/Libc revisions
+and the PTY header fix. Credential-state preparation and its review fixes are
+not active in that runtime. The newly created `darlingserver` and `darling-Libc`
+forks need GitHub's account-confirmation step before the connector can be granted
+write access. Keep any pending component work as a clearly labeled checkpoint;
+do not claim that a baseline integration run tests an unapplied component patch.
+
+## Replacement acceptance gate
+
+All of the following must pass on the same recorded source/runtime cohort:
+
+1. A clean build of the complete CLI dependency closure, including the native
+   launcher/server, dyld, libSystem, shell, libutil, PAM and matching TLS libraries.
+   Build upstream sudo from the pinned public source without source patches.
+2. Normal install, fresh-prefix startup, startup of an existing prefix, bounded
+   shutdown, and no surviving processes from the run. Guest launchd ownership
+   checks remain enabled.
+3. Real, effective and saved IDs, group state, task tokens, concurrent callers,
+   fork-time inheritance, failed exec and successful exec follow their public
+   contracts. Native host credentials remain those of the invoking host user.
+4. The ownership matrix passes through both stat ABIs and `getattrlist`, and
+   ownership remains stable across identity changes, descriptors, hard links,
+   rename, copy-up and restart. Creation and `chown` use the same object model.
+5. An ordinary guest user directly executes upstream sudo. The old sudo shim is
+   not used to bootstrap this acceptance case. Set-ID execution and privileged
+   file access are tested with general-purpose fixtures as well as sudo.
+6. `visudo` accepts the valid policy and rejects invalid policy. Allowed commands
+   execute with the requested guest identity. Disallowed commands, bad passwords,
+   locked/unknown accounts and unsafe policy ownership/modes are rejected. A
+   module-loading or conversation error is not a successful password-rejection
+   test.
+7. Authentication, account checks, credential establishment and session teardown
+   use the real guest PAM/account implementation. Test credentials are disposable
+   guest fixtures, never host-account credentials. A `NOPASSWD` policy can be an
+   additional policy test; it does not satisfy authentication coverage.
+8. Command arguments, environment handling, PTY/non-PTY execution, signals and
+   command exit status work through the replacement. Repeat the relevant checks
+   with the upstream binary installed at Darling's normal guest sudo path and
+   with a documented rollback. Packaging must include the policy, service and
+   runtime dependencies.
+
+Missing cases, timeouts, lost guest exit status, incomplete matrices and skipped
+required tests keep the replacement unqualified. CTest registration is required
+for reusable regression suites. Full guest tests remain necessary even when all
+host CTests pass.
+
+## Current evidence and newly identified dependencies
+
+The [earlier experiment](FINDINGS.md) built upstream sudo v1.9.17p2, commit
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, against the pinned older Darling runtime.
+It did not replace the installed shim and did not reach successful authentication.
+The [credential findings](CREDENTIALS.md) and the retained ownership regression
+remain the baseline; their failures have not been waived.
+
+The native-owner stat candidate remains rejected. Its full-core and host CTest
+results did not prevent a fresh-prefix boot failure: mirrored system directories
+have different native and guest ownership requirements. Never re-enable that
+candidate as a shortcut or bypass launchctl's ownership guard.
+
+Current source inspection adds these requirements to the original split:
+
+- Guest `execve` executes the native loader for a Mach-O image, so the Linux
+  kernel does not apply the Mach-O file's set-ID mode to guest credentials.
+- Guest file opens and access checks reach Linux under the invoking host IDs.
+  Correct-looking metadata alone cannot make a host-root-only policy readable
+  by guest root, nor enforce guest ownership for host-user-readable files.
+- The current child check-in takes a parent snapshot after the host fork. The
+  activation protocol must preserve the state at fork even if the parent changes
+  IDs or exits before check-in.
+- The current client credential cache has a process-local lock and no matching
+  fork reset. Server-backed getters without a client cache are the initial
+  correctness option; a later cache needs an explicit invalidation protocol.
+- The pinned OpenPAM package installs only `pam.d/other`, with `pam_deny` for
+  every facility. It builds an OpenDirectory module but does not install a sudo
+  service. A compiled PAM library is not evidence of working authentication.
+
+These are source findings until an independent runtime test records the actual
+result. They guide tests and general API fixes; they do not justify an
+application-specific exemption.
+
+## Development and cost boundary
+
+Use only standard GitHub-hosted runners in the public fork. Keep the existing
+`ci-approval` environment. Do not allocate paid runners or cloud machines, change
+other environments, save Actions caches or upload CI artifacts. Keep results in
+job logs/summaries and commit concise findings with their exact run/commit links.
+
+Keep the historical diagnostic workflow on its experiment branch. The clean
+build-recipe branch must not contain that workflow replacement or temporary
+launchctl instrumentation. Production component changes must not contain
+application-specific checks, authentication bypasses or debugging probes.
+
+## Provenance
+
+The implementation contract comes from public manuals linked in the individual
+tests and design notes. The source findings above were obtained from the existing
+public Darling checkouts: server `b116ade177273bb4edbf8d717cd234a8b87d1191`, XNU
+`721dad4c7d1d5f7b95ad7a74d7b7148deb97ea73`, Libc
+`9f761b94f48513692bb0dd7c30b948ceb7bd6843`, OpenPAM
+`8362545bac04032fcf59287cd66e6f4662a3692b` and root
+`285b513a8c7650d8d665d2f9b29ac850c92f36cc`. No Apple binary inspection or restricted
+source is needed for this work.

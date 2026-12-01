@@ -1,156 +1,112 @@
-# This experiment branch replaces the stock full-build workflow only here.
-name: Upstream sudo on Darling
+# This workflow replaces stock CI only on the fork's integration branch.
+name: Sudo replacement integration
 
 on:
   push:
-    branches: [experiment/sudo-upstream-integration]
+    branches: [integration/sudo-replacement]
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
-  group: upstream-sudo-${{ github.ref }}
+  group: sudo-replacement-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  upstream-sudo:
+  integration:
     if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
     runs-on: ubuntu-26.04
     environment: ci-approval
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Prepare native build tools
-        run: |
-          set -euo pipefail
-          sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends clang llvm cmake make libssl-dev unzip file
-          work=$(mktemp -d "$RUNNER_TEMP/sudo-upstream.XXXXXX")
-          mkdir -p "$work/recipe"
-          cp -a tools/upstream-sudo/. "$work/recipe/"
-          {
-            echo "SUDO_DARLING_EXPERIMENT=$work"
-            echo "DARLING_ROOT=/usr/libexec/darling"
-            echo "DARLING_SRC=$work/sdk/darling-baseline"
-            echo "SUDO_SRC=$work/sudo-source"
-            echo "BUILD_DIR=$work/build"
-            echo "STAGE_DIR=$work/stage"
-            echo "LIBRESSL_PREFIX=$work/libressl"
-            echo "SIGNER=$work/adhoc-sign"
-            echo "HOST_CLANG=$(command -v clang)"
-            echo "CROSS_AR=$(command -v llvm-ar)"
-            echo "CROSS_RANLIB=$(command -v llvm-ranlib)"
-            echo "CROSS_NM=$(command -v llvm-nm)"
-          } >> "$GITHUB_ENV"
-      - name: Install pinned Darling runtime
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/prepare-runtime.sh" "$SUDO_DARLING_EXPERIMENT/runtime"
-      - name: Prepare pinned public SDK and upstream sudo source
-        run: |
-          set -euo pipefail
-          "$SUDO_DARLING_EXPERIMENT/recipe/bootstrap-sdk.sh"
-          git init "$SUDO_SRC"
-          git -C "$SUDO_SRC" remote add origin https://github.com/sudo-project/sudo.git
-          git -C "$SUDO_SRC" fetch --depth=1 origin d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
-          git -C "$SUDO_SRC" checkout --detach FETCH_HEAD
-          cc -std=gnu11 -O2 -I"$DARLING_SRC/src/external/cctools-port/cctools/include" \
-            "$DARLING_SRC/src/buildtools/adhoc-sign.c" -lcrypto -o "$SIGNER"
-      - name: Verify the PTY header regression and apply the shared declaration fix
-        run: |
-          set -euo pipefail
-          recipe="$SUDO_DARLING_EXPERIMENT/recipe"
-          mkdir -p "$recipe/bin" "$SUDO_DARLING_EXPERIMENT/logs"
-          ln -s "$DARLING_ROOT/Library/Developer/DarlingCLT/usr/bin/ld" "$recipe/bin/ld"
-          if "$recipe/darling-clang" "$recipe/pty-header.c" \
-              -Wl,-syslibroot,"$DARLING_ROOT" -o "$SUDO_DARLING_EXPERIMENT/pty-before" \
-              >"$SUDO_DARLING_EXPERIMENT/logs/pty-before.log" 2>&1; then
-            echo 'Expected missing openpty declaration was not reproduced.' >&2
-            exit 1
-          fi
-          cat "$SUDO_DARLING_EXPERIMENT/logs/pty-before.log"
-          grep -q 'undeclared function.*openpty' "$SUDO_DARLING_EXPERIMENT/logs/pty-before.log"
-          git -C "$DARLING_SRC/src/external/libutil" apply --check "$recipe/libutil-pty.patch"
-          git -C "$DARLING_SRC/src/external/libutil" apply "$recipe/libutil-pty.patch"
-          "$recipe/darling-clang" "$recipe/pty-header.c" \
-              -Wl,-syslibroot,"$DARLING_ROOT" -o "$SUDO_DARLING_EXPERIMENT/pty-after"
-          echo 'PTY header regression: baseline failed, shared-declaration fix passed.'
-      - name: Build and sign unchanged upstream sudo with TLS and PAM
-        run: |
-          set -euo pipefail
-          recipe="$SUDO_DARLING_EXPERIMENT/recipe"
-          "$recipe/build-and-stage.sh"
-          git -C "$SUDO_SRC" diff --exit-code
-          "$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/credentials.c" \
-              -Wl,-syslibroot,"$DARLING_ROOT" -o "$SUDO_DARLING_EXPERIMENT/credentials"
-          "$SIGNER" "$SUDO_DARLING_EXPERIMENT/credentials" "$SUDO_DARLING_EXPERIMENT/pty-after"
-          file "$STAGE_DIR/opt/sudo-upstream/bin/sudo"
-          cat "$BUILD_DIR/signing-manifest.json"
-      - name: Run guest startup, sudo and API contract checks
-        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/run-guest.sh"
-      - name: Report build diagnostics without storing CI artifacts
-        if: always()
-        run: |
-          for name in configure-output build-output install-output; do
-            log="$BUILD_DIR/$name.log"
-            if [[ -f "$log" ]]; then
-              echo "::group::$name"
-              tail -n 65 "$log"
-              echo '::endgroup::'
-            fi
-          done
-          if [[ -f "$SUDO_DARLING_EXPERIMENT/runtime/runtime.sha256" ]]; then
-            sha256sum --check --strict "$SUDO_DARLING_EXPERIMENT/runtime/runtime.sha256"
-          fi
 
-  stat-ownership:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
-    runs-on: ubuntu-26.04
-    environment: ci-approval
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - name: Prepare the isolated core build
+      - name: Prepare the disposable source-build runner
         run: |
           set -euo pipefail
-          # These are preinstalled unused SDKs on this disposable GitHub VM.
-          # Reclaim their space before the complete recursive source checkout.
+          # Unused preinstalled SDKs on this disposable hosted VM consume the
+          # disk space needed for a complete source checkout and CLI build.
           sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
           sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends clang llvm cmake make libssl-dev unzip file
-          work=$(mktemp -d "$RUNNER_TEMP/stat-ownership.XXXXXX")
-          mkdir -p "$work/recipe"
-          cp -a tools/upstream-sudo/. "$work/recipe/"
+          sudo -n apt-get install -y --no-install-recommends \
+            clang llvm cmake make ninja-build libssl-dev unzip file git-lfs \
+            devscripts equivs debhelper automake xdg-user-dirs
+          git lfs install --local
+          work=$(mktemp -d "$RUNNER_TEMP/sudo-replacement.XXXXXX")
+          mkdir -p "$work/logs" "$work/results"
           {
-            echo "SUDO_DARLING_EXPERIMENT=$work"
-            echo 'DARLING_ROOT=/usr/libexec/darling'
-            echo "DARLING_SRC=$work/sdk/darling-baseline"
+            printf 'SUDO_DARLING_EXPERIMENT=%s\n' "$work"
+            printf 'DARLING_SRC=%s\n' "$GITHUB_WORKSPACE"
           } >> "$GITHUB_ENV"
-      - name: Install the pinned baseline runtime
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/prepare-runtime.sh" "$SUDO_DARLING_EXPERIMENT/runtime"
-      - name: Prepare the matching baseline source
-        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/bootstrap-sdk.sh"
-      - name: Rebuild all core targets and compare guest ownership before and after
-        run: bash "$SUDO_DARLING_EXPERIMENT/recipe/qualify-stat-ownership.sh"
-      - name: Report retained core build diagnostics
-        if: always()
+
+      - name: Build and install the complete matched CLI, then unchanged upstream sudo
+        id: build
+        run: bash tools/upstream-sudo/build-integration.sh
+
+      - name: Run ordinary-user set-ID and access contracts in a fresh prefix
+        id: privileges
+        if: always() && steps.build.outputs.runtime_ready == 'true'
+        run: bash tools/upstream-sudo/run-privilege-contracts.sh
+
+      - name: Record upstream sudo and bootstrap diagnostics in a second fresh prefix
+        id: sudo
+        if: always() && steps.build.outputs.sudo_ready == 'true' && steps.privileges.outputs.runtime_stopped == 'true'
         run: |
-          for name in configure baseline-build baseline-install baseline-startup fixed-build fixed-install fixed-startup; do
-            log="$SUDO_DARLING_EXPERIMENT/stat-ownership/logs/$name.log"
+          set -euo pipefail
+          status=0
+          bash tools/upstream-sudo/run-guest.sh || status=$?
+          printf '%s\n' "$status" > "$SUDO_DARLING_EXPERIMENT/results/upstream-sudo.status"
+          exit "$status"
+
+      - name: Report qualification boundaries and retained diagnostics
+        if: always()
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
+          SUDO_OUTCOME: ${{ steps.sudo.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '## Sudo replacement: NOT QUALIFIED\n\n'
+            printf 'All development and execution in this run are on the public fork. No upstream PR is created.\n\n'
+            printf 'Source: `%s`. Full source build: `COMPONENTS=cli`, x86_64, no binary baseline packages.\n\n' "$GITHUB_SHA"
+            printf '| Gate | Workflow step outcome |\n|---|---|\n'
+            printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
+            printf '| Ordinary-user set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
+            printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
+            printf '\nBootstrap execution is diagnostic evidence. It does not qualify normal set-ID execution or authentication. '
+            printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
+            printf 'Nonzero guest results, incomplete execution, shutdown failures and host CTest failures remain failures.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          work=${SUDO_DARLING_EXPERIMENT:-}
+          if [[ -z "$work" ]]; then
+            exit 0
+          fi
+          for name in project-build-dependencies submodule-remotes submodules source-lfs submodule-lfs \
+              configure darling-build darling-install darling-ctest sudo-source sudo-recipe-configure sudo-recipe-ctest; do
+            log="$work/logs/$name.log"
             if [[ -f "$log" ]]; then
-              echo "::group::$name"
-              tail -n 65 "$log"
-              echo '::endgroup::'
+              printf '::group::%s\n' "$name"
+              tail -n 70 "$log"
+              printf '::endgroup::\n'
             fi
           done
-          # The full core install replaces the pinned package images by design.
-          # qualify-stat-ownership.sh compares CMake outputs with installed bytes
-          # and records both image hashes; do not re-check the original DEB hashes.
+          for name in configure-output build-output install-output; do
+            log="$work/sudo-build/$name.log"
+            if [[ -f "$log" ]]; then
+              printf '::group::sudo-%s\n' "$name"
+              tail -n 90 "$log"
+              printf '::endgroup::\n'
+            fi
+          done
+          for status in "$work"/results/*.status; do
+            if [[ -f "$status" ]]; then
+              printf '%s: %s\n' "$(basename "$status")" "$(cat "$status")"
+            fi
+          done
+          if [[ -f "$work/runtime-inputs.json" ]]; then
+            sha256sum "$work/runtime-inputs.json"
+          fi

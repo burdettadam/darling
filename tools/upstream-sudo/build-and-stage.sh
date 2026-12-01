@@ -1,22 +1,41 @@
 #!/bin/sh
-# Build unchanged sudo and stage/sign it; never run target Mach-O programs here.
+# Build, stage and sign Mach-O files; do not install or execute the result.
 set -eu
-SDK_WORK=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-export SUDO_DARLING_EXPERIMENT=${SUDO_DARLING_EXPERIMENT:-$(dirname -- "$SDK_WORK")}
-export SUDO_SRC=${SUDO_SRC:-"$SUDO_DARLING_EXPERIMENT/../sudo-upstream-recipe-source"}
-export BUILD_DIR=${BUILD_DIR:-"$SUDO_DARLING_EXPERIMENT/sudo-source-build/coherent-tls"}
-export DARLING_SRC=${DARLING_SRC:-"$SDK_WORK/darling-baseline"}
-export DARLING_ROOT=${DARLING_ROOT:-"$SUDO_DARLING_EXPERIMENT/install/usr/libexec/darling"}
-export LIBRESSL_PREFIX=${LIBRESSL_PREFIX:-"$SDK_WORK/libressl-3.3.6-prefix"}
-export STAGE_DIR=${STAGE_DIR:-"$BUILD_DIR/stage"}
-SIGNER=${SIGNER:-"$SUDO_DARLING_EXPERIMENT/tools/adhoc-sign"}
-JOBS=${JOBS:-4}
-test "$(git -C "$SUDO_SRC" rev-parse HEAD)" = d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
-test "$(git -C "$DARLING_SRC" rev-parse HEAD)" = bfd3cae463fd45a4cfd1b164d438e68b73e35ab6
+recipe=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+: "${DARLING_SRC:?Set the matching Darling source checkout}"
+: "${DARLING_PREFIX:?Set the installed Darling prefix}"
+: "${SUDO_SRC:?Set the unchanged upstream sudo checkout}"
+: "${INPUT_MANIFEST:?Set the receipt from the Darling build/install step}"
+: "${BUILD_DIR:?Set a new out-of-source sudo build directory}"
+: "${STAGE_DIR:?Set a new staging directory}"
+: "${SIGNER:?Set the native Darling adhoc-sign executable}"
+[ "$#" -eq 0 ] || { echo 'This recipe takes its inputs through the documented environment variables.' >&2; exit 2; }
+export DARLING_SRC DARLING_PREFIX SUDO_SRC BUILD_DIR STAGE_DIR
+for path in "$recipe" "$DARLING_SRC" "$DARLING_PREFIX" "$SUDO_SRC" "$BUILD_DIR" "$STAGE_DIR"; do
+    case "$path" in
+        /*) ;;
+        *) echo "Build paths must be absolute: $path" >&2; exit 2 ;;
+    esac
+    case "$path" in
+        *[[:space:]]*) echo "Autoconf build paths must not contain whitespace: $path" >&2; exit 2 ;;
+    esac
+done
 test -x "$SIGNER"
-mkdir -p "$BUILD_DIR"
-"$SDK_WORK/prepare-libressl-prefix.sh"
-"$SDK_WORK/configure-sudo.sh" --enable-openssl="$LIBRESSL_PREFIX" "$@" >"$BUILD_DIR/configure-output.log" 2>&1
-make -C "$BUILD_DIR" -j"$JOBS" >"$BUILD_DIR/build-output.log" 2>&1
+test -x "$SUDO_SRC/configure"
+test ! -e "$BUILD_DIR"
+test ! -e "$STAGE_DIR"
+python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \
+    --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" --manifest "$INPUT_MANIFEST"
+mkdir -p "$BUILD_DIR/toolchain" "$STAGE_DIR"
+cp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
+ln -s "$DARLING_PREFIX/libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld" "$BUILD_DIR/toolchain/ld"
+"$recipe/prepare-libressl-prefix.sh"
+# This must compile through libutil.h without modifying either source checkout.
+"$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/pty-header.c" \
+    -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$BUILD_DIR/pty-header"
+"$recipe/configure-sudo.sh" >"$BUILD_DIR/configure-output.log" 2>&1
+make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1
 make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
-python3 "$SDK_WORK/sign-stage.py" "$SIGNER" "$STAGE_DIR" >"$BUILD_DIR/signing-manifest.json"
+python3 "$recipe/sign-stage.py" "$SIGNER" "$STAGE_DIR" >"$BUILD_DIR/signing-manifest.json"
+python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \
+    --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" --manifest "$BUILD_DIR/input-manifest.json"

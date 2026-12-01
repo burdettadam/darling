@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.13)
+project(upstream_sudo_recipe NONE)
+
+# Standalone and opt-in: this does not change Darling's normal build graph.
+enable_testing()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+find_package(Git REQUIRED)
+find_program(SH_EXECUTABLE sh)
+if(NOT SH_EXECUTABLE)
+	message(FATAL_ERROR "A POSIX shell is required")
+endif()
+
+add_test(NAME upstream_sudo_manifest
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/manifest.py)
+foreach(script darling-clang configure-sudo.sh build-and-stage.sh prepare-libressl-prefix.sh)
+	add_test(NAME upstream_sudo_syntax_${script}
+		COMMAND ${SH_EXECUTABLE} -n ${CMAKE_CURRENT_SOURCE_DIR}/${script})
+endforeach()
+
+option(UPSTREAM_SUDO_BUILD_TEST "Build and stage sudo against a prepared Darling installation" OFF)
+if(UPSTREAM_SUDO_BUILD_TEST)
+	foreach(input DARLING_SRC DARLING_PREFIX SUDO_SRC INPUT_MANIFEST SIGNER)
+		set(${input} "" CACHE PATH "Explicit input for the upstream sudo recipe")
+		if(NOT IS_ABSOLUTE "${${input}}" OR NOT EXISTS "${${input}}")
+			message(FATAL_ERROR "Set ${input} to an existing absolute path")
+		endif()
+	endforeach()
+	set(SUDO_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/sudo-build" CACHE PATH "New sudo build directory")
+	set(SUDO_STAGE_DIR "${CMAKE_CURRENT_BINARY_DIR}/sudo-stage" CACHE PATH "New sudo staging directory")
+	add_test(NAME upstream_sudo_inputs
+		COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/manifest.py verify
+			--darling-source ${DARLING_SRC} --sudo-source ${SUDO_SRC}
+			--prefix ${DARLING_PREFIX} --manifest ${INPUT_MANIFEST})
+	set_tests_properties(upstream_sudo_inputs PROPERTIES FIXTURES_SETUP upstream_sudo_inputs)
+	add_test(NAME upstream_sudo_build
+		COMMAND ${CMAKE_COMMAND} -E env
+			"DARLING_SRC=${DARLING_SRC}" "DARLING_PREFIX=${DARLING_PREFIX}"
+			"SUDO_SRC=${SUDO_SRC}" "INPUT_MANIFEST=${INPUT_MANIFEST}"
+			"SIGNER=${SIGNER}" "BUILD_DIR=${SUDO_BUILD_DIR}" "STAGE_DIR=${SUDO_STAGE_DIR}"
+			${SH_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/build-and-stage.sh)
+	set_tests_properties(upstream_sudo_build PROPERTIES
+		FIXTURES_REQUIRED upstream_sudo_inputs TIMEOUT 1800)
+endif()

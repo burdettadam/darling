@@ -1,0 +1,158 @@
+#!/bin/bash
+# Full source-coherent build for the public fork's disposable hosted runner.
+set -euo pipefail
+ulimit -c 0
+
+[[ $# == 0 ]]
+[[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
+[[ ${GITHUB_REPOSITORY:-} == burdettadam/darling ]]
+[[ ${GITHUB_REF:-} == refs/heads/integration/sudo-replacement ]]
+[[ $(uname -m) == x86_64 && $(id -u) != 0 ]]
+[[ $(. /etc/os-release; printf '%s:%s' "$ID" "$VERSION_ID") == ubuntu:26.04 ]]
+: "${DARLING_SRC:?Set the checked-out integration source}"
+: "${SUDO_DARLING_EXPERIMENT:?Set an isolated runner work directory}"
+[[ $(git -C "$DARLING_SRC" rev-parse HEAD) == "$GITHUB_SHA" ]]
+
+recipe="$DARLING_SRC/tools/upstream-sudo"
+work=$SUDO_DARLING_EXPERIMENT
+build="$work/darling-build"
+sudo_commit=d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
+export DARLING_PREFIX=/usr
+export DARLING_ROOT="$DARLING_PREFIX/libexec/darling"
+export DARLING_LAUNCHER=/usr/bin/darling
+export SUDO_SRC="$work/sudo-source"
+export BUILD_DIR="$work/sudo-build"
+export STAGE_DIR="$work/sudo-stage"
+export INPUT_MANIFEST="$work/runtime-inputs.json"
+export SIGNER="$build/src/buildtools/adhoc-sign"
+export HOST_CLANG=/usr/bin/clang
+export CROSS_AR=llvm-ar CROSS_RANLIB=llvm-ranlib CROSS_NM=llvm-nm
+export JOBS
+JOBS=$(nproc)
+unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD GIT_LFS_SKIP_SMUDGE
+mkdir -p "$work/logs" "$work/results" "$work/dependencies"
+
+for name in DARLING_PREFIX DARLING_ROOT DARLING_LAUNCHER SUDO_SRC BUILD_DIR STAGE_DIR \
+        INPUT_MANIFEST SIGNER HOST_CLANG CROSS_AR CROSS_RANLIB CROSS_NM JOBS; do
+    printf '%s=%s\n' "$name" "${!name}" >>"$GITHUB_ENV"
+done
+
+finish() {
+    local status=$?
+    trap - EXIT
+    printf '%s\n' "$status" >"$work/results/build-integration.status"
+    exit "$status"
+}
+trap finish EXIT
+
+for installed in "$DARLING_LAUNCHER" /usr/bin/darlingserver "$DARLING_ROOT"; do
+    if [[ -e "$installed" || -L "$installed" ]]; then
+        printf 'Refusing to replace a pre-existing Darling installation: %s\n' "$installed" >&2
+        exit 1
+    fi
+done
+
+run_logged() {
+    local label=$1 status=0
+    shift
+    printf '\nRunning %s\n' "$label"
+    "$@" >"$work/logs/$label.log" 2>&1 || status=$?
+    if (( status == 0 )); then
+        tail -n 15 "$work/logs/$label.log"
+    else
+        tail -n 180 "$work/logs/$label.log"
+    fi
+    return "$status"
+}
+
+# Build dependency packaging happens outside the checkout so its temporary
+# .changes/.buildinfo files cannot contaminate the source receipt.
+(
+    cd "$work/dependencies"
+    run_logged project-build-dependencies sudo -n mk-build-deps -i -r \
+        -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
+)
+sudo -n apt-get clean
+(
+    cd "$DARLING_SRC"
+    run_logged submodule-remotes python3 tools/configure-submodule-remotes.py
+)
+run_logged submodules git -C "$DARLING_SRC" submodule update --init --recursive \
+    --depth=1 --jobs="$JOBS"
+run_logged source-lfs git -C "$DARLING_SRC" lfs pull
+run_logged submodule-lfs git -C "$DARLING_SRC" submodule foreach --recursive \
+    'git lfs install --local && git lfs pull'
+git -C "$DARLING_SRC" submodule status --recursive >"$work/results/submodules.txt"
+python3 - "$work/results/submodules.txt" <<'PY'
+from pathlib import Path
+import sys
+rows = Path(sys.argv[1]).read_text().splitlines()
+if not rows or any(not row.startswith(' ') for row in rows):
+    raise SystemExit('Submodules are missing, conflicted or differ from committed gitlinks')
+print(f'Verified {len(rows)} recursive submodule revisions')
+PY
+git -C "$DARLING_SRC" diff --exit-code
+git -C "$DARLING_SRC" diff --cached --exit-code
+printf 'Darling source commit: %s\n' "$GITHUB_SHA"
+cat "$work/results/submodules.txt"
+df -h "$work"
+
+[[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
+run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
+    cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
+        -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
+        -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+        -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+run_logged darling-build cmake --build "$build" --parallel "$JOBS"
+# A normal complete install qualifies the matched server, libraries and dyld.
+# There is deliberately no short timeout around installation.
+run_logged darling-install sudo -n cmake --install "$build"
+[[ $(stat -c '%u:%g:%a' "$DARLING_LAUNCHER") == 0:0:4755 ]]
+cmp "$build/src/external/xnu/darling/src/libsystem_kernel/libsystem_kernel.dylib" \
+    "$DARLING_ROOT/usr/lib/system/libsystem_kernel.dylib"
+cmp "$build/src/external/dyld/dyld" "$DARLING_ROOT/usr/lib/dyld"
+sha256sum "$DARLING_ROOT/usr/lib/system/libsystem_kernel.dylib" \
+    "$DARLING_ROOT/usr/lib/dyld" >"$work/results/installed-images.sha256"
+cat "$work/results/installed-images.sha256"
+[[ -x "$SIGNER" ]]
+
+core_status=0
+run_logged darling-ctest ctest --test-dir "$build" --parallel "$JOBS" \
+    --output-on-failure --no-tests=error --timeout 180 \
+    --output-junit "$work/results/darling-ctest.xml" || core_status=$?
+printf '%s\n' "$core_status" >"$work/results/darling-ctest.status"
+
+git init "$SUDO_SRC"
+git -C "$SUDO_SRC" remote add origin https://github.com/sudo-project/sudo.git
+run_logged sudo-source git -C "$SUDO_SRC" fetch --no-tags --depth=1 origin "$sudo_commit"
+git -C "$SUDO_SRC" checkout --detach FETCH_HEAD
+[[ $(git -C "$SUDO_SRC" rev-parse HEAD) == "$sudo_commit" ]]
+python3 "$recipe/manifest.py" create --darling-source "$DARLING_SRC" \
+    --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" \
+    --darling-commit "$GITHUB_SHA" --sudo-commit "$sudo_commit" >"$INPUT_MANIFEST"
+cat "$INPUT_MANIFEST"
+sha256sum "$INPUT_MANIFEST" >"$work/results/runtime-inputs.sha256"
+printf 'runtime_ready=true\n' >>"$GITHUB_OUTPUT"
+
+run_logged sudo-recipe-configure cmake -S "$recipe" -B "$work/recipe-ctest" \
+    -DUPSTREAM_SUDO_BUILD_TEST=ON -DDARLING_SRC="$DARLING_SRC" \
+    -DDARLING_PREFIX="$DARLING_PREFIX" -DSUDO_SRC="$SUDO_SRC" \
+    -DINPUT_MANIFEST="$INPUT_MANIFEST" -DSIGNER="$SIGNER" \
+    -DSUDO_BUILD_DIR="$BUILD_DIR" -DSUDO_STAGE_DIR="$STAGE_DIR"
+recipe_status=0
+run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" \
+    --output-on-failure --no-tests=error \
+    --output-junit "$work/results/sudo-recipe-ctest.xml" || recipe_status=$?
+printf '%s\n' "$recipe_status" >"$work/results/sudo-recipe-ctest.status"
+if (( recipe_status == 0 )); then
+    "$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/credentials.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/credentials"
+    "$SIGNER" "$work/credentials"
+    file "$STAGE_DIR/opt/sudo-upstream/bin/sudo" "$work/credentials"
+    cat "$BUILD_DIR/signing-manifest.json"
+    python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \
+        --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" --manifest "$INPUT_MANIFEST"
+    printf 'sudo_ready=true\n' >>"$GITHUB_OUTPUT"
+fi
+(( core_status == 0 && recipe_status == 0 ))

@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Record/verify a source and installed-runtime receipt for an upstream sudo build.
+
+Create the receipt after building and installing the recorded Darling sources.
+Hashes detect changes between those steps; they do not attest who built a file.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+
+
+RUNTIME_FILES = (
+    'bin/darling',
+    'bin/darlingserver',
+    'libexec/darling/usr/libexec/darling/mldr',
+    'libexec/darling/usr/lib/dyld',
+    'libexec/darling/usr/lib/libSystem.B.dylib',
+    'libexec/darling/usr/lib/system/libsystem_kernel.dylib',
+    'libexec/darling/usr/lib/system/libsystem_c.dylib',
+    'libexec/darling/usr/lib/libutil1.0.dylib',
+    'libexec/darling/usr/lib/libpam.2.dylib',
+    'libexec/darling/usr/lib/libssl.48.dylib',
+    'libexec/darling/usr/lib/libcrypto.46.dylib',
+    'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld',
+)
+
+
+def git(directory, *args):
+    return subprocess.check_output(['git', '-C', str(directory), *args], text=True).strip()
+
+
+def checkout(directory, expected):
+    if not isinstance(expected, str) or not re.fullmatch(r'[0-9a-f]{40}', expected):
+        raise ValueError('Expected a full 40-character commit SHA')
+    if Path(git(directory, 'rev-parse', '--show-toplevel')).resolve() != directory:
+        raise ValueError(f'Not an initialized checkout: {directory}')
+    if git(directory, 'rev-parse', 'HEAD') != expected:
+        raise ValueError(f'Checkout revision does not match {expected}: {directory}')
+    if git(directory, 'status', '--porcelain', '--untracked-files=normal'):
+        raise ValueError(f'Checkout is not clean: {directory}')
+
+
+def submodules(directory, prefix=''):
+    result = {}
+    # NUL records preserve spaces in names; gitlinks are checked recursively.
+    entries = subprocess.check_output(
+        ['git', '-C', str(directory), 'ls-tree', '-rz', 'HEAD']).decode().split('\0')
+    for entry in filter(None, entries):
+        metadata, name = entry.split('\t', 1)
+        mode, kind, revision = metadata.split()
+        if mode != '160000':
+            continue
+        child = directory / name
+        checkout(child, revision)
+        path = prefix + name
+        result[path] = revision
+        result.update(submodules(child, path + '/'))
+    return result
+
+
+def runtime_files(prefix, paths):
+    result = {}
+    for name in sorted(paths):
+        relative = PurePosixPath(name)
+        if relative.is_absolute() or '..' in relative.parts or str(relative) != name:
+            raise ValueError(f'Runtime path must be relative to the install prefix: {name}')
+        path = prefix / name
+        if not path.is_file() or prefix not in path.resolve().parents:
+            raise ValueError(f'Missing runtime file or path outside install prefix: {path}')
+        digest = hashlib.sha256()
+        with path.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(block)
+        result[name] = digest.hexdigest()
+    return result
+
+
+def record(args, darling_commit, sudo_commit, files=RUNTIME_FILES):
+    checkout(args.darling_source, darling_commit)
+    checkout(args.sudo_source, sudo_commit)
+    return {
+        'format': 1,
+        'darling': {'commit': darling_commit, 'submodules': submodules(args.darling_source)},
+        'sudo': {'commit': sudo_commit},
+        'runtime': {'files': runtime_files(args.prefix, files)},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=('create', 'verify'))
+    parser.add_argument('--darling-source', type=Path, required=True)
+    parser.add_argument('--sudo-source', type=Path, required=True)
+    parser.add_argument('--prefix', type=Path, required=True)
+    parser.add_argument('--darling-commit')
+    parser.add_argument('--sudo-commit')
+    parser.add_argument('--manifest', type=Path)
+    args = parser.parse_args()
+    args.darling_source = args.darling_source.resolve()
+    args.sudo_source = args.sudo_source.resolve()
+    args.prefix = args.prefix.resolve()
+    if args.command == 'create':
+        if not args.darling_commit or not args.sudo_commit or args.manifest:
+            parser.error('create needs --darling-commit and --sudo-commit; write stdout to the receipt')
+        print(json.dumps(record(args, args.darling_commit, args.sudo_commit), indent=2, sort_keys=True))
+    else:
+        if not args.manifest or args.darling_commit or args.sudo_commit:
+            parser.error('verify needs --manifest; its source commits are authoritative')
+        with args.manifest.open() as stream:
+            expected = json.load(stream)
+        if expected.get('format') != 1:
+            raise ValueError('Unsupported receipt format')
+        files = expected['runtime']['files']
+        if not isinstance(files, dict) or not set(RUNTIME_FILES).issubset(files):
+            raise ValueError('Receipt omits required runtime files')
+        actual = record(args, expected['darling']['commit'], expected['sudo']['commit'], files)
+        if actual != expected:
+            raise ValueError('Source or installed runtime differs from the build receipt')
+        print('Verified source revisions, recursive gitlinks, and installed runtime hashes')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))
