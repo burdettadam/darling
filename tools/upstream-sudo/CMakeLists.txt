@@ -12,6 +12,10 @@ endif()
 
 add_test(NAME upstream_sudo_manifest
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/manifest.py)
+add_test(NAME upstream_sudo_contract_runner
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/contract-runner.py
+		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})
+set_tests_properties(upstream_sudo_contract_runner PROPERTIES TIMEOUT 30)
 foreach(script darling-clang configure-sudo.sh build-and-stage.sh prepare-libressl-prefix.sh)
 	add_test(NAME upstream_sudo_syntax_${script}
 		COMMAND ${SH_EXECUTABLE} -n ${CMAKE_CURRENT_SOURCE_DIR}/${script})
