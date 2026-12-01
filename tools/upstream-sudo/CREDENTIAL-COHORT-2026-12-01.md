@@ -5,9 +5,9 @@ credential-cohort result and the separately reviewed follow-up work. It does
 not convert host fixtures, shim execution, or missing set-ID transitions into
 replacement evidence. Development and CI remain on the public forks.
 
-## Reviewed full-build candidate
+## Completed reviewed cohort
 
-[Run 46746692399][reviewed-run], job `142998290428`, tests root
+[Run 46746692399][reviewed-run], job `142998290428`, tested root
 `3437980009123b99932f01dc2b3509cecc3f6ddf`, tree
 `fe2729645113b9f888ec6238293f5c98157dd7e8`, with server
 `f49bb60910dc7661624235d4ab63b33e69efdc7d` and XNU
@@ -16,11 +16,71 @@ shellspawn identity order, request-size validation, resolver validation,
 unchanged file/privilege expectations, public guest group matrix, and required
 pending token-activation fixture described below.
 
-At December 1, 2026, 2:52 PM MST (21:52 UTC), the standard `ubuntu-26.04` hosted
-runner had completed preparation and remained in the full build/install/host
-CTest/sudo step. No completed guest result from this exact cohort was yet
-available. It was not cancelled or superseded. The separately published
-ownership-input and group-log follow-ups below are not part of this candidate.
+This run completed on December 1, 2026, at approximately 3:00 PM MST
+(22:00 UTC), without cancellation. The standard `ubuntu-26.04` hosted runner
+completed the full CLI source build and normal install. The combined build
+step remained red because two required host tests failed; it still proceeded
+to the independent guest and unchanged-sudo stages.
+
+| Gate | Observed result |
+|---|---|
+| Complete CLI build and normal install | Passed |
+| Required host CTests | 123/125 passed; token fixture and resolver fixture failed |
+| Unchanged sudo recipe | 8/8 passed |
+| Ordinary guest Mach IPC | 4/4 passed |
+| Core groups, normal lane | CTest passed; successful-case detail was not printed |
+| Core groups, setuid lane | 2 checks, 2 failures; required EUID zero absent |
+| Core groups, setgid lane | 22 checks, 1 failure; required EGID zero absent |
+| Core groups, combined set-ID lane | 2 checks, 2 failures; required root identity absent |
+| File identity and directory descriptors | 98 checks, 5 failures; all 24 new descriptor assertions passed |
+| Privilege lanes, normal/setuid/setgid/both | 6/7/9/14 failed assertions out of 57 each |
+| Both prefix shutdowns and survivor checks | Passed |
+| Direct upstream sudo | Rejected configuration/executable ownership |
+| Authentication and authorized command execution | Not reached |
+
+All privilege lanes now began with real/effective UID/GID `1001:1001/1001:1001`.
+That directly confirms the shellspawn ordering repair. The ordinary lane's six
+remaining failures were two stable-ownership expectations and four taint
+expectations. A set-ID lane's passing taint boolean does not prove an executable
+transition: the expected effective IDs were absent, and inherited startup taint
+can satisfy that boolean. Failed saved-root-ID restoration after missing root
+execution is retained, but does not independently diagnose saved-ID semantics.
+
+The setgid group lane continued ordinary-user checks after recording its failed
+identity prerequisite. It visibly preserved an empty core group list through
+rejected SET operations and sequential fork/exec. It did not exercise the
+nonempty-output fault, positive short-buffer, or effective-GID-zero cases.
+The normal lane's exact count and conditional coverage are unavailable from
+this run's suppressed successful-test output. Neither root lane executed group
+mutations. No changed-list inheritance or native-boundary result under guest
+root is inferred.
+
+The visible native group helper retained all six native IDs at 1001 and the
+native supplementary multiset `4,100,111,999,1001`. Each privilege lane retained
+native IDs and denied access to the unrelated native-host private file, for the
+guest identities actually reached. The distinct directory-membership getter
+selected by unchanged sudo remains outside this core-group fixture.
+
+The unexpected `xnu_vchroot_paths` host failure aborted during fixture setup
+with a fortified-buffer diagnostic. It was reproduced with fortification
+enabled: the existing fixture passed a 512-byte buffer to `realpath`, whose
+fortified host interface requires sufficient `PATH_MAX` storage. It occurred
+before resolver assertions, and is not converted into a passing resolver gate.
+The guest descriptor results above remain their own observed evidence.
+
+[The separate fixture repair][vchroot-fortify] uses allocating `realpath`, checks
+the result against the existing fixture capacity, copies only a fitting path,
+and frees it. It changes no production resolver behavior. The original fortified
+fixture aborted with exit status 134; the repair passed all 52 descriptor
+assertions and completed all 1,105 comparisons under fortification level 3 and
+ASan/UBSan, including an independent repeat. The three existing symlink-depth
+allowances remain unchanged. An oversized resolved fixture root is rejected
+with exit status 2. The same production CTest registration passed under
+CMake/CTest 3.13.2 with fortification enabled.
+
+Dependency installation took about 22 minutes, while the actual source
+compilation took about 15 minutes. The separately published ownership-input
+and log follow-ups below were not part of this completed candidate.
 
 ## Completed credential cohort
 
@@ -157,10 +217,16 @@ The existing token-activation fixture was still opt-in and absent from the
 119/120 configured test totals above. Running it on the reviewed server
 composition produced three failures: the initial security-token GID, legacy
 security-token effective IDs, and legacy audit-token real IDs. Its effective-ID
-audit assertion passed. The next integration configuration explicitly enables
+audit assertion passed. The reviewed integration configuration explicitly enabled
 `DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION`; its original assertions are intact,
-and these failures are not inverted, skipped, or counted as a pass. The typed
-credential and current-token-reader fixtures remain independent evidence.
+and these failures are not inverted, skipped, or counted as a pass. The CI run
+reported that fixture as failed, but the original 180-line failure tail clipped
+its early assertion text. The three assertions above are the separately recorded
+local result, not an invented per-assertion CI result. [The logging repair][host-test-logs]
+prints complete failing CTest output for both host and recipe suites; controls
+retained exit status 8 while restoring an early failure followed by 250 lines.
+The typed credential and current-token-reader fixtures remain independent
+evidence.
 
 ## Relative directory descriptors
 
@@ -218,6 +284,13 @@ still require the actual ownership/access model. Read-only volumes, mode-bit
 clearing, timestamps, socket restrictions, arbitrary bad-address pathname
 handling, and descriptor/object races remain unqualified. The changed lookup
 path also requires fresh-prefix regression testing.
+
+The reviewed XNU follow-up composition is
+`625ede4977af783d58729b985982a60b9d32d786`, tree
+`4c4ace9f93418f552e1227e8750851b0bf968491`, combining ownership-input commit
+`fc162968` with fixture-only repair `af37aec1`. Its 35 ownership-input assertions
+also passed with fortification level 3 and ASan/UBSan. This remains a candidate
+for the next full run, not a replacement result.
 
 [The separate group-log follow-up][group-log-detail] prints the initial group
 count and retains verbose CTest output for successful lanes as well as failures.
@@ -290,3 +363,5 @@ The native saved-ID observations remain unapproved for implementation.
 [ownership-inputs]: https://github.com/burdettadam/darling-xnu/commit/fc16296851a5f996594903721659131ab476719c
 [ownership-input-report]: https://github.com/burdettadam/darling-xnu/blob/fc16296851a5f996594903721659131ab476719c/darling/tests/ownership-inputs/README.md
 [group-log-detail]: https://github.com/burdettadam/darling/commit/ca130b4565846521d39913fead6b8a2b1f32b613
+[host-test-logs]: https://github.com/burdettadam/darling/commit/303fae62a4e74e9642b6a6bf02c58f3fea6d8498
+[vchroot-fortify]: https://github.com/burdettadam/darling-xnu/commit/af37aec15dbb18f6c9fdf94e466011d5b7a62328
