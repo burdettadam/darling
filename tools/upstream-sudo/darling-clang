@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+SDK_WORK=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+EXPERIMENT_DIR=${SUDO_DARLING_EXPERIMENT:-$(dirname -- "$SDK_WORK")}
+DARLING_SRC=${DARLING_SRC:-"$SDK_WORK/darling-baseline"}
+DARLING_SDK=${DARLING_SDK:-"$DARLING_SRC/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"}
+HOST_CLANG=${HOST_CLANG:-"$EXPERIMENT_DIR/host-tools/bin/clang"}
+exec "$HOST_CLANG" \
+    -target x86_64-apple-macos10.15 \
+    -isysroot "$DARLING_SDK" \
+    -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 \
+    -B"$SDK_WORK/bin" \
+    "$@"

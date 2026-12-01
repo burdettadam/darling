@@ -1,0 +1,12 @@
+diff --git a/libutil.h b/libutil.h
+index 616b30d..2cbf263 100644
+--- a/libutil.h
++++ b/libutil.h
+@@ -41,6 +41,7 @@
+
+ #include <unistd.h>
+ #include <stdbool.h>
++#include <util.h>
+
+ #ifdef _SYS_PARAM_H_
+ /* for pidfile.c */
