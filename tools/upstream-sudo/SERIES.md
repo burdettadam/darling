@@ -63,7 +63,7 @@ explicit so checkout cannot resolve their fork-only commits against upstream.
 | Selected component | Exact revision |
 |---|---|
 | darlingserver | `f49bb60910dc7661624235d4ab63b33e69efdc7d` |
-| XNU | `fc16296851a5f996594903721659131ab476719c` |
+| XNU | `625ede4977af783d58729b985982a60b9d32d786` |
 | Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
 | libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
 
@@ -84,6 +84,8 @@ The cohort also includes these independently reviewable checkpoints:
 | Ordinary IPC guest tests | [d6cca508](https://github.com/burdettadam/darling/commit/d6cca508bf88b3c3b82bddec35495fdddcda466b) | Four failure-preserving CTests before the independent file and privilege suites. |
 | Ownership input validation | [fc162968](https://github.com/burdettadam/darling-xnu/commit/fc16296851a5f996594903721659131ab476719c) | Reuse typed stat64 helpers for input errors; no native ownership mutation or guest-root authority. |
 | Group coverage details | [ca130b45](https://github.com/burdettadam/darling/commit/ca130b4565846521d39913fead6b8a2b1f32b613) | Keep successful lane identities and initial counts visible in logs without changing any assertion. |
+| Fortified resolver fixture | [af37aec1](https://github.com/burdettadam/darling-xnu/commit/af37aec15dbb18f6c9fdf94e466011d5b7a62328) | Allocate and bound the fixture's realpath result; retain every resolver assertion and hardening. |
+| Complete failed CTest logs | [303fae62](https://github.com/burdettadam/darling/commit/303fae62a4e74e9642b6a6bf02c58f3fea6d8498) | Print full failing suite output so early assertions are not lost in a final tail. |
 
 The recursive gitlink receipt in each run records the exact composed server,
 XNU and remaining component commits. No dependency is selected by a moving
