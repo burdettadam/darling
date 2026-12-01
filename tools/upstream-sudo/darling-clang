@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+: "${DARLING_SRC:?Set the source checkout matching the installed runtime}"
+: "${DARLING_PREFIX:?Set the installed Darling prefix}"
+: "${BUILD_DIR:?Set an out-of-source sudo build directory}"
+exec "${HOST_CLANG:-clang}" \
+    -target x86_64-apple-macos10.15 \
+    -isysroot "$DARLING_SRC/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk" \
+    -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 \
+    -B"$BUILD_DIR/toolchain" \
+    "$@"
