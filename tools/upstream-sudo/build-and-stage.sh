@@ -34,6 +34,22 @@ ln -s "$DARLING_PREFIX/libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld" 
 "$recipe/darling-clang" -Wall -Wextra -Werror "$recipe/pty-header.c" \
     -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$BUILD_DIR/pty-header"
 "$recipe/configure-sudo.sh" >"$BUILD_DIR/configure-output.log" 2>&1
+# Record the configured credential path before compilation, including a failed
+# build. Source conditionals alone do not establish which fallback sudo selected.
+python3 - "$BUILD_DIR/config.h" >"$BUILD_DIR/credential-config.txt" <<'PY'
+from pathlib import Path
+import sys
+
+lines = Path(sys.argv[1]).read_text().splitlines()
+print('Upstream sudo generated credential configuration:')
+for name in ('HAVE_SETRESUID', 'HAVE_SETREUID', 'HAVE_SETEUID',
+             'HAVE_SETRESGID', 'HAVE_SETREGID', 'HAVE_SETEGID', 'HAVE_SETGROUPS'):
+    matches = [line for line in lines
+               if line.startswith('#define ' + name + ' ') or
+               line == '/* #undef ' + name + ' */']
+    print('\n'.join(matches) if matches else name + ': not present in config.h')
+PY
+cat "$BUILD_DIR/credential-config.txt"
 make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1
 make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
 python3 "$recipe/sign-stage.py" "$SIGNER" "$STAGE_DIR" >"$BUILD_DIR/signing-manifest.json"

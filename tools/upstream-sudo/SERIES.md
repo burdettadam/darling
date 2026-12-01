@@ -21,8 +21,12 @@ plan, not a limit on the number of fixes the experiment may uncover.
 | Fork checkout | `darling:fix/fork-submodule-checkout` | Resolve unconfigured sibling submodules upstream while retaining recorded SHAs and explicit component forks. |
 | Reusable sudo build | `darling:build/upstream-sudo` | Build and sign unchanged sudo against a recorded, matching SDK/runtime; select the existing matching LibreSSL libraries. |
 | Server credential state | `darlingserver:feature/guest-credential-state` | Add six-ID storage and coherent snapshots while preserving the legacy protocol during preparation. |
-| Credential activation | XNU and Libc component branches, still to implement | Typed server operations, all getters/setters and libc wrappers, fork-time inheritance, exec, groups and taint. Activate as one tested cohort. |
+| Typed credential operations | `darlingserver:feature/guest-credential-operations` | Single-ID permission checks and transitions, serialized with task replacement. Paired operations remain unsupported pending reviewed evidence. |
+| Credential client | `darling-xnu:feature/server-backed-credentials` | Distinct real/effective getters, four typed setters, no client credential cache. Requires the matching server; not active in integration yet. |
+| Native Darwin evidence | `darling:test/darwin-credential-contracts` | Independently observe public paired-ID calls on disposable macOS runners; saved-ID observations require review before adoption. |
+| Credential activation | Coordinated server/XNU/Libc branches | Token readers, fork-time inheritance, exec, groups, taint and the legacy thread-identity interface remain gates. Activate as one tested cohort. |
 | Ownership and access contracts | `darling:experiment/guest-file-metadata` | Reproduce the guest ownership, private-file access, set-ID exec and native-host boundary independently of sudo. |
+| File object lifetime | `darling:feature/guest-file-identity` | CTest for descriptors, hard links, rename, unlink/name reuse, mutation failures and mode enforcement; independent of the backend choice. |
 | Ownership backend | Component branches after the backend is selected | One persistent object model for metadata queries, creation, ownership changes, descriptors, hard links, rename and copy-up. |
 | Prefix ownership | Server component branch after the backend is selected | Seed guest system ownership, preserve a host-manageable writable prefix and specify existing-prefix migration. |
 | Set-ID execution | Coordinated loader/server/XNU changes | Use the executed object's validated identity and mode; preserve real IDs, commit saved IDs only after successful exec and implement taint rules. |
@@ -39,13 +43,21 @@ tested. Branch names alone must never select a moving dependency during a run.
 - Reusable build recipe: [8fd27b1e](https://github.com/burdettadam/darling/commit/8fd27b1ef901e6765c4dff66537f9111bdb2789d).
 - Ownership and privilege diagnostics: [4793ce65](https://github.com/burdettadam/darling/commit/4793ce65c6207b5575cfaae996471a2d5d32f301).
 - PTY header fix: [1f2161f2](https://github.com/burdettadam/darling-libutil/commit/1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955).
+- CLI dependency fix: [41436185](https://github.com/burdettadam/darling/commit/41436185eced37b0de1ddc1adf2fc392db05d9c2). The first full build failed linking `hdiutil` because the CLI selection omitted its existing DiskArbitration dependency.
+- Server state and task lifetime preparation: [a9587102](https://github.com/burdettadam/darlingserver/commit/a958710280fc2da4bdfd59d01eedd9fcbd409e92).
+- Server typed operations and exec serialization: [11b2d93c](https://github.com/burdettadam/darlingserver/commit/11b2d93cd6ab27cadacac144fa46e7dcb1714355). Host regressions include a forced task-replacement race that fails before the serialization fix.
+- Credential client and 31 host assertions: [ac9f35ea](https://github.com/burdettadam/darling-xnu/commit/ac9f35ea22914a3584202dc331134c55651d81a8).
+- Native paired-ID suite: [9efd83b5](https://github.com/burdettadam/darling/commit/9efd83b54e060646aa3397c78b994aba024e4d40), [runner evidence](https://github.com/burdettadam/darling/actions/runs/46716686067). This does not qualify Darling or authorize an undocumented credential rule.
+- File object lifecycle suite and backend assessment: [0e50469e](https://github.com/burdettadam/darling/commit/0e50469e243c3edc3240f30475471984ec3177ee).
 
-The first integration run uses the committed baseline server/XNU/Libc revisions
-and the PTY header fix. Credential-state preparation and its review fixes are
-not active in that runtime. The newly created `darlingserver` and `darling-Libc`
-forks need GitHub's account-confirmation step before the connector can be granted
-write access. Keep any pending component work as a clearly labeled checkpoint;
-do not claim that a baseline integration run tests an unapplied component patch.
+GitHub access to the component forks is confirmed and the checkpoints above are
+published. The integration runtime still uses the committed baseline
+server/XNU/Libc revisions and the PTY header fix. The credential components are
+not active in it. Do not claim that a baseline integration run tests an unapplied
+component patch. The integration runner now also stages the ordinary file
+object test, records its independent result, and retains sudo's generated
+credential feature macros so the selected fallback can be established from
+configuration rather than assumed from source conditionals.
 
 ## Replacement acceptance gate
 

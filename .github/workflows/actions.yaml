@@ -46,7 +46,7 @@ jobs:
         id: build
         run: bash tools/upstream-sudo/build-integration.sh
 
-      - name: Run ordinary-user set-ID and access contracts in a fresh prefix
+      - name: Run ordinary-user file, set-ID and access contracts in a fresh prefix
         id: privileges
         if: always() && steps.build.outputs.runtime_ready == 'true'
         run: bash tools/upstream-sudo/run-privilege-contracts.sh
@@ -75,7 +75,7 @@ jobs:
             printf 'Source: `%s`. Full source build: `COMPONENTS=cli`, x86_64, no binary baseline packages.\n\n' "$GITHUB_SHA"
             printf '| Gate | Workflow step outcome |\n|---|---|\n'
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
-            printf '| Ordinary-user set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
+            printf '| Ordinary-user file/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
             printf '\nBootstrap execution is diagnostic evidence. It does not qualify normal set-ID execution or authentication. '
             printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
@@ -102,6 +102,11 @@ jobs:
               printf '::endgroup::\n'
             fi
           done
+          if [[ -f "$work/sudo-build/credential-config.txt" ]]; then
+            printf '::group::sudo-credential-configuration\n'
+            cat "$work/sudo-build/credential-config.txt"
+            printf '::endgroup::\n'
+          fi
           for status in "$work"/results/*.status; do
             if [[ -f "$status" ]]; then
               printf '%s: %s\n' "$(basename "$status")" "$(cat "$status")"
