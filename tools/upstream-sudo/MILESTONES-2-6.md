@@ -33,6 +33,13 @@ but guest ownership and privileged-entry failures prevented the intended sudo,
 authentication and session behavior. Cleanup completed without waiving those
 failures. See [FOURTH-CANDIDATE-RESULTS.md](FOURTH-CANDIDATE-RESULTS.md).
 
+The fifth candidate, `29b5fc8ded60ff8fcbdac53c1f1213403df113ad`, recorded
+2 passed, 9 failed and 11 not-run gates. All 128 baseline host tests and the
+isolated sudo build passed, but a Python 3.14 module-name collision failed the
+recipe aggregate and ownership preparation. Independent guest failures remained;
+system and direct execution were not reached. The saved-ID review emitted its
+explicit unresolved receipt. See [FIFTH-CANDIDATE-RESULTS.md](FIFTH-CANDIDATE-RESULTS.md).
+
 Milestone 1 (ownership backend and process-lifecycle boundaries) belongs to the
 other chat. Its implementation and qualification remain prerequisites; this
 track does not replace that work. The continuation starts at candidate
