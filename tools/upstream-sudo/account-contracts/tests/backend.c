@@ -6,7 +6,9 @@
 #include "../account-check.h"
 #include <errno.h>
 #include <grp.h>
+#include <pthread.h>
 #include <pwd.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -50,12 +52,94 @@ int getgroups(int capacity, gid_t *values)
     return 3;
 }
 
+static char *copy_text(char **cursor, const char *text)
+{
+    char *result = *cursor;
+    size_t bytes = strlen(text) + 1;
+    memcpy(result, text, bytes);
+    *cursor += bytes;
+    return result;
+}
+
+static int short_buffer(char *buffer, size_t capacity, void *record, size_t record_size)
+{
+    if (selected("range-prefix-write")) buffer[-1] = 0;
+    if (selected("range-suffix-write")) buffer[capacity] = 0;
+    if (selected("range-record-clobber")) memset(record, 0xa5, record_size);
+    return selected("range-wrong-status") ? EIO : ERANGE;
+}
+
+/* The shared-result faults return another object, so the real driver's exact
+ * result-pointer check rejects it without reading data another caller changes.
+ * Writes are mutex-protected; these controls introduce no C data race.
+ */
+static pthread_mutex_t shared_mutex = PTHREAD_MUTEX_INITIALIZER;
+static struct passwd shared_user;
+static struct group shared_group;
+
+static int copy_user(unsigned index, struct passwd *record, char *buffer, size_t capacity, struct passwd **result)
+{
+    const struct passwd *source = &users[index];
+    size_t required = strlen(source->pw_name) + strlen(source->pw_dir) + strlen(source->pw_shell) + 3;
+    *result = NULL;
+    if (capacity < required) return short_buffer(buffer, capacity, record, sizeof(*record));
+    *record = *source;
+    char *cursor = buffer;
+    record->pw_name = copy_text(&cursor, source->pw_name);
+    record->pw_dir = copy_text(&cursor, source->pw_dir);
+    record->pw_shell = copy_text(&cursor, source->pw_shell);
+    if (selected("reentrant-foreign-user")) record->pw_name = source->pw_name;
+    if (selected("reentrant-unterminated-user")) {
+        buffer[capacity - 1] = 'x';
+        record->pw_name = buffer + capacity - 1;
+    }
+    if (selected("full-suffix-write")) buffer[capacity] = 0;
+    *result = record;
+    if (selected("reentrant-shared-result")) {
+        pthread_mutex_lock(&shared_mutex);
+        shared_user = *record;
+        *result = &shared_user;
+        pthread_mutex_unlock(&shared_mutex);
+    }
+    return 0;
+}
+
+static int copy_group(struct group *record, char *buffer, size_t capacity, struct group **result)
+{
+    size_t padding = (sizeof(char *) - (uintptr_t)buffer % sizeof(char *)) % sizeof(char *);
+    size_t required = padding + 4 * sizeof(char *) + strlen(fixture_group.gr_name) + 1;
+    for (unsigned index = 0; index < 3; ++index) required += strlen(members[index]) + 1;
+    *result = NULL;
+    if (capacity < required) return short_buffer(buffer, capacity, record, sizeof(*record));
+    *record = fixture_group;
+    record->gr_mem = (char **)(buffer + padding);
+    char *cursor = buffer + padding + 4 * sizeof(char *);
+    record->gr_name = copy_text(&cursor, fixture_group.gr_name);
+    for (unsigned index = 0; index < 3; ++index) {
+        char *member = copy_text(&cursor, members[index]);
+        memcpy(buffer + padding + index * sizeof(member), &member, sizeof(member));
+    }
+    char *end = NULL;
+    memcpy(buffer + padding + 3 * sizeof(end), &end, sizeof(end));
+    if (selected("reentrant-foreign-members")) record->gr_mem = members;
+    if (selected("reentrant-short-vector")) record->gr_mem = (char **)(buffer + capacity - sizeof(char *));
+    if (selected("full-suffix-write")) buffer[capacity] = 0;
+    *result = record;
+    if (selected("reentrant-shared-result")) {
+        pthread_mutex_lock(&shared_mutex);
+        shared_group = *record;
+        *result = &shared_group;
+        pthread_mutex_unlock(&shared_mutex);
+    }
+    return 0;
+}
+
 int getpwnam_r(const char *name, struct passwd *record, char *buffer, size_t capacity, struct passwd **result)
 {
-    (void)buffer; (void)capacity;
     *result=NULL;
     for (unsigned index=0; index<4; ++index) if (!strcmp(name, users[index].pw_name)) {
-        *record=users[index]; *result=record;
+        int status = copy_user(index, record, buffer, capacity, result);
+        if (status) return status;
         if (selected("wrong-user-fields") || (index==3 && selected("caller-name-drift"))) record->pw_uid++;
     }
     return selected("lookup-error") ? EIO : 0;
@@ -63,10 +147,10 @@ int getpwnam_r(const char *name, struct passwd *record, char *buffer, size_t cap
 
 int getpwuid_r(uid_t uid, struct passwd *record, char *buffer, size_t capacity, struct passwd **result)
 {
-    (void)buffer; (void)capacity;
     *result=NULL;
     for (unsigned index=0; index<4; ++index) if (users[index].pw_uid==uid) {
-        *record=users[index]; *result=record;
+        int status = copy_user(index, record, buffer, capacity, result);
+        if (status) return status;
         if (selected("uid-lookup-drift")) record->pw_gid++;
     }
     return 0;
@@ -83,10 +167,10 @@ struct passwd *getpwent(void)
 
 int getgrnam_r(const char *name, struct group *record, char *buffer, size_t capacity, struct group **result)
 {
-    (void)buffer; (void)capacity;
     *result=NULL;
     if (!strcmp(name, fixture_group.gr_name)) {
-        *record=fixture_group; *result=record;
+        int status = copy_group(record, buffer, capacity, result);
+        if (status) return status;
         if (selected("wrong-group-fields")) record->gr_gid++;
     }
     return 0;
@@ -94,9 +178,8 @@ int getgrnam_r(const char *name, struct group *record, char *buffer, size_t capa
 
 int getgrgid_r(gid_t gid, struct group *record, char *buffer, size_t capacity, struct group **result)
 {
-    (void)buffer; (void)capacity;
     *result=NULL;
-    if (gid==fixture_group.gr_gid) { *record=fixture_group; *result=record; }
+    if (gid==fixture_group.gr_gid) return copy_group(record, buffer, capacity, result);
     return 0;
 }
 

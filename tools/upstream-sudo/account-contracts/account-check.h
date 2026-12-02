@@ -14,5 +14,7 @@ bool account_groups_read(struct account_groups *groups);
 bool account_groups_equal(const struct account_groups *left, const struct account_groups *right);
 void account_groups_free(struct account_groups *groups);
 void account_directory(const char *const names[4], uid_t uid, gid_t gid);
+void account_reentrant_buffers(const char *const names[4], uid_t uid, gid_t gid);
+void account_reentrant_concurrent(const char *const names[4], uid_t uid, gid_t gid);
 
 #endif

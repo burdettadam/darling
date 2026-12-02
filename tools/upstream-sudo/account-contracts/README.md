@@ -22,6 +22,8 @@ process group list are different observations.
 | `guest-accounts.pam-same-user` | Resolve the actual current UID, round-trip its name, then run `pam_start`, `pam_set_item(PAM_RUSER)`, `pam_acct_mgmt` and `pam_end` for that exact established caller. Require `PAM_SUCCESS`. |
 | `guest-accounts.pam-denied-shell` | First complete a successful account-only transaction for the valid fixture user; then require `PAM_PERM_DENIED` for its `/usr/bin/false` sibling. |
 | `guest-accounts.pam-unknown` | First complete the same successful positive control; then require `PAM_USER_UNKNOWN` for the reserved absent fixture account. |
+| `guest-accounts.reentrant-concurrent` | Four pthread callers each perform 16 rounds of all four reentrant passwd/group lookup APIs. Separate caller structures and buffers retain the expected public fields after every caller completes the other lookups. All 256 calls must succeed without crossing the caller's buffer bounds. |
+| `guest-accounts.reentrant-buffers` | Establish each existing fixture record, require `ERANGE` from each reentrant API with two insufficient nonzero buffer sizes, check guards outside the supplied buffers, then require successful full-buffer retries. |
 
 The account cases use the installed real service and its real
 `pam_opendirectory` account module. The conversation refuses every authentication
@@ -41,10 +43,32 @@ query supplies GID 1 (or 2 if the fixture GID were 1), which cannot equal the
 fixture GID or overflow, and requires both IDs exactly once in either order.
 It does not install the supplied base group or change process credentials.
 
+The reentrant cases cover `getpwnam_r`, `getpwuid_r`, `getgrnam_r`, and
+`getgrgid_r`. On success the returned record must be the caller's structure;
+public strings and the group-member vector must reside within that call's
+32 KiB buffer and be bounded before they are read. No password member is
+inspected, including its pointer. The short-buffer case uses valid pointers
+with lengths 1 and `sizeof(void *)`; each is too short for any staged name.
+It examines only the status and 64-byte guards on each side after an error,
+without assuming error-output fields or in-buffer bytes remain unchanged.
+The guards detect writes in those regions; they are not a general memory-safety
+proof or an assertion about arbitrary directory records fitting in 32 KiB.
+
+Concurrent workers keep counters in separate worker records and never call the
+shared checker. The main thread joins every worker before inspecting counters
+or emitting aggregate checks. Rendezvous points retain all four results until
+every caller finishes that round, and prevent buffer reuse during inspection.
+The 30-second rendezvous deadline and fixed round count bound synchronization;
+the existing 60-second guest process limit also covers a backend call that
+never returns. Internal provider serialization is allowed. These cases do not
+assert live database-change visibility, concurrent enumeration behavior,
+password access, or credential changes.
+
 ## Build and integration
 
-`run-direct-contracts.sh` compiles all three real source units using the matching
-source SDK, links `CoreFoundation`, `OpenDirectory` and `pam`, signs the image,
+The source-SDK integration compiles `account-contract.c`, `installed-groups.c`,
+`account-directory.c`, and `account-reentrant.c`, links `CoreFoundation`,
+`OpenDirectory` and `pam`, signs the image,
 and installs it as mode `0755` at:
 
 ```
@@ -61,7 +85,9 @@ remains a separate gate; this suite cannot satisfy it.
 The runner writes `results/account-fixture-build.status`,
 `results/account-contracts.status`, and
 `account-contracts/results/ctest.xml` under the candidate work directory.
-Its six cases are independently recorded even when privileged entry fails.
+Its eight cases are independently recorded even when privileged entry fails.
+The new translation unit uses the public pthread interfaces supplied by Darwin
+libSystem; native control builds explicitly pass `-pthread`.
 
 Standalone CMake registration requires `GUEST_RUNNER`, `ACCOUNT_GUEST_BINARY`,
 `ACCOUNT_CALLER_UID`, `ACCOUNT_CALLER_GID`, `ACCOUNT_FIXTURE_USER`,
@@ -86,6 +112,8 @@ ordinary-account acceptance gate passed with unchanged before/after input
 receipts and completed cleanup. The report records the exact image/receipt
 hashes and account-only PAM results. Existing privileged ownership, password,
 session and sudo-command gates remain independently failed or unqualified.
+The two reentrant cases were added afterward and have not yet been built or
+executed against the real source SDK/guest in that recorded run.
 
 ## Host controls and their limits
 
@@ -93,13 +121,22 @@ session and sudo-command gates remain independently failed or unqualified.
 python3 account-contracts/tests.py /path/to/cmake /path/to/ctest
 ```
 
-These native controls compile the real account driver and installed-group
+These native controls compile the real account driver, reentrant cases and installed-group
 observer with a synthetic libc/PAM backend and a control-only directory hook.
 They exercise positive and failing result paths, exact status handling,
 unchanged credentials/groups, positive prerequisites for rejection cases, and
 actual CTest registration/execution. Sentinel password strings must never be
 printed. The control backend cannot be selected by the production sources and
 is never installed or used as guest evidence.
+
+Reentrant controls supply proper caller-owned public storage, then separately
+inject wrong statuses, short-buffer guard writes, shared result objects,
+foreign strings/member vectors, unterminated strings, truncated pointer-vector
+spans, full-buffer guard writes and per-API mismatches. Another control changes
+the unspecified record bytes on `ERANGE` and must still pass. Shared-object
+fault writes are synchronized; the fixture rejects their result pointers
+before reading them. The controls therefore introduce no intentional C data
+race to test a threading contract.
 
 The controls do **not** compile `account-directory.c` or prove real Libinfo,
 OpenDirectory, PAM, source-SDK linking or guest behavior. Those require the real
@@ -113,6 +150,14 @@ implementation was used, and no backend behavior is changed.
 
 - [Apple's public getgrouplist manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/getgrouplist.3.html)
   describes discovery from group records, distinct from installing process groups.
+- [Apple's public passwd lookup manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/getpwnam_r.3.html)
+  and [group lookup manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/getgrnam_r.3.html)
+  document thread safety, caller-supplied storage and insufficient-buffer
+  `ERANGE` results. Their storage contract informs the new reentrant cases.
+- [The public Linux man-pages passwd reference](https://man7.org/linux/man-pages/man3/getpwnam.3.html)
+  records the POSIX successful result-pointer rule. Selected public Libinfo
+  provides that same pointer identity for both passwd and group APIs; the
+  tests do not transfer Linux-specific error or enumeration behavior to Darwin.
 - [Selected Libinfo](https://github.com/darlinghq/darling-Libinfo/tree/7e923de22d29cc300302a2ec8b6a1c64b8a76014/lookup.subproj)
   provides the existing passwd/group interfaces and their selected return values.
 - [The project's local OpenDirectory facade](../../../src/frameworks/OpenDirectory/CFOpenDirectory/src/CFOpenDirectoryLocal.c)

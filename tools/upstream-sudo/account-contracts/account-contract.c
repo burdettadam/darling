@@ -241,6 +241,7 @@ int main(int argc, char **argv)
     }
     mode = argv[1];
     if (strcmp(mode, "lookup") && strcmp(mode, "groups") && strcmp(mode, "opendirectory") &&
+        strcmp(mode, "reentrant-concurrent") && strcmp(mode, "reentrant-buffers") &&
         strcmp(mode, "pam-same-user") && strcmp(mode, "pam-denied-shell") && strcmp(mode, "pam-unknown")) {
         fputs("FAIL: unknown account case\n", stderr);
         return 2;
@@ -255,6 +256,8 @@ int main(int argc, char **argv)
     if (!strcmp(mode, "lookup")) lookup(names, uid, gid, unknown);
     else if (!strcmp(mode, "groups")) groups(names, gid);
     else if (!strcmp(mode, "opendirectory")) account_directory(names, uid, gid);
+    else if (!strcmp(mode, "reentrant-concurrent")) account_reentrant_concurrent(names, uid, gid);
+    else if (!strcmp(mode, "reentrant-buffers")) account_reentrant_buffers(names, uid, gid);
     else {
         struct passwd record, *found = NULL;
         char buffer[ACCOUNT_BUFFER], caller[ACCOUNT_BUFFER];

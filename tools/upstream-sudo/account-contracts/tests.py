@@ -12,7 +12,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent
 CMAKE, CTEST = sys.argv[1:3] if len(sys.argv) == 3 else (shutil.which('cmake'), shutil.which('ctest'))
-CASES = ('lookup', 'groups', 'opendirectory', 'pam-same-user', 'pam-denied-shell', 'pam-unknown')
+CASES = ('lookup', 'groups', 'opendirectory', 'pam-same-user', 'pam-denied-shell', 'pam-unknown',
+         'reentrant-concurrent', 'reentrant-buffers')
 
 
 class Driver(unittest.TestCase):
@@ -21,10 +22,10 @@ class Driver(unittest.TestCase):
         cls.temporary = tempfile.TemporaryDirectory(prefix='ordinary-account-controls-')
         cls.root = Path(cls.temporary.name)
         cls.binary = cls.root / 'account-contract'
-        subprocess.run([os.environ.get('CC_FOR_BUILD', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
+        subprocess.run([os.environ.get('CC_FOR_BUILD', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror', '-pthread',
             '-DDARLING_ACCOUNT_CONTROL=1', '-DDARLING_PAM_DRIVER_CONTROL=1',
             '-I' + str(ROOT.parent / 'pam-contracts/tests/include'),
-            str(ROOT / 'account-contract.c'), str(ROOT / 'installed-groups.c'),
+            str(ROOT / 'account-contract.c'), str(ROOT / 'installed-groups.c'), str(ROOT / 'account-reentrant.c'),
             str(ROOT / 'tests/backend.c'), '-o', str(cls.binary)], check=True)
 
     @classmethod
@@ -49,7 +50,7 @@ class Driver(unittest.TestCase):
             self.assertIn('FAIL:', text)
         return text
 
-    def test_six_driver_paths_accept_only_the_controlled_expected_results(self):
+    def test_eight_driver_paths_accept_only_the_controlled_expected_results(self):
         for case in CASES:
             with self.subTest(case=case):
                 self.invoke(case, passing=True)
@@ -77,6 +78,30 @@ class Driver(unittest.TestCase):
                         'directory-base-only'):
             with self.subTest(control=control):
                 self.invoke('groups', control)
+
+    def test_short_buffer_status_and_both_outside_guards_are_required(self):
+        for control in ('range-wrong-status', 'range-prefix-write', 'range-suffix-write'):
+            with self.subTest(control=control):
+                self.invoke('reentrant-buffers', control)
+
+    def test_unspecified_error_record_fields_are_not_examined(self):
+        self.invoke('reentrant-buffers', 'range-record-clobber', passing=True)
+
+    def test_reentrant_results_require_caller_storage_and_bounded_public_fields(self):
+        for case in ('reentrant-concurrent', 'reentrant-buffers'):
+            for control in ('reentrant-foreign-user', 'reentrant-foreign-members',
+                            'reentrant-shared-result', 'reentrant-unterminated-user',
+                            'reentrant-short-vector', 'full-suffix-write'):
+                with self.subTest(case=case, control=control):
+                    self.invoke(case, control)
+
+    def test_concurrent_lookup_failures_are_aggregated_after_every_worker_joins(self):
+        for control in ('wrong-user-fields', 'uid-lookup-drift', 'wrong-group-fields', 'lookup-error'):
+            with self.subTest(control=control):
+                text = self.invoke('reentrant-concurrent', control)
+                self.assertIn('PASS: every created concurrent caller is joined before aggregation', text)
+                self.assertIn('PASS: all concurrent rounds complete within the rendezvous deadline', text)
+                self.assertLess(len(text.splitlines()), 24)
 
     def test_directory_failure_cannot_become_a_passing_receipt(self):
         self.invoke('opendirectory', 'od-failure')
@@ -123,7 +148,7 @@ class Driver(unittest.TestCase):
             self.assertNotIn('failures=0', result.stdout)
 
     @unittest.skipUnless(CMAKE and CTEST, 'CMake and CTest are required for discovery controls')
-    def test_actual_ctest_registration_discovers_and_executes_all_six_control_cases(self):
+    def test_actual_ctest_registration_discovers_and_executes_all_eight_control_cases(self):
         build = self.root / 'ctest'
         arguments = ['-DGUEST_RUNNER=' + str(shutil.which('env')), '-DACCOUNT_GUEST_BINARY=' + str(self.binary),
             '-DACCOUNT_CALLER_UID=1001', '-DACCOUNT_CALLER_GID=1001',
@@ -145,11 +170,11 @@ class Driver(unittest.TestCase):
             env=dict(os.environ, ACCOUNT_CONTROL=''), text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('100% tests passed', result.stdout)
-        self.assertEqual(result.stdout.count('Test timeout computed to be: 90'), 6)
+        self.assertEqual(result.stdout.count('Test timeout computed to be: 90'), len(CASES))
         result = subprocess.run([CTEST, '--output-on-failure'], cwd=build,
             env=dict(os.environ, ACCOUNT_CONTROL='root-entry'), text=True, capture_output=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('6 tests failed out of 6', result.stdout)
+        self.assertIn(f'{len(CASES)} tests failed out of {len(CASES)}', result.stdout)
 
     @unittest.skipUnless(CMAKE, 'CMake is required for configuration controls')
     def test_missing_registration_inputs_fail(self):

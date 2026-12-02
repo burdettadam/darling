@@ -23,7 +23,8 @@ foreach(id ACCOUNT_CALLER_UID ACCOUNT_CALLER_GID ACCOUNT_FIXTURE_UID ACCOUNT_FIX
     endif()
 endforeach()
 if(BUILD_TESTING)
-    foreach(case lookup groups opendirectory pam-same-user pam-denied-shell pam-unknown)
+    foreach(case lookup groups opendirectory pam-same-user pam-denied-shell pam-unknown
+            reentrant-concurrent reentrant-buffers)
         add_test(NAME "guest-accounts.${case}" COMMAND ${GUEST_RUNNER} "${ACCOUNT_GUEST_BINARY}"
             "${case}" "${PAM_SERVICE}" "${ACCOUNT_FIXTURE_USER}" "${ACCOUNT_FIXTURE_UID}"
             "${ACCOUNT_FIXTURE_GID}" "${ACCOUNT_UNKNOWN_UID}" "${ACCOUNT_CALLER_UID}" "${ACCOUNT_CALLER_GID}")
