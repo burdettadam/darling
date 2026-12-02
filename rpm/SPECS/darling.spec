@@ -346,10 +346,13 @@ PACKAGE_SUFFIXES=(
 )
 pushd build
 	for index in "${!PACKAGE_SUFFIXES[@]}"; do
-		rm -rf tmp/${PACKAGE_SUFFIXES[index]}
-		DESTDIR=tmp/${PACKAGE_SUFFIXES[index]} %{__cmake} -DCOMPONENT=${DARLING_COMPONENTS[index]} -P cmake_install.cmake
-		find tmp/${PACKAGE_SUFFIXES[index]} \( ! -type d -o -type d -empty \) -printf '"/%%P"\n' > files.${PACKAGE_SUFFIXES[index]}.txt
-		cp -rla tmp/${PACKAGE_SUFFIXES[index]}/. %{?buildroot}/
+		component_destdir="tmp/${PACKAGE_SUFFIXES[index]}"
+		rm -rf "$component_destdir"
+		mkdir -p "$component_destdir"
+		component_destdir="$(cd "$component_destdir" && pwd -P)"
+		DESTDIR="$component_destdir" %{__cmake} -DCOMPONENT=${DARLING_COMPONENTS[index]} -P cmake_install.cmake
+		find "$component_destdir" \( ! -type d -o -type d -empty \) -printf '"/%%P"\n' > files.${PACKAGE_SUFFIXES[index]}.txt
+		cp -rla "$component_destdir"/. "%{?buildroot}/"
 	done
 %if %{with upstream_sudo}
 	python3 ../tools/upstream-sudo/package_producer.py metadata --selection sudo-package-selection.json \

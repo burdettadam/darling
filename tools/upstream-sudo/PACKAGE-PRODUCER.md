@@ -60,7 +60,10 @@ cmake -S "$package_source" -B "$package_build" \
 ```
 
 The existing component install must use a separate, existing, absolute
-`DESTDIR`. The provider refuses a live install without it. Files are copied
+`DESTDIR`. The native recipe loops create their component staging directories
+and pass their canonical absolute paths, including Debian's
+`debian/tmp/cli` and RPM's `build/tmp/cli`. The provider keeps rejecting relative,
+missing, aliased or protected destinations. Files are copied
 without stripping, relinking or re-signing. Guest `/usr` goes beneath the
 normal `usr/libexec/darling/usr` package path; guest `/etc` and `/var` go under
 `usr/libexec/darling/private`, matching Darling's existing guest aliases.
@@ -137,10 +140,13 @@ The installed program is the unchanged pinned sudo source identified by the
 system build receipt. No restricted source, disassembly, module implementation
 or external code was copied; component pins remain unchanged.
 
-`upstream_sudo_package_producer` runs 19 host controls, including the actual
+`upstream_sudo_package_producer` runs 23 host controls, including the actual
 CMake producer graph, exact temporary-tree payload/mode binding, prerequisite
 failure, source-copy drift, Debian rule failure propagation and configuration
-metadata. Qualification and native-tool facades used by individual controls
+metadata. The actual Debian install targets and RPM component shell loop also
+run through CMake into the real destination validator, starting with absent
+staging directories and checking component-failure propagation. Qualification
+and native-tool facades used by individual controls
 are explicitly host fixtures. They neither execute a guest nor qualify an
 archive or package-manager lifecycle. The standalone command is:
 

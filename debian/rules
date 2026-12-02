@@ -91,11 +91,16 @@ override_dh_auto_test-arch:
 
 override_dh_auto_install-indep:
 	set -e; cd debbuild; $(foreach INDEX,$(INDICES), \
-		DESTDIR=../debian/tmp/$(word $(INDEX),$(PACKAGE_SUFFIXES)) cmake -DCOMPONENT=$(word $(INDEX),$(DARLING_COMPONENTS)) -P cmake_install.cmake ; \
+		component_destdir="../debian/tmp/$(word $(INDEX),$(PACKAGE_SUFFIXES))"; \
+		mkdir -p "$$component_destdir"; \
+		component_destdir=$$(cd "$$component_destdir" && pwd -P); \
+		DESTDIR="$$component_destdir" cmake -DCOMPONENT=$(word $(INDEX),$(DARLING_COMPONENTS)) -P cmake_install.cmake ; \
 	)
 
 override_dh_auto_install-arch:
-	cd debbuild-native && DESTDIR=../debian/tmp/core-native cmake -DCOMPONENT=core_native -P cmake_install.cmake
+	set -e; cd debbuild-native; mkdir -p ../debian/tmp/core-native; \
+		component_destdir=$$(cd ../debian/tmp/core-native && pwd -P); \
+		DESTDIR="$$component_destdir" cmake -DCOMPONENT=core_native -P cmake_install.cmake
 
 # The host libraries the Mach-O binaries load through their ELF wrappers ($(macho:Depends))
 override_dh_makeshlibs-indep:

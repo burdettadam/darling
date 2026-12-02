@@ -3,6 +3,8 @@
 import json
 import os
 from pathlib import Path
+import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -84,6 +86,13 @@ class Producer(unittest.TestCase):
     def test_active_or_source_root_cannot_be_used_as_package_destdir(self):
         for path in (Path('/'), Path('/usr'), self.work, self.source, self.root,
                      self.stage, self.stage / 'usr'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                producer.package_root(path, self.selected)
+
+    def test_package_destdir_still_requires_an_existing_canonical_absolute_directory(self):
+        alias = self.root / 'alias'
+        alias.symlink_to(self.destdir)
+        for path in (Path('package'), self.root / 'missing', alias):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 producer.package_root(path, self.selected)
 
@@ -264,6 +273,119 @@ class DebianHooks(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual((self.debian / 'conffiles').read_text(), '/etc/existing-setting\n')
             del self.env[variable]
+
+
+@unittest.skipUnless(CMAKE, 'CMake is required for the actual native install-loop controls')
+class NativeInstallLoops(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='sudo-package-install-')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name) / 'source tree'
+        self.root.mkdir()
+        for name in ('bin', 'build', 'debbuild', 'debbuild-native', 'buildroot', 'work', 'verified'):
+            (self.root / name).mkdir()
+        (self.root / 'bin/cmake').symlink_to(Path(CMAKE).resolve())
+        # Exercise the real destination validator at the install boundary. This
+        # small payload replaces the expensive build, never qualification.
+        checker = self.root / 'check-install.py'
+        checker.write_text(
+            'import json, os, pathlib, sys\n'
+            f'sys.path.insert(0, {str(RECIPE)!r})\n'
+            'import package_producer\n'
+            'root=pathlib.Path(__file__).resolve().parent\n'
+            'destination=package_producer.package_root(pathlib.Path(os.environ["DESTDIR"]),\n'
+            ' {"work":str(root/"work"), "verified_checkout":str(root/"verified"), "source":str(root)})\n'
+            'component=sys.argv[1]\n'
+            'with (root/"installs.jsonl").open("a") as out:\n'
+            ' out.write(json.dumps({"component":component,"destdir":str(destination)})+"\\n")\n'
+            'if os.environ.get("FIXTURE_FAIL_COMPONENT")==component: sys.exit(17)\n'
+            'payload=destination/"usr/share/install-fixture"/component\n'
+            'payload.parent.mkdir(parents=True,exist_ok=True)\n'
+            'payload.write_text(component+"\\n")\n')
+        installer = (
+            'cmake_minimum_required(VERSION 3.13)\n'
+            f'execute_process(COMMAND [=[{sys.executable}]=] [=[{checker}]=] "${{COMPONENT}}"\n'
+            ' RESULT_VARIABLE install_result)\n'
+            'if(NOT install_result EQUAL 0)\n'
+            ' message(FATAL_ERROR "Fixture component installation failed: ${install_result}")\n'
+            'endif()\n')
+        for name in ('build', 'debbuild', 'debbuild-native'):
+            (self.root / name / 'cmake_install.cmake').write_text(installer)
+        self.env = dict(os.environ, PATH=str(self.root / 'bin') + os.pathsep + os.environ['PATH'])
+
+    def calls(self):
+        path = self.root / 'installs.jsonl'
+        return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+
+    def debian_install(self, target='indep'):
+        return subprocess.run(['make', '-f', str(ROOT / 'debian/rules'),
+                               'override_dh_auto_install-' + target],
+                              cwd=self.root, env=self.env, text=True, capture_output=True)
+
+    @staticmethod
+    def component_list(text, name, debian=False):
+        if debian:
+            body = re.search(r'^' + name + r' = \\\n((?:\t.*\n)+)', text, re.M).group(1)
+            return body.replace('\\', ' ').split()
+        body = re.search(r'^' + name + r'=\(\n(.*?)^\)', text, re.M | re.S).group(1)
+        return [line.strip() for line in body.splitlines() if not line.startswith('%')]
+
+    def rpm_install(self):
+        text = (ROOT / 'rpm/SPECS/darling.spec').read_text()
+        # Execute the spec's actual component loop, expanding only its literal
+        # CMake/buildroot macros and printf escape. This is not an rpmbuild run.
+        loop = re.search(r'^pushd build\n\tfor index .*?^\tdone\n', text, re.M | re.S).group(0)
+        loop = loop.replace('%{__cmake}', shlex.quote(str(CMAKE)))
+        loop = loop.replace('%{?buildroot}', str(self.root / 'buildroot')).replace('%%', '%')
+        arrays = ''.join(name + '=(' + ' '.join(map(shlex.quote, self.component_list(text, name))) + ')\n'
+                         for name in ('DARLING_COMPONENTS', 'PACKAGE_SUFFIXES'))
+        return subprocess.run(['bash', '-e', '-c', arrays + loop],
+                              cwd=self.root, env=self.env, text=True, capture_output=True)
+
+    def assert_destinations(self, components, suffixes, parent):
+        self.assertEqual(self.calls(), [{'component': component, 'destdir': str(parent / suffix)}
+                                       for component, suffix in zip(components, suffixes)])
+        for component, suffix in zip(components, suffixes):
+            self.assertEqual((parent / suffix / 'usr/share/install-fixture' / component).read_text(),
+                             component + '\n')
+
+    def test_debian_install_targets_create_and_pass_their_absolute_staging_directories(self):
+        text = (ROOT / 'debian/rules').read_text()
+        self.assertFalse((self.root / 'debian/tmp').exists())
+        result = self.debian_install()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        components = self.component_list(text, 'DARLING_COMPONENTS', debian=True)
+        suffixes = self.component_list(text, 'PACKAGE_SUFFIXES', debian=True)
+        self.assert_destinations(components, suffixes, self.root / 'debian/tmp')
+        result = self.debian_install('arch')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assert_destinations(components + ['core_native'], suffixes + ['core-native'],
+                                 self.root / 'debian/tmp')
+
+    def test_rpm_install_loop_creates_and_passes_its_absolute_staging_directories(self):
+        text = (ROOT / 'rpm/SPECS/darling.spec').read_text()
+        self.assertFalse((self.root / 'build/tmp').exists())
+        result = self.rpm_install()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        components = self.component_list(text, 'DARLING_COMPONENTS')
+        suffixes = self.component_list(text, 'PACKAGE_SUFFIXES')
+        self.assert_destinations(components, suffixes, self.root / 'build/tmp')
+        for component, suffix in zip(components, suffixes):
+            self.assertEqual((self.root / 'buildroot/usr/share/install-fixture' / component).read_text(),
+                             component + '\n')
+            self.assertEqual((self.root / 'build' / ('files.' + suffix + '.txt')).read_text(),
+                             '"/usr/share/install-fixture/' + component + '"\n')
+
+    def test_native_install_loops_propagate_a_failed_cli_component(self):
+        self.env['FIXTURE_FAIL_COMPONENT'] = 'cli'
+        for install in (self.debian_install, self.rpm_install):
+            with self.subTest(install=install.__name__):
+                result = install()
+                self.assertNotEqual(result.returncode, 0)
+                calls = self.calls()
+                self.assertEqual(calls[-1]['component'], 'cli')
+                self.assertNotIn('ffi', [call['component'] for call in calls])
+                (self.root / 'installs.jsonl').unlink()
 
 
 @unittest.skipUnless(CMAKE, 'CMake is required for the actual producer graph controls')
