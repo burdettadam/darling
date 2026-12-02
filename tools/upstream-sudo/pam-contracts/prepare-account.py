@@ -94,12 +94,12 @@ def records(data, field_count):
         yield fields[0], number, primary_group
 
 
-def prepare(prefix, output, name, uid, gid):
+def prepare(prefix, output, name, uid, gid, include_sudo_service=False):
     """Only output is written; prefix is a snapshot of an owned, stopped guest."""
     if not re.fullmatch(r"darling-sudo-test-[a-z0-9-]+", name) or len(name) > 24:
         raise ValueError("Use a disposable darling-sudo-test-NAME account stem of at most 24 characters")
-    if not 1000 <= uid < 2**32 - 3 or not 1000 <= gid < 2**32 - 1:
-        raise ValueError("Choose non-root guest fixture IDs with room for three consecutive user IDs")
+    if not 1000 <= uid < 2**32 - 4 or not 1000 <= gid < 2**32 - 1:
+        raise ValueError("Choose non-root fixture IDs with room for three users and one absent UID")
     prefix = Path(prefix)
     output = Path(output)
     if prefix.is_symlink() or not prefix.is_dir() or output.exists() or output.is_symlink():
@@ -117,10 +117,12 @@ def prepare(prefix, output, name, uid, gid):
     for filename, field_count in ACCOUNT_FILES.items():
         for existing_name, existing_id, primary_group in records(original[filename], field_count):
             if existing_name in used_names or primary_group == gid or existing_id in (
-                {gid} if filename == "group" else {uid, uid + 1, uid + 2}):
+                {gid} if filename == "group" else {uid, uid + 1, uid + 2, uid + 3}):
                 raise ValueError("A fixture name or numeric identity already exists in the guest")
     new_paths = ["private/etc/pam.d/" + SERVICE_NAME,
         "opt/darling-pam-contracts/correct-password", "opt/darling-pam-contracts/wrong-password"]
+    if include_sudo_service:
+        new_paths.append("private/etc/pam.d/sudo")
     new_paths.extend("Users/" + names[role] for role in ("valid", "locked", "denied_shell"))
     for relative in new_paths:
         require_absent(prefix, relative)
@@ -141,6 +143,8 @@ def prepare(prefix, output, name, uid, gid):
         "private/etc/pam.d/" + SERVICE_NAME: (SERVICE.encode(), 0o644, 0, 0),
         "opt/darling-pam-contracts/correct-password": (password + b"\n", 0o600, 0, 0),
         "opt/darling-pam-contracts/wrong-password": (wrong + b"\n", 0o600, 0, 0)}
+    if include_sudo_service:
+        staged["private/etc/pam.d/sudo"] = (SERVICE.encode(), 0o644, 0, 0)
     output.mkdir(mode=0o700)
     inventory = []
     try:
@@ -167,7 +171,8 @@ def prepare(prefix, output, name, uid, gid):
                 os.fchmod(stream.fileno(), 0o600)
         manifest = {"format": 1, "installed": False, "authentication_qualified": False,
             "prefix": str(prefix.resolve()), "service": SERVICE_NAME, "accounts": names,
-            "first_uid": uid, "gid": gid, "files": inventory,
+            "first_uid": uid, "unknown_uid": uid + 3, "gid": gid, "files": inventory,
+            "include_sudo_service": include_sudo_service,
             "source_sha256": {filename: digest(data) for filename, data in original.items()},
             "source_native_metadata": {filename: pair[1] for filename, pair in inputs.items()},
             "must_be_absent": new_paths,
@@ -189,6 +194,8 @@ def main():
     parser.add_argument("--name", default="darling-sudo-test-auth")
     parser.add_argument("--uid", type=int, required=True)
     parser.add_argument("--gid", type=int, required=True)
+    parser.add_argument("--include-sudo-service", action="store_true",
+        help="Also stage the same real PAM profile at the absent guest sudo service path")
     args = parser.parse_args()
     # This entry point may read only an integration-owned guest, never /etc or
     # an existing personal prefix. Unit controls call prepare on synthetic files.
@@ -198,7 +205,7 @@ def main():
     root = Path(experiment).resolve()
     if root == Path("/") or any(root not in path.resolve().parents for path in (args.prefix, args.output)):
         parser.error("Both prefix and new output must be inside the disposable work directory")
-    manifest = prepare(args.prefix, args.output, args.name, args.uid, args.gid)
+    manifest = prepare(args.prefix, args.output, args.name, args.uid, args.gid, args.include_sudo_service)
     # Do not log password contents, hashes, account-file bodies or private backups.
     print(json.dumps({"format": 1, "installed": False, "prepared_accounts": 3,
         "service": manifest["service"], "authentication_qualified": False}, sort_keys=True))

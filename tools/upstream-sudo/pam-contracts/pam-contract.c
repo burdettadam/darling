@@ -222,6 +222,10 @@ static void transaction(const char *service, const char *user, const char *passw
 
     if (terminal != NULL)
         had_before = active_accounting(terminal->name, &before);
+    if (had_before && before.ut_type != USER_PROCESS) {
+        check(false, "the disposable PTY has no preexisting login-process record");
+        return;
+    }
 
     status = pam_start(service, user, &conversation, &handle);
     pam_result(status == PAM_SUCCESS ? handle : NULL, phase, "pam_start", status, PAM_SUCCESS);

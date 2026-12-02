@@ -44,6 +44,7 @@ def main():
         assert len(encoded) == 13 and account_rows[receipt["accounts"]["locked"]][1] == "*"
         assert account_rows[receipt["accounts"]["denied_shell"]][-1] == "/usr/bin/false"
         assert receipt["accounts"]["unknown"] not in account_rows
+        assert receipt["unknown_uid"] == 60013 and not any(row[2] == "60013" for row in account_rows.values())
         print("PASS: ordinary hashes are masked and explicit locked/shell/unknown fixtures are distinct")
 
         crypt = ctypes.CDLL(ctypes.util.find_library("crypt")).crypt
@@ -64,9 +65,17 @@ def main():
         assert not (stage / "private/etc/pam.d/other").exists()
         print("PASS: private modes and a separate real PAM service preserve the default fallback")
 
+        alias_output = work / "stage-with-sudo"
+        alias = module.prepare(prefix, alias_output, "darling-sudo-test-auth", 60010, 60020, include_sudo_service=True)
+        assert alias["include_sudo_service"] and "private/etc/pam.d/sudo" in alias["must_be_absent"]
+        assert (alias_output / "stage/private/etc/pam.d/sudo").read_text() == module.SERVICE
+        assert not (stage / "private/etc/pam.d/sudo").exists()
+        print("PASS: the explicit sudo service alias uses the same real profile and remains absent by default")
+
         cases = ("existing-output", "nested-output", "invalid-name", "root-id", "uid-collision", "gid-collision",
             "primary-gid-collision", "name-collision", "unknown-collision", "malformed-record", "symlink-file",
-            "symlink-directory", "existing-home", "existing-service", "symlink-fixture-parent")
+            "symlink-directory", "existing-home", "existing-service", "symlink-fixture-parent",
+            "unknown-uid-collision", "existing-sudo-service")
         for case in cases:
             for filename, data in originals.items():
                 (etc / filename).write_bytes(data)
@@ -83,6 +92,8 @@ def main():
                 uid = 0
             elif case == "uid-collision":
                 (etc / "passwd").write_bytes(originals["passwd"] + b"existing:*:60010:1000:Existing:/tmp:/bin/sh\n")
+            elif case == "unknown-uid-collision":
+                (etc / "passwd").write_bytes(originals["passwd"] + b"existing:*:60013:1000:Existing:/tmp:/bin/sh\n")
             elif case == "gid-collision":
                 (etc / "group").write_bytes(originals["group"] + b"existing:*:60020:\n")
             elif case == "primary-gid-collision":
@@ -101,15 +112,15 @@ def main():
             elif case == "existing-home":
                 created = prefix / "Users" / name
                 created.mkdir(parents=True)
-            elif case == "existing-service":
-                created = etc / "pam.d/darling-sudo-test"
-                created.parent.mkdir(parents=True)
+            elif case in ("existing-service", "existing-sudo-service"):
+                created = etc / ("pam.d/sudo" if case == "existing-sudo-service" else "pam.d/darling-sudo-test")
+                created.parent.mkdir(parents=True, exist_ok=True)
                 created.write_text("existing private fixture profile\n")
             elif case == "symlink-fixture-parent":
                 created = prefix / "opt"
                 created.symlink_to(work, target_is_directory=True)
             try:
-                module.prepare(prefix, destination, name, uid, gid)
+                module.prepare(prefix, destination, name, uid, gid, include_sudo_service=(case == "existing-sudo-service"))
             except (ValueError, OSError):
                 pass
             else:
@@ -127,7 +138,7 @@ def main():
             assert destination == output or not destination.exists()
             print("PASS: rejected account preparation " + case)
         assert json.loads((output / "manifest.json").read_text())["source_sha256"] == receipt["source_sha256"]
-        print(f"PAM_ACCOUNT_STAGE_RESULT controls={4 + len(cases)} failures=0 installed=false")
+        print(f"PAM_ACCOUNT_STAGE_RESULT controls={5 + len(cases)} failures=0 installed=false")
 
 
 if __name__ == "__main__":

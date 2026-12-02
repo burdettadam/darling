@@ -18,7 +18,7 @@ python3 tools/upstream-sudo/pam-contracts/prepare-account.py \
   --uid 60010 --gid 60020
 ```
 
-The UID and the next two UIDs, group ID, all account names and the reserved
+The UID and the next three UIDs, group ID, all account names and the reserved
 unknown-account name must be absent from the prefix. A group ID already used as
 an existing user's primary group also conflicts. New service, password and home
 paths must not exist, and their parents must not be symlinks. The output stage
@@ -30,7 +30,7 @@ byte-for-byte unchanged. The stage supplies these disposable records:
 | Valid | Real randomly generated password hash, `/bin/sh`, ordinary UID and home. |
 | Locked password | `*` in the master password field; no usable hash. This tests password unavailability, not a directory account-lockout policy. |
 | Denied shell | The valid fixture hash with `/usr/bin/false`; the existing OpenDirectory PAM account check rejects this shell. |
-| Unknown | Reserved name, deliberately absent from both account files. |
+| Unknown | Reserved name and `first_uid + 3`, deliberately absent from both account files. |
 
 The host's existing `crypt` library generates the fixture hash through its public
 interface, using the two-character salt format documented by the selected guest
@@ -53,7 +53,11 @@ password required pam_deny.so.2
 session required pam_uwtmp.so.2
 ```
 
-The existing default `other` profile and the normal `sudo` service are untouched.
+The existing default `other` profile is untouched. By default the normal `sudo`
+service is untouched as well. Explicit `--include-sudo-service` also stages the
+same profile at `/etc/pam.d/sudo`, provided that path does not already exist;
+the manifest includes it in `files` and `must_be_absent`. Both copies require
+the same real modules and have the same terminal-session limitation.
 The profile requires a real password check and OpenDirectory account check. Its
 session component is the existing `pam_uwtmp` implementation: it writes a user
 session record and closes it or restores the previous terminal record. It needs
@@ -110,11 +114,14 @@ qualify password denial.
 The driver opens a real PTY and passes its actual terminal name as `PAM_TTY`.
 It reads the public utmpx interface before session setup, immediately after open,
 and after close. Open must expose a `USER_PROCESS` entry for the requested user
-and fixture PID. Close must restore a prior active entry, if present; otherwise
+and fixture PID. Close must restore a prior `USER_PROCESS` entry, if present; otherwise
 it must remove the active entry and expose a corresponding `DEAD_PROCESS`
 record. Dead records are matched by ID and PID, because user and terminal fields
 are not meaningful for that record type. Session return codes alone are not
 enough to pass. Both PTY descriptors close on every completed path.
+An unexpected preexisting `LOGIN_PROCESS` record is outside this fresh-PTY
+fixture's scope and fails before PAM setup; the selected module preserves that
+record type instead of changing it to `USER_PROCESS`.
 
 The final marker includes `account_matrix=requested session_accounting=utmpx`.
 A zero-failure marker without those fields does not qualify this extended
