@@ -46,11 +46,11 @@ from moving `integration/sudo-replacement` while milestone 1 is in progress.
 
 | Milestone | Implemented preparation and test machinery | Actual acceptance boundary |
 |---|---|---|
-| 2: independent guest contracts | IPC, attribute, groups, file-object, privilege and paired-ID suites; additional concurrent credential, fork-activation and exec-transition fixtures. Saved-ID semantics retain a separate review gate. | First candidate passed four IPC CTests, 2,773 attribute checks and 22 ordinary-group checks. File ownership, set-ID/access, privileged group lanes and paired IDs failed. Concurrent/fork/exec completion, reviewed saved-ID rules, persistent ownership and copy-up still need their own evidence. |
-| 3: direct sudo and policy | Eleven direct sudo/visudo cases and three separately reseeded active-policy profiles. Negative checks require the expected diagnostic and status, and a positive direct-execution control from the same candidate. | All eleven direct cases failed in the first candidate; the unsafe active-policy profiles did not run. Passing normal guest ownership/privilege and direct positive execution are still required. |
-| 4: PAM and command behavior | Disposable account/profile preparation, stopped-prefix installation/restoration, before/after input receipts, the raw-PAM account/session fixture, five actual-sudo authentication cases, and seven command/terminal cases. | The first candidate reached no real-PAM or authenticated-sudo result; all seven command cases failed at the direct execution boundary. The new machinery still needs matched guest execution, real password/account decisions and observable session cleanup. |
-| 5: delivery and upgrade | Separate unchanged-source system build, dependency/signing inspection, host file-preservation rehearsal, gated normal-path transactions and a reusable runtime-suite entry point. | System recipe 13/13 and host file rehearsal passed, but the package inventory failed for the missing system PAM service. Normal `/usr/bin/sudo` execution, fresh/existing-prefix upgrade/restart/persistence, runtime rollback and real Debian/RPM package-manager operations remain unqualified. |
-| 6: one candidate and PR series | Exact source/runtime receipts, per-phase execution seals, explicit required cases and a fail-closed acceptance ledger; component changes remain separately reviewable. | First candidate preserved 128/128 host regressions. The complete guest and delivery matrix must pass on one exact candidate before final scope/review decisions. Host success does not complete this milestone. |
+| 2: independent guest contracts | IPC, attribute, groups, file-object, privilege, paired-ID and concurrent/fork/exec suites; ordinary ownership persistence and overlay copy-up producer with stopped backing observations. Saved-ID review emits an explicit unresolved receipt. | Fourth candidate passed four IPC CTests, 2,773 attribute checks and 22 ordinary-group checks. File ownership, set-ID/access, privileged groups and paired IDs failed; concurrent/fork/exec fixtures failed privileged entry. New persistence/copy-up preparation still needs guest evidence, and the general saved-ID rule remains unresolved. |
+| 3: direct sudo and policy | Eleven direct sudo/visudo cases and three separately reseeded active-policy profiles. Negative checks require the expected diagnostic/status and a same-candidate positive control. The isolated plugin configuration is bound to the produced build receipt. | Fourth candidate attempted and failed all eleven direct cases at ownership/privilege boundaries. Unsafe active-policy profiles remain blocked by the missing direct positive result. |
+| 4: PAM and command behavior | Disposable accounts, stopped-prefix installation/restoration, private/public before/after input checks, raw-PAM account/session contracts, five actual-sudo authentication cases and seven command/terminal cases. | Fourth candidate passed all four startups and matching input checks, then failed guest metadata and privileged entry. All 13 PAM/authentication/command cases were attempted; password/account/session bodies were not qualified. |
+| 5: delivery and upgrade | Unchanged-source system build, real production PAM service and dependency/signing inspection; gated normal-path transactions and 24 cases per fresh/existing/restarted scenario; opt-in producer in the existing CLI package with Debian/RPM recipe integration. | Fourth candidate passed both 21-test recipes and host file rehearsal; it still lacked the later production PAM service. The new preparation requires a rebuilt candidate. Normal-path execution, restored-prefix viability and actual package-manager install/upgrade/remove/rollback remain unqualified. |
+| 6: one candidate and PR series | Exact source/runtime receipts, immutable phase seals, required original case sets, recomputed delivery evidence and a fail-closed acceptance ledger; separately reviewable fork commits. | Fourth candidate preserved 128/128 host regressions. Every guest and delivery gate must pass on one exact candidate before final scope/review decisions. Host controls and provenance integrity do not complete this milestone. |
 
 ## Newly implemented PAM and delivery preparation
 
@@ -88,6 +88,21 @@ The [normal-path delivery transaction](DELIVERY.md) remains gated on the earlier
 guest and inventory prerequisites. Its restore path stays available after a
 failed run. Host file rehearsal and a transaction implementation are preparation;
 they do not constitute package-manager installation, upgrade or removal evidence.
+
+The [production PAM service](PRODUCTION-PAM.md) uses the real OpenDirectory
+authentication/account and utmpx session modules. Its source and configured
+service selection are bound to the system build and sealed inventory. The
+[normal-path runner](delivery-runtime/README.md) preserves the original 24 guest
+cases for each of three scenarios and checks original-object restoration and
+retained guest state. It records an explicit blocked result before mutation if
+any earlier gate is missing.
+
+The [CLI package producer](PACKAGE-PRODUCER.md) keeps the shim as the default.
+Its opt-in selection requires every earlier sealed gate, exact live sources and
+runtime, and the canonical system inventory. Only then does the existing CLI
+component become the sole producer of the staged upstream payload. Native
+package archives and package-manager lifecycle behavior remain separate required
+evidence; host staging and conffile metadata do not supply those results.
 
 The policy-only profile disables authentication solely to isolate authorization
 and command behavior. It is confined to a separate disposable prefix and restored
