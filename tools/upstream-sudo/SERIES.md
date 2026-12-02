@@ -91,6 +91,7 @@ The cohort also includes these independently reviewable checkpoints:
 | Guest token coherence | [8c56af43](https://github.com/burdettadam/darlingserver/commit/8c56af43dcbd83b88e25368744043c5ca3af6016) | Explicit trusted kernel construction, coherent guest initialization/internal updates, unchanged failing activation fixture and reviewed preparation-test migration. |
 | Received RPC descriptor ownership | [27efd291](https://github.com/burdettadam/darlingserver/commit/27efd2912b7300b735f766d66019c5d5d1beea86) | Validate a separate received-FD inventory and complete reply mappings; close malformed, ignored and borrowed-forwarded descriptors exactly once. Preserve negative/EINTR ownership and wire layouts. |
 | Native RPC truncation flags | [0ad86bde](https://github.com/burdettadam/darling-xnu/commit/0ad86bde13f5dad1e2f206be48f75a502f030c3a) | Define the generated client's result-flag constants through the existing Linux conversion header; ordinary receive flags and S2C/push behavior are unchanged. |
+| Loader RPC truncation flags | [aa8e82e1](https://github.com/burdettadam/darling/commit/aa8e82e1546435c629cb1f1dd6ebc00d6222c2d0) | Supply the same two required result constants from the native socket header for mldr/mldr32; retain the failed full build and unchanged native receive flags. |
 | Complete successful CTest logs | [264e550d](https://github.com/burdettadam/darling/commit/264e550d1a6235ae575332667e84c0021a1474f0) | Print all host and sudo-recipe CTest rows on success as well as failure, preserving commands, statuses and other log tails. |
 
 The recursive gitlink receipt in each run records the exact composed server,
@@ -168,11 +169,22 @@ real socket and forwarding ownership cases, and the registered CTest has a
 20-second timeout. Its public/internal protocol headers remain byte-identical.
 The [matching native provider](https://github.com/burdettadam/darling-xnu/blob/0ad86bde13f5dad1e2f206be48f75a502f030c3a/darling/tests/rpc-reply-ownership.md)
 and generated client compile against the source SDK. These are component and
-compile results; the newly selected pair requires its own complete runtime run.
+compile results. The [first full run of the pair](RPC-REPLY-OWNERSHIP-2026-12-01.md)
+failed compiling the independent native-loader provider because it lacked the
+two new truncation constants. Host and guest tests were not reached. Preserve
+that failure. This candidate now includes the separately published loader
+provider correction `aa8e82e1`. The actual generated loader client fails before
+the correction and compiles afterward; all four distinct providers were audited.
+The full corrected cohort still requires its own matching runtime result.
 The successful-CTest logging component now exposes individual test rows.
 Private fork activation, atomic CLOEXEC receipt, S2C validation and push
 acknowledgement/lifetime behavior remain separate work. No guest contract,
 native identity change, ownership shortcut or saved-ID observation is adopted.
+The [updated fork prerequisite audit](https://github.com/burdettadam/darlingserver/blob/d884cf7492cd5e4bca103b7b042cd990f0e1ff16/tests/fork-activation-prerequisites.md)
+records already-repaired request sizing/server reception and the remaining
+mutation, authenticated-lifetime, registration and per-fork completion gaps.
+It preserves the later activation design and explicitly flags legacy-test
+migration; no fork protocol or storage backend is selected by that audit.
 
 The completed token candidate selected the separate guest token-coherence
 component at `8c56af43`. Its [review and focused evidence](https://github.com/burdettadam/darlingserver/blob/8c56af43dcbd83b88e25368744043c5ca3af6016/tests/credential-token-coherence.md)
