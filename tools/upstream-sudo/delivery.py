@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Inspect a signed system-layout stage or rehearse its files in a temporary tree.
+
+Neither command installs into the supplied runtime or starts a guest. File
+rehearsal is host evidence only; the receipt always leaves runtime unqualified.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import posixpath
+import shutil
+import stat
+import struct
+import sys
+import tempfile
+
+
+REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
+DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def entry(path):
+    info = path.lstat()
+    result = {'mode': stat.S_IMODE(info.st_mode)}
+    if stat.S_ISLNK(info.st_mode):
+        result.update(kind='symlink', target=os.readlink(path))
+    elif stat.S_ISREG(info.st_mode):
+        result.update(kind='file', sha256=digest(path))
+    elif stat.S_ISDIR(info.st_mode):
+        result['kind'] = 'directory'
+    else:
+        raise ValueError(f'Unsupported staged object: {path}')
+    return result
+
+
+def inventory(root):
+    return {str(path.relative_to(root)): entry(path)
+            for path in sorted(root.rglob('*'))}
+
+
+def resolve_in_root(root, name):
+    """Resolve one tree component by component, never host absolute symlinks."""
+    if not name.startswith('/'):
+        raise ValueError(f'Guest dependency is not absolute: {name}')
+    pending = name.split('/')[1:]
+    resolved = []
+    links = 0
+    while pending:
+        part = pending.pop(0)
+        if part in ('', '.'):
+            continue
+        if part == '..':
+            if not resolved:
+                raise ValueError(f'Guest path escapes its root: {name}')
+            resolved.pop()
+            continue
+        relative = PurePosixPath(*resolved, part)
+        path = root / relative
+        if not os.path.lexists(path):
+            raise FileNotFoundError(f'Missing guest dependency: /{relative}')
+        if path.is_symlink():
+            links += 1
+            if links > 40:
+                raise ValueError(f'Guest symlink loop: {name}')
+            target = os.readlink(path)
+            if target.startswith('/'):
+                resolved = []
+            pending = target.split('/') + pending
+        else:
+            if pending and not path.is_dir():
+                raise ValueError(f'Non-directory in guest path: {name}')
+            resolved.append(part)
+    if not resolved or not path.is_file():
+        raise ValueError(f'Guest dependency is not a regular file: {name}')
+    return path, '/' + '/'.join(resolved)
+
+
+def virtual_file(roots, name):
+    """Prefer complete staged files, then resolve within the installed guest."""
+    for label, root in roots:
+        try:
+            path, resolved = resolve_in_root(root, name)
+            return label, path, resolved
+        except FileNotFoundError:
+            pass
+    raise FileNotFoundError(f'Missing guest dependency: {name}')
+
+
+def linked_images(path):
+    """Read public Mach-O load-command metadata, without executing an image."""
+    data = path.read_bytes()
+    if len(data) < 32 or data[:4] != b'\xcf\xfa\xed\xfe':
+        raise ValueError(f'Expected a thin x86_64 Mach-O image: {path}')
+    header = struct.unpack_from('<8I', data)
+    end = 32 + header[5]
+    if header[1] != 0x01000007 or end > len(data):
+        raise ValueError(f'Invalid Mach-O header: {path}')
+    offset = 32
+    dependencies = []
+    for unused in range(header[4]):
+        if offset + 8 > end:
+            raise ValueError(f'Truncated Mach-O load command: {path}')
+        command, size = struct.unpack_from('<II', data, offset)
+        if size < 8 or size % 4 or offset + size > end:
+            raise ValueError(f'Invalid Mach-O load command size: {path}')
+        if command in DYLIB_COMMANDS:
+            if size < 24:
+                raise ValueError(f'Truncated dylib command: {path}')
+            start = struct.unpack_from('<I', data, offset + 8)[0]
+            if not 24 <= start < size:
+                raise ValueError(f'Invalid dylib name offset: {path}')
+            raw = data[offset + start:offset + size]
+            if b'\0' not in raw:
+                raise ValueError(f'Unterminated dylib name: {path}')
+            name = raw.split(b'\0', 1)[0].decode('utf-8')
+            if not name:
+                raise ValueError(f'Empty dylib name: {path}')
+            dependencies.append(name)
+        offset += size
+    if offset != end:
+        raise ValueError(f'Mach-O load-command count differs from size: {path}')
+    return dependencies
+
+
+def inspect(stage, runtime, build, services):
+    files = inventory(stage)
+    blockers = []
+    receipt = {'format': 1, 'kind': 'sudo-system-delivery', 'guest_execution': False,
+               'replacement_qualified': False, 'files': files, 'dependencies': {},
+               'pam_services': {}, 'blockers': blockers}
+    configuration = json.loads((build / 'build-configuration.json').read_text())
+    if configuration.get('format') != 1 or configuration.get('layout') != 'system':
+        raise ValueError('Delivery requires the separate system-layout build')
+    for key, filename in (('inputs_sha256', 'input-manifest.json'),
+                          ('config_sha256', 'config.h'),
+                          ('signing_sha256', 'signing-manifest.json')):
+        if configuration.get(key) != digest(build / filename):
+            raise ValueError(f'Build receipt no longer matches {filename}')
+    receipt['build_configuration'] = configuration
+    inputs = json.loads((build / 'input-manifest.json').read_text())
+    receipt['source_cohort'] = {key: inputs[key] for key in ('darling', 'sudo')}
+    for name, expected in inputs['runtime']['files'].items():
+        if name.startswith('libexec/darling/'):
+            path, unused = resolve_in_root(runtime, '/' + name[len('libexec/darling/'):])
+            if digest(path) != expected:
+                raise ValueError(f'Guest runtime differs from the input receipt: {name}')
+    config = (build / 'config.h').read_text()
+    if '#define HAVE_PAM 1' not in config or '#define NO_PAM_SESSION 1' in config:
+        blockers.append('Build must enable real PAM authentication and sessions')
+    for name in REQUIRED_FILES:
+        if files.get(name, {}).get('kind') != 'file':
+            blockers.append(f'Missing system-layout regular file: /{name}')
+    for name, expected_mode in (('usr/bin/sudo', 0o4755), ('etc/sudoers', 0o440)):
+        if name in files and files[name]['mode'] != expected_mode:
+            blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
+    for name in ('etc/sudo.conf', 'etc/sudoers'):
+        if name in files and files[name]['mode'] & 0o022:
+            blockers.append(f'Group/other writable configuration: /{name}')
+    if any(name.startswith('opt/sudo-upstream/') for name in files):
+        blockers.append('System stage contains isolated-layout paths')
+
+    signed = json.loads((build / 'signing-manifest.json').read_text())
+    images = signed.get('images', [])
+    if not images:
+        raise ValueError('No signed images in the build receipt')
+    pending = []
+    for image in images:
+        name = image['path']
+        if files.get(name, {}).get('sha256') != image['sha256']:
+            raise ValueError(f'Staged signed image differs from its build: {name}')
+        pending.append('/' + name)
+    if not {'usr/bin/sudo', 'usr/sbin/visudo'}.issubset({image['path'] for image in images}):
+        raise ValueError('Signing receipt must include sudo and visudo')
+    staged_images = set()
+    for name, value in files.items():
+        if value['kind'] == 'file':
+            with (stage / name).open('rb') as stream:
+                if stream.read(4) == b'\xcf\xfa\xed\xfe':
+                    staged_images.add(name)
+    if staged_images != {image['path'] for image in images}:
+        raise ValueError('Staged Mach-O image set differs from the signing receipt')
+
+    roots = [('stage', stage), ('runtime', runtime)]
+    for service in services:
+        if not service or PurePosixPath(service).name != service or service in ('.', '..'):
+            raise ValueError('PAM service names must be single path components')
+        name = '/etc/pam.d/' + service
+        try:
+            label, path, resolved = virtual_file(roots, name)
+            if entry(path)['mode'] & 0o022:
+                blockers.append(f'Group/other writable PAM service: {name}')
+            receipt['pam_services'][name] = {'source': label, 'path': resolved, 'sha256': digest(path)}
+            # A complete service policy is supplied/reviewed separately. Inspect
+            # ordinary OpenPAM lines; unsupported forms fail closed for review.
+            kinds = set()
+            for line in path.read_text().splitlines():
+                fields = line.split('#', 1)[0].split()
+                if not fields:
+                    continue
+                if len(fields) < 3 or fields[0] not in ('auth', 'account', 'password', 'session'):
+                    raise ValueError(f'Unsupported PAM service entry in {name}')
+                kind, control, module = fields[:3]
+                if control not in ('required', 'requisite', 'sufficient', 'optional', 'binding'):
+                    raise ValueError(f'PAM include/extended control needs an explicit reviewed closure: {name}')
+                kinds.add(kind)
+                if module.startswith('/'):
+                    pending.append(module)
+                else:
+                    candidates = ['/usr/lib/pam/' + module, '/usr/lib/pam/' + module + '.2']
+                    chosen = None
+                    for candidate in candidates:
+                        try:
+                            virtual_file(roots, candidate)
+                            chosen = candidate
+                            break
+                        except FileNotFoundError:
+                            pass
+                    if chosen is None:
+                        raise ValueError(f'Missing PAM module: {module}')
+                    pending.append(chosen)
+            if not {'auth', 'account', 'session'}.issubset(kinds):
+                blockers.append(f'PAM service lacks auth/account/session entries: {name}')
+        except (OSError, ValueError) as error:
+            blockers.append(str(error))
+
+    seen = set()
+    while pending:
+        name = pending.pop(0)
+        if name in seen:
+            continue
+        seen.add(name)
+        if len(seen) > 4096:
+            raise ValueError('Dependency closure exceeds the inspection bound')
+        try:
+            label, path, resolved = virtual_file(roots, name)
+            dependencies = linked_images(path)
+            receipt['dependencies'][name] = {'source': label, 'path': resolved,
+                                             'sha256': digest(path), 'loads': dependencies}
+            for dependency in dependencies:
+                if dependency.startswith('@loader_path/'):
+                    dependency = posixpath.normpath(posixpath.dirname(resolved) + '/' + dependency[13:])
+                elif dependency.startswith('@'):
+                    raise ValueError(f'Unresolved contextual dependency {dependency} in {name}')
+                pending.append(dependency)
+        except (OSError, ValueError, UnicodeError) as error:
+            blockers.append(str(error))
+    return receipt
+
+
+def copy_object(source, target):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if os.path.lexists(target):
+        if target.is_dir() and not target.is_symlink():
+            raise ValueError(f'Refusing to replace a directory with a file: {target}')
+        target.unlink()
+    if source.is_symlink():
+        target.symlink_to(os.readlink(source))
+    else:
+        shutil.copy2(source, target)
+
+
+def apply_files(stage, target, backup):
+    """Test helper: apply exact stage bytes; preserve every existing /etc file."""
+    changed = {}
+    directories = []
+    for name, value in inventory(stage).items():
+        destination = target / name
+        if value['kind'] == 'directory':
+            if not os.path.lexists(destination):
+                destination.mkdir(parents=True)
+                directories.append(name)
+            elif not destination.is_dir() or destination.is_symlink():
+                raise ValueError(f'Conflicting destination directory: {name}')
+            continue
+        if name.startswith('etc/') and os.path.lexists(destination):
+            continue
+        existed = os.path.lexists(destination)
+        if existed:
+            copy_object(destination, backup / name)
+        copy_object(stage / name, destination)
+        changed[name] = {'existed': existed, 'installed': entry(destination)}
+    return {'files': changed, 'directories': directories}
+
+
+def rollback_files(target, backup, change):
+    # Check the whole set before altering anything; preserve intervening edits.
+    for name, value in change['files'].items():
+        if not os.path.lexists(target / name) or entry(target / name) != value['installed']:
+            raise ValueError(f'Rollback refused because an installed object changed: {name}')
+    for name, value in change['files'].items():
+        if value['existed']:
+            copy_object(backup / name, target / name)
+        else:
+            (target / name).unlink()
+    for name in sorted(change['directories'], key=lambda item: len(PurePosixPath(item).parts), reverse=True):
+        (target / name).rmdir()
+
+
+def rehearse(stage):
+    results = []
+    for scenario in ('fresh', 'existing'):
+        with tempfile.TemporaryDirectory(prefix='sudo-delivery-') as temporary:
+            root = Path(temporary)
+            target, backup = root / 'guest', root / 'backup'
+            target.mkdir()
+            backup.mkdir()
+            if scenario == 'existing':
+                for name in ('usr/bin/sudo', 'etc/sudoers', 'etc/sudo.conf', 'etc/pam.d/sudo',
+                             'var/db/sudo/preserved-state', 'home/fixture/unrelated'):
+                    path = target / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text('pre-existing fixture: ' + name + '\n')
+            before = inventory(target)
+            change = apply_files(stage, target, backup)
+            for name, value in inventory(stage).items():
+                if value['kind'] != 'directory' and not (name.startswith('etc/') and name in before):
+                    if entry(target / name) != value:
+                        raise ValueError(f'Installed bytes or mode changed: {name}')
+            for name, value in before.items():
+                if name.startswith(('etc/', 'var/db/', 'home/')) and entry(target / name) != value:
+                    raise ValueError(f'Existing configuration/state changed: {name}')
+            rollback_files(target, backup, change)
+            if inventory(target) != before:
+                raise ValueError(f'{scenario} rollback did not restore the original tree')
+            results.append({'scenario': scenario, 'files_rehearsed': len(change['files']),
+                            'configuration_preserved': True, 'rollback_matches': True})
+    return {'format': 1, 'kind': 'sudo-delivery-file-rehearsal', 'guest_execution': False,
+            'replacement_qualified': False, 'scenarios': results}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=('inspect', 'rehearse-files'))
+    parser.add_argument('--stage', type=Path, required=True)
+    parser.add_argument('--runtime-root', type=Path)
+    parser.add_argument('--build', type=Path)
+    parser.add_argument('--pam-service', action='append', default=[])
+    args = parser.parse_args()
+    if not args.stage.is_dir():
+        parser.error('--stage must be an existing stage directory')
+    if args.command == 'inspect':
+        if args.build is None or args.runtime_root is None:
+            parser.error('inspect requires --build and --runtime-root')
+        receipt = inspect(args.stage.resolve(), args.runtime_root.resolve(), args.build.resolve(),
+                          args.pam_service or ['sudo'])
+    else:
+        receipt = rehearse(args.stage.resolve())
+    print(json.dumps(receipt, indent=2, sort_keys=True))
+    return int(bool(receipt.get('blockers')))
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, TypeError, struct.error) as error:
+        sys.exit(str(error))

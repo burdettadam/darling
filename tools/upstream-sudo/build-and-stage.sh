@@ -10,7 +10,9 @@ recipe=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${STAGE_DIR:?Set a new staging directory}"
 : "${SIGNER:?Set the native Darling adhoc-sign executable}"
 [ "$#" -eq 0 ] || { echo 'This recipe takes its inputs through the documented environment variables.' >&2; exit 2; }
-export DARLING_SRC DARLING_PREFIX SUDO_SRC BUILD_DIR STAGE_DIR
+SUDO_LAYOUT=${SUDO_LAYOUT:-isolated}
+case "$SUDO_LAYOUT" in isolated|system) ;; *) echo 'SUDO_LAYOUT must be isolated or system.' >&2; exit 2 ;; esac
+export DARLING_SRC DARLING_PREFIX SUDO_SRC BUILD_DIR STAGE_DIR SUDO_LAYOUT
 for path in "$recipe" "$DARLING_SRC" "$DARLING_PREFIX" "$SUDO_SRC" "$BUILD_DIR" "$STAGE_DIR"; do
     case "$path" in
         /*) ;;
@@ -53,5 +55,18 @@ cat "$BUILD_DIR/credential-config.txt"
 make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1
 make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
 python3 "$recipe/sign-stage.py" "$SIGNER" "$STAGE_DIR" >"$BUILD_DIR/signing-manifest.json"
+python3 - "$BUILD_DIR" "$SUDO_LAYOUT" <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+build = Path(sys.argv[1])
+receipt = {'format': 1, 'layout': sys.argv[2], 'guest_execution': False,
+           'inputs_sha256': hashlib.sha256((build / 'input-manifest.json').read_bytes()).hexdigest(),
+           'config_sha256': hashlib.sha256((build / 'config.h').read_bytes()).hexdigest(),
+           'signing_sha256': hashlib.sha256((build / 'signing-manifest.json').read_bytes()).hexdigest()}
+(build / 'build-configuration.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+PY
 python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \
     --sudo-source "$SUDO_SRC" --prefix "$DARLING_PREFIX" --manifest "$BUILD_DIR/input-manifest.json"

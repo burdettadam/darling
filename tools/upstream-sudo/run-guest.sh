@@ -23,7 +23,7 @@ stat -c '%u:%g:%a %n' "$DARLING_ROOT/opt/sudo-upstream/bin/sudo" \
     "$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 
 cleanup() {
-    local result=$? shutdown_status=0 log
+    local result=$? shutdown_status=0 survivor_status=0 log
     trap - EXIT
     for log in dserver.log shellspawn.log launchd-pid1.crash; do
         if [[ -f "$DPREFIX/private/var/log/$log" ]]; then
@@ -39,7 +39,7 @@ cleanup() {
         result=1
     fi
     # Report survivors, without signaling unrelated host processes.
-    sudo -n python3 - "$DARLING_ROOT" "$launcher" <<'PY' || result=1
+    sudo -n python3 - "$DARLING_ROOT" "$launcher" <<'PY' || survivor_status=$?
 import os
 from pathlib import Path
 import sys
@@ -60,6 +60,13 @@ if survivors:
     raise SystemExit(f"Darling processes survived shutdown: {survivors}")
 print("Verified Darling shutdown")
 PY
+    if (( shutdown_status == 0 && survivor_status == 0 )); then
+        if [[ -n ${GITHUB_OUTPUT:-} ]]; then
+            printf 'runtime_stopped=true\n' >>"$GITHUB_OUTPUT"
+        fi
+    else
+        result=1
+    fi
     exit "$result"
 }
 trap cleanup EXIT

@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""Summarize one sudo replacement run without treating absent evidence as a pass.
+
+This is a coverage ledger for the exact source/runtime receipt. It does not
+attest a build or authorize publication. Host controls never fill guest gates.
+Each phase runs once through run-phase.py. Its start record and final seal bind
+the candidate, run/attempt ID, runtime receipt and every expected output hash.
+An ordinary nonzero phase exit can retain another gate's complete evidence;
+signals, incomplete phases, missing outputs and changed receipts cannot pass.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+
+SUDO_COMMIT = "d1b48c651cec19fe37d1f0d3299d2283fb0f88e4"
+
+# https://github.com/burdettadam/darling/actions/runs/46808696358
+# Preserve every recorded host regression; extra cases are welcome.
+BASELINE_HOST_CASES = tuple("""
+sudo_parser
+sudo_cli
+sudo_identity
+submodule_remotes
+swift_toolchain
+install_symlink
+android_layout
+architecture
+debian_packaging
+rpm_packaging
+target_conditionals
+carboncore_folders_header
+corebluetooth_wire
+wrapgen_arm64_wrappers
+wrapgen_variadic_warning
+darlingserver_message_recv
+darlingserver_message_recv_reuse
+darlingserver_message_send
+darlingserver_message_direct_send
+darlingserver_message_credentials
+darlingserver_workqueue_inline
+darlingserver_task_credentials
+darlingserver_credential_operations
+darlingserver_credential_taint
+darlingserver_credential_token_readers
+darlingserver_fork_reservation
+darlingserver_fork_snapshot
+darlingserver_task_credential_tokens
+darlingserver_task_construction
+darlingserver_logging
+darlingserver_system_config
+darlingserver_platform_identity
+darlingserver_iosurface_registry
+darlingserver_prefix_setup
+darlingserver_run_mode
+darlingserver_process_memory
+darlingserver_process_credentials
+darlingserver_supplementary_groups
+darlingserver_credential_taint_query
+darlingserver_guest_uid
+darlingserver_identity_readers
+darlingserver_legacy_uidgid
+darlingserver_mach_sq_attach
+darlingserver_call_peer_uid
+darlingserver_call_pid_order
+darlingserver_call_push_reply_pipe
+darlingserver_call_thread_owner
+darlingserver_call_fork_checkin
+darlingserver_call_sigprocess_legacy
+darlingserver_call_refused_pending
+darlingserver_call_body_validation
+darlingserver_arg_parse
+darlingserver_process_fork_architecture
+darlingserver_process_state
+darlingserver_prefix_preinit
+darlingserver_launchd_handshake
+darlingserver_guest_core_limit
+darlingserver_thread_discovery
+darlingserver_microthread_migration
+darlingserver_process_maps
+darlingserver_pthread_cancel
+darlingserver_exception_codes
+darlingserver_rpc_reply_fd
+adhoc_sign_fixtures
+adhoc_sign_outputs
+adhoc_sign_framework
+adhoc_sign_installed
+texturecodec_astc_block
+texturecodec_astc_decode
+texturecodec_astc_endpoint
+texturecodec_astc_file
+texturecodec_astc_image
+texturecodec_astc_ise
+texturecodec_astc_partition
+texturecodec_fuzz
+texturecodec_vectors
+shellspawn_fds
+shellspawn_shell
+od_passwd_file
+launcher_ids
+launcher_env
+launcher_locale
+launcher_hostlink
+launcher_pulse
+launcher_path
+launcher_openargs
+launcher_tmp
+launcher_mode
+launcher_rootless_ns
+launcher_prefix
+launcher_server
+launcher_prefix_state
+launcher_profile_prefix
+binfmt_host_config
+darling_binfmt_helper
+darling_binfmt_launcher_env
+launcher_missing_init
+launcher_stale_init_pid
+shellspawn_accept
+shellspawn_identity
+prefsd_validate
+shellspawn_forwarded_signals
+mldr_socket_bitmap
+mldr_native_fork
+mldr_image_protection
+mldr_interpreter_path
+mldr_fat_slice
+mldr_thread_stack
+mldr_commpage
+mldr_tsd_rewrite
+mldr_segment_mapping
+mldr_cpu_caps_x86
+mldr_sockpath_missing
+mldr_sockpath_empty
+mldr_sockpath_set
+mldr_layout_retry
+mldr_exec_policy
+darling_desktop
+xnu_vchroot_paths
+xnu_ownership_inputs
+xnu_getattrlist_basic_metadata
+xnu_credential_client
+xnu_supplementary_groups_client
+libtrace_host_decode
+libtrace_host_compose
+libtrace_host_os_log_create
+libm_signbit_header
+dyld_host_tests
+""".split())
+
+# Each tuple is (label, milestone, status files, JUnit file, required cases,
+# minimum count). The remaining interfaces describe evidence that is still
+# required; an unwired project remains NOT RUN, never a successful placeholder.
+REQUIREMENTS = (
+    ("Complete CLI and host regressions", 6, ("build-integration", "darling-ctest"),
+        "results/darling-ctest.xml", BASELINE_HOST_CASES, 128),
+    ("Unchanged sudo build", 3, ("sudo-recipe-ctest",),
+        "results/sudo-recipe-ctest.xml", ("upstream_sudo_manifest", "upstream_sudo_inputs",
+        "upstream_sudo_build", "upstream_sudo_contract_runner"), 8),
+    ("Ordinary IPC", 2, ("ordinary-ipc",),
+        "privilege-contracts/results/ordinary-ipc.xml",
+        ("guest-ipc.payload-trailers-timeouts", "guest-ipc.cross-process",
+         "guest-ipc.port-sets", "guest-ipc.out-of-line"), 4),
+    ("File attribute formats", 2, ("attributes",),
+        "privilege-contracts/results/attributes.xml", ("guest-attributes.basic-metadata",), 1),
+    ("Supplementary groups", 2, ("groups",),
+        "privilege-contracts/results/groups.xml",
+        tuple("guest-groups." + lane for lane in ("normal", "setuid", "setgid", "setid")), 4),
+    ("File object contracts", 2, ("file-identity",),
+        "privilege-contracts/results/file-identity.xml", ("guest-files.object-lifecycle",), 1),
+    ("Independent set-ID and access", 2, ("guest-privileges",),
+        "privilege-contracts/results/ctest.xml",
+        tuple("guest-privileges." + lane for lane in ("normal", "setuid", "setgid", "setid")), 4),
+    ("Documented paired IDs", 2, ("credential-pairs",),
+        "privilege-contracts/results/credential-pairs.xml", ("guest-credentials.pairs",), 1),
+    ("Independent guest run completion", 2, ("privilege-contracts",),
+        "privilege-contracts/results/ordinary-ipc.xml",
+        ("guest-ipc.payload-trailers-timeouts", "guest-ipc.cross-process",
+         "guest-ipc.port-sets", "guest-ipc.out-of-line"), 4),
+    ("Credential activation and exec completion", 2, ("credential-completion",),
+        "privilege-contracts/results/credential-completion.xml",
+        ("guest-credentials.concurrent", "guest-credentials.fork-activation",
+         "guest-credentials.exec-transitions", "guest-credentials.saved-ids"), 4),
+    ("Persistent ownership and copy-up", 2, ("ownership-persistence",),
+        "privilege-contracts/results/ownership-persistence.xml",
+        ("guest-files.persistence", "guest-files.copy-up"), 2),
+    ("Direct sudo and policy", 3, ("direct-policy", "direct-runtime"),
+        "policy-contracts/results/ctest.xml",
+        tuple("guest-sudo-policy." + case for case in ("direct-root", "valid-policy",
+            "invalid-policy", "wrong-owner", "wrong-mode", "deny-command", "deny-argument",
+            "deny-runas-user", "deny-runas-group", "list-allowed", "list-denied")), 11),
+    ("Active policy rejection", 3, ("direct-active-policy",),
+        "active-policy/results/ctest.xml",
+        tuple("guest-sudo-policy.active-" + case for case in
+              ("wrong-owner", "wrong-mode", "invalid-policy")), 3),
+    ("Real PAM and account/session", 4, ("pam-contracts",),
+        "pam-contracts/results/ctest.xml", ("guest-pam.password-lifecycle",), 1),
+    ("Sudo authentication and account rejection", 4, ("sudo-authentication",),
+        "pam-contracts/results/sudo-authentication.xml",
+        tuple("guest-sudo-auth." + case for case in
+              ("correct-password", "wrong-password", "unknown-account", "locked-account", "session-close")), 5),
+    ("Arguments, environment, PTY, signals, status", 4, ("command-contracts", "direct-runtime"),
+        "command-contracts/results/ctest.xml",
+        tuple("guest-sudo-command." + case for case in
+              ("argv", "environment", "pipe", "pty", "exit", "signal", "signal-pty")), 7),
+    ("System layout build", 5, ("system-layout",),
+        "system-layout/results/ctest.xml", ("upstream_sudo_inputs", "upstream_sudo_build"), 13),
+    ("Package inventory and file rehearsal", 5, ("delivery-inventory", "delivery-files"),
+        "system-layout/results/ctest.xml", ("upstream_sudo_inputs", "upstream_sudo_build"), 13),
+    ("Normal-path fresh/upgrade/persistence/rollback", 5, ("delivery-runtime",),
+        "delivery-runtime/results/ctest.xml",
+        ("guest-delivery.fresh", "guest-delivery.upgrade", "guest-delivery.persistence",
+         "guest-delivery.rollback", "guest-delivery.policy", "guest-delivery.authentication",
+         "guest-delivery.commands"), 7),
+    ("Package-manager install, upgrade and removal", 5, ("package-lifecycle",),
+        "delivery-runtime/results/package-lifecycle.xml",
+        ("guest-packages.install", "guest-packages.upgrade", "guest-packages.remove", "guest-packages.rollback"), 4),
+    ("Prefix lifecycle and shutdown", 1, ("lifecycle",),
+        "lifecycle/results/ctest.xml", ("guest-lifecycle.fresh", "guest-lifecycle.existing",
+        "guest-lifecycle.shutdown", "guest-lifecycle.no-survivors"), 4),
+)
+
+PHASE_FOR_STATUS = {
+    "build-integration": "build", "darling-ctest": "build", "sudo-recipe-ctest": "build",
+    "ordinary-ipc": "primitives", "attributes": "primitives", "groups": "primitives",
+    "file-identity": "primitives", "guest-privileges": "primitives",
+    "credential-pairs": "primitives", "privilege-contracts": "primitives",
+    "credential-completion": "primitives", "ownership-persistence": "primitives",
+    "lifecycle": "primitives", "direct-policy": "direct", "direct-runtime": "direct",
+    "command-contracts": "direct", "pam-contracts": "direct", "sudo-authentication": "direct",
+    "direct-active-policy": "active-policy", "system-layout": "system",
+    "delivery-inventory": "system", "delivery-files": "system", "delivery-runtime": "system",
+    "package-lifecycle": "system",
+}
+PHASE_EXTRA_OUTPUTS = {
+    "build": ("runtime-inputs.json", "results/runtime-inputs.sha256"),
+    "system": ("logs/delivery-inventory.json", "logs/delivery-files.json"),
+    "primitives": (), "direct": (), "active-policy": (),
+}
+
+
+def expected_outputs(phase):
+    result = set(PHASE_EXTRA_OUTPUTS[phase])
+    for requirement in REQUIREMENTS:
+        statuses, junit = requirement[2:4]
+        if PHASE_FOR_STATUS[statuses[0]] == phase:
+            result.update("results/" + name + ".status" for name in statuses)
+            result.add(junit)
+    return sorted(result)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def output_digest(work, relative):
+    """Hash a regular in-work result, rejecting aliases to previous evidence."""
+    path = work / relative
+    for component in (path, *path.parents):
+        if component == work:
+            break
+        if component.is_symlink():
+            raise ValueError("Result path is a symlink: " + relative)
+    if not path.exists():
+        return None
+    if not path.is_file():
+        raise ValueError("Result path is not a regular file: " + relative)
+    return digest(path)
+
+
+def phase_record_path(phase, started=False):
+    return "results/phases/" + phase + (".started.json" if started else ".json")
+
+
+def inspect_phase(work, phase, source_sha, run_id, runtime_digest):
+    relative = phase_record_path(phase)
+    start_relative = phase_record_path(phase, started=True)
+    try:
+        if output_digest(work, relative) is None:
+            if output_digest(work, start_relative) is not None:
+                raise ValueError("Phase started but has no completed seal")
+            return {"status": "not_run", "reason": "Phase was not invoked"}
+        seal = json.loads((work / relative).read_text())
+        start_hash = output_digest(work, start_relative)
+        if start_hash is None or start_hash != seal.get("started_sha256"):
+            raise ValueError("Phase start record differs from the sealed invocation")
+        start = json.loads((work / start_relative).read_text())
+        identity = {"format": 1, "phase": phase, "source": source_sha, "run_id": run_id}
+        if any(seal.get(key) != value or start.get(key) != value for key, value in identity.items()):
+            raise ValueError("Phase belongs to another candidate, run/attempt, or schema")
+        if (not isinstance(seal.get("invocation"), str) or
+                not re.fullmatch(r"[0-9a-f]{32}", seal["invocation"]) or
+                start.get("invocation") != seal["invocation"] or
+                start.get("command_sha256") != seal.get("command_sha256")):
+            raise ValueError("Phase invocation identity is incomplete or changed")
+        status = seal.get("command_status")
+        if (seal.get("completed") is not True or type(status) is not int or
+                not 0 <= status < 124 or seal.get("problems") != []):
+            raise ValueError("Phase did not finish normally")
+        if not runtime_digest or seal.get("runtime_after") != runtime_digest:
+            raise ValueError("Phase used a different source/runtime receipt")
+        before = None if phase == "build" else runtime_digest
+        if seal.get("runtime_before") != before or start.get("runtime_before") != before:
+            raise ValueError("Source/runtime receipt changed during the phase")
+        outputs = seal.get("outputs")
+        if not isinstance(outputs, dict) or set(outputs) != set(expected_outputs(phase)):
+            raise ValueError("Phase output inventory is incomplete or differs from this candidate")
+        for name, expected in outputs.items():
+            if expected is not None and (not isinstance(expected, str) or
+                                        not re.fullmatch(r"[0-9a-f]{64}", expected)):
+                raise ValueError("Invalid sealed output digest: " + name)
+            if output_digest(work, name) != expected:
+                raise ValueError("Phase output changed or appeared after completion: " + name)
+        return {"status": "passed", "sha256": digest(work / relative),
+                "command_status": status, "invocation": seal["invocation"]}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {"status": "failed", "reason": str(error)}
+
+
+def junit_cases(root):
+    """Read JUnit structure and counters without losing suite-level failures."""
+    problems = []
+    if root.tag not in ("testsuite", "testsuites"):
+        return [], ["unrecognized JUnit root: " + root.tag]
+
+    def walk(element):
+        cases = []
+        for child in element:
+            if child.tag == "testsuite" or (child.tag == "testsuites" and element.tag == "testsuites"):
+                cases.extend(walk(child))
+            elif child.tag == "testcase" and element.tag == "testsuite":
+                cases.append(child)
+            elif child.tag in ("properties", "system-out", "system-err"):
+                if child.findall(".//testcase") or child.findall(".//testsuite"):
+                    problems.append("test cases hidden inside JUnit metadata")
+            else:
+                problems.append("unexpected JUnit suite element: " + child.tag)
+        for attribute in ("tests", "failures", "errors", "skipped", "disabled"):
+            value = element.get(attribute)
+            if value is None:
+                continue
+            if not re.fullmatch(r"[0-9]+", value):
+                problems.append("invalid JUnit counter: " + attribute)
+            elif attribute == "tests":
+                if int(value) != len(cases):
+                    problems.append(f"JUnit tests counter is {value}, found {len(cases)} cases")
+            elif int(value) != 0:
+                problems.append("nonzero JUnit suite counter: " + attribute + "=" + value)
+        return cases
+
+    return walk(root), problems
+
+
+def source_receipt(work, source_sha):
+    path = work / "runtime-inputs.json"
+    expected_digest = work / "results/runtime-inputs.sha256"
+    try:
+        receipt = json.loads(path.read_text())
+        checksum = digest(path)
+        if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
+            raise ValueError("expected source must be a full commit SHA")
+        if receipt["format"] != 1 or receipt["darling"]["commit"] != source_sha:
+            raise ValueError("runtime receipt does not identify this candidate")
+        if receipt["sudo"]["commit"] != SUDO_COMMIT:
+            raise ValueError("upstream sudo revision differs from the pinned source")
+        if expected_digest.read_text().split()[0] != checksum:
+            raise ValueError("runtime receipt differs from the build checksum")
+        revisions = receipt["darling"]["submodules"]
+        files = receipt["runtime"]["files"]
+        required = {"src/external/darlingserver", "src/external/xnu",
+                    "src/external/libc", "src/external/libutil"}
+        if not isinstance(revisions, dict) or not required.issubset(revisions):
+            raise ValueError("runtime receipt omits a required component revision")
+        if any(not re.fullmatch(r"[0-9a-f]{40}", value) for value in revisions.values()):
+            raise ValueError("runtime receipt contains an invalid component revision")
+        # The build's manifest verifier is the authority for the complete file
+        # list; the ledger additionally requires the principal credential paths.
+        required_files = {"bin/darling", "bin/darlingserver", "libexec/darling/bin/sh",
+            "libexec/darling/usr/lib/dyld", "libexec/darling/usr/lib/libpam.2.dylib",
+            "libexec/darling/usr/lib/system/libsystem_kernel.dylib",
+            "libexec/darling/usr/lib/system/libsystem_c.dylib"}
+        if not isinstance(files, dict) or not required_files.issubset(files):
+            raise ValueError("runtime receipt omits a required installed image")
+        if any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in files.values()):
+            raise ValueError("runtime receipt contains an invalid image checksum")
+        return {"status": "passed", "sha256": checksum, "components": revisions}
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        return {"status": "failed", "reason": str(error)}
+
+
+def inspect_gate(work, requirement):
+    label, milestone, statuses, junit, required, minimum = requirement
+    result = {"gate": label, "milestone": milestone, "status": "passed",
+              "tests": 0, "problems": [], "evidence": {}}
+    missing, failed = [], []
+    for name in statuses:
+        relative = "results/" + name + ".status"
+        path = work / relative
+        try:
+            value = path.read_text().strip()
+            result["evidence"][relative] = digest(path)
+            if value in ("not-run", "blocked"):
+                missing.append(relative + ": " + value)
+            elif value != "0":
+                failed.append(relative + ": " + value)
+        except FileNotFoundError:
+            missing.append(relative + ": absent")
+        except OSError as error:
+            failed.append(relative + ": " + str(error))
+    path = work / junit
+    try:
+        tree = ET.parse(path)
+        cases, xml_problems = junit_cases(tree.getroot())
+        failed.extend(xml_problems)
+        names = [case.get("name", "") for case in cases]
+        result["tests"] = len(cases)
+        result["evidence"][junit] = digest(path)
+        if len(cases) < minimum:
+            failed.append(f"incomplete suite: {len(cases)} cases, at least {minimum} required")
+        duplicates = [name for name, count in Counter(names).items() if count != 1]
+        if duplicates or "" in names:
+            failed.append("missing or duplicate testcase names")
+        absent = sorted(set(required) - set(names))
+        if absent:
+            failed.append("missing cases: " + ", ".join(absent))
+        for case in cases:
+            if (case.find("failure") is not None or case.find("error") is not None or
+                    case.find("skipped") is not None or
+                    case.get("status", "run").lower() not in ("run", "passed")):
+                failed.append("not passed: " + case.get("name", "<unnamed>"))
+    except FileNotFoundError:
+        missing.append(junit + ": absent")
+    except (ET.ParseError, OSError) as error:
+        failed.append(junit + ": " + str(error))
+    if failed:
+        result["status"] = "failed"
+    elif missing:
+        result["status"] = "not_run"
+    result["problems"] = failed + missing
+    return result
+
+
+def collect(work, source_sha, run_id):
+    receipt = source_receipt(work, source_sha)
+    phases = {phase: inspect_phase(work, phase, source_sha, run_id, receipt.get("sha256"))
+              for phase in PHASE_EXTRA_OUTPUTS}
+    gates = []
+    for requirement in REQUIREMENTS:
+        gate = inspect_gate(work, requirement)
+        phase = PHASE_FOR_STATUS[requirement[2][0]]
+        gate["phase"] = phase
+        evidence = phases[phase]
+        if evidence["status"] != "passed":
+            if evidence["status"] == "failed" or gate["evidence"]:
+                gate["status"] = "failed"
+            elif gate["status"] == "passed":
+                gate["status"] = "not_run"
+            gate["problems"].append("phase " + phase + ": " + evidence["reason"])
+        else:
+            gate["phase_seal_sha256"] = evidence["sha256"]
+        gates.append(gate)
+    complete = receipt["status"] == "passed" and all(g["status"] == "passed" for g in gates)
+    return {"format": 1, "source": source_sha, "run_id": run_id, "sudo_source": SUDO_COMMIT,
+            "receipt": receipt, "phases": phases, "gates": gates,
+            "conclusion": "ACCEPTANCE_PASSED" if complete else "NOT_QUALIFIED",
+            "publication": "Separate PR-series review and owner authorization are required."}
+
+
+def markdown(report):
+    lines = ["## Sudo replacement: " + report["conclusion"], "",
+        "Candidate: `" + report["source"] + "`.", "",
+        "| Milestone | Required evidence | Result | Cases |",
+        "|---|---|---|---:|"]
+    for gate in report["gates"]:
+        lines.append(f"| {gate['milestone']} | {gate['gate']} | "
+                     f"{gate['status'].upper().replace('_', ' ')} | {gate['tests']} |")
+    if report["receipt"]["status"] != "passed":
+        lines += ["", "Source/runtime receipt failed validation."]
+    lines += ["", "Missing, skipped, malformed or incomplete results cannot pass. "
+        "Host controls, policy-only authentication bypasses, saved-ID observations "
+        "and shim bootstrap results do not qualify the corresponding guest gates.",
+        "", report["publication"], ""]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--source-sha", required=True)
+    parser.add_argument("--run-id", required=True, help="Unique run and attempt, e.g. GITHUB_RUN_ID:GITHUB_RUN_ATTEMPT")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--markdown", type=Path)
+    args = parser.parse_args()
+    report = collect(args.work.resolve(), args.source_sha, args.run_id)
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(report, indent=2, sort_keys=True))
+    if args.markdown:
+        with args.markdown.open("a") as stream:
+            stream.write(markdown(report))
+    return 0 if report["conclusion"] == "ACCEPTANCE_PASSED" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

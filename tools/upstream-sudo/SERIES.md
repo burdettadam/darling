@@ -7,6 +7,11 @@ reviews, or update branches backing existing upstream pull requests as part of
 this work. Upstream submission waits for an end-to-end replacement and the
 owner's review of the complete scope and the proposed split.
 
+The [milestones 2–6 continuation](MILESTONES-2-6.md) develops independently on
+`test/sudo-milestones-2-6` while ownership/process-lifecycle milestone 1 is handled
+separately. This continuation adds direct qualification and delivery work without
+changing the selected implementation components or the shared integration head.
+
 Develop the component branches in parallel and qualify their exact revisions
 together on `burdettadam/darling:integration/sudo-replacement`. A passing component
 test does not qualify the replacement. The initial eight-way split was a review

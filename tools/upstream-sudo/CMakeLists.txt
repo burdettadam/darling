@@ -16,12 +16,30 @@ add_test(NAME upstream_sudo_contract_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/contract-runner.py
 		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})
 set_tests_properties(upstream_sudo_contract_runner PROPERTIES TIMEOUT 30)
+add_test(NAME upstream_sudo_acceptance_ledger
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/acceptance.py)
+add_test(NAME upstream_sudo_policy_runner
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/policy/test-runner.py
+		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})
+add_test(NAME upstream_sudo_delivery
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/delivery.py)
+add_test(NAME upstream_sudo_pam_runner
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/tests.py)
+add_test(NAME upstream_sudo_command_runner
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/command-contracts/tests.py)
+set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
+	upstream_sudo_delivery upstream_sudo_pam_runner upstream_sudo_command_runner PROPERTIES TIMEOUT 60)
 foreach(script darling-clang configure-sudo.sh build-and-stage.sh prepare-libressl-prefix.sh)
 	add_test(NAME upstream_sudo_syntax_${script}
 		COMMAND ${SH_EXECUTABLE} -n ${CMAKE_CURRENT_SOURCE_DIR}/${script})
 endforeach()
 
 option(UPSTREAM_SUDO_BUILD_TEST "Build and stage sudo against a prepared Darling installation" OFF)
+set(SUDO_LAYOUT "isolated" CACHE STRING "Upstream sudo installation layout")
+set_property(CACHE SUDO_LAYOUT PROPERTY STRINGS isolated system)
+if(NOT SUDO_LAYOUT STREQUAL "isolated" AND NOT SUDO_LAYOUT STREQUAL "system")
+	message(FATAL_ERROR "SUDO_LAYOUT must be isolated or system")
+endif()
 if(UPSTREAM_SUDO_BUILD_TEST)
 	foreach(input DARLING_SRC DARLING_PREFIX SUDO_SRC INPUT_MANIFEST SIGNER)
 		set(${input} "" CACHE PATH "Explicit input for the upstream sudo recipe")
@@ -41,6 +59,7 @@ if(UPSTREAM_SUDO_BUILD_TEST)
 			"DARLING_SRC=${DARLING_SRC}" "DARLING_PREFIX=${DARLING_PREFIX}"
 			"SUDO_SRC=${SUDO_SRC}" "INPUT_MANIFEST=${INPUT_MANIFEST}"
 			"SIGNER=${SIGNER}" "BUILD_DIR=${SUDO_BUILD_DIR}" "STAGE_DIR=${SUDO_STAGE_DIR}"
+			"SUDO_LAYOUT=${SUDO_LAYOUT}"
 			${SH_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/build-and-stage.sh)
 	set_tests_properties(upstream_sudo_build PROPERTIES
 		FIXTURES_REQUIRED upstream_sudo_inputs TIMEOUT 1800)

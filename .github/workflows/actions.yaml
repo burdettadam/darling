@@ -1,9 +1,9 @@
-# This workflow replaces stock CI only on the fork's integration branch.
+# Fork-only qualification; milestones 2-6 use a branch independent of lifecycle work.
 name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6]
   workflow_dispatch:
 
 permissions:
@@ -44,12 +44,29 @@ jobs:
 
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
-        run: bash tools/upstream-sudo/build-integration.sh
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase build \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/build-integration.sh
+
+      - name: Build the normal-path package and inspect delivery prerequisites
+        id: system
+        if: always() && steps.build.outputs.sudo_ready == 'true'
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase system \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/build-system-layout.sh
 
       - name: Run IPC, file, group, set-ID and access contracts in a fresh prefix
         id: privileges
         if: always() && steps.build.outputs.runtime_ready == 'true'
-        run: bash tools/upstream-sudo/run-privilege-contracts.sh
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase primitives \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/run-privilege-contracts.sh
 
       - name: Record upstream sudo and bootstrap diagnostics in a second fresh prefix
         id: sudo
@@ -61,22 +78,46 @@ jobs:
           printf '%s\n' "$status" > "$SUDO_DARLING_EXPERIMENT/results/upstream-sudo.status"
           exit "$status"
 
+      - name: Run direct sudo policy and command contracts in a separate fresh prefix
+        id: direct
+        if: always() && steps.build.outputs.sudo_ready == 'true' && steps.sudo.outputs.runtime_stopped == 'true'
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase direct \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/run-direct-contracts.sh
+
+      - name: Reject unsafe active policy after a passing direct positive profile
+        id: active
+        if: always() && steps.direct.outputs.policy_passed == 'true' && steps.direct.outputs.runtime_stopped == 'true'
+        run: |
+          python3 tools/upstream-sudo/run-phase.py --phase active-policy \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            bash tools/upstream-sudo/run-active-policy-contracts.sh
+
       - name: Report qualification boundaries and retained diagnostics
         if: always()
         env:
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
           SUDO_OUTCOME: ${{ steps.sudo.outcome }}
+          SYSTEM_OUTCOME: ${{ steps.system.outcome }}
+          DIRECT_OUTCOME: ${{ steps.direct.outcome }}
+          ACTIVE_OUTCOME: ${{ steps.active.outcome }}
         run: |
           set -euo pipefail
           {
-            printf '## Sudo replacement: NOT QUALIFIED\n\n'
+            printf '## Fork integration execution\n\n'
             printf 'All development and execution in this run are on the public fork. No upstream PR is created.\n\n'
             printf 'Source: `%s`. Full source build: `COMPONENTS=cli`, x86_64, no binary baseline packages.\n\n' "$GITHUB_SHA"
             printf '| Gate | Workflow step outcome |\n|---|---|\n'
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
+            printf '| Normal-path build and delivery inventory | %s |\n' "$SYSTEM_OUTCOME"
+            printf '| Direct policy and command suites | %s |\n' "$DIRECT_OUTCOME"
+            printf '| Unsafe active policy after positive control | %s |\n' "$ACTIVE_OUTCOME"
             printf '\nBootstrap execution is diagnostic evidence. It does not qualify normal set-ID execution or authentication. '
             printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
             printf 'Nonzero guest results, incomplete execution, shutdown failures and host CTest failures remain failures.\n'
@@ -115,3 +156,6 @@ jobs:
           if [[ -f "$work/runtime-inputs.json" ]]; then
             sha256sum "$work/runtime-inputs.json"
           fi
+          python3 tools/upstream-sudo/acceptance.py --work "$work" \
+            --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+            --output "$work/results/acceptance.json" --markdown "$GITHUB_STEP_SUMMARY"

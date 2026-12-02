@@ -6,7 +6,10 @@ ulimit -c 0
 [[ $# == 0 ]]
 [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
 [[ ${GITHUB_REPOSITORY:-} == burdettadam/darling ]]
-[[ ${GITHUB_REF:-} == refs/heads/integration/sudo-replacement ]]
+case ${GITHUB_REF:-} in
+    refs/heads/integration/sudo-replacement|refs/heads/test/sudo-milestones-2-6) ;;
+    *) printf 'Use an authorized fork integration branch\n' >&2; exit 1 ;;
+esac
 [[ $(uname -m) == x86_64 && $(id -u) != 0 ]]
 [[ $(. /etc/os-release; printf '%s:%s' "$ID" "$VERSION_ID") == ubuntu:26.04 ]]
 : "${DARLING_SRC:?Set the checked-out integration source}"
