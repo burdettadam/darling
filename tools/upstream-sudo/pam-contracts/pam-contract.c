@@ -4,6 +4,9 @@
  * Uses an explicitly installed service; no authentication implementation here.
  */
 #define _POSIX_C_SOURCE 200809L
+#ifndef _DARWIN_C_SOURCE
+#define _DARWIN_C_SOURCE 1
+#endif
 #include <security/pam_appl.h>
 #include <errno.h>
 #include <fcntl.h>
