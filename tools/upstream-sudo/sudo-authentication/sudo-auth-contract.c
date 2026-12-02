@@ -33,7 +33,7 @@ static double monotime(void)
     return value.tv_sec + value.tv_nsec / 1000000000.0;
 }
 
-static void child_failure(const char *operation)
+static _Noreturn void child_failure(const char *operation)
 {
     /* Operations are fixed labels, never a password or a module message. */
     dprintf(STDERR_FILENO, "SUDO_AUTH_SETUP_FAILURE operation=%s errno=%d\n", operation, errno);
