@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Host-only transaction controls; no guest lifecycle or authentication proof."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+
+sys.dont_write_bytecode = True
+RECIPE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RECIPE))
+spec = importlib.util.spec_from_file_location('transaction', RECIPE / 'delivery-transaction.py')
+transaction = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(transaction)
+CMAKE, CTEST = (sys.argv[1:3] if len(sys.argv) == 3 else (None, None))
+
+
+class Transaction(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='sudo-transaction-control-')
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.stage, self.runtime, self.journal = [self.base / name for name in ('stage', 'runtime', 'journal')]
+        for path in (self.stage, self.runtime, self.journal):
+            path.mkdir()
+        for name in transaction.delivery.REQUIRED_FILES:
+            path = self.stage / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('new fixture: ' + name)
+        (self.stage / 'usr/bin/sudo').chmod(0o4755)
+        (self.stage / 'etc/sudoers').chmod(0o440)
+        old = self.runtime / 'usr/bin/sudo'
+        old.parent.mkdir(parents=True)
+        old.write_text('original shim fixture')
+        old.chmod(0o755)
+        (self.runtime / 'private/etc').mkdir(parents=True)
+        (self.runtime / 'etc').symlink_to('/private/etc')
+        self.config = self.runtime / 'private/etc/sudoers'
+        self.config.write_text('preserve existing policy')
+        self.config.chmod(0o440)
+
+    def plan(self):
+        return transaction.make_plan(self.stage, self.runtime, (os.getuid(), os.getgid()))
+
+    def test_apply_and_restore_keep_original_object_identity_and_configuration(self):
+        original = transaction.object_receipt(self.runtime / 'usr/bin/sudo')
+        config = transaction.object_receipt(self.config)
+        plan = self.plan()
+        state = transaction.apply_plan(plan, self.journal)
+        self.assertEqual(state['status'], 'installed')
+        installed = self.runtime / 'usr/bin/sudo'
+        self.assertEqual(installed.read_bytes(), (self.stage / 'usr/bin/sudo').read_bytes())
+        self.assertEqual(installed.stat().st_mode & 0o7777, 0o4755)
+        self.assertEqual(transaction.object_receipt(self.config), config)
+        state = transaction.restore_plan(plan, self.journal)
+        self.assertEqual(state['status'], 'restored')
+        self.assertEqual(transaction.object_receipt(installed), original)
+        self.assertEqual(transaction.object_receipt(self.config), config)
+        self.assertFalse((self.runtime / 'usr/sbin/visudo').exists())
+
+    def test_hardlink_alias_and_xattrs_survive_original_object_restore(self):
+        original = self.runtime / 'usr/bin/sudo'
+        alias = self.runtime / 'old-alias'
+        os.link(original, alias)
+        os.setxattr(original, 'user.delivery-fixture', b'original metadata')
+        before = transaction.object_receipt(original)
+        plan = self.plan()
+        transaction.apply_plan(plan, self.journal)
+        self.assertEqual(alias.read_text(), 'original shim fixture')
+        transaction.restore_plan(plan, self.journal)
+        self.assertEqual(transaction.object_receipt(original), before)
+        self.assertEqual(original.stat().st_ino, alias.stat().st_ino)
+        self.assertEqual(os.getxattr(original, 'user.delivery-fixture'), b'original metadata')
+
+    def test_stage_or_runtime_changes_refuse_before_any_installation(self):
+        plan = self.plan()
+        original = (self.runtime / 'usr/bin/sudo').read_bytes()
+        (self.stage / 'usr/sbin/visudo').write_text('changed stage')
+        with self.assertRaises(ValueError):
+            transaction.apply_plan(plan, self.journal)
+        self.assertEqual((self.runtime / 'usr/bin/sudo').read_bytes(), original)
+        self.assertFalse((self.journal / 'state.json').exists())
+
+    def test_intervening_image_or_config_edit_refuses_all_restore(self):
+        plan = self.plan()
+        transaction.apply_plan(plan, self.journal)
+        installed = self.runtime / 'usr/sbin/visudo'
+        before = transaction.object_receipt(installed)
+        self.config.chmod(0o640)
+        with self.assertRaises(ValueError):
+            transaction.restore_plan(plan, self.journal)
+        self.assertEqual(transaction.object_receipt(installed), before)
+        self.config.chmod(0o440)
+        (self.runtime / 'usr/bin/sudo').write_text('intervening binary edit')
+        with self.assertRaises(ValueError):
+            transaction.restore_plan(plan, self.journal)
+        self.assertEqual(transaction.object_receipt(installed), before)
+
+    def test_failed_copy_can_restore_moved_original(self):
+        before = transaction.object_receipt(self.runtime / 'usr/bin/sudo')
+        plan = self.plan()
+        real_copy = transaction.copy_payload
+
+        def fail_sudo(source, temporary, owner):
+            if source.name == 'sudo':
+                temporary.write_bytes(b'partial fixture')
+                raise OSError('injected copy failure')
+            return real_copy(source, temporary, owner)
+
+        with mock.patch.object(transaction, 'copy_payload', side_effect=fail_sudo):
+            with self.assertRaises(OSError):
+                transaction.apply_plan(plan, self.journal)
+        transaction.restore_plan(plan, self.journal)
+        self.assertEqual(transaction.object_receipt(self.runtime / 'usr/bin/sudo'), before)
+        self.assertFalse(any(self.runtime.rglob('.sudo-delivery-*')))
+
+    def test_new_runtime_state_is_preserved_during_rollback(self):
+        state = self.stage / 'var/db/sudo'
+        state.mkdir(parents=True)
+        plan = self.plan()
+        transaction.apply_plan(plan, self.journal)
+        marker = self.runtime / 'var/db/sudo/runtime-state'
+        marker.write_text('guest-created state fixture')
+        result = transaction.restore_plan(plan, self.journal)
+        self.assertEqual(marker.read_text(), 'guest-created state fixture')
+        self.assertIn('var/db/sudo', result['retained_state_directories'])
+
+    def test_guest_directory_links_cannot_escape_the_runtime(self):
+        (self.runtime / 'etc').unlink()
+        (self.runtime / 'etc').symlink_to('/../../host-etc')
+        with self.assertRaises(ValueError):
+            self.plan()
+
+    def test_all_prerequisites_required_and_delivery_target_is_not_circular(self):
+        report = {'receipt': {'status': 'passed'}, 'gates': [
+            {'gate': 'Real PAM and account/session', 'status': 'not_run'},
+            {'gate': 'Normal-path fresh/upgrade/persistence/rollback', 'status': 'not_run'}]}
+        with mock.patch.object(transaction.acceptance, 'collect', return_value=report):
+            with self.assertRaises(ValueError):
+                transaction.prerequisite_report(self.base, 'a' * 40, '1:1')
+            report['gates'][0]['status'] = 'passed'
+            self.assertEqual(transaction.prerequisite_report(self.base, 'a' * 40, '1:1'), report)
+
+    def test_cli_cannot_apply_outside_the_public_hosted_runner(self):
+        environment = dict(os.environ)
+        environment.pop('GITHUB_ACTIONS', None)
+        result = subprocess.run([sys.executable, str(RECIPE / 'delivery-transaction.py'), 'prepare',
+            '--work', str(self.base), '--transaction', str(self.base / 'new-journal'),
+            '--source-sha', 'a' * 40, '--run-id', '1:1', '--stage', str(self.stage),
+            '--build', str(self.base / 'build'), '--runtime-root', str(self.runtime)],
+            env=environment, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.base / 'new-journal').exists())
+
+    def configure(self, scenario='fresh', extra=()):
+        build = self.base / ('ctest-' + scenario)
+        result = subprocess.run([CMAKE, '-S', str(RECIPE / 'delivery-runtime'), '-B', str(build),
+            '-DDELIVERY_SCENARIO=' + scenario, '-DGUEST_RUNNER=/bin/false',
+            '-DGUEST_REAL_UID=1001', '-DGUEST_REAL_GID=1001',
+            '-DCOMMAND_CONTRACT_GUEST_BINARY=/opt/fixture/driver',
+            '-DCOMMAND_PROBE_GUEST_BINARY=/opt/fixture/probe',
+            '-DPAM_GUEST_BINARY=/opt/fixture/pam', '-DPAM_FIXTURE_USER=darling-sudo-test-fixture',
+            '-DPAM_CORRECT_PASSWORD_FILE=/opt/fixture/correct',
+            '-DPAM_WRONG_PASSWORD_FILE=/opt/fixture/wrong', *extra], text=True, capture_output=True)
+        return result, build
+
+    @unittest.skipUnless(CMAKE and CTEST, 'CMake/CTest paths supplied by registered recipe test')
+    def test_normal_path_project_reuses_all_nineteen_cases_in_each_scenario(self):
+        for scenario in ('fresh', 'existing', 'restarted'):
+            result, build = self.configure(scenario)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            discovery = subprocess.run([CTEST, '-N'], cwd=build, text=True, capture_output=True)
+            self.assertEqual(discovery.returncode, 0, discovery.stderr)
+            self.assertIn('Total Tests: 19', discovery.stdout)
+            self.assertIn('guest-sudo-policy.direct-root', discovery.stdout)
+            self.assertIn('guest-sudo-command.signal-pty', discovery.stdout)
+            self.assertIn('guest-pam.password-lifecycle', discovery.stdout)
+            files = '\n'.join(path.read_text() for path in build.rglob('CTestTestfile.cmake'))
+            self.assertIn('/usr/bin/sudo', files)
+            self.assertIn('/usr/sbin/visudo', files)
+            self.assertNotIn('/opt/sudo-upstream/bin/sudo', files)
+
+    @unittest.skipUnless(CMAKE and CTEST, 'CMake/CTest paths supplied by registered recipe test')
+    def test_delivery_project_refuses_isolated_sudo_and_unknown_lifecycle(self):
+        result, unused = self.configure(extra=('-DGUEST_SUDO=/opt/sudo-upstream/bin/sudo',))
+        self.assertNotEqual(result.returncode, 0)
+        result, unused = self.configure(scenario='unknown')
+        self.assertNotEqual(result.returncode, 0)
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[sys.argv[0]])

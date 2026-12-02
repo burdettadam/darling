@@ -73,6 +73,123 @@ Both JSON formats deliberately report `guest_execution: false` and
 `replacement_qualified: false`. A successful stage or file rehearsal cannot
 qualify sudo replacement.
 
+## Stopped-runtime transaction API
+
+`delivery-transaction.py` supplies `prepare`, `apply` and `restore` operations
+for the root runner. It does not launch or shut down a guest. Before every
+operation it reuses `runtime-stopped.py`; the root runner remains the sole owner
+of this disposable installation. The CLI is limited to the public fork's
+standard hosted-runner paths and requires host root for file ownership. It
+never changes host account credentials or the ownership/lifecycle backend.
+
+`prepare` and `apply` require the exact candidate/run acceptance ledger's sealed
+prerequisites to pass. Every existing gate is required except the delivery
+runtime gate being established. This includes credential/fork/exec, persistent
+ownership, direct and active policy, real PAM, commands and prefix lifecycle.
+The system stage is independently inspected again during preparation. Current
+missing PAM and milestone 1 results prevent this transaction from applying.
+
+The interface is:
+
+```sh
+python3 tools/upstream-sudo/delivery-transaction.py prepare \
+  --work "$work" --transaction "$work/normal-path-transaction" \
+  --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+  --stage "$work/sudo-system-stage" --build "$work/sudo-system-build"
+
+python3 tools/upstream-sudo/delivery-transaction.py apply \
+  --work "$work" --transaction "$work/normal-path-transaction" \
+  --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
+
+python3 tools/upstream-sudo/delivery-transaction.py restore \
+  --work "$work" --transaction "$work/normal-path-transaction" \
+  --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
+```
+
+The runner invokes these with host `sudo -n`, explicitly preserving only the
+required `GITHUB_ACTIONS`, `RUNNER_ENVIRONMENT`, `GITHUB_REPOSITORY` and
+`RUNNER_TEMP` environment values. The native paths default to the existing
+`/usr/libexec/darling` runtime and `/usr/bin/darling` launcher. The CLI accepts
+no override to bypass prerequisite checks. The ordinary guest must still start
+as the original unprivileged runner user.
+
+Preparation records native object identity, bytes, owner/group, modes,
+modification times and an extended-attribute digest. Existing configuration
+under `/etc` is preserved, including symlinked `/etc -> /private/etc` layouts.
+Application moves original file objects into a private backup on the same
+filesystem before installing exact staged bytes. Moving the original object
+preserves its inode, hardlink relationships and extended attributes for restore;
+cross-filesystem backup is refused. New payload ownership is native `0:0`, with
+staged modes applied after ownership changes. Guest-visible ownership remains
+a runtime assertion, not a claim derived from native metadata.
+
+Restoration does not require the qualification ledger to remain green: a failed
+test must still be recoverable. It verifies the whole affected file set before
+restoring anything, preserves intervening edits, and can restore an original
+after an interrupted payload copy. Existing configurations are never replaced.
+New runtime-created state is retained; nonempty new directories are recorded
+instead of recursively deleted. Access/change timestamps affected by inspection
+or rename are not claimed to be unchanged. The JSON journal distinguishes
+prepared, applying, installed and restored states and records retained state.
+
+## Reusing runtime contracts at normal paths
+
+The `delivery-runtime` CMake project reuses the same eleven policy, seven command
+and one PAM lifecycle tests. It fixes sudo to `/usr/bin/sudo`, visudo to
+`/usr/sbin/visudo`, and active policy to `/etc/sudoers`; isolated-path overrides
+are rejected. The existing signed fixtures, reviewed PAM service and disposable
+guest account/password files must already be provisioned by their owning
+runner. No fake authentication service or host credentials are introduced.
+
+```sh
+cmake -S tools/upstream-sudo/delivery-runtime -B "$work/delivery-fresh-ctest" \
+  -DDELIVERY_SCENARIO=fresh \
+  -DGUEST_RUNNER="$recipe/contracts/run-contract.sh;$DARLING_LAUNCHER" \
+  -DGUEST_REAL_UID="$guest_uid" -DGUEST_REAL_GID="$guest_gid" \
+  -DCOMMAND_CONTRACT_GUEST_BINARY=/opt/darling-command-contracts/command-contract \
+  -DCOMMAND_PROBE_GUEST_BINARY=/opt/darling-command-contracts/command-probe \
+  -DPAM_GUEST_BINARY=/opt/darling-pam-contracts/pam-contract \
+  -DPAM_FIXTURE_USER="$disposable_guest_user" \
+  -DPAM_CORRECT_PASSWORD_FILE="$correct_guest_file" \
+  -DPAM_WRONG_PASSWORD_FILE="$wrong_guest_file"
+```
+
+The root runner executes this suite serially in actual `fresh`, `existing` and
+`restarted` prefixes, with separate build/results directories and the existing
+bounded guest runner. Merely setting the scenario flag establishes no lifecycle
+result. The caller must preserve and compare its guest-created state and
+metadata across shutdown/restart, retain both guest and launcher statuses, stop
+and check for survivors before restoration, then verify the restored original
+installation. The PAM test calls real PAM independently; authenticated sudo
+command execution and locked/unknown accounts remain separate required tests.
+
+Actual runtime execution needs a dedicated phase in the root acceptance
+orchestrator. The current `system` phase seals its absent future
+`delivery-runtime` outputs; adding those files later without a new phase would
+correctly invalidate that seal. This patch does not change the phase map, run
+the transaction, or manufacture lifecycle/rollback JUnit results.
+
+## Native package-manager integration seam
+
+The transaction proves file replacement mechanics once run; it does not prove
+Debian/RPM package ownership, dependency declarations, maintainer scripts or
+upgrade/remove behavior. Darling currently places the shim in its normal core
+component. The upstream system stage must become the single producer of those
+normal guest paths in that component before building actual candidate packages;
+an unrelated overlay package with forced file overwrites would not establish
+that packaging behavior.
+
+Use the existing package build and installation workflow on the same public
+disposable runner. Inspect the actual candidate archives (`dpkg-deb --contents`,
+`--field`, `--fsys-tarfile`, or corresponding RPM queries), compare the packaged
+sudo/plugin bytes and modes with the signed system-stage receipt, and verify
+configuration-file declarations and the selected PAM/library dependency closure.
+Then test a real package-manager fresh install, upgrade from the recorded shim
+package, retained configuration/state, and rollback to that exact old package.
+Archive inspection and the transaction rehearsal must stay distinct from those
+actual package-manager runs. Existing-prefix migration rules remain owned by
+milestone 1; this helper supplies no substitute metadata migration.
+
 ## Provenance and tests
 
 Path configuration follows the pinned upstream
@@ -85,3 +202,9 @@ this recipe without copied third-party implementation or restricted sources.
 configure layouts, immutable build/signing inputs, dependency and service
 omissions, guest absolute symlinks, mode checks, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
+
+The registered `upstream_sudo_delivery_transaction` runs 11 additional host and
+CTest-discovery controls, including original inode/hardlink/xattr restoration,
+interrupted installation, preservation after edits, and all 19 reused normal-path
+cases for each scenario. These controls never execute the synthetic guest runner
+and do not supply runtime or package-manager acceptance evidence.
