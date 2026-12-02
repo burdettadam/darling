@@ -163,8 +163,61 @@ valid serialization must not be rejected merely because a reader blocks while
 an experiment holds an exec boundary. The harness must release the controlled
 transition and distinguish correct bounded serialization from failed cleanup or
 deadlock. A native syscall event can establish when native exec was attempted;
-it cannot by itself establish the guest credential commit. No tracing harness
-or complete successful-exec observer has been implemented or qualified here.
+it cannot by itself establish the guest credential commit. No managed-exec
+tracing harness or complete successful-exec observer has been implemented or
+qualified here.
+
+### Concrete current-Process observer prerequisite
+
+A read-only follow-up of the same selected source rules out two apparent
+shortcuts. The [sysctl process adapter][sysctl-process-source] also substitutes
+cached caller IDs into the requested target's credential fields, and does not
+populate its installed-group fields. Switching public entry points therefore
+does not repair the observation. Fresh Mach task lookup performs a new registry
+lookup, but the selected [task lookup hooks][task-lookup-source] select and retain
+the task without the Process lock used by replacement. This is a synchronization
+concern identified in source, not a reproduced race. Even a correctly retained
+current task token would still omit saved IDs and supplementary groups.
+
+The next general component increment should obtain a target-specific,
+lock-coherent snapshot through the current `Process`, preserving the existing
+task credential and Process group storage. Existing public process-info adapters
+can then consume that authority for the fields their public structures actually
+represent. Selection, task lifetime and group/credential reads must share the
+same synchronization relationship as replacement and mutation. Waiting on a
+task lock must not leave the caller treating a retired task as current.
+
+That work must also preserve the existing public interface's caller/target
+authorization, guest namespace identity, exit and PID-reuse handling, and
+explicit errors for denied or unavailable state. Public structure capacities
+must remain respected; truncated groups cannot be reported as a complete group
+observation. This review selects no new wire format, permission exception,
+public symbol or test-only diagnostic path.
+
+### State observation does not identify an exec transaction
+
+The selected [checkout handler][checkout-source] records a managed checkout
+before replying. `Process::noteExecCheckout` increments a counter, while the
+pipe monitor later calls `noteExecFailed` for a returning native failure.
+Replacement main-thread check-in drives task replacement and clears pending
+accounting. These paths establish useful source ordering, but the counter is
+not an independently observed, transaction-identified credential candidate.
+
+A correct snapshot of unchanged committed state cannot distinguish preparation
+not yet reached, correctly completed preparation, omitted preparation, or a
+cancel operation still pending. Native exec completion and immutable valid-image
+provenance cannot alone distinguish those histories either. The current valid-
+image `E2BIG` test remains useful returned-call evidence without supplying this
+missing witness.
+
+The full case therefore also needs an externally orderable observation bound
+to the particular managed attempt: preparation while the old state remains
+authoritative, then that attempt's confirmed replacement commit or cancellation
+after a returning failure. This belongs to the general Process/checkout/check-in
+component and needs a reviewed interface consistent with its existing authority.
+An implementation's event saying that it committed must still be correlated
+with independent public credential observations. No such complete witness is
+implemented by this source review, and no full-gate output is produced from it.
 
 ## Provenance
 
@@ -184,3 +237,6 @@ was used.
 [process-source]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/src/process.cpp
 [token-source]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/duct-tape/src/task-credentials.c
 [process-info-source]: https://github.com/burdettadam/darling-xnu/blob/e61ed455cde64a992715ccc09afd2657d1eb9211/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/proc_info.c
+[sysctl-process-source]: https://github.com/burdettadam/darling-xnu/blob/e61ed455cde64a992715ccc09afd2657d1eb9211/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_proc.c
+[task-lookup-source]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/src/server.cpp
+[checkout-source]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/src/call.cpp

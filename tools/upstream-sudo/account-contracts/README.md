@@ -142,6 +142,12 @@ The controls do **not** compile `account-directory.c` or prove real Libinfo,
 OpenDirectory, PAM, source-SDK linking or guest behavior. Those require the real
 source-SDK build and the sealed guest results described above.
 
+The separate [Libinfo follow-up](LIBINFO-FOLLOWUP.md) records four findings in
+the selected component source, with bounded fixes and tests at that owning
+layer. They are not reproduced runtime failures or completed implementation
+changes. The new cases do not close cold module publication, returned-vector
+alignment or integer-width arithmetic coverage merely by passing.
+
 ## Provenance
 
 The fixtures were independently written against public API contracts and the
