@@ -115,10 +115,14 @@ class ProtocolAndSources(unittest.TestCase):
             header = Path(directory) / "darwin-declarations.h"
             header.write_text("#include <pthread.h>\n#include <stdint.h>\n"
                 "int pthread_main_np(void);\nint pthread_threadid_np(pthread_t, uint64_t *);\n")
-            command = [os.environ.get("CC_FOR_BUILD", "cc"), "-std=c11", "-D_DEFAULT_SOURCE",
-                       "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-include", str(header)]
-            for name in ("fork-boundary.c", "installed-groups.c"):
-                compiled = subprocess.run(command + [str(ROOT / name)],
+            command = [os.environ.get("CC_FOR_BUILD", "cc"), "-std=c11",
+                       "-Wall", "-Wextra", "-Werror", "-fsyntax-only"]
+            # Only the Darwin main source needs these native declarations.
+            # Pre-including pthread.h in the strict group TU would select host
+            # feature macros before that source can establish its own contract.
+            for name, extra in (("fork-boundary.c", ["-D_DEFAULT_SOURCE", "-include", str(header)]),
+                                ("installed-groups.c", [])):
+                compiled = subprocess.run(command + extra + [str(ROOT / name)],
                                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                 self.assertEqual(compiled.returncode, 0, compiled.stderr.decode())
             rejected = subprocess.run(command + ["-D_DARWIN_C_SOURCE=1", str(ROOT / "installed-groups.c")],

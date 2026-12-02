@@ -170,14 +170,22 @@ deadlines, image binding across differing inodes, and newborn pidfd failure.
 
 The nine pure/source controls passed locally, including a declaration-only
 native C syntax check and rejection of unsafe feature flags on the strict group
-translation unit. This is not the real source-SDK compile. The native ELF
-control compiled locally, but the executor rejected Unix socket creation with
-`EPERM` before any native fork/ptrace test could run. Its approval policy also
-rejected escalated execution. **All 19 native runtime controls remain required
-and unvalidated here; none is skipped or replaced by a passing mock.** The
-authorized public-fork Linux workflow must run them before its expensive build.
-No Darling guest, CI run, new credential behavior or runtime qualification was
-produced while implementing this directory.
+translation unit. This is not the real source-SDK compile. The local executor
+rejected Unix socket creation with `EPERM`, and its approval policy rejected
+escalation; no native control was skipped or replaced with a passing mock.
+
+The first public-fork run,
+[46903186921](https://github.com/burdettadam/darling/actions/runs/46903186921),
+tested exact candidate `e3639412ad64d1e7284df5f435a0fda636462b43` on Ubuntu 26.04.
+**All 19 actual native fork/ptrace/socket controls passed.** Eight other controls
+passed, but the native syntax control failed: its forced pthread header selected
+the host's POSIX 2024 features before the strict group TU selected POSIX 2008.
+The workflow stopped before source preparation or guest execution. The control
+now compiles the group TU independently, allowing its own feature selection;
+only the main TU receives the declaration-only Darwin header. All warnings and
+strict-group rejection assertions remain enabled. The corrected nine pure
+controls pass locally, and the next exact candidate must rerun all 28 controls
+before the full build. No host pass qualifies the actual guest fork boundary.
 
 ## Provenance
 
