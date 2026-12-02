@@ -175,7 +175,15 @@ two new truncation constants. Host and guest tests were not reached. Preserve
 that failure. This candidate now includes the separately published loader
 provider correction `aa8e82e1`. The actual generated loader client fails before
 the correction and compiles afterward; all four distinct providers were audited.
-The full corrected cohort still requires its own matching runtime result.
+The [completed corrected run](RPC-REPLY-OWNERSHIP-2026-12-01.md#corrected-full-runtime-completed)
+at main `ba8c7c64` passes the complete CLI build/install, all 127 host CTests,
+eight unchanged-sudo recipe tests and four ordinary guest IPC tests. Individual
+activation, construction and descriptor CTest rows are now visible as passed.
+All 21 status values and all guest failure messages match the token run: group
+lanes retain 0/2/1/2 failures, file identity retains two of 98, and privilege
+lanes retain 6/7/9/14 of 57 checks each. Direct sudo still fails ownership;
+both prefixes shut down cleanly and native identity boundaries remain intact.
+Replacement remains NOT QUALIFIED.
 The successful-CTest logging component now exposes individual test rows.
 Private fork activation, atomic CLOEXEC receipt, S2C validation and push
 acknowledgement/lifetime behavior remain separate work. No guest contract,

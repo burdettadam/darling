@@ -2,12 +2,14 @@
 
 This candidate repairs descriptor ownership in the existing generated RPC
 client and pairs it with native truncation-flag definitions. It also preserves
-complete successful host CTest output. **Sudo replacement remains NOT
-QUALIFIED.** Its first full integration run failed compiling the independent
-native-loader RPC provider. Host and guest tests were not reached. The focused
-host and compile results below do not substitute for that failed full build.
+complete successful host CTest output. The first full run failed compiling the
+independent native-loader provider; that failure is retained. The separate
+loader correction then passed the complete matched CLI build, all 127 host
+CTests, eight unchanged-sudo recipe tests and four ordinary guest IPC tests.
+**Sudo replacement remains NOT QUALIFIED:** the same guest ownership,
+privilege and direct-sudo failures remain.
 
-## Exact candidate and execution boundary
+## Initial candidate and execution boundary
 
 | Input | Exact revision |
 |---|---|
@@ -116,7 +118,7 @@ The reviewed generated-wrapper source has SHA-256:
 681ddf545cdfd26b147aaabef38421c4d6c6374275a9e11910713de1ad66629a
 ```
 
-## Complete matched runtime result
+## First full runtime: preserved failure
 
 The first [full run][run] failed at the native loader's `mldr_dserver_rpc`
 compile target. The new generated client requires the two truncation-result
@@ -170,6 +172,83 @@ control preserves the failed baseline and demonstrates the narrow correction;
 a new complete matched runtime run is still required. The failed run and its
 exact source branch remain published.
 
+## Corrected full runtime: completed
+
+The separately composed correction retains the same server, XNU, Libc, libutil
+and unchanged sudo pins and adds the published native-loader provider component
+`aa8e82e1546435c629cb1f1dd6ebc00d6222c2d0`. The failed first run is preserved above.
+
+| Corrected input | Exact value |
+|---|---|
+| Main integration | `ba8c7c64d64e90ddd860186e8e08f00c219116eb` |
+| Main tree | `bffccc19a530ac2a5ddaf8e9f73dbb8967496432` |
+| Run | `46788774818` |
+| Job | `143145532878` |
+
+[The corrected run][corrected-run] began December 1, 2026 at 6:38:04 PM MST
+(`2026-12-02 01:38:04 UTC`). It uses the same `ci-approval` environment and
+standard public hosted runner, without cache or artifact upload. The workflow,
+test assertions, activation requirement and guest readiness/shutdown conditions
+are unchanged. The job completed with overall failure at 7:04:13 PM MST
+(`2026-12-02 02:04:13 UTC`). The full build/install step passed; guest contracts
+and direct-sudo diagnostics failed. Reporting and cleanup passed.
+
+| Gate | Corrected run |
+|---|---|
+| Complete matched CLI build/install and unchanged sudo build | Pass |
+| Required host CTests | 127/127 pass; all 127 test IDs have a visible passed row |
+| Unchanged-sudo recipe | 8/8 pass |
+| Ordinary guest IPC | 4/4 pass |
+| Supplementary groups: normal | 22 checks, zero failures |
+| Supplementary groups: setuid | Two checks, two failures |
+| Supplementary groups: setgid | 22 checks, one failure |
+| Supplementary groups: combined set-ID | Two checks, two failures |
+| Guest file identity | 98 checks, two failures |
+| Privilege lanes: normal / setuid / setgid / combined | 57 checks each; 6/7/9/14 failures |
+| Fresh-prefix shutdown and survivor checks | Pass for both test prefixes |
+| Direct unchanged sudo | Fails guest-visible ownership checks |
+
+The complete log now prints individual passed rows for
+`darlingserver_task_credential_tokens`, `darlingserver_task_construction` and
+`darlingserver_rpc_reply_fd`. The previous token run exposed only its successful
+aggregate. Individual CTest results are now observed in CI; the detailed
+four/33/148 assertion counts remain the separately retained focused evidence,
+since CTest does not print successful fixtures' assertion output in this mode.
+No host test is reported skipped or failed.
+
+All 21 retained status-file values match the completed token run. Normalizing
+timestamps and CTest prefixes gives exactly the same guest failure-message
+multiset, with no added, removed or exchanged failures. Every failed assertion,
+missing privilege prerequisite and nonzero guest/launcher status is preserved.
+The first descriptor attempt remains a separate build failure, not a guest run.
+
+The group normal/setgid lanes still report initial core count zero and maximum
+16; the setuid/combined lanes stop before that query. Root-only mutations,
+nonempty-list copy faults, short-buffer behavior and changed-list inheritance
+remain unqualified. Reached native helpers preserve all six IDs at 1001 and
+the supplementary multiset `4,100,112,999,1001`. Root group lanes do not reach
+all that coverage. All four privilege lanes preserve the native child IDs.
+
+The two file failures still report zero for unauthorized attempts to give a
+file to another UID, where `-1`/`EPERM` is required; metadata remains unchanged.
+Native sudo/policy staging is `0:0:4755` and `0:0:440`, but guest stat reports
+`1001:1001:104755` and `1001:1001:100440`. Direct sudo exits with launcher/guest
+status 1/1 after ownership rejection. All seven bootstrap, policy, command and
+credential diagnostic cases still stop at the shim's UID-zero `EPERM`.
+Authentication, policy acceptance and successful command execution are not
+reached or qualified. Both runtime prefixes pass their survivor checks, and
+the second shutdown explicitly returns zero.
+
+The complete corrected decoded job log has SHA-256:
+
+```text
+2dc84d1c5dcfc160e0429ab0f54e65cf82c342e879c9214dde0c7835153ae552
+```
+
+No Actions artifact was uploaded. The public job is the runtime record; this
+report preserves exact source inputs, the first failure and the completed
+corrected results without moving the tested integration head for documentation.
+
 ## Remaining qualification and provenance
 
 This repair does not activate private fork authority, add atomic CLOEXEC
@@ -193,6 +272,7 @@ Its ownership contract comes from the public Linux [recvmsg][recvmsg] and
 source, binary inspection, dependency or application-specific behavior is added.
 
 [run]: https://github.com/burdettadam/darling/actions/runs/46786835410/job/143138874710
+[corrected-run]: https://github.com/burdettadam/darling/actions/runs/46788774818/job/143145532878
 [server]: https://github.com/burdettadam/darlingserver/commit/27efd2912b7300b735f766d66019c5d5d1beea86
 [server-evidence]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/rpc-reply-descriptor-ownership.md
 [xnu]: https://github.com/burdettadam/darling-xnu/commit/0ad86bde13f5dad1e2f206be48f75a502f030c3a
