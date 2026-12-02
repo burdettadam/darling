@@ -45,6 +45,11 @@ jobs:
       - name: Build and install the complete matched CLI, then unchanged upstream sudo
         id: build
         run: |
+          # The phase wrapper verifies the live runtime after the child exits;
+          # exports inside build-integration.sh cannot update its parent.
+          export DARLING_PREFIX=/usr
+          export SUDO_SRC="$SUDO_DARLING_EXPERIMENT/sudo-source"
+          export INPUT_MANIFEST="$SUDO_DARLING_EXPERIMENT/runtime-inputs.json"
           python3 tools/upstream-sudo/run-phase.py --phase build \
             --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \

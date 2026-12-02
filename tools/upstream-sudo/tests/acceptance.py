@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
 """Synthetic ledger controls only; no control is guest replacement evidence."""
 import importlib.util
+import contextlib
+import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 
 
 spec = importlib.util.spec_from_file_location(
     "acceptance", Path(__file__).resolve().parents[1] / "acceptance.py")
 ledger = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = ledger
 spec.loader.exec_module(ledger)
+phase_spec = importlib.util.spec_from_file_location(
+    "phase_runner", Path(ledger.__file__).with_name("run-phase.py"))
+phase_runner = importlib.util.module_from_spec(phase_spec)
+phase_spec.loader.exec_module(phase_runner)
 SOURCE = "a" * 40
 RUN = "46800000000:1"
 REQUIRED = ("first", "second")
@@ -166,16 +175,29 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(report["conclusion"], "NOT_QUALIFIED")
         self.assertIn("NOT RUN", ledger.markdown(report))
 
-    def run_phase(self, phase='direct', outputs=None, after='', exit_code=0):
+    def run_phase(self, phase='direct', outputs=None, after='', exit_code=0, verifier=None):
         command = ('import hashlib,json; from pathlib import Path; w=Path(' + repr(str(self.work)) + '); '
                    'outputs=json.loads(' + repr(json.dumps(outputs or {})) + '); '
                    '[( (w/n).parent.mkdir(parents=True,exist_ok=True), (w/n).write_text(v)) '
                    'for n,v in outputs.items()]; ' + after + '; raise SystemExit(' + str(exit_code) + ')')
         command = command.replace('; ;', ';')
-        return subprocess.run([sys.executable, str(Path(ledger.__file__).with_name('run-phase.py')),
-                               '--phase', phase, '--work', str(self.work), '--source-sha', SOURCE,
-                               '--run-id', RUN, '--', sys.executable, '-c', command],
-                              text=True, capture_output=True)
+        # These are explicitly synthetic ledger controls. Inject only through
+        # the Python API; the CLI has no option to omit live verification.
+        if verifier is None:
+            verifier = lambda work, source: ledger.digest(work / 'runtime-inputs.json')
+        env = {'DARLING_SRC': str(self.work / 'synthetic-source'),
+               'SUDO_SRC': str(self.work / 'synthetic-sudo-source'),
+               'DARLING_PREFIX': str(self.work / 'synthetic-prefix'),
+               'INPUT_MANIFEST': str(self.work / 'runtime-inputs.json')}
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.dict(os.environ, env), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                status = phase_runner.run(phase, self.work, SOURCE, RUN,
+                    [sys.executable, '-c', command], verifier=verifier)
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                print(str(error), file=sys.stderr)
+                status = 1
+        return subprocess.CompletedProcess([], status, out.getvalue(), err.getvalue())
 
     def direct_outputs(self):
         requirement = next(row for row in ledger.REQUIREMENTS if row[0] == 'Direct sudo and policy')
@@ -263,6 +285,187 @@ class LedgerControls(unittest.TestCase):
         report = ledger.collect(self.work, SOURCE, RUN)
         gate = next(row for row in report['gates'] if row['gate'] == 'Direct sudo and policy')
         self.assertEqual(gate['status'], 'failed')
+
+    def active_outputs(self):
+        requirement = next(row for row in ledger.REQUIREMENTS if row[0] == 'Active policy rejection')
+        root = ET.Element('testsuite', tests=str(len(requirement[4])), failures='0', errors='0')
+        for name in requirement[4]:
+            ET.SubElement(root, 'testcase', name=name)
+        return {'results/direct-active-policy.status': '0\n',
+                requirement[3]: ET.tostring(root, encoding='unicode')}
+
+    def test_active_rejection_requires_matching_direct_positive_gate(self):
+        self.make_receipt()
+        self.assertEqual(self.run_phase(phase='active-policy', outputs=self.active_outputs()).returncode, 0)
+        report = ledger.collect(self.work, SOURCE, RUN)
+        active = next(row for row in report['gates'] if row['gate'] == 'Active policy rejection')
+        self.assertEqual(active['status'], 'failed')
+        self.assertIn('same-cohort direct positive', ' '.join(active['problems']))
+        self.assertEqual(self.run_phase(outputs=self.direct_outputs()).returncode, 0)
+        report = ledger.collect(self.work, SOURCE, RUN)
+        gates = {row['gate']: row for row in report['gates']}
+        self.assertEqual(gates['Active policy rejection']['status'], 'passed')
+        self.assertEqual(gates['Active policy rejection']['positive_phase_seal_sha256'],
+                         gates['Direct sudo and policy']['phase_seal_sha256'])
+
+    def test_active_rejection_cannot_use_a_failed_direct_positive_gate(self):
+        self.make_receipt()
+        outputs = self.direct_outputs()
+        outputs['results/direct-policy.status'] = '8\n'
+        self.assertEqual(self.run_phase(outputs=outputs, exit_code=1).returncode, 1)
+        self.assertEqual(self.run_phase(phase='active-policy', outputs=self.active_outputs()).returncode, 0)
+        report = ledger.collect(self.work, SOURCE, RUN)
+        active = next(row for row in report['gates'] if row['gate'] == 'Active policy rejection')
+        self.assertEqual(active['status'], 'failed')
+
+    def test_live_verification_runs_before_and_after_nonbuild_phase(self):
+        self.make_receipt()
+        calls = []
+        def verify(work, source):
+            calls.append(source)
+            return ledger.digest(work / 'runtime-inputs.json')
+        self.assertEqual(self.run_phase(outputs=self.direct_outputs(), verifier=verify).returncode, 0)
+        self.assertEqual(calls, [SOURCE, SOURCE])
+
+    def test_live_verification_failure_after_command_invalidates_seal(self):
+        self.make_receipt()
+        calls = []
+        def verify(work, source):
+            calls.append(source)
+            if len(calls) == 2:
+                raise ValueError('Synthetic changed installed image')
+            return ledger.digest(work / 'runtime-inputs.json')
+        result = self.run_phase(outputs=self.direct_outputs(), verifier=verify)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.phase()['status'], 'failed')
+
+    def test_seal_without_live_verification_cannot_pass(self):
+        self.make_receipt()
+        self.assertEqual(self.run_phase(outputs=self.direct_outputs()).returncode, 0)
+        path = self.work / ledger.phase_record_path('direct')
+        seal = json.loads(path.read_text())
+        del seal['verified_runtime_after']
+        path.write_text(json.dumps(seal))
+        self.assertEqual(self.phase()['status'], 'failed')
+
+
+class LiveRuntimeControls(unittest.TestCase):
+    """Tiny real Git repositories and regular files, never actual guest images."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='sudo-live-runtime-control-')
+        self.addCleanup(self.temporary.cleanup)
+        self.work = Path(self.temporary.name)
+        (self.work / 'results').mkdir()
+        self.source = self.work / 'source'
+        self.sudo = self.work / 'sudo-source'
+        self.prefix = self.work / 'prefix'
+        self.new_repo(self.source)
+        for name in ('darlingserver', 'xnu', 'libc', 'libutil'):
+            path = 'src/external/' + name
+            revision = self.new_repo(self.source / path)
+            self.git(self.source, 'update-index', '--add', '--cacheinfo', '160000,' + revision + ',' + path)
+        self.git(self.source, 'commit', '-qm', 'Record synthetic component revisions')
+        self.source_sha = self.git(self.source, 'rev-parse', 'HEAD')
+        self.sudo_sha = self.new_repo(self.sudo)
+        manifest_spec = importlib.util.spec_from_file_location(
+            'runtime_manifest', Path(ledger.__file__).with_name('manifest.py'))
+        manifest = importlib.util.module_from_spec(manifest_spec)
+        manifest_spec.loader.exec_module(manifest)
+        for name in manifest.RUNTIME_FILES:
+            path = self.prefix / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('Synthetic runtime file: ' + name + '\n')
+        args = type('Inputs', (), {'darling_source': self.source, 'sudo_source': self.sudo,
+                                  'prefix': self.prefix})()
+        self.receipt = self.work / 'runtime-inputs.json'
+        self.receipt.write_text(json.dumps(manifest.record(args, self.source_sha, self.sudo_sha)))
+        (self.work / 'results/runtime-inputs.sha256').write_text(ledger.digest(self.receipt) + '\n')
+        self.environment = {'DARLING_SRC': str(self.source), 'SUDO_SRC': str(self.sudo),
+                            'DARLING_PREFIX': str(self.prefix), 'INPUT_MANIFEST': str(self.receipt)}
+        patch = mock.patch.dict(os.environ, self.environment)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def git(self, directory, *args):
+        return subprocess.check_output(['git', '-c', 'commit.gpgsign=false',
+            '-c', 'core.hooksPath=/dev/null', '-C', str(directory), *args], text=True).strip()
+
+    def new_repo(self, directory):
+        directory.mkdir(parents=True)
+        self.git(directory, 'init', '-q')
+        self.git(directory, 'config', 'user.name', 'Synthetic acceptance control')
+        self.git(directory, 'config', 'user.email', 'synthetic@example.invalid')
+        (directory / 'fixture.txt').write_text('Synthetic source fixture\n')
+        self.git(directory, 'add', 'fixture.txt')
+        self.git(directory, 'commit', '-qm', 'Create synthetic source fixture')
+        return self.git(directory, 'rev-parse', 'HEAD')
+
+    def test_exact_clean_sources_and_runtime_images_pass(self):
+        self.assertEqual(phase_runner.verify_live_runtime(self.work, self.source_sha),
+                         ledger.digest(self.receipt))
+
+    def test_changed_image_fails_with_unchanged_saved_receipt(self):
+        previous = self.receipt.read_bytes()
+        (self.prefix / 'libexec/darling/usr/lib/system/libsystem_kernel.dylib').write_text('Changed image\n')
+        with self.assertRaisesRegex(ValueError, 'Live source/runtime verification failed'):
+            phase_runner.verify_live_runtime(self.work, self.source_sha)
+        self.assertEqual(self.receipt.read_bytes(), previous)
+
+    def test_dirty_source_and_component_fail(self):
+        for path in (self.source / 'fixture.txt', self.source / 'src/external/xnu/fixture.txt'):
+            original = path.read_bytes()
+            path.write_text('Changed source\n')
+            with self.assertRaisesRegex(ValueError, 'Live source/runtime verification failed'):
+                phase_runner.verify_live_runtime(self.work, self.source_sha)
+            path.write_bytes(original)
+
+    def test_environment_and_receipt_path_are_mandatory(self):
+        for key in self.environment:
+            with mock.patch.dict(os.environ):
+                os.environ.pop(key)
+                with self.assertRaisesRegex(ValueError, key):
+                    phase_runner.verify_live_runtime(self.work, self.source_sha)
+        with mock.patch.dict(os.environ, {'INPUT_MANIFEST': str(self.work / 'other-receipt.json')}):
+            with self.assertRaisesRegex(ValueError, 'this experiment'):
+                phase_runner.verify_live_runtime(self.work, self.source_sha)
+
+    def test_phase_refuses_changed_live_runtime_before_running_child(self):
+        (self.prefix / 'bin/darling').write_text('Changed launcher\n')
+        marker = self.work / 'child-ran'
+        # The repositories here are deliberate synthetic inputs, so only their
+        # source pin is substituted. The live verifier itself is not mocked.
+        with mock.patch.object(ledger, 'SUDO_COMMIT', self.sudo_sha):
+            with self.assertRaisesRegex(ValueError, 'Live source/runtime verification failed'):
+                phase_runner.run('direct', self.work, self.source_sha, RUN,
+                    [sys.executable, '-c', 'from pathlib import Path; Path(' + repr(str(marker)) + ').touch()'])
+        self.assertFalse(marker.exists())
+        self.assertFalse((self.work / ledger.phase_record_path('direct', started=True)).exists())
+
+    def test_actual_image_drift_during_phase_invalidates_seal(self):
+        image = self.prefix / 'libexec/darling/usr/lib/dyld'
+        command = 'from pathlib import Path; Path(' + repr(str(image)) + ').write_text("Changed dyld")'
+        with mock.patch.object(ledger, 'SUDO_COMMIT', self.sudo_sha):
+            result = phase_runner.run('direct', self.work, self.source_sha, RUN,
+                                     [sys.executable, '-c', command])
+            self.assertNotEqual(result, 0)
+            checked = ledger.inspect_phase(self.work, 'direct', self.source_sha, RUN, ledger.digest(self.receipt))
+            self.assertEqual(checked['status'], 'failed')
+
+    def test_build_checks_real_sources_and_images_after_child(self):
+        checksum_path = self.work / 'results/runtime-inputs.sha256'
+        outputs = {str(self.receipt): self.receipt.read_text(), str(checksum_path): checksum_path.read_text()}
+        self.receipt.unlink()
+        checksum_path.unlink()
+        command = ('from pathlib import Path; values=' + repr(outputs) + '; '
+                   '[Path(name).write_text(value) for name,value in values.items()]')
+        with mock.patch.object(ledger, 'SUDO_COMMIT', self.sudo_sha):
+            result = phase_runner.run('build', self.work, self.source_sha, RUN,
+                                     [sys.executable, '-c', command])
+            self.assertEqual(result, 0)
+            seal = json.loads((self.work / ledger.phase_record_path('build')).read_text())
+            self.assertIsNone(seal['verified_runtime_before'])
+            self.assertEqual(seal['verified_runtime_after'], ledger.digest(self.receipt))
 
 
 if __name__ == "__main__":

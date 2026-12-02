@@ -5,6 +5,7 @@ This is a coverage ledger for the exact source/runtime receipt. It does not
 attest a build or authorize publication. Host controls never fill guest gates.
 Each phase runs once through run-phase.py. Its start record and final seal bind
 the candidate, run/attempt ID, runtime receipt and every expected output hash.
+The wrapper verifies live sources and installed images at the phase boundaries.
 An ordinary nonzero phase exit can retain another gate's complete evidence;
 signals, incomplete phases, missing outputs and changed receipts cannot pass.
 """
@@ -307,6 +308,10 @@ def inspect_phase(work, phase, source_sha, run_id, runtime_digest):
         before = None if phase == "build" else runtime_digest
         if seal.get("runtime_before") != before or start.get("runtime_before") != before:
             raise ValueError("Source/runtime receipt changed during the phase")
+        if (seal.get("verified_runtime_before") != before or
+                start.get("verified_runtime_before") != before or
+                seal.get("verified_runtime_after") != runtime_digest):
+            raise ValueError("Phase lacks matching live source/runtime verification")
         outputs = seal.get("outputs")
         if not isinstance(outputs, dict) or set(outputs) != set(expected_outputs(phase)):
             raise ValueError("Phase output inventory is incomplete or differs from this candidate")
@@ -464,6 +469,18 @@ def collect(work, source_sha, run_id):
         else:
             gate["phase_seal_sha256"] = evidence["sha256"]
         gates.append(gate)
+    # A rejection is meaningful only after the same candidate's direct positive
+    # profile has worked. Do not rely on workflow ordering to enforce this when
+    # reading retained results or an interrupted run.
+    by_name = {gate["gate"]: gate for gate in gates}
+    active = by_name["Active policy rejection"]
+    positive = by_name["Direct sudo and policy"]
+    if positive["status"] != "passed":
+        if active["status"] == "passed":
+            active["status"] = "failed"
+        active["problems"].append("Required same-cohort direct positive policy gate is " + positive["status"])
+    else:
+        active["positive_phase_seal_sha256"] = positive["phase_seal_sha256"]
     complete = receipt["status"] == "passed" and all(g["status"] == "passed" for g in gates)
     return {"format": 1, "source": source_sha, "run_id": run_id, "sudo_source": SUDO_COMMIT,
             "receipt": receipt, "phases": phases, "gates": gates,
