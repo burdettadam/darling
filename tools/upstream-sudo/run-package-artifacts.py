@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Build and inspect Debian artifacts only after every earlier guest gate passes.
+
+Run once through run-phase.py --phase package-artifacts. This uses the existing
+Debian recipe in a separate exact source copy. It never invokes a package
+installation command or starts a guest. Native lifecycle evidence stays absent.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+import acceptance
+import package_artifacts as artifacts
+import package_producer as producer
+
+RECIPE = Path(__file__).resolve().parent
+
+
+def write_json(path, value):
+    temporary = path.with_name(path.name + '.new')
+    artifacts.write_new(temporary, value)
+    temporary.replace(path)
+
+
+def copy_sources(checkout, destination, submodules):
+    """Copy tracked, materialized files, preserving links without copying .git."""
+    if destination.exists() or destination.is_symlink():
+        raise ValueError('Package source copy must be new')
+    destination.mkdir(mode=0o700)
+    summary, count = hashlib.sha256(), 0
+    for prefix in ('', *sorted(submodules)):
+        directory = checkout / prefix
+        records = subprocess.check_output(['git', '-C', str(directory), 'ls-tree', '-rz', 'HEAD'])
+        for record in filter(None, records.decode().split('\0')):
+            metadata, name = record.split('\t', 1)
+            mode, kind, unused = metadata.split()
+            if mode == '160000':
+                continue
+            if kind != 'blob':
+                raise ValueError('Unexpected tracked source object')
+            relative = str(PurePosixPath(prefix) / name)
+            value = producer.source_entry(checkout, relative)
+            source, target = checkout / relative, destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if value[0] == 'symlink':
+                target.symlink_to(value[1])
+            else:
+                with source.open('rb') as incoming, target.open('xb') as output:
+                    shutil.copyfileobj(incoming, output)
+                target.chmod(stat.S_IMODE(source.stat().st_mode))
+            summary.update(json.dumps([relative, value], separators=(',', ':')).encode() + b'\n')
+            count += 1
+    producer.verify_source_copy(checkout, destination, submodules)
+    return {'path': str(destination), 'tracked_objects': count, 'tracked_content_sha256': summary.hexdigest(),
+            'git_metadata_copied': False, 'materialized_lfs_preserved': True}
+
+
+def changed_archives(directory):
+    changes = list(directory.glob('*.changes'))
+    if len(changes) != 1:
+        raise ValueError('Expected exactly one new Debian changes file')
+    changes_path = artifacts.regular(changes[0])
+    fields = artifacts.deb_fields(changes_path.read_bytes())
+    if fields.get('source') != 'darling':
+        raise ValueError('Debian changes file identifies another source package')
+    listed = {}
+    for line in fields.get('checksums-sha256', '').splitlines():
+        if not line.strip():
+            continue
+        parts = line.split()
+        if len(parts) != 3 or not re.fullmatch('[a-f0-9]{64}', parts[0]) or not parts[1].isdecimal():
+            raise ValueError('Malformed Debian changes checksum entry')
+        checksum, size, name = parts
+        if '/' in name or artifacts.member_name(name) != name or name in listed:
+            raise ValueError('Duplicate or unsafe Debian changes filename')
+        path = artifacts.regular(directory / name)
+        if path.stat().st_size != int(size) or artifacts.digest(path) != checksum:
+            raise ValueError('Debian build output differs from its changes checksum: ' + name)
+        listed[name] = {'sha256': checksum, 'size': int(size)}
+    file_names = []
+    for line in fields.get('files', '').splitlines():
+        if line.strip():
+            parts = line.split()
+            if len(parts) != 5:
+                raise ValueError('Malformed Debian changes Files entry')
+            file_names.append(parts[-1])
+    if len(set(file_names)) != len(file_names) or set(file_names) != set(listed):
+        raise ValueError('Debian changes file inventories disagree')
+    archives = sorted(directory / name for name in listed if name.endswith(('.deb', '.ddeb')))
+    actual = set(directory.glob('*.deb')) | set(directory.glob('*.ddeb'))
+    if not archives or set(archives) != actual:
+        raise ValueError('Debian archive set is empty, stale or omitted from build metadata')
+    return archives, {'path': str(changes_path), 'sha256': artifacts.digest(changes_path),
+                      'version': fields.get('version'), 'binary': fields.get('binary'), 'outputs': listed}
+
+
+def command(command, cwd, environment, phase, *, timeout=7200):
+    out, err = phase / 'logs/build.stdout', phase / 'logs/build.stderr'
+    with out.open('xb') as stdout, err.open('xb') as stderr:
+        process = subprocess.Popen(command, cwd=cwd, env=environment, stdin=subprocess.DEVNULL,
+                                   stdout=stdout, stderr=stderr, start_new_session=True)
+        try:
+            status = process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait()
+            status = 124
+    return {'command_sha256': hashlib.sha256(json.dumps(command).encode()).hexdigest(),
+            'working_directory': str(cwd), 'status': status, 'timeout_seconds': timeout,
+            'stdout': {'path': str(out.relative_to(phase.parent)), 'sha256': artifacts.digest(out)},
+            'stderr': {'path': str(err.relative_to(phase.parent)), 'sha256': artifacts.digest(err)}}
+
+
+def prepare(work, checkout, source_sha, run_id, environment):
+    phase = work / 'package-artifacts'
+    phase.mkdir(mode=0o700)
+    (phase / 'results').mkdir()
+    (phase / 'logs').mkdir()
+    report = {'format': 1, 'kind': 'sudo-package-artifact-preparation', 'source_sha': source_sha,
+        'run_id': run_id, 'status': 'failed', 'guest_execution': False, 'installation_changed': False,
+        'package_manager_qualified': False, 'commands': [], 'problems': [],
+        'support_scope': {'intended_startup_mode': 'Root', 'observed_startup_mode': None,
+                          'rootless_qualified': False, 'nonroot_qualified': False, 'storage_migration': False}}
+    try:
+        prerequisites = acceptance.collect(work, source_sha, run_id)
+        artifacts.write_new(phase / 'results/prerequisites.json', prerequisites)
+        missing = [gate['gate'] for gate in prerequisites['gates']
+                   if gate['gate'] != producer.PACKAGE_GATE and gate['status'] != 'passed']
+        report['runtime_receipt_sha256'] = prerequisites['receipt'].get('sha256')
+        if prerequisites['receipt']['status'] != 'passed' or missing:
+            report.update(status='blocked', problems=missing or ['Source/runtime receipt is not qualified'])
+        else:
+            # This repeats live source/runtime verification and exact sealed
+            # canonical system inventory comparison before copying or building.
+            unused, checksum, runtime_checksum = producer.qualified_inventory(
+                work, checkout, checkout, source_sha, run_id)
+            report.update(system_inventory_sha256=checksum, runtime_receipt_sha256=runtime_checksum)
+            for path in ('/usr/bin/debuild', artifacts.DPKG_DEB):
+                if not Path(path).is_file() or not os.access(path, os.X_OK):
+                    raise ValueError('Required native Debian tool is unavailable: ' + path)
+            expected = json.loads((work / 'runtime-inputs.json').read_text())
+            source = phase / 'source'
+            report['source_copy'] = copy_sources(checkout, source, expected['darling']['submodules'])
+            producer.verify_sources(work, checkout, source, source_sha)
+            build_environment = dict(environment)
+            build_environment.update(DARLING_SUDO_PROVIDER='qualified-stage', DARLING_DEB_ARCHS='x86_64',
+                DARLING_SUDO_WORK=str(work), DARLING_SUDO_VERIFIED_CHECKOUT=str(checkout),
+                DARLING_SUDO_SOURCE_SHA=source_sha, DARLING_SUDO_RUN_ID=run_id, CCACHE_DISABLE='1')
+            result = command(['sh', str(source / 'tools/debian/make-deb'), '--indep-only'],
+                             source, build_environment, phase)
+            report['commands'].append(result)
+            if result['status'] != 0:
+                raise ValueError('Existing Debian recipe failed with status ' + str(result['status']))
+            producer.verify_sources(work, checkout, source, source_sha)
+            archives, changes = changed_archives(phase)
+            selection = source / 'debbuild/sudo-package-selection.json'
+            inspected = artifacts.inspect_artifacts(selection, archives)
+            names = {item['control']['package'] for item in inspected['archives']}
+            declared = set(re.split(r'[\s,]+', changes['binary'] or '')) - {''}
+            if names != declared or any(item['control']['version'] != changes['version'] for item in inspected['archives']):
+                raise ValueError('Native archive identities disagree with the actual build metadata')
+            inspected['debian_build_metadata'] = changes
+            inspected['source_copy'] = report['source_copy']
+            artifacts.write_new(phase / 'results/archives.json', inspected)
+            report.update(status='inspected', archives_receipt_sha256=artifacts.digest(phase / 'results/archives.json'),
+                          archive_count=len(archives), debian_build_metadata=changes)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, artifacts.tarfile.TarError) as error:
+        report['problems'].append(str(error))
+    write_json(phase / 'results/report.json', report)
+    value = 'blocked' if report['status'] == 'blocked' else ('0' if report['status'] == 'inspected' else '1')
+    with (work / 'results/package-artifacts.status').open('x') as stream:
+        stream.write(value + '\n')
+    print('Debian artifact preparation: ' + report['status'])
+    for problem in report['problems']:
+        print(problem, file=sys.stderr)
+    return 0 if report['status'] == 'inspected' else 1
+
+
+def main():
+    if len(sys.argv) != 1:
+        raise ValueError('Artifact runner uses the explicit qualification workflow environment')
+    environment = dict(os.environ)
+    if (environment.get('GITHUB_ACTIONS') != 'true' or environment.get('RUNNER_ENVIRONMENT') != 'github-hosted' or
+            environment.get('GITHUB_REPOSITORY') != 'burdettadam/darling' or os.getuid() == 0 or
+            environment.get('DARLING_PREFIX') != '/usr' or environment.get('DARLING_ROOT') != '/usr/libexec/darling'):
+        raise ValueError('Artifact preparation requires the ordinary user on the public disposable runner')
+    for name in ('SUDO_DARLING_EXPERIMENT', 'DARLING_SRC', 'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'RUNNER_TEMP'):
+        if not environment.get(name):
+            raise ValueError(name + ' is required')
+    work, checkout = map(Path, (environment['SUDO_DARLING_EXPERIMENT'], environment['DARLING_SRC']))
+    producer.canonical(work)
+    producer.canonical(checkout)
+    if (Path(environment['RUNNER_TEMP']).resolve() not in work.parents or
+            checkout / 'tools/upstream-sudo' != RECIPE or checkout == work or
+            checkout in work.parents or work in checkout.parents):
+        raise ValueError('Artifact work and exact source must be separate canonical experiment inputs')
+    source_sha = environment['GITHUB_SHA']
+    run_id = environment['GITHUB_RUN_ID'] + ':' + environment['GITHUB_RUN_ATTEMPT']
+    if not re.fullmatch('[a-f0-9]{40}', source_sha) or not re.fullmatch('[0-9]+:[0-9]+', run_id):
+        raise ValueError('Expected the full candidate SHA and GitHub run:attempt')
+    os.umask(0o077)
+    return prepare(work, checkout, source_sha, run_id, environment)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        sys.exit(str(error))

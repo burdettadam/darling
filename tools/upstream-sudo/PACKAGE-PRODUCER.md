@@ -117,6 +117,11 @@ verification; their build dependencies now declare it.
 
 ## Required acceptance after archive creation
 
+The separate [native Debian artifact preparation](PACKAGE-ARTIFACTS.md) can invoke
+this existing producer after the earlier guest gates pass, then inspect the
+actual emitted archives and their build metadata. It retains the independent
+package-manager lifecycle boundary and leaves runtime qualification false.
+
 This seam does not establish package installation or upgrade behavior. The
 owner must inspect actual candidate archives and compare their sudo/plugin
 bytes, signature-bearing contents, modes, configuration declarations and
