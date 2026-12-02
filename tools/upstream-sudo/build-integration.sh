@@ -57,18 +57,20 @@ run_logged() {
     shift
     printf '\nRunning %s\n' "$label"
     "$@" >"$work/logs/$label.log" 2>&1 || status=$?
-    if (( status == 0 )); then
-        tail -n 15 "$work/logs/$label.log"
-    else
-        case "$label" in
-            darling-ctest|sudo-recipe-ctest)
-                # A final tail can discard an early failed test's diagnostics.
-                # Keep the complete CTest result when any case fails.
-                cat "$work/logs/$label.log"
-                ;;
-            *) tail -n 180 "$work/logs/$label.log" ;;
-        esac
-    fi
+    case "$label" in
+        darling-ctest|sudo-recipe-ctest)
+            # Keep every test result visible, including previously failing
+            # gates after they pass. A final tail can omit their early rows.
+            cat "$work/logs/$label.log"
+            ;;
+        *)
+            if (( status == 0 )); then
+                tail -n 15 "$work/logs/$label.log"
+            else
+                tail -n 180 "$work/logs/$label.log"
+            fi
+            ;;
+    esac
     return "$status"
 }
 
