@@ -24,6 +24,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Validate native fork controller before the source build
+        id: boundary_controls
+        run: |
+          set -euo pipefail
+          # Actual native fork/socket/ptrace controls; no Darling guest, mock
+          # replacement, global ptrace-policy change, or skipped prerequisite.
+          timeout -s KILL 60 python3 -B tools/upstream-sudo/credential-boundaries/tests.py </dev/null
+
       - name: Prepare the disposable source-build runner
         run: |
           set -euo pipefail
@@ -126,6 +134,7 @@ jobs:
       - name: Report qualification boundaries and retained diagnostics
         if: always()
         env:
+          BOUNDARY_CONTROLS_OUTCOME: ${{ steps.boundary_controls.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
           SUDO_OUTCOME: ${{ steps.sudo.outcome }}
@@ -141,6 +150,7 @@ jobs:
             printf 'All development and execution in this run are on the public fork. No upstream PR is created.\n\n'
             printf 'Source: `%s`. Full source build: `COMPONENTS=cli`, x86_64, no binary baseline packages.\n\n' "$GITHUB_SHA"
             printf '| Gate | Workflow step outcome |\n|---|---|\n'
+            printf '| Native fork controller controls before source preparation | %s |\n' "$BOUNDARY_CONTROLS_OUTCOME"
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"

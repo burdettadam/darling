@@ -106,8 +106,11 @@ binary exec case also does not prepare a managed-image replacement. Preserve
 those useful tests, but require the separate
 [transition-boundary cases](credential-completion/TRANSITION-BOUNDARIES.md)
 before claiming actual fork capture or managed-exec commit/cancellation coverage.
-Their producer remains missing milestone 2 work; it cannot be filled by host
-models or prefix startup/shutdown results.
+The [fork-only producer](credential-boundaries/README.md) now supplies a separate
+controlled experiment, whose guest entry, native ordering and cleanup all need
+actual evidence. Its partial outputs cannot fill the full gate. The managed-exec
+transaction witness remains missing milestone 2 work; host models, returned-call
+checks and prefix startup/shutdown results cannot fill it.
 
 ## Account lookup, OpenDirectory and PAM
 
@@ -131,6 +134,10 @@ account formats, preserve native ownership and restore original objects after a
 verified shutdown. Source/runtime receipts, real module dependencies and
 before/after input equality bind the results to the candidate. Never use host
 password data or add a successful fallback for a missing account backend.
+Reentrant passwd/group APIs must retain caller-owned records and buffers across
+concurrent lookups. Buffer tests use valid bounded storage, inspect only the
+documented `ERANGE` and exterior guards after an insufficient-buffer error, and
+retry with full storage. Directory lookup must not mutate installed groups.
 
 ## Delivery and composition
 
@@ -144,6 +151,14 @@ Normal-path execution/restoration and native package install, upgrade, remove
 and rollback are separate evidence. Temporary host file transactions do not
 establish package-manager behavior. New ordinary-account results also cannot
 substitute for the full authentication and command tests during delivery.
+
+The combined native/guest Debian build uses one recipe-generated source version
+and derives a compatible CLI subset from the finished dependency metadata.
+Package runtime bytes receive their own archive-derived expectation. They do
+not inherit qualification from the source-installed runtime or permit its
+original receipt to be rewritten. External native dependencies, an authentic
+prior baseline, and execution against the actually installed package set remain
+independent lifecycle requirements.
 
 Every newly composed implementation needs an exact candidate, fresh build and
 experiment, and evidence produced inside its owning phase before sealing. Keep

@@ -154,7 +154,8 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 28)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 29)
+        self.assertIn('upstream_sudo_credential_boundaries', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
         for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer',
                      'package_artifacts', 'account_contracts', 'saved_id_review'):
@@ -816,6 +817,26 @@ class AdditionalEvidenceControls(unittest.TestCase):
         self.write(boundary[3], ET.tostring(root, encoding='unicode'))
         self.assertEqual(ledger.inspect_gate(self.work, boundary)['status'], 'failed')
         self.assertEqual(ledger.PHASE_FOR_STATUS['credential-transition-boundaries'], 'primitives')
+
+    def test_partial_fork_evidence_cannot_fill_the_full_transition_gate(self):
+        boundary = next(row for row in ledger.REQUIREMENTS if 'credential-transition-boundaries' in row[2])
+        self.write('results/credential-fork-boundary.status', '0\n')
+        self.write('privilege-contracts/results/credential-fork-boundary.json',
+                   {'synthetic': True, 'status': 'passed', 'full_transition_qualified': False})
+        root = ET.Element('testsuite', tests='1', failures='0', errors='0')
+        ET.SubElement(root, 'testcase', name='guest-credentials.fork-boundary-snapshot')
+        xml = ET.tostring(root, encoding='unicode')
+        self.write('privilege-contracts/results/credential-fork-boundary.xml', xml)
+        self.assertIn('privilege-contracts/results/credential-fork-boundary.json',
+                      ledger.expected_outputs('primitives'))
+        self.assertEqual(ledger.inspect_gate(self.work, boundary)['status'], 'not_run')
+        # Even moving a successful fork case under the full gate's filenames
+        # cannot supply its still-missing independently observed exec boundary.
+        self.write('results/credential-transition-boundaries.status', '0\n')
+        self.write(boundary[3], xml)
+        result = ledger.inspect_gate(self.work, boundary)
+        self.assertEqual(result['status'], 'failed')
+        self.assertIn('guest-credentials.exec-transaction-boundary', ' '.join(result['problems']))
 
 
 if __name__ == "__main__":

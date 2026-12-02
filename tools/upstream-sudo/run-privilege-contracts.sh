@@ -289,6 +289,29 @@ cat "$work/logs/credential-completion-build.log"
 printf '%s\n' "$completion_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-completion-build.status"
 printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-completion.status"
 
+# An external fixture-only controller orders the actual native fork boundary.
+# Its partial fork evidence does not supply the separate two-case fork/exec gate.
+fork_boundary_guest_dir=/opt/darling-credential-boundaries
+prepare_fork_boundary() {
+    [[ ! -e "$DARLING_ROOT$fork_boundary_guest_dir" && ! -L "$DARLING_ROOT$fork_boundary_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
+        "$recipe/credential-boundaries/fork-boundary.c" \
+        "$recipe/credential-boundaries/installed-groups.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/fork-boundary" || return
+    "$SIGNER" "$work/bin/fork-boundary" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$fork_boundary_guest_dir" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/bin/fork-boundary" \
+        "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary" || return
+    cmp "$work/bin/fork-boundary" "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary") == 0:0:6755 ]] || return
+    file "$work/bin/fork-boundary"
+}
+fork_boundary_build_status=0
+prepare_fork_boundary >"$work/logs/credential-fork-boundary-build.log" 2>&1 || fork_boundary_build_status=$?
+cat "$work/logs/credential-fork-boundary-build.log"
+printf '%s\n' "$fork_boundary_build_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-fork-boundary-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-fork-boundary.status"
+
 # Persistent guest metadata is checked by an ordinary image across a real
 # stop/restart. A separate lower file must copy up without changing the runtime.
 prepare_ownership() {
@@ -465,6 +488,34 @@ if (( completion_status == 0 )); then
     fi
 fi
 printf '%s\n' "$completion_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-completion.status"
+fork_boundary_status=$fork_boundary_build_status
+if (( fork_boundary_status == 0 )); then
+    # The controller launches only this signed fixture as the exact ordinary
+    # native caller, verifies its identity before attachment, and owns bounded
+    # detach/reap cleanup. It neither traces nor starts the launcher as root.
+    # Re-read the caller's installed groups independently of the group suite's
+    # build outcome, so unrelated preparation cannot change this launch input.
+    fork_boundary_groups=$(python3 -c 'import os; print(",".join(map(str, os.getgroups())) or "none")') || fork_boundary_status=$?
+    if (( fork_boundary_status == 0 )); then
+        sudo -n python3 "$recipe/credential-boundaries/run.py" \
+        --work "$SUDO_DARLING_EXPERIMENT" --prefix "$DPREFIX" --runtime-prefix "$DARLING_PREFIX" \
+        --image "$DARLING_ROOT$fork_boundary_guest_dir/fork-boundary" \
+        --guest-image "$fork_boundary_guest_dir/fork-boundary" \
+        --uid "$host_uid" --gid "$host_gid" --groups "$fork_boundary_groups" \
+        --source-sha "$GITHUB_SHA" --input-manifest "$SUDO_DARLING_EXPERIMENT/runtime-inputs.json" \
+        --report "$work/results/credential-fork-boundary.json" \
+        --junit "$work/results/credential-fork-boundary.xml" \
+        --log "$work/logs/credential-fork-boundary.log" \
+        >"$work/logs/credential-fork-boundary-controller.log" 2>&1 || fork_boundary_status=$?
+        cat "$work/logs/credential-fork-boundary-controller.log"
+    fi
+    for fork_boundary_output in "$work/results/credential-fork-boundary.json" "$work/logs/credential-fork-boundary.log"; do
+        if [[ -f "$fork_boundary_output" ]]; then
+            tail -c 32768 "$fork_boundary_output"
+        fi
+    done
+fi
+printf '%s\n' "$fork_boundary_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-fork-boundary.status"
 # This ordinary-user object test has its own CTest project and result. Continue
 # to the privilege matrix on failure so both independent gaps remain visible.
 cmake -S "$recipe/file-identity" -B "$work/file-ctest" \
@@ -583,4 +634,4 @@ run_ownership_sequence() {
 ownership_status=0
 run_ownership_sequence || ownership_status=$?
 printf '%s\n' "$ownership_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
-(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && completion_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))
+(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && completion_status == 0 && fork_boundary_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))

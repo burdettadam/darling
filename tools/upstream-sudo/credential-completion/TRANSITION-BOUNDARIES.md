@@ -2,11 +2,13 @@
 
 ## Decision and acceptance interface
 
-**This milestone 2 requirement is not implemented or qualified.** The current
-three credential completion cases and host controls leave the two boundaries
-below untested. Their passing results must not fill this separate gate. This
-document specifies discriminating evidence; it supplies no protocol, producer,
-synthetic passing result, or new paired-setter saved-ID rule.
+**This complete milestone 2 requirement remains unqualified.** The three
+credential completion cases and host controls do not establish the two
+boundaries below. A separate [fork-only producer](../credential-boundaries/README.md)
+implements the controlled native-fork experiment, with independent partial
+outputs. It supplies no exec transaction witness and cannot fill this full gate.
+Actual guest entry, ordering, observations and cleanup must all be established;
+native controller controls supply no guest qualification or new saved-ID rule.
 
 | Field | Required interface |
 | --- | --- |
@@ -19,10 +21,28 @@ synthetic passing result, or new paired-setter saved-ID rule.
 
 The status may become `0` only after both cases actually execute and pass against
 the exact candidate and runtime. Their results must be produced before the
-primitives phase is sealed. Until a reviewed producer exists, evidence stays
-absent or explicitly `not-run`, and acceptance remains unqualified. An entry,
+primitives phase is sealed. Until both reviewed runtime paths exist and run,
+full-gate evidence stays absent or explicitly `not-run`. An entry,
 ordering, observation, cleanup, or timeout failure cannot be converted to a
 successful or skipped case.
+
+### Partial fork observations
+
+The fork-only producer records `results/credential-fork-boundary.status` and
+`privilege-contracts/results/credential-fork-boundary.{json,xml}`. Its build
+status, report, JUnit and guest log are sealed by the same primitives phase as
+the other contracts, while the full gate's two output filenames remain absent.
+The report retains `full_transition_qualified=false`, even after a passing fork
+observation. Acceptance controls reject both substituting these partial outputs
+and copying a lone passing fork case into the full gate's JUnit.
+
+The native controller identifies the fixture before attaching to its main
+thread, holds the newborn at the actual Linux fork event, and requires a
+completed parent credential/group transition before releasing it. A transition
+that cannot complete while the newborn is held is an inconclusive ordering,
+not evidence of correct serialization. The fixture uses documented effective-ID
+and installed-group operations, with no bootstrap privilege path. Its first
+guest set-ID entry remains an independent prerequisite.
 
 ## Contract and architecture
 
@@ -83,7 +103,11 @@ a non-managed checkout in the selected [XNU exec implementation][exec-source].
 It is a useful returning-`ENOEXEC` test, but does not establish cancellation of
 pending managed-image state. A malformed image that successfully starts a loader
 and then exits also does not prove that exec returned to the original image.
-The producer must distinguish these paths from the required transaction.
+The completion fixture also attempts the valid ordinary image with a bounded
+argument larger than `_SC_ARG_MAX`, requiring a returning `E2BIG` and preserved
+IDs/recovery permissions. Without an independent preparation witness, that
+returned-call evidence cannot establish the managed transaction ordering.
+The exec producer must distinguish these paths from the required transaction.
 
 These checks concern guest state and must preserve the native host credential
 boundary. They cannot rely on Darling's sudo shim, a special application name,

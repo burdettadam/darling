@@ -29,7 +29,8 @@ described below:
 | Work | Interface | Qualification boundary |
 |---|---|---|
 | Ordinary accounts and PAM account-only behavior | `results/account-contracts.status`, `account-contracts/results/ctest.xml`, phase `direct` | All eight `guest-accounts.*` cases, unchanged before/after real inputs, bound fixture dependency and complete direct cleanup. The two reentrant cases are new requirements awaiting the next candidate's evidence. Does not qualify privileged metadata, passwords, credentials, sessions or sudo authentication. |
-| Actual credential transition boundaries | `results/credential-transition-boundaries.status`, `privilege-contracts/results/credential-transition-boundaries.xml`, phase `primitives` | Required M2 evidence for `guest-credentials.fork-boundary-snapshot` and `.exec-transaction-boundary`. Producer remains unimplemented; existing child-independence and malformed-binary cases cannot substitute. |
+| Actual credential transition boundaries | `results/credential-transition-boundaries.status`, `privilege-contracts/results/credential-transition-boundaries.xml`, phase `primitives` | Required M2 evidence for `guest-credentials.fork-boundary-snapshot` and `.exec-transaction-boundary`. The fork-only producer emits separate partial observations; an independent exec transaction witness is still missing. Existing child-independence and returning exec-failure cases cannot substitute. |
+| Partial actual-fork experiment | `results/credential-fork-boundary.status`, `privilege-contracts/results/credential-fork-boundary.{json,xml}`, phase `primitives` | Verified fixture-only native tracing, parent transition while the newborn is stopped, child inheritance and complete controller cleanup. A passing partial result cannot fill the full gate; precondition and ordering failures stay explicit. |
 | Finished Debian archive preparation | `results/package-artifacts.status`, `package-artifacts/results/{prerequisites,report,archives}.json`, phase `package-artifacts` | Archive inspection only after every earlier gate except native package lifecycle passes. No new acceptance gate or package lifecycle result is supplied; blocked preparation has no archives receipt. |
 
 The account cases are `guest-accounts.lookup`, `.groups`, `.opendirectory`,
@@ -39,7 +40,7 @@ tests remain independently required. The new artifact phase is separate from
 `packages`, so artifact preparation cannot seal or fill later lifecycle outputs.
 
 The transition-boundary gate remains milestone 2 work, including its missing
-producer. It is not transferred to milestone 1. See
+exec producer and actual guest qualification. It is not transferred to milestone 1. See
 [credential-completion/TRANSITION-BOUNDARIES.md](credential-completion/TRANSITION-BOUNDARIES.md)
 for the observable ordering and failure/commit requirements.
 

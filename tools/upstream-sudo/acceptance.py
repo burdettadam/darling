@@ -179,6 +179,7 @@ upstream_sudo_authenticated_policy
 upstream_sudo_authentication
 upstream_sudo_command_runner
 upstream_sudo_credential_completion
+upstream_sudo_credential_boundaries
 upstream_sudo_ownership_persistence
 upstream_sudo_direct_runner
 upstream_sudo_syntax_darling-clang
@@ -312,6 +313,13 @@ PHASE_EXTRA_OUTPUTS = {
         "sudo-system-build/config.h", "sudo-system-build/signing-manifest.json",
         "sudo-system-build/pam-policy.json"),
     "primitives": ("privilege-contracts/results/probes.sha256",
+        # Partial fork-only observations never fill the required two-case
+        # transition-boundary status/JUnit interface above.
+        "results/credential-fork-boundary-build.status",
+        "results/credential-fork-boundary.status",
+        "privilege-contracts/results/credential-fork-boundary.json",
+        "privilege-contracts/results/credential-fork-boundary.xml",
+        "privilege-contracts/logs/credential-fork-boundary.log",
         "privilege-contracts/results/credential-saved-id-review.json",
         "results/credential-saved-id-review.status",
         "privilege-contracts/results/ownership-lower-before.json",
