@@ -164,6 +164,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_process_info",
     "xnu_process_info_credentials",
     "libinfo_reentrant_storage",
+    "libinfo_cold_initialization",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 
@@ -184,6 +185,7 @@ upstream_sudo_pam_inputs
 upstream_sudo_production_pam
 upstream_sudo_package_producer
 upstream_sudo_package_artifacts
+upstream_sudo_package_baseline
 upstream_sudo_account_contracts
 upstream_sudo_saved_id_review
 upstream_sudo_authenticated_policy
@@ -262,7 +264,7 @@ REQUIREMENTS = (
         ("guest-credentials.saved-ids",), 1),
     ("Persistent ownership and copy-up", 2, ("ownership-persistence",),
         "privilege-contracts/results/ownership-persistence.xml",
-        ("guest-files.persistence", "guest-files.copy-up"), 2),
+        ("guest-files.persistence", "guest-files.copy-up", "guest-files.copy-up-links"), 3),
     ("Direct sudo and policy", 3, ("direct-policy", "direct-runtime", "pam-inputs"),
         "policy-contracts/results/ctest.xml",
         tuple("guest-sudo-policy." + case for case in ("direct-root", "valid-policy",
@@ -343,11 +345,23 @@ PHASE_EXTRA_OUTPUTS = {
         "privilege-contracts/results/ownership-lower-before.json",
         "privilege-contracts/results/ownership-mode-selection.json",
         "privilege-contracts/results/ownership-backing-prepared.json",
-        "privilege-contracts/results/ownership-backing-verified.json") + tuple(
+        "privilege-contracts/results/ownership-backing-verified.json",
+        "privilege-contracts/results/ownership-links-lower-before.json",
+        "privilege-contracts/results/ownership-links-selection.json",
+        "privilege-contracts/results/ownership-links-backing-prepared.json",
+        "privilege-contracts/results/ownership-links-backing-verified.json",
+        "privilege-contracts/results/ownership-mount-startup.json",
+        "privilege-contracts/results/ownership-mount-restarted.json",
+        "privilege-contracts/logs/ownership-mount-startup.log",
+        "privilege-contracts/logs/ownership-mount-restarted.log",
+        "privilege-contracts/logs/ownership-mount-startup-producer.log",
+        "privilege-contracts/logs/ownership-mount-restarted-producer.log") + tuple(
             "results/ownership-" + name + ".status" for name in (
                 "build", "stop-initialized", "mode-selection", "mode-startup",
                 "prepare-persistence", "prepare-copy-up", "stop-prepared", "backing-prepared",
-                "restart", "configure", "ctest", "stop-verified", "backing-verified")),
+                "restart", "configure", "ctest", "stop-verified", "backing-verified",
+                "links-selection", "prepare-copy-up-links", "links-backing-prepared", "links-backing-verified",
+                "mount-startup", "mount-restarted")),
     "direct": ("direct-contracts/account-stage/manifest.json",
         "direct-contracts/auth-policy/manifest.json",
         "results/account-fixture-build.status",
@@ -633,7 +647,7 @@ def account_input_evidence(work):
     return {"account_fixture_sha256": image["sha256"]}
 
 
-def ownership_evidence(work):
+def ownership_evidence(work, source_sha, run_id, receipt_hash):
     """Require the actual stopped backing and mode-selection observations."""
     checksums = {}
 
@@ -647,7 +661,8 @@ def ownership_evidence(work):
 
     names = ('build', 'stop-initialized', 'mode-selection', 'mode-startup', 'prepare-persistence',
         'prepare-copy-up', 'stop-prepared', 'backing-prepared', 'restart', 'configure', 'ctest',
-        'stop-verified', 'backing-verified')
+        'stop-verified', 'backing-verified', 'links-selection', 'prepare-copy-up-links',
+        'links-backing-prepared', 'links-backing-verified', 'mount-startup', 'mount-restarted')
     for name in names:
         if read('results/ownership-' + name + '.status', False) != '0':
             raise ValueError('Ownership execution stage did not pass: ' + name)
@@ -678,6 +693,62 @@ def ownership_evidence(work):
         'guest_ownership_qualified': False}
     if prepared != verified or prepared != wanted_after:
         raise ValueError('Ownership backing observations differ, omit copy-up or identify another mode selection')
+    links_guest = '/opt/darling-ownership-contracts/links'
+    links_before = read(root + 'ownership-links-lower-before.json')
+    links_selected = read(root + 'ownership-links-selection.json')
+    links_prepared = read(root + 'ownership-links-backing-prepared.json')
+    links_verified = read(root + 'ownership-links-backing-verified.json')
+    if any(not isinstance(value, dict) for value in (links_before, links_selected, links_prepared, links_verified)):
+        raise ValueError('Hard-link evidence must contain complete receipt records')
+
+    def pair(value, second, payload, *, exact_links=True):
+        if not isinstance(value, dict) or set(value) != {'source', second}:
+            raise ValueError('Hard-link evidence omits one required name')
+        first, other = value['source'], value[second]
+        fields = ('st_dev', 'st_ino', 'st_uid', 'st_gid', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns')
+        if (not isinstance(first, dict) or first != other or
+                any(type(first.get(field)) is not int or first[field] < 0 for field in fields) or
+                not stat.S_ISREG(first['st_mode']) or first['st_nlink'] < 2 or
+                (exact_links and first['st_nlink'] != 2) or
+                first['st_size'] != len(payload) or first.get('sha256') != hashlib.sha256(payload).hexdigest()):
+            raise ValueError('Hard-link evidence describes separate objects or wrong bytes')
+        return first
+
+    directory = links_before.get('directory', {})
+    if (links_before.get('format') != 1 or links_before.get('runtime') != '/usr/libexec/darling' or
+            links_before.get('guest') != links_guest or links_before.get('guest_ownership_qualified') is not False or
+            (directory.get('st_uid'), directory.get('st_gid'), directory.get('st_mode')) !=
+            (0, 0, stat.S_IFDIR | 0o777)):
+        raise ValueError('Hard-link lower receipt does not identify the trusted writable-parent fixture')
+    lower_pair = pair(links_before.get('lower'), 'alias', b'Darling copy-up lower payload.\n')
+    if (lower_pair['st_uid'], lower_pair['st_gid'], lower_pair['st_mode']) != (0, 0, stat.S_IFREG | 0o666):
+        raise ValueError('Hard-link lower files lack the original trusted owner/mode')
+    wanted_links_selection = {'format': 1, 'guest': links_guest, 'prefix': str(work / 'privilege-contracts/prefix'),
+        'selected_mode': mode, 'upper_names_absent_before_preparation': True,
+        'lower_snapshot_sha256': hashlib.sha256(json.dumps(links_before, sort_keys=True).encode()).hexdigest(),
+        'mode_selection_sha256': hashlib.sha256(json.dumps(selected, sort_keys=True).encode()).hexdigest(),
+        'guest_ownership_qualified': False}
+    if links_selected != wanted_links_selection:
+        raise ValueError('Hard-link receipts lack the exact initial names and mode selection')
+    upper_pairs = []
+    for observed in (links_prepared, links_verified):
+        upper_pair = pair(observed.get('upper'), 'renamed', b'Darling copy-up modified payload.\n', exact_links=False)
+        if (upper_pair['st_dev'], upper_pair['st_ino']) == (lower_pair['st_dev'], lower_pair['st_ino']):
+            raise ValueError('Hard-link upper receipt aliases the lower object')
+        wanted_links_after = {'format': 1, 'guest': links_guest, 'filesystem_mode': mode,
+            'selection_sha256': hashlib.sha256(json.dumps(links_selected, sort_keys=True).encode()).hexdigest(),
+            'lower_unchanged': True, 'distinct_upper_pair_present': True, 'upper': observed['upper'],
+            'guest_ownership_qualified': False}
+        if observed != wanted_links_after:
+            raise ValueError('Hard-link preservation has incomplete backing evidence')
+        upper_pairs.append({key: value for key, value in upper_pair.items() if key != 'st_nlink'})
+    if upper_pairs[0] != upper_pairs[1]:
+        raise ValueError('The observed upper object changed across restart')
+    path = Path(__file__).with_name('ownership-persistence') / 'backing.py'
+    spec = importlib.util.spec_from_file_location('ownership_mounted_results', path)
+    producer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(producer)
+    checksums.update(producer.verify_mounted(work, source_sha, run_id, receipt_hash, selected))
     return checksums
 
 
@@ -749,7 +820,7 @@ def collect(work, source_sha, run_id):
                 gate["problems"].append(str(error))
         if requirement[0] == 'Persistent ownership and copy-up' and gate['status'] == 'passed':
             try:
-                gate['evidence'].update(ownership_evidence(work))
+                gate['evidence'].update(ownership_evidence(work, source_sha, run_id, receipt.get('sha256')))
             except (OSError, ValueError, KeyError, TypeError) as error:
                 gate['status'] = 'failed'
                 gate['problems'].append(str(error))

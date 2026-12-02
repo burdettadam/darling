@@ -281,5 +281,50 @@ class NativeFixtureControls(unittest.TestCase):
             self.assertNotIn('"launcher_mode":"Root"', result.stdout)
 
 
+class MountObservationControls(unittest.TestCase):
+    def test_actual_held_mount_and_bounded_mountinfo_parser(self):
+        with tempfile.TemporaryDirectory(prefix="ownership-mount-observer-") as directory:
+            root = Path(directory)
+            fixture = root / "mount.c"
+            fixture.write_text(r'''
+#define main original_observer_main
+#include "observe-mode.c"
+#undef main
+int main(void) {
+    struct mount_observation data = { .id = 777 };
+    char good[] = "15 1 0:12 / /prefix\\040with\\040space rw,nosuid shared:7 - overlay overlay rw,lowerdir=/low,index=off\n";
+    if (mount_line(good, 15, &data) != 1 || data.id != 15 ||
+        strcmp(data.point, "/prefix with space") || strcmp(data.type, "overlay") ||
+        strcmp(data.options, "rw,nosuid") || strcmp(data.super_options, "rw,lowerdir=/low,index=off")) return 1;
+    char wrong[] = "16 1 0:12 / /prefix rw - overlay overlay rw,index=off\n";
+    if (mount_line(wrong, 15, &data) != 0 || data.id != 15) return 1;
+    char broken[] = "15 1 0:12 / /prefix rw overlay overlay rw\n";
+    if (mount_line(broken, 15, &data) != -1 || data.id != 15) return 1;
+    char small[2];
+    if (mount_token(small, sizeof(small), "ab") || mount_token(small, sizeof(small), "\\00") ||
+        mount_token(small, sizeof(small), "\\000")) return 1;
+    int procfd = open("/proc/self", O_PATH | O_DIRECTORY | O_CLOEXEC);
+    int rootfd = open("/", O_PATH | O_DIRECTORY | O_CLOEXEC);
+    if (procfd < 0 || rootfd < 0 || !observe_mount(procfd, rootfd, "/", &data)) {
+        fprintf(stderr, "BLOCKED: actual held-mount evidence is unavailable\n");
+        return 2;
+    }
+    if (!data.id || !data.type[0] || !data.options[0] || !data.super_options[0] ||
+        observe_mount(procfd, rootfd, "/different-prefix", &data)) return 1;
+    close(rootfd); close(procfd);
+    json_string("quote\" slash\\ tab\t byte\xff"); putchar('\n');
+    return 0;
+}
+''')
+            binary = root / "mount"
+            startup = HERE.parents[2] / "src/startup"
+            subprocess.run(["cc", "-std=gnu11", "-D_GNU_SOURCE", "-Wall", "-Wextra", "-Werror",
+                            "-I" + str(HERE), "-I" + str(startup), str(fixture),
+                            str(startup / "launcher-server.c"), "-o", str(binary)], check=True)
+            result = subprocess.run([str(binary)], text=True, capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(json.loads(result.stdout), 'quote" slash\\ tab\t byteÿ')
+
+
 if __name__ == "__main__":
     unittest.main()

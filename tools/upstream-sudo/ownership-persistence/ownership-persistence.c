@@ -170,6 +170,89 @@ static void copy_up(const char *path, uid_t uid, gid_t gid, bool prepare)
     check(close(fd) == 0, "the copy-up descriptor closes");
 }
 
+static bool linked_pair(int dir, const char *second, uid_t uid, gid_t gid)
+{
+    struct stat source, alias;
+    bool valid = true;
+    if (!check(fstatat(dir, "source", &source, AT_SYMLINK_NOFOLLOW) == 0 &&
+        S_ISREG(source.st_mode), "the first copy-up name is a regular file"))
+        return false;
+    valid = identity(&source, uid, gid, 0666) && valid;
+    if (!check(fstatat(dir, second, &alias, AT_SYMLINK_NOFOLLOW) == 0 &&
+        S_ISREG(alias.st_mode), "the second copy-up name is a regular file"))
+        return false;
+    valid = identity(&alias, uid, gid, 0666) && valid;
+    valid = check(source.st_nlink == 2 && alias.st_nlink == 2,
+        "the copied-up object retains exactly two hard links") && valid;
+    valid = check(source.st_dev == alias.st_dev && source.st_ino == alias.st_ino,
+        "both copy-up names identify the same live file object") && valid;
+    return valid;
+}
+
+static void linked_contents(int dir, const char *name, uid_t uid, gid_t gid)
+{
+    struct stat status;
+    int fd = openat(dir, name, O_RDONLY | O_NOFOLLOW | O_CLOEXEC);
+    if (!check(fd >= 0, "a copy-up alias opens without following a symbolic link"))
+        return;
+    if (check(fstat(fd, &status) == 0 && S_ISREG(status.st_mode),
+        "the opened alias remains a regular file"))
+        identity(&status, uid, gid, 0666);
+    bytes_match(fd, changed_bytes);
+    check(close(fd) == 0, "the copy-up alias descriptor closes");
+}
+
+static void copy_up_links(const char *path, uid_t uid, gid_t gid, bool prepare)
+{
+    struct stat status;
+    bool valid;
+    int fd = -1, dir = open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    if (!check(dir >= 0, "the dedicated copy-up directory opens without following a link"))
+        return;
+    valid = check(fstat(dir, &status) == 0 && S_ISDIR(status.st_mode),
+        "the copy-up parent is a directory");
+    if (valid)
+        valid = identity(&status, uid, gid, 0777);
+    /* Root owns the inert files, but this isolated parent deliberately grants
+     * ordinary users rename permission. No guest-root entry is involved. */
+    valid = linked_pair(dir, prepare ? "alias" : "renamed", uid, gid) && valid;
+    if (!valid)
+        goto out;
+    if (prepare) {
+        errno = 0;
+        if (!check(fstatat(dir, "renamed", &status, AT_SYMLINK_NOFOLLOW) == -1 && errno == ENOENT,
+            "the rename destination is initially absent"))
+            goto out;
+        /* This open itself can trigger copy-up. All lower-owner and alias
+         * preconditions above must pass before it is attempted. */
+        fd = openat(dir, "source", O_RDWR | O_NOFOLLOW | O_CLOEXEC);
+        if (!check(fd >= 0, "one trusted lower hard link opens for an ordinary write"))
+            goto out;
+        if (!bytes_match(fd, lower_bytes))
+            goto out;
+        write_bytes(fd, changed_bytes);
+        if (check(fstat(fd, &status) == 0 && S_ISREG(status.st_mode),
+            "the written copy-up descriptor remains a regular file"))
+            identity(&status, uid, gid, 0666);
+        linked_pair(dir, "alias", uid, gid);
+        linked_contents(dir, "alias", uid, gid);
+        check(renameat(dir, "alias", dir, "renamed") == 0,
+            "the second hard link can be renamed in the writable fixture directory");
+        check(close(fd) == 0, "the written copy-up descriptor closes");
+        fd = -1;
+    }
+    linked_pair(dir, "renamed", uid, gid);
+    linked_contents(dir, "source", uid, gid);
+    linked_contents(dir, "renamed", uid, gid);
+    errno = 0;
+    check(fstatat(dir, "alias", &status, AT_SYMLINK_NOFOLLOW) == -1 && errno == ENOENT,
+        "the old hard-link name remains absent after rename");
+out:
+    if (fd >= 0)
+        check(close(fd) == 0, "the interrupted copy-up descriptor closes");
+    check(close(dir) == 0, "the copy-up directory descriptor closes");
+}
+
 static bool number(const char *value, uintmax_t *result)
 {
     char *end;
@@ -189,11 +272,12 @@ int main(int argc, char **argv)
     uintmax_t uid, gid, lower_uid, lower_gid;
     bool prepare;
     if (argc != 9 || (strcmp(argv[1], "prepare") && strcmp(argv[1], "verify")) ||
-        (strcmp(argv[2], "persistence") && strcmp(argv[2], "copy-up")) ||
+        (strcmp(argv[2], "persistence") && strcmp(argv[2], "copy-up") &&
+            strcmp(argv[2], "copy-up-links")) ||
         argv[3][0] != '/' || argv[4][0] != '/' ||
         !number(argv[5], &uid) || !number(argv[6], &gid) ||
         !number(argv[7], &lower_uid) || !number(argv[8], &lower_gid) || !uid || !gid) {
-        fprintf(stderr, "FAIL: expected prepare|verify persistence|copy-up ROOT LOWER UID GID LOWER_UID LOWER_GID\n");
+        fprintf(stderr, "FAIL: expected prepare|verify persistence|copy-up|copy-up-links ROOT LOWER UID GID LOWER_UID LOWER_GID\n");
         return 2;
     }
     prepare = !strcmp(argv[1], "prepare");
@@ -202,8 +286,10 @@ int main(int argc, char **argv)
         "the fixture is an ordinary guest process with the expected real/effective IDs")) {
         if (!strcmp(argv[2], "persistence"))
             persistence(argv[3], (uid_t)uid, (gid_t)gid, prepare);
-        else
+        else if (!strcmp(argv[2], "copy-up"))
             copy_up(argv[4], (uid_t)lower_uid, (gid_t)lower_gid, prepare);
+        else
+            copy_up_links(argv[4], (uid_t)lower_uid, (gid_t)lower_gid, prepare);
     }
     printf("OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=%u failures=%u\n",
         argv[2], argv[1], checks, failures);

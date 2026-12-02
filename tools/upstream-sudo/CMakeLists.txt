@@ -29,6 +29,9 @@ add_test(NAME upstream_sudo_package_producer
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/package-producer.py ${CMAKE_COMMAND})
 add_test(NAME upstream_sudo_package_artifacts
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/package-artifacts.py)
+add_test(NAME upstream_sudo_package_baseline
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/package-baseline.py)
+set_tests_properties(upstream_sudo_package_baseline PROPERTIES TIMEOUT 120)
 add_test(NAME upstream_sudo_account_contracts
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/account-contracts/tests.py
 		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})

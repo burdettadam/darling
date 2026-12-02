@@ -150,7 +150,7 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 5)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 6)
         required = ledger.REQUIREMENTS[0]
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
         self.write_cases(ledger.REQUIRED_HOST_CASES)
@@ -166,12 +166,12 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 30)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 31)
         self.assertIn('upstream_sudo_lifecycle', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_credential_boundaries', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
         for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer',
-                     'package_artifacts', 'account_contracts', 'saved_id_review'):
+                     'package_artifacts', 'package_baseline', 'account_contracts', 'saved_id_review'):
             self.assertIn('upstream_sudo_' + name, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
         labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
@@ -708,10 +708,12 @@ class AdditionalEvidenceControls(unittest.TestCase):
     def ownership(self):
         stages = ('build', 'stop-initialized', 'mode-selection', 'mode-startup', 'prepare-persistence',
             'prepare-copy-up', 'stop-prepared', 'backing-prepared', 'restart', 'configure', 'ctest',
-            'stop-verified', 'backing-verified')
+            'stop-verified', 'backing-verified', 'links-selection', 'prepare-copy-up-links',
+            'links-backing-prepared', 'links-backing-verified', 'mount-startup', 'mount-restarted')
         for name in stages:
             self.write('results/ownership-' + name + '.status', '0\n')
-        self.write('privilege-contracts/results/probes.sha256', 'synthetic probe digest\n')
+        observer = str(self.work / 'privilege-contracts/bin/lifecycle-mode')
+        self.write('privilege-contracts/results/probes.sha256', 'd' * 64 + '  ' + observer + '\n')
         guest = '/opt/darling-ownership-contracts/lower'
         before = {'format': 1, 'runtime': '/usr/libexec/darling', 'guest': guest,
             'guest_ownership_qualified': False, 'lower': {'st_uid': 0, 'st_gid': 0, 'st_mode': 0o100666,
@@ -730,12 +732,55 @@ class AdditionalEvidenceControls(unittest.TestCase):
         self.write('privilege-contracts/results/ownership-mode-selection.json', selection)
         for name in ('prepared', 'verified'):
             self.write('privilege-contracts/results/ownership-backing-' + name + '.json', after)
+        links_guest = '/opt/darling-ownership-contracts/links'
+        lower = dict(before['lower'], st_nlink=2, st_ino=20, st_size=len(b'Darling copy-up lower payload.\n'))
+        links_before = {'format': 1, 'runtime': '/usr/libexec/darling', 'guest': links_guest,
+            'guest_ownership_qualified': False, 'directory': {'st_uid': 0, 'st_gid': 0, 'st_mode': 0o40777,
+                'st_dev': 1, 'st_ino': 19}, 'lower': {'source': lower, 'alias': dict(lower)}}
+        links_selection = {'format': 1, 'guest': links_guest, 'prefix': selection['prefix'],
+            'selected_mode': 'overlayfs', 'upper_names_absent_before_preparation': True,
+            'lower_snapshot_sha256': hashlib.sha256(json.dumps(links_before, sort_keys=True).encode()).hexdigest(),
+            'mode_selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
+            'guest_ownership_qualified': False}
+        upper = dict(lower, st_ino=30, st_size=len(b'Darling copy-up modified payload.\n'),
+                     sha256=hashlib.sha256(b'Darling copy-up modified payload.\n').hexdigest())
+        links_after = {'format': 1, 'guest': links_guest, 'filesystem_mode': 'overlayfs',
+            'selection_sha256': hashlib.sha256(json.dumps(links_selection, sort_keys=True).encode()).hexdigest(),
+            'lower_unchanged': True, 'distinct_upper_pair_present': True,
+            'upper': {'source': upper, 'renamed': dict(upper)}, 'guest_ownership_qualified': False}
+        self.write('privilege-contracts/results/ownership-links-lower-before.json', links_before)
+        self.write('privilege-contracts/results/ownership-links-selection.json', links_selection)
+        for name in ('prepared', 'verified'):
+            self.write('privilege-contracts/results/ownership-links-backing-' + name + '.json', links_after)
+        self.mount_reports = {}
+        for stage in ('startup', 'restarted'):
+            observation = {'format': 1, 'launcher_mode': 'Root', 'server_pid': 4321,
+                'native_uid': 1001, 'native_gid': 1002, 'observer_userns': [4, 5], 'server_userns': [4, 5],
+                'observer_mountns': [4, 6], 'server_mountns': [4, 7], 'mount_owner_matches_userns': True,
+                'installed_server_matches': True, 'prefix_matches': True, 'filesystem_magic': 0x794c7630,
+                'mount_info': {'mount_id': 44, 'mount_point': selection['prefix'], 'filesystem_type': 'overlay',
+                    'mount_source': 'overlay', 'mount_options': 'rw', 'super_options': 'rw,index=off'}}
+            log = 'privilege-contracts/logs/ownership-mount-' + stage + '.log'
+            self.write(log, observation)
+            report = {'format': 1, 'stage': stage, 'source_sha': SOURCE, 'run_id': RUN,
+                'input_manifest_sha256': 'b' * 64, 'prefix': selection['prefix'],
+                'native_expected': {'uid': 1001, 'gid': 1002}, 'observer_sha256': 'd' * 64,
+                'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
+                'status': 0, 'command': ['timeout', '-s', 'KILL', '30', 'sudo', '-n', observer,
+                    selection['prefix'], '/usr/bin/darlingserver', '1001', '1002', '--mount-info'],
+                'log': log, 'log_sha256': hashlib.sha256((self.work / log).read_bytes()).hexdigest(),
+                'observation': observation, 'guest_ownership_qualified': False}
+            self.mount_reports[stage] = report
+            self.write('privilege-contracts/results/ownership-mount-' + stage + '.json', report)
         return stages, before, selection, after
 
-    def test_complete_ownership_receipts_require_all_thirteen_boundaries(self):
+    def verify_ownership(self):
+        return ledger.ownership_evidence(self.work, SOURCE, RUN, 'b' * 64)
+
+    def test_complete_ownership_receipts_require_all_nineteen_boundaries(self):
         stages, unused_before, unused_selection, unused_after = self.ownership()
-        self.assertEqual(len(stages), 13)
-        self.assertEqual(len(ledger.ownership_evidence(self.work)), 18)
+        self.assertEqual(len(stages), 19)
+        self.assertEqual(len(self.verify_ownership()), 32)
 
     def test_each_missing_or_failed_ownership_stage_is_rejected(self):
         stages, unused_before, unused_selection, unused_after = self.ownership()
@@ -744,10 +789,10 @@ class AdditionalEvidenceControls(unittest.TestCase):
             with self.subTest(stage=name):
                 path.unlink()
                 with self.assertRaises(ValueError):
-                    ledger.ownership_evidence(self.work)
+                    self.verify_ownership()
                 path.write_text('1\n')
                 with self.assertRaises(ValueError):
-                    ledger.ownership_evidence(self.work)
+                    self.verify_ownership()
                 path.write_text('0\n')
 
     def test_backing_mode_selection_and_payload_cannot_be_replaced_by_flags(self):
@@ -760,19 +805,92 @@ class AdditionalEvidenceControls(unittest.TestCase):
                 for name in ('prepared', 'verified'):
                     self.write('privilege-contracts/results/ownership-backing-' + name + '.json', after)
                 with self.assertRaises(ValueError):
-                    ledger.ownership_evidence(self.work)
+                    self.verify_ownership()
 
     def test_lower_native_owner_and_exact_initial_absence_are_required(self):
         unused_stages, before, selection, unused_after = self.ownership()
         before['lower']['st_uid'] = 1001
         self.write('privilege-contracts/results/ownership-lower-before.json', before)
         with self.assertRaises(ValueError):
-            ledger.ownership_evidence(self.work)
+            self.verify_ownership()
         unused_stages, unused_before, selection, unused_after = self.ownership()
         selection['upper_absent_before_preparation'] = False
         self.write('privilege-contracts/results/ownership-mode-selection.json', selection)
         with self.assertRaises(ValueError):
-            ledger.ownership_evidence(self.work)
+            self.verify_ownership()
+
+    def test_lower_alias_pair_and_rename_case_are_required(self):
+        requirement = next(row for row in ledger.REQUIREMENTS if row[0] == 'Persistent ownership and copy-up')
+        self.assertEqual(requirement[4], ('guest-files.persistence', 'guest-files.copy-up', 'guest-files.copy-up-links'))
+        self.assertEqual(requirement[5], 3)
+        self.ownership()
+        path = self.work / 'privilege-contracts/results/ownership-links-lower-before.json'
+        before = json.loads(path.read_text())
+        before['lower']['alias']['st_ino'] += 1
+        self.write(str(path.relative_to(self.work)), before)
+        with self.assertRaises(ValueError):
+            self.verify_ownership()
+
+    def test_identical_upper_copies_do_not_qualify_as_hard_links(self):
+        self.ownership()
+        path = self.work / 'privilege-contracts/results/ownership-links-backing-prepared.json'
+        after = json.loads(path.read_text())
+        after['upper']['renamed']['st_ino'] += 1
+        for stage in ('prepared', 'verified'):
+            self.write('privilege-contracts/results/ownership-links-backing-' + stage + '.json', after)
+        with self.assertRaises(ValueError):
+            self.verify_ownership()
+
+    def test_restart_cannot_replace_the_observed_upper_pair(self):
+        self.ownership()
+        path = self.work / 'privilege-contracts/results/ownership-links-backing-verified.json'
+        after = json.loads(path.read_text())
+        for name in ('source', 'renamed'):
+            after['upper'][name]['st_ino'] += 10
+        self.write(str(path.relative_to(self.work)), after)
+        with self.assertRaises(ValueError):
+            self.verify_ownership()
+
+    def test_native_upper_index_links_do_not_replace_public_guest_link_count(self):
+        self.ownership()
+        path = self.work / 'privilege-contracts/results/ownership-links-backing-prepared.json'
+        after = json.loads(path.read_text())
+        for stage, count in (('prepared', 3), ('verified', 4)):
+            for name in ('source', 'renamed'):
+                after['upper'][name]['st_nlink'] = count
+            self.write('privilege-contracts/results/ownership-links-backing-' + stage + '.json', after)
+        self.assertEqual(len(self.verify_ownership()), 32)
+
+    def test_mount_observation_requires_exact_source_runtime_command_and_log(self):
+        for field, value in (('source_sha', 'c' * 40), ('run_id', RUN + '0'),
+                ('input_manifest_sha256', 'c' * 64), ('observer_sha256', 'c' * 64),
+                ('status', 1), ('command', ['/bin/true']), ('log_sha256', 'c' * 64)):
+            with self.subTest(field=field):
+                self.ownership()
+                report = self.mount_reports['startup']
+                report[field] = value
+                self.write('privilege-contracts/results/ownership-mount-startup.json', report)
+                with self.assertRaises(ValueError):
+                    self.verify_ownership()
+
+    def test_filesystem_configuration_cannot_replace_actual_mount_type(self):
+        self.ownership()
+        report = self.mount_reports['startup']
+        report['observation']['mount_info']['filesystem_type'] = 'ext4'
+        self.write(report['log'], report['observation'])
+        report['log_sha256'] = hashlib.sha256((self.work / report['log']).read_bytes()).hexdigest()
+        self.write('privilege-contracts/results/ownership-mount-startup.json', report)
+        with self.assertRaises(ValueError):
+            self.verify_ownership()
+
+    def test_an_omitted_index_option_remains_unknown(self):
+        self.ownership()
+        for stage, report in self.mount_reports.items():
+            report['observation']['mount_info']['super_options'] = 'rw'
+            self.write(report['log'], report['observation'])
+            report['log_sha256'] = hashlib.sha256((self.work / report['log']).read_bytes()).hexdigest()
+            self.write('privilege-contracts/results/ownership-mount-' + stage + '.json', report)
+        self.assertEqual(len(self.verify_ownership()), 32)
 
     def test_runtime_and_future_package_outputs_have_independent_phases(self):
         self.assertEqual(ledger.PHASE_FOR_STATUS['delivery-runtime'], 'delivery-runtime')

@@ -44,6 +44,136 @@ static int ids(const char *status, const char *field, unsigned int expected)
 	return real == expected && effective == expected && saved == expected && fs == expected;
 }
 
+struct mount_observation {
+	unsigned long id;
+	char point[PATH_MAX];
+	char type[128];
+	char source[PATH_MAX];
+	char options[16384];
+	char super_options[16384];
+};
+
+/* mountinfo escapes whitespace and backslashes as three octal digits. */
+static int mount_token(char *output, size_t capacity, const char *input)
+{
+	size_t used = 0;
+	while (*input) {
+		unsigned char value = (unsigned char)*input++;
+		if (value == '\\') {
+			if (input[0] < '0' || input[0] > '7' || !input[1] ||
+				input[1] < '0' || input[1] > '7' || !input[2] ||
+				input[2] < '0' || input[2] > '7')
+				return 0;
+			unsigned int decoded = (unsigned int)(input[0] - '0') * 64 +
+				(unsigned int)(input[1] - '0') * 8 + (unsigned int)(input[2] - '0');
+			if (decoded == 0 || decoded > 255)
+				return 0;
+			value = (unsigned char)decoded;
+			input += 3;
+		}
+		if (used + 1 >= capacity)
+			return 0;
+		output[used++] = (char)value;
+	}
+	output[used] = 0;
+	return used != 0;
+}
+
+static int mount_line(char *line, unsigned long wanted, struct mount_observation *output)
+{
+	char *end, *separator, *save = NULL, *left[6], *right[3];
+	errno = 0;
+	unsigned long found = strtoul(line, &end, 10);
+	if (errno || end == line || *end != ' ' || found != wanted)
+		return 0;
+	separator = strstr(end, " - ");
+	if (!separator)
+		return -1;
+	*separator = 0;
+	for (size_t index = 0; index < 6; ++index) {
+		left[index] = strtok_r(index ? NULL : line, " ", &save);
+		if (!left[index])
+			return -1;
+	}
+	save = NULL;
+	for (size_t index = 0; index < 3; ++index) {
+		right[index] = strtok_r(index ? NULL : separator + 3, " \n", &save);
+		if (!right[index])
+			return -1;
+	}
+	if (strtok_r(NULL, " \n", &save))
+		return -1;
+	struct mount_observation candidate = { .id = found };
+	if (!mount_token(candidate.point, sizeof(candidate.point), left[4]) ||
+		!mount_token(candidate.options, sizeof(candidate.options), left[5]) ||
+		!mount_token(candidate.type, sizeof(candidate.type), right[0]) ||
+		!mount_token(candidate.source, sizeof(candidate.source), right[1]) ||
+		!mount_token(candidate.super_options, sizeof(candidate.super_options), right[2]))
+		return -1;
+	*output = candidate;
+	return 1;
+}
+
+static int observe_mount(int processfd, int imagefd, const char *prefix, struct mount_observation *output)
+{
+	char name[64], record[4096], *end;
+	unsigned long mount_id = 0;
+	if (snprintf(name, sizeof(name), "/proc/self/fdinfo/%d", imagefd) >= (int)sizeof(name) ||
+		read_record(AT_FDCWD, name, record, sizeof(record)) < 0)
+		return 0;
+	char *field = strstr(record, "mnt_id:");
+	if (!field || (field != record && field[-1] != '\n'))
+		return 0;
+	errno = 0;
+	mount_id = strtoul(field + strlen("mnt_id:"), &end, 10);
+	if (errno || !mount_id || *end != '\n')
+		return 0;
+	/* fdinfo mnt_id is the conventional mount ID used by mountinfo. The
+	 * opened image descriptor keeps that mount alive throughout this read. */
+	int fd = openat(processfd, "mountinfo", O_RDONLY | O_NOFOLLOW | O_CLOEXEC);
+	if (fd < 0)
+		return 0;
+	FILE *stream = fdopen(fd, "r");
+	if (!stream) {
+		close(fd);
+		return 0;
+	}
+	char line[65536];
+	size_t total = 0;
+	int matches = 0, valid = 1;
+	while (fgets(line, sizeof(line), stream)) {
+		size_t length = strlen(line);
+		total += length;
+		if (!length || line[length - 1] != '\n' || total > 4 * 1024 * 1024) {
+			valid = 0;
+			break;
+		}
+		int result = mount_line(line, mount_id, output);
+		if (result < 0 || (result && ++matches != 1)) {
+			valid = 0;
+			break;
+		}
+	}
+	if (ferror(stream))
+		valid = 0;
+	fclose(stream);
+	return valid && matches == 1 && strcmp(output->point, prefix) == 0;
+}
+
+static void json_string(const char *value)
+{
+	putchar('"');
+	for (const unsigned char *byte = (const unsigned char *)value; *byte; ++byte) {
+		if (*byte == '"' || *byte == '\\')
+			printf("\\%c", *byte);
+		else if (*byte < 0x20 || *byte >= 0x7f)
+			printf("\\u%04x", *byte);
+		else
+			putchar(*byte);
+	}
+	putchar('"');
+}
+
 int main(int argc, char **argv)
 {
 	unsigned long uid, gid, pid;
@@ -52,7 +182,9 @@ int main(int argc, char **argv)
 	ssize_t length;
 	struct stat executable, userns, mountns, server_userns, server_mountns;
 	struct statfs filesystem;
-	if (argc != 5 || geteuid() != 0 || argv[1][0] != '/' || argv[2][0] != '/')
+	struct mount_observation mounted;
+	int with_mount_info = argc == 6 && strcmp(argv[5], "--mount-info") == 0;
+	if ((argc != 5 && !with_mount_info) || geteuid() != 0 || argv[1][0] != '/' || argv[2][0] != '/')
 		return fail("expected prefix, installed server and ordinary UID/GID under read-only sudo");
 	errno = 0;
 	uid = strtoul(argv[3], &end, 10);
@@ -94,6 +226,8 @@ int main(int argc, char **argv)
 	imagefd = openat(processfd, path, O_PATH | O_DIRECTORY | O_CLOEXEC);
 	if (imagefd < 0 || fstatfs(imagefd, &filesystem))
 		return fail("cannot inspect the mounted prefix");
+	if (with_mount_info && !observe_mount(processfd, imagefd, argv[1], &mounted))
+		return fail("cannot bind the mounted prefix to its actual mountinfo record");
 	close(imagefd);
 	close(nsfd);
 	close(processfd);
@@ -102,11 +236,21 @@ int main(int argc, char **argv)
 		"\"observer_userns\":[%ju,%ju],\"server_userns\":[%ju,%ju],"
 		"\"observer_mountns\":[%ju,%ju],\"server_mountns\":[%ju,%ju],"
 		"\"mount_owner_matches_userns\":true,\"installed_server_matches\":true,"
-		"\"prefix_matches\":true,\"filesystem_magic\":%ju}\n",
+		"\"prefix_matches\":true,\"filesystem_magic\":%ju",
 		pid, uid, gid, (uintmax_t)userns.st_dev, (uintmax_t)userns.st_ino,
 		(uintmax_t)server_userns.st_dev, (uintmax_t)server_userns.st_ino,
 		(uintmax_t)mountns.st_dev, (uintmax_t)mountns.st_ino,
 		(uintmax_t)server_mountns.st_dev, (uintmax_t)server_mountns.st_ino,
 		(uintmax_t)filesystem.f_type);
+	if (with_mount_info) {
+		printf(",\"mount_info\":{\"mount_id\":%lu,\"mount_point\":", mounted.id);
+		json_string(mounted.point);
+		printf(",\"filesystem_type\":"); json_string(mounted.type);
+		printf(",\"mount_source\":"); json_string(mounted.source);
+		printf(",\"mount_options\":"); json_string(mounted.options);
+		printf(",\"super_options\":"); json_string(mounted.super_options);
+		putchar('}');
+	}
+	printf("}\n");
 	return 0;
 }

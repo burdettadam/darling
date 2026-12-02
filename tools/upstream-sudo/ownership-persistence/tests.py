@@ -30,7 +30,8 @@ class HelperImports(unittest.TestCase):
         result = subprocess.run([sys.executable, str(ROOT / 'backing.py'), '--help'],
             cwd=ROOT, text=True, capture_output=True, timeout=5)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn('{snapshot,select-mode,verify}', result.stdout)
+        self.assertIn('snapshot,select-mode,verify', result.stdout)
+        self.assertIn('snapshot-links,select-links,verify-links', result.stdout)
 
 
 class Fixture(unittest.TestCase):
@@ -59,13 +60,20 @@ class Fixture(unittest.TestCase):
         self.lower.chmod(0o666)
         info = self.lower.stat()
         self.lower_owner = (info.st_uid, info.st_gid)
+        self.links = self.case / 'links'
+        self.links.mkdir(mode=0o777)
+        self.links.chmod(0o777)
+        (self.links / 'source').write_bytes(backing.LOWER)
+        (self.links / 'source').chmod(0o666)
+        os.link(self.links / 'source', self.links / 'alias')
 
     def invoke(self, phase, case, passes=True, uid=None):
         def ordinary_child():
             os.setgroups([])
             os.setgid(self.gid)
             os.setuid(self.uid)
-        result = subprocess.run([str(self.binary), phase, case, str(self.root), str(self.lower),
+        selected = self.links if case == 'copy-up-links' else self.lower
+        result = subprocess.run([str(self.binary), phase, case, str(self.root), str(selected),
             str(self.uid if uid is None else uid), str(self.gid), *map(str, self.lower_owner)],
             text=True, capture_output=True, timeout=5,
             preexec_fn=ordinary_child if os.geteuid() == 0 else None)
@@ -80,12 +88,12 @@ class Fixture(unittest.TestCase):
         return result
 
     def test_real_native_prepare_and_verify(self):
-        for case in ('persistence', 'copy-up'):
+        for case in ('persistence', 'copy-up', 'copy-up-links'):
             self.invoke('prepare', case)
             self.invoke('verify', case)
 
     def test_missing_preparation_is_not_success(self):
-        for case in ('persistence', 'copy-up'):
+        for case in ('persistence', 'copy-up', 'copy-up-links'):
             self.invoke('verify', case, False)
 
     def test_wrong_entry_identity_stops_before_mutation(self):
@@ -123,6 +131,53 @@ class Fixture(unittest.TestCase):
         self.lower.symlink_to(original.name)
         self.invoke('prepare', 'copy-up', False)
         self.assertEqual(original.read_bytes(), backing.LOWER)
+
+    def test_lower_copies_do_not_replace_a_hard_link(self):
+        (self.links / 'alias').unlink()
+        shutil.copyfile(self.links / 'source', self.links / 'alias')
+        (self.links / 'alias').chmod(0o666)
+        self.invoke('prepare', 'copy-up-links', False)
+        self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
+        self.assertFalse((self.links / 'renamed').exists())
+
+    def test_lower_owner_or_mode_precondition_prevents_write(self):
+        (self.links / 'source').chmod(0o644)
+        self.invoke('prepare', 'copy-up-links', False)
+        self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
+        self.assertTrue((self.links / 'alias').exists())
+
+    def test_nonwritable_parent_does_not_qualify_ordinary_rename(self):
+        self.links.chmod(0o555)
+        self.invoke('prepare', 'copy-up-links', False)
+        self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
+
+    def test_preexisting_rename_destination_is_not_overwritten(self):
+        (self.links / 'renamed').write_bytes(b'preexisting destination\n')
+        self.invoke('prepare', 'copy-up-links', False)
+        self.assertEqual((self.links / 'renamed').read_bytes(), b'preexisting destination\n')
+        self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
+
+    def test_restart_replaced_hard_link_is_rejected(self):
+        self.invoke('prepare', 'copy-up-links')
+        (self.links / 'renamed').unlink()
+        shutil.copyfile(self.links / 'source', self.links / 'renamed')
+        (self.links / 'renamed').chmod(0o666)
+        self.invoke('verify', 'copy-up-links', False)
+
+    def test_restart_missing_or_symlink_alias_is_rejected(self):
+        self.invoke('prepare', 'copy-up-links')
+        (self.links / 'renamed').unlink()
+        self.invoke('verify', 'copy-up-links', False)
+        (self.links / 'renamed').symlink_to('source')
+        self.invoke('verify', 'copy-up-links', False)
+
+    def test_restart_changed_bytes_or_old_name_is_rejected(self):
+        self.invoke('prepare', 'copy-up-links')
+        (self.links / 'source').write_bytes(b'wrong bytes\n')
+        self.invoke('verify', 'copy-up-links', False)
+        (self.links / 'source').write_bytes(backing.CHANGED)
+        (self.links / 'alias').write_bytes(b'old name returned\n')
+        self.invoke('verify', 'copy-up-links', False)
 
 
 class BackingReceipts(unittest.TestCase):
@@ -230,6 +285,108 @@ class BackingReceipts(unittest.TestCase):
             self.verify()
 
 
+class LinkBackingReceipts(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='ownership-link-backing-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        self.runtime, self.prefix = self.work / 'runtime', self.work / 'prefix'
+        self.guest = '/opt/ownership/links'
+        self.lower = self.runtime / self.guest.lstrip('/')
+        self.upper = self.prefix / self.guest.lstrip('/')
+        self.lower.mkdir(parents=True)
+        self.lower.chmod(0o777)
+        self.upper.mkdir(parents=True)
+        (self.lower / 'source').write_bytes(backing.LOWER)
+        (self.lower / 'source').chmod(0o666)
+        os.link(self.lower / 'source', self.lower / 'alias')
+        (self.prefix / '.darling-fsmode').write_text('overlayfs\n')
+        self.owner = (os.getuid(), os.getgid())
+        self.mode = {'selected_mode': 'overlayfs', 'prefix': str(self.prefix),
+                     'guest_ownership_qualified': False}
+        self.receipt = backing.snapshot_links(self.runtime, self.guest, expected_owner=self.owner)
+        self.selection = backing.select_links(self.runtime, self.prefix, self.guest, self.receipt,
+                                              self.mode, expected_owner=self.owner)
+        (self.upper / 'source').write_bytes(backing.CHANGED)
+        os.link(self.upper / 'source', self.upper / 'renamed')
+
+    def verify(self):
+        return backing.verify_links(self.runtime, self.prefix, self.guest, self.receipt,
+                                    self.selection, self.mode, expected_owner=self.owner)
+
+    def test_real_distinct_upper_hard_links_and_unchanged_lower(self):
+        result = self.verify()
+        self.assertTrue(result['distinct_upper_pair_present'])
+        self.assertTrue(result['lower_unchanged'])
+        self.assertEqual(result['upper']['source'], result['upper']['renamed'])
+        self.assertFalse(result['guest_ownership_qualified'])
+
+    def test_additional_native_index_link_is_not_a_guest_alias(self):
+        os.link(self.upper / 'source', self.prefix / 'native-index-entry')
+        result = self.verify()
+        self.assertEqual(result['upper']['source']['st_nlink'], 3)
+        self.assertFalse(result['guest_ownership_qualified'])
+
+    def test_two_identical_upper_copies_cannot_claim_alias_preservation(self):
+        (self.upper / 'renamed').unlink()
+        shutil.copyfile(self.upper / 'source', self.upper / 'renamed')
+        with self.assertRaisesRegex(ValueError, 'two hard links'):
+            self.verify()
+
+    def test_an_unchanged_alias_cannot_claim_copy_up(self):
+        (self.upper / 'source').write_bytes(backing.LOWER)
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_replaced_lower_pair_is_rejected_even_with_same_bytes(self):
+        (self.lower / 'source').rename(self.lower / 'old')
+        (self.lower / 'alias').unlink()
+        (self.lower / 'source').write_bytes(backing.LOWER)
+        (self.lower / 'source').chmod(0o666)
+        os.link(self.lower / 'source', self.lower / 'alias')
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_native_lower_owner_mode_and_pair_are_required(self):
+        with self.assertRaises(ValueError):
+            backing.snapshot_links(self.runtime, self.guest, expected_owner=(self.owner[0] + 1, self.owner[1]))
+        (self.lower / 'source').chmod(0o644)
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_missing_or_symlink_upper_alias_is_rejected(self):
+        (self.upper / 'renamed').unlink()
+        with self.assertRaises(OSError):
+            self.verify()
+        (self.upper / 'renamed').symlink_to('source')
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_upper_alias_to_lower_does_not_qualify(self):
+        for name in ('source', 'renamed'):
+            (self.upper / name).unlink()
+            os.link(self.lower / 'source', self.upper / name)
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_initial_upper_presence_and_mode_changes_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'absent upper'):
+            backing.select_links(self.runtime, self.prefix, self.guest, self.receipt,
+                                 self.mode, expected_owner=self.owner)
+        (self.prefix / '.darling-fsmode').write_text('copy\n')
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_receipts_from_other_fixture_or_selection_are_rejected(self):
+        self.selection['guest'] = '/opt/other/links'
+        with self.assertRaises(ValueError):
+            self.verify()
+        self.selection['guest'] = self.guest
+        self.mode['unrecorded_change'] = True
+        with self.assertRaises(ValueError):
+            self.verify()
+
+
 class Sequence(unittest.TestCase):
     """Execute the actual shell orchestration with named native test doubles."""
     def setUp(self):
@@ -248,6 +405,7 @@ if [[ $2 == /usr/bin/id ]]; then
 fi
 printf 'prepare:%s\\n' "$4" >>"$EVENTS"
 if [[ $4 == copy-up ]]; then exit "${PREPARE_FAILURE:-0}"; fi
+if [[ $4 == copy-up-links ]]; then exit "${LINKS_PREPARE_FAILURE:-0}"; fi
 ''')
         runner.chmod(0o755)
         source = (ROOT.parent / 'run-privilege-contracts.sh').read_text()
@@ -269,15 +427,33 @@ ownership_guest_dir=/opt/ownership
 ownership_root=/private/var/tmp/ownership
 host_uid=101
 host_gid=202
+GITHUB_SHA=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GITHUB_RUN_ID=123
+GITHUB_RUN_ATTEMPT=1
 ownership_build_status=0
 started=true
 backing_calls=0
+links_backing_calls=0
 timeout() { printf 'stop\\n' >>"$EVENTS"; return "${STOP_FAILURE:-0}"; }
 assert_stopped() { printf 'survivors\\n' >>"$EVENTS"; return "${SURVIVOR_FAILURE:-0}"; }
 python3() {
     if [[ $2 == select-mode ]]; then
         printf 'mode-selection\\n' >>"$EVENTS"
         return "${SELECTION_FAILURE:-0}"
+    fi
+    if [[ $2 == select-links ]]; then
+        printf 'links-selection\\n' >>"$EVENTS"
+        return "${LINKS_SELECTION_FAILURE:-0}"
+    fi
+    if [[ $2 == observe-mount ]]; then
+        printf 'mount-%s\\n' "${@: -1}" >>"$EVENTS"
+        return "${MOUNT_FAILURE:-0}"
+    fi
+    if [[ $2 == verify-links ]]; then
+        printf 'links-backing\\n' >>"$EVENTS"
+        links_backing_calls=$((links_backing_calls + 1))
+        if (( links_backing_calls == 1 )); then return "${LINKS_BACKING_FAILURE:-0}"; fi
+        return 0
     fi
     printf 'backing\\n' >>"$EVENTS"
     backing_calls=$((backing_calls + 1))
@@ -304,13 +480,30 @@ exit "$result"
     def test_exact_preparation_stop_restart_verification_order(self):
         result = self.run_sequence()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.events, ['stop', 'survivors', 'mode-selection', 'restart',
-            'prepare:persistence', 'prepare:copy-up', 'stop', 'survivors',
-            'backing', 'restart', 'configure', 'ctest', 'stop', 'survivors', 'backing'])
+        self.assertEqual(self.events, ['stop', 'survivors', 'mode-selection', 'links-selection', 'restart',
+            'mount-startup', 'prepare:persistence', 'prepare:copy-up', 'prepare:copy-up-links', 'stop', 'survivors',
+            'backing', 'links-backing', 'restart', 'mount-restarted', 'configure', 'ctest',
+            'stop', 'survivors', 'backing', 'links-backing'])
         self.assertEqual(self.started, 'false')
 
     def test_failed_preparation_is_retained_after_later_success(self):
         self.assertNotEqual(self.run_sequence(prepare=1).returncode, 0)
+        self.assertIn('ctest', self.events)
+        self.assertEqual(self.started, 'false')
+
+    def test_failed_link_preparation_is_retained_after_later_success(self):
+        self.assertNotEqual(self.run_sequence(links_prepare=1).returncode, 0)
+        self.assertIn('ctest', self.events)
+        self.assertEqual(self.started, 'false')
+
+    def test_failed_link_selection_prevents_guest_mutation(self):
+        self.assertNotEqual(self.run_sequence(links_selection=1).returncode, 0)
+        self.assertNotIn('restart', self.events)
+        self.assertEqual(self.started, 'false')
+
+    def test_unavailable_mount_observation_does_not_hide_guest_or_cleanup_results(self):
+        self.assertNotEqual(self.run_sequence(mount=2).returncode, 0)
+        self.assertIn('prepare:copy-up-links', self.events)
         self.assertIn('ctest', self.events)
         self.assertEqual(self.started, 'false')
 
@@ -341,9 +534,14 @@ exit "$result"
         self.assertEqual(self.events.count('backing'), 2)
         self.assertEqual(self.started, 'false')
 
+    def test_failed_link_backing_check_is_not_erased_by_later_success(self):
+        self.assertNotEqual(self.run_sequence(links_backing=1).returncode, 0)
+        self.assertEqual(self.events.count('links-backing'), 2)
+        self.assertEqual(self.started, 'false')
+
     def test_failed_ctest_still_stops_and_preserves_failure(self):
         self.assertNotEqual(self.run_sequence(ctest=8).returncode, 0)
-        self.assertEqual(self.events[-3:], ['stop', 'survivors', 'backing'])
+        self.assertEqual(self.events[-4:], ['stop', 'survivors', 'backing', 'links-backing'])
         self.assertEqual(self.started, 'false')
 
     def test_failed_configuration_records_ctest_not_run(self):

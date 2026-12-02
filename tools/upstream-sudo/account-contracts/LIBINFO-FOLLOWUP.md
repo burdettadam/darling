@@ -1,11 +1,20 @@
 # Libinfo follow-up: source findings and bounded validation
 
-This is a read-only audit of the selected Libinfo commit
-`7e923de22d29cc300302a2ec8b6a1c64b8a76014`. It records implementation follow-up
-for milestone 4, not observed guest failures or completed fixes. The current
-account increment adds public-API tests in the root fork and leaves this
-component pin unchanged. Component changes must be published on the user's
-Libinfo fork before a new integration candidate selects them.
+The findings below originated in a read-only audit of Libinfo commit
+`7e923de22d29cc300302a2ec8b6a1c64b8a76014`. They are historical source findings,
+not a claim that the current candidate still selects that revision or that
+the eighth candidate demonstrated these guest failures. That candidate's
+recorded result remains unchanged.
+
+The later component revision
+`a13e682ac4ea66347ed3c75ca1e71496756fcef6` corrects reentrant storage alignment
+and capacity arithmetic; root candidate `a1734f5` selects that revision and
+expands the public buffer fixture's alignment assertions. The subsequent cold
+initialization increment corrects module publication and cache construction,
+with source-bound native controls described below. It still requires a fresh
+composed candidate and guest execution; component host results cannot qualify
+milestone 4 by themselves. Component revisions must be published on the user's
+Libinfo fork before a root candidate selects them.
 
 ## Contract and owning layer
 
@@ -17,7 +26,7 @@ Libinfo. OpenDirectory and PAM should continue to consume that layer; neither
 needs a private lookup cache, alternate account service or workaround for sudo.
 Directory group discovery remains separate from installed process groups.
 
-## Findings in the selected source
+## Historical findings at 7e923de
 
 | Finding | Exact selected source | Consequence and bounded correction |
 |---|---|---|
@@ -32,30 +41,44 @@ initialized mutex without an intervening valid destruction. None of these
 findings selects undocumented Darwin behavior or establishes a runtime failure
 in a completed integration run.
 
-## Focused implementation and verification sequence
+## Implemented corrections and remaining verification
 
-1. Correct cache initialization and module publication at their existing Libinfo
-   entry points. A native component control should exercise simultaneous first
-   access, record one initialization per actual object, and cover recursive
-   provider discovery without holding an incompatible outer lock. Check the
-   selected providers' failure and lifetime rules before choosing a permanent
-   once token. A normal warmed-up lookup stress test cannot substitute for this
-   deterministic initialization control.
-2. Introduce checked storage planning for the existing reentrant copy paths.
-   Cover small real buffers at every relevant base-alignment offset, names and
-   member counts that change alignment, exact sufficient capacity and one-byte
-   insufficiency. Validate successful public fields and all returned public
-   pointers within caller storage. Preserve external canaries after failure;
-   do not require unspecified error-path record contents to remain unchanged.
-3. Test arithmetic boundaries through the storage-planning helper using
-   numerical lengths/capacities. Do not allocate multi-gigabyte test records or
-   claim a capacity larger than an actually supplied public-API buffer. Use
-   small real records for public lookup/error/retry tests. Keep password fields
-   and contents out of test output.
-4. Select the reviewed user-fork component revision in a fresh root candidate.
-   Rebuild the real source SDK and rerun all eight account cases, the existing
-   OpenDirectory/account-only PAM cases, original host controls and independent
-   privileged gates. A component host pass alone cannot qualify the guest path.
+The storage correction keeps the existing copy paths and public interfaces,
+uses checked `size_t` planning, aligns member vectors from the actual caller
+buffer address, and validates capacity before copying. Its native control
+extracts the actual copy routines and covers every base-alignment offset,
+exact capacity, insufficient buffers, terminated vectors and numerical
+arithmetic limits without huge allocations or fictitious public capacities.
+At the historical source it records 56 failed alignment assertions; at
+`a13e682` it records 4,196 checks with zero failures. Details and provenance
+are in the component's [storage control note][storage-controls].
+
+The cold initialization correction removes redundant unsynchronized pointer
+caches and reuses the selected built-in factories' existing `dispatch_once`
+publication. Search's recursive provider discovery remains outside the
+dynamic module lock. The optional cache initializes each distinct category
+mutex once, rolls back only initialized predecessors after failure, and
+publishes private storage only on complete success. A failed optional cache
+keeps its static descriptor with null private storage, which existing fetch
+and insertion paths already treat as a miss or no-op. Its once token remains
+permanent; it does not poison the search provider or add retry semantics.
+
+`libinfo_cold_initialization` runs eight fresh native cases under
+ThreadSanitizer. Actual source bodies at `a13e682` demonstrate publication
+races, 360 initialization calls for 18 mutex objects, and failed allocation
+and rollback controls. The corrected source passes all eight, including
+16 simultaneous cold callers, recursive discovery, failed-search fallback,
+and mutex failures at the first, middle and last category. The actual cache
+access bodies also validate safe disabled-cache behavior. The component's
+[cold initialization note][cold-controls] records the exact baseline command,
+native compiler, sanitizer results, failure counts and host-adapter limits.
+These results do not substitute for guest dispatch or provider execution.
+
+The remaining integration step is to select the reviewed user-fork revision,
+rebuild the real source SDK and rerun all eight account cases, the existing
+OpenDirectory/account-only PAM cases, original host controls and independent
+privileged gates. All newly added component host controls remain required in
+addition to the original 128-case host baseline.
 
 ## What the current account cases establish
 
@@ -67,12 +90,15 @@ before its workers, but linked framework initialization may already have done
 so. It cannot deterministically prove race-free first publication.
 
 `guest-accounts.reentrant-buffers` uses valid nonzero insufficient capacities,
-checks exact `ERANGE` and exterior guards, and retries with full storage. Its
-32 KiB success buffers and small fixture records do not exercise integer-width
-boundaries. Group-member pointers are copied from the bounded vector with
-`memcpy` before use, so this fixture does not dereference an unvalidated or
-unaligned pointer-vector slot; it also does not assert that the returned vector
-is aligned. A passing result cannot close the separate alignment finding.
+checks exact `ERANGE` and exterior guards, and retries with full storage. The
+expanded fixture in `a1734f5` shifts caller buffers through every
+pointer-alignment offset and explicitly asserts the alignment and bounds of
+returned group-member vectors. It still copies pointers with `memcpy` only
+after validation, so a malformed backend result becomes a failed assertion
+rather than an unchecked pointer-slot dereference. Its small real fixture
+records do not exercise integer-width boundaries; the component arithmetic
+controls cover those separately. This describes the expanded test's assertions,
+not a passing result inferred from an earlier candidate's smaller fixture.
 
 The original six cases retain lookup/enumeration, directory membership,
 OpenDirectory consistency and three account-only PAM cases. All eight
@@ -82,11 +108,11 @@ authentication, credential establishment, sessions or actual sudo execution.
 
 ## Provenance
 
-The audit used the exact, already-selected Darling Libinfo source and public API
-documentation. It introduces no implementation copied from external projects,
+The audit and corrections use the exact Darling Libinfo source and public API
+documentation. They introduce no implementation copied from external projects,
 restricted Apple material, private-memory observation or binary instruction
-inspection. The future fixes must be general changes at the existing owning
-layer, with their own reviewed diff and source-bound validation.
+inspection. The fixes are general changes at the existing owning layer, with
+their own reviewed diff and source-bound validation.
 
 [libinfo-source]: https://github.com/darlinghq/darling-Libinfo/blob/7e923de22d29cc300302a2ec8b6a1c64b8a76014/lookup.subproj/libinfo.c
 [module-source]: https://github.com/darlinghq/darling-Libinfo/blob/7e923de22d29cc300302a2ec8b6a1c64b8a76014/lookup.subproj/si_module.c
@@ -94,3 +120,5 @@ layer, with their own reviewed diff and source-bound validation.
 [passwd-manual]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/getpwnam_r.3.html
 [group-manual]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/getgrnam_r.3.html
 [mutex-contract]: https://man7.org/linux/man-pages/man3/pthread_mutex_destroy.3p.html
+[storage-controls]: ../../../src/external/Libinfo/tests/REENTRANT-STORAGE.md
+[cold-controls]: ../../../src/external/Libinfo/tests/COLD-INITIALIZATION.md

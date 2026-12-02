@@ -25,6 +25,18 @@ remain. The CMake entry point fixes the expected lower-file UID/GID to `0:0`.
 The program's explicit lower-owner arguments also allow ordinary native fixture
 controls without silently substituting native IDs in the guest runner.
 
+`guest-files.copy-up-links` adds two already hard-linked trusted lower files in
+the dedicated `links` directory. Both must report guest owner/group `0:0`, mode
+`0666`, link count two and one live device/inode pair before the first writable
+open. The ordinary guest writes one name, requires the other name to observe
+the same changed bytes and object, then renames that second name. After restart,
+the original and renamed names must still agree and the old alias must be absent.
+The original two cases and their lower-owner precondition remain required.
+
+The isolated linked-file parent is deliberately `0:0:0777`. Ordinary rename
+therefore follows public directory permissions. The existing single-file case
+keeps its original parent and does not acquire a new rename requirement.
+
 The world-writable lower file is solely an inert payload in the disposable
 test runtime's dedicated `/opt/darling-ownership-contracts` directory. It is not
 a policy, executable, authentication input or product installation change.
@@ -50,13 +62,43 @@ hard link to the lower object are rejected. These native observations establish
 where the write went. Guest ownership is asserted separately by the guest C
 fixture; the native receipt always reports `guest_ownership_qualified: false`.
 
+The linked case has separate lower, initial-upper-absence and prepared/verified
+backing receipts. They require the original lower pair to remain unchanged and
+the two surviving upper names to be hard links to one distinct modified object.
+Two independent copies of identical bytes fail. Native upper ownership is
+recorded as observation; it is not substituted for the guest's required `0:0`.
+Native upper link count may exceed two because a backend can retain internal
+index links. The immutable lower pair and public guest view still require
+exactly two links.
+Guest lookup proves old-name absence without choosing a backend's whiteout
+representation.
+
+Both ownership starts also run the existing independent native mode observer
+with its optional `--mount-info` argument. It retains the mounted prefix's
+descriptor, reads its conventional mount ID and matches the pinned server's
+actual mountinfo record. Numeric filesystem type, filesystem name, source,
+per-mount options and superblock options are recorded separately from selection.
+An `index` value is known only when those actual options include it; omission
+remains unknown. A FUSE type does not identify the daemon implementation or its
+version. The collector binds both observations to the exact source/run/runtime
+receipt, compiled observer hash, command arguments and original output logs.
+
 `run-privilege-contracts.sh` owns the sequence. Preparation failures remain
-failures even if later verification passes. No host prefix inspection or new
+failures even if later verification passes. No backing-tree inspection or new
 startup follows an unverified shutdown. Failed startup leaves final cleanup
 armed. CTest or receipt failure still leads to bounded shutdown and survivor
 checks, and the final aggregate status requires every stage to pass. A skipped
 CTest after configuration failure is recorded as `not-run`. Receipts and stage
 statuses belong to the same immutable primitives phase as the final JUnit.
+An unavailable mount observation remains a failed control while the independent
+guest assertions and cleanup still run. No mount option, storage backend,
+ownership policy or persistent metadata representation changes in this extension.
+
+The kernel's [overlay documentation](https://docs.kernel.org/filesystems/overlayfs.html)
+describes lower hard-link breakup when indexing is disabled. The current
+launcher first requests `index=off`; configuration alone does not establish the
+effective mounted options or observed behavior. This case measures that
+requirement before any backend or option change.
 
 These cases establish orderly stop/restart behavior in the selected prefix
 mode. They do not establish power-loss recovery, metadata migration from an
@@ -70,16 +112,30 @@ The root integration runner compiles this source through the matched source SDK
 with strict C11 warnings, links the installed guest runtime, signs the result and
 installs it as an ordinary `0755` image. It prepares the lower payload only
 while the runtime is stopped. The standalone CMake project registers exactly the
-two verification cases above, with the bounded guest runner, required zero-
+three verification cases above, with the bounded guest runner, required zero-
 failure output and failure-marker rejection.
 
-`python3 tools/upstream-sudo/ownership-persistence/tests.py` runs 28 host controls.
+`python3 tools/upstream-sudo/ownership-persistence/tests.py` runs 51 host controls.
 They compile the actual C source and execute native file operations as an
 ordinary process, reject missing preparation, wrong identity, changed bytes or
 modes, split hard links and symlink substitution, and validate lower/upper
 receipt integrity. Native shell doubles exercise the real orchestration's
 ordering, override clearing and failure retention. No native result is written
 to a guest ledger.
+
+The extension's before state passed all 30 existing ownership host controls.
+Afterward all 51 passed, the lifecycle observer controls passed 26 tests, and the
+acceptance controls passed 71 tests. The observer parser control reads a real
+held native mount; the backing controls create explicit native fixture trees.
+Neither performs a mounted Darling copy-up. The next exact candidate must build
+and execute all three guest cases before alias preservation can be qualified.
+Existing guest owner failures stay failures, and a failure before the writable
+open supplies no copy-up observation.
+
+The 15 native C-fixture controls and three native lifecycle fixture/observer
+controls also passed ASan/UBSan with leak checking disabled in this executor.
+CMake discovery retained the original cases and registered exactly the new
+third case, with lower-owner arguments fixed at `0:0` for all guest invocations.
 
 ## Provenance
 

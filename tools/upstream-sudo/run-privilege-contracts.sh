@@ -331,8 +331,19 @@ prepare_ownership() {
     python3 "$recipe/ownership-persistence/backing.py" snapshot \
         --runtime-root "$DARLING_ROOT" --guest-file "$ownership_guest_dir/lower" \
         >"$work/results/ownership-lower-before.json" || return
+    # This separate inert parent permits ordinary rename by directory mode.
+    # Its two lower names must already be hard links before guest startup.
+    sudo -n install -d -o 0 -g 0 -m 0777 "$DARLING_ROOT$ownership_guest_dir/links" || return
+    sudo -n install -o 0 -g 0 -m 0666 "$work/copy-up-lower" \
+        "$DARLING_ROOT$ownership_guest_dir/links/source" || return
+    sudo -n ln -- "$DARLING_ROOT$ownership_guest_dir/links/source" \
+        "$DARLING_ROOT$ownership_guest_dir/links/alias" || return
+    python3 "$recipe/ownership-persistence/backing.py" snapshot-links \
+        --runtime-root "$DARLING_ROOT" --guest-file "$ownership_guest_dir/links" \
+        >"$work/results/ownership-links-lower-before.json" || return
     file "$work/bin/ownership-persistence" || return
     cat "$work/results/ownership-lower-before.json"
+    cat "$work/results/ownership-links-lower-before.json"
 }
 ownership_build_status=0
 prepare_ownership >"$work/logs/ownership-build.log" 2>&1 || ownership_build_status=$?
@@ -592,7 +603,7 @@ stop_ownership() {
 }
 
 verify_ownership_backing() {
-    local label=$1 result=0
+    local label=$1 result=0 links_result=0
     # Caller has just proved shutdown; no host-side prefix access while active.
     python3 "$recipe/ownership-persistence/backing.py" verify \
         --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
@@ -603,11 +614,38 @@ verify_ownership_backing() {
         2>"$work/logs/ownership-backing-$label.log" || result=$?
     cat "$work/results/ownership-backing-$label.json" "$work/logs/ownership-backing-$label.log" || return
     printf '%s\n' "$result" >"$SUDO_DARLING_EXPERIMENT/results/ownership-backing-$label.status" || return
+    python3 "$recipe/ownership-persistence/backing.py" verify-links \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/links" \
+        --receipt "$work/results/ownership-links-lower-before.json" \
+        --selection "$work/results/ownership-links-selection.json" \
+        --mode-selection "$work/results/ownership-mode-selection.json" \
+        >"$work/results/ownership-links-backing-$label.json" \
+        2>"$work/logs/ownership-links-backing-$label.log" || links_result=$?
+    cat "$work/results/ownership-links-backing-$label.json" "$work/logs/ownership-links-backing-$label.log" || return
+    printf '%s\n' "$links_result" >"$SUDO_DARLING_EXPERIMENT/results/ownership-links-backing-$label.status" || return
+    (( result == 0 && links_result == 0 ))
+}
+
+observe_ownership_mount() {
+    local label=$1 result=0
+    python3 "$recipe/ownership-persistence/backing.py" observe-mount \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" --guest-file "$ownership_guest_dir/links" \
+        --mode-selection "$work/results/ownership-mode-selection.json" \
+        --experiment "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+        --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" --stage "$label" \
+        >"$work/results/ownership-mount-$label.json" \
+        2>"$work/logs/ownership-mount-$label-producer.log" || result=$?
+    cat "$work/results/ownership-mount-$label.json" "$work/logs/ownership-mount-$label-producer.log" || return
+    if [[ -f "$work/logs/ownership-mount-$label.log" ]]; then
+        cat "$work/logs/ownership-mount-$label.log" || return
+    fi
+    printf '%s\n' "$result" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mount-$label.status" || return
     return "$result"
 }
 
 run_ownership_sequence() {
-    local case prepare_status=0 operation_status=0 backing_status=0 restart_status=0 configure_status=0 ctest_status=not-run
+    local case lower prepare_status=0 operation_status=0 backing_status=0 mount_status=0 restart_status=0 configure_status=0 ctest_status=not-run
     (( ownership_build_status == 0 )) || return 1
     # A fresh default-overlay prefix may have no preference file. Select the
     # existing documented mode while stopped, before any ownership mutation,
@@ -624,16 +662,29 @@ run_ownership_sequence() {
     cat "$work/results/ownership-mode-selection.json" "$work/logs/ownership-mode-selection.log" || return
     printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mode-selection.status" || return
     (( operation_status == 0 )) || return 1
+    operation_status=0
+    python3 "$recipe/ownership-persistence/backing.py" select-links \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/links" --receipt "$work/results/ownership-links-lower-before.json" \
+        --mode-selection "$work/results/ownership-mode-selection.json" \
+        >"$work/results/ownership-links-selection.json" \
+        2>"$work/logs/ownership-links-selection.log" || operation_status=$?
+    cat "$work/results/ownership-links-selection.json" "$work/logs/ownership-links-selection.log" || return
+    printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-links-selection.status" || return
+    (( operation_status == 0 )) || return 1
     started=true
     "$contracts/run-contract.sh" "$launcher" /usr/bin/id \
         >"$work/logs/ownership-mode-startup.log" 2>&1 || restart_status=$?
     cat "$work/logs/ownership-mode-startup.log" || return
     printf '%s\n' "$restart_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mode-startup.status" || return
     (( restart_status == 0 )) || return 1
-    for case in persistence copy-up; do
+    observe_ownership_mount startup || mount_status=1
+    for case in persistence copy-up copy-up-links; do
         operation_status=0
+        lower="$ownership_guest_dir/lower"
+        [[ $case != copy-up-links ]] || lower="$ownership_guest_dir/links"
         "$contracts/run-contract.sh" "$launcher" "$ownership_guest_dir/ownership-persistence" \
-            prepare "$case" "$ownership_root" "$ownership_guest_dir/lower" \
+            prepare "$case" "$ownership_root" "$lower" \
             "$host_uid" "$host_gid" 0 0 >"$work/logs/ownership-prepare-$case.log" 2>&1 || operation_status=$?
         cat "$work/logs/ownership-prepare-$case.log" || return
         printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-prepare-$case.status" || return
@@ -647,10 +698,12 @@ run_ownership_sequence() {
     cat "$work/logs/ownership-restart.log" || return
     printf '%s\n' "$restart_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-restart.status" || return
     (( restart_status == 0 )) || return 1
+    observe_ownership_mount restarted || mount_status=1
     cmake -S "$recipe/ownership-persistence" -B "$work/ownership-ctest" \
         -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
         -DGUEST_OWNERSHIP_BINARY="$ownership_guest_dir/ownership-persistence" \
         -DGUEST_PERSISTENT_ROOT="$ownership_root" -DGUEST_COPY_UP_FILE="$ownership_guest_dir/lower" \
+        -DGUEST_COPY_UP_LINK_DIRECTORY="$ownership_guest_dir/links" \
         -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
         >"$work/logs/ownership-configure.log" 2>&1 || configure_status=$?
     cat "$work/logs/ownership-configure.log" || return
@@ -665,7 +718,7 @@ run_ownership_sequence() {
     printf '%s\n' "$ctest_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-ctest.status" || return
     stop_ownership verified || return 1
     verify_ownership_backing verified || backing_status=1
-    (( prepare_status == 0 && backing_status == 0 && configure_status == 0 && ctest_status == 0 ))
+    (( prepare_status == 0 && backing_status == 0 && mount_status == 0 && configure_status == 0 && ctest_status == 0 ))
 }
 ownership_status=0
 run_ownership_sequence || ownership_status=$?

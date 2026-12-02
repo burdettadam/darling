@@ -2,14 +2,22 @@
 """Stopped-prefix backing-file controls; these do not assert guest ownership."""
 import argparse
 import hashlib
+import importlib.util
 import json
+import os
 from pathlib import Path, PurePosixPath
+import re
 import stat
+import subprocess
 import sys
 
 
 LOWER = b'Darling copy-up lower payload.\n'
 CHANGED = b'Darling copy-up modified payload.\n'
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def contained_path(root, guest):
@@ -113,22 +121,231 @@ def verify(runtime, prefix, guest, recorded, selection, *, expected_owner=(0, 0)
             'upper_sha256': info['sha256'], 'guest_ownership_qualified': False}
 
 
+def link_pair(root, guest, second, payload, *, expected_owner=None, exact_links=True):
+    first = metadata(named_file(root, guest + '/source'))
+    other = metadata(named_file(root, guest + '/' + second))
+    if (first != other or first['st_nlink'] < 2 or (exact_links and first['st_nlink'] != 2) or
+            first['sha256'] != hashlib.sha256(payload).hexdigest()):
+        raise ValueError('Both fixture names must remain two hard links to one exact payload')
+    if expected_owner is not None and (first['st_uid'], first['st_gid'],
+            stat.S_IMODE(first['st_mode'])) != (*expected_owner, 0o666):
+        raise ValueError('Lower hard links require the trusted native owner and mode 0666')
+    return {'source': first, second: other}
+
+
+def snapshot_links(runtime, guest, *, expected_owner=(0, 0)):
+    directory = contained_path(runtime, guest)
+    state = directory.lstat()
+    if (not stat.S_ISDIR(state.st_mode) or (state.st_uid, state.st_gid,
+            stat.S_IMODE(state.st_mode)) != (*expected_owner, 0o777)):
+        raise ValueError('The isolated lower directory must permit ordinary-user rename')
+    if contained_path(runtime, guest + '/renamed').exists():
+        raise ValueError('The lower rename destination must be absent')
+    fields = ('st_dev', 'st_ino', 'st_uid', 'st_gid', 'st_mode')
+    return {'format': 1, 'runtime': str(Path(runtime).absolute()), 'guest': guest,
+        'directory': {key: getattr(state, key) for key in fields},
+        'lower': link_pair(runtime, guest, 'alias', LOWER, expected_owner=expected_owner),
+        'guest_ownership_qualified': False}
+
+
+def links_selection(prefix, guest, recorded, mode_selection):
+    mode = mode_selection.get('selected_mode')
+    if (mode not in ('overlayfs', 'fuse-overlayfs') or
+            mode_selection.get('prefix') != str(Path(prefix).absolute()) or
+            mode_selection.get('guest_ownership_qualified') is not False or
+            named_file(prefix, '/.darling-fsmode').read_text().strip() != mode):
+        raise ValueError('Hard-link experiment requires the same existing overlay selection')
+    return {'format': 1, 'guest': guest, 'prefix': str(Path(prefix).absolute()),
+        'selected_mode': mode, 'upper_names_absent_before_preparation': True,
+        'lower_snapshot_sha256': hashlib.sha256(json.dumps(recorded, sort_keys=True).encode()).hexdigest(),
+        'mode_selection_sha256': hashlib.sha256(json.dumps(mode_selection, sort_keys=True).encode()).hexdigest(),
+        'guest_ownership_qualified': False}
+
+
+def select_links(runtime, prefix, guest, recorded, mode_selection, *, expected_owner=(0, 0)):
+    if snapshot_links(runtime, guest, expected_owner=expected_owner) != recorded:
+        raise ValueError('The lower hard links changed before preparation')
+    for name in ('source', 'alias', 'renamed'):
+        if contained_path(prefix, guest + '/' + name).exists():
+            raise ValueError('Hard-link copy-up requires absent upper names before preparation')
+    return links_selection(prefix, guest, recorded, mode_selection)
+
+
+def verify_links(runtime, prefix, guest, recorded, selection, mode_selection, *, expected_owner=(0, 0)):
+    if snapshot_links(runtime, guest, expected_owner=expected_owner) != recorded:
+        raise ValueError('The lower hard-link pair changed during guest execution')
+    if selection != links_selection(prefix, guest, recorded, mode_selection):
+        raise ValueError('Hard-link copy-up lacks its exact initial selection and upper absence')
+    # An overlay backend may hold additional internal index links. The two
+    # public guest names still require st_nlink == 2 in the independent fixture.
+    pair = link_pair(prefix, guest, 'renamed', CHANGED, exact_links=False)
+    lower, upper = recorded['lower']['source'], pair['source']
+    if (lower['st_dev'], lower['st_ino']) == (upper['st_dev'], upper['st_ino']):
+        raise ValueError('The upper hard-link pair aliases the trusted lower object')
+    # The removed lower name may have a backend-specific whiteout in the upper
+    # tree. Public guest lookup, rather than a guessed whiteout representation,
+    # proves that this name is absent in the merged view.
+    return {'format': 1, 'guest': guest, 'filesystem_mode': selection['selected_mode'],
+        'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
+        'lower_unchanged': True, 'distinct_upper_pair_present': True, 'upper': pair,
+        'guest_ownership_qualified': False}
+
+
+def mounted_observation(output, prefix, uid, gid, mode):
+    spec = importlib.util.spec_from_file_location('ownership_lifecycle',
+        Path(__file__).resolve().parent.parent / 'lifecycle/run.py')
+    lifecycle = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lifecycle)
+    value = lifecycle.mode_observation(output, uid, gid)
+    mounted = value.get('mount_info', {})
+    if (type(mounted.get('mount_id')) is not int or mounted['mount_id'] <= 0 or
+            mounted.get('mount_point') != str(prefix)):
+        raise ValueError('Mounted prefix lacks its independently matched mountinfo ID/path')
+    for name, maximum in (('filesystem_type', 127), ('mount_source', 4095),
+                          ('mount_options', 16383), ('super_options', 16383)):
+        entry = mounted.get(name)
+        if not isinstance(entry, str) or not 0 < len(entry) <= maximum or '\0' in entry:
+            raise ValueError('Mounted prefix lacks bounded actual ' + name)
+    if mode == 'overlayfs':
+        if value['filesystem_magic'] != 0x794c7630 or mounted['filesystem_type'] != 'overlay':
+            raise ValueError('The selected kernel overlay is not the observed mounted filesystem')
+    elif mode == 'fuse-overlayfs':
+        if value['filesystem_magic'] != 0x65735546 or not (
+                mounted['filesystem_type'] == 'fuse' or mounted['filesystem_type'].startswith('fuse.')):
+            raise ValueError('The selected FUSE storage is not an observed FUSE mount')
+    else:
+        raise ValueError('Only the existing overlay selections belong to this experiment')
+    # Preserve the actual option text. An omitted index option remains unknown;
+    # FUSE mount type does not identify a particular daemon implementation.
+    return value
+
+
+def observe_mounted(args):
+    work, prefix = args.experiment, args.prefix
+    if (work is None or prefix != work / 'privilege-contracts/prefix' or
+            args.runtime_root != Path('/usr/libexec/darling') or args.mode_selection is None or
+            args.stage not in ('startup', 'restarted') or os.getuid() <= 0 or os.getgid() <= 0 or
+            os.environ.get('GITHUB_ACTIONS') != 'true' or
+            not re.fullmatch(r'[0-9a-f]{40}', args.source_sha or '') or
+            not re.fullmatch(r'[0-9]+:[0-9]+', args.run_id or '')):
+        raise ValueError('Mounted observation requires the ordinary matching public-runner experiment')
+    if work.resolve() != work:
+        raise ValueError('Mounted observation requires a canonical experiment path')
+    inputs = work / 'runtime-inputs.json'
+    manifest = json.loads(inputs.read_text())
+    receipt_hash = digest(inputs)
+    if manifest['darling']['commit'] != args.source_sha:
+        raise ValueError('Mounted observation belongs to another source candidate')
+    for name in ('darling', 'darlingserver'):
+        if digest(Path('/usr/bin') / name) != manifest['runtime']['files']['bin/' + name]:
+            raise ValueError('Installed runtime differs from the exact receipt')
+    started = json.loads((work / 'results/phases/primitives.started.json').read_text())
+    if (started.get('phase') != 'primitives' or started.get('source') != args.source_sha or
+            started.get('run_id') != args.run_id or started.get('verified_runtime_before') != receipt_hash or
+            (work / 'results/phases/primitives.json').exists()):
+        raise ValueError('Mounted observation must precede the matching primitives seal')
+    observer = work / 'privilege-contracts/bin/lifecycle-mode'
+    native = observer.lstat()
+    if (not stat.S_ISREG(native.st_mode) or native.st_uid != os.getuid() or
+            stat.S_IMODE(native.st_mode) != 0o755 or observer.read_bytes()[:4] != b'\x7fELF'):
+        raise ValueError('The compiled ordinary native observer is unavailable')
+    selection = json.loads(args.mode_selection.read_text())
+    if selection.get('prefix') != str(prefix):
+        raise ValueError('Mounted observation identifies another prefix selection')
+    command = ['timeout', '-s', 'KILL', '30', 'sudo', '-n', str(observer), str(prefix),
+               '/usr/bin/darlingserver', str(os.getuid()), str(os.getgid()), '--mount-info']
+    relative = 'privilege-contracts/logs/ownership-mount-' + args.stage + '.log'
+    with (work / relative).open('xb') as output, open(os.devnull, 'rb') as null:
+        result = subprocess.run(command, stdin=null, stdout=output, stderr=subprocess.STDOUT, check=False)
+    if result.returncode != 0:
+        raise ValueError('Actual mounted-prefix observation failed; see ' + relative)
+    observed = mounted_observation((work / relative).read_text(), prefix, os.getuid(), os.getgid(),
+                                   selection.get('selected_mode'))
+    return {'format': 1, 'stage': args.stage, 'source_sha': args.source_sha, 'run_id': args.run_id,
+        'input_manifest_sha256': receipt_hash, 'prefix': str(prefix),
+        'native_expected': {'uid': os.getuid(), 'gid': os.getgid()},
+        'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
+        'observer_sha256': digest(observer), 'command': command, 'status': 0,
+        'log': relative, 'log_sha256': digest(work / relative), 'observation': observed,
+        'guest_ownership_qualified': False}
+
+
+def verify_mounted(work, source_sha, run_id, receipt_hash, selection):
+    evidence = {}
+    native_expected = None
+    probes = (work / 'privilege-contracts/results/probes.sha256').read_text().splitlines()
+    observer = str(work / 'privilege-contracts/bin/lifecycle-mode')
+    inventory = [line.split('  ', 1)[0] for line in probes if line.endswith('  ' + observer)]
+    if len(inventory) != 1 or not re.fullmatch(r'[0-9a-f]{64}', inventory[0]):
+        raise ValueError('Mounted observations lack the exact compiled observer hash')
+    for stage in ('startup', 'restarted'):
+        relative = 'privilege-contracts/results/ownership-mount-' + stage + '.json'
+        report = json.loads((work / relative).read_text())
+        prefix = work / 'privilege-contracts/prefix'
+        if not isinstance(report, dict):
+            raise ValueError('Mounted observation must be a complete receipt record')
+        if (report.get('format') != 1 or report.get('stage') != stage or report.get('source_sha') != source_sha or
+                report.get('run_id') != run_id or report.get('input_manifest_sha256') != receipt_hash or
+                report.get('prefix') != str(prefix) or report.get('status') != 0 or
+                report.get('guest_ownership_qualified') is not False or report.get('observer_sha256') != inventory[0] or
+                report.get('selection_sha256') != hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest()):
+            raise ValueError('Mounted observations differ from this exact runtime invocation')
+        uid, gid = report['native_expected']['uid'], report['native_expected']['gid']
+        if any(type(value) is not int or not 0 < value < 0xffffffff for value in (uid, gid)):
+            raise ValueError('Mounted observations require ordinary native IDs')
+        if native_expected is not None and native_expected != (uid, gid):
+            raise ValueError('The native boundary changed across ownership starts')
+        native_expected = (uid, gid)
+        expected = ['timeout', '-s', 'KILL', '30', 'sudo', '-n', observer, str(prefix),
+                    '/usr/bin/darlingserver', str(uid), str(gid), '--mount-info']
+        log = 'privilege-contracts/logs/ownership-mount-' + stage + '.log'
+        if (report.get('command') != expected or report.get('log') != log or
+                report.get('log_sha256') != digest(work / log) or
+                mounted_observation((work / log).read_text(), prefix, uid, gid, selection.get('selected_mode')) !=
+                report.get('observation')):
+            raise ValueError('Mounted observations do not match their exact command and log')
+        evidence[relative] = digest(work / relative)
+        evidence[log] = digest(work / log)
+    return evidence
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('operation', choices=('snapshot', 'select-mode', 'verify'))
+    parser.add_argument('operation', choices=('snapshot', 'select-mode', 'verify',
+        'snapshot-links', 'select-links', 'verify-links', 'observe-mount'))
     parser.add_argument('--runtime-root', type=Path, required=True)
     parser.add_argument('--guest-file', required=True)
     parser.add_argument('--prefix', type=Path)
     parser.add_argument('--receipt', type=Path)
     parser.add_argument('--selection', type=Path)
+    parser.add_argument('--mode-selection', type=Path)
+    parser.add_argument('--experiment', type=Path)
+    parser.add_argument('--source-sha')
+    parser.add_argument('--run-id')
+    parser.add_argument('--stage', choices=('startup', 'restarted'))
     args = parser.parse_args()
-    if args.operation == 'snapshot':
+    if args.operation == 'observe-mount':
+        result = observe_mounted(args)
+    elif args.operation == 'snapshot':
         result = snapshot(args.runtime_root, args.guest_file)
+    elif args.operation == 'snapshot-links':
+        result = snapshot_links(args.runtime_root, args.guest_file)
     else:
         if args.prefix is None or args.receipt is None:
             parser.error('select-mode/verify require --prefix and --receipt')
         recorded = json.loads(args.receipt.read_text())
-        if args.operation == 'select-mode':
+        if args.operation in ('select-links', 'verify-links'):
+            if args.mode_selection is None:
+                parser.error('select-links/verify-links require --mode-selection')
+            mode = json.loads(args.mode_selection.read_text())
+            if args.operation == 'select-links':
+                result = select_links(args.runtime_root, args.prefix, args.guest_file, recorded, mode)
+            else:
+                if args.selection is None:
+                    parser.error('verify-links requires --selection')
+                result = verify_links(args.runtime_root, args.prefix, args.guest_file, recorded,
+                    json.loads(args.selection.read_text()), mode)
+        elif args.operation == 'select-mode':
             result = select_mode(args.runtime_root, args.prefix, args.guest_file, recorded)
         else:
             if args.selection is None:
