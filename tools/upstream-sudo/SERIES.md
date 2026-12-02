@@ -168,7 +168,11 @@ real socket and forwarding ownership cases, and the registered CTest has a
 20-second timeout. Its public/internal protocol headers remain byte-identical.
 The [matching native provider](https://github.com/burdettadam/darling-xnu/blob/0ad86bde13f5dad1e2f206be48f75a502f030c3a/darling/tests/rpc-reply-ownership.md)
 and generated client compile against the source SDK. These are component and
-compile results; the newly selected pair requires its own complete runtime run.
+compile results. The [first full run of the pair](RPC-REPLY-OWNERSHIP-2026-12-01.md)
+failed compiling the independent native-loader provider because it lacked the
+two new truncation constants. Host and guest tests were not reached. Preserve
+that failure and correct the loader provider separately before rerunning the
+complete cohort.
 The successful-CTest logging component now exposes individual test rows.
 Private fork activation, atomic CLOEXEC receipt, S2C validation and push
 acknowledgement/lifetime behavior remain separate work. No guest contract,
