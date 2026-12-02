@@ -217,6 +217,43 @@ fi
 for phase in configure discovery ctest; do
     printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/groups-$phase.status"
 done
+
+# Query-format coverage runs as an ordinary user, independently of the later
+# ownership and privilege assertions. Keep preparation failures visible too.
+prepare_attributes() {
+    local name=getattrlist-basic-metadata
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+        "$DARLING_SRC/src/external/xnu/darling/tests/$name.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/$name" || return
+    "$SIGNER" "$work/bin/$name" || return
+    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
+    cmp "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
+    file "$work/bin/$name" || return
+    python3 - "$DARLING_ROOT$guest_dir/$name" <<'PY'
+from pathlib import Path
+import stat
+import sys
+path = Path(sys.argv[1])
+st = path.lstat()
+if not stat.S_ISREG(st.st_mode) or (st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)) != (0, 0, 0o755):
+    raise SystemExit(f'Invalid ordinary attribute fixture: {path}')
+if path.read_bytes()[:4] != b'\xcf\xfa\xed\xfe':
+    raise SystemExit(f'Attribute fixture is not x86_64 Mach-O: {path}')
+print(f'Guest attribute fixture: {path} native=0:0:755')
+PY
+}
+attribute_status=0
+prepare_attributes >"$work/logs/attributes-build.log" 2>&1 || attribute_status=$?
+cat "$work/logs/attributes-build.log"
+printf '%s\n' "$attribute_status" >"$SUDO_DARLING_EXPERIMENT/results/attributes-build.status"
+if (( attribute_status == 0 )); then
+    printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/attributes.status"
+else
+    printf '%s\n' "$attribute_status" >"$SUDO_DARLING_EXPERIMENT/results/attributes.status"
+fi
+for phase in configure discovery ctest; do
+    printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/attributes-$phase.status"
+done
 sha256sum "$work/bin/"* >"$work/results/probes.sha256"
 cat "$work/results/probes.sha256"
 
@@ -244,6 +281,31 @@ if (( ipc_status == 0 )); then
     cat "$work/logs/ordinary-ipc-configure.log"
 fi
 printf '%s\n' "$ipc_status" >"$SUDO_DARLING_EXPERIMENT/results/ordinary-ipc.status"
+
+if (( attribute_status == 0 )); then
+    attribute_configure_status=0
+    cmake -S "$recipe/file-attributes" -B "$work/attribute-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_GETATTRLIST_BINARY="$guest_dir/getattrlist-basic-metadata" \
+        >"$work/logs/attributes-configure.log" 2>&1 || attribute_configure_status=$?
+    cat "$work/logs/attributes-configure.log"
+    printf '%s\n' "$attribute_configure_status" >"$SUDO_DARLING_EXPERIMENT/results/attributes-configure.status"
+    if (( attribute_configure_status == 0 )); then
+        attribute_discovery_status=0
+        ctest --test-dir "$work/attribute-ctest" -N >"$work/logs/attributes-discovery.log" 2>&1 || attribute_discovery_status=$?
+        cat "$work/logs/attributes-discovery.log"
+        printf '%s\n' "$attribute_discovery_status" >"$SUDO_DARLING_EXPERIMENT/results/attributes-discovery.status"
+        attribute_ctest_status=0
+        ctest --test-dir "$work/attribute-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/attributes.xml" >"$work/logs/attributes-ctest.log" 2>&1 || attribute_ctest_status=$?
+        cat "$work/logs/attributes-ctest.log"
+        printf '%s\n' "$attribute_ctest_status" >"$SUDO_DARLING_EXPERIMENT/results/attributes-ctest.status"
+        (( attribute_discovery_status == 0 && attribute_ctest_status == 0 )) || attribute_status=1
+    else
+        attribute_status=$attribute_configure_status
+    fi
+fi
+printf '%s\n' "$attribute_status" >"$SUDO_DARLING_EXPERIMENT/results/attributes.status"
 
 if (( group_status == 0 )); then
     group_configure_status=0
@@ -295,4 +357,4 @@ status=0
 ctest --test-dir "$work/ctest" --output-on-failure --no-tests=error \
     --output-junit "$work/results/ctest.xml" >"$work/logs/ctest.log" 2>&1 || status=$?
 cat "$work/logs/ctest.log"
-(( ipc_status == 0 && group_status == 0 && status == 0 && file_status == 0 ))
+(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && status == 0 && file_status == 0 ))
