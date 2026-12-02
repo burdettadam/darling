@@ -299,7 +299,7 @@ prepare_ownership() {
     printf 'Darling copy-up lower payload.\n' >"$work/copy-up-lower" || return
     sudo -n install -o 0 -g 0 -m 0666 "$work/copy-up-lower" \
         "$DARLING_ROOT$ownership_guest_dir/lower" || return
-    python3 "$recipe/ownership-persistence/inspect.py" snapshot \
+    python3 "$recipe/ownership-persistence/backing.py" snapshot \
         --runtime-root "$DARLING_ROOT" --guest-file "$ownership_guest_dir/lower" \
         >"$work/results/ownership-lower-before.json" || return
     file "$work/bin/ownership-persistence" || return
@@ -501,7 +501,7 @@ stop_ownership() {
 verify_ownership_backing() {
     local label=$1 result=0
     # Caller has just proved shutdown; no host-side prefix access while active.
-    python3 "$recipe/ownership-persistence/inspect.py" verify \
+    python3 "$recipe/ownership-persistence/backing.py" verify \
         --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
         --guest-file "$ownership_guest_dir/lower" \
         --receipt "$work/results/ownership-lower-before.json" \
@@ -522,7 +522,7 @@ run_ownership_sequence() {
     # DARLING_NOOVERLAYFS override is cleared above for every guest startup.
     stop_ownership initialized || return 1
     operation_status=0
-    python3 "$recipe/ownership-persistence/inspect.py" select-mode \
+    python3 "$recipe/ownership-persistence/backing.py" select-mode \
         --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
         --guest-file "$ownership_guest_dir/lower" \
         --receipt "$work/results/ownership-lower-before.json" \

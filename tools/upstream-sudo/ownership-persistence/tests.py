@@ -5,14 +5,32 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
 
 ROOT = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location('ownership_backing', ROOT / 'inspect.py')
+spec = importlib.util.spec_from_file_location('ownership_backing', ROOT / 'backing.py')
 backing = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(backing)
+
+
+class HelperImports(unittest.TestCase):
+    def test_fixture_directory_does_not_shadow_standard_library_inspect(self):
+        # Python 3.14's unittest/argparse import path uses inspect through
+        # dataclasses. A fresh interpreter also exposes the collision on older
+        # Python versions, independently of unittest's prior imports here.
+        result = subprocess.run([sys.executable, '-c',
+            "import inspect; assert str(inspect.signature(lambda value: value)) == '(value)'; "
+            "import argparse, unittest"], cwd=ROOT, text=True, capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_backing_helper_cli_can_load_its_argument_parser(self):
+        result = subprocess.run([sys.executable, str(ROOT / 'backing.py'), '--help'],
+            cwd=ROOT, text=True, capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('{snapshot,select-mode,verify}', result.stdout)
 
 
 class Fixture(unittest.TestCase):

@@ -74,7 +74,7 @@ receipts under `privilege-contracts/results/`:
 - `ownership-backing-prepared.json`
 - `ownership-backing-verified.json`
 
-[inspect.py](ownership-persistence/inspect.py) checks an explicit supported
+[backing.py](ownership-persistence/backing.py) checks an explicit supported
 overlay mode, initial upper-object absence, the unchanged lower object, a
 distinct modified upper object, and matching stopped observations. These native
 backing checks remain separate from the ordinary guest ownership, mode, content,
