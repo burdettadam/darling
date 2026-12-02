@@ -2,6 +2,9 @@
 
 See [SERIES.md](SERIES.md) for the fork-only development policy and acceptance gate,
 and [FINDINGS.md](FINDINGS.md) for the prior experiments.
+The [working architecture](ARCHITECTURE.md) records the current Root-first scope,
+existing storage baseline, server credential authority and Libinfo →
+OpenDirectory → PAM dependency direction.
 
 This opt-in recipe cross-compiles unchanged upstream sudo, stages it under
 `/opt/sudo-upstream`, and ad-hoc signs the resulting x86_64 Mach-O images. It does

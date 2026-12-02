@@ -1,0 +1,158 @@
+# Working architecture for the sudo replacement
+
+This is the fork's working design for continuing milestones 2–6 alongside the
+milestone 1 implementation track. It incorporates the architecture proposal and
+its integration follow-up supplied on 2 December 2026. It is not an upstream
+approval or a claim that replacement works. The follow-up supersedes the earlier
+suggestion to start with fuse-overlayfs: continue the next storage experiment on
+the existing path whose recorded selection was `overlayfs`.
+
+The latest executed baseline remains
+[`ca6624f4c3b700360692e80464c5b279180dedb5`](https://github.com/burdettadam/darling/commit/ca6624f4c3b700360692e80464c5b279180dedb5),
+with **6 passed, 11 failed and 5 not-run gates** in
+[run 46853640335](https://github.com/burdettadam/darling/actions/runs/46853640335).
+The later report revision is documentation, not another execution. See
+[SIXTH-CANDIDATE-RESULTS.md](SIXTH-CANDIDATE-RESULTS.md).
+
+## Scope and evidence
+
+The first replacement target is x86_64 through the existing **Root launcher
+mode**, with direct sudo starting as an ordinary guest account. Root describes
+startup and namespace setup; it does not permit native-root test execution or a
+guest-root bootstrap as evidence of sudo's privilege transition.
+
+| Launcher mode | Qualification requirement |
+|---|---|
+| Root | First target; record actual startup mode and exact source/runtime inputs, then require every independent and end-to-end gate. It remains unqualified. |
+| Rootless | Separate follow-on row and disposable prefix. Select an ordinary guest account independently of namespace UID 0, then run the same contracts. No qualification is inherited from Root. |
+| NonRoot | Separate follow-on row and disposable prefix using its copied image. It must supply the same guest contracts. No qualification is inherited from Root. |
+
+Launcher mode and filesystem selection are different observations. The existing
+`ownership-mode-selection.json` records the selected overlay configuration; it
+does not establish the actual launcher mode, mounted filesystem implementation,
+backend executable version/hash, or complete ownership semantics. Milestone 1
+owns the real lifecycle producer and those runtime observations. Its exact
+status, JUnit and phase interface remains in
+[INTEGRATION-HANDOFF-2-6.md](INTEGRATION-HANDOFF-2-6.md).
+
+## Shared filesystem operations and object metadata
+
+Keep filesystem behavior in the existing libsystem_kernel and vchroot paths.
+Use a common guest metadata and resolved-object interface, with operation
+credentials supplied by darlingserver. This does not require a new filesystem
+daemon or an independent credential authority in the syscall adapters.
+
+Guest-managed image/prefix objects and exported host objects have different
+ownership sources, but each resolved object must have one consistent guest view
+through paths, aliases and descriptors. Guest-managed ownership comes from
+trusted installation metadata or documented guest creation semantics. A
+system-looking pathname is not evidence that an existing object belongs to
+guest root. Exported host objects retain native access and ownership constraints;
+guest root obtains no authority over arbitrary host-root objects.
+
+The proposed host-owner projection is caller-independent and alias-independent.
+The architecture proposal maps the invoking native owner to the prefix account
+and other native owners to guest root. Its group projection and unmapped cases
+remain provisional. This document does not activate that policy or infer it from
+the trusted-image ownership tests.
+
+Reuse the existing storage path while measuring its limitations. In the sixth
+candidate, ordinary persistence passed 27 preparation and 16 post-restart
+checks. The copy-up fixture instead observed guest ownership `1001:1001` for a
+trusted lower object that requires `0:0`. It stopped before opening for write or
+mutating that object. An absent upper object therefore does not independently
+demonstrate a copy-up failure.
+
+The next milestone 1 experiment must establish that lower object's guest
+ownership through the general interface, retain the existing assertion, then
+exercise the permitted ordinary-user write and verify changed upper bytes,
+unchanged lower bytes, guest ownership and restart persistence. Preserve the
+passing ordinary persistence case. Consider fuse-overlayfs or a new metadata
+store only against a concrete requirement the existing path cannot meet.
+Persistent format, stable object keys, migration, symlink support and backend
+identity still need their own evidence. See
+[FILESYSTEM-BACKEND.md](FILESYSTEM-BACKEND.md).
+
+## Server credential authority and existing lifecycle boundaries
+
+The existing darlingserver `Process` interface owns guest credential decisions.
+Its task credential fields and Process group storage form one logical state;
+physical relocation of every field is not a prerequisite. Libc, syscall
+adapters and the loader consume this authority rather than maintaining separate
+authoritative copies.
+
+Fork inheritance must be a coherent snapshot tied to the actual fork boundary,
+installed before the child's first guest-visible operation. Reuse native_fork,
+child check-in and the existing vfork/posix_spawn paths. Reading the parent's
+later state at child check-in does not establish fork-time inheritance.
+
+Exec prepares a candidate state at the existing transition and commits it only
+when the replacement main thread checks in. An exec that returns failure retains
+the previous committed credentials. Preserve real IDs, supplementary groups and
+the native host boundary according to the public contracts.
+
+The [credential completion suite](credential-completion/README.md) and existing
+group, paired-ID and privilege suites remain independent evidence. Their sixth
+candidate entry failures did not execute the transition bodies or distinguish
+between alternative lifecycle implementations. The general paired-ID saved-ID
+rule remains a separate unresolved milestone 2 decision; neither this design nor
+bounded native observations invent that rule. See
+[credential-pairs/SAVED-ID-REVIEW.md](credential-pairs/SAVED-ID-REVIEW.md).
+
+## Account lookup, OpenDirectory and PAM
+
+| Layer | Responsibility |
+|---|---|
+| Libinfo providers and source selection | Account/group data, lookup, enumeration and directory group discovery. Ordinary account APIs use this layer directly. |
+| CFOpenDirectory local/search nodes | Framework records, queries and membership through Libinfo. |
+| pam_opendirectory and service configuration | Authentication and account checks through the existing framework path; credential/session behavior through their existing PAM interfaces. |
+| Guest credential layer | Installed process IDs and supplementary groups. Discovery of groups does not itself install them. |
+| Unchanged upstream sudo | Consume these general interfaces, with no private account or permission bypass. |
+
+The current CFOpenDirectory local implementation already uses Libinfo. Keep that
+direction and qualify the existing path before considering a new account
+service. Account lookup and a same-user PAM account transaction can be tested
+from ordinary guest entry independently of set-ID authentication. They cannot
+qualify passwords, credential establishment, sessions, intended privileged file
+metadata, or actual sudo authentication. Those existing gates remain required.
+
+Account fixtures must stay inside owned disposable prefixes, use the existing
+account formats, preserve native ownership and restore original objects after a
+verified shutdown. Source/runtime receipts, real module dependencies and
+before/after input equality bind the results to the candidate. Never use host
+password data or add a successful fallback for a missing account backend.
+
+## Delivery and composition
+
+The existing CLI component remains the package owner. Its default stays the shim
+until the explicit qualified-stage selection verifies every earlier required
+gate, the live source/runtime and the sealed system inventory. That producer
+selects the unchanged upstream payload; it supplies no exemption from native
+package archive or package-manager lifecycle acceptance.
+
+Normal-path execution/restoration and native package install, upgrade, remove
+and rollback are separate evidence. Temporary host file transactions do not
+establish package-manager behavior. New ordinary-account results also cannot
+substitute for the full authentication and command tests during delivery.
+
+Every newly composed implementation needs an exact candidate, fresh build and
+experiment, and evidence produced inside its owning phase before sealing. Keep
+the previous failed and absent results intact. Milestone 1 remains with its
+implementation track; saved-ID review remains milestone 2, account/PAM work
+milestone 4, and native packaging milestone 5. No upstream submission or message
+follows from this working design or a partial ledger.
+
+## Provenance
+
+The user supplied the architecture proposal and subsequent integration review.
+The public design anchors include the historical
+[real-sudo roadmap](https://github.com/darlinghq/darling/issues/711),
+[shared syscall entry points](https://docs.darlinghq.org/internals/basics/system-call-emulation.html),
+[darlingserver architecture](https://docs.darlinghq.org/internals/darlingserver/index.html),
+[startup modes](https://github.com/darlinghq/darlingserver/pull/64), and
+[same-user PAM account case](https://github.com/darlinghq/darling-pam_modules/issues/3).
+The recorded source cohort and local test contracts provide the implementation
+references. These sources support the extension points; they do not constitute
+approval of a persistent metadata format, host projection or undocumented
+credential rule. No restricted source or binary instruction inspection informed
+this alignment.
