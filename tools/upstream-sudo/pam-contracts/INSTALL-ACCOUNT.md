@@ -51,13 +51,27 @@ renames can change access/change timestamps; those timestamps are excluded from
 the restoration receipt. Payload copies are validated while still temporary,
 before they replace a destination.
 
-Each file and home directory receives the manifest's requested UID/GID as
-**native staging metadata**. Implicit new parent directories use native 0:0.
-This is not guest ownership evidence. The result always records
-`guest_ownership_qualified=false` and `authentication_qualified=false`; the
-actual guest tests must check the guest view and enter through the validated
-credential path. Staging is a prerequisite for those tests, so it does not
-require their results first.
+Native storage ownership and required guest ownership are separate. The
+storage policy follows `setupPrefix()` and `ensureSystemAccounts()` in
+[`src/startup/darling.c`](../../../src/startup/darling.c): prefix creation and
+account-file maintenance run under the invoking host user's IDs. Application
+therefore preserves each original `passwd`, `master.passwd` and `group` file's
+validated native UID/GID. New private files, PAM profiles, homes and implicit
+parent directories use the initialized prefix's native UID/GID. Application
+requires those prefix IDs to match host sudo's invoking `SUDO_UID`/`SUDO_GID`
+and rechecks the prefix owner before writing. This policy keeps private files
+and homes accessible to the native prefix owner without relaxing their modes.
+
+The producer's `guest_uid`, `guest_gid` and modes remain unchanged and mandatory:
+the guest must report 0:0 for account/private/profile files and each specified
+fixture UID/GID for its home. Native owners are never derived by translating
+those guest IDs. The result always records `guest_ownership_qualified=false`
+and `authentication_qualified=false`; the actual guest tests must check the
+guest view and enter through the validated credential path. Staging is a
+prerequisite for those tests, so it does not require their results first.
+This fixture correction neither implements guest ownership nor establishes
+the cause of an earlier guest startup timeout. Earlier failures remain failures
+until a later candidate independently passes the required guest checks.
 
 ## Restore after success or failure
 
@@ -95,11 +109,14 @@ fixture data or hashes; keep them private and do not print or upload them.
 The separate PAM input receipt helper owns public image/profile evidence.
 
 `python3 tools/upstream-sudo/pam-contracts/test-install.py` checks staging,
-collision/source drift rejection, native owner plans, exact original-object
-restoration, partial failure recovery, changed-input refusal, no-effects cleanup
-and redacted output using synthetic host trees. The existing transaction
-controls additionally cover mtime-only stage drift and corrupt temporary copies.
-These controls neither install a real prefix nor certify guest behavior.
+collision/source drift rejection, preservation of each original native owner,
+distinct guest/native home identities, private-file access by the native prefix
+owner, exact original-object restoration, partial failure recovery,
+changed-input refusal, no-effects cleanup and redacted output using synthetic
+host trees. Prefix-owner changes prevent application without preventing cleanup
+of a prepared transaction. The existing transaction controls additionally cover
+mtime-only stage drift and corrupt temporary copies. These controls neither
+install a real prefix nor certify guest behavior.
 
 This helper uses the existing repository stage format and transaction engine.
 No module, authentication implementation or restricted source was copied or

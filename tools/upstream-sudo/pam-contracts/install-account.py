@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Install/restore a prepared PAM fixture only in an owned, stopped CI prefix.
 
-The root runner owns startup, shutdown and the guest ownership checks. This
-helper applies the manifest's UID/GID as native staging metadata; that metadata
-does not certify guest identity or authentication. Private journals contain
-credential-file hashes and must not be printed or uploaded.
+The root runner owns startup, shutdown and the guest ownership checks. Native
+storage ownership follows the initialized prefix, separately from the manifest's
+required guest UID/GID. This does not certify guest identity or authentication.
+Private journals contain credential-file hashes and must not be printed or
+uploaded.
 """
 import argparse
 import importlib.util
@@ -118,7 +119,6 @@ def validate_stage(output, prefix):
             raise ValueError('Staged fixture kind or mode changed: ' + name)
         if kind == 'file' and actual['sha256'] != item.get('sha256'):
             raise ValueError('Staged fixture contents changed: ' + name)
-        entry_owners[name] = (guest_uid, guest_gid)
     actual = transaction.delivery.inventory(stage)
     if (set(actual) != set(expected) | allowed_directories or
             any(item['kind'] != 'directory' for name, item in actual.items() if name not in expected)):
@@ -145,6 +145,10 @@ def validate_stage(output, prefix):
                 native_metadata != manifest['source_native_metadata'][filename] or
                 original_contents != contents or not (stage / name).read_bytes().startswith(contents)):
             raise ValueError('Original account input changed after preparation: ' + filename)
+        # startup/darling.c creates and maintains these files under the invoking
+        # native user. Keep each validated original owner; guest root ownership
+        # is a separate requirement checked inside the guest by the runner.
+        entry_owners[name] = (native_metadata['uid'], native_metadata['gid'])
     return manifest, entry_owners
 
 
@@ -155,14 +159,22 @@ def directory_identity(path):
     return {'device': info.st_dev, 'inode': info.st_ino}
 
 
+def native_prefix_owner(prefix):
+    info = prefix.lstat()
+    if not stat.S_ISDIR(info.st_mode):
+        raise ValueError('Expected an initialized native prefix directory')
+    return info.st_uid, info.st_gid
+
+
 def owned_paths(work, prefix, journal, output=None):
     """The explicit experiment is the overall --work, not direct-contracts/."""
     experiment = os.environ.get('SUDO_DARLING_EXPERIMENT')
     if not experiment or Path(experiment) != work or work.resolve() != work:
         raise ValueError('SUDO_DARLING_EXPERIMENT must equal the absolute --work directory')
     uid = int(os.environ.get('SUDO_UID', '-1'))
-    if uid <= 0:
-        raise ValueError('Host sudo must identify the ordinary owner of this experiment')
+    gid = int(os.environ.get('SUDO_GID', '-1'))
+    if uid <= 0 or gid <= 0:
+        raise ValueError('Host sudo must identify the ordinary native UID/GID of this experiment')
     paths = [prefix, journal] + ([output] if output is not None else [])
     for path in paths:
         if not path.is_absolute() or work not in path.parents or path.resolve() != path:
@@ -182,15 +194,20 @@ def owned_paths(work, prefix, journal, output=None):
     if len(set(paths)) != len(paths):
         raise ValueError('Prefix, stage and transaction must be different directories')
     directory_identity(prefix)
+    if output is not None and native_prefix_owner(prefix) != (uid, gid):
+        raise ValueError('Fixture application requires a prefix owned by the invoking native UID/GID')
     if not journal.parent.is_dir():
         raise ValueError('Transaction parent must already belong to the experiment')
 
 
 def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_digest):
+    native_owner = native_prefix_owner(prefix)
     manifest, owners = validate_stage(output, prefix)
     required = tuple(item['path'] for item in manifest['files'] if item.get('kind', 'file') == 'file')
-    plan = transaction.make_plan(output / 'stage', prefix, required_files=required,
+    plan = transaction.make_plan(output / 'stage', prefix, owner=native_owner, required_files=required,
                                  preserve_configuration=False, entry_owners=owners)
+    if native_prefix_owner(prefix) != native_owner:
+        raise ValueError('Native prefix ownership changed during preparation')
     plan.update(kind='disposable-pam-account', source=source_sha, run_id=run_id,
                 runtime_input_sha256=runtime_digest, prefix_identity=directory_identity(prefix),
                 account_manifest_sha256=transaction.delivery.digest(output / 'manifest.json'),
@@ -202,6 +219,17 @@ def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_dig
     transaction.save(journal / 'plan.sha256.json', {'sha256': transaction.delivery.digest(journal / 'plan.json')})
     transaction.save(journal / 'state.json', {'format': 1, 'status': 'prepared'})
     return plan
+
+
+def apply_transaction(plan, journal):
+    output, prefix = Path(plan['stage']).parent, Path(plan['runtime_root'])
+    # Recheck all source/absence requirements immediately before mutation.
+    validate_stage(output, prefix)
+    if transaction.delivery.digest(output / 'manifest.json') != plan['account_manifest_sha256']:
+        raise ValueError('PAM manifest changed while the transaction was prepared')
+    if native_prefix_owner(prefix) != tuple(plan['native_owner']):
+        raise ValueError('Native prefix ownership changed after preparation')
+    return transaction.apply_plan(plan, journal)
 
 
 def load_transaction(journal, prefix, source_sha, run_id):
@@ -259,11 +287,7 @@ def main():
         runtime_digest = transaction.verify_live_sources(args.work, args.source_sha)
         plan = prepare_transaction(args.stage, args.prefix, args.transaction,
                                    args.source_sha, args.run_id, runtime_digest)
-        # Recheck all source/absence requirements immediately before mutation.
-        validate_stage(args.stage, args.prefix)
-        if transaction.delivery.digest(args.stage / 'manifest.json') != plan['account_manifest_sha256']:
-            raise ValueError('PAM manifest changed while the transaction was prepared')
-        state = transaction.apply_plan(plan, args.transaction)
+        state = apply_transaction(plan, args.transaction)
     else:
         # Source/PAM test failures never prevent restoration of matching objects.
         plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)
