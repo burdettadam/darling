@@ -213,7 +213,7 @@ configure layouts, immutable build/signing inputs, dependency and service
 omissions, guest absolute symlinks, mode checks, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
 
-The registered `upstream_sudo_delivery_transaction` runs 12 additional host and
+The registered `upstream_sudo_delivery_transaction` runs 14 additional host and
 CTest-discovery controls, including original inode/hardlink/xattr restoration,
 interrupted installation, preservation after edits, and all 19 reused normal-path
 cases for each scenario. These controls never execute the synthetic guest runner

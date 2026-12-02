@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -86,6 +87,33 @@ class Transaction(unittest.TestCase):
         self.assertEqual((self.runtime / 'usr/bin/sudo').read_bytes(), original)
         self.assertFalse((self.journal / 'state.json').exists())
 
+    def test_mtime_only_stage_change_is_rejected_before_moving_original(self):
+        plan = self.plan()
+        original = transaction.object_receipt(self.runtime / 'usr/bin/sudo')
+        staged = self.stage / 'usr/bin/sudo'
+        before = staged.stat()
+        os.utime(staged, ns=(before.st_atime_ns, before.st_mtime_ns + 1000000000))
+        with self.assertRaises(ValueError):
+            transaction.apply_plan(plan, self.journal)
+        self.assertEqual(transaction.object_receipt(self.runtime / 'usr/bin/sudo'), original)
+        self.assertFalse((self.journal / 'objects').exists())
+
+    def test_incorrect_temporary_copy_is_rejected_and_original_is_restorable(self):
+        original = transaction.object_receipt(self.runtime / 'usr/bin/sudo')
+        plan = self.plan()
+        real_copy = transaction.copy_payload
+
+        def incorrect_copy(source, temporary, owner):
+            real_copy(source, temporary, owner)
+            if source.name == 'sudo':
+                temporary.chmod(0o644)
+
+        with mock.patch.object(transaction, 'copy_payload', side_effect=incorrect_copy):
+            with self.assertRaises(ValueError):
+                transaction.apply_plan(plan, self.journal)
+        transaction.restore_plan(plan, self.journal)
+        self.assertEqual(transaction.object_receipt(self.runtime / 'usr/bin/sudo'), original)
+
     def test_intervening_image_or_config_edit_refuses_all_restore(self):
         plan = self.plan()
         transaction.apply_plan(plan, self.journal)
@@ -163,6 +191,7 @@ class Transaction(unittest.TestCase):
         with mock.patch.dict(os.environ, environment), \
                 mock.patch.object(transaction.acceptance, 'source_receipt',
                                   return_value={'status': 'passed', 'sha256': checksum}), \
+                mock.patch.object(transaction.pwd, 'getpwuid', return_value=SimpleNamespace(pw_dir='/home/runner')), \
                 mock.patch.object(transaction.subprocess, 'run',
                                   return_value=subprocess.CompletedProcess([], 0, '', '')) as invoke:
             self.assertEqual(transaction.verify_live_sources(self.base, 'a' * 40), checksum)
@@ -170,7 +199,8 @@ class Transaction(unittest.TestCase):
             self.assertEqual(invoke.call_args.kwargs['user'], 1001)
             self.assertEqual(invoke.call_args.kwargs['group'], 1002)
             self.assertEqual(invoke.call_args.kwargs['extra_groups'], [])
-            self.assertEqual(invoke.call_args.kwargs['env']['GIT_CONFIG_GLOBAL'], os.devnull)
+            self.assertEqual(invoke.call_args.kwargs['env']['HOME'], '/home/runner')
+            self.assertEqual(invoke.call_args.kwargs['env'].get('GIT_CONFIG_GLOBAL'), os.environ.get('GIT_CONFIG_GLOBAL'))
             invoke.return_value = subprocess.CompletedProcess([], 1, '', 'changed image')
             with self.assertRaises(ValueError):
                 transaction.verify_live_sources(self.base, 'a' * 40)

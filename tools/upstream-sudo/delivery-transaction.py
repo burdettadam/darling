@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import pwd
 import secrets
 import shutil
 import stat
@@ -136,6 +137,10 @@ def verify_plan(plan, stage, root):
         if actual != item['before']:
             raise ValueError('Existing installation changed after preparation: ' + item['guest'])
     for item in plan['files']:
+        expected = installed_receipt(stage / item['guest'])
+        expected.update(uid=item['installed']['uid'], gid=item['installed']['gid'])
+        if expected != item['installed']:
+            raise ValueError('Staged payload metadata changed after preparation: ' + item['guest'])
         if os.path.lexists(root / item['temporary']):
             raise ValueError('Transaction temporary path already exists')
     for item in plan['directories']:
@@ -186,6 +191,8 @@ def apply_plan(plan, transaction):
             os.replace(path, original)
         temporary = root / item['temporary']
         copy_payload(stage / item['guest'], temporary, plan['native_owner'])
+        if installed_receipt(temporary) != item['installed']:
+            raise ValueError('Temporary payload differs from the prepared metadata: ' + item['guest'])
         os.replace(temporary, path)
         if installed_receipt(path) != item['installed']:
             raise ValueError('Installed payload metadata differs: ' + item['guest'])
@@ -295,7 +302,10 @@ def verify_live_sources(work, source_sha):
     command = [sys.executable, str(Path(__file__).with_name('manifest.py')), 'verify',
                '--darling-source', str(inputs['DARLING_SRC']), '--sudo-source', str(inputs['SUDO_SRC']),
                '--prefix', str(inputs['DARLING_PREFIX']), '--manifest', str(inputs['INPUT_MANIFEST'])]
-    environment = dict(os.environ, GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+    # Preserve the invoking user's normal Git configuration, including LFS
+    # filters. This restores HOME semantics for the dropped-UID child; it does
+    # not use a task scratch directory as a substitute home or broaden Git trust.
+    environment = dict(os.environ, HOME=pwd.getpwuid(uid).pw_dir)
     result = subprocess.run(command, user=uid, group=gid, extra_groups=[], env=environment,
                             text=True, capture_output=True, check=False)
     if result.returncode:
