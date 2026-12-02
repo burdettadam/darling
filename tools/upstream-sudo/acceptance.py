@@ -173,6 +173,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_exec_protocol_transport",
     "mldr_exec_transition",
     "mldr_xnu_exec_transition",
+    "xnu_vchroot_object_metadata",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 

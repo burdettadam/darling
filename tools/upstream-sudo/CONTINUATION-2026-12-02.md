@@ -8,9 +8,13 @@ code. Milestones 1–6 now continue together with separately reviewable componen
 changes and independent acceptance gates.
 
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
-fourteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
-compilation and installation succeeded; all 142 required host tests and both
-32-test unchanged-sudo recipe suites passed. The file-object gate passed again,
+fifteenth candidate, passed 8 gates, failed 11 and did not run 5. Full source
+compilation and installation succeeded; 141 of 142 required host tests and both
+32-test unchanged-sudo recipe suites passed. The new exec transport control
+passed 67 client/parser assertions, then Clang rejected a linker-only option in
+a compile-only invocation. Its 57 generated-constructor controls did not run on
+that candidate. This host-driver failure is recorded separately from the
+unchanged guest prerequisites. The file-object gate passed again,
 including the existing forbidden owner-change assertions. Root prefix lifecycle
 passed all four cases and ordinary accounts passed all eight cases and 189
 checks. The native isolation control also completed with distinct private
@@ -43,7 +47,11 @@ The [fourteenth-candidate report](FOURTEENTH-CANDIDATE-RESULTS.md) records this
 composition's complete execution. The subsequent [protocol-2 source-object
 handoff](EXEC-IMAGE-HANDOFF-2026-12-02.md) connects direct Mach-O checkout to the
 loader's opened source. It preserves the existing ownership and privilege gates;
-its execution must be recorded on its own exact composition.
+its [fifteenth-candidate execution](FIFTEENTH-CANDIDATE-RESULTS.md) records the
+strict-Clang fixture failure and unchanged guest outcomes on that exact source.
+The subsequent descriptor-retaining metadata increment adds one required host
+case, making the next composition's requirement 143. Its full run must establish
+its own result, including the corrected transport driver.
 
 ## Recovered evidence and source boundary
 
@@ -68,6 +76,8 @@ its execution must be recorded on its own exact composition.
 | Fifth continuation execution | [46949330932, attempt 1](https://github.com/burdettadam/darling/actions/runs/46949330932), job `143705999252`; 9 passed, 10 failed, 5 not-run gates; 137/137 hosts and actual native isolation passed |
 | Sixth recovered continuation candidate | `9bddae118f8ec2d9c0a688dcd55ff19117bd591a`, tree `56203614a9e2cb033e311e6cf58817c8cb9a3137` |
 | Sixth continuation execution | [46979686115, attempt 1](https://github.com/burdettadam/darling/actions/runs/46979686115), job `143816933516`; 9 passed, 10 failed, 5 not-run gates; 142/142 hosts and actual native isolation passed |
+| Seventh recovered continuation candidate | `769fb7ec53f695f84de32f4bc176f64e457ff788`, tree `90eaf03b259ec4e654b6babc835f201879fe4c08` |
+| Seventh continuation execution | [46986463633, attempt 1](https://github.com/burdettadam/darling/actions/runs/46986463633), job `143841433208`; 8 passed, 11 failed, 5 not-run gates; 141/142 hosts, both 32-case recipes and actual native isolation passed |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -131,6 +141,16 @@ accounts passed. The source/runtime receipt is
 `7cfd5870739fa3968f89d1e3c4724d3db2698ec54210d023fd505efbedfdc53e`.
 The unchanged prerequisite failures preserve the 9/10/5 ledger. This run does
 not contain the later direct-image descriptor handoff.
+
+The [fifteenth-candidate report](FIFTEENTH-CANDIDATE-RESULTS.md) records the
+direct-image descriptor composition. Its only host failure was the transport
+fixture's misplaced `--wrap=close` linker argument in a Clang compile command.
+Source compilation/installation, the other 141 host cases and both 32-case sudo
+recipes passed. The guest ledger retained the previous prerequisite outcomes;
+the failed host gate changed the total to 8/11/5. Its source/runtime receipt is
+`c335fa1ba33e1c8aa7147d867297d9fd584835299244d9b975986cc520584fc7`.
+A later test-driver correction does not turn this historical execution into a
+pass or establish that its unexecuted constructor controls ran.
 
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
@@ -549,6 +569,7 @@ the same approved public runner. No package acceptance prerequisite is waived.
 | Virtual-root publication | 50 checks passed | Actual Process/RPC/FD/destructor paths preserve complete state and exact ownership across allocation/readlink failure and concurrent observation; no guest transport qualification. |
 | XNU process-info/sysctl adapters | 24 checks passed | Selected production adapters consume coherent target credentials and preserve relevant errors in a native fixture. |
 | XNU owner-change rejection | 71 checks passed | Actual adapters reject forbidden ordinary owner changes after target validation; full ownership mutation remains incomplete. |
+| XNU resolved-object metadata | 335 checks passed; standalone CTest 1/1 | Actual resolver/stat/flags paths retain one selected object through replacement and unlink, including descriptor-zero, failure, reuse and exhaustion controls; 327 baseline checks had 126 failures. |
 | Libinfo caller-storage controls | 4,196 checks passed | Actual copy routines, alignment, real bounded capacities, guards and numerical limits; original component recorded 56 failed alignment assertions. |
 | Pinned filesystem objects | 46 assertions passed | Real native descriptor, alias, escape, mount, permission and lifetime behavior as an ordinary user. |
 | Missing filesystem declarations | 5 controls passed | Actual source compiles with selected syscall/UAPI declarations absent and returns required errors without replacing outputs. |
@@ -562,9 +583,11 @@ the same approved public runner. No package acceptance prerequisite is waived.
 
 Relevant component controls also passed ASan/UBSan where recorded in their
 component documentation. LeakSanitizer was unavailable in this executor and
-disabled for those executions; no leak-freedom claim follows. The new filesystem
-fixture's before state was an absent component/build failure, not an executed
-behavioral baseline. Do not treat its introduction as a reproduced guest fix.
+disabled for those executions; no leak-freedom claim follows. The original
+pinned-filesystem-object fixture's before state was an absent component/build
+failure, not an executed behavioral baseline. That history is distinct from the
+later XNU metadata fixture's executed 327-check baseline with 126 failures.
+Neither supplies a reproduced guest ownership fix.
 
 These counts describe different fixtures and are not a replacement acceptance
 total. None changes any earlier candidate's historical ledger. The thirteenth
@@ -592,13 +615,30 @@ ownership. The repair is published separately at `4c6c93b3` and pinned for the
 thirteenth candidate, whose required host case passed. Its implementation and
 native evidence are recorded above.
 
-Next, preserve the actual object descriptor produced by `vch_resolve` through
-the operation instead of converting it back to a pathname and resolving again.
-Pair that object/root selection with the existing coherent Process credential
-snapshot. Preserve guest absolute symlinks, final-link handling, case lookup,
-thread cwd and explicit host-export traversal. A startup-owned root/image
-registration must remain distinct from a client-supplied vchroot descriptor.
-These foundations alone do not establish trusted lower ownership.
+The next source increment now retains the actual object descriptor produced by
+`vch_resolve` through both stat ABIs and their stat/lstat/fstatat entry points.
+The admitted fast path transfers its opened descriptor; the compatibility walk
+binds its completed path once. Native metadata and BSD flags then use that same
+held object, including after its name is replaced or removed. Guest absolute
+symlinks, final-link handling, case lookup, thread cwd and explicit host-export
+traversal keep their existing rules. The compatibility walk's intermediate
+lookups remain unpinned, and current owner conversion remains unchanged. This
+is object continuity after binding, not complete pathname-race protection or
+guest ownership authority.
+The [resolved metadata record](RESOLVED-METADATA-2026-12-02.md) preserves its
+implementation, native before/after controls and limitations. Its new named
+host case raises the next composed requirement to 143; previous 142-case
+candidate results remain historical records of those exact sources.
+
+The [ownership source assessment](OWNERSHIP-SOURCE-ASSESSMENT-2026-12-02.md)
+records why existing object references, code trust and package inventories do
+not yet supply intended guest owner/group/mode or installed-generation authority.
+Pairing an admitted object/root selection with the coherent Process credential
+snapshot remains work for the complete shared operation interface. A
+startup-owned installed-root registration must remain distinct from a
+client-supplied vchroot descriptor and explicit host exports. Retaining a plain
+installed directory also must not falsely classify it as a mount root. These
+foundations alone do not establish trusted lower ownership.
 
 Before activating a complete ownership view, record these decisions and their
 supporting evidence:
@@ -690,6 +730,25 @@ The observer, reservation and cancellation host controls remain useful
 components, but they cannot supply the actual fork ordering or managed-exec
 transaction gate. Those gates still require new independent runtime evidence
 from the exact composed candidate.
+
+The separate [native fork experiment](credential-completion/FORK-BIRTH-NATIVE-RESULTS-2026-12-02.md)
+completed five cases on the approved public runner at experimental root
+`1f16b27992a003d590b58f3401876ec0ffaf8c71`. Its broad prepare-time admission
+model exposed a callback/sibling-lock dependency cycle and required explicit
+recovery. The narrower syscall-entry model observed completed prepare callbacks,
+held the newborn before userspace, released the parent gate, and allowed a later
+parent generation before resuming the child with its earlier native COW state.
+The admission gate and generations were fixture models; native fork callbacks,
+kernel events, pidfds, child stops and cleanup were actual observations.
+
+The death controls preserve a necessary unresolved case: after the fork event
+but before its event message was captured, killing the parent made event-message
+retrieval return `ESRCH`. The child was stopped and reaped without resuming it;
+historical parent binding remained unknown. When the event relationship and
+child handle had already been retained, the fixture observed that recorded
+relationship across parent death and reparenting. It does not justify inferring
+the lost relationship from a later `PPid` or a client-supplied PID. No production
+tracer, admission gate or fork credential installation was activated.
 
 ## Outstanding work in order
 

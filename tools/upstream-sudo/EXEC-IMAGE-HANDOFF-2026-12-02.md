@@ -156,6 +156,26 @@ acceptance gates remain required. No successful native control substitutes for
 privileged guest entry, actual fork/exec credential boundaries, sudo policy/PAM,
 delivery or package lifecycle qualification.
 
+The [fifteenth composed candidate](FIFTEENTH-CANDIDATE-RESULTS.md), root
+`769fb7ec53f695f84de32f4bc176f64e457ff788`, subsequently completed full source
+compilation/installation and both 32-case unchanged-sudo recipes. It passed
+141/142 host tests, including the four unchanged Message cases whose local
+native socket prerequisite was blocked. The exec transport fixture passed its
+67 client/parser checks, then the runner's Clang rejected `-Wl,--wrap=close` in
+the compile-only Message command. Its 57 constructor controls did not execute
+there. The failed host gate and unchanged guest prerequisites yield 8 passed,
+11 failed and 5 not-run gates. The later correction moves only the linker
+argument to the link invocation; its composed result belongs to the next
+candidate, not this historical execution.
+
+The driver-only correction is published at server
+[`514e05890d8881adbbbdbfc4d29fb07c65b0513d`](https://github.com/burdettadam/darlingserver/commit/514e05890d8881adbbbdbfc4d29fb07c65b0513d).
+The original driver reproduced the exact failure with native Clang 19.1.7;
+the corrected driver passes all 67 transport and 57 constructor controls with
+both Clang 19.1.7 and GCC/G++ 14.2.0. Strict warnings, close wrapping, generated
+source and every assertion remain intact. These ordinary compiler checks are
+separate from the earlier sanitizer runs and the next full composed execution.
+
 The remaining native fork mechanism constraints are recorded separately in the
 [fork birth assessment](credential-completion/FORK-BIRTH-ASSESSMENT.md).
 

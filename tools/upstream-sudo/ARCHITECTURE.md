@@ -95,10 +95,16 @@ installed before the child's first guest-visible operation. Reuse native_fork,
 child check-in and the existing vfork/posix_spawn paths. Reading the parent's
 later state at child check-in does not establish fork-time inheritance.
 
-Exec prepares a candidate state at the existing transition and commits it only
-when the replacement main thread checks in. An exec that returns failure retains
-the previous committed credentials. Preserve real IDs, supplementary groups and
-the native host boundary according to the public contracts.
+The accepted lifecycle refinement separates replacement main-thread registration
+from successful loader completion. Exact-attempt registration prepares the new
+task without applying the ordinary exec saved-ID effect; completion after image,
+code-signing and stack preparation commits that existing effect immediately
+before guest entry. Returned native exec failure retains the previous image and
+committed credentials. Failure after native replacement cannot resume that old
+address space. Preserve real IDs, supplementary groups and the native host
+boundary according to the public contracts. See the
+[lifecycle record](LIFECYCLE-TRANSITIONS-2026-12-02.md) and subsequent
+[direct-source handoff](EXEC-IMAGE-HANDOFF-2026-12-02.md).
 
 The [credential completion suite](credential-completion/README.md) and existing
 group, paired-ID and privilege suites remain independent evidence. Their eighth

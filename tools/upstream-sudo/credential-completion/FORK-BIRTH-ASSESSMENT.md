@@ -5,6 +5,12 @@ activated protocol or a runtime qualification result. The accepted direction
 remains short Process-owned logical coordination, with no native mutex held
 across RPC or native fork waits.
 
+A subsequent separate native-only experiment completed five fixed cases. Its
+[exact results](FORK-BIRTH-NATIVE-RESULTS-2026-12-02.md) record the modeled
+callback dependency cycle, a narrower successful fixture ordering and the lost
+event message after early parent death. The assessment below is retained as
+the initial design analysis; no production observer has been selected.
+
 ## Existing boundaries
 
 The [native bridge](../../../src/startup/mldr/elfcalls/native_fork.c) holds the
@@ -70,9 +76,10 @@ Thread authority, complete inherited-state capture and child registration remain
 separate obligations: architecture, vchroot, code-signing/image state and special
 ports cannot be inferred from a credential snapshot alone.
 
-No implementation or experiment was performed for this assessment. No public
-API quirk, tracer activation, new launch mode or altered acceptance witness is
-introduced by this document.
+This initial assessment did not activate an implementation. The later
+native-only measurement is linked above and preserves its model/guest boundary.
+No public API quirk, production tracer, new launch mode or altered acceptance
+witness is introduced by this document.
 
 ## Provenance
 
