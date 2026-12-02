@@ -25,6 +25,7 @@ plan, not a limit on the number of fixes the experiment may uncover.
 | Credential client | `darling-xnu:feature/server-backed-credentials` | Distinct real/effective getters, four typed setters, no client credential cache. Selected only with its matching server for experimental qualification. |
 | Native Darwin evidence | `darling:test/darwin-credential-contracts` | Independently observe public paired-ID calls on disposable macOS runners; saved-ID observations require review before adoption. |
 | Credential activation | Coordinated server/XNU/Libc branches | Token readers, fork-time inheritance, exec, groups, taint and the legacy thread-identity interface remain gates. Activate as one tested cohort. |
+| Guest token coherence | `darlingserver:fix/guest-token-coherence` | Project guest token IDs from authoritative credentials and reserve kernel role for explicit startup; preserve the activation fixture and stale-token authorization regressions. |
 | Ownership and access contracts | `darling:experiment/guest-file-metadata` | Reproduce the guest ownership, private-file access, set-ID exec and native-host boundary independently of sudo. |
 | File object lifetime | `darling:feature/guest-file-identity` | CTest for descriptors, hard links, rename, unlink/name reuse, mutation failures and mode enforcement; independent of the backend choice. |
 | Ownership input errors | `darling-xnu:fix/ownership-input-validation` | Validate descriptors, paths and supported flags through existing stat/resolver code; ownership and access authority remain separate. |
@@ -62,7 +63,7 @@ explicit so checkout cannot resolve their fork-only commits against upstream.
 
 | Selected component | Exact revision |
 |---|---|
-| darlingserver | `f49bb60910dc7661624235d4ab63b33e69efdc7d` |
+| darlingserver | `8c56af43dcbd83b88e25368744043c5ca3af6016` |
 | XNU | `625ede4977af783d58729b985982a60b9d32d786` |
 | Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
 | libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
@@ -86,6 +87,7 @@ The cohort also includes these independently reviewable checkpoints:
 | Group coverage details | [ca130b45](https://github.com/burdettadam/darling/commit/ca130b4565846521d39913fead6b8a2b1f32b613) | Keep successful lane identities and initial counts visible in logs without changing any assertion. |
 | Fortified resolver fixture | [af37aec1](https://github.com/burdettadam/darling-xnu/commit/af37aec15dbb18f6c9fdf94e466011d5b7a62328) | Allocate and bound the fixture's realpath result; retain every resolver assertion and hardening. |
 | Complete failed CTest logs | [303fae62](https://github.com/burdettadam/darling/commit/303fae62a4e74e9642b6a6bf02c58f3fea6d8498) | Print full failing suite output so early assertions are not lost in a final tail. |
+| Guest token coherence | [8c56af43](https://github.com/burdettadam/darlingserver/commit/8c56af43dcbd83b88e25368744043c5ca3af6016) | Explicit trusted kernel construction, coherent guest initialization/internal updates, unchanged failing activation fixture and reviewed preparation-test migration. |
 
 The recursive gitlink receipt in each run records the exact composed server,
 XNU and remaining component commits. No dependency is selected by a moving
@@ -153,8 +155,20 @@ host CTests pass.
 
 ## Current evidence and newly identified dependencies
 
+The current candidate selects the separate guest token-coherence component at
+`8c56af43`. Its [review and focused evidence](https://github.com/burdettadam/darlingserver/blob/8c56af43dcbd83b88e25368744043c5ca3af6016/tests/credential-token-coherence.md)
+preserve the original four-assertion activation fixture byte-for-byte, record
+its three baseline failures and current host pass, and retain deliberate stale
+token/read-side-mutation controls. The actual construction functions pass 33
+checks, including the distinction between kernel attachment and zero-NSID guest
+creation, through CMake/CTest 3.13 with sanitizers and fortification. These host
+results require a new full matching integration run; guest behavior and sudo
+replacement are not yet qualified for this selected revision. XNU, Libc, libutil,
+all guest contracts and the public-runner workflow remain unchanged.
+
 The [credential cohort report](CREDENTIAL-COHORT-2026-12-01.md) records the
-completed `95b284c7` run and preserves the preceding credential/group runs.
+latest completed run before token coherence, `95b284c7`, and preserves the
+preceding credential/group runs.
 Full CLI build/install, all 8 unchanged-sudo recipe tests and all 4 ordinary IPC
 cases passed. Required host CTests passed 125/126; the enabled token-activation
 fixture retained three failed assertions, now visible in full CI output. The
@@ -173,8 +187,8 @@ storage checkpoints and separate component review evidence. It also links the
 documentation-only token-policy audit, which identifies conflicting historical
 preparation expectations and the trusted kernel/guest initialization boundary.
 No host pass, shim bootstrap or unreviewed saved-ID observation is replacement
-qualification. Main integration remains at the exact tested `95b284c7` source;
-the results documentation is published separately.
+qualification. That report remains evidence for the exact tested `95b284c7`
+source; it does not describe the selected token-coherence candidate's results.
 
 The [2026-12-01 matched runtime run](INTEGRATION-2026-12-01.md) completed the full
 CLI build/install and unchanged sudo build. The latest baseline passed all 105
