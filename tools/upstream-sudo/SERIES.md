@@ -165,7 +165,13 @@ required tests keep the replacement unqualified. CTest registration is required
 for reusable regression suites. Full guest tests remain necessary even when all
 host CTests pass.
 
-## Current evidence and newly identified dependencies
+## Historical component evidence and outstanding dependencies
+
+The following paragraphs preserve the component checkpoints leading to the
+`c5a461469684328fa5fb47a4b9c9c4e192cbf0ba` baseline. Test counts and pending-run
+statements belong to the checkpoint discussed in each paragraph. The current
+continuation and its recorded runs are summarized in
+[MILESTONES-2-6.md](MILESTONES-2-6.md).
 
 The current candidate adds the independently reviewed
 [basic file attribute component](https://github.com/burdettadam/darling-xnu/commit/e61ed455cde64a992715ccc09afd2657d1eb9211),

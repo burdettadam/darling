@@ -55,7 +55,7 @@ jobs:
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             bash tools/upstream-sudo/build-integration.sh
 
-      - name: Build the normal-path package and inspect delivery prerequisites
+      - name: Build the normal-path stage and inspect delivery prerequisites
         id: system
         if: always() && steps.build.outputs.sudo_ready == 'true'
         run: |

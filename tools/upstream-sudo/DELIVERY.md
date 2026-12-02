@@ -164,7 +164,7 @@ cmake -S tools/upstream-sudo/delivery-runtime -B "$work/delivery-fresh-ctest" \
   -DPAM_WRONG_PASSWORD_FILE="$wrong_guest_file"
 ```
 
-The root runner executes this suite serially in actual `fresh`, `existing` and
+The root runner must execute this suite serially in actual `fresh`, `existing` and
 `restarted` prefixes, with separate build/results directories and the existing
 bounded guest runner. Merely setting the scenario flag establishes no lifecycle
 result. The caller must preserve and compare its guest-created state and
