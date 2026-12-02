@@ -1,0 +1,133 @@
+# Credential fork and exec transition boundaries
+
+## Decision and acceptance interface
+
+**This milestone 2 requirement is not implemented or qualified.** The current
+three credential completion cases and host controls leave the two boundaries
+below untested. Their passing results must not fill this separate gate. This
+document specifies discriminating evidence; it supplies no protocol, producer,
+synthetic passing result, or new paired-setter saved-ID rule.
+
+| Field | Required interface |
+| --- | --- |
+| Gate | `Credential fork and exec transition boundaries` |
+| Milestone | 2 |
+| Status | `results/credential-transition-boundaries.status` |
+| JUnit | `privilege-contracts/results/credential-transition-boundaries.xml` |
+| Cases | `guest-credentials.fork-boundary-snapshot`, `guest-credentials.exec-transaction-boundary` |
+| Owning phase | `primitives` |
+
+The status may become `0` only after both cases actually execute and pass against
+the exact candidate and runtime. Their results must be produced before the
+primitives phase is sealed. Until a reviewed producer exists, evidence stays
+absent or explicitly `not-run`, and acceptance remains unqualified. An entry,
+ordering, observation, cleanup, or timeout failure cannot be converted to a
+successful or skipped case.
+
+## Contract and architecture
+
+The public [fork manual][fork-manual] specifies a child derived from the parent's
+process state, with the documented exceptions. Apple's [exec contract][exec-manual]
+specifies successful image replacement, retention of real IDs and supplementary
+groups, and recording the resulting effective IDs as saved IDs after set-ID
+processing. These public effects justify checking inheritance and successful
+exec results. They do not prescribe Darling's internal RPC or storage design.
+
+The [working architecture](../ARCHITECTURE.md) assigns logical credential
+authority to `Process`, ties fork capture to the actual native fork boundary,
+and commits a managed-image exec only at confirmed replacement main-thread
+check-in. Existing task UID/GID fields and Process group storage may remain in
+place. The requirements below check those chosen boundaries without selecting
+a new message protocol, reservation format, task layout, or daemon.
+
+## Fork case: distinguish the boundary from later registration
+
+`guest-credentials.fork-boundary-snapshot` must distinguish capture at the actual
+native fork from an incorrect later read of the mutable parent during child
+registration. The evidence must establish the ordering of the real native fork,
+the parent's later credential change, and child activation. Merely delaying the
+child's first explicit `getuid()` call is insufficient.
+
+A discriminating execution must control a parent transition and child
+activation. If the parent change completes after the actual fork but before the
+child consumes its activation state, the child's first guest-visible credential
+operation must still observe the state inherited at fork. If the implementation
+serializes the parent transition across that interval, the evidence must instead
+establish that bounded ordering and show that no later parent state can enter
+the inherited snapshot. The requirement does not prescribe a lock or require an
+otherwise valid implementation to permit a particular interleaving. Subsequent
+changes in either process must remain independent. Ordering must be demonstrated,
+not assumed from a sleep, scheduling luck, or the guest `fork()` wrapper's return.
+
+The snapshot must be coherent across the credential fields and supplementary
+groups governed by Process authority. For truly concurrent operations, a test
+must accept the permitted complete states at the established boundary; it must
+not treat separately called public getters as an atomic multi-field snapshot or
+assign a fixed order to an uncontrolled race. Setup must use documented exec and
+effective-only transitions and established group contracts. It must not assume
+the unresolved saved-ID effects of `setreuid()` or `setregid()`.
+
+## Exec case: distinguish preparation, failure and confirmed replacement
+
+`guest-credentials.exec-transaction-boundary` requires both paths below. A passing
+successful-exec path cannot replace the required failure path, or vice versa.
+
+| Path | Discriminating requirement |
+| --- | --- |
+| Successful managed-image replacement | Establish that preparation leaves the old committed credentials intact, then that the confirmed replacement main-thread check-in commits the candidate state before its first guest-visible operation. The resulting real IDs, effective/saved-ID effects and supplementary groups must satisfy the public exec contract. Completion of native exec or a checkout pipe alone must not stand in for confirmed managed-image check-in. |
+| Failure after pending managed-image preparation | Establish that pending replacement state was actually prepared, then force a rejected exec that returns to the original image. The committed credential state and its documented recovery permissions must remain unchanged, and the cancelled candidate must not be applied by a later unrelated operation. Failure before preparation or a non-managed checkout does not reach this requirement. |
+
+The selected source has distinct checkout and replacement paths. A missing file
+can fail before checkout. The completion fixture's new unrecognised binary takes
+a non-managed checkout in the selected [XNU exec implementation][exec-source].
+It is a useful returning-`ENOEXEC` test, but does not establish cancellation of
+pending managed-image state. A malformed image that successfully starts a loader
+and then exits also does not prove that exec returned to the original image.
+The producer must distinguish these paths from the required transaction.
+
+These checks concern guest state and must preserve the native host credential
+boundary. They cannot rely on Darling's sudo shim, a special application name,
+an accepted authentication bypass, or a synthetic state model as the runtime
+oracle. Any controlled ordering must exercise the selected real paths while
+respecting the public restrictions on child operations after a multithreaded
+fork. Choosing that test mechanism remains implementation work, not a decision
+made by this document.
+
+## Why the existing evidence cannot fill this gate
+
+The audit uses XNU `e61ed455cde64a992715ccc09afd2657d1eb9211` and darlingserver
+`27efd2912b7300b735f766d66019c5d5d1beea86`, the same pins as the
+[sixth candidate](../SIXTH-CANDIDATE-RESULTS.md).
+
+| Existing evidence | Established scope and missing discriminator |
+| --- | --- |
+| `guest-credentials.fork-activation` | Changes the parent after `fork()` returns. The selected [fork path][fork-source] waits for child check-in before that return, so the case cannot reject a snapshot deferred until registration. |
+| `guest-credentials.concurrent` | Observes completed effective-ID changes across existing threads. It does not cross actual fork or replacement activation. |
+| `guest-credentials.exec-transitions` | Checks returned errors, later state, saved-ID recovery, and successful ordinary/set-ID exec effects. It does not show pending managed-image preparation before a rejected exec or independently establish the commit point. |
+| `darlingserver_fork_snapshot` | The [host control][fork-snapshot-test] exercises the real capture/copy helper with stand-in task storage, locks and scheduling. It checks coherence of an explicit capture, not its invocation at the actual native fork boundary. |
+| `darlingserver_fork_reservation` and check-in controls | The [reservation control][fork-reservation-test] checks authority consumption and lifetime; [check-in dispatch][checkin-test] checks process classification and parent naming. Neither connects credential capture to the real XNU fork and child activation sequence. |
+| Complete 128-case host baseline | Retains those required component regressions, including native fork and credential helpers. Their aggregate count does not supply the missing guest-path ordering observations. |
+| Milestone 1 prefix lifecycle | Fresh/existing prefix, shutdown and no-survivor cases establish their own lifecycle conditions. They do not imply credential snapshot or exec transaction coverage. |
+
+The sixth candidate failed privileged entry before the existing completion
+transition bodies ran. Nothing in this review retroactively changes that result.
+A future milestone 1 implementation may supply useful lifecycle mechanisms, but
+this milestone 2 gate still needs its own explicit, source-bound evidence. The
+separate [saved-ID review](../credential-pairs/SAVED-ID-REVIEW.md) also remains
+unresolved and cannot be filled by these boundary tests.
+
+## Provenance
+
+This contract uses public API manuals, the supplied working architecture, and
+the selected Darling source and tests to identify coverage boundaries. It does
+not infer Darwin acceptance from Linux behavior or the implementation under
+test. No proprietary Apple implementation or restricted cryptographic source
+was used.
+
+[fork-manual]: https://github.com/burdettadam/darling-xnu/blob/e61ed455cde64a992715ccc09afd2657d1eb9211/bsd/man/man2/fork.2
+[exec-manual]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html
+[fork-source]: https://github.com/burdettadam/darling-xnu/blob/e61ed455cde64a992715ccc09afd2657d1eb9211/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/fork.c
+[exec-source]: https://github.com/burdettadam/darling-xnu/blob/e61ed455cde64a992715ccc09afd2657d1eb9211/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c
+[fork-snapshot-test]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/host/fork_snapshot_test.cpp
+[fork-reservation-test]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/host/fork_reservation_test.cpp
+[checkin-test]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/host/call_fork_checkin_test.cpp
