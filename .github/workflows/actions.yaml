@@ -101,6 +101,17 @@ jobs:
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             bash tools/upstream-sudo/run-active-policy-contracts.sh
 
+      - name: Qualify normal-path delivery after every prerequisite gate passes
+        id: delivery
+        if: always() && steps.build.outputs.sudo_ready == 'true'
+        run: |
+          # The runner records an explicit blocked result before starting any
+          # guest or changing files if even one earlier sealed gate is missing.
+          python3 tools/upstream-sudo/run-phase.py --phase delivery-runtime \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            python3 tools/upstream-sudo/run-delivery-runtime.py
+
       - name: Report qualification boundaries and retained diagnostics
         if: always()
         env:
@@ -110,6 +121,7 @@ jobs:
           SYSTEM_OUTCOME: ${{ steps.system.outcome }}
           DIRECT_OUTCOME: ${{ steps.direct.outcome }}
           ACTIVE_OUTCOME: ${{ steps.active.outcome }}
+          DELIVERY_OUTCOME: ${{ steps.delivery.outcome }}
         run: |
           set -euo pipefail
           {
@@ -123,6 +135,7 @@ jobs:
             printf '| Normal-path build and delivery inventory | %s |\n' "$SYSTEM_OUTCOME"
             printf '| Direct policy, real PAM, authenticated sudo and command suites | %s |\n' "$DIRECT_OUTCOME"
             printf '| Unsafe active policy after positive control | %s |\n' "$ACTIVE_OUTCOME"
+            printf '| Normal-path fresh/existing/restarted contracts and exact restoration | %s |\n' "$DELIVERY_OUTCOME"
             printf '\nBootstrap execution is diagnostic evidence. It does not qualify normal set-ID execution or authentication. '
             printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
             printf 'Nonzero guest results, incomplete execution, shutdown failures and host CTest failures remain failures.\n'

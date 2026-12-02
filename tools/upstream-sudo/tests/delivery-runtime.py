@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""Synthetic normal-path controls; no command here starts or qualifies a guest."""
+import contextlib
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest import mock
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+RECIPE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RECIPE))
+import acceptance
+
+
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    value = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(value)
+    return value
+
+
+runner = module('normal_runner_control', RECIPE / 'run-delivery-runtime.py')
+producer = runner.results
+support = module('normal_support_control', RECIPE / 'delivery-runtime/support.py')
+SOURCE, RUN = 'a' * 40, '46800000000:1'
+
+
+def write(work, name, value):
+    path = work / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, sort_keys=True) if isinstance(value, (dict, list)) else value)
+    return path
+
+
+def receipt(work):
+    value = {'format': 1, 'darling': {'commit': SOURCE, 'submodules': {
+        'src/external/' + name: 'b' * 40 for name in ('darlingserver', 'xnu', 'libc', 'libutil')}},
+        'sudo': {'commit': acceptance.SUDO_COMMIT}, 'runtime': {'files': {name: 'c' * 64 for name in (
+            'bin/darling', 'bin/darlingserver', 'libexec/darling/bin/sh', 'libexec/darling/usr/lib/dyld',
+            'libexec/darling/usr/lib/libpam.2.dylib', 'libexec/darling/usr/lib/system/libsystem_kernel.dylib',
+            'libexec/darling/usr/lib/system/libsystem_c.dylib')}}}
+    path = write(work, 'runtime-inputs.json', value)
+    checksum = acceptance.digest(path)
+    write(work, 'results/runtime-inputs.sha256', checksum + '\n')
+    return checksum
+
+
+class ResultsControls(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='normal-evidence-control-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        self.runtime_digest = receipt(self.work)
+        gates = [{'gate': row[0], 'status': 'passed', 'phase': acceptance.PHASE_FOR_STATUS[row[2][0]],
+                  'phase_seal_sha256': 'd' * 64} for row in acceptance.REQUIREMENTS
+                 if row[0] not in producer.LATER_GATES]
+        self.prior = {'source': SOURCE, 'run_id': RUN, 'receipt': {'sha256': self.runtime_digest},
+            'gates': gates, 'phases': {gate['phase']: {'status': 'passed', 'sha256': 'd' * 64} for gate in gates}}
+        write(self.work, 'delivery-runtime/results/prerequisites.json', self.prior)
+        files = {name[1:]: {'kind': 'file', 'mode': 0o4755 if name == '/usr/bin/sudo' else 0o755,
+                           'sha256': hashlib.sha256(name.encode()).hexdigest()} for name in producer.SYSTEM_IMAGES}
+        files['etc/sudo.conf'] = {'kind': 'file', 'mode': 0o644, 'sha256': 'e' * 64}
+        files['etc/pam.d/sudo'] = {'kind': 'file', 'mode': 0o644, 'sha256': 'f' * 64}
+        self.inventory = {'files': files, 'pam_services': {'/etc/pam.d/sudo': {'sha256': 'f' * 64}}}
+        inventory_path = write(self.work, 'logs/delivery-inventory.json', self.inventory)
+        self.inventory_digest = acceptance.digest(inventory_path)
+        signed = {'images': [{'path': name[1:], 'sha256': files[name[1:]]['sha256']} for name in producer.SYSTEM_IMAGES]}
+        write(self.work, 'sudo-system-build/signing-manifest.json', signed)
+        self.system = {'format': 1, 'kind': 'normal-path-system-state', 'source': SOURCE, 'run_id': RUN,
+            'plan_sha256': '1' * 64, 'inventory_sha256': self.inventory_digest,
+            'files': {'usr/bin/sudo': {'sha256': '2' * 64, 'mode': 0o755}}, 'no_effects': False}
+        for name, state in (('before', 'prepared'), ('installed', 'installed'), ('restored', 'restored')):
+            write(self.work, 'delivery-runtime/results/system-' + name + '.json', dict(self.system, state=state))
+        configuration = {'format': 1, 'kind': 'normal-path-existing-configuration', 'source': SOURCE,
+            'run_id': RUN, 'prefix': str(self.work / 'delivery-runtime/prefixes/existing/prefix'),
+            'file': {'sha256': '3' * 64, 'mode': 0o440}}
+        for name in ('before', 'upgraded', 'restored'):
+            write(self.work, 'delivery-runtime/results/existing-configuration-' + name + '.json', configuration)
+        manifests = {}
+        for prefix in ('fresh', 'existing'):
+            # Deliberately synthetic metadata, never an account installation.
+            manifests[prefix] = {'files': [{'path': 'private/etc/passwd', 'mode': '0644', 'guest_uid': 0, 'guest_gid': 0}]}
+            write(self.work, 'delivery-runtime/prefixes/' + prefix + '/account-stage/manifest.json', manifests[prefix])
+        self.events = []
+
+        def event(name, prefix=None, kind='host'):
+            paths = {}
+            for field in ('stdout', 'stderr'):
+                path = write(self.work, 'delivery-runtime/logs/' + name + '.' + field, '')
+                paths[field] = {'path': str(path.relative_to(self.work)), 'sha256': acceptance.digest(path)}
+            self.events.append(dict(sequence=len(self.events), name=name, kind=kind, status=0,
+                command_sha256='4' * 64, prefix=str(self.work / 'delivery-runtime/prefixes' / prefix / 'prefix') if prefix else None,
+                **paths))
+        event('initial-stopped')
+        event('existing-initialize-start', 'existing', 'start')
+        event('existing-state-before', 'existing')
+        event('existing-initialize-stop', 'existing', 'stop')
+        for name in ('existing-seed-configuration', 'system-prepare', 'system-before', 'system-apply',
+                     'system-installed', 'existing-configuration-upgraded'):
+            event(name)
+        event('fresh-initialize-start', 'fresh', 'start')
+        event('fresh-state-before', 'fresh')
+        event('fresh-initialize-stop', 'fresh', 'stop')
+        event('policy-prepare')
+        for prefix in ('fresh', 'existing'):
+            for name in ('account-prepare', 'account-install', 'auth-policy-prepare', 'policy-apply'):
+                event(prefix + '-' + name)
+        for scenario in acceptance.DELIVERY_SCENARIOS:
+            prefix = 'fresh' if scenario == 'fresh' else 'existing'
+            event(scenario + '-configure')
+            unused, expected = producer.metadata_expectations(manifests[prefix], self.inventory)
+            write(self.work, 'delivery-runtime/' + scenario + '/results/metadata-expected.txt', expected)
+            for profile, selected in (('base', acceptance.POLICY_CASES + acceptance.COMMAND_CASES + acceptance.PAM_CASES),
+                                      ('auth', acceptance.AUTHENTICATION_CASES)):
+                if profile == 'auth':
+                    event(scenario + '-auth-policy-apply')
+                for step in ('inputs-before', 'start', 'metadata', 'ctest', 'stop', 'stopped', 'inputs-after'):
+                    event(scenario + '-' + profile + '-' + step, prefix,
+                          step if step in ('start', 'stop') else 'host')
+                    if step == 'start' and profile == 'base' and scenario in ('existing', 'restarted'):
+                        event('existing-state-' + ('upgraded' if scenario == 'existing' else 'restarted'), 'existing')
+                    if step == 'start' and profile == 'auth' and scenario == 'fresh':
+                        event('fresh-state-after', 'fresh')
+                if profile == 'auth':
+                    event(scenario + '-auth-policy-restore')
+                suite = ET.Element('testsuite', tests=str(len(selected)))
+                for name in selected:
+                    ET.SubElement(suite, 'testcase', name=name)
+                path = self.work / 'delivery-runtime' / scenario / 'results' / ('base.xml' if profile == 'base' else 'authentication.xml')
+                ET.ElementTree(suite).write(path, encoding='unicode')
+                write(self.work, 'delivery-runtime/' + scenario + '/results/' + profile + '-metadata.txt', expected)
+                inputs = {'format': 1, 'kind': 'normal-path-runtime-inputs', 'source': SOURCE, 'run_id': RUN,
+                    'runtime_inputs_sha256': self.runtime_digest, 'inventory_sha256': self.inventory_digest,
+                    'system_plan_sha256': self.system['plan_sha256'],
+                    'account_stage_manifest_sha256': acceptance.digest(self.work / 'delivery-runtime/prefixes' / prefix / 'account-stage/manifest.json'),
+                    'signed_images': {'/' + item['path']: item['sha256'] for item in signed['images']},
+                    'sudo_configuration': {'sha256': files['etc/sudo.conf']['sha256']},
+                    'modules': {name: {'sha256': '5' * 64} for name in producer.HELPER_MODES},
+                    'services': self.inventory['pam_services'], 'policy_profile': 'base' if profile == 'base' else 'authentication'}
+                for position in ('before', 'after'):
+                    write(self.work, 'delivery-runtime/' + scenario + '/results/' + profile + '-inputs-' + position + '.json', inputs)
+        event('cleanup-stopped')
+        for name in ('fresh-policy-restore', 'existing-policy-restore', 'fresh-account-restore',
+                     'existing-account-restore', 'system-restore', 'system-restored'):
+            event(name)
+        event('rollback-start', 'existing', 'start')
+        event('existing-state-restored', 'existing')
+        event('rollback-stop', 'existing', 'stop')
+        event('existing-configuration-restored')
+        self.execution = {'format': 1, 'source': SOURCE, 'run_id': RUN, 'runtime_inputs_sha256': self.runtime_digest,
+            'host_uid': os.getuid(), 'host_gid': os.getgid(), 'runtime_failed': False,
+            'cleanup_success': True, 'events': self.events}
+        self.save_execution()
+        for name in ('existing-state-before', 'existing-state-upgraded', 'existing-state-restarted',
+                     'existing-state-restored', 'fresh-state-before', 'fresh-state-after'):
+            token = producer.state_token(SOURCE, RUN, name.split('-')[0])
+            write(self.work, 'delivery-runtime/results/' + name + '.txt',
+                  token + f'\n{os.getuid()}:{os.getgid()}:100600:{len(token) + 1}:12345\n')
+
+    def save_execution(self):
+        write(self.work, 'delivery-runtime/results/events.json', self.execution)
+
+    def produce(self):
+        return producer.produce(self.work, SOURCE, RUN)
+
+    def test_complete_synthetic_evidence_retains_all_seventy_two_guest_nodes(self):
+        report, junit = self.produce()
+        self.assertEqual(report['status'], 'passed', report['problems'])
+        self.assertEqual(report['restoration'], 'passed')
+        cases, problems = acceptance.junit_cases(junit)
+        self.assertEqual(problems, [])
+        self.assertEqual({case.get('name') for case in cases}, set(acceptance.DELIVERY_CASES))
+        self.assertEqual(len(cases), 79)
+
+    def test_missing_actual_authentication_case_cannot_be_replaced_by_summary(self):
+        path = self.work / 'delivery-runtime/fresh/results/authentication.xml'
+        tree = ET.parse(path)
+        tree.getroot().remove(tree.getroot()[0])
+        tree.getroot().set('tests', '4')
+        tree.write(path)
+        report, junit = self.produce()
+        self.assertEqual(report['status'], 'failed')
+        self.assertEqual(report['checks']['guest-delivery.authentication'], 'failed')
+        self.assertEqual(len(junit.findall('.//testcase')), 78)
+
+    def test_actual_case_failure_is_preserved_in_aggregate(self):
+        path = self.work / 'delivery-runtime/existing/results/base.xml'
+        tree = ET.parse(path)
+        ET.SubElement(tree.getroot()[0], 'failure', message='synthetic guest failure')
+        tree.write(path)
+        report, junit = self.produce()
+        self.assertEqual(report['status'], 'failed')
+        name = 'guest-delivery.existing.' + acceptance.POLICY_CASES[0]
+        case = next(case for case in junit.findall('.//testcase') if case.get('name') == name)
+        self.assertEqual(case.find('failure').get('message'), 'synthetic guest failure')
+
+    def test_historical_stop_failure_survives_later_cleanup_success(self):
+        next(event for event in self.events if event['name'] == 'existing-base-stop')['status'] = 1
+        self.save_execution()
+        report, unused = self.produce()
+        self.assertEqual(report['status'], 'failed')
+        self.assertIn('An earlier startup or shutdown failure remains latched', report['problems'])
+
+    def test_wrong_prefix_cannot_pass(self):
+        start = next(event for event in self.events if event['name'] == 'fresh-initialize-start')
+        start['prefix'] = str(self.work / 'delivery-runtime/prefixes/existing/prefix')
+        self.save_execution()
+        self.assertEqual(self.produce()[0]['status'], 'failed')
+
+    def test_same_passed_inputs_from_another_cohort_are_rejected(self):
+        for position in ('before', 'after'):
+            name = 'delivery-runtime/restarted/results/auth-inputs-' + position + '.json'
+            value = json.loads((self.work / name).read_text())
+            value['source'] = 'b' * 40
+            write(self.work, name, value)
+        self.assertEqual(self.produce()[0]['status'], 'failed')
+
+    def test_changed_original_restoration_is_not_a_pass(self):
+        name = 'delivery-runtime/results/system-restored.json'
+        value = json.loads((self.work / name).read_text())
+        value['files']['usr/bin/sudo']['mode'] = 0o4755
+        write(self.work, name, value)
+        self.assertEqual(self.produce()[0]['restoration'], 'failed')
+
+    def test_missing_prerequisite_is_rejected(self):
+        self.prior['gates'].pop()
+        write(self.work, 'delivery-runtime/results/prerequisites.json', self.prior)
+        with self.assertRaises(ValueError):
+            self.produce()
+
+    def test_changed_command_log_fails(self):
+        (self.work / self.events[0]['stdout']['path']).write_text('unsealed replacement')
+        with self.assertRaises(ValueError):
+            self.produce()
+
+    def test_guest_sudo_configuration_is_in_required_metadata(self):
+        paths, unused = producer.metadata_expectations({'files': []}, self.inventory)
+        self.assertIn('/etc/sudo.conf', paths)
+
+
+class RunnerControls(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='normal-runner-control-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        receipt(self.work)
+        environment = {name: 'synthetic-control' for name in runner.SUDO_ENVIRONMENT}
+        environment['GITHUB_OUTPUT'] = str(self.work / 'outputs')
+        self.calls, self.statuses = [], []
+
+        def execute(command, **options):
+            self.calls.append((command, options))
+            if 'restore-system' in command:
+                options['stdout'].write(b'{"status":"not-applied","no_effects":true}\n')
+            return SimpleNamespace(returncode=self.statuses.pop(0) if self.statuses else 0)
+
+        self.runner = runner.Runner(self.work, SOURCE, RUN, environment, execute)
+
+    def quiet(self):
+        return contextlib.redirect_stdout(io.StringIO())
+
+    def test_nonzero_shutdown_remains_latched_after_successful_cleanup(self):
+        self.runner.current_prefix = self.runner.prefixes['existing']
+        self.runner.started = True
+        self.statuses = [1, 0, 0]
+        with self.quiet():
+            self.assertFalse(self.runner.stop('failed', required=False))
+            self.runner.cleanup()
+        self.assertTrue(self.runner.execution['runtime_failed'])
+        self.assertTrue(self.runner.execution['cleanup_success'])
+        self.assertFalse((self.work / 'outputs').exists())
+
+    def test_surviving_runtime_prevents_all_restoration_mutations(self):
+        self.runner.current_prefix = self.runner.prefixes['existing']
+        self.runner.started = True
+        self.runner.system_attempted = True
+        self.statuses = [0, 1]
+        with self.quiet(), mock.patch.object(self.runner, 'support') as support_call:
+            self.runner.cleanup()
+        support_call.assert_not_called()
+        self.assertFalse(self.runner.execution['cleanup_success'])
+
+    def test_preparation_without_effects_can_finish_cleanup(self):
+        self.runner.system_attempted = True
+        with self.quiet():
+            self.runner.cleanup()
+        self.assertTrue(self.runner.execution['cleanup_success'])
+        self.assertFalse(any('system-state' in command for command, unused in self.calls))
+
+    def test_policy_restore_retry_keeps_both_results(self):
+        prefix = self.runner.prefixes['fresh']
+        journal = prefix.parent / 'policy-transaction'
+        self.runner.policy_attempted.append(('fresh', prefix, journal))
+        self.statuses = [1, 0, 0]
+        with self.quiet():
+            self.assertEqual(self.runner.restore_policy('fresh', prefix, journal, required=False), 1)
+            self.runner.cleanup()
+        statuses = {item['name']: item['status'] for item in self.runner.execution['events']}
+        self.assertEqual(statuses['fresh-policy-restore'], 1)
+        self.assertEqual(statuses['fresh-cleanup-policy-restore'], 0)
+        self.assertIn('fresh-policy-restore', self.runner.failures)
+
+    def test_start_is_serial_bounded_and_noninteractive(self):
+        self.runner.stopped = True
+        with self.quiet():
+            self.runner.start('first', self.runner.prefixes['fresh'])
+            with self.assertRaises(RuntimeError):
+                self.runner.start('second', self.runner.prefixes['existing'])
+        self.assertEqual(len(self.calls), 1)
+        command, options = self.calls[0]
+        self.assertEqual(command[0], str(RECIPE / 'contracts/run-contract.sh'))
+        self.assertEqual(options['stdin'], subprocess.DEVNULL)
+        self.assertEqual(options['timeout'], 75)
+        self.assertEqual(options['env']['DPREFIX'], str(self.runner.prefixes['fresh']))
+
+    def test_cli_refuses_local_guest_execution(self):
+        environment = dict(os.environ)
+        environment.pop('GITHUB_ACTIONS', None)
+        result = subprocess.run([sys.executable, str(RECIPE / 'run-delivery-runtime.py')],
+            env=environment, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('public disposable hosted runner', result.stderr)
+
+    def test_missing_prerequisites_record_blocked_without_guest_or_cleanup_calls(self):
+        work = self.work / 'blocked'
+        work.mkdir()
+        checksum = receipt(work)
+        environment = {name: 'synthetic-control' for name in runner.SUDO_ENVIRONMENT}
+        environment.update(GITHUB_ACTIONS='true', RUNNER_ENVIRONMENT='github-hosted',
+            GITHUB_REPOSITORY='burdettadam/darling', RUNNER_TEMP=str(self.work),
+            DARLING_ROOT='/usr/libexec/darling', DARLING_PREFIX='/usr', DARLING_SRC=str(RECIPE.parents[1]),
+            SUDO_DARLING_EXPERIMENT=str(work), GITHUB_SHA=SOURCE, GITHUB_RUN_ID=RUN.split(':')[0],
+            GITHUB_RUN_ATTEMPT='1', GITHUB_OUTPUT=str(work / 'outputs'))
+        prior = {'receipt': {'status': 'passed', 'sha256': checksum},
+                 'gates': [{'gate': 'Real PAM and account/session', 'status': 'failed'}]}
+        with mock.patch.dict(os.environ, environment, clear=True), mock.patch.object(sys, 'argv', ['runner']), \
+                mock.patch.object(runner.acceptance, 'collect', return_value=prior), \
+                mock.patch.object(runner.Runner, 'execute') as execute, \
+                mock.patch.object(runner.Runner, 'cleanup') as cleanup, self.quiet():
+            self.assertEqual(runner.main(), 1)
+        execute.assert_not_called()
+        cleanup.assert_not_called()
+        self.assertEqual((work / 'results/delivery-runtime.status').read_text().strip(), 'blocked')
+        self.assertFalse((work / 'delivery-runtime/results/ctest.xml').exists())
+        self.assertFalse((work / 'delivery-runtime/prefixes').exists())
+
+
+class InputControls(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='normal-input-control-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        self.prefix = self.work / 'prefix'
+        self.runtime = self.work / 'runtime'
+        (self.prefix / 'private/etc').mkdir(parents=True)
+        (self.runtime / 'private/etc').mkdir(parents=True)
+        (self.runtime / 'etc').symlink_to('private/etc')
+        config = self.runtime / 'private/etc/sudo.conf'
+        config.write_text('# reviewed default plugin configuration\n')
+        config.chmod(0o644)
+        self.inspection = {'files': {'etc/sudo.conf': support.delivery.entry(config)}}
+
+    def test_prefix_sudo_conf_cannot_select_an_alternate_plugin_or_options(self):
+        override = self.prefix / 'private/etc/sudo.conf'
+        override.write_text('Plugin sudoers_policy /opt/sudo-upstream/libexec/sudo/sudoers.so sudoers_file=/etc/sudoers\n')
+        override.chmod(0o644)
+        with mock.patch.object(support.engine, 'prerequisite_report', return_value={'receipt': {'sha256': 'a' * 64}}), \
+                mock.patch.object(support.engine, 'verified_system_inventory', return_value=(self.inspection, 'b' * 64)), \
+                mock.patch.object(support, 'system_state', return_value={'inventory_sha256': 'b' * 64, 'plan_sha256': 'c' * 64}), \
+                mock.patch.object(support, 'account_state', return_value='d' * 64), \
+                mock.patch.object(support, 'journal_plan', return_value=({'profile': 'base'}, {}, 'e' * 64)), \
+                mock.patch.object(support, 'check_file_state'), mock.patch.object(support, 'RUNTIME', self.runtime):
+            with self.assertRaisesRegex(ValueError, 'Guest-visible sudo.conf'):
+                support.snapshot(self.work, self.prefix, self.work / 'policy-journal', SOURCE, RUN)
+
+    def test_original_object_metadata_is_required_for_restoration_receipt(self):
+        stage, journal = self.work / 'stage', self.work / 'journal'
+        stage.mkdir()
+        journal.mkdir()
+        (stage / 'program').write_text('new')
+        original = self.prefix / 'program'
+        original.write_text('old')
+        plan = support.engine.make_plan(stage, self.prefix, owner=(os.getuid(), os.getgid()), required_files=('program',))
+        before = support.check_file_state(plan, {'status': 'prepared'}, self.prefix, 'prepared')
+        support.engine.apply_plan(plan, journal)
+        support.engine.restore_plan(plan, journal)
+        self.assertEqual(support.check_file_state(plan, {'status': 'restored'}, self.prefix, 'restored'), before)
+        original.chmod(0o640)
+        with self.assertRaises(ValueError):
+            support.check_file_state(plan, {'status': 'restored'}, self.prefix, 'restored')
+
+
+if __name__ == '__main__':
+    # The registered control accepts CMake/CTest paths for the adjacent recipe
+    # convention; all operations here remain synthetic host controls.
+    unittest.main(argv=[sys.argv[0]])

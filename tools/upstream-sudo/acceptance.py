@@ -12,9 +12,11 @@ signals, incomplete phases, missing outputs and changed receipts cannot pass.
 import argparse
 from collections import Counter
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
+import stat
 import sys
 import xml.etree.ElementTree as ET
 
@@ -163,14 +165,19 @@ upstream_sudo_acceptance_ledger
 upstream_sudo_policy_runner
 upstream_sudo_delivery
 upstream_sudo_delivery_transaction
+upstream_sudo_delivery_runtime
 upstream_sudo_pam_runner
 upstream_sudo_pam_accounts
 upstream_sudo_pam_install
 upstream_sudo_pam_inputs
+upstream_sudo_production_pam
+upstream_sudo_package_producer
+upstream_sudo_saved_id_review
 upstream_sudo_authenticated_policy
 upstream_sudo_authentication
 upstream_sudo_command_runner
 upstream_sudo_credential_completion
+upstream_sudo_ownership_persistence
 upstream_sudo_direct_runner
 upstream_sudo_syntax_darling-clang
 upstream_sudo_syntax_configure-sudo.sh
@@ -179,6 +186,22 @@ upstream_sudo_syntax_prepare-libressl-prefix.sh
 upstream_sudo_inputs
 upstream_sudo_build
 """.split())
+
+POLICY_CASES = tuple("guest-sudo-policy." + case for case in (
+    "direct-root", "valid-policy", "invalid-policy", "wrong-owner", "wrong-mode",
+    "deny-command", "deny-argument", "deny-runas-user", "deny-runas-group", "list-allowed", "list-denied"))
+COMMAND_CASES = tuple("guest-sudo-command." + case for case in (
+    "argv", "environment", "pipe", "pty", "exit", "signal", "signal-pty"))
+AUTHENTICATION_CASES = tuple("guest-sudo-auth." + case for case in (
+    "correct-password", "wrong-password", "unknown-account", "locked-account", "session-close"))
+PAM_CASES = ("guest-pam.password-lifecycle",)
+DELIVERY_SCENARIOS = ("fresh", "existing", "restarted")
+DELIVERY_CONTRACT_CASES = POLICY_CASES + COMMAND_CASES + PAM_CASES + AUTHENTICATION_CASES
+DELIVERY_SUMMARY_CASES = tuple("guest-delivery." + name for name in (
+    "fresh", "upgrade", "persistence", "rollback", "policy", "authentication", "commands"))
+DELIVERY_CASES = DELIVERY_SUMMARY_CASES + tuple(
+    "guest-delivery." + scenario + "." + name
+    for scenario in DELIVERY_SCENARIOS for name in DELIVERY_CONTRACT_CASES)
 
 # Each tuple is (label, milestone, status files, JUnit file, required cases,
 # minimum count). The remaining interfaces describe evidence that is still
@@ -241,11 +264,8 @@ REQUIREMENTS = (
         "system-layout/results/ctest.xml", SUDO_RECIPE_CASES, len(SUDO_RECIPE_CASES)),
     ("Package inventory and file rehearsal", 5, ("delivery-inventory", "delivery-files"),
         "system-layout/results/ctest.xml", SUDO_RECIPE_CASES, len(SUDO_RECIPE_CASES)),
-    ("Normal-path fresh/upgrade/persistence/rollback", 5, ("delivery-runtime",),
-        "delivery-runtime/results/ctest.xml",
-        ("guest-delivery.fresh", "guest-delivery.upgrade", "guest-delivery.persistence",
-         "guest-delivery.rollback", "guest-delivery.policy", "guest-delivery.authentication",
-         "guest-delivery.commands"), 7),
+    ("Normal-path fresh/upgrade/persistence/rollback", 5, ("delivery-runtime", "delivery-restoration"),
+        "delivery-runtime/results/ctest.xml", DELIVERY_CASES, len(DELIVERY_CASES)),
     ("Package-manager install, upgrade and removal", 5, ("package-lifecycle",),
         "delivery-runtime/results/package-lifecycle.xml",
         ("guest-packages.install", "guest-packages.upgrade", "guest-packages.remove", "guest-packages.rollback"), 4),
@@ -265,8 +285,9 @@ PHASE_FOR_STATUS = {
     "command-contracts": "direct", "pam-contracts": "direct", "sudo-authentication": "direct",
     "pam-inputs": "direct", "pam-guest-metadata": "direct",
     "direct-active-policy": "active-policy", "system-layout": "system",
-    "delivery-inventory": "system", "delivery-files": "system", "delivery-runtime": "system",
-    "package-lifecycle": "system",
+    "delivery-inventory": "system", "delivery-files": "system",
+    "delivery-runtime": "delivery-runtime", "delivery-restoration": "delivery-runtime",
+    "package-lifecycle": "packages",
 }
 PHASE_EXTRA_OUTPUTS = {
     "build": ("runtime-inputs.json", "results/runtime-inputs.sha256",
@@ -274,8 +295,19 @@ PHASE_EXTRA_OUTPUTS = {
         "sudo-build/config.h", "sudo-build/signing-manifest.json"),
     "system": ("logs/delivery-inventory.json", "logs/delivery-files.json",
         "sudo-system-build/build-configuration.json", "sudo-system-build/input-manifest.json",
-        "sudo-system-build/config.h", "sudo-system-build/signing-manifest.json"),
-    "primitives": (),
+        "sudo-system-build/config.h", "sudo-system-build/signing-manifest.json",
+        "sudo-system-build/pam-policy.json"),
+    "primitives": ("privilege-contracts/results/probes.sha256",
+        "privilege-contracts/results/credential-saved-id-review.json",
+        "results/credential-saved-id-review.status",
+        "privilege-contracts/results/ownership-lower-before.json",
+        "privilege-contracts/results/ownership-mode-selection.json",
+        "privilege-contracts/results/ownership-backing-prepared.json",
+        "privilege-contracts/results/ownership-backing-verified.json") + tuple(
+            "results/ownership-" + name + ".status" for name in (
+                "build", "stop-initialized", "mode-selection", "mode-startup",
+                "prepare-persistence", "prepare-copy-up", "stop-prepared", "backing-prepared",
+                "restart", "configure", "ctest", "stop-verified", "backing-verified")),
     "direct": ("direct-contracts/account-stage/manifest.json",
         "direct-contracts/auth-policy/manifest.json",
         "results/direct-startup-initialize.status", "results/direct-startup-unmodified.status",
@@ -287,6 +319,26 @@ PHASE_EXTRA_OUTPUTS = {
         "direct-contracts/logs/pam-metadata.log",
         "direct-contracts/logs/pam-metadata-stderr.log"),
     "active-policy": (),
+    "delivery-runtime": ("delivery-runtime/results/prerequisites.json",
+        "delivery-runtime/policy-fixtures/manifest.json",
+        "delivery-runtime/results/events.json", "delivery-runtime/results/report.json",
+        "delivery-runtime/results/system-before.json", "delivery-runtime/results/system-installed.json",
+        "delivery-runtime/results/system-restored.json",
+        "delivery-runtime/results/existing-configuration-before.json",
+        "delivery-runtime/results/existing-configuration-upgraded.json",
+        "delivery-runtime/results/existing-configuration-restored.json") + tuple(
+            "delivery-runtime/results/" + name + ".txt" for name in (
+                "existing-state-before", "existing-state-upgraded", "existing-state-restarted",
+                "existing-state-restored", "fresh-state-before", "fresh-state-after")) + tuple(
+            "delivery-runtime/prefixes/" + prefix + "/" + name
+            for prefix in ("fresh", "existing")
+            for name in ("account-stage/manifest.json", "auth-policy/manifest.json")) + tuple(
+            "delivery-runtime/" + scenario + "/results/" + name
+            for scenario in DELIVERY_SCENARIOS
+            for name in ("base.xml", "authentication.xml", "base-inputs-before.json", "base-inputs-after.json",
+                         "auth-inputs-before.json", "auth-inputs-after.json", "metadata-expected.txt",
+                         "base-metadata.txt", "auth-metadata.txt")),
+    "packages": (),
 }
 
 
@@ -518,6 +570,77 @@ def pam_input_evidence(work, source_sha, runtime_digest):
     return checksums
 
 
+def ownership_evidence(work):
+    """Require the actual stopped backing and mode-selection observations."""
+    checksums = {}
+
+    def read(name, json_value=True):
+        checksum = output_digest(work, name)
+        if checksum is None:
+            raise ValueError('Ownership evidence is absent: ' + name)
+        checksums[name] = checksum
+        content = (work / name).read_text()
+        return json.loads(content) if json_value else content.strip()
+
+    names = ('build', 'stop-initialized', 'mode-selection', 'mode-startup', 'prepare-persistence',
+        'prepare-copy-up', 'stop-prepared', 'backing-prepared', 'restart', 'configure', 'ctest',
+        'stop-verified', 'backing-verified')
+    for name in names:
+        if read('results/ownership-' + name + '.status', False) != '0':
+            raise ValueError('Ownership execution stage did not pass: ' + name)
+    read('privilege-contracts/results/probes.sha256', False)
+    root = 'privilege-contracts/results/'
+    before = read(root + 'ownership-lower-before.json')
+    selected = read(root + 'ownership-mode-selection.json')
+    prepared = read(root + 'ownership-backing-prepared.json')
+    verified = read(root + 'ownership-backing-verified.json')
+    guest = '/opt/darling-ownership-contracts/lower'
+    lower = before.get('lower', {})
+    if (before.get('format') != 1 or before.get('runtime') != '/usr/libexec/darling' or
+            before.get('guest') != guest or before.get('guest_ownership_qualified') is not False or
+            (lower.get('st_uid'), lower.get('st_gid'), lower.get('st_mode'), lower.get('sha256')) !=
+            (0, 0, stat.S_IFREG | 0o666, hashlib.sha256(b'Darling copy-up lower payload.\n').hexdigest())):
+        raise ValueError('Ownership lower-object receipt does not describe the required native fixture')
+    mode = selected.get('selected_mode')
+    wanted_selection = {'format': 1, 'guest': guest, 'prefix': str(work / 'privilege-contracts/prefix'),
+        'selected_mode': mode, 'upper_absent_before_preparation': True,
+        'lower_snapshot_sha256': hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
+        'guest_ownership_qualified': False}
+    if selected != wanted_selection or mode not in ('overlayfs', 'fuse-overlayfs'):
+        raise ValueError('Ownership evidence lacks the exact initial overlay selection and upper absence')
+    wanted_after = {'format': 1, 'filesystem_mode': mode, 'guest': guest,
+        'selection_sha256': hashlib.sha256(json.dumps(selected, sort_keys=True).encode()).hexdigest(),
+        'lower_unchanged': True, 'distinct_upper_present': True,
+        'upper_sha256': hashlib.sha256(b'Darling copy-up modified payload.\n').hexdigest(),
+        'guest_ownership_qualified': False}
+    if prepared != verified or prepared != wanted_after:
+        raise ValueError('Ownership backing observations differ, omit copy-up or identify another mode selection')
+    return checksums
+
+
+def delivery_runtime_evidence(work, source_sha, run_id, phases):
+    """Recompute the result from its real cases, command logs and receipts."""
+    checksums = {}
+    for relative in expected_outputs('delivery-runtime'):
+        checksum = output_digest(work, relative)
+        if checksum is None:
+            raise ValueError('Normal-path qualification omits required evidence: ' + relative)
+        checksums[relative] = checksum
+    path = Path(__file__).with_name('delivery-runtime') / 'results.py'
+    spec = importlib.util.spec_from_file_location('normal_path_ledger_results', path)
+    producer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(producer)
+    expected, unused_junit = producer.produce(work, source_sha, run_id)
+    recorded = json.loads((work / 'delivery-runtime/results/report.json').read_text())
+    if recorded != expected or expected.get('status') != 'passed' or expected.get('restoration') != 'passed':
+        raise ValueError('Normal-path result does not match its actual guest/lifecycle/restoration evidence')
+    for phase, checksum in expected['required_phase_seals'].items():
+        if phases.get(phase, {}).get('status') != 'passed' or phases[phase].get('sha256') != checksum:
+            raise ValueError('Normal-path prerequisites use a different phase invocation: ' + phase)
+    checksums.update(expected['evidence'])
+    return checksums
+
+
 def collect(work, source_sha, run_id):
     receipt = source_receipt(work, source_sha)
     phases = {phase: inspect_phase(work, phase, source_sha, run_id, receipt.get("sha256"))
@@ -542,6 +665,12 @@ def collect(work, source_sha, run_id):
             except (OSError, ValueError, KeyError, TypeError) as error:
                 gate["status"] = "failed"
                 gate["problems"].append(str(error))
+        if requirement[0] == 'Persistent ownership and copy-up' and gate['status'] == 'passed':
+            try:
+                gate['evidence'].update(ownership_evidence(work))
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                gate['status'] = 'failed'
+                gate['problems'].append(str(error))
         gates.append(gate)
     # A rejection is meaningful only after the same candidate's direct positive
     # profile has worked. Do not rely on workflow ordering to enforce this when
@@ -555,6 +684,17 @@ def collect(work, source_sha, run_id):
         active["problems"].append("Required same-cohort direct positive policy gate is " + positive["status"])
     else:
         active["positive_phase_seal_sha256"] = positive["phase_seal_sha256"]
+    normal = by_name['Normal-path fresh/upgrade/persistence/rollback']
+    prior = [gate for gate in gates if gate['gate'] not in (
+        'Normal-path fresh/upgrade/persistence/rollback', 'Package-manager install, upgrade and removal')]
+    if normal['status'] == 'passed':
+        try:
+            if any(gate['status'] != 'passed' for gate in prior):
+                raise ValueError('Required same-cohort prerequisites did not all pass before normal-path acceptance')
+            normal['evidence'].update(delivery_runtime_evidence(work, source_sha, run_id, phases))
+        except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as error:
+            normal['status'] = 'failed'
+            normal['problems'].append(str(error))
     complete = receipt["status"] == "passed" and all(g["status"] == "passed" for g in gates)
     return {"format": 1, "source": source_sha, "run_id": run_id, "sudo_source": SUDO_COMMIT,
             "receipt": receipt, "phases": phases, "gates": gates,

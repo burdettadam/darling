@@ -168,45 +168,41 @@ instead of recursively deleted. Access/change timestamps affected by inspection
 or rename are not claimed to be unchanged. The JSON journal distinguishes
 prepared, applying, installed and restored states and records retained state.
 
-## Reusing runtime contracts at normal paths
+## Dedicated normal-path runtime phase
 
-The `delivery-runtime` CMake project reuses the same eleven policy, seven command
-and one PAM lifecycle tests. It fixes sudo to `/usr/bin/sudo`, visudo to
-`/usr/sbin/visudo`, and active policy to `/etc/sudoers`; isolated-path overrides
-are rejected. Full account-matrix and real session-accounting PAM flags are
-required (`PAM_FIXTURE_ACCOUNTS=ON`, `PAM_UTMPX_SESSION=ON`) when composing the
-corresponding PAM fixture component. The existing signed fixtures, reviewed PAM service and disposable
-guest account/password files must already be provisioned by their owning
-runner. No fake authentication service or host credentials are introduced.
+The workflow invokes `run-delivery-runtime.py` through the separate
+`delivery-runtime` phase. It checks every earlier sealed gate before starting a
+guest or changing an installation. Missing credential, ownership, saved-ID,
+policy, real PAM, command or milestone 1 lifecycle results produce explicit
+`blocked` statuses and no guest JUnit. The system phase now seals only its build
+and inventory evidence. Future package-manager evidence has its own reserved
+`packages` phase, so later execution cannot change either completed seal.
 
-```sh
-cmake -S tools/upstream-sudo/delivery-runtime -B "$work/delivery-fresh-ctest" \
-  -DDELIVERY_SCENARIO=fresh \
-  -DGUEST_RUNNER="$recipe/contracts/run-contract.sh;$DARLING_LAUNCHER" \
-  -DGUEST_REAL_UID="$guest_uid" -DGUEST_REAL_GID="$guest_gid" \
-  -DCOMMAND_CONTRACT_GUEST_BINARY=/opt/darling-command-contracts/command-contract \
-  -DCOMMAND_PROBE_GUEST_BINARY=/opt/darling-command-contracts/command-probe \
-  -DPAM_GUEST_BINARY=/opt/darling-pam-contracts/pam-contract \
-  -DPAM_SERVICE="$reviewed_pam_service" \
-  -DPAM_FIXTURE_USER="$disposable_guest_user" \
-  -DPAM_CORRECT_PASSWORD_FILE="$correct_guest_file" \
-  -DPAM_WRONG_PASSWORD_FILE="$wrong_guest_file"
-```
+The CMake composer requires `/usr/bin/sudo`, `/usr/sbin/visudo`, `/etc/sudoers`
+and production PAM service `sudo`. It registers eleven policy, seven command,
+one complete raw-PAM lifecycle and all five actual-sudo authentication cases.
+The runner executes these 24 cases in fresh, existing and restarted scenarios,
+with the policy/command profile and password-required profile separated by
+verified shutdown. It preserves the 72 original case nodes, qualifies their
+names by scenario, and adds seven lifecycle/coverage assertions derived from
+actual command logs, state comparisons and restoration receipts.
 
-The root runner must execute this suite serially in actual `fresh`, `existing` and
-`restarted` prefixes, with separate build/results directories and the existing
-bounded guest runner. Merely setting the scenario flag establishes no lifecycle
-result. The caller must preserve and compare its guest-created state and
-metadata across shutdown/restart, retain both guest and launcher statuses, stop
-and check for survivors before restoration, then verify the restored original
-installation. The PAM test calls real PAM independently; authenticated sudo
-command execution and locked/unknown accounts remain separate required tests.
+The normal-path input checker independently binds the exact installed system
+sudo, visudo and policy plugin, production PAM profiles and their full dependency
+closure, and earlier-qualified fixture images through the merged guest
+namespace. Guest-visible `/etc/sudo.conf` must match the exact reviewed staged
+default configuration, preventing a prefix overlay from selecting an unused
+alternate plugin. Required guest owner/mode checks remain independent of native
+storage metadata. Account preparation omits the disposable `sudo` PAM alias.
 
-Actual runtime execution needs a dedicated phase in the root acceptance
-orchestrator. The current `system` phase seals its absent future
-`delivery-runtime` outputs; adding those files later without a new phase would
-correctly invalidate that seal. This patch does not change the phase map, run
-the transaction, or manufacture lifecycle/rollback JUnit results.
+The runner creates a pre-upgrade prefix and guest state before applying the
+system transaction, creates a fresh prefix afterwards, and reuses the existing
+prefix for restart acceptance. Cleanup stops the runtime, restores policies and
+accounts, restores the exact original system objects, then starts the restored
+prefix to check its retained state. Historical startup/shutdown failures remain
+failures even when cleanup later succeeds. See
+[the normal-path phase contract](delivery-runtime/README.md) for its execution
+interface, receipt boundaries and explicit limitations.
 
 ## Native package-manager integration seam
 
@@ -249,11 +245,16 @@ omissions, guest absolute symlinks, mode checks, thin/universal image bounds,
 complete-file hash binding, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
 
-The registered `upstream_sudo_delivery_transaction` runs 22 additional host and
+The registered `upstream_sudo_delivery_transaction` runs 23 additional host and
 CTest-discovery controls, including original inode/hardlink/xattr restoration,
-interrupted installation, preservation after edits, and all 19 reused normal-path
+interrupted installation, preservation after edits, and all 24 reused normal-path
 cases for each scenario. Inventory controls reject coherently rewritten signed
 images/configuration, changed unsigned policy, alternate inputs, changed sealed
 inventory and runtime-dependency drift after preparation; restoration remains
 available after those failures. These controls never execute the synthetic
 guest runner and do not supply runtime or package-manager acceptance evidence.
+
+`upstream_sudo_delivery_runtime` adds 19 synthetic host controls for the real
+result producer, command ordering, shutdown failure latching, restore retries,
+blocked prerequisites, configuration overlays and original-object receipts.
+These controls execute neither a fake guest success path nor an actual guest.

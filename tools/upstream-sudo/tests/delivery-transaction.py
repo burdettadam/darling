@@ -230,22 +230,27 @@ class Transaction(unittest.TestCase):
             '-DCOMMAND_CONTRACT_GUEST_BINARY=/opt/fixture/driver',
             '-DCOMMAND_PROBE_GUEST_BINARY=/opt/fixture/probe',
             '-DPAM_GUEST_BINARY=/opt/fixture/pam', '-DPAM_FIXTURE_USER=darling-sudo-test-fixture',
-            '-DPAM_SERVICE=darling-sudo-test',
+            '-DPAM_SERVICE=sudo',
+            '-DSUDO_AUTH_GUEST_BINARY=/opt/fixture/sudo-auth',
+            '-DSUDO_AUTH_PROBE_GUEST_BINARY=/opt/fixture/session-probe',
+            '-DPAM_FIXTURE_UID=60010', '-DPAM_FIXTURE_GID=60020', '-DPAM_UNKNOWN_UID=60013',
             '-DPAM_CORRECT_PASSWORD_FILE=/opt/fixture/correct',
             '-DPAM_WRONG_PASSWORD_FILE=/opt/fixture/wrong', *extra], text=True, capture_output=True)
         return result, build
 
     @unittest.skipUnless(CMAKE and CTEST, 'CMake/CTest paths supplied by registered recipe test')
-    def test_normal_path_project_reuses_all_nineteen_cases_in_each_scenario(self):
+    def test_normal_path_project_reuses_all_twenty_four_cases_in_each_scenario(self):
         for scenario in ('fresh', 'existing', 'restarted'):
             result, build = self.configure(scenario)
             self.assertEqual(result.returncode, 0, result.stderr)
             discovery = subprocess.run([CTEST, '-N'], cwd=build, text=True, capture_output=True)
             self.assertEqual(discovery.returncode, 0, discovery.stderr)
-            self.assertIn('Total Tests: 19', discovery.stdout)
+            self.assertIn('Total Tests: 24', discovery.stdout)
             self.assertIn('guest-sudo-policy.direct-root', discovery.stdout)
             self.assertIn('guest-sudo-command.signal-pty', discovery.stdout)
             self.assertIn('guest-pam.password-lifecycle', discovery.stdout)
+            for name in ('correct-password', 'wrong-password', 'unknown-account', 'locked-account', 'session-close'):
+                self.assertIn('guest-sudo-auth.' + name, discovery.stdout)
             files = '\n'.join(path.read_text() for path in build.rglob('CTestTestfile.cmake'))
             self.assertIn('/usr/bin/sudo', files)
             self.assertIn('/usr/sbin/visudo', files)
@@ -257,6 +262,12 @@ class Transaction(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         result, unused = self.configure(scenario='unknown')
         self.assertNotEqual(result.returncode, 0)
+
+    @unittest.skipUnless(CMAKE and CTEST, 'CMake/CTest paths supplied by registered recipe test')
+    def test_delivery_project_requires_the_production_pam_service(self):
+        result, unused = self.configure(extra=('-DPAM_SERVICE=darling-sudo-test',))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('PAM_SERVICE must be sudo', result.stderr)
 
 
 class SystemInventoryBinding(unittest.TestCase):

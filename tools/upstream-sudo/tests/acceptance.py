@@ -154,8 +154,10 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 21)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 26)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
+        for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer', 'saved_id_review'):
+            self.assertIn('upstream_sudo_' + name, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
         labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
         for label in labels:
@@ -553,6 +555,127 @@ class LiveRuntimeControls(unittest.TestCase):
             seal = json.loads((self.work / ledger.phase_record_path('build')).read_text())
             self.assertIsNone(seal['verified_runtime_before'])
             self.assertEqual(seal['verified_runtime_after'], ledger.digest(self.receipt))
+
+
+class AdditionalEvidenceControls(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='sudo-extra-evidence-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        (self.work / 'results').mkdir()
+
+    def write(self, name, value):
+        path = self.work / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value, sort_keys=True) if isinstance(value, dict) else value)
+        return path
+
+    def ownership(self):
+        stages = ('build', 'stop-initialized', 'mode-selection', 'mode-startup', 'prepare-persistence',
+            'prepare-copy-up', 'stop-prepared', 'backing-prepared', 'restart', 'configure', 'ctest',
+            'stop-verified', 'backing-verified')
+        for name in stages:
+            self.write('results/ownership-' + name + '.status', '0\n')
+        self.write('privilege-contracts/results/probes.sha256', 'synthetic probe digest\n')
+        guest = '/opt/darling-ownership-contracts/lower'
+        before = {'format': 1, 'runtime': '/usr/libexec/darling', 'guest': guest,
+            'guest_ownership_qualified': False, 'lower': {'st_uid': 0, 'st_gid': 0, 'st_mode': 0o100666,
+                'st_dev': 1, 'st_ino': 2, 'st_size': 29, 'st_nlink': 1, 'st_mtime_ns': 3,
+                'sha256': hashlib.sha256(b'Darling copy-up lower payload.\n').hexdigest()}}
+        selection = {'format': 1, 'guest': guest, 'prefix': str(self.work / 'privilege-contracts/prefix'),
+            'selected_mode': 'overlayfs', 'upper_absent_before_preparation': True,
+            'lower_snapshot_sha256': hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
+            'guest_ownership_qualified': False}
+        after = {'format': 1, 'filesystem_mode': 'overlayfs', 'guest': guest,
+            'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
+            'lower_unchanged': True, 'distinct_upper_present': True,
+            'upper_sha256': hashlib.sha256(b'Darling copy-up modified payload.\n').hexdigest(),
+            'guest_ownership_qualified': False}
+        self.write('privilege-contracts/results/ownership-lower-before.json', before)
+        self.write('privilege-contracts/results/ownership-mode-selection.json', selection)
+        for name in ('prepared', 'verified'):
+            self.write('privilege-contracts/results/ownership-backing-' + name + '.json', after)
+        return stages, before, selection, after
+
+    def test_complete_ownership_receipts_require_all_thirteen_boundaries(self):
+        stages, unused_before, unused_selection, unused_after = self.ownership()
+        self.assertEqual(len(stages), 13)
+        self.assertEqual(len(ledger.ownership_evidence(self.work)), 18)
+
+    def test_each_missing_or_failed_ownership_stage_is_rejected(self):
+        stages, unused_before, unused_selection, unused_after = self.ownership()
+        for name in stages:
+            path = self.work / ('results/ownership-' + name + '.status')
+            with self.subTest(stage=name):
+                path.unlink()
+                with self.assertRaises(ValueError):
+                    ledger.ownership_evidence(self.work)
+                path.write_text('1\n')
+                with self.assertRaises(ValueError):
+                    ledger.ownership_evidence(self.work)
+                path.write_text('0\n')
+
+    def test_backing_mode_selection_and_payload_cannot_be_replaced_by_flags(self):
+        for key, value in (('filesystem_mode', 'none'), ('selection_sha256', '0' * 64),
+                ('lower_unchanged', False), ('distinct_upper_present', False), ('upper_sha256', '0' * 64),
+                ('guest_ownership_qualified', True)):
+            with self.subTest(field=key):
+                unused_stages, unused_before, unused_selection, after = self.ownership()
+                after[key] = value
+                for name in ('prepared', 'verified'):
+                    self.write('privilege-contracts/results/ownership-backing-' + name + '.json', after)
+                with self.assertRaises(ValueError):
+                    ledger.ownership_evidence(self.work)
+
+    def test_lower_native_owner_and_exact_initial_absence_are_required(self):
+        unused_stages, before, selection, unused_after = self.ownership()
+        before['lower']['st_uid'] = 1001
+        self.write('privilege-contracts/results/ownership-lower-before.json', before)
+        with self.assertRaises(ValueError):
+            ledger.ownership_evidence(self.work)
+        unused_stages, unused_before, selection, unused_after = self.ownership()
+        selection['upper_absent_before_preparation'] = False
+        self.write('privilege-contracts/results/ownership-mode-selection.json', selection)
+        with self.assertRaises(ValueError):
+            ledger.ownership_evidence(self.work)
+
+    def test_runtime_and_future_package_outputs_have_independent_phases(self):
+        self.assertEqual(ledger.PHASE_FOR_STATUS['delivery-runtime'], 'delivery-runtime')
+        self.assertEqual(ledger.PHASE_FOR_STATUS['package-lifecycle'], 'packages')
+        for name in ('results/delivery-runtime.status', 'delivery-runtime/results/ctest.xml',
+                     'delivery-runtime/results/package-lifecycle.xml'):
+            self.assertNotIn(name, ledger.expected_outputs('system'))
+        self.assertNotIn('results/package-lifecycle.status', ledger.expected_outputs('delivery-runtime'))
+        self.assertIn('sudo-system-build/pam-policy.json', ledger.expected_outputs('system'))
+
+    def test_seven_runtime_summaries_do_not_replace_seventy_two_real_cases(self):
+        requirement = next(row for row in ledger.REQUIREMENTS if row[0] == 'Normal-path fresh/upgrade/persistence/rollback')
+        for name in requirement[2]:
+            self.write('results/' + name + '.status', '0\n')
+        root = ET.Element('testsuite', tests='7')
+        for name in ledger.DELIVERY_SUMMARY_CASES:
+            ET.SubElement(root, 'testcase', name=name)
+        path = self.work / requirement[3]
+        path.parent.mkdir(parents=True)
+        ET.ElementTree(root).write(path)
+        result = ledger.inspect_gate(self.work, requirement)
+        self.assertEqual(result['status'], 'failed')
+        self.assertIn('incomplete suite: 7 cases, at least 79 required', result['problems'])
+
+    def test_aggregate_and_passed_report_without_execution_receipts_cannot_pass(self):
+        LedgerControls.make_receipt(self)
+        for name in ledger.expected_outputs('delivery-runtime'):
+            self.write(name, {'status': 'passed', 'restoration': 'passed'})
+        with self.assertRaises((ValueError, KeyError)):
+            ledger.delivery_runtime_evidence(self.work, SOURCE, RUN, {})
+
+    def test_unresolved_saved_id_review_does_not_fill_the_guest_gate(self):
+        self.assertIn('results/credential-saved-id-review.status', ledger.expected_outputs('primitives'))
+        requirement = next(row for row in ledger.REQUIREMENTS if row[0] == 'Reviewed saved-ID transition rules')
+        self.write('results/credential-saved-id-review.status', '2\n')
+        self.write('privilege-contracts/results/credential-saved-id-review.json',
+                   {'status': 'unresolved', 'review_qualified': False, 'runtime_qualified': False})
+        self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'not_run')
 
 
 if __name__ == "__main__":
