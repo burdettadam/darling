@@ -276,6 +276,8 @@ for entry in manifest['files']:
     paths.append('/' + entry['path'])
     kind = stat.S_IFDIR if entry.get('kind') == 'directory' else stat.S_IFREG
     expected.append(f"{entry['guest_uid']}:{entry['guest_gid']}:{kind | int(entry['mode'], 8):o}")
+paths.append('/opt/sudo-upstream/etc/sudo.conf')
+expected.append(f"0:0:{stat.S_IFREG | 0o644:o}")
 (results / 'pam-metadata-paths.txt').write_text('\n'.join(paths) + '\n')
 (results / 'pam-metadata-expected.txt').write_text('\n'.join(expected) + '\n')
 PY

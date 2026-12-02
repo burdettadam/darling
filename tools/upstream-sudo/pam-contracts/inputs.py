@@ -28,6 +28,7 @@ MODULES = tuple("/usr/lib/pam/" + name for name in
     ("pam_opendirectory.so.2", "pam_deny.so.2", "pam_uwtmp.so.2"))
 SUDO_IMAGES = ("/opt/sudo-upstream/bin/sudo", "/opt/sudo-upstream/sbin/visudo",
     "/opt/sudo-upstream/libexec/sudo/sudoers.so")
+SUDO_CONFIGURATION = "/opt/sudo-upstream/etc/sudo.conf"
 
 
 def json_input(path, private=False):
@@ -214,6 +215,16 @@ def signed_sudo_inputs(build, runtime_digest, roots):
     config = plain_path(build, "config.h").read_text()
     if "#define HAVE_PAM 1" not in config or "#define NO_PAM_SESSION 1" in config:
         raise ValueError("The sudo build must enable real PAM authentication and sessions")
+    expected = configuration.get("sudo_configuration")
+    if (not isinstance(expected, dict) or set(expected) != {"path", "mode", "sha256"} or
+            expected.get("path") != SUDO_CONFIGURATION or type(expected.get("mode")) is not int or
+            expected["mode"] != 0o644 or not isinstance(expected.get("sha256"), str) or
+            not re.fullmatch("[a-f0-9]{64}", expected["sha256"])):
+        raise ValueError("The isolated build receipt must bind its produced sudo.conf bytes and mode")
+    path, sudo_configuration = public_file(roots, SUDO_CONFIGURATION)
+    if delivery.entry(path) != {"kind": "file", "mode": expected["mode"], "sha256": expected["sha256"]}:
+        raise ValueError("The guest-visible sudo.conf differs from the isolated build's plugin configuration")
+    sudo_configuration["mode"] = expected["mode"]
     signed, unused_digest = json_input(plain_path(build, "signing-manifest.json"))
     images = signed.get("images") if isinstance(signed, dict) else None
     if not isinstance(images, list) or not images:
@@ -236,7 +247,7 @@ def signed_sudo_inputs(build, runtime_digest, roots):
     # receipt from dropping a plugin that is not an LC_LOAD dependency of sudo.
     if not set(SUDO_IMAGES).issubset(result):
         raise ValueError("The signing receipt must include sudo, visudo and the sudoers policy plugin")
-    return checksum, result
+    return checksum, result, sudo_configuration
 
 
 def snapshot(work, stage, prefix, runtime_root, source_sha, sudo_build, images=()):
@@ -254,7 +265,7 @@ def snapshot(work, stage, prefix, runtime_root, source_sha, sudo_build, images=(
         raise ValueError("The source/runtime receipt changed during the snapshot")
     roots = [("prefix", prefix), ("runtime", runtime_root)]
     account_digest, services = installed_fixture(stage, prefix, roots)
-    build_digest, signed_images = signed_sudo_inputs(sudo_build, runtime_digest, roots)
+    build_digest, signed_images, sudo_configuration = signed_sudo_inputs(sudo_build, runtime_digest, roots)
     entry_images = sorted(set(images))
     pending = ["/usr/lib/libpam.2.dylib", *MODULES, *signed_images, *entry_images]
     for name in sorted(services):
@@ -282,11 +293,13 @@ def snapshot(work, stage, prefix, runtime_root, source_sha, sudo_build, images=(
             pending.append(dependency)
     if (json_input(stage / "manifest.json", private=True)[1] != account_digest or
             acceptance.source_receipt(work, source_sha) != baseline or
-            signed_sudo_inputs(sudo_build, runtime_digest, roots) != (build_digest, signed_images)):
+            signed_sudo_inputs(sudo_build, runtime_digest, roots) !=
+            (build_digest, signed_images, sudo_configuration)):
         raise ValueError("An input manifest changed during the snapshot")
     return {"format": 1, "kind": "installed-pam-inputs", "source_sha": source_sha,
         "runtime_inputs_sha256": runtime_digest, "account_stage_manifest_sha256": account_digest,
         "sudo_build_configuration_sha256": build_digest, "signed_images": signed_images,
+        "sudo_configuration": sudo_configuration,
         "entry_images": entry_images, "services": services, "modules": modules,
         "guest_ownership_qualified": False, "authentication_qualified": False}
 

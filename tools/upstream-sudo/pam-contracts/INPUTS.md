@@ -59,6 +59,28 @@ requires entries for `sudo`, `visudo` and its dynamic `sudoers.so` policy plugin
 even if an incomplete signing receipt omits one. This extends the existing
 build receipt; it does not supply a separate source or signing trust mechanism.
 
+The isolated build also records its produced
+`/opt/sudo-upstream/etc/sudo.conf` bytes and mode `0644` in
+`build-configuration.json` under `sudo_configuration`. The input checker requires
+that exact configuration through the merged guest namespace. An overlay cannot
+select another policy plugin or plugin options while the receipt merely lists an
+unused signed default plugin. The public `sudo_configuration` record includes
+the selected layer, resolved guest path, SHA-256 and mode; all must remain equal
+before and after execution. The direct runner separately requires the guest to
+report a regular file owned by UID/GID `0:0` with mode `0644`.
+The reason for binding this file is upstream's documented
+[plugin and option selection](https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/docs/sudo.conf.man.in):
+the presence of a signed default plugin does not establish which plugin the
+frontend will load.
+
+The build-time configuration digest is authoritative for this fixture. Rewriting
+both the current stage and installed configuration leaves a mismatch with that
+recorded digest. Rewriting the build receipt as well invalidates the existing
+build phase seal. This check deliberately leaves the separately prepared
+`sudoers` policies variable so authorization and authentication profiles can be
+tested. Older build receipts without the configuration binding cannot qualify;
+the next candidate must rebuild unchanged upstream sudo to produce it.
+
 The receipt binds the candidate SHA and the source/runtime receipt already
 checked by `acceptance.source_receipt`. Live source and installed-runtime
 verification remains mandatory in the phase wrapper. The public before/after
@@ -68,4 +90,7 @@ The receipt itself always leaves guest ownership and authentication unqualified.
 Run `python3 tools/upstream-sudo/pam-contracts/test-inputs.py` for the host
 controls. They reuse the existing synthetic Mach-O fixture builder and create
 private temporary account files, profiles, build receipts and overlay trees.
+They exercise the actual build receipt writer and guest metadata expectation
+producer, including configuration overlays, unsafe modes and coherent file or
+receipt rewrites. The existing synthetic phase control verifies the build seal.
 No control executes an image or fills a guest acceptance gate.

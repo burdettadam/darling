@@ -22,6 +22,14 @@ def module(name, path):
     return value
 
 
+def embedded_python(path, marker):
+    """Run the real producer fragment without the build or guest shell body."""
+    parts = path.read_text().split(marker)
+    if len(parts) != 2 or "\nPY\n" not in parts[1]:
+        raise ValueError("The expected receipt producer boundary changed: " + str(path))
+    return parts[1].split("\nPY\n", 1)[0]
+
+
 inputs = module("pam_inputs", HERE / "inputs.py")
 # Reuse the existing host-only public Mach-O load-command fixture builder.
 image = module("delivery_host_fixtures", RECIPE / "tests/delivery.py").image
@@ -33,9 +41,9 @@ class Inputs(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory(prefix="pam-input-control-")
         self.addCleanup(temporary.cleanup)
         self.work = Path(temporary.name)
-        self.stage, self.prefix, self.runtime, self.build = [self.work / name
-            for name in ("stage", "prefix", "runtime", "sudo-build")]
-        for path in (self.stage, self.prefix, self.runtime, self.build):
+        self.stage, self.prefix, self.runtime, self.build, self.sudo_stage = [self.work / name
+            for name in ("stage", "prefix", "runtime", "sudo-build", "sudo-stage")]
+        for path in (self.stage, self.prefix, self.runtime, self.build, self.sudo_stage):
             path.mkdir(mode=0o700)
         self.source_sha = "a" * 40
         self.arguments = (self.work, self.stage, self.prefix, self.runtime, self.source_sha, self.build)
@@ -66,6 +74,9 @@ class Inputs(unittest.TestCase):
             path = self.write(self.runtime, name, image("/usr/lib/libpam.2.dylib"))
             signed.append({"path": name, "sha256": inputs.delivery.digest(path)})
         self.write(self.build, "signing-manifest.json", json.dumps({"images": signed}).encode())
+        self.sudo_configuration = b"# Synthetic default-plugin configuration; no image is executed.\n"
+        for root in (self.sudo_stage, self.runtime):
+            self.write(root, inputs.SUDO_CONFIGURATION[1:], self.sudo_configuration)
         self.build_configuration()
         name = "darling-sudo-test-auth"
         accounts = {"valid": name, "locked": name + "-locked",
@@ -109,12 +120,15 @@ class Inputs(unittest.TestCase):
     def account_manifest(self):
         self.write(self.stage, "manifest.json", (json.dumps(self.account, sort_keys=True) + "\n").encode(), 0o600)
 
+    def produce_build_configuration(self):
+        script = embedded_python(RECIPE / "build-and-stage.sh",
+            'python3 - "$BUILD_DIR" "$SUDO_LAYOUT" "$STAGE_DIR" <<\'PY\'\n')
+        return subprocess.run([sys.executable, "-", str(self.build), "isolated", str(self.sudo_stage)],
+            input=script, capture_output=True, text=True, timeout=10)
+
     def build_configuration(self):
-        receipt = {"format": 1, "layout": "isolated"}
-        for key, name in (("inputs_sha256", "input-manifest.json"),
-                ("config_sha256", "config.h"), ("signing_sha256", "signing-manifest.json")):
-            receipt[key] = inputs.delivery.digest(self.build / name)
-        self.write(self.build, "build-configuration.json", json.dumps(receipt).encode())
+        result = self.produce_build_configuration()
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def snapshot(self, images=()):
         result = inputs.snapshot(*self.arguments, images=images)
@@ -129,6 +143,11 @@ class Inputs(unittest.TestCase):
         self.assertIn("/opt/sudo-upstream/libexec/sudo/sudoers.so", result["modules"])
         self.assertEqual(result["runtime_inputs_sha256"], inputs.delivery.digest(self.work / "runtime-inputs.json"))
         self.assertEqual(result["account_stage_manifest_sha256"], inputs.delivery.digest(self.stage / "manifest.json"))
+        expected_configuration = {"path": inputs.SUDO_CONFIGURATION, "mode": 0o644,
+            "sha256": hashlib.sha256(self.sudo_configuration).hexdigest()}
+        build = json.loads((self.build / "build-configuration.json").read_text())
+        self.assertEqual(build["sudo_configuration"], expected_configuration)
+        self.assertEqual(result["sudo_configuration"], dict(expected_configuration, source="runtime"))
         text = json.dumps(result)
         for item in self.account["files"]:
             if item.get("kind", "file") == "file" and not item["path"].startswith("private/etc/pam.d/"):
@@ -137,6 +156,111 @@ class Inputs(unittest.TestCase):
         self.assertNotIn(self.account["accounts"]["valid"], text)
         self.assertFalse(result["guest_ownership_qualified"])
         self.assertFalse(result["authentication_qualified"])
+
+    def test_configuration_overlay_selection_is_recorded_and_must_remain_identical(self):
+        path = self.write(self.prefix, inputs.SUDO_CONFIGURATION[1:], self.sudo_configuration)
+        result = self.snapshot()
+        self.assertEqual(result["sudo_configuration"]["source"], "prefix")
+        self.assertEqual(inputs.verify(*self.arguments, self.receipt), result)
+        path.unlink()
+        with self.assertRaises(ValueError):
+            inputs.verify(*self.arguments, self.receipt)
+        path.symlink_to("/missing/plugin-configuration")
+        with self.assertRaisesRegex(ValueError, "alias cannot be resolved"):
+            self.snapshot()
+
+    def test_configuration_overlay_cannot_select_an_alternate_policy_plugin(self):
+        self.write(self.prefix, inputs.SUDO_CONFIGURATION[1:],
+            b"Plugin sudoers_policy /opt/other/sudoers.so sudoers_file=/etc/sudoers\n")
+        with self.assertRaisesRegex(ValueError, "guest-visible sudo.conf differs"):
+            self.snapshot()
+
+    def test_configuration_mode_changes_are_rejected_before_and_after_execution(self):
+        self.snapshot()
+        path = self.runtime / inputs.SUDO_CONFIGURATION[1:]
+        for mode in (0o444, 0o600, 0o664, 0o666):
+            with self.subTest(mode=mode):
+                path.chmod(mode)
+                with self.assertRaisesRegex(ValueError, "guest-visible sudo.conf differs"):
+                    inputs.snapshot(*self.arguments)
+                with self.assertRaises(ValueError):
+                    inputs.verify(*self.arguments, self.receipt)
+
+    def test_build_writer_rejects_unsafe_mode_or_aliased_configuration(self):
+        path = self.sudo_stage / inputs.SUDO_CONFIGURATION[1:]
+        receipt = self.build / "build-configuration.json"
+        original = receipt.read_bytes()
+        path.chmod(0o666)
+        self.assertNotEqual(self.produce_build_configuration().returncode, 0)
+        self.assertEqual(receipt.read_bytes(), original)
+        path.unlink()
+        path.symlink_to(self.runtime / inputs.SUDO_CONFIGURATION[1:])
+        self.assertNotEqual(self.produce_build_configuration().returncode, 0)
+        self.assertEqual(receipt.read_bytes(), original)
+
+    def test_configuration_binding_cannot_be_omitted_or_reassigned(self):
+        path = self.build / "build-configuration.json"
+        original = json.loads(path.read_text())
+        expected = original["sudo_configuration"]
+        for value in (None, {}, dict(expected, path="/etc/sudo.conf"),
+                dict(expected, mode=0o666), dict(expected, sha256="not-a-digest")):
+            with self.subTest(value=value):
+                changed = dict(original)
+                if value is None:
+                    changed.pop("sudo_configuration")
+                else:
+                    changed["sudo_configuration"] = value
+                path.write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "must bind its produced sudo.conf"):
+                    self.snapshot()
+
+    def test_coherent_stage_and_runtime_rewrite_cannot_replace_the_build_time_binding(self):
+        self.snapshot()
+        original = (self.build / "build-configuration.json").read_bytes()
+        for root in (self.sudo_stage, self.runtime):
+            self.write(root, inputs.SUDO_CONFIGURATION[1:],
+                b"Plugin sudoers_policy /opt/other/sudoers.so sudoers_file=/etc/sudoers\n")
+        with self.assertRaisesRegex(ValueError, "guest-visible sudo.conf differs"):
+            inputs.snapshot(*self.arguments)
+        with self.assertRaises(ValueError):
+            inputs.verify(*self.arguments, self.receipt)
+        self.assertEqual((self.build / "build-configuration.json").read_bytes(), original)
+
+    def test_coherent_configuration_receipt_rewrite_invalidates_the_completed_build_seal(self):
+        # Reuse the existing synthetic phase runner and its explicitly injected
+        # verifier. This exercises receipt anchoring without any guest evidence.
+        controls = module("configuration_phase_controls", RECIPE / "tests/acceptance.py")
+        control = controls.LedgerControls()
+        control.work = self.work
+        outputs = {name: (self.work / name).read_text()
+            for name in inputs.acceptance.expected_outputs("build") if (self.work / name).exists()}
+        for name in outputs:
+            (self.work / name).unlink()
+        produced = control.run_phase(phase="build", outputs=outputs)
+        self.assertEqual(produced.returncode, 0, produced.stderr)
+        self.assertEqual(control.phase("build")["status"], "passed")
+        self.snapshot()
+        for root in (self.sudo_stage, self.runtime):
+            self.write(root, inputs.SUDO_CONFIGURATION[1:],
+                b"Plugin sudoers_policy /opt/other/sudoers.so sudoers_file=/etc/sudoers\n")
+        self.build_configuration()
+        with self.assertRaises(ValueError):
+            inputs.verify(*self.arguments, self.receipt)
+        self.assertEqual(control.phase("build")["status"], "failed")
+
+    def test_direct_guest_metadata_requires_root_owned_configuration_at_mode_0644(self):
+        output = self.work / "guest-metadata"
+        output.mkdir()
+        script = embedded_python(RECIPE / "run-direct-contracts.sh",
+            'python3 - "$work/account-stage/manifest.json" "$work/results" <<\'PY\'\n')
+        result = subprocess.run([sys.executable, "-", str(self.stage / "manifest.json"), str(output)],
+            input=script, capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        paths = (output / "pam-metadata-paths.txt").read_text().splitlines()
+        expected = (output / "pam-metadata-expected.txt").read_text().splitlines()
+        self.assertEqual(len(paths), len(expected))
+        self.assertEqual(paths.count(inputs.SUDO_CONFIGURATION), 1)
+        self.assertEqual(expected[paths.index(inputs.SUDO_CONFIGURATION)], "0:0:100644")
 
     def test_runtime_etc_alias_reaches_prefix_accounts_and_service_profiles(self):
         self.assertFalse((self.prefix / "etc").exists())
