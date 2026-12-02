@@ -13,6 +13,9 @@ import unittest
 
 sys.dont_write_bytecode = True
 RECIPE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RECIPE))
+import pam_policy
+
 spec = importlib.util.spec_from_file_location('sudo_delivery', RECIPE / 'delivery.py')
 delivery = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(delivery)
@@ -140,11 +143,11 @@ class Delivery(unittest.TestCase):
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
         self.write(self.stage, 'etc/sudoers', b'fixture policy\n', 0o440)
         self.write(self.stage, 'etc/sudo.conf', b'fixture configuration\n')
-        self.write(self.stage, 'etc/pam.d/sudo',
-                   b'auth required fixture.so\naccount required fixture.so\nsession required fixture.so\n')
-        self.write(self.runtime, 'usr/lib/pam/fixture.so.2', image('/usr/lib/libSystem.B.dylib'))
+        for module in sorted({row[2] for row in pam_policy.STACK}):
+            self.write(self.runtime, module[1:], image('/usr/lib/libSystem.B.dylib'))
         self.write(self.runtime, 'usr/lib/libSystem.B.dylib', image())
         self.write(self.build, 'config.h', b'#define HAVE_PAM 1\n')
+        pam_policy.stage_policy(self.stage, self.build / 'config.h', self.build / 'pam-policy.json')
         inputs = {'darling': {'commit': 'd' * 40}, 'sudo': {'commit': 'a' * 40},
                   'runtime': {'files': {}}}
         self.write(self.build, 'input-manifest.json', json.dumps(inputs).encode())
@@ -158,12 +161,19 @@ class Delivery(unittest.TestCase):
         return path
 
     def receipt(self):
+        try:
+            policy = pam_policy.expected_receipt(self.build / 'config.h')
+        except ValueError:
+            pass  # Invalid build settings must remain an inspection failure.
+        else:
+            (self.build / 'pam-policy.json').write_text(json.dumps(policy))
         images = [{'path': name, 'sha256': delivery.digest(self.stage / name)}
                   for name in ('usr/bin/sudo', 'usr/sbin/visudo')]
         (self.build / 'signing-manifest.json').write_text(json.dumps({'images': images}))
         receipt = {'format': 1, 'layout': 'system'}
         for key, filename in (('inputs_sha256', 'input-manifest.json'), ('config_sha256', 'config.h'),
-                              ('signing_sha256', 'signing-manifest.json')):
+                              ('signing_sha256', 'signing-manifest.json'),
+                              ('pam_policy_sha256', 'pam-policy.json')):
             receipt[key] = delivery.digest(self.build / filename)
         (self.build / 'build-configuration.json').write_text(json.dumps(receipt))
 
@@ -176,11 +186,13 @@ class Delivery(unittest.TestCase):
         self.assertFalse(result['guest_execution'])
         self.assertFalse(result['replacement_qualified'])
         self.assertEqual(set(result['dependencies']), {'/usr/bin/sudo', '/usr/sbin/visudo',
-                                                       '/usr/lib/pam/fixture.so.2', '/usr/lib/libSystem.B.dylib'})
+                                                       '/usr/lib/libSystem.B.dylib'} |
+                         {row[2] for row in pam_policy.STACK})
+        self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
 
     def test_missing_service_or_dependency_is_a_failure(self):
-        for root, name in ((self.stage, 'etc/pam.d/sudo'), (self.runtime, 'usr/lib/pam/fixture.so.2'),
+        for root, name in ((self.stage, 'etc/pam.d/sudo'), (self.runtime, 'usr/lib/pam/pam_opendirectory.so.2'),
                            (self.runtime, 'usr/lib/libSystem.B.dylib')):
             with self.subTest(name=name):
                 path = root / name
@@ -191,7 +203,8 @@ class Delivery(unittest.TestCase):
 
     def test_changed_signed_file_or_build_configuration_is_rejected(self):
         for root, name in ((self.stage, 'usr/bin/sudo'), (self.build, 'config.h'),
-                           (self.build, 'input-manifest.json'), (self.build, 'signing-manifest.json')):
+                           (self.build, 'input-manifest.json'), (self.build, 'signing-manifest.json'),
+                           (self.build, 'pam-policy.json')):
             with self.subTest(name=name):
                 path = root / name
                 original = path.read_bytes()
@@ -222,14 +235,15 @@ class Delivery(unittest.TestCase):
         path.symlink_to('/../../outside')
         self.assertTrue(self.inspect()['blockers'])
 
-    def test_installed_service_symlinks_do_not_follow_host_root(self):
+    def test_runtime_service_cannot_replace_required_staged_production_policy(self):
         (self.stage / 'etc/pam.d/sudo').unlink()
-        self.write(self.runtime, 'private/etc/pam.d/sudo',
-                   b'auth required fixture.so\naccount required fixture.so\nsession required fixture.so\n')
+        self.write(self.runtime, 'private/etc/pam.d/sudo', pam_policy.policy_bytes())
         (self.runtime / 'etc').symlink_to('/private/etc')
+        label, path, resolved = delivery.virtual_file([('runtime', self.runtime)], '/etc/pam.d/sudo')
+        self.assertEqual((label, resolved), ('runtime', '/private/etc/pam.d/sudo'))
+        self.assertEqual(path, self.runtime / 'private/etc/pam.d/sudo')
         result = self.inspect()
-        self.assertEqual(result['blockers'], [])
-        self.assertEqual(result['pam_services']['/etc/pam.d/sudo']['path'], '/private/etc/pam.d/sudo')
+        self.assertTrue(result['blockers'])
 
     def test_extra_image_and_changed_recorded_runtime_are_rejected(self):
         for contents in (image(), universal((0x01000007, 3, image()))):

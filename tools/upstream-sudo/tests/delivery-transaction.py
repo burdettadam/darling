@@ -393,7 +393,7 @@ class SystemInventoryBinding(unittest.TestCase):
 
     def test_dependency_drift_after_prepare_is_rejected_before_any_apply(self):
         self.invoke('prepare')
-        dependency = self.runtime / 'usr/lib/pam/fixture.so.2'
+        dependency = self.runtime / 'usr/lib/pam/pam_opendirectory.so.2'
         dependency.write_bytes(dependency.read_bytes() + b'changed dependency')
         self.assertEqual(self.fixture.inspect()['blockers'], [])
         with mock.patch.object(transaction, 'apply_plan') as apply:

@@ -16,6 +16,9 @@ import struct
 import sys
 import tempfile
 
+sys.dont_write_bytecode = True
+import pam_policy
+
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
@@ -182,7 +185,8 @@ def inspect(stage, runtime, build, services):
         raise ValueError('Delivery requires the separate system-layout build')
     for key, filename in (('inputs_sha256', 'input-manifest.json'),
                           ('config_sha256', 'config.h'),
-                          ('signing_sha256', 'signing-manifest.json')):
+                          ('signing_sha256', 'signing-manifest.json'),
+                          ('pam_policy_sha256', 'pam-policy.json')):
         if configuration.get(key) != digest(build / filename):
             raise ValueError(f'Build receipt no longer matches {filename}')
     receipt['build_configuration'] = configuration
@@ -196,6 +200,15 @@ def inspect(stage, runtime, build, services):
     config = (build / 'config.h').read_text()
     if '#define HAVE_PAM 1' not in config or '#define NO_PAM_SESSION 1' in config:
         blockers.append('Build must enable real PAM authentication and sessions')
+    try:
+        receipt['production_pam'] = pam_policy.verify_policy(stage, build / 'config.h',
+                                                           build / 'pam-policy.json')
+    except (OSError, ValueError) as error:
+        blockers.append(str(error))
+    # The selected build services cannot be omitted through the CLI. Additional
+    # administrator policy services still need their own inspected closure.
+    configured = pam_policy.configured_services(build / 'config.h') if not blockers else []
+    services = sorted(set(services) | set(configured))
     for name in REQUIRED_FILES:
         if files.get(name, {}).get('kind') != 'file':
             blockers.append(f'Missing system-layout regular file: /{name}')

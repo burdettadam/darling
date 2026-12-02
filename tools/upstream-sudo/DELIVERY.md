@@ -15,7 +15,10 @@ tools/upstream-sudo/build-and-stage.sh
 All other explicit recipe inputs remain required. The additional
 `build-configuration.json` binds the layout to the existing input receipt,
 generated configuration and signed-image receipt. Source verification still
-runs before and after the build. This command stages files only.
+runs before and after the build. For the system layout it also binds
+`pam-policy.json`, which records the [production PAM policy](PRODUCTION-PAM.md)
+and the services selected by the generated configuration. This command stages
+files only.
 
 ## Delivery checks
 
@@ -46,17 +49,20 @@ hash the complete image, including unselected slices; this is metadata inspectio
 and does not establish that an image can load or execute in the guest.
 It records file bytes and modes; it does not establish guest ownership authority.
 
-The default service is `/etc/pam.d/sudo`. Add `--pam-service NAME` for each
-additional service actually configured by the build or policy. A separate
-`sudo-i` service is not presumed. The inspector accepts simple OpenPAM entries
+The build-selected service is `/etc/pam.d/sudo`; `sudo-i` is also staged and
+required only when generated `HAVE_PAM_LOGIN` enables it. Add `--pam-service NAME`
+for additional services configured by administrator policy. The inspector
+always checks the build-selected services and accepts simple OpenPAM entries
 and records their module closure. Include/extended-control policies require an
 explicit reviewed closure before they can pass this inspector. Service entries
 and loadable modules alone do not prove authentication or session behavior.
 
-Upstream `make install` does not provision a reviewed Darling PAM service.
-The currently missing real service/account/session setup therefore keeps this
-inspection incomplete. Do not install a success-only module or test service to
-remove that gate. PAM runtime acceptance belongs to its independent contracts.
+After upstream `make install`, the recipe stages Darling's production policy
+using real OpenDirectory auth/account and utmpx session modules. The inspector
+binds it to its source and build receipt; an installed-runtime or disposable
+fixture service cannot substitute for the staged policy. Production account
+and session behavior remains subject to the independent real PAM and sudo
+contracts. Nonterminal accounting is outside this profile's session scope.
 
 `rehearse-files` copies the stage into newly created temporary trees. It checks
 exact bytes and modes, preservation of existing configuration and unrelated
@@ -110,8 +116,8 @@ by an earlier inventory. Alternate build/stage directories and aliases are
 rejected. The journal records the sealed inventory digest, and application
 requires that same digest again before any file changes. The phase evidence is
 rechecked around inspection, so a concurrent inventory/seal change is rejected.
-Current missing PAM and milestone 1 results prevent this transaction from
-applying.
+Missing real PAM and milestone 1 runtime results prevent this transaction from
+applying; a complete production policy inventory alone does not remove them.
 
 The interface is:
 
@@ -206,9 +212,11 @@ the transaction, or manufacture lifecycle/rollback JUnit results.
 
 The transaction proves file replacement mechanics once run; it does not prove
 Debian/RPM package ownership, dependency declarations, maintainer scripts or
-upgrade/remove behavior. Darling currently places the shim in its normal core
-component. The upstream system stage must become the single producer of those
-normal guest paths in that component before building actual candidate packages;
+upgrade/remove behavior. `src/tools/CMakeLists.txt` currently places the shim in
+the `cli` install component, which Debian and RPM map to `darling-cli`. That
+component already sits above the system/PAM framework dependencies. The upstream
+system stage must become the single producer of those normal guest paths in
+that same component before building actual candidate packages;
 an unrelated overlay package with forced file overwrites would not establish
 that packaging behavior.
 

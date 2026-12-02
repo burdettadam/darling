@@ -54,6 +54,11 @@ PY
 cat "$BUILD_DIR/credential-config.txt"
 make -C "$BUILD_DIR" -j"${JOBS:-4}" >"$BUILD_DIR/build-output.log" 2>&1
 make -C "$BUILD_DIR" install INSTALL_OWNER= DESTDIR="$STAGE_DIR" >"$BUILD_DIR/install-output.log" 2>&1
+if [ "$SUDO_LAYOUT" = system ]; then
+    python3 "$recipe/pam_policy.py" stage --stage "$STAGE_DIR" \
+        --config "$BUILD_DIR/config.h" --receipt "$BUILD_DIR/pam-policy.json" \
+        >"$BUILD_DIR/pam-policy-output.log"
+fi
 python3 "$recipe/sign-stage.py" "$SIGNER" "$STAGE_DIR" >"$BUILD_DIR/signing-manifest.json"
 python3 - "$BUILD_DIR" "$SUDO_LAYOUT" <<'PY'
 import hashlib
@@ -66,6 +71,8 @@ receipt = {'format': 1, 'layout': sys.argv[2], 'guest_execution': False,
            'inputs_sha256': hashlib.sha256((build / 'input-manifest.json').read_bytes()).hexdigest(),
            'config_sha256': hashlib.sha256((build / 'config.h').read_bytes()).hexdigest(),
            'signing_sha256': hashlib.sha256((build / 'signing-manifest.json').read_bytes()).hexdigest()}
+if sys.argv[2] == 'system':
+    receipt['pam_policy_sha256'] = hashlib.sha256((build / 'pam-policy.json').read_bytes()).hexdigest()
 (build / 'build-configuration.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
 PY
 python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \
