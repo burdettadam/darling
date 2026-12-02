@@ -8,8 +8,8 @@ code. Milestones 1–6 now continue together with separately reviewable componen
 changes and independent acceptance gates.
 
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
-thirteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
-compilation and installation succeeded; all 137 required host tests and both
+fourteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
+compilation and installation succeeded; all 142 required host tests and both
 32-test unchanged-sudo recipe suites passed. The file-object gate passed again,
 including the existing forbidden owner-change assertions. Root prefix lifecycle
 passed all four cases and ordinary accounts passed all eight cases and 189
@@ -19,8 +19,9 @@ root. None of that grants guest, package or replacement qualification.
 
 Privileged entry and trusted-lower ownership still fail their unchanged
 preconditions, so the dependent credential, sudo and copy-up scenarios remain
-unqualified. This composition includes the separately published virtual-root
-repair and its required host test. Its own execution and source/runtime receipt
+unqualified. This composition includes the connected exact-attempt managed-exec
+lifecycle and the shared readable-object and fork-completion foundations.
+Its own execution and source/runtime receipt
 establish the recorded result; earlier candidates' results are preserved
 separately. The independent native overlay experiment completed and measured
 hard-link content divergence after successful write, rename and remount, without
@@ -32,14 +33,17 @@ The user accepted the remaining-work item 2 proposal: keep the current Process
 credential authority, require matched server/XNU/loader components for the first
 managed Mach-O path, distinguish registration from exec completion, and develop
 the shared readable-object and per-operation fork foundations in parallel.
-The [implementation record](LIFECYCLE-TRANSITIONS-2026-12-02.md) describes the
+The [protocol-1 record](LIFECYCLE-TRANSITIONS-2026-12-02.md) describes the
 connected exact-attempt exec protocol, deferred ordinary credential completion,
 allocation/lock discipline, component controls and remaining activation gates.
 This source increment adds five required host names, raising the composed
 requirement to 142 without replacing any original case. Its host controls do not
 supply the missing privileged-entry, trusted ownership or actual-boundary proof.
-The thirteenth candidate above remains the latest complete execution until the
-new exact composition has run.
+The [fourteenth-candidate report](FOURTEENTH-CANDIDATE-RESULTS.md) records this
+composition's complete execution. The subsequent [protocol-2 source-object
+handoff](EXEC-IMAGE-HANDOFF-2026-12-02.md) connects direct Mach-O checkout to the
+loader's opened source. It preserves the existing ownership and privilege gates;
+its execution must be recorded on its own exact composition.
 
 ## Recovered evidence and source boundary
 
@@ -62,6 +66,8 @@ new exact composition has run.
 | Fourth continuation execution | [46937688023, attempt 1](https://github.com/burdettadam/darling/actions/runs/46937688023), job `143663482865`; 9 passed, 10 failed, 5 not-run gates; actual native isolation passed |
 | Fifth recovered continuation candidate | `06aa4a60eac0fec0fb965fea85f9e12da69a2279`, tree `1c310f784341512861f0ee2e40c53d1e6bf6f893` |
 | Fifth continuation execution | [46949330932, attempt 1](https://github.com/burdettadam/darling/actions/runs/46949330932), job `143705999252`; 9 passed, 10 failed, 5 not-run gates; 137/137 hosts and actual native isolation passed |
+| Sixth recovered continuation candidate | `9bddae118f8ec2d9c0a688dcd55ff19117bd591a`, tree `56203614a9e2cb033e311e6cf58817c8cb9a3137` |
+| Sixth continuation execution | [46979686115, attempt 1](https://github.com/burdettadam/darling/actions/runs/46979686115), job `143816933516`; 9 passed, 10 failed, 5 not-run gates; 142/142 hosts and actual native isolation passed |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -118,6 +124,14 @@ unchanged outer inputs and a removed private root. The unchanged remaining
 guest prerequisites preserve the 9/10/5 ledger. The source/runtime receipt is
 `e53f405e7abeb5db9f502b6f31c1be9a291d1cc192aeeee42238c24120d32740`.
 
+The [fourteenth-candidate report](FOURTEENTH-CANDIDATE-RESULTS.md) records the
+first connected exact-attempt managed-exec composition. All 142 required host
+cases, both unchanged-sudo 32-case recipe suites, Root lifecycle and ordinary
+accounts passed. The source/runtime receipt is
+`7cfd5870739fa3968f89d1e3c4724d3db2698ec54210d023fd505efbedfdc53e`.
+The unchanged prerequisite failures preserve the 9/10/5 ledger. This run does
+not contain the later direct-image descriptor handoff.
+
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
 
@@ -134,13 +148,13 @@ pins with `git ls-tree <full-candidate-sha> src/external/darlingserver
 src/external/xnu src/external/Libinfo`. A report commit, working-tree edit or
 passing local control cannot stand in for those published source revisions.
 
-The thirteenth candidate composes these published component revisions, verified
+The fourteenth candidate composes these published component revisions, verified
 against the reviewed local source before pinning:
 
 | Component | Fork branch | Published revision |
 |---|---|---|
-| darlingserver | `burdettadam/darlingserver:work/sudo-runtime-foundations` | `4c6c93b349caae7735fd8b05c3daeb99193137f8` |
-| XNU | `burdettadam/darling-xnu:work/sudo-owner-denial` | `c22807a0d9caf8eec275560cb77bb77f6a4f61f7` |
+| darlingserver | `burdettadam/darlingserver:work/sudo-runtime-foundations` | `041e85eda5c74ab7b118fa02dff29ac53eaa8e84` |
+| XNU | `burdettadam/darling-xnu:work/sudo-owner-denial` | `c9cfaaeb3fc7408eb15134300c428e3e5cbd6439` |
 | Libinfo | `burdettadam/darling-Libinfo:fix/cold-account-initialization` | `52801f36331f16328d8c532684b207933196ff8a` |
 
 The server history separates the pinned-filesystem foundation from the process
@@ -640,29 +654,37 @@ before child registration. Supporting that case requires authenticated
 historical-parent authority, rather than trusting a supplied PID. This is a
 source-level finding, not an executed exploit or a guest qualification result.
 
-The managed-exec path is XNU `sys_execve` → server checkout → native exec →
-loader private startup/re-exec handling → `setup_space` main check-in → server
-`notifyCheckin`. Checkout currently returns no attempt body, and check-in carries
-no attempt identity. The new cancellation set therefore cannot identify the
-winning replacement. A successful native exec closes all close-on-exec writers,
-including competing attempts' pipes.
+The connected managed-exec path is XNU `sys_execve` → exact server checkout →
+native exec → loader private startup/re-exec handling → `setup_space` main
+exec check-in → image/code-signing/stack preparation → exact exec completion
+before guest entry. The fourteenth candidate negotiated protocol 1 and carried
+the Process incarnation plus a non-reused attempt number. Selection retires the
+old pending cohort; stale cancellation callbacks and replayed completion cannot
+apply to a successor. Credential writes and groups publication are blocked only
+during the selected replacement, with native locks released before waits.
 
-An internal completion operation can first be made exact and failure-preserving:
-unknown, cancelled, replayed, obsolete or wrong-Process attempts must not replace
-tasks or threads. Activating it then requires a reviewed handoff across the RPC,
-XNU and loader, including initial launch, loader retries, architecture re-exec
-and worker-thread exec. Bind the attempt to the Process incarnation; an unchanged
-issuer TID is unsuitable because Linux
+Early registration prepares a replacement task/thread while preserving committed
+IDs and groups. The existing documented ordinary exec saved-ID operation occurs
+at completion after loader validation. Returned native exec failure cancels its
+attempt and preserves the old image; failure after native replacement cannot
+resume that old address space. The Process incarnation avoids relying on an
+unchanged issuer TID because Linux
 [changes the execing thread's ID](https://man7.org/linux/man-pages/man2/ptrace.2.html)
-when a non-leader thread replaces the image. An environment token or descriptor
-can carry identity but cannot independently authorize credential elevation.
+when a non-leader thread replaces the image. A private token correlates the
+operation; it does not independently authorize credential elevation.
 
-Image authority is a further dependency. The current XNU classification FD is
-closed before checkout, and loader `setup_space` checks in before
-`code_signing_gate`. Neither that earlier pathname classification nor later
-code-signing registration supplies trusted guest owner/mode provenance at the
-credential commit point. Preserve existing ordinary-exec behavior and the
-unresolved saved-ID formula while connecting the lifecycle protocol.
+The protocol-2 increment additionally retains the direct Mach-O classification
+FD through checkout, native exec and loader retries. The server holds a
+ReadableObject and checks the loader's presented source against that same held
+object before publishing replacement. The main loader reads the inherited
+source without reopening its diagnostic pathname. Scripts, initial launch,
+dyld and native images retain their separate routes. Source bytes are mutable;
+the code-signing sealed snapshot remains a distinct mapping object. Neither
+object continuity nor code-signing registration supplies trusted guest owner/mode
+provenance. Actual native-boundary credential ordering and shared ownership
+authority therefore remain independent unfinished work. See the detailed
+[source-object record](EXEC-IMAGE-HANDOFF-2026-12-02.md) and
+[fork birth assessment](credential-completion/FORK-BIRTH-ASSESSMENT.md).
 
 The observer, reservation and cancellation host controls remain useful
 components, but they cannot supply the actual fork ordering or managed-exec

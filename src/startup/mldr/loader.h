@@ -31,6 +31,10 @@ struct load_results {
 	// Retained through loader retries; never placed on the guest stack.
 	dserver_exec_transition_t exec_transition;
 	bool has_exec_transition;
+	// Original direct Mach-O source. This owned descriptor survives loader
+	// retries and is distinct from any sealed code-signing mapping snapshot.
+	int exec_image_fd;
+	bool has_exec_image;
 
 	// seal the read-only segments of the images mldr maps (code_signing_gate())
 	bool seal_images;

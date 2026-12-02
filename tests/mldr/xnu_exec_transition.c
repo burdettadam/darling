@@ -15,8 +15,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/syscall.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #include <linux_premigration/vchroot_expand.h>
+#include <conversion/fcntl/fcntl.h>
 #include <darlingserver/exec-transition.h>
 
 /* Public image magic values; this is classification data, not executable code. */
@@ -39,6 +41,9 @@ struct descriptor { int fd; enum descriptor_kind kind; bool open; };
 static struct descriptor owned[16];
 static unsigned owned_count;
 static int fixture_image = -1, fixture_lifetime[2] = {-1, -1}, server_read = -1;
+static int server_image = -1, reused_descriptor = -1;
+static char fixture_path[4096], retired_path[4096];
+static struct stat fixture_identity;
 static unsigned checks, failures;
 #define CHECK(condition, description) do { \
     bool ok = (condition); ++checks; \
@@ -51,6 +56,10 @@ static struct {
     uint64_t path_length, identity, attempt;
     int path_error, expand_error, expand_error_at, open_error, read_error;
     int pipe_error, checkout_error, exec_error, cancel_error;
+    int image_getfd_error, image_setfd_error, classified_fd, checkout_image_fd;
+    unsigned image_getfd_calls, image_setfd_calls;
+    bool replace_image_after_read, replaced_image, reuse_image_on_close;
+    bool image_open_at_exec, image_inheritable_at_exec, image_same_at_exec;
     bool nofile;
     unsigned path_calls, expand_calls, open_calls, read_calls, pipe_calls;
     unsigned checkout_calls, exec_calls, cancel_calls, block_calls, unblock_calls;
@@ -94,6 +103,10 @@ static void cleanup_case(void) {
     }
     if (server_read >= 0) close(server_read);
     server_read = -1;
+    if (server_image >= 0) close(server_image);
+    server_image = -1;
+    if (reused_descriptor >= 0) close(reused_descriptor);
+    reused_descriptor = -1;
     for (unsigned i = 0; i < 2; ++i) {
         if (fixture_lifetime[i] >= 0) close(fixture_lifetime[i]);
         fixture_lifetime[i] = -1;
@@ -104,13 +117,30 @@ static void cleanup_case(void) {
 static void reset_image(const void* bytes, size_t length) {
     cleanup_case();
     memset(&observed, 0, sizeof(observed));
+    observed.classified_fd = observed.checkout_image_fd = -1;
     observed.version = DSERVER_EXEC_PROTOCOL_VERSION;
     observed.path_length = strlen("/runtime/mldr");
     observed.identity = UINT64_C(9385764210123456789);
     observed.attempt = UINT64_C(17293822569102704641);
     observed.exec_error = EACCES;
+    if (fixture_image >= 0) close(fixture_image);
+    if (unlink(fixture_path) != 0 && errno != ENOENT) setup_failure("remove prior image pathname");
+    if (unlink(retired_path) != 0 && errno != ENOENT) setup_failure("remove retired image pathname");
+    fixture_image = open(fixture_path, O_CREAT | O_EXCL | O_RDWR | O_CLOEXEC, 0600);
+    if (fixture_image < 0) setup_failure("create private classification image");
     if (ftruncate(fixture_image, 0) != 0 || pwrite(fixture_image, bytes, length, 0) != (ssize_t)length ||
         lseek(fixture_image, 0, SEEK_SET) != 0) setup_failure("prepare classification image");
+    if (fstat(fixture_image, &fixture_identity) != 0) setup_failure("record classification image identity");
+}
+
+static bool original_image(int fd) {
+    struct stat current;
+    unsigned char original[32], actual[32];
+    ssize_t wanted = pread(fixture_image, original, sizeof(original), 0);
+    ssize_t got = pread(fd, actual, sizeof(actual), 0);
+    return fstat(fd, &current) == 0 && current.st_dev == fixture_identity.st_dev &&
+        current.st_ino == fixture_identity.st_ino && current.st_size == fixture_identity.st_size &&
+        wanted >= 0 && got == wanted && memcmp(actual, original, (size_t)wanted) == 0;
 }
 
 static void reset_macho(void) {
@@ -151,8 +181,11 @@ static int sys_open_nocancel(const char* path, int flags, int mode) {
     ++observed.open_calls;
     if (flags != BSD_O_RDONLY) setup_failure("unexpected classification open flags");
     if (observed.open_error) return -observed.open_error;
-    int fd = fcntl(fixture_image, F_DUPFD_CLOEXEC, 0);
-    if (fd < 0) setup_failure("duplicate classification image");
+    // Map the guest filename to fixed private data, while retaining a real
+    // read-only open. Start CLOEXEC to require the actual handoff to clear it.
+    int fd = open(fixture_path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) setup_failure("open classification image");
+    observed.classified_fd = fd;
     track(fd, IMAGE);
     return fd;
 }
@@ -161,6 +194,16 @@ static int sys_read_nocancel(int fd, void* output, size_t capacity) {
     ++observed.read_calls;
     if (observed.read_error) return -observed.read_error;
     ssize_t length = read(fd, output, capacity);
+    if (length >= 0 && observed.replace_image_after_read) {
+        static const char replacement[] = "replacement-path-data";
+        if (rename(fixture_path, retired_path) != 0) setup_failure("rename opened image");
+        int replacement_fd = open(fixture_path, O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC, 0600);
+        if (replacement_fd < 0 || write(replacement_fd, replacement, sizeof(replacement)) != (ssize_t)sizeof(replacement))
+            setup_failure("replace image pathname");
+        close(replacement_fd);
+        if (unlink(retired_path) != 0) setup_failure("unlink original image");
+        observed.replaced_image = true;
+    }
     return length < 0 ? -errno : (int)length;
 }
 
@@ -168,7 +211,12 @@ static int close_internal(int fd) {
     struct descriptor* item = active(fd);
     if (!item) { ++observed.bad_close_calls; return -EBADF; }
     item->open = false;
-    return close(fd) == 0 ? 0 : -errno;
+    int result = close(fd) == 0 ? 0 : -errno;
+    if (result == 0 && item->kind == IMAGE && observed.reuse_image_on_close) {
+        reused_descriptor = open("/dev/null", O_RDONLY | O_CLOEXEC);
+        if (reused_descriptor != fd) setup_failure("reuse closed image descriptor number");
+    }
+    return result;
 }
 
 static int sys_write_nocancel(int fd, const void* data, size_t length) {
@@ -202,12 +250,22 @@ static int dserver_rpc_mldr_path(char* output, size_t capacity, uint64_t* length
 }
 
 static int dserver_rpc_checkout(int read_fd, bool managed
+#if XNU_EXEC_PROTOCOL >= 2
+    , int image_fd
+#endif
 #if XNU_EXEC_PROTOCOL
     , uint64_t* attempt, uint64_t* identity
 #endif
 ) {
     ++observed.checkout_calls;
     observed.checkout_managed = managed;
+#if XNU_EXEC_PROTOCOL >= 2
+    observed.checkout_image_fd = image_fd;
+    if (image_fd >= 0) {
+        server_image = fcntl(image_fd, F_DUPFD_CLOEXEC, 0);
+        if (server_image < 0) setup_failure("retain server image reference");
+    }
+#endif
     struct descriptor* item = active(read_fd);
     if (!item || item->kind != PIPE_READ) setup_failure("checkout listener descriptor");
     server_read = fcntl(read_fd, F_DUPFD_CLOEXEC, 0);
@@ -253,7 +311,18 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
         return 0;
     }
     if (number == __NR_fcntl) {
-        if ((int)first != fixture_lifetime[1] || second != F_SETFD) setup_failure("unexpected native fcntl");
+        struct descriptor* item = active((int)first);
+        if (item && item->kind == IMAGE) {
+            if (second == F_GETFD) {
+                ++observed.image_getfd_calls;
+                if (observed.image_getfd_error) return -observed.image_getfd_error;
+            } else if (second == F_SETFD) {
+                ++observed.image_setfd_calls;
+                if (observed.image_setfd_error) return -observed.image_setfd_error;
+            } else setup_failure("unexpected image descriptor operation");
+        } else if ((int)first != fixture_lifetime[1] || second != F_SETFD) {
+            setup_failure("unexpected native fcntl");
+        }
         int result = fcntl((int)first, (int)second, (int)third);
         return result < 0 ? -errno : result;
     }
@@ -274,6 +343,10 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     }
     observed.lifetime_open_at_exec = fixture_lifetime[1] >= 0 && fcntl(fixture_lifetime[1], F_GETFD) >= 0;
     observed.lifetime_inheritable_at_exec = observed.lifetime_open_at_exec && !(fcntl(fixture_lifetime[1], F_GETFD) & FD_CLOEXEC);
+    struct descriptor* image = active(observed.classified_fd);
+    observed.image_open_at_exec = image && image->kind == IMAGE && fcntl(image->fd, F_GETFD) >= 0;
+    observed.image_inheritable_at_exec = observed.image_open_at_exec && !(fcntl(image->fd, F_GETFD) & FD_CLOEXEC);
+    observed.image_same_at_exec = observed.image_open_at_exec && original_image(image->fd);
     return -observed.exec_error;
 }
 
@@ -285,7 +358,8 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
 #include XNU_EXECVE_INC
 
 static const char* arguments[] = {"guest-program", "argument", NULL};
-static const char* environment[] = {"KEEP=one", "__mldr_exec=1:17:19", "KEEP=two", "__mldr_exec=bad", "__mldr_exec_extra=keep", NULL};
+static const char* environment[] = {"KEEP=one", "__mldr_exec=1:17:19", "KEEP=two", "__mldr_exec=bad", "__mldr_exec_extra=keep",
+    "__mldr_exec_fd=201", "__mldr_exec_fd=bad", "__mldr_exec_fd_extra=keep", NULL};
 
 static unsigned env_count(const char* prefix) {
     unsigned count = 0;
@@ -297,6 +371,12 @@ static unsigned env_count(const char* prefix) {
 static bool env_contains(const char* entry) {
     for (unsigned i = 0; i < observed.envc; ++i) if (strcmp(observed.env[i], entry) == 0) return true;
     return false;
+}
+
+static bool exact_image_carrier(int fd) {
+    char expected[64];
+    snprintf(expected, sizeof(expected), "__mldr_exec_fd=%d", fd);
+    return fd >= 0 && env_count("__mldr_exec_fd=") == 1 && env_contains(expected);
 }
 
 static bool cancellation_received(void) {
@@ -312,8 +392,8 @@ static void check_return_cleanup(bool cancellation, const char* description) {
 }
 
 static void version_and_path_rejection(void) {
-    const uint32_t rejected_versions[] = {0, DSERVER_EXEC_PROTOCOL_VERSION + 1};
-    for (unsigned i = 0; i < 2; ++i) {
+    const uint32_t rejected_versions[] = {0, 1, DSERVER_EXEC_PROTOCOL_VERSION + 1};
+    for (unsigned i = 0; i < 3; ++i) {
         reset_macho(); observed.version = rejected_versions[i];
         long result = sys_execve("/guest/program", arguments, environment);
         CHECK(result == -EPROTONOSUPPORT, "an absent or unsupported protocol version is rejected");
@@ -335,10 +415,18 @@ static void managed_carrier_and_error(void) {
     long result = sys_execve("/guest/program", arguments, environment);
     CHECK(result == -EACCES - 1000 && observed.exec_calls == 1 && observed.checkout_calls == 1 && observed.checkout_managed,
         "a managed invocation reaches native exec only after successful checkout");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=1:9385764210123456789:17293822569102704641"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=2:9385764210123456789:17293822569102704641"),
         "the outgoing carrier is exactly the returned Process identity and attempt in their defined order");
     CHECK(!env_contains("__mldr_exec=1:17:19") && !env_contains("__mldr_exec=bad") && env_contains("KEEP=one") &&
         env_contains("KEEP=two") && env_contains("__mldr_exec_extra=keep"), "supplied private carriers are removed while ordinary and similarly named entries survive");
+    CHECK(exact_image_carrier(observed.classified_fd) && !env_contains("__mldr_exec_fd=201") &&
+        !env_contains("__mldr_exec_fd=bad") && env_contains("__mldr_exec_fd_extra=keep"),
+        "direct Mach-O replaces supplied image carriers with exactly its own classification descriptor");
+    CHECK(observed.checkout_image_fd == observed.classified_fd && server_image >= 0 && original_image(server_image) &&
+        (fcntl(server_image, F_GETFL) & O_ACCMODE) == O_RDONLY,
+        "checkout independently retains the exact read-only classified image object");
+    CHECK(observed.image_open_at_exec && observed.image_inheritable_at_exec && observed.image_same_at_exec,
+        "the same classification object remains open and inheritable at the native-exec boundary");
     CHECK(strcmp(environment[1], "__mldr_exec=1:17:19") == 0 && strcmp(environment[3], "__mldr_exec=bad") == 0,
         "carrier replacement leaves the caller's environment strings unchanged");
     CHECK(strcmp(observed.exec_path, "/runtime/mldr") == 0 && observed.argc == 3 &&
@@ -350,10 +438,11 @@ static void managed_carrier_and_error(void) {
     CHECK(observed.cancel_calls == 1 && observed.block_calls == 1 && observed.unblock_calls == 1 && observed.signal_mask == 0 && observed.xtrace_calls == 1,
         "returned native failure cancels once and balances this invocation's signal-mask operations");
     check_return_cleanup(true, "returned native failure closes every caller-owned descriptor");
+    CHECK(original_image(server_image), "closing the caller image reference preserves the independent retained server reference");
 
     reset_macho(); observed.identity = UINT64_MAX - 1; observed.attempt = UINT64_MAX;
     (void)sys_execve("/guest/program", arguments, NULL);
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=1:18446744073709551614:18446744073709551615"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=2:18446744073709551614:18446744073709551615"),
         "wide identities are formatted completely with a null incoming environment");
     check_return_cleanup(true, "wide identity formatting retains returned-error cleanup");
 }
@@ -365,6 +454,7 @@ static void checkout_and_format_failures(void) {
     CHECK(observed.cancel_calls == 1 && observed.block_calls == 0 && observed.xtrace_calls == 0,
         "a possibly prepared failed checkout is cancelled before loader handoff");
     check_return_cleanup(true, "checkout failure closes both local listener endpoints");
+    CHECK(original_image(server_image), "a prepared checkout refusal closes the local image without closing its transferred reference");
     for (unsigned field = 0; field < 2; ++field) {
         reset_macho();
         if (field == 0) observed.identity = 0; else observed.attempt = 0;
@@ -401,8 +491,11 @@ static void script_native_and_borrowed_state(void) {
         strcmp(observed.argv[1], "/mapped/bin/sh") == 0 && strcmp(observed.argv[2], "-f") == 0 && strcmp(observed.argv[3], "/guest/script") == 0 &&
         strcmp(observed.argv[4], "argument") == 0,
         "script routing uses the managed transition and preserves interpreter arguments");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=1:9385764210123456789:17293822569102704641"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=2:9385764210123456789:17293822569102704641"),
         "scripts receive the same exact newly issued carrier contract");
+    CHECK(observed.checkout_image_fd == -1 && server_image == -1 && env_count("__mldr_exec_fd=") == 0 &&
+        env_contains("__mldr_exec_fd_extra=keep") && !observed.image_open_at_exec,
+        "scripts strip supplied image carriers and send no script descriptor in place of the interpreter");
     check_return_cleanup(true, "script native-exec failure closes caller-owned descriptors");
     reset_image(script, sizeof(script) - 1); observed.expand_error = ENOENT; observed.expand_error_at = 2;
     CHECK(sys_execve("/guest/script", arguments, environment) == -ENOENT - 1000 && observed.checkout_calls == 0,
@@ -414,8 +507,12 @@ static void script_native_and_borrowed_state(void) {
     (void)sys_execve("/native/program", arguments, environment);
     CHECK(!observed.checkout_managed && observed.exec_calls == 1 && strcmp(observed.exec_path, "/mapped/native/program") == 0 && observed.argc == 2,
         "non-managed routing does not require or mint a managed transition tuple");
-    CHECK(observed.envc == 5 && env_contains("__mldr_exec=1:17:19") && env_contains("__mldr_exec=bad"),
+    CHECK(observed.envc == 8 && env_contains("__mldr_exec=1:17:19") && env_contains("__mldr_exec=bad") &&
+        env_contains("__mldr_exec_fd=201") && env_contains("__mldr_exec_fd=bad"),
         "the scoped change preserves existing non-managed environment forwarding");
+    CHECK(observed.checkout_image_fd == -1 && server_image == -1 && !observed.image_open_at_exec &&
+        observed.image_getfd_calls == 0 && observed.image_setfd_calls == 0,
+        "native ELF forwarding has no image descriptor transfer or inheritance-flag changes");
     check_return_cleanup(true, "non-managed returned failure retains cancellation and descriptor cleanup");
 
     reset_macho(); observed.nofile = true;
@@ -437,24 +534,92 @@ static void cancellation_write_failure(void) {
     unsigned char byte;
     CHECK(server_read >= 0 && read(server_read, &byte, 1) == 0,
         "the write-failure control records EOF rather than claiming delivered cancellation");
+    CHECK(original_image(server_image), "failed cancellation still releases the local image while the independent server reference stays valid");
+}
+
+static void retained_image_and_reuse(void) {
+    reset_macho();
+    observed.replace_image_after_read = true;
+    observed.reuse_image_on_close = true;
+    long result = sys_execve("/guest/program", arguments, environment);
+    struct stat replacement, original;
+    CHECK(observed.replaced_image && stat(fixture_path, &replacement) == 0 && fstat(fixture_image, &original) == 0 &&
+        original.st_nlink == 0 && (replacement.st_dev != original.st_dev || replacement.st_ino != original.st_ino),
+        "the fixture really renames/unlinks the classified object and replaces its former pathname");
+    CHECK(result == -EACCES - 1000 && observed.open_calls == 1 && observed.image_same_at_exec &&
+        observed.image_inheritable_at_exec && exact_image_carrier(observed.classified_fd),
+        "native handoff uses the retained unlinked image without a second classification open");
+    CHECK(observed.checkout_image_fd == observed.classified_fd && original_image(server_image),
+        "the independent checkout reference still identifies the original object after pathname replacement");
+    CHECK(reused_descriptor == observed.classified_fd && fcntl(reused_descriptor, F_GETFD) >= 0 &&
+        !original_image(reused_descriptor) && observed.bad_close_calls == 0,
+        "returned-error cleanup closes the image once and preserves an unrelated reuse of its descriptor number");
+    check_return_cleanup(true, "pathname replacement does not change cancellation or local descriptor cleanup");
+}
+
+static void image_flag_errors(void) {
+    for (unsigned stage = 0; stage < 2; ++stage) {
+        reset_macho();
+        observed.reuse_image_on_close = true;
+        if (stage == 0) observed.image_getfd_error = EIO;
+        else observed.image_setfd_error = EINVAL;
+        long result = sys_execve("/guest/program", arguments, environment);
+        CHECK(result == -(stage == 0 ? EIO : EINVAL) - 1000 && observed.checkout_calls == 1 &&
+            observed.exec_calls == 0 && observed.cancel_calls == 1 && observed.block_calls == 0 && observed.xtrace_calls == 0,
+            "image inheritance-flag failure cancels the prepared attempt before native-exec preparation");
+        CHECK(observed.image_getfd_calls == 1 && observed.image_setfd_calls == stage && original_image(server_image) &&
+            reused_descriptor == observed.classified_fd && fcntl(reused_descriptor, F_GETFD) >= 0,
+            "flag-query/set failures preserve the transferred image and unrelated descriptor reuse");
+        check_return_cleanup(true, "image inheritance-flag failure closes every local owned reference");
+    }
+}
+
+static void short_images_and_descriptor_zero(void) {
+    static const char short_image[] = "abc";
+    for (unsigned length = 0; length <= 3; length += 3) {
+        reset_image(short_image, length);
+        CHECK(sys_execve("/guest/program", arguments, environment) == -ENOEXEC && observed.checkout_calls == 0 &&
+            observed.exec_calls == 0 && active_count() == 0 && observed.bad_close_calls == 0,
+            "a short classification read closes the image before reporting ENOEXEC");
+    }
+    static const char malformed_script[] = "#!/bin/sh";
+    reset_image(malformed_script, sizeof(malformed_script) - 1);
+    CHECK(sys_execve("/guest/script", arguments, environment) == -ENOEXEC && observed.checkout_calls == 0 && active_count() == 0,
+        "a malformed script closes its classification descriptor without an image handoff");
+
+    reset_macho();
+    int saved_input = fcntl(STDIN_FILENO, F_DUPFD_CLOEXEC, 3);
+    if (saved_input < 0 && errno != EBADF) setup_failure("retain fixture stdin");
+    close(STDIN_FILENO);
+    long result = sys_execve("/guest/program", arguments, environment);
+    CHECK(result == -EACCES - 1000 && observed.classified_fd == 0 && observed.checkout_image_fd == 0 &&
+        exact_image_carrier(0) && observed.image_inheritable_at_exec && original_image(server_image),
+        "descriptor zero is a valid owned direct-image handoff rather than an absent descriptor");
+    check_return_cleanup(true, "descriptor-zero failure closes the owned image and listener endpoints");
+    if (saved_input >= 0) {
+        if (dup2(saved_input, STDIN_FILENO) != STDIN_FILENO) setup_failure("restore fixture stdin");
+        close(saved_input);
+    }
 }
 
 int main(int argc, char** argv) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     alarm(10);
     if (argc != 2) { fprintf(stderr, "FAIL expected private fixture directory\n"); return 2; }
-    char path[4096];
-    if (snprintf(path, sizeof(path), "%s/image", argv[1]) >= (int)sizeof(path)) setup_failure("fixture path");
-    fixture_image = open(path, O_CREAT | O_EXCL | O_RDWR | O_CLOEXEC, 0600);
-    if (fixture_image < 0 || unlink(path) != 0) setup_failure("create private image");
+    if (snprintf(fixture_path, sizeof(fixture_path), "%s/image", argv[1]) >= (int)sizeof(fixture_path) ||
+        snprintf(retired_path, sizeof(retired_path), "%s/retired", argv[1]) >= (int)sizeof(retired_path)) setup_failure("fixture path");
     version_and_path_rejection();
     managed_carrier_and_error();
     checkout_and_format_failures();
     early_errors();
     script_native_and_borrowed_state();
     cancellation_write_failure();
+    retained_image_and_reuse();
+    image_flag_errors();
+    short_images_and_descriptor_zero();
     cleanup_case();
     close(fixture_image);
+    if (unlink(fixture_path) != 0) setup_failure("remove final image pathname");
     printf("%s (%u checks, %u failures; host caller controls only)\n", failures ? "FAILED" : "OK", checks, failures);
     return failures != 0;
 }

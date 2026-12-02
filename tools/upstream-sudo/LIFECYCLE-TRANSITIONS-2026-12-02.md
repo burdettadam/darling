@@ -1,5 +1,12 @@
 # Managed exec and fork completion — 2 December 2026
 
+This is the **protocol-1 implementation record** for candidate
+`9bddae118f8ec2d9c0a688dcd55ff19117bd591a`. Its complete execution is recorded in
+[the fourteenth-candidate report](FOURTEENTH-CANDIDATE-RESULTS.md). The subsequent
+[protocol-2 source-object handoff](EXEC-IMAGE-HANDOFF-2026-12-02.md) extends the
+checkout/check-in layouts and connects ReadableObject to direct-image loading.
+The protocol-1 descriptions and local comparison counts below remain historical.
+
 ## Agreed implementation scope
 
 The user accepted the lifecycle proposal after discussing remaining work item 2.

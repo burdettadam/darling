@@ -136,6 +136,7 @@ static void reexec32(char** argv);
 static void load32(int fd, bool expect_dylinker, struct load_results* lr);
 static void load_fat(int fd, cpu_type_t cpu, bool expect_dylinker, char** argv, struct load_results* lr);
 static void load(const char* path, cpu_type_t cpu, bool expect_dylinker, char** argv, struct load_results* lr);
+static void load_from_fd(int fd, const char* path, cpu_type_t cpu, bool expect_dylinker, char** argv, struct load_results* lr);
 static int native_prot(int prot);
 static void setup_space(struct load_results* lr, bool is_64_bit);
 static int code_signing_gate(int fd, uint64_t image_offset, struct load_results* lr);
@@ -302,7 +303,8 @@ int main(int argc, char** argv, char** envp)
 			ENV_VAR_MATCHES("__mldr_sockpath=") ||
 			ENV_VAR_MATCHES("__mldr_nofile=")   ||
 			ENV_VAR_MATCHES("__mldr_layout_retry=") ||
-			ENV_VAR_MATCHES(DSERVER_EXEC_ENV_PREFIX)
+			ENV_VAR_MATCHES(DSERVER_EXEC_ENV_PREFIX) ||
+			ENV_VAR_MATCHES(DSERVER_EXEC_IMAGE_ENV_PREFIX)
 		) {
 			char* removed_env = mldr_load_results.envp[i];
 
@@ -376,14 +378,45 @@ int main(int argc, char** argv, char** envp)
 void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char** argv, struct load_results* lr)
 {
 	int fd;
-	uint32_t magic;
+	bool inherited_source = !expect_dylinker && lr->has_exec_image;
 
-	fd = open(path, O_RDONLY);
-	if (fd == -1)
+	if (inherited_source) {
+		// The guest already opened this source. Keep that object through
+		// classification and every retry; its diagnostic pathname is not a
+		// substitute if the descriptor is missing or invalid.
+		fd = lr->exec_image_fd;
+		struct stat st;
+		int flags = fcntl(fd, F_GETFL);
+		if (flags < 0 || (flags & O_ACCMODE) != O_RDONLY ||
+#ifdef O_PATH
+			(flags & O_PATH) ||
+#endif
+			fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || lseek(fd, 0, SEEK_SET) != 0) {
+			fprintf(stderr, "mldr: invalid inherited executable descriptor\n");
+			exit(1);
+		}
+	} else {
+		// Initial launches, managed scripts and dyld retain their existing
+		// pathname route. Only the direct main-image handoff is bound here.
+		fd = open(path, O_RDONLY);
+	}
+	if (fd < 0)
 	{
 		fprintf(stderr, "Cannot open %s: %s\n", path, strerror(errno));
 		exit(1);
 	}
+
+	load_from_fd(fd, path, forced_arch, expect_dylinker, argv, lr);
+	if (inherited_source)
+		lr->exec_image_fd = -1;
+	close(fd);
+}
+
+// Borrows the original source. The outer load owns its lifetime; the image
+// loader independently owns any sealed snapshot returned by code_signing_gate.
+static void load_from_fd(int fd, const char* path, cpu_type_t forced_arch, bool expect_dylinker, char** argv, struct load_results* lr)
+{
+	uint32_t magic;
 
 	// We need to read argv[1] and detect whether it's a 32 or 64-bit application.
 	// Then load the appropriate version of dyld from the fat file.
@@ -426,8 +459,6 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 		fprintf(stderr, "Unknown file format: %s.\n", path);
 		exit(1);
 	}
-
-	close(fd);
 }
 
 static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char** argv, struct load_results* lr) {
@@ -562,6 +593,12 @@ static void process_special_env(struct load_results* lr) {
 		fprintf(stderr, "mldr: invalid or duplicate " DSERVER_EXEC_ENV_NAME " transition\n");
 		exit(1);
 	}
+	if (!dserver_exec_image_from_env((const char* const*)lr->envp,
+		&lr->exec_image_fd, &lr->has_exec_image) ||
+		(lr->has_exec_image && !lr->has_exec_transition)) {
+		fprintf(stderr, "mldr: invalid or unbound " DSERVER_EXEC_IMAGE_ENV_NAME " descriptor\n");
+		exit(1);
+	}
 
 	lr->bprefs[0] = lr->bprefs[1] = lr->bprefs[2] = lr->bprefs[3] = 0;
 	str = getenv("__mldr_bprefs");
@@ -620,6 +657,7 @@ static void unset_special_env() {
 	unsetenv("__mldr_nofile");
 	unsetenv(LAYOUT_RETRY_ENV);
 	unsetenv(DSERVER_EXEC_ENV_NAME);
+	unsetenv(DSERVER_EXEC_IMAGE_ENV_NAME);
 };
 
 int __mldr_inherited_nofile_limit(unsigned int limits[2]) {
@@ -875,7 +913,8 @@ static int checkin_process(struct load_results* lr, void* stack_hint, int lifeti
 		// Negotiate through the known call before sending a new RPC. A managed
 		// operation never falls back to legacy initial-launch check-in.
 		return dserver_rpc_exec_checkin(lr->exec_transition.process_identity,
-			lr->exec_transition.attempt, stack_hint);
+			lr->exec_transition.attempt, stack_hint,
+			lr->has_exec_image ? lr->exec_image_fd : -1);
 	}
 	return 0;
 }

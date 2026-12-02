@@ -349,9 +349,9 @@ int __darling_thread_terminate(void* stackaddr,
 	pthread_sigmask(SIG_SETMASK, &all, NULL);
 
 	if (t_server_socket != -1) {
-		checkout_result = dserver_rpc_explicit_checkout(t_server_socket, -1, false, NULL, NULL);
+		checkout_result = dserver_rpc_explicit_checkout(t_server_socket, -1, false, -1, NULL, NULL);
 	} else {
-		checkout_result = dserver_rpc_checkout(-1, false, NULL, NULL);
+		checkout_result = dserver_rpc_checkout(-1, false, -1, NULL, NULL);
 	}
 
 	if (checkout_result < 0) {

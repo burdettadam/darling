@@ -49,7 +49,8 @@ def main():
         work = Path(temporary)
         staged = work / 'loader'
         (staged / 'elfcalls').mkdir(parents=True)
-        for relative in ['loader.h', 'stack.c', 'elfcalls/elfcalls.h']:
+        for relative in ['loader.h', 'stack.c', 'elfcalls/elfcalls.h', 'fat_slice.h', 'fat_slice.c',
+                         'image_protection.h', 'image_protection.c']:
             (staged / relative).write_text(read('src/startup/mldr/' + relative))
         config = read('src/include/darling-config.h.in')
         system_root = re.search(r'(?m)^#define SYSTEM_ROOT .+$', config)
@@ -58,23 +59,32 @@ def main():
         (work / 'darling-config.h').write_text(system_root[0] + '\n')
         (work / 'environment.inc').write_text(function(source, 'process_special_env') + function(source, 'unset_special_env'))
         checkin = function(source, 'checkin_process', optional=True)
+        image_protocol = bool(function(source, 'load_from_fd', optional=True))
         (work / 'registration.inc').write_text(checkin + function(source, 'setup_space'))
         (work / 'retry.inc').write_text(function(source, 'ensure_top_range_free') + function(source, 'reexec32'))
         (work / 'main.inc').write_text(function(source, 'main'))
         (work / 'termination.inc').write_text(function(threads, '__darling_thread_terminate'))
+        (work / 'image-load.inc').write_text(function(source, 'load') +
+            function(source, 'load_from_fd', optional=True) + function(source, 'load_fat'))
+        (work / 'image-gate.inc').write_text(function(source, 'own_code_signing_state') +
+            function(source, 'code_signing_problem') + function(source, 'code_signing_gate'))
         server = root / 'src/external/darlingserver'
         subprocess.run(['python3', '-B', str(server / 'scripts/generate-rpc-wrappers.py'),
                         str(work / 'darlingserver/rpc.h'), str(work / 'rpc-internal.h'),
                         str(work / 'rpc.c'), 'darlingserver/rpc.h'], check=True)
         command = shlex.split(args.cc) + ['-std=gnu11', '-g', '-O1', '-Wall', '-Wextra', '-Werror',
                    '-pthread', '-I' + str(work), '-I' + str(staged), '-I' + str(server / 'include'),
-                   '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0')]
+                   '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0'),
+                   '-DMLDR_HAS_IMAGE_PROTOCOL=' + ('1' if image_protocol else '0')]
         if args.sanitize:
             command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
-        command += [str(fixture), '-o', str(work / 'test')]
-        subprocess.run(command, check=True)
+        subprocess.run(command + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
         result = subprocess.run([str(work / 'test')], timeout=20)
-        return result.returncode
+        subprocess.run(command + [str(fixture.with_name('exec_image.c')),
+                       str(staged / 'fat_slice.c'), str(staged / 'image_protection.c'),
+                       '-o', str(work / 'image-test')], check=True, timeout=30)
+        image_result = subprocess.run([str(work / 'image-test'), str(work)], timeout=20)
+        return result.returncode or image_result.returncode
 
 
 if __name__ == '__main__':

@@ -1,25 +1,30 @@
 # Loader managed-exec transition
 
-The loader now connects the matched-runtime ordinary-exec protocol declared in
-`darlingserver/exec-transition.h`. The private carrier identifies an existing
-Process and one pending attempt. It supplies no executable trust, guest owner
-projection, native privilege or new saved-ID formula.
+The loader connects version 2 of the matched-runtime ordinary-exec protocol
+declared in `darlingserver/exec-transition.h`. One private carrier identifies an
+existing Process and pending attempt; a second can identify the inherited
+read-only source descriptor for a direct Mach-O image. These fields supply no
+executable trust, guest owner projection, native privilege or new saved-ID
+formula.
 
 ## Startup and completion
 
 `process_special_env` parses the original `envp` with the shared strict parser.
-An absent `__mldr_exec` selects initial launch. Malformed or duplicate fields
-terminate startup before image loading or registration; `getenv` is not used to
-select one of several carriers. The tuple remains in `load_results`, and its
-environment representation survives the existing layout retry and architecture
-re-exec paths, which occur before registration.
+An absent `__mldr_exec` selects initial launch only when `__mldr_exec_fd` is also
+absent. The image field is a canonical decimal descriptor from 0 through
+`INT_MAX`; it requires a valid tuple. Malformed or duplicate fields terminate
+startup before image loading or registration; `getenv` is not used to select
+one of several carriers. Both values remain in `load_results`, and their
+environment representations survive the existing layout retry and architecture
+re-exec paths, which occur before registration. A tuple without an image field
+retains the existing managed-script route.
 
 During setup, `checkin_process` has two routes:
 
 | Route | Required call order |
 |---|---|
-| Initial launch | Existing `checkin`, including the lifetime reader, then the known `mldr_path(NULL, 0, ...)` call to require protocol version 1. |
-| Managed replacement | Known `mldr_path` version check, then `exec_checkin` with the exact Process/attempt tuple and current main-stack hint. No legacy check-in fallback. |
+| Initial launch | Existing `checkin`, including the lifetime reader, then the known `mldr_path(NULL, 0, ...)` call to require protocol version 2. |
+| Managed replacement | Known `mldr_path` version check, then `exec_checkin` with the exact Process/attempt tuple, current main-stack hint and original source descriptor, or `-1` for the descriptor-free script route. No legacy check-in fallback. |
 
 Initial registration precedes version negotiation because an ordinary RPC must
 not register the Process before its legacy lifetime reader is delivered. A
@@ -29,7 +34,7 @@ route, a missing inherited writer is an error; the loader does not silently
 create an unregistered replacement pipe. A supplied inherited writer retains
 the existing socket-bitmap placement and ownership behavior.
 
-Setup removes the carrier from native `environ`. Before building the guest
+Setup removes both carriers from native `environ`. Before building the guest
 stack, main also filters the original environment array, which can differ from
 `environ` after a native `setenv`. Removal compacts pointers and zeroes the
 removed string while preserving every surviving string address. This avoids
@@ -48,8 +53,48 @@ The server's early `exec_checkin` owns task/thread/code-signing reset; completio
 does not clear newly registered image metadata. It applies only the reviewed
 ordinary-exec effect and notification. Trusted set-ID activation and shared
 filesystem ownership authority remain separate work. Native thread teardown
-passes null pointers for both appended Checkout outputs and preserves its
-existing exit path.
+passes `-1` for Checkout's image input and null pointers for both outputs,
+preserving its existing exit path.
+
+## Original source and mapping snapshot
+
+For a direct descriptor-bound main image, `load` consumes the inherited source
+instead of opening the diagnostic pathname. It checks that the descriptor is
+read-only and refers to a regular file, rejects `O_PATH`, and seeks to offset
+zero: XNU's classification read has already advanced the shared open-file
+offset. An invalid or unreadable source terminates loading without a pathname
+fallback. The server independently compares the transferred descriptor with
+the object retained for the exact attempt before replacement publication and
+main-image mapping; the private numeric field is not itself proof of identity.
+
+`load_from_fd` borrows that source for thin-image dispatch and the existing fat
+selector. A fat image retains the whole file while selection determines a
+slice offset. The source survives both pre-registration retry paths. On normal
+return from the outer main load, its stored descriptor slot becomes `-1` and
+the source closes once. A fatal loader exit instead releases process-owned
+descriptors through native process teardown. The descriptor is never handed
+to guest code as a private loader resource.
+
+Initial launches, descriptor-free managed scripts and dyld keep their existing
+pathname opens. In particular, a script's classification descriptor is not
+substituted for its interpreter, and the main source does not stand for dyld
+or subsequent libraries. This work does not expand the XNU caller's existing
+recognized image formats or qualify an interpreter/image chain.
+
+`code_signing_gate` and the mapper retain their existing policy. Under enforce,
+the actual source is copied to a separately sealed memfd, checked and mapped
+from that copy. The original source still reaches replacement check-in and is
+owned by the outer load; the mapper owns and closes its distinct snapshot.
+The snapshot's native owner or writable open-description mode is not source
+ownership evidence. Off/warn continue to use the source directly. An open
+source does not freeze bytes, metadata or fat selection, and snapshot creation
+does not establish atomic capture of source ownership and contents.
+
+The server's `ReadableObject` retains its required native metadata contract,
+including `STATX_MNT_ID`. The first target supplies that capability; unavailable
+required metadata remains an explicit error. This increment does not promise
+the new descriptor route on older unsupported hosts, weaken metadata evidence,
+choose persistence or activate set-ID.
 
 ## Actual-source controls
 
@@ -68,7 +113,14 @@ shared transition parser and freshly generated RPC declarations. Extraction
 masks comments and literals only to locate complete definitions; the compiled
 bodies are unchanged. Test boundaries control memory mapping, image loading,
 RPC endpoints, process exit and final guest transfer. They do not implement a
-credential state machine or provide an alternate loader protocol.
+credential state machine or provide an alternate loader protocol. A second
+fixture executes the actual complete `load`, `load_from_fd`, `load_fat` and
+code-signing gate definitions with the actual `fat_slice.c` and
+`image_protection.c`. Its architecture mapper and signature RPC are controlled
+boundaries; regular-file descriptors, alias/unlink/path replacement, offset
+selection and sealed memfd copies are real. The controlled mapper releases its
+snapshot as the unchanged production mapper does; this is not an execution of
+the complete production Mach-O mapper or signature verifier.
 
 The real stack builder writes into bounded test-owned storage; controls inspect
 the resulting guest environment vector. Native environment operations remain
@@ -81,13 +133,22 @@ and require completion after all successful preparation stages.
 
 Layout and architecture retry controls inspect the actual handoff before
 registration. A separate bounded child performs a **real native exec** through
-the actual layout-retry function, confirms the unchanged carrier in the new
-process, reaches the existing retry limit and is reaped. The architecture
+the actual layout-retry function, confirms both unchanged carriers and reads
+the inherited unlinked source in the new process, reaches the existing retry
+limit and is reaped. The architecture
 re-exec control intercepts its native exec call; it does not execute an i386
 loader. Mapping and image-validation boundaries are controlled, so these tests
 do not establish Mach-O acceptance or code-signing enforcement themselves.
 
-All **43 checks pass** normally and with ASan/UBSan on native x86_64 GCC 14.2.0.
+All **88 checks pass** (60 startup/protocol and 28 native image checks), normally
+and with ASan/UBSan on native x86_64 GCC 14.2.0. New controls include canonical
+descriptor bounds, duplicate/unbound carriers, actual source FD zero, closed,
+writable, `O_PATH` and nonregular inputs, descriptor reuse, the distinct dyld
+route, and mutable source versus sealed snapshot observations. Fatal-exit
+controls intercept exit to inspect the boundary, then the fixture closes its
+own remaining references; they do not claim that an intercepted exit performed
+native process teardown.
+
 LeakSanitizer is disabled in this executor. The exact CMake registration,
 `mldr_exec_transition`, passes **1/1** in a focused host configuration. It has a
 30-second timeout and rejects `FAIL` or `BLOCKED`; the native retry's pipe wait
@@ -98,10 +159,29 @@ locals/parameters, signed loop comparisons in the old stack builder, and the
 unused generated call-name helper. The new protocol functions and fixture keep
 `-Wall -Wextra -Werror`; no production warning setting is changed.
 
-### Before and after
+### Descriptor-handoff baseline
 
-Baseline root `a7d32c74d7b7aa046b1eb95e134cb9395af7edb9` executes **36 controls
-with 20 failures**. Its actual loader does not parse/negotiate the carrier,
+Baseline root `9bddae118f8ec2d9c0a688dcd55ff19117bd591a` runs **87 controls with
+37 failures**: 60 startup/protocol controls with 14 failures and 27 native image
+controls with 23 failures. One direct assertion of the newly added source slot
+is unavailable on that original `loader.h`. The historical source still
+reopens the pathname, ignores the image carrier and does not send the image
+descriptor to check-in. This comparison compiles unchanged historical bodies
+against the proposed shared version-2 contract, with signature-only adapters
+adding `-1` image inputs to the old RPC calls; it is not an old complete runtime.
+
+```sh
+baseline_status=0
+python3 -B tests/mldr/run-exec-transition.py \
+    --baseline 9bddae118f8ec2d9c0a688dcd55ff19117bd591a || baseline_status=$?
+test "$baseline_status" -ne 0
+```
+
+### Preserved protocol-1 evidence
+
+The original protocol-1 fixture passed **43 checks**. Its baseline root
+`a7d32c74d7b7aa046b1eb95e134cb9395af7edb9` executed **36 controls with 20
+failures**. That loader does not parse/negotiate the carrier,
 identify replacement check-in or call completion, and the independent native
 environment array exposes the old string-compaction problem. The seven direct
 tests of the new registration helper cannot run on that baseline because the
@@ -109,13 +189,32 @@ helper does not exist. The baseline retains its original `loader.h` and all
 function bodies; only its old two-argument Checkout calls receive a signature
 adapter supplying the newly appended null output pointers.
 
-Reproduce the failing baseline without moving the checkout:
+Reproduce that original comparison with the pinned original fixture and shared
+protocol, without moving either checkout. The selected files are staged in a
+private temporary directory; `GIT_DIR` is used only for the final read-only
+historical source reads:
 
 ```sh
+loader_history_root=$(mktemp -d)
+loader_current_git_dir=$(git rev-parse --absolute-git-dir)
+git archive 9bddae118f8ec2d9c0a688dcd55ff19117bd591a \
+    tests/mldr/exec_transition.c tests/mldr/run-exec-transition.py \
+    src/startup/mldr/mldr.c src/startup/mldr/loader.h src/startup/mldr/stack.c \
+    src/startup/mldr/elfcalls/threads.c src/startup/mldr/elfcalls/elfcalls.h \
+    src/include/darling-config.h.in | tar -x -C "$loader_history_root"
+mkdir -p "$loader_history_root/src/external/darlingserver"
+git -C src/external/darlingserver archive 041e85eda5c74ab7b118fa02dff29ac53eaa8e84 \
+    include/darlingserver scripts/generate-rpc-wrappers.py | \
+    tar -x -C "$loader_history_root/src/external/darlingserver"
+python3 -B "$loader_history_root/tests/mldr/run-exec-transition.py" \
+    --source-root "$loader_history_root"
 baseline_status=0
-python3 -B tests/mldr/run-exec-transition.py \
+GIT_DIR="$loader_current_git_dir" \
+python3 -B "$loader_history_root/tests/mldr/run-exec-transition.py" \
+    --source-root "$loader_history_root" \
     --baseline a7d32c74d7b7aa046b1eb95e134cb9395af7edb9 || baseline_status=$?
 test "$baseline_status" -ne 0
+rm -rf -- "$loader_history_root"
 ```
 
 These are native component controls. They do not supply the full guest exec

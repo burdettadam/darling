@@ -46,6 +46,8 @@ def main():
     # This selects only the fixture's old/new RPC signatures for a historical
     # comparison. The selected sys_execve and helper bodies remain unchanged.
     protocol = int("#include <darlingserver/exec-transition.h>" in text)
+    if "dserver_exec_image_format(" in text:
+        protocol = 2
     names = ("istext", "env_has_name", "env_value", "env_append",
              "android_ld_library_path", "sys_execve")
     extracted = extract(text, source, names)

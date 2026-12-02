@@ -1,5 +1,31 @@
 # XNU exec caller controls
 
+## Direct Mach-O descriptor handoff
+
+The current caller uses matched protocol version 2. A direct Mach-O image keeps
+the descriptor opened by `sys_open_nocancel` for classification, passes that
+same descriptor in Checkout, and names it canonically in `__mldr_exec_fd` for
+the loader. Checkout transfers a separate server reference; a successful native
+exec transfers the caller's surviving local reference to the loader. The caller
+does not reopen the pathname. The existing `sys_read_nocancel` advances the
+open-file offset, so a consumer must use positional reads or normalize the offset
+at its own boundary rather than assuming it starts at zero.
+
+Before native exec, checked `F_GETFD` and `F_SETFD` clear only `FD_CLOEXEC` on the
+owned image. Failure cancels the prepared attempt and closes the local image
+and pipe endpoints. Every returned native-exec error likewise releases the
+caller-owned image, including cancellation-write errors. Classification errors,
+short images and listener-creation failures close their earlier owned reference.
+
+Scripts close their classification descriptor and continue the existing
+interpreter route, passing image descriptor `-1`. All managed routes remove
+caller-supplied transition and image carriers; only direct Mach-O appends the
+actual owned image descriptor. Native ELF routing and environment forwarding
+retain their existing behavior. This establishes object continuity, not image
+immutability, executable trust, guest ownership or a new set-ID policy.
+
+## Running the actual-source controls
+
 `run-xnu-exec-transition.py` compiles the actual `sys_execve` body and its five
 local helpers from
 `src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c`.
@@ -19,22 +45,26 @@ ASAN_OPTIONS=detect_leaks=0 python3 -B tests/mldr/run-xnu-exec-transition.py --c
 The registered CTest is `mldr_xnu_exec_transition`. Its outer deadline is 60
 seconds; the driver bounds compilation to 30 seconds and execution to 15,
 and the native fixture also arms a ten-second alarm. Temporary image data is
-created with mode 0600 under the driver's private directory and immediately
-unlinked. No binary image is executed.
+created with mode 0600 under the driver's private directory. Each case removes
+its prior files; the rename control also unlinks the original while its open
+references remain live. No binary image is executed.
 
 ## What the controls observe
 
 The fixture provides controlled RPC, vchroot, errno-conversion, signal-mask,
 platform and native-exec boundaries. Classification reads use a real native
-regular-file descriptor. Checkout uses a real close-on-exec pipe and duplicates
-its read end to model a server retaining the listener. Each error-path assertion
+read-only regular-file descriptor. Checkout uses a real close-on-exec pipe and
+duplicates its read end to model a server retaining the listener. It separately
+duplicates the supplied image descriptor, preserving native object identity and
+read-only access. This caller fixture does not perform real SCM_RIGHTS transfer;
+the generated transport has its own native socket controls. Each error-path assertion
 observes local descriptor ownership and the independent retained reader's byte
 and EOF state before fixture teardown. The failure-byte-write control records
 EOF without claiming that cancellation was delivered.
 
-The 54 assertions cover:
+The 84 assertions cover:
 
-- Absent or unsupported protocol versions and an oversized returned loader
+- Absent, version-1 or unsupported protocol versions and an oversized returned loader
   path rejected before image opening, listener creation or checkout.
 - Exact managed-image carrier formatting from the two values returned by
   checkout, including wide unsigned values, invalid zero components, and a
@@ -42,8 +72,20 @@ The 54 assertions cover:
   the oracle does not call the production formatter.
 - Removal of multiple caller-supplied private carriers, retention of ordinary
   and similarly named entries, and preservation of the caller's strings.
+- Direct-image descriptor identity, read-only access, inheritance flags and
+  the canonical descriptor-zero case. Expected descriptor strings use native
+  `snprintf` against the observed classification descriptor, independently of
+  the production formatter.
+- Actual rename, unlink and replacement of the classification pathname before
+  Checkout. Both the separately retained server reference and native-exec
+  boundary still identify the original device/inode, size and fixture bytes.
+- Native descriptor-number reuse immediately after image close, demonstrating
+  that returned-error cleanup leaves the unrelated replacement descriptor open.
+  Both inheritance-flag operations have returning-error controls, before any
+  native-exec preparation, with cancellation and local-reference cleanup.
 - Managed Mach-O and script argument routing, including interpreter arguments;
-  unchanged native ELF environment forwarding remains explicit.
+  scripts strip supplied image carriers without substituting their script file
+  for the interpreter. Native ELF descriptor/environment behavior remains explicit.
 - Error returns from loader-path lookup, path expansion, image open/read,
   listener creation, checkout and native exec. These controls include cleanup
   after a checkout error that occurs after the fixture retains a server copy.
@@ -66,7 +108,7 @@ this fixture. Those remain separate tests and acceptance requirements.
 ## Historical comparison
 
 The optional `--execve-source` selects an earlier source file. The driver then
-adapts only the fixture's old or new RPC function signatures; selected caller
+adapts only the fixture's pre-protocol, version-1 or version-2 RPC signatures; selected caller
 and helper bodies are still compiled unchanged. The current shared transport
 header supplies the test's proposed contract, so the historical comparison is
 an old caller evaluated against that contract, not a reconstruction of an old
@@ -75,17 +117,27 @@ complete runtime.
 For example, preserve the historical source outside the checkout:
 
 ```sh
-git -C src/external/xnu show c22807a0d9caf8eec275560cb77bb77f6a4f61f7:darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c > /tmp/xnu-execve-c22807a0.c
+git -C src/external/xnu show c9cfaaeb3fc7408eb15134300c428e3e5cbd6439:darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c > /tmp/xnu-execve-c9cfaaeb.c
 baseline_status=0
-python3 -B tests/mldr/run-xnu-exec-transition.py --cc cc --execve-source /tmp/xnu-execve-c22807a0.c || baseline_status=$?
+python3 -B tests/mldr/run-xnu-exec-transition.py --cc cc --execve-source /tmp/xnu-execve-c9cfaaeb.c || baseline_status=$?
 test "$baseline_status" -ne 0
 ```
 
-The recorded local comparison ran all 54 assertions: that historical source
+The current descriptor-handoff comparison runs all 84 assertions. The previous
+version-1 caller at `c9cfaaeb3fc7408eb15134300c428e3e5cbd6439` (SHA-256
+`924af38baa109f563778c2ccb823b146d21002910ee3ae4638bd0c023e57e2d8`)
+fails 14 assertions with exit status 1. Those failures expose the missing image
+handoff, supplied image-carrier handling and checked inheritance setup. Current
+caller bodies pass all 84 normally and with ASan/UBSan. Because the comparison
+uses the current shared header, its unchanged version-1 caller body also sees
+the current version constant and tuple formatter. This is a caller-body
+comparison for the new descriptor contract, not a mixed-version runtime test.
+
+The preceding protocol-only fixture recorded 54 assertions: its historical
+source at `c22807a0d9caf8eec275560cb77bb77f6a4f61f7`
 (SHA-256 `85d4774c08563315216ce5036bc7ff94351466d1b3e7e25cec81963d2357c1ac`)
 failed 17, including version handling, carrier replacement, checkout-error
-cleanup and classification-read cleanup. The repaired caller (SHA-256
-`924af38baa109f563778c2ccb823b146d21002910ee3ae4638bd0c023e57e2d8`)
+cleanup and classification-read cleanup. The repaired version-1 caller above
 passed all 54 both normally and with ASan/UBSan. LeakSanitizer is unavailable in
 this executor, so the sanitizer run explicitly disabled it; native descriptor
 accounting and retained-reader assertions remained enabled.

@@ -169,7 +169,7 @@ add_executable(mldr_exec_policy_test ${CMAKE_SOURCE_DIR}/tests/mldr/exec_policy.
 target_include_directories(mldr_exec_policy_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME mldr_exec_policy COMMAND mldr_exec_policy_test)
 
-# Actual loader startup/stack/retry bodies with controlled RPC and mapping boundaries.
+# Actual loader startup/stack/retry and held-image bodies with controlled RPC and mapping boundaries.
 add_test(NAME mldr_exec_transition
 	COMMAND python3 "${CMAKE_SOURCE_DIR}/tests/mldr/run-exec-transition.py"
 		--source-root "${CMAKE_SOURCE_DIR}" --cc "${CMAKE_C_COMPILER}")
