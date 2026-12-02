@@ -28,12 +28,13 @@ described below:
 
 | Work | Interface | Qualification boundary |
 |---|---|---|
-| Ordinary accounts and PAM account-only behavior | `results/account-contracts.status`, `account-contracts/results/ctest.xml`, phase `direct` | All six `guest-accounts.*` cases, unchanged before/after real inputs, bound fixture dependency and complete direct cleanup. Does not qualify privileged metadata, passwords, credentials, sessions or sudo authentication. |
+| Ordinary accounts and PAM account-only behavior | `results/account-contracts.status`, `account-contracts/results/ctest.xml`, phase `direct` | All eight `guest-accounts.*` cases, unchanged before/after real inputs, bound fixture dependency and complete direct cleanup. The two reentrant cases are new requirements awaiting the next candidate's evidence. Does not qualify privileged metadata, passwords, credentials, sessions or sudo authentication. |
 | Actual credential transition boundaries | `results/credential-transition-boundaries.status`, `privilege-contracts/results/credential-transition-boundaries.xml`, phase `primitives` | Required M2 evidence for `guest-credentials.fork-boundary-snapshot` and `.exec-transaction-boundary`. Producer remains unimplemented; existing child-independence and malformed-binary cases cannot substitute. |
 | Finished Debian archive preparation | `results/package-artifacts.status`, `package-artifacts/results/{prerequisites,report,archives}.json`, phase `package-artifacts` | Archive inspection only after every earlier gate except native package lifecycle passes. No new acceptance gate or package lifecycle result is supplied; blocked preparation has no archives receipt. |
 
 The account cases are `guest-accounts.lookup`, `.groups`, `.opendirectory`,
-`.pam-same-user`, `.pam-denied-shell` and `.pam-unknown`. The existing privileged
+`.pam-same-user`, `.pam-denied-shell`, `.pam-unknown`, `.reentrant-concurrent`
+and `.reentrant-buffers`. The existing privileged
 tests remain independently required. The new artifact phase is separate from
 `packages`, so artifact preparation cannot seal or fill later lifecycle outputs.
 

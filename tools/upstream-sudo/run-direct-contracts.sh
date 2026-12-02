@@ -178,6 +178,7 @@ account_build_status=0
 (
     compile "$recipe/account-contracts/account-contract.c" account-contract \
         "$recipe/account-contracts/installed-groups.c" "$recipe/account-contracts/account-directory.c" \
+        "$recipe/account-contracts/account-reentrant.c" \
         -framework CoreFoundation -framework OpenDirectory -lpam
 ) >"$work/logs/account-fixture-build.log" 2>&1 || account_build_status=$?
 cat "$work/logs/account-fixture-build.log"

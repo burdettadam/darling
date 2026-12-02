@@ -299,7 +299,7 @@ class LedgerControls(unittest.TestCase):
         gates = {row['gate']: row for row in report['gates']}
         ordinary = gates['Ordinary account, directory and PAM account checks']
         self.assertEqual(ordinary['status'], 'passed', ordinary)
-        self.assertEqual(ordinary['tests'], 6)
+        self.assertEqual(ordinary['tests'], 8)
         self.assertEqual(ordinary['evidence']['account_fixture_sha256'], 'f' * 64)
         for name in ('Real PAM and account/session', 'Sudo authentication and account rejection'):
             self.assertEqual(gates[name]['status'], 'failed')
@@ -331,6 +331,25 @@ class LedgerControls(unittest.TestCase):
                     if row['gate'] == requirement[0])
         self.assertEqual(gate['status'], 'failed')
         self.assertIn('missing cases:', ' '.join(gate['problems']))
+
+    def test_previous_six_account_cases_cannot_qualify_reentrant_contracts(self):
+        self.make_receipt()
+        outputs = self.account_outputs()
+        requirement = next(row for row in ledger.REQUIREMENTS if 'account-contracts' in row[2])
+        xml = ET.fromstring(outputs[requirement[3]])
+        for node in list(xml):
+            if node.get('name') in ('guest-accounts.reentrant-concurrent',
+                                     'guest-accounts.reentrant-buffers'):
+                xml.remove(node)
+        xml.set('tests', '6')
+        outputs[requirement[3]] = ET.tostring(xml, encoding='unicode')
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
+                    if row['gate'] == requirement[0])
+        self.assertEqual(gate['status'], 'failed')
+        problems = ' '.join(gate['problems'])
+        self.assertIn('guest-accounts.reentrant-concurrent', problems)
+        self.assertIn('guest-accounts.reentrant-buffers', problems)
 
     def test_skipped_account_rejection_cannot_pass(self):
         self.make_receipt()

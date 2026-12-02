@@ -198,7 +198,8 @@ AUTHENTICATION_CASES = tuple("guest-sudo-auth." + case for case in (
     "correct-password", "wrong-password", "unknown-account", "locked-account", "session-close"))
 PAM_CASES = ("guest-pam.password-lifecycle",)
 ACCOUNT_CASES = tuple("guest-accounts." + case for case in (
-    "lookup", "groups", "opendirectory", "pam-same-user", "pam-denied-shell", "pam-unknown"))
+    "lookup", "groups", "opendirectory", "pam-same-user", "pam-denied-shell", "pam-unknown",
+    "reentrant-concurrent", "reentrant-buffers"))
 ACCOUNT_IMAGE = "/opt/darling-account-contracts/account-contract"
 DELIVERY_SCENARIOS = ("fresh", "existing", "restarted")
 DELIVERY_CONTRACT_CASES = POLICY_CASES + COMMAND_CASES + PAM_CASES + AUTHENTICATION_CASES
