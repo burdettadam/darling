@@ -165,7 +165,7 @@ def owned_paths(work, prefix, journal, output=None):
         raise ValueError('Host sudo must identify the ordinary owner of this experiment')
     paths = [prefix, journal] + ([output] if output is not None else [])
     for path in paths:
-        if not path.is_absolute() or work not in path.parents:
+        if not path.is_absolute() or work not in path.parents or path.resolve() != path:
             raise ValueError('Prefix, stage and transaction must be distinct children of --work')
         for other in paths:
             if path != other and (path in other.parents or other in path.parents):

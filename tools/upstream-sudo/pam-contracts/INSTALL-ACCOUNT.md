@@ -80,8 +80,10 @@ Cleanup may call restore whenever `account-transaction/state.json` exists. A
 successful no-op. An `applying` transaction supports partial-copy recovery;
 `installed` restores the completed transaction. Restoration verifies all
 installed files and original backup objects before overwriting any destination.
-It refuses an intervening writer's changed installed file. New guest state in
-created directories is retained, not recursively deleted. The parent runner may
+It refuses an intervening writer's changed installed file or a directory
+redirected through a symbolic link. New guest state in created directories is
+retained, not recursively deleted. An empty directory whose identity, owner,
+mode or extended attributes changed is also retained. The parent runner may
 later discard the entire owned prefix after shutdown.
 
 Only a redacted summary is printed: status, service selection, account count,

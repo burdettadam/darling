@@ -190,6 +190,33 @@ class PrefixInstallation(unittest.TestCase):
         self.assertEqual(marker.read_text(), 'created by guest fixture')
         self.originals_equal()
 
+    def test_replaced_or_changed_empty_home_is_preserved(self):
+        plan = self.ordinary_control_plan()
+        engine.apply_plan(plan, self.journal)
+        replaced = self.prefix / 'Users/darling-sudo-test-auth'
+        saved = self.prefix / 'saved-home'
+        replaced.rename(saved)
+        replaced.mkdir(mode=0o700)
+        changed = self.prefix / 'Users/darling-sudo-test-auth-locked'
+        changed.chmod(0o750)
+        result = installer.restore_transaction(plan, self.journal)
+        self.assertTrue(replaced.is_dir())
+        self.assertEqual(changed.stat().st_mode & 0o7777, 0o750)
+        self.assertIn('Users/darling-sudo-test-auth', result['retained_state_directories'])
+        self.assertIn('Users/darling-sudo-test-auth-locked', result['retained_state_directories'])
+        self.originals_equal()
+
+    def test_replaced_home_symlink_blocks_restore_before_file_changes(self):
+        plan = self.ordinary_control_plan()
+        engine.apply_plan(plan, self.journal)
+        home = self.prefix / 'Users/darling-sudo-test-auth'
+        home.rmdir()
+        home.symlink_to('/private/etc')
+        before = engine.object_receipt(self.prefix / 'private/etc/passwd')
+        with self.assertRaises(ValueError):
+            installer.restore_transaction(plan, self.journal)
+        self.assertEqual(engine.object_receipt(self.prefix / 'private/etc/passwd'), before)
+
     def test_prepared_no_effects_restores_without_live_stage(self):
         plan = self.plan()
         (self.stage / 'manifest.json').unlink()
@@ -217,6 +244,8 @@ class PrefixInstallation(unittest.TestCase):
                 installer.owned_paths(self.work, self.prefix, self.prefix / 'nested', self.stage)
             with self.assertRaises(ValueError):
                 installer.owned_paths(self.work, self.prefix, self.journal, self.prefix)
+            with self.assertRaises(ValueError):
+                installer.owned_paths(self.work, self.work / '../outside', self.journal, self.stage)
             with mock.patch.dict(os.environ, {'SUDO_DARLING_EXPERIMENT': str(self.prefix)}):
                 with self.assertRaises(ValueError):
                     installer.owned_paths(self.work, self.prefix, self.journal, self.stage)

@@ -180,7 +180,8 @@ def apply_plan(plan, transaction):
     for item in plan['files']:
         if item['before'] is not None and item['before']['device'] != transaction.stat().st_dev:
             raise ValueError('A package destination is on a different filesystem: ' + item['guest'])
-    state = {'format': 1, 'status': 'applying', 'created_directories': [], 'installed': {}}
+    state = {'format': 1, 'status': 'applying', 'created_directories': [],
+             'directory_receipts': {}, 'installed': {}}
     save(transaction / 'state.json', state)
     backup = transaction / 'objects'
     backup.mkdir()
@@ -189,9 +190,12 @@ def apply_plan(plan, transaction):
         if os.path.lexists(path):
             raise ValueError('New package directory appeared after preparation: ' + item['guest'])
         path.mkdir(mode=item['mode'])
+        state['created_directories'].append(item['native'])
+        state['directory_receipts'][item['native']] = object_receipt(path)
+        save(transaction / 'state.json', state)
         os.chown(path, *item.get('native_owner', plan['native_owner']))
         path.chmod(item['mode'])
-        state['created_directories'].append(item['native'])
+        state['directory_receipts'][item['native']] = object_receipt(path)
         save(transaction / 'state.json', state)
     for item in plan['files']:
         path = root / item['native']
@@ -229,6 +233,25 @@ def restore_plan(plan, transaction):
         temporary = root / item['temporary']
         if temporary.is_dir() and not temporary.is_symlink():
             raise ValueError('Unexpected directory at transaction temporary path')
+    retained, removable_directories = [], []
+    for item in plan['directories']:
+        path = root / item['native']
+        if str(destination(root, item['guest'], follow_final=True).relative_to(root)) != item['native']:
+            raise ValueError('Created directory destination changed before restore: ' + item['guest'])
+        if not os.path.lexists(path):
+            continue
+        current = object_receipt(path)
+        if current['kind'] != 'directory':
+            raise ValueError('Created directory was replaced by a different object: ' + item['guest'])
+        recorded = state.get('directory_receipts', {}).get(item['native'])
+        # Normal child creation/removal changes directory mtime and link count.
+        # Changed identity, ownership, mode or xattrs belongs to another writer.
+        stable = lambda receipt: {key: value for key, value in receipt.items()
+                                  if key not in ('mtime_ns', 'links')}
+        if recorded is None or stable(current) != stable(recorded):
+            retained.append(item['native'])
+        else:
+            removable_directories.append(item['native'])
     restore = []
     for item in plan['files']:
         path = root / item['native']
@@ -264,8 +287,7 @@ def restore_plan(plan, transaction):
             if temporary.is_dir() and not temporary.is_symlink():
                 raise ValueError('Unexpected directory at transaction temporary path')
             temporary.unlink()
-    retained = []
-    for name in reversed([item['native'] for item in plan['directories']]):
+    for name in reversed(removable_directories):
         path = root / name
         if not path.exists():
             continue
