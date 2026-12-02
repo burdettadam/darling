@@ -26,6 +26,13 @@ suite was reached. See [THIRD-CANDIDATE-RESULTS.md](THIRD-CANDIDATE-RESULTS.md).
 Later native ownership and image-parser corrections belong to the fourth
 candidate and do not change these results.
 
+The fourth candidate, `6c4c8b1aca5713b2ae54981507d726ac526e2828`, recorded
+5 passed, 11 failed and 6 not-run gates. All four direct-prefix startups and
+the before/after PAM input checks passed. All 24 direct CTests were attempted,
+but guest ownership and privileged-entry failures prevented the intended sudo,
+authentication and session behavior. Cleanup completed without waiving those
+failures. See [FOURTH-CANDIDATE-RESULTS.md](FOURTH-CANDIDATE-RESULTS.md).
+
 Milestone 1 (ownership backend and process-lifecycle boundaries) belongs to the
 other chat. Its implementation and qualification remain prerequisites; this
 track does not replace that work. The continuation starts at candidate
@@ -57,8 +64,9 @@ service; it does not supply the missing production system package service.
 The [account installer](pam-contracts/INSTALL-ACCOUNT.md) operates only on an
 owned, initialized, stopped experiment prefix. It checks source hashes and
 absent destinations, preserves original native objects by move, and supports
-restoration after partial installation or failed tests. Requested UID/GID values
-are native staging metadata; the guest ownership view requires a separate check.
+restoration after partial installation or failed tests. Native ownership follows
+the initialized prefix and preserves existing file owners. Requested guest
+UID/GID values remain separate mandatory assertions.
 Its host controls do not qualify ownership, set-ID execution or PAM.
 
 The [input receipt](pam-contracts/INPUTS.md) privately checks the installed account
