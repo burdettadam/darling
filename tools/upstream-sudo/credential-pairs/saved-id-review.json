@@ -1,0 +1,443 @@
+{
+  "bound_sources": {
+    "tools/darwin-credential-contracts/CMakeLists.txt": "31dfde668ef7008cfa318939d4e75bf789886d3328dca8d178fc6e74e3b81613",
+    "tools/darwin-credential-contracts/OBSERVATIONS.md": "735f5209df236411f3a6f14f2a4c2cd32205142cc1080a302238cba9629abafc",
+    "tools/darwin-credential-contracts/credential-pairs.c": "733213c407ce00977133c594af726e4263ca5c024a037963f348772d5fe8b65a",
+    "tools/upstream-sudo/credential-pairs/CMakeLists.txt": "4c3b651e3f235a466d4dc830606c52998079f3408f25a73ec7b74a7742d31c60",
+    "tools/upstream-sudo/credential-pairs/SAVED-ID-REVIEW.md": "41ec3fe1669a7a33332afaed22a14b58ded84fe89c1f06c68f9b1a1c27982721",
+    "tools/upstream-sudo/darling-clang": "fc2b1dfa598a763c58351bf42c034fc0deb989a1348a5d33144ea92c09a0a22b"
+  },
+  "cases": [
+    {
+      "arguments": [
+        "keep",
+        "keep"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "root-no-op",
+      "native_accepted_non_real_targets": [
+        "0"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "R",
+        "0"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "keep",
+        "R"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "root-effective-to-real",
+      "native_accepted_non_real_targets": [],
+      "native_errno": null,
+      "native_real_effective": [
+        "R",
+        "R"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "R",
+        "keep"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "root-explicit-current-real",
+      "native_accepted_non_real_targets": [
+        "0"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "R",
+        "0"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "A",
+        "keep"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "root-real-only",
+      "native_accepted_non_real_targets": [
+        "0"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "A",
+        "0"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "keep",
+        "A"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "root-effective-only",
+      "native_accepted_non_real_targets": [
+        "A"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "R",
+        "A"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "A",
+        "B"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "root-both-different",
+      "native_accepted_non_real_targets": [
+        "B"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "A",
+        "B"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "A",
+        "A"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "root-both-same",
+      "native_accepted_non_real_targets": [],
+      "native_errno": null,
+      "native_real_effective": [
+        "A",
+        "A"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "keep",
+        "keep"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "unprivileged-no-op",
+      "native_accepted_non_real_targets": [
+        "A"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "R",
+        "A"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "A",
+        "R"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "unprivileged-swap",
+      "native_accepted_non_real_targets": [
+        "R"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "A",
+        "R"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "A",
+        "keep"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "unprivileged-real-to-effective",
+      "native_accepted_non_real_targets": [],
+      "native_errno": null,
+      "native_real_effective": [
+        "A",
+        "A"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "keep",
+        "R"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "unprivileged-effective-to-real",
+      "native_accepted_non_real_targets": [],
+      "native_errno": null,
+      "native_real_effective": [
+        "R",
+        "R"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "B",
+        "keep"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "unprivileged-unrelated-real",
+      "native_accepted_non_real_targets": [
+        "0"
+      ],
+      "native_errno": "EPERM",
+      "native_real_effective": [
+        "R",
+        "A"
+      ],
+      "native_return": -1,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "keep",
+        "B"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "unprivileged-unrelated-effective",
+      "native_accepted_non_real_targets": [
+        "0"
+      ],
+      "native_errno": "EPERM",
+      "native_real_effective": [
+        "R",
+        "A"
+      ],
+      "native_return": -1,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "A",
+        "B"
+      ],
+      "fixture_assertion": "public-real-effective-contract",
+      "name": "unprivileged-partial-rejection",
+      "native_accepted_non_real_targets": [
+        "0"
+      ],
+      "native_errno": "EPERM",
+      "native_real_effective": [
+        "R",
+        "A"
+      ],
+      "native_return": -1,
+      "saved_id_expectation": "unresolved"
+    },
+    {
+      "arguments": [
+        "keep",
+        "0"
+      ],
+      "fixture_assertion": "observation-only",
+      "name": "unprivileged-saved-only",
+      "native_accepted_non_real_targets": [
+        "0"
+      ],
+      "native_errno": null,
+      "native_real_effective": [
+        "R",
+        "0"
+      ],
+      "native_return": 0,
+      "saved_id_expectation": "unresolved"
+    }
+  ],
+  "format": 1,
+  "kind": "darwin-paired-id-contract-review",
+  "native_observation": {
+    "arm_job": {
+      "conclusion": "cancelled",
+      "id": 142890569432,
+      "steps": 0
+    },
+    "cases": 30,
+    "challenge_targets": [
+      "0",
+      "R",
+      "A",
+      "B"
+    ],
+    "challenges": 120,
+    "contract_failures": 0,
+    "decoded_log_sha256": "4f823d59e6daff965b3ac6b70c438c14c8cfb74be822c8ab49cb08139f828bcb",
+    "domains": [
+      "uid",
+      "gid"
+    ],
+    "fixture_failures": 0,
+    "fixture_mode": "6755",
+    "fixture_owner": [
+      0,
+      0
+    ],
+    "fixture_sha256": "733213c407ce00977133c594af726e4263ca5c024a037963f348772d5fe8b65a",
+    "initial_ids": {
+      "egid": 0,
+      "euid": 0,
+      "rgid": 20,
+      "ruid": 501
+    },
+    "interpretation": "bounded-native-observations-only",
+    "job_conclusion": "success",
+    "job_id": 142890569124,
+    "job_url": "https://github.com/burdettadam/darling/actions/runs/46716686067/job/142890569124",
+    "native_image_sha256": null,
+    "other_rejected_challenges_errno": "EPERM",
+    "platform": {
+      "build": "25G76",
+      "darwin_release": "25.6.0",
+      "machine": "x86_64",
+      "product": "macOS",
+      "version": "26.6.1"
+    },
+    "real_target_challenges_succeeded": true,
+    "repository": "burdettadam/darling",
+    "run_attempt": 1,
+    "run_id": 46716686067,
+    "source_sha": "9efd83b54e060646aa3397c78b994aba024e4d40",
+    "workflow_conclusion": "failure",
+    "workflow_git_blob": "96cea8ea7eb62ecc4260cd134f8649a205e0f8ef"
+  },
+  "references": [
+    {
+      "id": "susv3-setreuid",
+      "response_sha256": "b583f52c56ebcd8f4b19aa2bb3d1184e0b23fb68c93a6e80b5472839d871255c",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://pubs.opengroup.org/onlinepubs/009695399/functions/setreuid.html"
+    },
+    {
+      "id": "susv3-setregid",
+      "response_sha256": "1a88000418b2ceca3feaf1d39778724e800c6708623363f75d93461f9dd841b5",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://pubs.opengroup.org/onlinepubs/009695399/functions/setregid.html"
+    },
+    {
+      "id": "posix2017-setreuid",
+      "response_sha256": "c454bce3951c21c586595481909627e4b8e9591c468cc140d207bb1cfee72459",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://pubs.opengroup.org/onlinepubs/9699919799/functions/setreuid.html"
+    },
+    {
+      "id": "posix2017-setregid",
+      "response_sha256": "64a4c26f807bf802b88283e0848cac9574847f6475c90f8e52f295a7856dbd26",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://pubs.opengroup.org/onlinepubs/9699919799/functions/setregid.html"
+    },
+    {
+      "id": "posix2024-setreuid",
+      "response_sha256": "c84ae99b5c78a7ca862db8486c95063143d198141a7f7ff0cfb32d4e15019213",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/setreuid.html"
+    },
+    {
+      "id": "posix2024-setregid",
+      "response_sha256": "aed8ed3fdd8712dcb71f4f1891bcdfdc350aab168e1af51e8e631e9d390315cd",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/setregid.html"
+    },
+    {
+      "id": "apple-setreuid",
+      "response_sha256": "01f91a542bb816d3658dd8d00d1bacf00bee0b368396e7b95d98b4e073988b53",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setreuid.2.html"
+    },
+    {
+      "id": "apple-setregid",
+      "response_sha256": "08341a81ea4c752c7612ca3f030c8fa8a75ac613764f62a9eed82e84e8ed2314",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setregid.2.html"
+    },
+    {
+      "id": "apple-secure-coding",
+      "response_sha256": "ef4bb97fa8d98b73455340cae1563e69a3ccb3b758e50e6c6ceab2c9f9f63b04",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://developer.apple.com/library/archive/documentation/Security/Conceptual/SecureCodingGuide/Articles/AccessControl.html"
+    },
+    {
+      "id": "apple-execve",
+      "response_sha256": "f14ac26968d6d231fad388a248867b25d481e883d38e7ea4038306492e05870c",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html"
+    },
+    {
+      "id": "apple-effective-ids",
+      "response_sha256": "6be5066fdb5823d6875e354253b335e42bfdc10947b640fdc91afade4c229843",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setuid.2.html"
+    },
+    {
+      "git_blob": "13cfeadf4d30b35e28eef51c6c3f45ee4c82a607",
+      "id": "apple-current-setreuid",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/man/man2/setreuid.2"
+    },
+    {
+      "git_blob": "47d7916472faf27bea0f18c1c4de745358cc6e41",
+      "id": "apple-current-setregid",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/man/man2/setregid.2"
+    },
+    {
+      "git_blob": "1366bf160ac76501481195075d2989b49d1070cf",
+      "id": "apple-conformance-mode",
+      "retrieved_utc_date": "2026-12-02",
+      "url": "https://github.com/apple-oss-distributions/Libc/blob/71bbe350ab79eef58113991d817ccc6165061a64/gen/compat.5"
+    }
+  ],
+  "review_qualified": false,
+  "review_status": "unresolved",
+  "reviewed_candidate": "33bdb061c3fc3f90a86917c009d1ee1b788e43bb",
+  "runtime_qualified": false,
+  "security_rule_approved": false,
+  "unresolved_questions": [
+    {
+      "evidence_needed": "Explicit Darwin/macOS version, architecture and conformance scope plus maintainer security review; the measured 26.6.1 Intel job alone does not establish the advertised 26.4 target or ARM.",
+      "id": "target-scope"
+    },
+    {
+      "evidence_needed": "Review all success cases, distinguishing root (-1,R) and unprivileged (-1,-1); add distinct nonzero saved IDs, explicit unchanged arguments, and repeated pairs before adopting a formula.",
+      "id": "saved-id-transition-formula"
+    },
+    {
+      "evidence_needed": "Resolve the archived Apple versus SUSv3 permission descriptions for saved-only effective and unprivileged real-ID requests, including a nonzero saved-only real-ID case.",
+      "id": "paired-permissions"
+    },
+    {
+      "evidence_needed": "Target-specific documentation or approved observations for partial UID rejection and both saved-ID domains on failure.",
+      "id": "failure-atomicity"
+    },
+    {
+      "evidence_needed": "Independent reviewed guest fixture, real-ID-zero coverage where required, and exact-source guest results; native observations or host controls cannot fill the runtime gate.",
+      "id": "runtime-qualification"
+    }
+  ]
+}

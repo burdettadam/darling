@@ -19,3 +19,8 @@ qualify the still-separate saved-ID, concurrent mutation and exec contracts.
 the staged image and mode, and configures this project with explicit guest paths
 and the invoking ordinary UID/GID. See the native README for the public manual
 sources and the distinction between assertions and observations.
+
+The [saved-ID contract review](SAVED-ID-REVIEW.md) verifies the existing public
+native log against this exact fixture, distinguishes SUSv3 from later POSIX
+rules, and records the remaining permission/saved-ID questions. Its optional
+source-bound receipt remains unresolved and cannot supply a passing guest gate.
