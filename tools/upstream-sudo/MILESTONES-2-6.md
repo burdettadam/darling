@@ -1,14 +1,26 @@
 # Milestones 2–6: independent qualification work
 
-**Replacement remains NOT QUALIFIED.** The first milestones 2–6 candidate,
+**Replacement remains NOT QUALIFIED.** The latest completed candidate is
+`ca6624f4c3b700360692e80464c5b279180dedb5`, with **6 passed, 11 failed and
+5 not-run gates** in [run 46853640335](https://github.com/burdettadam/darling/actions/runs/46853640335).
+All 128 baseline host tests and both 26-test sudo recipes passed. The production
+PAM service completed the system inventory, and the ordinary persistence case
+passed across a guest restart. Copy-up stopped at its initial guest ownership
+check; all 24 direct cases still failed ownership or privileged entry. Normal-path
+delivery recorded an explicit blocked preflight. See
+[SIXTH-CANDIDATE-RESULTS.md](SIXTH-CANDIDATE-RESULTS.md) and the
+[integration handoff](INTEGRATION-HANDOFF-2-6.md).
+
+## Recorded candidate history
+
+The first milestones 2–6 candidate,
 `1606a92479866d6150acde744772a6918703cc12`, completed
 [run 46824432301](https://github.com/burdettadam/darling/actions/runs/46824432301)
 with 5 passed, 8 failed and 8 not-run gates. Its full CLI and both sudo layouts
 built, but ownership/privilege failures blocked direct sudo qualification and
 the system inventory lacked `/etc/pam.d/sudo`. See
 [FIRST-CANDIDATE-RESULTS.md](FIRST-CANDIDATE-RESULTS.md) for the observed results.
-Subsequent fixture and transaction work below has not yet supplied passing guest
-acceptance evidence.
+The later reports preserve their own observed improvements and failures.
 
 The second candidate, `20cc8b5480cfc96bfc2733ec74b4d9eba04208e0`, recorded
 5 passed, 11 failed and 6 not-run gates. Both layouts passed 21/21 recipe tests;
@@ -53,11 +65,11 @@ from moving `integration/sudo-replacement` while milestone 1 is in progress.
 
 | Milestone | Implemented preparation and test machinery | Actual acceptance boundary |
 |---|---|---|
-| 2: independent guest contracts | IPC, attribute, groups, file-object, privilege, paired-ID and concurrent/fork/exec suites; ordinary ownership persistence and overlay copy-up producer with stopped backing observations. Saved-ID review emits an explicit unresolved receipt. | Fourth candidate passed four IPC CTests, 2,773 attribute checks and 22 ordinary-group checks. File ownership, set-ID/access, privileged groups and paired IDs failed; concurrent/fork/exec fixtures failed privileged entry. New persistence/copy-up preparation still needs guest evidence, and the general saved-ID rule remains unresolved. |
-| 3: direct sudo and policy | Eleven direct sudo/visudo cases and three separately reseeded active-policy profiles. Negative checks require the expected diagnostic/status and a same-candidate positive control. The isolated plugin configuration is bound to the produced build receipt. | Fourth candidate attempted and failed all eleven direct cases at ownership/privilege boundaries. Unsafe active-policy profiles remain blocked by the missing direct positive result. |
-| 4: PAM and command behavior | Disposable accounts, stopped-prefix installation/restoration, private/public before/after input checks, raw-PAM account/session contracts, five actual-sudo authentication cases and seven command/terminal cases. | Fourth candidate passed all four startups and matching input checks, then failed guest metadata and privileged entry. All 13 PAM/authentication/command cases were attempted; password/account/session bodies were not qualified. |
-| 5: delivery and upgrade | Unchanged-source system build, real production PAM service and dependency/signing inspection; gated normal-path transactions and 24 cases per fresh/existing/restarted scenario; opt-in producer in the existing CLI package with Debian/RPM recipe integration. | Fourth candidate passed both 21-test recipes and host file rehearsal; it still lacked the later production PAM service. The new preparation requires a rebuilt candidate. Normal-path execution, restored-prefix viability and actual package-manager install/upgrade/remove/rollback remain unqualified. |
-| 6: one candidate and PR series | Exact source/runtime receipts, immutable phase seals, required original case sets, recomputed delivery evidence and a fail-closed acceptance ledger; separately reviewable fork commits. | Fourth candidate preserved 128/128 host regressions. Every guest and delivery gate must pass on one exact candidate before final scope/review decisions. Host controls and provenance integrity do not complete this milestone. |
+| 2: independent guest contracts | IPC, attribute, groups, file-object, privilege, paired-ID and concurrent/fork/exec suites; ordinary ownership persistence and overlay copy-up producer with stopped backing observations. Saved-ID review emits an explicit unresolved receipt. | Sixth candidate passed four IPC CTests, 2,773 attribute checks, 22 ordinary-group checks and ordinary persistence with 27 preparation plus 16 post-restart checks. Copy-up stopped before mutation because guest ownership was 1001:1001 instead of 0:0. File/privileged-group/set-ID/paired-ID and credential-entry gaps remain, and the general saved-ID rule is unresolved. |
+| 3: direct sudo and policy | Eleven direct sudo/visudo cases and three separately reseeded active-policy profiles. Negative checks require the expected diagnostic/status and a same-candidate positive control. The isolated plugin configuration is bound to the produced build receipt. | Sixth candidate built unchanged sudo and attempted all eleven direct cases. They failed their common positive prerequisite at ownership/privilege entry. Unsafe active-policy profiles remain blocked. |
+| 4: PAM and command behavior | Disposable accounts, stopped-prefix installation/restoration, private/public before/after input checks, raw-PAM account/session contracts, five actual-sudo authentication cases and seven command/terminal cases. | Sixth candidate passed all four startups, input/configuration binding and cleanup checks. Guest metadata and privileged entry failed. All 13 PAM/authentication/command cases were attempted; password/account/session and intended command bodies remain unqualified. |
+| 5: delivery and upgrade | Unchanged-source system build, real production PAM service and dependency/signing inspection; gated normal-path transactions and 24 cases per fresh/existing/restarted scenario; opt-in x86_64 producer in the existing CLI package with Debian/RPM recipe integration. | Sixth candidate passed both 26-test recipes, the production PAM system inventory and host file rehearsal. Normal-path preflight blocked before mutation. Real normal-path execution/restoration and native package archives/install/upgrade/remove/rollback remain unqualified; the native package runtime producer remains unwired. |
+| 6: one candidate and PR series | Exact source/runtime receipts, immutable phase seals, required original case sets, recomputed delivery evidence and a fail-closed acceptance ledger; separately reviewable fork commits. | Sixth candidate preserved 128/128 host regressions and valid seals for all five invoked phases while retaining failed/blocked command statuses. Every required gate must pass on one exact candidate before final scope/review decisions. |
 
 ## Newly implemented PAM and delivery preparation
 
@@ -66,7 +78,8 @@ locked-password, denied-shell and reserved-unknown identities through the existi
 guest account format and authentication backend. It stages a real OpenDirectory
 auth/account profile with `pam_uwtmp` terminal-session accounting. An explicit
 absent-only option adds the same profile as the disposable prefix's `sudo`
-service; it does not supply the missing production system package service.
+service. Production system staging uses the separately bound policy described
+below.
 
 The [account installer](pam-contracts/INSTALL-ACCOUNT.md) operates only on an
 owned, initialized, stopped experiment prefix. It checks source hashes and

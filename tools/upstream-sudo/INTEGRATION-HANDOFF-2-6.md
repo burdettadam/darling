@@ -1,11 +1,13 @@
 # Integration handoff for milestones 2–6
 
-The combined preparation candidate is
-[`29b5fc8ded60ff8fcbdac53c1f1213403df113ad`](https://github.com/burdettadam/darling/commit/29b5fc8ded60ff8fcbdac53c1f1213403df113ad),
-tree `21c5d57b5e53a9977f6c4a81912f6b8bfb67a780`.
-Its [fifth validation run](https://github.com/burdettadam/darling/actions/runs/46849355001)
-is the source of runtime results for this candidate. This document specifies
-integration interfaces; it supplies no successful runtime evidence itself.
+The latest combined preparation candidate is
+[`ca6624f4c3b700360692e80464c5b279180dedb5`](https://github.com/burdettadam/darling/commit/ca6624f4c3b700360692e80464c5b279180dedb5),
+tree `26499c2e31161a66b41dd230758d7937e261ef91`.
+Its [sixth validation run](https://github.com/burdettadam/darling/actions/runs/46853640335)
+concluded **NOT QUALIFIED: 6 passed, 11 failed and 5 not-run gates**.
+See [SIXTH-CANDIDATE-RESULTS.md](SIXTH-CANDIDATE-RESULTS.md) for the actual
+runtime observations. This document specifies integration interfaces; it
+supplies no successful runtime evidence itself.
 
 Milestone 1 remains in the other implementation track. The saved-ID decision
 and native package lifecycle gaps below are independent milestone 2 and 5 work;
