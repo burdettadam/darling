@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.13)
+project(darling_pam_contracts NONE)
+include(CTest)
+
+# Explicit guest runner: never discover or execute the host's PAM stack.
+set(GUEST_RUNNER "" CACHE STRING "Command prefix preserving guest and launcher exit status")
+set(PAM_GUEST_BINARY "" CACHE STRING "Absolute guest path to the signed pam-contract program")
+set(PAM_SERVICE "sudo" CACHE STRING "Installed guest service under test")
+set(PAM_FIXTURE_USER "" CACHE STRING "Disposable guest account named darling-sudo-test-NAME")
+set(PAM_CORRECT_PASSWORD_FILE "" CACHE STRING "Guest path to a private correct-password fixture")
+set(PAM_WRONG_PASSWORD_FILE "" CACHE STRING "Guest path to a private wrong-password fixture")
+
+foreach(required GUEST_RUNNER PAM_GUEST_BINARY PAM_SERVICE PAM_FIXTURE_USER
+        PAM_CORRECT_PASSWORD_FILE PAM_WRONG_PASSWORD_FILE)
+    if("${${required}}" STREQUAL "")
+        message(FATAL_ERROR "${required} is required; see ../AUTHENTICATION.md")
+    endif()
+endforeach()
+if(NOT PAM_FIXTURE_USER MATCHES "^darling-sudo-test-.+$")
+    message(FATAL_ERROR "PAM_FIXTURE_USER must name a disposable darling-sudo-test-NAME account")
+endif()
+foreach(path PAM_GUEST_BINARY PAM_CORRECT_PASSWORD_FILE PAM_WRONG_PASSWORD_FILE)
+    if(NOT "${${path}}" MATCHES "^/")
+        message(FATAL_ERROR "${path} must be an absolute guest path")
+    endif()
+endforeach()
+
+if(BUILD_TESTING)
+    add_test(NAME guest-pam.password-lifecycle
+        COMMAND ${GUEST_RUNNER} "${PAM_GUEST_BINARY}" "${PAM_SERVICE}" "${PAM_FIXTURE_USER}"
+            "${PAM_CORRECT_PASSWORD_FILE}" "${PAM_WRONG_PASSWORD_FILE}")
+    set_tests_properties(guest-pam.password-lifecycle PROPERTIES
+        LABELS "guest;pam;diagnostic"
+        RUN_SERIAL TRUE
+        TIMEOUT 90
+        PASS_REGULAR_EXPRESSION "PAM_CONTRACT_RESULT checks=[1-9][0-9]* failures=0"
+        FAIL_REGULAR_EXPRESSION "FAIL:")
+endif()
