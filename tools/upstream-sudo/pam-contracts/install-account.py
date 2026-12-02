@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Install/restore a prepared PAM fixture only in an owned, stopped CI prefix.
+
+The root runner owns startup, shutdown and the guest ownership checks. This
+helper applies the manifest's UID/GID as native staging metadata; that metadata
+does not certify guest identity or authentication. Private journals contain
+credential-file hashes and must not be printed or uploaded.
+"""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+RECIPE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RECIPE))
+spec = importlib.util.spec_from_file_location('delivery_transaction', RECIPE / 'delivery-transaction.py')
+transaction = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(transaction)
+spec = importlib.util.spec_from_file_location('prepare_account', Path(__file__).with_name('prepare-account.py'))
+preparation = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(preparation)
+
+
+def relative_path(value):
+    path = PurePosixPath(value)
+    if not value or path.is_absolute() or '..' in path.parts or str(path) != value or not path.parts:
+        raise ValueError('Expected a normalized relative fixture path')
+    return path
+
+
+def plain_path(root, relative, *, absent=False):
+    """Fixture paths never follow host or guest symbolic links."""
+    parts = relative_path(relative).parts
+    path = root
+    for index, part in enumerate(parts):
+        path = path / part
+        if path.is_symlink() or (index < len(parts) - 1 and path.exists() and not path.is_dir()):
+            raise ValueError('Fixture path has a symbolic link or non-directory parent: ' + relative)
+    if absent and os.path.lexists(path):
+        raise ValueError('Reserved fixture destination is no longer absent: ' + relative)
+    return path
+
+
+def json_file(path, *, private=False, owner=None):
+    descriptor = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
+    with os.fdopen(descriptor, 'rb') as stream:
+        metadata = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(metadata.st_mode) or
+                (private and stat.S_IMODE(metadata.st_mode) != 0o600) or
+                (owner is not None and metadata.st_uid != owner)):
+            raise ValueError('Expected a private regular transaction input')
+        content = stream.read(1024 * 1024 + 1)
+    if len(content) > 1024 * 1024:
+        raise ValueError('Transaction input is too large')
+    return json.loads(content)
+
+
+def validate_stage(output, prefix):
+    """Validate producer output and all current destination inputs before writes."""
+    manifest = json_file(output / 'manifest.json', private=True)
+    if (manifest.get('format') != 1 or manifest.get('installed') is not False or
+            manifest.get('authentication_qualified') is not False or
+            manifest.get('prefix') != str(prefix) or manifest.get('service') != preparation.SERVICE_NAME or
+            type(manifest.get('include_sudo_service')) is not bool):
+        raise ValueError('Unsupported account-stage manifest or prefix')
+    accounts = manifest['accounts']
+    name = accounts['valid']
+    if (not re.fullmatch(r'darling-sudo-test-[a-z0-9-]+', name) or len(name) > 24 or
+            accounts != {'valid': name, 'locked': name + '-locked', 'denied_shell': name + '-shell',
+                         'unknown': name + '-unknown'}):
+        raise ValueError('Unexpected disposable account names')
+    uid, gid = manifest['first_uid'], manifest['gid']
+    if (type(uid) is not int or type(gid) is not int or not 1000 <= uid < 2**32 - 4 or
+            not 1000 <= gid < 2**32 - 1 or manifest.get('unknown_uid') != uid + 3):
+        raise ValueError('Invalid disposable account identities')
+    source_names = {'private/etc/' + filename for filename in preparation.ACCOUNT_FILES}
+    profile = 'private/etc/pam.d/' + preparation.SERVICE_NAME
+    expected = {name: ('file', 0o600 if name.endswith('master.passwd') else 0o644, 0, 0)
+                for name in source_names}
+    expected[profile] = ('file', 0o644, 0, 0)
+    for filename in ('correct-password', 'wrong-password'):
+        expected['opt/darling-pam-contracts/' + filename] = ('file', 0o600, 0, 0)
+    if manifest['include_sudo_service']:
+        expected['private/etc/pam.d/sudo'] = ('file', 0o644, 0, 0)
+    for offset, role in enumerate(('valid', 'locked', 'denied_shell')):
+        expected['Users/' + accounts[role]] = ('directory', 0o700, uid + offset, gid)
+    files = manifest['files']
+    if not isinstance(files, list) or len(files) != len(expected):
+        raise ValueError('Account manifest has an unexpected payload count')
+    seen, entry_owners = set(), {}
+    stage = plain_path(output, 'stage')
+    if not stage.is_dir():
+        raise ValueError('Account stage directory is absent')
+    allowed_directories = set()
+    for name, (kind, unused_mode, unused_uid, unused_gid) in expected.items():
+        parents = PurePosixPath(name).parents
+        allowed_directories.update(str(parent) for parent in parents if str(parent) != '.')
+        if kind == 'directory':
+            allowed_directories.add(name)
+    for item in files:
+        name = str(relative_path(item['path']))
+        if name not in expected or name in seen:
+            raise ValueError('Unrecognized or duplicated staged fixture path')
+        seen.add(name)
+        kind, mode, guest_uid, guest_gid = expected[name]
+        if (item.get('kind', 'file') != kind or item.get('mode') != format(mode, '04o') or
+                type(item.get('guest_uid')) is not int or type(item.get('guest_gid')) is not int or
+                item['guest_uid'] != guest_uid or item['guest_gid'] != guest_gid):
+            raise ValueError('Requested fixture metadata is inconsistent: ' + name)
+        actual = transaction.delivery.entry(plain_path(stage, name))
+        if actual['kind'] != kind or actual['mode'] != mode:
+            raise ValueError('Staged fixture kind or mode changed: ' + name)
+        if kind == 'file' and actual['sha256'] != item.get('sha256'):
+            raise ValueError('Staged fixture contents changed: ' + name)
+        entry_owners[name] = (guest_uid, guest_gid)
+    actual = transaction.delivery.inventory(stage)
+    if (set(actual) != set(expected) | allowed_directories or
+            any(item['kind'] != 'directory' for name, item in actual.items() if name not in expected)):
+        raise ValueError('Account stage contains undeclared payloads or directories')
+    for name in actual:
+        plain_path(stage, name)
+        plain_path(prefix, name)
+    if (stage / profile).read_bytes() != preparation.SERVICE.encode():
+        raise ValueError('Account stage contains an unexpected PAM service')
+    if manifest['include_sudo_service'] and (stage / 'private/etc/pam.d/sudo').read_bytes() != (stage / profile).read_bytes():
+        raise ValueError('Explicit sudo service must match the real fixture profile')
+    absent = manifest['must_be_absent']
+    if (not isinstance(absent, list) or len(absent) != len(set(absent)) or
+            set(absent) != set(expected) - source_names):
+        raise ValueError('Account manifest must declare every new path absent')
+    for name in absent:
+        plain_path(prefix, name, absent=True)
+    for filename in preparation.ACCOUNT_FILES:
+        name = 'private/etc/' + filename
+        contents, native_metadata = preparation.regular_contents(plain_path(prefix, name))
+        original = plain_path(output, 'originals/' + filename)
+        original_contents, unused_metadata = preparation.regular_contents(original)
+        if (preparation.digest(contents) != manifest['source_sha256'][filename] or
+                native_metadata != manifest['source_native_metadata'][filename] or
+                original_contents != contents or not (stage / name).read_bytes().startswith(contents)):
+            raise ValueError('Original account input changed after preparation: ' + filename)
+    return manifest, entry_owners
+
+
+def directory_identity(path):
+    info = path.lstat()
+    if not stat.S_ISDIR(info.st_mode):
+        raise ValueError('Expected an owned experiment directory')
+    return {'device': info.st_dev, 'inode': info.st_ino}
+
+
+def owned_paths(work, prefix, journal, output=None):
+    """The explicit experiment is the overall --work, not direct-contracts/."""
+    experiment = os.environ.get('SUDO_DARLING_EXPERIMENT')
+    if not experiment or Path(experiment) != work or work.resolve() != work:
+        raise ValueError('SUDO_DARLING_EXPERIMENT must equal the absolute --work directory')
+    uid = int(os.environ.get('SUDO_UID', '-1'))
+    if uid <= 0:
+        raise ValueError('Host sudo must identify the ordinary owner of this experiment')
+    paths = [prefix, journal] + ([output] if output is not None else [])
+    for path in paths:
+        if not path.is_absolute() or work not in path.parents:
+            raise ValueError('Prefix, stage and transaction must be distinct children of --work')
+        for other in paths:
+            if path != other and (path in other.parents or other in path.parents):
+                raise ValueError('Prefix, stage and transaction cannot contain one another')
+        current = work
+        for part in ('.', *path.relative_to(work).parts):
+            current /= part
+            if not os.path.lexists(current):
+                continue
+            info = current.lstat()
+            if (not stat.S_ISDIR(info.st_mode) or info.st_uid not in (0, uid) or
+                    stat.S_IMODE(info.st_mode) & 0o022):
+                raise ValueError('Experiment path is not a private owned directory')
+    if len(set(paths)) != len(paths):
+        raise ValueError('Prefix, stage and transaction must be different directories')
+    directory_identity(prefix)
+    if not journal.parent.is_dir():
+        raise ValueError('Transaction parent must already belong to the experiment')
+
+
+def prepare_transaction(output, prefix, journal, source_sha, run_id, runtime_digest):
+    manifest, owners = validate_stage(output, prefix)
+    required = tuple(item['path'] for item in manifest['files'] if item.get('kind', 'file') == 'file')
+    plan = transaction.make_plan(output / 'stage', prefix, required_files=required,
+                                 preserve_configuration=False, entry_owners=owners)
+    plan.update(kind='disposable-pam-account', source=source_sha, run_id=run_id,
+                runtime_input_sha256=runtime_digest, prefix_identity=directory_identity(prefix),
+                account_manifest_sha256=transaction.delivery.digest(output / 'manifest.json'),
+                service=manifest['service'], include_sudo_service=manifest['include_sudo_service'],
+                metadata_scope='native staging only; guest ownership requires separate validation',
+                guest_ownership_qualified=False, authentication_qualified=False)
+    journal.mkdir(mode=0o700)
+    transaction.save(journal / 'plan.json', plan)
+    transaction.save(journal / 'plan.sha256.json', {'sha256': transaction.delivery.digest(journal / 'plan.json')})
+    transaction.save(journal / 'state.json', {'format': 1, 'status': 'prepared'})
+    return plan
+
+
+def load_transaction(journal, prefix, source_sha, run_id):
+    info = journal.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or stat.S_IMODE(info.st_mode) != 0o700:
+        raise ValueError('Transaction journal must remain a private native-root directory')
+    plan = json_file(journal / 'plan.json', private=True, owner=0)
+    expected = json_file(journal / 'plan.sha256.json', private=True, owner=0)['sha256']
+    if transaction.delivery.digest(journal / 'plan.json') != expected:
+        raise ValueError('PAM transaction plan changed')
+    if (plan.get('kind') != 'disposable-pam-account' or plan.get('source') != source_sha or
+            plan.get('run_id') != run_id or plan.get('runtime_root') != str(prefix) or
+            plan.get('prefix_identity') != directory_identity(prefix)):
+        raise ValueError('PAM transaction belongs to another candidate, run or prefix')
+    json_file(journal / 'state.json', private=True, owner=0)
+    return plan
+
+
+def restore_transaction(plan, journal):
+    state = json_file(journal / 'state.json', private=True)
+    if state['status'] == 'prepared':
+        # apply_plan marks itself applying before touching any destination.
+        state.update(status='restored', no_effects=True, retained_state_directories=[])
+        transaction.save(journal / 'state.json', state)
+        return state
+    return transaction.restore_plan(plan, journal)
+
+
+def public_summary(plan, state):
+    return {'format': 1, 'status': state['status'], 'service': plan['service'],
+            'include_sudo_service': plan['include_sudo_service'], 'prepared_accounts': 3,
+            'metadata_scope': plan['metadata_scope'], 'guest_ownership_qualified': False,
+            'authentication_qualified': False, 'no_effects': state.get('no_effects', False),
+            'retained_state_directories': len(state.get('retained_state_directories', []))}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=('apply', 'restore'))
+    for name in ('work', 'prefix', 'transaction'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--stage', type=Path)
+    parser.add_argument('--source-sha', required=True)
+    parser.add_argument('--run-id', required=True)
+    args = parser.parse_args()
+    if not re.fullmatch('[a-f0-9]{40}', args.source_sha) or not re.fullmatch(r'[0-9]+:[0-9]+', args.run_id):
+        parser.error('Use the complete candidate SHA and GitHub run:attempt identity')
+    if args.command == 'apply' and args.stage is None:
+        parser.error('apply requires --stage from prepare-account.py')
+    owned_paths(args.work, args.prefix, args.transaction, args.stage)
+    transaction.check_runner(args.work, Path('/usr/libexec/darling'), Path('/usr/bin/darling'))
+    if args.command == 'apply':
+        if os.path.lexists(args.transaction):
+            raise ValueError('PAM transaction application cannot be repeated')
+        runtime_digest = transaction.verify_live_sources(args.work, args.source_sha)
+        plan = prepare_transaction(args.stage, args.prefix, args.transaction,
+                                   args.source_sha, args.run_id, runtime_digest)
+        # Recheck all source/absence requirements immediately before mutation.
+        validate_stage(args.stage, args.prefix)
+        if transaction.delivery.digest(args.stage / 'manifest.json') != plan['account_manifest_sha256']:
+            raise ValueError('PAM manifest changed while the transaction was prepared')
+        state = transaction.apply_plan(plan, args.transaction)
+    else:
+        # Source/PAM test failures never prevent restoration of matching objects.
+        plan = load_transaction(args.transaction, args.prefix, args.source_sha, args.run_id)
+        state = restore_transaction(plan, args.transaction)
+    print(json.dumps(public_summary(plan, state), sort_keys=True))
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

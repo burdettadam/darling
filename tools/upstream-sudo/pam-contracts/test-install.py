@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Host-only stopped-prefix transaction controls; no guest ownership proof."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('install_account', HERE / 'install-account.py')
+installer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(installer)
+engine = installer.transaction
+
+
+class PrefixInstallation(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='pam-prefix-control-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        self.prefix, self.stage, self.journal = [self.work / name for name in ('prefix', 'stage', 'transaction')]
+        account = self.prefix / 'private/etc'
+        account.mkdir(parents=True)
+        for name, text in {'passwd': 'root:*:0:0:System:/var/root:/bin/sh\n',
+                           'master.passwd': 'root:*:0:0::0:0:System:/var/root:/bin/sh\n',
+                           'group': 'wheel:*:0:root\n'}.items():
+            path = account / name
+            path.write_text(text)
+            path.chmod(0o600 if name == 'master.passwd' else 0o644)
+        self.before = {name: engine.object_receipt(account / name)
+                       for name in installer.preparation.ACCOUNT_FILES}
+        self.manifest = installer.preparation.prepare(self.prefix, self.stage,
+            'darling-sudo-test-auth', 60010, 60020, include_sudo_service=True)
+
+    def write_manifest(self):
+        (self.stage / 'manifest.json').write_text(json.dumps(self.manifest))
+
+    def plan(self):
+        return installer.prepare_transaction(self.stage, self.prefix, self.journal,
+                                             'a' * 40, '1:1', 'b' * 64)
+
+    def ordinary_control_plan(self):
+        # Only the low-level synthetic tree control substitutes its own IDs.
+        # The real CLI has no owner override and always uses manifest identities.
+        plan = self.plan()
+        owner = [os.getuid(), os.getgid()]
+        plan['native_owner'] = owner
+        for item in plan['files']:
+            item['installed'].update(uid=owner[0], gid=owner[1])
+        for item in plan['directories']:
+            item['native_owner'] = owner
+        return plan
+
+    def originals_equal(self):
+        for name, receipt in self.before.items():
+            self.assertEqual(engine.object_receipt(self.prefix / 'private/etc' / name), receipt)
+
+    def test_requested_native_identity_includes_each_fixture_home(self):
+        plan = self.plan()
+        self.assertFalse(plan['guest_ownership_qualified'])
+        self.assertFalse(plan['authentication_qualified'])
+        self.assertFalse(plan['preserved'])
+        for item in plan['files']:
+            self.assertEqual((item['installed']['uid'], item['installed']['gid']), (0, 0))
+        homes = {item['guest']: item['native_owner'] for item in plan['directories'] if item['guest'].startswith('Users/')}
+        self.assertEqual(homes, {'Users/darling-sudo-test-auth': [60010, 60020],
+            'Users/darling-sudo-test-auth-locked': [60011, 60020],
+            'Users/darling-sudo-test-auth-shell': [60012, 60020]})
+        self.originals_equal()
+
+    def test_apply_and_restore_preserve_original_native_objects(self):
+        original = self.prefix / 'private/etc/passwd'
+        alias = self.prefix / 'original-passwd-alias'
+        os.link(original, alias)
+        os.setxattr(original, 'user.pam-fixture', b'original')
+        self.before['passwd'] = engine.object_receipt(original)
+        plan = self.ordinary_control_plan()
+        state = engine.apply_plan(plan, self.journal)
+        self.assertEqual(state['status'], 'installed')
+        self.assertEqual((self.prefix / 'private/etc/pam.d/sudo').read_bytes(), installer.preparation.SERVICE.encode())
+        self.assertEqual(alias.stat().st_ino, self.before['passwd']['inode'])
+        result = installer.restore_transaction(plan, self.journal)
+        self.assertEqual(result['status'], 'restored')
+        self.originals_equal()
+        self.assertEqual(original.stat().st_ino, alias.stat().st_ino)
+        self.assertFalse((self.prefix / 'private/etc/pam.d/sudo').exists())
+        self.assertFalse((self.prefix / 'opt/darling-pam-contracts/correct-password').exists())
+
+    def test_missing_or_changed_source_refuses_before_journal(self):
+        (self.prefix / 'private/etc/group').write_text('wheel:*:0:root\nother:*:5:\n')
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.assertFalse(self.journal.exists())
+
+    def test_changed_source_metadata_refuses_before_journal(self):
+        (self.prefix / 'private/etc/passwd').chmod(0o640)
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.assertFalse(self.journal.exists())
+
+    def test_source_snapshot_must_match_and_records_must_be_preserved(self):
+        source = self.stage / 'originals/passwd'
+        source.write_text('different:*:3:3:Fixture:/:/bin/sh\n')
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.originals_equal()
+
+    def test_absent_destinations_are_rechecked(self):
+        path = self.prefix / 'private/etc/pam.d/sudo'
+        path.parent.mkdir()
+        path.write_text('existing administrator service')
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.assertEqual(path.read_text(), 'existing administrator service')
+        self.originals_equal()
+
+    def test_symlink_parents_cannot_redirect_fixture_writes(self):
+        target = self.work / 'outside'
+        target.mkdir()
+        (self.prefix / 'Users').symlink_to(target)
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.assertFalse(any(target.iterdir()))
+        self.originals_equal()
+
+    def test_unlisted_payloads_and_alias_inconsistency_are_rejected(self):
+        extra = self.stage / 'stage/private/etc/unlisted'
+        extra.write_text('extra')
+        with self.assertRaises(ValueError):
+            self.plan()
+        extra.unlink()
+        self.manifest['include_sudo_service'] = False
+        self.write_manifest()
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.originals_equal()
+
+    def test_manifest_cannot_omit_absence_or_reassign_fixture_owners(self):
+        self.manifest['must_be_absent'].remove('private/etc/pam.d/sudo')
+        self.write_manifest()
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.manifest['must_be_absent'].append('private/etc/pam.d/sudo')
+        self.manifest['files'][-1]['guest_uid'] = 0
+        self.write_manifest()
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.originals_equal()
+
+    def test_failed_apply_recovers_exact_originals_and_partial_temporary(self):
+        plan = self.ordinary_control_plan()
+        real_copy = engine.copy_payload
+
+        def broken_copy(source, temporary, owner):
+            if source.name == 'master.passwd':
+                temporary.write_bytes(b'partial fixture')
+                raise OSError('injected copy failure')
+            real_copy(source, temporary, owner)
+
+        with mock.patch.object(engine, 'copy_payload', side_effect=broken_copy):
+            with self.assertRaises(OSError):
+                engine.apply_plan(plan, self.journal)
+        installer.restore_transaction(plan, self.journal)
+        self.originals_equal()
+        self.assertFalse(any(self.prefix.rglob('.sudo-delivery-*')))
+
+    def test_changed_installed_input_blocks_all_restore(self):
+        plan = self.ordinary_control_plan()
+        engine.apply_plan(plan, self.journal)
+        password = self.prefix / 'opt/darling-pam-contracts/correct-password'
+        password.write_text('intervening writer\n')
+        before = engine.object_receipt(self.prefix / 'private/etc/passwd')
+        with self.assertRaises(ValueError):
+            installer.restore_transaction(plan, self.journal)
+        self.assertEqual(engine.object_receipt(self.prefix / 'private/etc/passwd'), before)
+        self.assertEqual(password.read_text(), 'intervening writer\n')
+
+    def test_new_guest_state_is_retained_without_deleting_home(self):
+        plan = self.ordinary_control_plan()
+        engine.apply_plan(plan, self.journal)
+        marker = self.prefix / 'Users/darling-sudo-test-auth/session-state'
+        marker.write_text('created by guest fixture')
+        result = installer.restore_transaction(plan, self.journal)
+        self.assertIn('Users/darling-sudo-test-auth', result['retained_state_directories'])
+        self.assertEqual(marker.read_text(), 'created by guest fixture')
+        self.originals_equal()
+
+    def test_prepared_no_effects_restores_without_live_stage(self):
+        plan = self.plan()
+        (self.stage / 'manifest.json').unlink()
+        state = installer.restore_transaction(plan, self.journal)
+        self.assertEqual(state['status'], 'restored')
+        self.assertTrue(state['no_effects'])
+        self.originals_equal()
+
+    def test_summary_does_not_expose_private_file_hashes_or_contents(self):
+        plan = self.plan()
+        output = json.dumps(installer.public_summary(plan, {'status': 'prepared'}))
+        for item in self.manifest['files']:
+            if 'sha256' in item:
+                self.assertNotIn(item['sha256'], output)
+        for filename in ('correct-password', 'wrong-password'):
+            password = (self.stage / 'stage/opt/darling-pam-contracts' / filename).read_text().strip()
+            self.assertNotIn(password, output)
+        self.assertNotIn('source_sha256', output)
+
+    def test_scope_requires_overall_work_and_disjoint_plain_paths(self):
+        with mock.patch.dict(os.environ, {'SUDO_DARLING_EXPERIMENT': str(self.work),
+                                        'SUDO_UID': str(os.getuid())}):
+            installer.owned_paths(self.work, self.prefix, self.journal, self.stage)
+            with self.assertRaises(ValueError):
+                installer.owned_paths(self.work, self.prefix, self.prefix / 'nested', self.stage)
+            with self.assertRaises(ValueError):
+                installer.owned_paths(self.work, self.prefix, self.journal, self.prefix)
+            with mock.patch.dict(os.environ, {'SUDO_DARLING_EXPERIMENT': str(self.prefix)}):
+                with self.assertRaises(ValueError):
+                    installer.owned_paths(self.work, self.prefix, self.journal, self.stage)
+
+    def test_cli_cannot_mutate_a_local_prefix(self):
+        environment = dict(os.environ, SUDO_DARLING_EXPERIMENT=str(self.work), SUDO_UID=str(os.getuid()))
+        environment.pop('GITHUB_ACTIONS', None)
+        result = subprocess.run([sys.executable, str(HERE / 'install-account.py'), 'apply',
+            '--work', str(self.work), '--prefix', str(self.prefix), '--transaction', str(self.journal),
+            '--stage', str(self.stage), '--source-sha', 'a' * 40, '--run-id', '1:1'],
+            env=environment, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.journal.exists())
+        self.originals_equal()
+
+
+if __name__ == '__main__':
+    unittest.main()

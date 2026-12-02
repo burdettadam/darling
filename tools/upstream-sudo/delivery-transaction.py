@@ -91,14 +91,23 @@ def destination(root, name, follow_final=False):
     return root.joinpath(*resolved)
 
 
-def make_plan(stage, root, owner=(0, 0)):
+def make_plan(stage, root, owner=(0, 0), *, required_files=delivery.REQUIRED_FILES,
+              preserve_configuration=True, entry_owners=None):
     entries = delivery.inventory(stage)
-    if any(entries.get(name, {}).get('kind') != 'file' for name in delivery.REQUIRED_FILES):
-        raise ValueError('A complete system-layout stage is required')
+    if any(entries.get(name, {}).get('kind') != 'file' for name in required_files):
+        raise ValueError('The complete required stage is missing')
+    entry_owners = entry_owners or {}
+    if set(entry_owners) - set(entries):
+        raise ValueError('Ownership was requested for an unstaged path')
+    for identity in [owner, *entry_owners.values()]:
+        if len(identity) != 2 or any(type(value) is not int or not 0 <= value < 2**32 - 1
+                                     for value in identity):
+            raise ValueError('Invalid requested native UID/GID')
     files, directories, preserved = [], [], []
     names = set()
     token = secrets.token_hex(16)
     for name, value in entries.items():
+        native_owner = entry_owners.get(name, owner)
         path = destination(root, name, follow_final=value['kind'] == 'directory')
         native = str(path.relative_to(root))
         if native in names:
@@ -109,15 +118,16 @@ def make_plan(stage, root, owner=(0, 0)):
             if before is not None and before['kind'] != 'directory':
                 raise ValueError('Package directory conflicts with existing object: ' + name)
             if before is None:
-                directories.append({'guest': name, 'native': native, 'mode': value['mode']})
+                directories.append({'guest': name, 'native': native, 'mode': value['mode'],
+                                    'native_owner': list(native_owner)})
             continue
         if before is not None and before['kind'] == 'directory':
             raise ValueError('Package file conflicts with existing directory: ' + name)
-        if name.startswith('etc/') and before is not None:
+        if preserve_configuration and name.startswith('etc/') and before is not None:
             preserved.append({'guest': name, 'native': native, 'before': before})
             continue
         installed = installed_receipt(stage / name)
-        installed.update(uid=owner[0], gid=owner[1])
+        installed.update(uid=native_owner[0], gid=native_owner[1])
         files.append({'guest': name, 'native': native, 'before': before,
                       'installed': installed,
                       'temporary': str(PurePosixPath(native).with_name('.sudo-delivery-' + token + '-' + path.name))})
@@ -179,7 +189,7 @@ def apply_plan(plan, transaction):
         if os.path.lexists(path):
             raise ValueError('New package directory appeared after preparation: ' + item['guest'])
         path.mkdir(mode=item['mode'])
-        os.chown(path, *plan['native_owner'])
+        os.chown(path, *item.get('native_owner', plan['native_owner']))
         path.chmod(item['mode'])
         state['created_directories'].append(item['native'])
         save(transaction / 'state.json', state)
@@ -190,7 +200,8 @@ def apply_plan(plan, transaction):
             original.parent.mkdir(parents=True, exist_ok=True)
             os.replace(path, original)
         temporary = root / item['temporary']
-        copy_payload(stage / item['guest'], temporary, plan['native_owner'])
+        copy_payload(stage / item['guest'], temporary,
+                     (item['installed']['uid'], item['installed']['gid']))
         if installed_receipt(temporary) != item['installed']:
             raise ValueError('Temporary payload differs from the prepared metadata: ' + item['guest'])
         os.replace(temporary, path)
