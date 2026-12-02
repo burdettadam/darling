@@ -99,6 +99,15 @@ rule remains a separate unresolved milestone 2 decision; neither this design nor
 bounded native observations invent that rule. See
 [credential-pairs/SAVED-ID-REVIEW.md](credential-pairs/SAVED-ID-REVIEW.md).
 
+The current child-independence test changes the parent only after `fork()` has
+returned, which the selected path defers until child check-in. The malformed
+binary exec case also does not prepare a managed-image replacement. Preserve
+those useful tests, but require the separate
+[transition-boundary cases](credential-completion/TRANSITION-BOUNDARIES.md)
+before claiming actual fork capture or managed-exec commit/cancellation coverage.
+Their producer remains missing milestone 2 work; it cannot be filled by host
+models or prefix startup/shutdown results.
+
 ## Account lookup, OpenDirectory and PAM
 
 | Layer | Responsibility |

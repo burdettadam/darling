@@ -83,7 +83,7 @@ jobs:
           printf '%s\n' "$status" > "$SUDO_DARLING_EXPERIMENT/results/upstream-sudo.status"
           exit "$status"
 
-      - name: Run direct policy, real PAM, authenticated sudo and command contracts
+      - name: Run ordinary accounts, direct policy, real PAM and command contracts
         id: direct
         if: always() && steps.build.outputs.sudo_ready == 'true' && steps.sudo.outputs.runtime_stopped == 'true'
         run: |
@@ -112,6 +112,17 @@ jobs:
             --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
             python3 tools/upstream-sudo/run-delivery-runtime.py
 
+      - name: Prepare and inspect Debian archives after runtime qualification
+        id: package_artifacts
+        if: always() && steps.build.outputs.sudo_ready == 'true'
+        run: |
+          # Missing earlier gates block before source copying or package builds.
+          # Archive preparation cannot fill the later package lifecycle phase.
+          python3 tools/upstream-sudo/run-phase.py --phase package-artifacts \
+            --work "$SUDO_DARLING_EXPERIMENT" --source-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+            python3 tools/upstream-sudo/run-package-artifacts.py
+
       - name: Report qualification boundaries and retained diagnostics
         if: always()
         env:
@@ -122,6 +133,7 @@ jobs:
           DIRECT_OUTCOME: ${{ steps.direct.outcome }}
           ACTIVE_OUTCOME: ${{ steps.active.outcome }}
           DELIVERY_OUTCOME: ${{ steps.delivery.outcome }}
+          PACKAGE_ARTIFACTS_OUTCOME: ${{ steps.package_artifacts.outcome }}
         run: |
           set -euo pipefail
           {
@@ -133,9 +145,10 @@ jobs:
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
             printf '| Normal-path build and delivery inventory | %s |\n' "$SYSTEM_OUTCOME"
-            printf '| Direct policy, real PAM, authenticated sudo and command suites | %s |\n' "$DIRECT_OUTCOME"
+            printf '| Ordinary accounts, direct policy, real PAM, authenticated sudo and commands | %s |\n' "$DIRECT_OUTCOME"
             printf '| Unsafe active policy after positive control | %s |\n' "$ACTIVE_OUTCOME"
             printf '| Normal-path fresh/existing/restarted contracts and exact restoration | %s |\n' "$DELIVERY_OUTCOME"
+            printf '| Debian archive preparation and inspection; no package installation | %s |\n' "$PACKAGE_ARTIFACTS_OUTCOME"
             printf '\nBootstrap execution is diagnostic evidence. It does not qualify normal set-ID execution or authentication. '
             printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
             printf 'Nonzero guest results, incomplete execution, shutdown failures and host CTest failures remain failures.\n'

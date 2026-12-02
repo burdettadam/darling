@@ -14,6 +14,39 @@ and native package lifecycle gaps below are independent milestone 2 and 5 work;
 they are not silently transferred to the milestone 1 owner. No upstream
 submission or maintainer message is authorized by this handoff.
 
+## Architecture-aligned continuation interface
+
+The [working architecture](ARCHITECTURE.md) retains the existing selected overlay
+path, shared filesystem entry points, server `Process` credential authority and
+Libinfo → OpenDirectory → PAM layering. First target Root startup with an
+ordinary guest caller; Rootless and NonRoot require separate evidence.
+
+The continuation adds these interfaces without changing the milestone 1
+ownership below. They are new preparation, not a reinterpretation of the sixth
+run or its absent evidence:
+
+| Work | Interface | Qualification boundary |
+|---|---|---|
+| Ordinary accounts and PAM account-only behavior | `results/account-contracts.status`, `account-contracts/results/ctest.xml`, phase `direct` | All six `guest-accounts.*` cases, unchanged before/after real inputs, bound fixture dependency and complete direct cleanup. Does not qualify privileged metadata, passwords, credentials, sessions or sudo authentication. |
+| Actual credential transition boundaries | `results/credential-transition-boundaries.status`, `privilege-contracts/results/credential-transition-boundaries.xml`, phase `primitives` | Required M2 evidence for `guest-credentials.fork-boundary-snapshot` and `.exec-transaction-boundary`. Producer remains unimplemented; existing child-independence and malformed-binary cases cannot substitute. |
+| Finished Debian archive preparation | `results/package-artifacts.status`, `package-artifacts/results/{prerequisites,report,archives}.json`, phase `package-artifacts` | Archive inspection only after every earlier gate except native package lifecycle passes. No new acceptance gate or package lifecycle result is supplied; blocked preparation has no archives receipt. |
+
+The account cases are `guest-accounts.lookup`, `.groups`, `.opendirectory`,
+`.pam-same-user`, `.pam-denied-shell` and `.pam-unknown`. The existing privileged
+tests remain independently required. The new artifact phase is separate from
+`packages`, so artifact preparation cannot seal or fill later lifecycle outputs.
+
+The transition-boundary gate remains milestone 2 work, including its missing
+producer. It is not transferred to milestone 1. See
+[credential-completion/TRANSITION-BOUNDARIES.md](credential-completion/TRANSITION-BOUNDARIES.md)
+for the observable ordering and failure/commit requirements.
+
+Milestone 1 should record actual launcher mode separately from filesystem
+selection and mounted-backend identity. Do not infer Root mode from an
+`overlayfs` selection or treat a selected backend name as proof of its mounted
+implementation. The fresh/existing lifecycle cases must assert the actual
+intended startup mode; their status/JUnit interface below is unchanged.
+
 ## Milestone 1 lifecycle interface
 
 The exact acceptance interface is declared in [acceptance.py](acceptance.py).
@@ -50,7 +83,7 @@ required case must pass without a failure, skip or missing assertion.
 | File object contracts | `file-identity.status` | `file-identity.xml` | `guest-files.object-lifecycle` |
 | Independent set-ID and access | `guest-privileges.status` | `ctest.xml` | `guest-privileges.normal`, `.setuid`, `.setgid`, `.setid` |
 | Supplementary groups | `groups.status` | `groups.xml` | `guest-groups.normal`, `.setuid`, `.setgid`, `.setid` |
-| Credential activation and exec completion | `credential-completion.status` | `credential-completion.xml` | `guest-credentials.concurrent`, `.fork-activation`, `.exec-transitions` |
+| Credential visibility, child independence and exec results | `credential-completion.status` | `credential-completion.xml` | `guest-credentials.concurrent`, `.fork-activation`, `.exec-transitions` |
 | Documented paired IDs | `credential-pairs.status` | `credential-pairs.xml` | `guest-credentials.pairs` |
 | Persistent ownership and copy-up | `ownership-persistence.status` | `ownership-persistence.xml` | `guest-files.persistence`, `guest-files.copy-up` |
 | Independent guest run completion | `privilege-contracts.status` | `ordinary-ipc.xml` | `guest-ipc.payload-trailers-timeouts`, `.cross-process`, `.port-sets`, `.out-of-line` |

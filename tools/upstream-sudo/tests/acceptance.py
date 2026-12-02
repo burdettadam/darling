@@ -154,9 +154,10 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 26)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 28)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
-        for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer', 'saved_id_review'):
+        for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer',
+                     'package_artifacts', 'account_contracts', 'saved_id_review'):
             self.assertIn('upstream_sudo_' + name, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
         labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
@@ -270,6 +271,107 @@ class LedgerControls(unittest.TestCase):
         gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
                     if row['gate'] == 'Direct sudo and policy')
         self.assertEqual(gate['status'], 'failed')
+
+    def account_outputs(self):
+        outputs = self.direct_outputs()
+        requirement = next(row for row in ledger.REQUIREMENTS if 'account-contracts' in row[2])
+        root = ET.Element('testsuite', tests=str(len(requirement[4])), failures='0', errors='0')
+        for name in requirement[4]:
+            ET.SubElement(root, 'testcase', name=name)
+        outputs.update({'results/' + name + '.status': '0\n' for name in requirement[2]})
+        outputs[requirement[3]] = ET.tostring(root, encoding='unicode')
+        outputs['results/account-fixture-build.status'] = '0\n'
+        for path in ('direct-contracts/results/pam-inputs-before.json',
+                     'direct-contracts/results/pam-inputs-after.json'):
+            inputs = json.loads(outputs[path])
+            # A synthetic dependency record validates ledger behavior only.
+            inputs['entry_images'] = [ledger.ACCOUNT_IMAGE]
+            inputs['modules'][ledger.ACCOUNT_IMAGE] = {'sha256': 'f' * 64}
+            outputs[path] = json.dumps(inputs)
+        return outputs
+
+    def test_ordinary_accounts_do_not_require_or_qualify_privileged_metadata(self):
+        self.make_receipt()
+        outputs = self.account_outputs()
+        outputs['results/pam-guest-metadata.status'] = '1\n'
+        self.assertEqual(self.run_phase(outputs=outputs, exit_code=1).returncode, 1)
+        report = ledger.collect(self.work, SOURCE, RUN)
+        gates = {row['gate']: row for row in report['gates']}
+        ordinary = gates['Ordinary account, directory and PAM account checks']
+        self.assertEqual(ordinary['status'], 'passed', ordinary)
+        self.assertEqual(ordinary['tests'], 6)
+        self.assertEqual(ordinary['evidence']['account_fixture_sha256'], 'f' * 64)
+        for name in ('Real PAM and account/session', 'Sudo authentication and account rejection'):
+            self.assertEqual(gates[name]['status'], 'failed')
+        self.assertEqual(report['conclusion'], 'NOT_QUALIFIED')
+
+    def test_ordinary_accounts_require_the_fixture_in_the_input_closure(self):
+        self.make_receipt()
+        outputs = self.account_outputs()
+        for path in ('direct-contracts/results/pam-inputs-before.json',
+                     'direct-contracts/results/pam-inputs-after.json'):
+            inputs = json.loads(outputs[path])
+            inputs['entry_images'] = []
+            outputs[path] = json.dumps(inputs)
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
+                    if row['gate'] == 'Ordinary account, directory and PAM account checks')
+        self.assertEqual(gate['status'], 'failed')
+        self.assertIn('bound fixture dependency input', ' '.join(gate['problems']))
+
+    def test_same_count_cannot_replace_the_account_contracts(self):
+        self.make_receipt()
+        outputs = self.account_outputs()
+        requirement = next(row for row in ledger.REQUIREMENTS if 'account-contracts' in row[2])
+        xml = ET.fromstring(outputs[requirement[3]])
+        xml.find('testcase').set('name', 'unrelated-account-result')
+        outputs[requirement[3]] = ET.tostring(xml, encoding='unicode')
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
+                    if row['gate'] == requirement[0])
+        self.assertEqual(gate['status'], 'failed')
+        self.assertIn('missing cases:', ' '.join(gate['problems']))
+
+    def test_skipped_account_rejection_cannot_pass(self):
+        self.make_receipt()
+        outputs = self.account_outputs()
+        requirement = next(row for row in ledger.REQUIREMENTS if 'account-contracts' in row[2])
+        xml = ET.fromstring(outputs[requirement[3]])
+        case = next(node for node in xml.findall('testcase')
+                    if node.get('name') == 'guest-accounts.pam-unknown')
+        ET.SubElement(case, 'skipped')
+        outputs[requirement[3]] = ET.tostring(xml, encoding='unicode')
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
+                    if row['gate'] == requirement[0])
+        self.assertEqual(gate['status'], 'failed')
+        self.assertIn('not passed: guest-accounts.pam-unknown', gate['problems'])
+
+    def test_artifact_preparation_cannot_fill_package_manager_lifecycle(self):
+        self.make_receipt()
+        outputs = {name: json.dumps({'synthetic': True, 'status': 'passed',
+                                    'guest_execution': False, 'package_manager_qualified': False})
+                   for name in ledger.expected_outputs('package-artifacts')}
+        outputs['results/package-artifacts.status'] = '0\n'
+        self.assertEqual(self.run_phase(phase='package-artifacts', outputs=outputs).returncode, 0)
+        report = ledger.collect(self.work, SOURCE, RUN)
+        self.assertEqual(report['phases']['package-artifacts']['status'], 'passed')
+        gate = next(row for row in report['gates'] if row['gate'] == 'Package-manager install, upgrade and removal')
+        self.assertEqual(gate['status'], 'not_run')
+        self.assertEqual(gate['tests'], 0)
+        self.assertFalse((self.work / ledger.phase_record_path('packages')).exists())
+        self.assertEqual(report['conclusion'], 'NOT_QUALIFIED')
+
+    def test_blocked_artifact_preparation_seals_only_its_observation(self):
+        self.make_receipt()
+        outputs = {'results/package-artifacts.status': 'blocked\n',
+            'package-artifacts/results/prerequisites.json': '{"synthetic":true,"missing":["lifecycle"]}',
+            'package-artifacts/results/report.json': '{"synthetic":true,"status":"blocked","commands":[]}'}
+        self.assertEqual(self.run_phase(phase='package-artifacts', outputs=outputs, exit_code=1).returncode, 1)
+        phase = self.phase('package-artifacts')
+        self.assertEqual(phase['status'], 'passed')
+        self.assertFalse((self.work / 'package-artifacts/results/archives.json').exists())
+        self.assertFalse((self.work / 'results/package-lifecycle.status').exists())
 
     def phase(self, phase='direct', source=SOURCE, run_id=RUN):
         receipt = ledger.source_receipt(self.work, source)
@@ -646,6 +748,8 @@ class AdditionalEvidenceControls(unittest.TestCase):
                      'delivery-runtime/results/package-lifecycle.xml'):
             self.assertNotIn(name, ledger.expected_outputs('system'))
         self.assertNotIn('results/package-lifecycle.status', ledger.expected_outputs('delivery-runtime'))
+        self.assertNotIn('results/package-lifecycle.status', ledger.expected_outputs('package-artifacts'))
+        self.assertNotIn('package-artifacts/results/archives.json', ledger.expected_outputs('packages'))
         self.assertIn('sudo-system-build/pam-policy.json', ledger.expected_outputs('system'))
 
     def test_seven_runtime_summaries_do_not_replace_seventy_two_real_cases(self):
@@ -676,6 +780,23 @@ class AdditionalEvidenceControls(unittest.TestCase):
         self.write('privilege-contracts/results/credential-saved-id-review.json',
                    {'status': 'unresolved', 'review_qualified': False, 'runtime_qualified': False})
         self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'not_run')
+
+    def test_existing_credential_cases_cannot_fill_transition_boundaries(self):
+        original = next(row for row in ledger.REQUIREMENTS if 'credential-completion' in row[2])
+        boundary = next(row for row in ledger.REQUIREMENTS if 'credential-transition-boundaries' in row[2])
+        self.write('results/credential-completion.status', '0\n')
+        root = ET.Element('testsuite', tests=str(len(original[4])))
+        for name in original[4]:
+            ET.SubElement(root, 'testcase', name=name)
+        self.write(original[3], ET.tostring(root, encoding='unicode'))
+        self.assertEqual(ledger.inspect_gate(self.work, original)['status'], 'passed')
+        self.assertEqual(ledger.inspect_gate(self.work, boundary)['status'], 'not_run')
+        # Reusing the successful original cases under the new filename also
+        # fails: their observable ordering does not test the missing boundary.
+        self.write('results/credential-transition-boundaries.status', '0\n')
+        self.write(boundary[3], ET.tostring(root, encoding='unicode'))
+        self.assertEqual(ledger.inspect_gate(self.work, boundary)['status'], 'failed')
+        self.assertEqual(ledger.PHASE_FOR_STATUS['credential-transition-boundaries'], 'primitives')
 
 
 if __name__ == "__main__":

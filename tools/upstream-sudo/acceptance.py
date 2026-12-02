@@ -172,6 +172,8 @@ upstream_sudo_pam_install
 upstream_sudo_pam_inputs
 upstream_sudo_production_pam
 upstream_sudo_package_producer
+upstream_sudo_package_artifacts
+upstream_sudo_account_contracts
 upstream_sudo_saved_id_review
 upstream_sudo_authenticated_policy
 upstream_sudo_authentication
@@ -195,6 +197,9 @@ COMMAND_CASES = tuple("guest-sudo-command." + case for case in (
 AUTHENTICATION_CASES = tuple("guest-sudo-auth." + case for case in (
     "correct-password", "wrong-password", "unknown-account", "locked-account", "session-close"))
 PAM_CASES = ("guest-pam.password-lifecycle",)
+ACCOUNT_CASES = tuple("guest-accounts." + case for case in (
+    "lookup", "groups", "opendirectory", "pam-same-user", "pam-denied-shell", "pam-unknown"))
+ACCOUNT_IMAGE = "/opt/darling-account-contracts/account-contract"
 DELIVERY_SCENARIOS = ("fresh", "existing", "restarted")
 DELIVERY_CONTRACT_CASES = POLICY_CASES + COMMAND_CASES + PAM_CASES + AUTHENTICATION_CASES
 DELIVERY_SUMMARY_CASES = tuple("guest-delivery." + name for name in (
@@ -231,10 +236,13 @@ REQUIREMENTS = (
         "privilege-contracts/results/ordinary-ipc.xml",
         ("guest-ipc.payload-trailers-timeouts", "guest-ipc.cross-process",
          "guest-ipc.port-sets", "guest-ipc.out-of-line"), 4),
-    ("Credential activation and exec completion", 2, ("credential-completion",),
+    ("Credential visibility, child independence and exec results", 2, ("credential-completion",),
         "privilege-contracts/results/credential-completion.xml",
         ("guest-credentials.concurrent", "guest-credentials.fork-activation",
          "guest-credentials.exec-transitions"), 3),
+    ("Credential fork and exec transition boundaries", 2, ("credential-transition-boundaries",),
+        "privilege-contracts/results/credential-transition-boundaries.xml",
+        ("guest-credentials.fork-boundary-snapshot", "guest-credentials.exec-transaction-boundary"), 2),
     ("Reviewed saved-ID transition rules", 2, ("credential-saved-ids",),
         "privilege-contracts/results/credential-saved-ids.xml",
         ("guest-credentials.saved-ids",), 1),
@@ -250,6 +258,9 @@ REQUIREMENTS = (
         "active-policy/results/ctest.xml",
         tuple("guest-sudo-policy.active-" + case for case in
               ("wrong-owner", "wrong-mode", "invalid-policy")), 3),
+    ("Ordinary account, directory and PAM account checks", 4,
+        ("account-contracts", "pam-inputs", "direct-runtime"),
+        "account-contracts/results/ctest.xml", ACCOUNT_CASES, len(ACCOUNT_CASES)),
     ("Real PAM and account/session", 4, ("pam-contracts", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
         "pam-contracts/results/ctest.xml", ("guest-pam.password-lifecycle",), 1),
     ("Sudo authentication and account rejection", 4, ("sudo-authentication", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
@@ -280,9 +291,11 @@ PHASE_FOR_STATUS = {
     "file-identity": "primitives", "guest-privileges": "primitives",
     "credential-pairs": "primitives", "privilege-contracts": "primitives",
     "credential-completion": "primitives", "credential-saved-ids": "primitives",
+    "credential-transition-boundaries": "primitives",
     "ownership-persistence": "primitives",
     "lifecycle": "primitives", "direct-policy": "direct", "direct-runtime": "direct",
     "command-contracts": "direct", "pam-contracts": "direct", "sudo-authentication": "direct",
+    "account-contracts": "direct",
     "pam-inputs": "direct", "pam-guest-metadata": "direct",
     "direct-active-policy": "active-policy", "system-layout": "system",
     "delivery-inventory": "system", "delivery-files": "system",
@@ -310,6 +323,7 @@ PHASE_EXTRA_OUTPUTS = {
                 "restart", "configure", "ctest", "stop-verified", "backing-verified")),
     "direct": ("direct-contracts/account-stage/manifest.json",
         "direct-contracts/auth-policy/manifest.json",
+        "results/account-fixture-build.status",
         "results/direct-startup-initialize.status", "results/direct-startup-unmodified.status",
         "results/direct-startup-direct.status", "results/direct-startup-authenticated.status",
         "direct-contracts/logs/pam-account-native-metadata.json",
@@ -338,6 +352,11 @@ PHASE_EXTRA_OUTPUTS = {
             for name in ("base.xml", "authentication.xml", "base-inputs-before.json", "base-inputs-after.json",
                          "auth-inputs-before.json", "auth-inputs-after.json", "metadata-expected.txt",
                          "base-metadata.txt", "auth-metadata.txt")),
+    # Artifact preparation is a separate invocation. It cannot fill or seal the
+    # later package-manager lifecycle phase, and adds no circular prerequisite.
+    "package-artifacts": ("results/package-artifacts.status",
+        "package-artifacts/results/prerequisites.json",
+        "package-artifacts/results/report.json", "package-artifacts/results/archives.json"),
     "packages": (),
 }
 
@@ -570,6 +589,23 @@ def pam_input_evidence(work, source_sha, runtime_digest):
     return checksums
 
 
+def account_input_evidence(work):
+    """Bind ordinary account results to the real fixture and its dependencies.
+
+    These assertions supplement the shared before/after input validation. They
+    do not require privileged metadata or qualify password/session behavior.
+    """
+    inputs = json.loads((work / "direct-contracts/results/pam-inputs-before.json").read_text())
+    entries = inputs.get("entry_images")
+    modules = inputs.get("modules")
+    image = modules.get(ACCOUNT_IMAGE) if isinstance(modules, dict) else None
+    if (not isinstance(entries, list) or entries.count(ACCOUNT_IMAGE) != 1 or
+            not isinstance(image, dict) or not isinstance(image.get("sha256"), str) or
+            not re.fullmatch(r"[0-9a-f]{64}", image["sha256"])):
+        raise ValueError("Ordinary account results lack the bound fixture dependency input")
+    return {"account_fixture_sha256": image["sha256"]}
+
+
 def ownership_evidence(work):
     """Require the actual stopped backing and mode-selection observations."""
     checksums = {}
@@ -665,6 +701,12 @@ def collect(work, source_sha, run_id):
             except (OSError, ValueError, KeyError, TypeError) as error:
                 gate["status"] = "failed"
                 gate["problems"].append(str(error))
+        if "account-contracts" in requirement[2] and gate["status"] == "passed":
+            try:
+                gate["evidence"].update(account_input_evidence(work))
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                gate["status"] = "failed"
+                gate["problems"].append(str(error))
         if requirement[0] == 'Persistent ownership and copy-up' and gate['status'] == 'passed':
             try:
                 gate['evidence'].update(ownership_evidence(work))
@@ -697,6 +739,8 @@ def collect(work, source_sha, run_id):
             normal['problems'].append(str(error))
     complete = receipt["status"] == "passed" and all(g["status"] == "passed" for g in gates)
     return {"format": 1, "source": source_sha, "run_id": run_id, "sudo_source": SUDO_COMMIT,
+            "declared_scope": {"guest_architecture": "x86_64", "launcher_mode_target": "Root",
+                "other_launcher_modes": "not_evaluated_by_this_workflow"},
             "receipt": receipt, "phases": phases, "gates": gates,
             "conclusion": "ACCEPTANCE_PASSED" if complete else "NOT_QUALIFIED",
             "publication": "Separate PR-series review and owner authorization are required."}
@@ -705,6 +749,9 @@ def collect(work, source_sha, run_id):
 def markdown(report):
     lines = ["## Sudo replacement: " + report["conclusion"], "",
         "Candidate: `" + report["source"] + "`.", "",
+        "Declared target: x86_64 with Root launcher startup and an ordinary guest caller. "
+        "Launcher mode needs its own runtime observation; overlay selection does not establish it. "
+        "Rootless and NonRoot need separate qualification.", "",
         "| Milestone | Required evidence | Result | Cases |",
         "|---|---|---|---:|"]
     for gate in report["gates"]:
@@ -714,7 +761,10 @@ def markdown(report):
         lines += ["", "Source/runtime receipt failed validation."]
     lines += ["", "Missing, skipped, malformed or incomplete results cannot pass. "
         "Host controls, policy-only authentication bypasses, saved-ID observations "
-        "and shim bootstrap results do not qualify the corresponding guest gates.",
+        "and shim bootstrap results do not qualify the corresponding guest gates. "
+        "Ordinary account/account-only PAM checks do not qualify passwords, credential "
+        "establishment, sessions or sudo authentication. Package archives do not qualify "
+        "package-manager lifecycle operations.",
         "", report["publication"], ""]
     return "\n".join(lines)
 
