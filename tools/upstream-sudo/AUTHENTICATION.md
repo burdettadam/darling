@@ -3,7 +3,9 @@
 `pam-contracts/pam-contract.c` is an opt-in regression for a disposable guest
 account. It calls public PAM APIs directly, without using Darling's existing
 sudo shim. It adds no authentication implementation, service profile or account.
-No successful guest execution is claimed by this change.
+The separate [account preparation fixture](pam-contracts/ACCOUNT-FIXTURE.md)
+can stage disposable account files and an explicit real PAM service for later
+installation. No successful guest execution is claimed by either fixture.
 
 ## Current source evidence
 
@@ -32,9 +34,12 @@ The reviewed inputs are Darling
   implement stored account policies: its `ODRecordAuthenticationAllowed`
   currently accepts a valid user record. This is not proof that locked or
   expired account policy is supported.
-- General guest-only provisioning of a disposable account with a usable hash
-  remains a prerequisite. The local directory backend does not implement
-  arbitrary user, group, home or password mutation. A source implementation of
+- The selected Libinfo file backend reads `master.passwd` for an effective-root
+  caller. `pam-contracts/prepare-account.py` now prepares private guest-only
+  account files and a compatible hash through the existing `crypt` API. It
+  preserves the original files for restoration and does not install them.
+  Installing that stage with correct guest ownership and entering through a
+  validated privilege path remain prerequisites. A source implementation of
   password verification does not establish that the guest can obtain its data.
 
 The module can translate failures obtaining a password into `PAM_AUTH_ERR`, and
@@ -58,7 +63,8 @@ Before registering the test, provide all of the following:
    account, host password, host shadow database or reused personal password.
 2. An explicitly installed and reviewed guest PAM service, normally `sudo`,
    with working auth, account, credential and session operations. This patch
-   intentionally supplies no service policy. Do not use `pam_permit`, `nullok`,
+   provides a separate opt-in `darling-sudo-test` profile for the extended PTY
+   fixture; that profile is not a normal sudo service policy. Do not use `pam_permit`, `nullok`,
    skip account checks, or edit `other` to make the regression pass. Record the
    exact service profile and module hashes with the runtime results.
 3. A normal guest execution path with the privileges required by that service.
@@ -84,6 +90,9 @@ and the disposable prefix from the host after the owned runtime is stopped.
 | Wrong password, same account/service | Password conversation runs without error, authentication returns exactly `PAM_AUTH_ERR`, and transaction teardown succeeds. No credentials or session are established. |
 | Missing module, broken backend, bad conversation or cleanup error | Test fails; these are never counted as a successful password denial. |
 | Success without requesting a password, or changing the authenticated account | Test fails. |
+| `--fixture-accounts`: locked password and unknown name | Authentication returns exactly `PAM_AUTH_ERR` and `PAM_USER_UNKNOWN`, respectively, after a successful password conversation. Neither establishes credentials. |
+| `--fixture-accounts`: denied shell | Correct-password authentication succeeds, then the existing account check returns `PAM_PERM_DENIED`. No credentials or session are established. |
+| `--utmpx-session`: real session accounting | A real PTY supplies `PAM_TTY`; the opened session must record this user and process. Cleanup restores any previous active entry or leaves a corresponding dead-process record. |
 
 Authentication uses `PAM_DISALLOW_NULL_AUTHTOK`. The conversation allocates the
 response array and strings as specified by [pam_conv][conv], leaves informational
@@ -103,10 +112,17 @@ successful credential or session cleanup does not replace it.
 
 This is necessary coverage for replacing sudo, but it does not demonstrate sudo
 policy decisions, command execution, supplementary groups, host isolation,
-unknown users, expired/disabled accounts, password changes, or interactive and
+expired/disabled directory policies, password changes, or interactive and
 multi-factor authentication. Those require separate cases and real guest runs.
 Unchanged upstream sudo must still pass its authenticated allowed-command and
 forbidden-command integration tests.
+
+The optional account matrix and utmpx checks require real UID nonzero and
+effective UID zero at entry. They reject ordinary unprivileged entry and a
+root-to-root bootstrap. This prerequisite assertion is not qualification of the
+underlying guest set-ID implementation. A marker identifies which optional
+checks were requested; the default two-transaction invocation does not claim
+the extended coverage.
 
 ## Build and CTest
 
@@ -121,7 +137,7 @@ recipe, and `pam_work` an existing out-of-source output directory:
   -std=c11 -Wall -Wextra -Werror \
   "$DARLING_SRC/tools/upstream-sudo/pam-contracts/pam-contract.c" \
   -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" \
-  -lpam -o "$pam_work/pam-contract"
+  -lpam -lutil -o "$pam_work/pam-contract"
 "$SIGNER" "$pam_work/pam-contract"
 ```
 
@@ -152,23 +168,37 @@ the case serially, requires its final zero-failure marker and rejects `FAIL:`
 output; there is no `WILL_FAIL` inversion. Host compilation, mock control-flow
 tests and CTest discovery do not establish guest PAM functionality.
 
+For the staged `darling-sudo-test` profile, also set
+`-DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON` and select that service.
+Those switches append the corresponding driver flags and require them in the
+final marker. See [ACCOUNT-FIXTURE.md](pam-contracts/ACCOUNT-FIXTURE.md) for
+account names, installation prerequisites, actual accounting observations and
+restoration. The `pam_uwtmp` profile requires a terminal and does not qualify
+nonterminal sudo sessions.
+
 ## Fixture-driver controls
 
 `python3 tools/upstream-sudo/pam-contracts/tests.py` compiles the fixture against
 an explicitly marked, test-only interface and a deterministic stand-in. It does
-not call host PAM, authenticate a user or test a guest backend. The 23 controls
+not call host PAM, authenticate a user or test a guest backend. The 34 controls
 exercise both transactions, missing modules, conversation failures, deny-all
 behavior, accepting the wrong password, changed account identity, each lifecycle
-failure, cleanup and malformed private password inputs. They also require that
-wrong-password transactions never establish credentials.
+failure, cleanup, malformed private password inputs, rejected account cases and
+observable session cleanup. The extended controls use real host PTYs with
+explicit simulated identity queries and in-memory accounting; they never write
+the host utmpx database. They reject missing or incorrect accounting, lost prior
+entries, wrong entry privileges and unexpected account access. Negative
+transactions never establish credentials.
 
 The same appended controls fail against the original published fixture
 `80a3e8cd`: a failed credential-establishment call followed by successful cleanup
 passes the cleanup status to `pam_end`. The corrected fixture preserves the
-transaction status and passes all 23 controls. This is a fixture correction and
-host evidence only. Actual password authentication, account restrictions,
-session implementation, guest provisioning and sudo integration still need
-their own recorded guest results.
+transaction status and passes those original 23 controls. The extended controls
+are additional fixture checks. `pam-contracts/test-account.py` separately checks
+the stage-only preparer, including actual crypt round trips, source preservation,
+private modes and collision rejection. This is host evidence only. Actual guest
+password authentication, account restrictions, session accounting, provisioning
+and sudo integration still need their own recorded guest results.
 
 ## Provenance
 
@@ -178,7 +208,8 @@ and their bundled manuals, also documented by
 identify the current service-installation gap and the backend to reuse; no
 module or password-verification implementation is copied into this test. No
 restricted Apple source, Apple binary inspection or third-party test fixture
-was used. No new dependency is introduced.
+was used. The fixture uses existing PAM, Libc and libutil interfaces; it adds no
+third-party dependency.
 
 [openpam-build]: https://github.com/darlinghq/darling-openpam/blob/8362545bac04032fcf59287cd66e6f4662a3692b/CMakeLists.txt
 [other]: https://github.com/darlinghq/darling-openpam/blob/8362545bac04032fcf59287cd66e6f4662a3692b/pam.d/other

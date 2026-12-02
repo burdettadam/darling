@@ -9,6 +9,8 @@ set(PAM_SERVICE "sudo" CACHE STRING "Installed guest service under test")
 set(PAM_FIXTURE_USER "" CACHE STRING "Disposable guest account named darling-sudo-test-NAME")
 set(PAM_CORRECT_PASSWORD_FILE "" CACHE STRING "Guest path to a private correct-password fixture")
 set(PAM_WRONG_PASSWORD_FILE "" CACHE STRING "Guest path to a private wrong-password fixture")
+option(PAM_FIXTURE_ACCOUNTS "Check the staged locked, unknown and denied-shell accounts" OFF)
+option(PAM_UTMPX_SESSION "Check real PTY session accounting through pam_uwtmp" OFF)
 
 foreach(required GUEST_RUNNER PAM_GUEST_BINARY PAM_SERVICE PAM_FIXTURE_USER
         PAM_CORRECT_PASSWORD_FILE PAM_WRONG_PASSWORD_FILE)
@@ -25,14 +27,26 @@ foreach(path PAM_GUEST_BINARY PAM_CORRECT_PASSWORD_FILE PAM_WRONG_PASSWORD_FILE)
     endif()
 endforeach()
 
+set(pam_options "")
+set(pam_account_marker "unrequested")
+set(pam_session_marker "unrequested")
+if(PAM_FIXTURE_ACCOUNTS)
+    list(APPEND pam_options --fixture-accounts)
+    set(pam_account_marker "requested")
+endif()
+if(PAM_UTMPX_SESSION)
+    list(APPEND pam_options --utmpx-session)
+    set(pam_session_marker "utmpx")
+endif()
+
 if(BUILD_TESTING)
     add_test(NAME guest-pam.password-lifecycle
         COMMAND ${GUEST_RUNNER} "${PAM_GUEST_BINARY}" "${PAM_SERVICE}" "${PAM_FIXTURE_USER}"
-            "${PAM_CORRECT_PASSWORD_FILE}" "${PAM_WRONG_PASSWORD_FILE}")
+            "${PAM_CORRECT_PASSWORD_FILE}" "${PAM_WRONG_PASSWORD_FILE}" ${pam_options})
     set_tests_properties(guest-pam.password-lifecycle PROPERTIES
         LABELS "guest;pam;diagnostic"
         RUN_SERIAL TRUE
         TIMEOUT 90
-        PASS_REGULAR_EXPRESSION "PAM_CONTRACT_RESULT checks=[1-9][0-9]* failures=0"
+        PASS_REGULAR_EXPRESSION "PAM_CONTRACT_RESULT checks=[1-9][0-9]* failures=0 account_matrix=${pam_account_marker} session_accounting=${pam_session_marker}"
         FAIL_REGULAR_EXPRESSION "FAIL:")
 endif()

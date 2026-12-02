@@ -12,10 +12,14 @@ def main():
     with tempfile.TemporaryDirectory(prefix="darling-pam-driver-") as directory:
         work = Path(directory)
         program = work / "pam-driver-control"
-        subprocess.run([os.environ.get("CC_FOR_BUILD", "cc"), "-std=c11", "-Wall", "-Wextra", "-Werror",
+        compile_command = [os.environ.get("CC_FOR_BUILD", "cc"), "-std=c11", "-Wall", "-Wextra", "-Werror",
             "-DDARLING_PAM_DRIVER_CONTROL", "-I" + str(source / "tests/include"),
-            str(source / "pam-contract.c"), str(source / "tests/control.c"), "-o", str(program)],
-            check=True, capture_output=True, text=True)
+            str(source / "pam-contract.c"), str(source / "tests/control.c"), "-o", str(program)]
+        if os.uname().sysname != "Darwin":
+            compile_command.append("-lutil")
+        compiled = subprocess.run(compile_command, capture_output=True, text=True)
+        if compiled.returncode:
+            raise RuntimeError(compiled.stdout + compiled.stderr)
         correct, wrong = work / "correct", work / "wrong"
         correct.write_text("correct\n")
         wrong.write_text("wrong\n")
@@ -58,7 +62,22 @@ def main():
             if completed.returncode != 2 or "CONTROL_END" in completed.stdout:
                 raise AssertionError(f"{control}: malformed password fixture reached PAM")
             print(f"PASS: host PAM-driver fixture {control}")
-        print(f"PAM_DRIVER_CONTROL_RESULT controls={len(controls) + len(malformed)} failures=0")
+        extended = ("success", "missing-accounting", "active-after-close", "accept-locked", "accept-unknown",
+            "allow-denied-shell", "no-privilege", "native-root", "tty", "restore-existing", "lose-existing")
+        for control in extended:
+            completed = subprocess.run([str(program), "sudo-fixture", "darling-sudo-test-driver", str(correct),
+                str(wrong), "--fixture-accounts", "--utmpx-session"], capture_output=True, text=True, timeout=5,
+                env=dict(os.environ, PAM_DRIVER_CONTROL=control))
+            if (completed.returncode == 0) != (control in ("success", "restore-existing")):
+                raise AssertionError(f"extended {control}:\n{completed.stdout}\n{completed.stderr}")
+            if control in ("success", "restore-existing"):
+                for phase in ("correct-password", "wrong-password", "locked-password", "unknown-user", "denied-shell"):
+                    if f"PAM phase={phase} operation=pam_end" not in completed.stdout:
+                        raise AssertionError("A requested account case was not reached: " + phase)
+            if any(f"CONTROL_OPERATION phase={phase} name=establish" in completed.stdout for phase in range(2, 6)):
+                raise AssertionError("A negative account control established credentials")
+            print(f"PASS: host PAM-driver extended control {control}")
+        print(f"PAM_DRIVER_CONTROL_RESULT controls={len(controls) + len(malformed) + len(extended)} failures=0")
 
 
 if __name__ == "__main__":
