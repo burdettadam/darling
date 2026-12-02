@@ -27,6 +27,8 @@ plan, not a limit on the number of fixes the experiment may uncover.
 | Credential activation | Coordinated server/XNU/Libc branches | Token readers, fork-time inheritance, exec, groups, taint and the legacy thread-identity interface remain gates. Activate as one tested cohort. |
 | Guest token coherence | `darlingserver:fix/guest-token-coherence` | Project guest token IDs from authoritative credentials and reserve kernel role for explicit startup; preserve the activation fixture and stale-token authorization regressions. |
 | RPC reply descriptor ownership | `darlingserver:fix/rpc-reply-descriptor-ownership` and `darling-xnu:fix/rpc-reply-truncation-flags` | Validate received rights before output or forwarding, release rejected/unclaimed descriptors exactly once, and use matching native truncation flags. |
+| Basic file attribute requests | `darling-xnu:fix/getattrlist-basic-metadata` | Support owner, group and mode in legacy requests through the existing metadata source and shared scalar packing; test both request forms independently of ownership authority. |
+| Guest shell receipt | `darling:fix/sudo-runtime-shell-receipt` | Include the invoked guest `/bin/sh` image and its in-prefix target in the existing runtime input receipt. |
 | Ownership and access contracts | `darling:experiment/guest-file-metadata` | Reproduce the guest ownership, private-file access, set-ID exec and native-host boundary independently of sudo. |
 | File object lifetime | `darling:feature/guest-file-identity` | CTest for descriptors, hard links, rename, unlink/name reuse, mutation failures and mode enforcement; independent of the backend choice. |
 | Ownership input errors | `darling-xnu:fix/ownership-input-validation` | Validate descriptors, paths and supported flags through existing stat/resolver code; ownership and access authority remain separate. |
@@ -65,7 +67,7 @@ explicit so checkout cannot resolve their fork-only commits against upstream.
 | Selected component | Exact revision |
 |---|---|
 | darlingserver | `27efd2912b7300b735f766d66019c5d5d1beea86` |
-| XNU | `0ad86bde13f5dad1e2f206be48f75a502f030c3a` |
+| XNU | `e61ed455cde64a992715ccc09afd2657d1eb9211` |
 | Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
 | libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
 
@@ -160,7 +162,19 @@ host CTests pass.
 
 ## Current evidence and newly identified dependencies
 
-The current candidate pairs the separate RPC descriptor-ownership server
+The current candidate adds the independently reviewed
+[basic file attribute component](https://github.com/burdettadam/darling-xnu/commit/e61ed455cde64a992715ccc09afd2657d1eb9211),
+[guest shell receipt](https://github.com/burdettadam/darling/commit/1cbb7df518acd905076c8e5d62172637b05fd631),
+and [ordinary attribute CTest integration](https://github.com/burdettadam/darling/commit/b36fe781f09d4e5dcf40fa903ca13292e460079e).
+The metadata fixture exercises the actual production adapters and preserves its
+original-source failures. The corrected host component passes 2,779 live-file
+checks and 42 labelled synthetic field-order checks; the standalone recipe
+passes all six host CTests. These are focused results. The selected cohort still
+requires its complete build and guest execution. Every existing group, file,
+privilege, shutdown and direct-sudo gate remains required. The acknowledgement
+and storage work is excluded from this follow-on.
+
+The preceding RPC candidate pairs the separate RPC descriptor-ownership server
 component `27efd291` with its XNU flag provider `0ad86bde`. The
 [server evidence](https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/rpc-reply-descriptor-ownership.md)
 retains 38 failures from the original generator against the same appended
