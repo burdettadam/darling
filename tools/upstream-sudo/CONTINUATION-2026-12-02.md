@@ -8,9 +8,9 @@ code. Milestones 1–6 now continue together with separately reviewable componen
 changes and independent acceptance gates.
 
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
-twelfth candidate, passed 9 gates, failed 10 and did not run 5. Full source
-compilation and installation succeeded; all 136 required host tests and both
-32-test unchanged-sudo recipe suites passed. The file-object gate now passes,
+thirteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
+compilation and installation succeeded; all 137 required host tests and both
+32-test unchanged-sudo recipe suites passed. The file-object gate passed again,
 including the existing forbidden owner-change assertions. Root prefix lifecycle
 passed all four cases and ordinary accounts passed all eight cases and 189
 checks. The native isolation control also completed with distinct private
@@ -19,9 +19,12 @@ root. None of that grants guest, package or replacement qualification.
 
 Privileged entry and trusted-lower ownership still fail their unchanged
 preconditions, so the dependent credential, sudo and copy-up scenarios remain
-unqualified. The next composition adds the separately published virtual-root
-repair and its required host test. It needs a new full execution; the twelfth
-candidate's results do not establish behavior of that new source composition.
+unqualified. This composition includes the separately published virtual-root
+repair and its required host test. Its own execution and source/runtime receipt
+establish the recorded result; earlier candidates' results are preserved
+separately. The independent native overlay experiment completed and measured
+hard-link content divergence after successful write, rename and remount, without
+qualifying guest ownership or selecting production mount options.
 
 ## Recovered evidence and source boundary
 
@@ -42,6 +45,8 @@ candidate's results do not establish behavior of that new source composition.
 | Third continuation execution | [46935714419, attempt 1](https://github.com/burdettadam/darling/actions/runs/46935714419), job `143656722864`; early native isolation failed, source build and guest phases not run |
 | Fourth recovered continuation candidate | `473b1769a8b42db5dd116f51a276407de2bdeea2`, tree `1c542080321b65b4842158cd938ae8a2b9900c31` |
 | Fourth continuation execution | [46937688023, attempt 1](https://github.com/burdettadam/darling/actions/runs/46937688023), job `143663482865`; 9 passed, 10 failed, 5 not-run gates; actual native isolation passed |
+| Fifth recovered continuation candidate | `06aa4a60eac0fec0fb965fea85f9e12da69a2279`, tree `1c310f784341512861f0ee2e40c53d1e6bf6f893` |
+| Fifth continuation execution | [46949330932, attempt 1](https://github.com/burdettadam/darling/actions/runs/46949330932), job `143705999252`; 9 passed, 10 failed, 5 not-run gates; 137/137 hosts and actual native isolation passed |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -88,6 +93,16 @@ did not reach its intended writable open or rename; its later missing renamed
 path is not evidence of alias loss. The acceptance receipt is
 `b6b9c66f3f7e1fb798616c7ab17fff0d06c2cf0357b29f45b25f2ee19e8b71e1`.
 
+The [thirteenth-candidate report](THIRTEENTH-CANDIDATE-RESULTS.md) records the
+subsequent composed execution with server `4c6c93b3`. All 137 required host
+cases, including transactional virtual-root publication, and both 32-case
+recipe suites passed. The existing file-object gate, all four Root prefix
+lifecycle cases and all eight ordinary-account cases with 189 checks passed.
+Actual native package isolation again completed with live-worker termination,
+unchanged outer inputs and a removed private root. The unchanged remaining
+guest prerequisites preserve the 9/10/5 ledger. The source/runtime receipt is
+`e53f405e7abeb5db9f502b6f31c1be9a291d1cc192aeeee42238c24120d32740`.
+
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
 
@@ -98,13 +113,13 @@ from its Git tree, rather than inferred from current branch names:
 | `src/external/Libinfo` | `7e923de22d29cc300302a2ec8b6a1c64b8a76014` |
 
 These pins identify the before state; they do not claim to include the changes
-below. The next root candidate must record the newly published component
-revisions in its own gitlinks and rebuild that exact composition. Resolve its
+below. Each subsequent root candidate records its published component
+revisions in its own gitlinks and rebuilds that exact composition. Resolve its
 pins with `git ls-tree <full-candidate-sha> src/external/darlingserver
 src/external/xnu src/external/Libinfo`. A report commit, working-tree edit or
 passing local control cannot stand in for those published source revisions.
 
-The follow-up candidate composes these published component revisions, verified
+The thirteenth candidate composes these published component revisions, verified
 against the reviewed local source before pinning:
 
 | Component | Fork branch | Published revision |
@@ -248,8 +263,10 @@ separate from actual guest/SCM_RIGHTS and remote-memory execution.
 Existing error mappings, zero-size path behavior and the 4095-byte readlink
 bound, including its existing truncation behavior, are retained. No ownership
 policy, persistent metadata, new filesystem authority or saved-ID transition
-is introduced. The twelfth candidate uses the older server pin; this repair
-requires a subsequent composed execution.
+is introduced. The twelfth candidate uses the older server pin. The thirteenth
+candidate compiles this repair in the real matched sources and passes its new
+required host case as part of the 137/137 suite; guest transport and complete
+ownership authority remain separately unqualified.
 
 ### Internal pinned-object foundation
 
@@ -370,6 +387,71 @@ mount observations report kernel `overlay`, `rw,relatime` and `nouserxattr`;
 neither reports an index option. Copy-up behavior and the effective index setting
 remain unqualified.
 
+### Independent native backend observations
+
+The separate [native observation producer](ownership-backend/README.md) uses
+the reviewed server mount request without changing production options. It
+requires an ordinary writer with all four native user/group IDs verified,
+zero supplementary groups and capabilities, and no-new-privileges before the
+first writable open. Both mount/unmount cycles, stopped lower/upper snapshots,
+actor lifetimes, forced namespace teardown and bounded cleanup are independently
+recorded. This is not a new guest acceptance gate.
+
+The first experimental candidate, `64e9bc919795aa5630b5cd3cfa7d9b0aa5a43c73`,
+mounted successfully but stopped before writing because the observer rejected
+whitespace in an actually empty `/proc` groups field. The narrow parser repair
+was reproduced through the same observer against real local status: the
+published source rejected zero groups/capabilities with no-new-privileges,
+and the repair accepted that same context. Nonempty and malformed groups
+remain rejected. Local validation passes 31 cases, including 34 compiled
+helper/parser checks and a separate actual-status regression.
+
+The corrected candidate, `2c842249b9caa5b856a592f65de8fead6e6cdf08`, completed
+[run 46952938423](https://github.com/burdettadam/darling/actions/runs/46952938423),
+job `143719090743`. Both explicit `index=off` requests succeeded without
+fallback; mountinfo omitted the index value. On this measured Linux
+`7.0.0-1020-azure` fixture, lower, upper and work shared one ext4 `/dev/root`
+mount. Writing `source` copied it to a distinct upper inode with one link;
+the other name retained the original lower bytes. Renaming that alias produced
+another distinct upper inode with one link and the original bytes. The changed
+source, renamed alias and their recorded upper metadata survived remount;
+all stopped lower observations remained unchanged.
+
+These are measured alias divergences after successful operations. They are
+different evidence from the guest fixture's unreached write and rename. Raw
+device/inode equality across this remount does not establish a durable object
+key. The fixture does not reproduce the installed lower tree, prefix `MS_MOVE`,
+launcher transition or guest ownership authority. All seven guest, ownership,
+replacement, package and general-sandbox qualification flags remain false.
+The design implication is that assigning one logical metadata record to the
+two copied native files would not by itself restore shared file contents.
+The shared operation authority must preserve alias data semantics as well as
+owner/group fields, with independent evidence for any proposed backend change.
+The [separate result record](OWNERSHIP-BACKEND-RESULTS.md) preserves both
+executions, their source revisions and actual backing topology.
+
+The explicit disabled-index request has a recovered compatibility rationale.
+Darling commit
+[`7734638a`](https://github.com/darlinghq/darling/commit/7734638a473ccbc136d1f08a7e3abea7126182af)
+added it on 11 June 2021 after default-enabled indexing caused `EBUSY` mount
+failures on Arch. The commit does not provide a reproducer or establish the
+underlying failure mechanism. Server commit
+[`ba7ef096`](https://github.com/darlinghq/darlingserver/commit/ba7ef096a222120010d23bae0d91f5225103898b)
+added the EINVAL-only retry without the index option on 3 March 2022 (UTC) for
+systems lacking that option. These are historical mount-compatibility decisions; no recovered
+record approves divergent guest hard-link contents.
+
+A future index-enabled experiment should use a separately reviewed fixed
+`index=on` request and fresh backing directories, preserving unsupported or
+`EBUSY` outcomes without an index-disabled retry. It must obtain observed
+enabled-index evidence separately from the requested option. Reusing this
+already-diverged upper would answer a different question. The
+[kernel's documented index constraints](https://docs.kernel.org/filesystems/overlayfs.html#sharing-and-copying-layers)
+include lower file-handle/UUID and upper-xattr support, and binding upper state
+to lower-root identity. Existing-prefix reuse and installed-lower upgrades need
+an explicit policy before a production option change. No such change or
+index-enabled experiment was performed in this continuation.
+
 ### Authentic historical package baseline
 
 The fixed [historical baseline](PACKAGE-BASELINE.md) pins the official
@@ -411,6 +493,7 @@ checks valid, replaced and missing paths, without attempting a mount or claiming
 namespace evidence. The twelfth candidate's actual privileged execution then
 reached the complete stage with distinct mount/PID namespaces, a live detached
 worker before teardown, successful forced termination and verified cleanup.
+The thirteenth candidate independently completed the same required stages.
 
 The ordinary controller records the exact source, fixed commands, copied tool
 hashes and before/after outer package-database and mount observations. It
@@ -443,6 +526,7 @@ the same approved public runner. No package acceptance prerequisite is waived.
 | Cold account initialization and allocation failure | 10 controls passed | Actual production initialization/public lookup fixture and fallible dynamic fallback under ThreadSanitizer and ASan/UBSan; the twelfth candidate's registered host test also passed. |
 | Lifecycle producer/receipt controls | 26 tests passed | Ordered events, independent observations, preserved failures, mount-record parsing and exact provenance checks. |
 | Ownership producer/receipt controls | 51 tests passed | Required single-file and hard-link backing, mounted observation and preserved-precondition controls. |
+| Separate native backend producer | 31 tests passed, including 34 compiled helper/parser checks | Actual local files/descriptors/pidfds and strict receipt controls; separate run 46952938423 completed the mount/write/rename/remount/cleanup experiment and measured alias divergence. |
 | Historical package baseline | 23 tests passed; official archive inspected | Actual archive/control identity and bounded failure paths; no package installation or lifecycle pass. |
 | Native package isolation producer | 27 controls passed | Actual ordinary pidfd/path/helper checks and explicit parser/failure controls; actual privileged namespace execution remains separate. |
 | Acceptance collector controls | 71 tests passed | Required evidence and seal validation, including rejection of fabricated lifecycle, hard-link or mount success. |
@@ -454,11 +538,11 @@ fixture's before state was an absent component/build failure, not an executed
 behavioral baseline. Do not treat its introduction as a reproduced guest fix.
 
 These counts describe different fixtures and are not a replacement acceptance
-total. None changes any earlier candidate's historical ledger. The twelfth
-candidate's independently collected ledger is 9/10/5. A fresh full build of the
-virtual-root repair must compile the real matched sources, run all 137
-required host cases and 32 unchanged-sudo recipe cases in each layout, then
-execute all guest phases with new matching receipts.
+total. None changes any earlier candidate's historical ledger. The thirteenth
+candidate compiled the real matched sources, passed all 137 required host cases
+and 32 unchanged-sudo recipe cases in each layout, then executed the guest
+phases and collected their new matching receipts. Its independently collected
+ledger remains 9/10/5; missing or failed guest prerequisites remain explicit.
 
 ## Next shared filesystem implementation boundary
 
@@ -476,7 +560,8 @@ twelfth candidate's older server assigns the descriptor before fallible path
 preparation, and its RPC clears the descriptor field only after the throwing
 setter. Failure can therefore leave mixed root state and duplicate descriptor
 ownership. The repair is published separately at `4c6c93b3` and pinned for the
-next candidate. Its implementation and native evidence are recorded above.
+thirteenth candidate, whose required host case passed. Its implementation and
+native evidence are recorded above.
 
 Next, preserve the actual object descriptor produced by `vch_resolve` through
 the operation instead of converting it back to a pathname and resolving again.
@@ -493,7 +578,7 @@ supporting evidence:
 |---|---|
 | Trusted image origin | Identify the production installation/image authority and generation, record genuine setup-created origins, and distinguish pre-existing prefix objects. `mirrorBelow` currently leaves no origin record for mirrored upper directories. A matching pathname cannot confer root ownership. |
 | Persistent object identity | Select and document a representation that covers hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse, interrupted updates and existing-prefix migration. Current native metadata observations are not durable object keys. |
-| Mounted backend behavior | Measure alias and identity behavior on the existing configuration independently of the blocked guest preconditions. The effective overlay index setting remains unknown. Any proposed option change needs its own capability evidence and recorded decision. |
+| Mounted backend behavior | The separate fixed native experiment completed the existing mount request and measured alias divergence after write/rename, with lower/upper/work sharing one ext4 backing mount. The actual request included `index=off`; mountinfo did not report it. Preserve this scope when selecting persistent object semantics. Any proposed option change needs its own capability evidence and recorded decision. |
 | Native backing access | Explain how guest-authorized operations on managed objects can execute while preserving the invoking user's native credentials and host restrictions. A logical owner record alone cannot grant access to restrictive backing objects. |
 | Host identity projection | Resolve the provisional owner/group mapping and unmapped cases in `ARCHITECTURE.md`; descriptor lifetime repair does not select that policy. |
 
@@ -571,33 +656,28 @@ from the exact composed candidate.
 
 ## Outstanding work in order
 
-1. Run the new virtual-root gitlink and all 137 required host cases through
-   the existing public fork workflow using `ci-approval`, retaining the 32
-   recipe cases and all guest gates. The twelfth candidate already confirms
-   the earlier allocation, owner-denial, exec cancellation, monitor and native
-   isolation repairs in its exact composition. Separately measure the existing
-   overlay recipe using a fixed ordinary native writer; record actual write,
-   alias, rename and remount observations without claiming guest ownership
-   authority or changing the production mount options.
-2. Integrate the complete shared filesystem operation authority. Establish
+1. Integrate the complete shared filesystem operation authority. Establish
    trusted lower-image ownership through the general interface, preserve the
    existing owner precondition, and exercise ordinary write/copy-up with changed
    upper, unchanged lower, aliases and restart persistence. No stat-only remap
    substitutes for coherent query/mutation/access behavior.
-3. Complete legitimate privileged entry and independent ID/group execution.
+2. Complete legitimate privileged entry and independent ID/group execution.
    Implement and qualify actual fork-boundary snapshot installation and the
    managed-exec transaction witness through existing Process lifecycle hooks.
-4. Resolve the separate reviewed saved-ID target contract with the required
+3. Resolve the separate reviewed saved-ID target contract with the required
    permitted evidence. Preserve the unresolved diagnostic and missing guest
    gate until that decision and its independent runtime test exist.
-5. Run direct unchanged sudo, policy, PAM password/account/credential/session
+   [AGENTS.md sections 3 and 10](../../AGENTS.md) require explicit maintainer
+   approval before implementing security-sensitive undocumented behavior;
+   the recovered proposed answers do not supply that approval.
+4. Run direct unchanged sudo, policy, PAM password/account/credential/session
    and command/terminal cases after their actual prerequisites pass. Positive
    controls remain mandatory for rejection cases.
-6. Complete normal-path delivery and genuine package-manager install, upgrade,
+5. Complete normal-path delivery and genuine package-manager install, upgrade,
    removal and rollback using the newly pinned authentic prior baseline.
    Existing archive inspection, host staging and file restoration do not
    establish native package lifecycle.
-7. Require all gates on one exact candidate before preparing upstream PRs or
+6. Require all gates on one exact candidate before preparing upstream PRs or
    treating the replacement as complete.
 
 All development, review and CI remain on the user's public forks. Preserve the
@@ -605,3 +685,15 @@ existing integration branch and the branch backing upstream PR #2831. Use only
 the existing approval environment and standard public GitHub-hosted runners,
 without paid infrastructure, Actions caches or artifact uploads. No upstream
 message or submission is part of this continuation.
+
+The protected root-repository refs were re-read remotely on 2 December 2026
+and remained unchanged after this implementation and both native experiments:
+
+| Protected ref | Preserved commit |
+|---|---|
+| `integration/sudo-replacement` | `c5a461469684328fa5fb47a4b9c9c4e192cbf0ba` |
+| `fix/sudo-command-listing-path-iteration` (upstream PR #2831) | `e90c7efd507719a14f83a31f6870991bb04a01ad` |
+
+The unchanged sudo source pin remains
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. New runtime, measurement and
+documentation branches retain their separate exact revisions.
