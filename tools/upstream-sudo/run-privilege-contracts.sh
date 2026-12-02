@@ -241,6 +241,15 @@ cat "$work/logs/credential-pairs-build.log"
 printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs-build.status"
 printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
 
+# Preserve the reviewed uncertainty separately from actual guest outcomes.
+# Exit 2 is the documented unresolved review, never a successful runtime gate.
+review_status=0
+python3 "$recipe/credential-pairs/review.py" --source-root "$DARLING_SRC" \
+    --source-sha "$GITHUB_SHA" >"$work/results/credential-saved-id-review.json" \
+    2>"$work/logs/credential-saved-id-review.log" || review_status=$?
+cat "$work/results/credential-saved-id-review.json" "$work/logs/credential-saved-id-review.log"
+printf '%s\n' "$review_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-id-review.status"
+
 # Thread visibility, fork activation and exec completion use an independent
 # public-contract fixture. Never mix the synthetic host controls into this build.
 completion_guest_dir=/opt/darling-credential-completion
@@ -568,4 +577,4 @@ run_ownership_sequence() {
 ownership_status=0
 run_ownership_sequence || ownership_status=$?
 printf '%s\n' "$ownership_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
-(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && completion_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))
+(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && completion_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))
