@@ -46,8 +46,10 @@ alias. It checks every reserved destination is still absent, rejects symbolic
 link parents, and compares all three original account-file hashes and native
 metadata immediately before writing. The three originals are moved into the
 private transaction on the same filesystem, preserving their original inode,
-hardlinks, mode, IDs, timestamps and extended attributes. Payload copies are
-validated while still temporary, before they replace a destination.
+hardlinks, mode, IDs, modification time and extended attributes. Reads and
+renames can change access/change timestamps; those timestamps are excluded from
+the restoration receipt. Payload copies are validated while still temporary,
+before they replace a destination.
 
 Each file and home directory receives the manifest's requested UID/GID as
 **native staging metadata**. Implicit new parent directories use native 0:0.
