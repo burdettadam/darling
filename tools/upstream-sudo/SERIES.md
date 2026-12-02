@@ -162,9 +162,14 @@ its three baseline failures and current host pass, and retain deliberate stale
 token/read-side-mutation controls. The actual construction functions pass 33
 checks, including the distinction between kernel attachment and zero-NSID guest
 creation, through CMake/CTest 3.13 with sanitizers and fortification. These host
-results require a new full matching integration run; guest behavior and sudo
-replacement are not yet qualified for this selected revision. XNU, Libc, libutil,
-all guest contracts and the public-runner workflow remain unchanged.
+results now have a [completed matching integration run](TOKEN-COHERENCE-2026-12-01.md)
+at main `30a92d90`: all 127 host CTests, eight unchanged-sudo recipe tests and
+four ordinary guest IPC cases pass. The 98-check file suite still has two
+failures; group lanes retain 0/2/1/2 failures and privilege lanes retain
+6/7/9/14 failures. Direct sudo still rejects guest-visible ownership. Both fresh
+prefixes shut down cleanly. Guest behavior and sudo replacement remain
+unqualified. XNU, Libc, libutil, all guest contracts and the public-runner
+workflow are unchanged from the preceding cohort.
 
 The [credential cohort report](CREDENTIAL-COHORT-2026-12-01.md) records the
 latest completed run before token coherence, `95b284c7`, and preserves the
