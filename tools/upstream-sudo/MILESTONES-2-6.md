@@ -17,6 +17,15 @@ reached. The post-install restart timed out, with cause unresolved. See
 [SECOND-CANDIDATE-RESULTS.md](SECOND-CANDIDATE-RESULTS.md) for the preserved
 results, confirmed fixture fixes and remaining evidence.
 
+The third candidate, `6c4d0770f561b1d4f303e8194bc6075456255579`, also recorded
+5 passed, 11 failed and 6 not-run gates. Both real-PAM and authenticated-sudo
+fixtures compiled, and the unmodified prefix restarted successfully. After
+account installation, input collection failed on a universal Foundation image
+and startup timed out; the timeout's cause remains unresolved. No direct guest
+suite was reached. See [THIRD-CANDIDATE-RESULTS.md](THIRD-CANDIDATE-RESULTS.md).
+Later native ownership and image-parser corrections belong to the fourth
+candidate and do not change these results.
+
 Milestone 1 (ownership backend and process-lifecycle boundaries) belongs to the
 other chat. Its implementation and qualification remain prerequisites; this
 track does not replace that work. The continuation starts at candidate
