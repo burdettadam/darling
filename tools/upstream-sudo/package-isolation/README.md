@@ -77,9 +77,12 @@ private `/etc` and `/var/lib/dpkg/status`, private `/usr`, and empty mountpoints
 There is no package unpacking, database fixture pretending to be an installation,
 package-maintainer script execution, network request or source-runtime copying.
 
-The root native supervisor creates separate mount and PID namespaces, marks
-mount propagation private, and makes the new root a bind mount. It re-enters
-that mounted path and verifies its retained directory identity before
+The root native supervisor creates separate mount and PID namespaces and marks
+mount propagation private. It resolves the canonical staging path through the
+child's copied filesystem root, checks its pinned directory identity, and then
+makes it a bind mount. The directory descriptor retained before `CLONE_NEWNS`
+still refers to the outer mount and is not used to choose the child's cwd.
+The child re-enters the newly mounted path and rechecks its identity before
 `pivot_root`. It moves cwd to `/`, detaches the former root, and closes inherited
 descriptors. The remaining five init descriptors are verified to be protocol
 or empty-input pipes; none holds the former root or an outer directory. The
@@ -153,6 +156,8 @@ evidence.
 ## Provenance and controls
 
 The implementation is independently written against the public Linux
+[clone](https://man7.org/linux/man-pages/man2/clone.2.html),
+[mount namespace](https://man7.org/linux/man-pages/man7/mount_namespaces.7.html),
 [pivot_root](https://man7.org/linux/man-pages/man2/pivot_root.2.html),
 [PID namespace](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html),
 [pidfd_open](https://man7.org/linux/man-pages/man2/pidfd_open.2.html) and
@@ -170,3 +175,20 @@ inventory, preparation failure, unavailable namespaces, missing teardown, and
 changed original-runtime evidence. Failure-handler simulations are labeled
 controls and execute no sudo or namespace command. None emits a runtime or
 package lifecycle success receipt.
+
+An ordinary control also executes the production init's path-selection and
+identity checks with only its mount boundary intercepted. It uses real retained
+directory descriptors and renamed/replaced paths; a valid path reaches the
+deliberate bind failure, a different inode fails with `ESTALE`, and a missing
+canonical name fails with `ENOENT`. No mount or pivot occurs in that control.
+
+The first actual capability run, source `8a85323194099ac839e5f286bc4f8995f9057f8b`
+in public run `46935714419`, failed at `ROOT_MOUNT` (stage 3), errno 22. Cleanup,
+outer inventory preservation and private-root removal were observed; isolation
+was not qualified. The source-supported explanation is that entering through
+the pre-clone descriptor selected an outer mount before the bind. The Linux
+namespace implementation's [mount membership validation](https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/88afbb21d4b36fee6acaa167641f9f0fc122f01b/fs/namespace.c)
+was reviewed to confirm that rejection condition; no kernel code was copied.
+The canonical-entry correction requires a fresh privileged CI run to establish
+the actual mount/PID-namespace outcome. The ordinary path control alone does not
+reproduce the cross-namespace mount condition or qualify that outcome.

@@ -267,6 +267,14 @@ static bool create_canary(const char *directory, struct identity expected, const
     return okay;
 }
 
+static bool enter_pinned_root(const struct context *context)
+{
+    struct identity actual;
+    if (chdir(context->root_path) || !identify(".", &actual)) return false;
+    if (!same(actual, context->root)) { errno = ESTALE; return false; }
+    return true;
+}
+
 static int namespace_init(void *argument)
 {
     const struct context *context = argument;
@@ -279,12 +287,14 @@ static int namespace_init(void *argument)
     char acknowledgement;
     if (!transfer(context->control_fd, &acknowledgement, 1, false, 3000) || acknowledgement != 'G') _exit(1);
     if (mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL)) child_failure(message, PROPAGATION);
-    if (fchdir(context->root_fd) || mount(".", ".", NULL, MS_BIND | MS_REC, NULL)) child_failure(message, ROOT_MOUNT);
+    /* root_fd was opened before CLONE_NEWNS and still refers to an outer
+     * mount. Resolve the path through the child's copied root, and retain
+     * the pinned object check before attempting any bind mount. */
+    if (!enter_pinned_root(context) || mount(".", ".", NULL, MS_BIND | MS_REC, NULL))
+        child_failure(message, ROOT_MOUNT);
     /* The pre-bind cwd names the covered mount. Resolve the canonical path
      * again to enter the new mount, and check it is still the pinned root. */
-    struct identity mounted_root;
-    if (chdir(context->root_path) || !identify(".", &mounted_root) || !same(mounted_root, context->root))
-        child_failure(message, ROOT_MOUNT);
+    if (!enter_pinned_root(context)) child_failure(message, ROOT_MOUNT);
     if (syscall(SYS_pivot_root, ".", ".old-root") || chdir("/")) child_failure(message, PIVOT);
     if (umount2("/.old-root", MNT_DETACH) || rmdir("/.old-root")) child_failure(message, DETACH);
     if (!child_descriptors(message, context->control_fd)) _exit(1);

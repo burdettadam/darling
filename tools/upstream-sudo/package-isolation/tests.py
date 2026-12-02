@@ -391,6 +391,84 @@ int main(int argc, char **argv)
 '''
 
 
+# Exercise the production init's path selection up to the bind boundary. Only
+# mount() is replaced: it performs no mutation and always stops before pivot.
+# Real ordinary directories, retained descriptors, renames, cwd and metadata
+# checks provide the path/stale-object controls; this is not namespace evidence.
+ROOT_ENTRY_CONTROL = r'''
+#define main production_probe_main
+#define mount control_mount
+#include "probe.c"
+#undef mount
+#undef main
+
+static char selected_root[PATH_MAX];
+
+int control_mount(const char *source, const char *target, const char *type,
+                  unsigned long flags, const void *data)
+{
+    if (!source && !strcmp(target, "/") && !type && flags == (MS_REC | MS_PRIVATE) && !data)
+        return 0; /* ordinary control: no propagation operation */
+    char current[PATH_MAX];
+    if (source && !strcmp(source, ".") && !strcmp(target, ".") && !type &&
+            flags == (MS_BIND | MS_REC) && !data && getcwd(current, sizeof(current)) &&
+            !strcmp(current, selected_root)) {
+        errno = EIO; /* reached the intended root; stop before any mount/pivot */
+        return -1;
+    }
+    errno = EINVAL;
+    return -1;
+}
+
+static bool check_root_entry(const char *base, const char *name, int variant, int expected)
+{
+    struct context context = { .root_fd = -1 };
+    char retained[PATH_MAX];
+    if (snprintf(context.root_path, sizeof(context.root_path), "%s/%s", base, name) >= (int)sizeof(context.root_path) ||
+            snprintf(retained, sizeof(retained), "%s/%s-retained", base, name) >= (int)sizeof(retained) ||
+            mkdir(context.root_path, 0700)) return false;
+    context.root_fd = open(context.root_path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (context.root_fd < 0 || !identify_fd(context.root_fd, &context.root)) return false;
+    memcpy(selected_root, context.root_path, strlen(context.root_path) + 1);
+    /* The retained descriptor still names the original directory. The
+     * canonical name now names another inode, or is absent entirely. */
+    if (variant && rename(context.root_path, retained)) return false;
+    if (variant == 1 && mkdir(context.root_path, 0700)) return false;
+    int message[2], control[2];
+    if (pipe2(message, O_CLOEXEC) || pipe2(control, O_CLOEXEC)) return false;
+    context.message_fd = message[1]; context.control_fd = control[0];
+    context.parent_message_fd = message[0]; context.parent_control_fd = control[1];
+    pid_t child = fork();
+    if (child == 0) _exit(namespace_init(&context));
+    close(message[1]); close(control[0]); close(context.root_fd);
+    if (child < 0) { close(message[0]); close(control[1]); return false; }
+    struct observed ready = { 0 }, result = { 0 };
+    bool passed = transfer(message[0], &ready, sizeof(ready), false, 2000) &&
+                  ready.magic == MAGIC && ready.stage == READY;
+    char acknowledgement = 'G';
+    if (passed) passed = transfer(control[1], &acknowledgement, 1, true, 1000) &&
+                         transfer(message[0], &result, sizeof(result), false, 2000) &&
+                         result.magic == MAGIC && result.stage == ROOT_MOUNT && result.error == expected;
+    if (!passed) (void)kill(child, SIGKILL); /* only our own unreaped direct child */
+    int status = 0;
+    if (waitpid(child, &status, 0) != child || !WIFEXITED(status) || WEXITSTATUS(status) != 1) passed = false;
+    close(message[0]); close(control[1]);
+    printf("%s ordinary root-entry %s stage=%d errno=%d expected=%d\n",
+           passed ? "PASS" : "FAIL", name, result.stage, result.error, expected);
+    return passed;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 2 || geteuid() == 0) return 2;
+    bool unchanged = check_root_entry(argv[1], "unchanged", 0, EIO);
+    bool replaced = check_root_entry(argv[1], "replaced", 1, ESTALE);
+    bool missing = check_root_entry(argv[1], "missing", 2, ENOENT);
+    return unchanged && replaced && missing ? 0 : 1;
+}
+'''
+
+
 class NativeControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -399,9 +477,13 @@ class NativeControls(unittest.TestCase):
         cls.base = Path(cls.temporary.name)
         cls.probe = cls.base / 'probe'
         cls.helper = cls.base / 'helper'
+        cls.root_entry = cls.base / 'root-entry'
         source = cls.base / 'helper.c'
         source.write_text(NATIVE_CONTROL)
-        for input_path, output_path in ((HERE / 'probe.c', cls.probe), (source, cls.helper)):
+        root_entry_source = cls.base / 'root-entry.c'
+        root_entry_source.write_text(ROOT_ENTRY_CONTROL)
+        for input_path, output_path in ((HERE / 'probe.c', cls.probe), (source, cls.helper),
+                                        (root_entry_source, cls.root_entry)):
             subprocess.run(['/usr/bin/cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2',
                             '-I', str(HERE), str(input_path), '-o', str(output_path)],
                            check=True, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -425,6 +507,12 @@ class NativeControls(unittest.TestCase):
         self.assertIn('PASS ordinary pidfd transitions', result.stdout)
         self.assertEqual((self.base / 'ordinary-control-marker').read_text(), 'ordinary-control-marker')
         self.assertFalse((self.base / 'wrong-object-marker').exists())
+
+    def test_production_root_entry_uses_current_path_and_rejects_stale_object(self):
+        result = subprocess.run([str(self.root_entry), str(self.base)], stdin=subprocess.DEVNULL,
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.count('PASS ordinary root-entry'), 3)
 
     def test_actual_controller_without_runner_context_stays_unqualified(self):
         nonexistent = self.base / 'controller-must-not-exist'

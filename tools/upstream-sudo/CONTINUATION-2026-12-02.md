@@ -7,15 +7,18 @@ questions and answers; it was not a separate owner of the remaining milestone 1
 code. Milestones 1–6 now continue together with separately reviewable component
 changes and independent acceptance gates.
 
-**Replacement remains NOT QUALIFIED.** Both recovered continuation candidates
+**Replacement remains NOT QUALIFIED.** Two recovered continuation candidates
 completed full source compilation, installation and guest execution. The latest
-executed composition, the tenth candidate, passed 7 gates, failed 12 and did not
+complete composition, the tenth candidate, passed 7 gates, failed 12 and did not
 run 5. Root prefix lifecycle and all eight ordinary-account cases passed again.
 Its host suite passed 133/134 cases; the sole failure was a newly exposed
 unchecked allocation result in the Libinfo native fixture's selected production
-source. The next composition below addresses that failure and adds the reviewed
-owner-denial, exec cancellation, monitor cleanup and native isolation work. It
-requires its own complete execution.
+source. The eleventh candidate composed the reviewed allocation, owner-denial,
+exec cancellation, monitor cleanup and native isolation work, but stopped at the
+new early isolation control before source preparation. Its private-root mount
+stage failed with `EINVAL`; cleanup completed and outer inputs were unchanged.
+The next composition corrects that namespace setup and requires its own complete
+execution. No guest result is inherited from the tenth candidate.
 
 ## Recovered evidence and source boundary
 
@@ -32,6 +35,8 @@ requires its own complete execution.
 | First continuation execution | [46926279803, attempt 1](https://github.com/burdettadam/darling/actions/runs/46926279803), job `143621909542`; 7 passed, 12 failed, 5 not-run gates |
 | Second recovered continuation candidate | `d2026b7bb05179dd534dc268473f7a85484d434a`, tree `6cc9288602be47a8521def50c1209c7ff1c5b25a` |
 | Second continuation execution | [46932242846, attempt 1](https://github.com/burdettadam/darling/actions/runs/46932242846), job `143643831329`; 7 passed, 12 failed, 5 not-run gates |
+| Third recovered continuation candidate | `8a85323194099ac839e5f286bc4f8995f9057f8b`, tree `31fdbd61e851d9d4fda3c1cd29f57d2ad7e7a839` |
+| Third continuation execution | [46935714419, attempt 1](https://github.com/burdettadam/darling/actions/runs/46935714419), job `143656722864`; early native isolation failed, source build and guest phases not run |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -60,6 +65,14 @@ lifecycle cases passed and ordinary accounts again passed 189 checks. The
 actual ownership mount was kernel `overlay`; the new hard-link experiment
 stopped at trusted-lower owner preconditions before writable open or rename.
 Its failure does not establish a copy-up or hard-link mutation result.
+
+The [eleventh-candidate report](ELEVENTH-CANDIDATE-RESULTS.md) records the early
+isolation failure separately. All 28 native fork, 26 lifecycle and 26 ordinary
+isolation controls passed. The actual namespace child failed during the private
+root bind-mount stage, before the fixed package query or teardown-liveness
+experiment. Cleanup and outer-input checks completed. Source preparation,
+component host tests, sudo recipes and all guest phases did not run; no full
+24-gate acceptance ledger was produced.
 
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
@@ -347,6 +360,14 @@ worker must be alive before forced PID-1 termination; retained pidfds and
 reaping establish the bounded teardown result. Missing capabilities, timeouts,
 malformed reports or incomplete cleanup cannot become a passing result.
 
+The eleventh candidate failed in the initial root-mount stage. The correction
+resolves the canonical staging path through the child's copied filesystem root
+before binding it, instead of entering through a directory descriptor retained
+from the outer mount namespace. Pinned directory identity is checked both before
+the bind and after re-entering the new mount. An ordinary actual-source control
+checks valid, replaced and missing paths, without attempting a mount or claiming
+namespace evidence. A fresh privileged run must confirm the corrected setup.
+
 The ordinary controller records the exact source, fixed commands, copied tool
 hashes and before/after outer package-database and mount observations. It
 verifies that private markers never appear in the outer paths. An existing
@@ -378,7 +399,7 @@ the same approved public runner. No package acceptance prerequisite is waived.
 | Lifecycle producer/receipt controls | 26 tests passed | Ordered events, independent observations, preserved failures, mount-record parsing and exact provenance checks. |
 | Ownership producer/receipt controls | 51 tests passed | Required single-file and hard-link backing, mounted observation and preserved-precondition controls. |
 | Historical package baseline | 23 tests passed; official archive inspected | Actual archive/control identity and bounded failure paths; no package installation or lifecycle pass. |
-| Native package isolation producer | 26 controls passed | Actual ordinary pidfd/helper checks and explicit parser/failure controls; actual privileged namespace execution remains separate. |
+| Native package isolation producer | 27 controls passed | Actual ordinary pidfd/path/helper checks and explicit parser/failure controls; actual privileged namespace execution remains separate. |
 | Acceptance collector controls | 71 tests passed | Required evidence and seal validation, including rejection of fabricated lifecycle, hard-link or mount success. |
 
 Relevant component controls also passed ASan/UBSan where recorded in their
