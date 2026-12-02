@@ -16,15 +16,17 @@ policy_dir=/opt/darling-sudo-policy
 command_dir=/opt/darling-command-contracts
 pam_dir=/opt/darling-pam-contracts
 auth_dir=/opt/darling-sudo-auth
+account_dir=/opt/darling-account-contracts
 sudo_guest=/opt/sudo-upstream/bin/sudo
 active_policy="$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$policy_dir" && ! -e "$DARLING_ROOT$command_dir" ]]
-for directory in "$policy_dir" "$command_dir" "$pam_dir" "$auth_dir"; do
+for directory in "$policy_dir" "$command_dir" "$pam_dir" "$auth_dir" "$account_dir"; do
     [[ ! -e "$DARLING_ROOT$directory" && ! -L "$DARLING_ROOT$directory" ]]
 done
 mkdir -p "$work/bin" "$work/build/toolchain" "$work/logs" \
     "$work/results" "$root_work/policy-contracts/results" \
-    "$root_work/command-contracts/results" "$root_work/pam-contracts/results"
+    "$root_work/command-contracts/results" "$root_work/pam-contracts/results" \
+    "$root_work/account-contracts/results"
 export DPREFIX="$work/prefix"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD
 started=false
@@ -35,7 +37,7 @@ account_restored=false
 pam_inputs_status=1
 pam_inputs_recorded=false
 policy_status=1
-for name in direct-policy command-contracts pam-contracts sudo-authentication pam-inputs pam-guest-metadata; do
+for name in direct-policy command-contracts pam-contracts sudo-authentication account-contracts pam-inputs pam-guest-metadata; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
@@ -58,6 +60,7 @@ pam_inputs() {
         --image "$command_dir/command-contract" --image "$command_dir/command-probe")
     (( pam_build_status != 0 )) || image_arguments+=(--image "$pam_dir/pam-contract")
     (( auth_build_status != 0 )) || image_arguments+=(--image "$auth_dir/sudo-auth-contract" --image "$auth_dir/session-probe")
+    (( account_build_status != 0 )) || image_arguments+=(--image "$account_dir/account-contract")
     sudo -n python3 "$recipe/pam-contracts/inputs.py" "$@" \
         --work "$root_work" --stage "$work/account-stage" --prefix "$DPREFIX" \
         --runtime-root "$DARLING_ROOT" --source-sha "$GITHUB_SHA" \
@@ -171,9 +174,21 @@ auth_build_status=0
 ) >"$work/logs/sudo-auth-build.log" 2>&1 || auth_build_status=$?
 cat "$work/logs/sudo-auth-build.log"
 printf '%s\n' "$auth_build_status" >"$root_work/results/sudo-auth-build.status"
+account_build_status=0
+(
+    compile "$recipe/account-contracts/account-contract.c" account-contract \
+        "$recipe/account-contracts/installed-groups.c" "$recipe/account-contracts/account-directory.c" \
+        -framework CoreFoundation -framework OpenDirectory -lpam
+) >"$work/logs/account-fixture-build.log" 2>&1 || account_build_status=$?
+cat "$work/logs/account-fixture-build.log"
+printf '%s\n' "$account_build_status" >"$root_work/results/account-fixture-build.status"
 
 sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$policy_dir" "$DARLING_ROOT$command_dir" \
-    "$DARLING_ROOT$pam_dir" "$DARLING_ROOT$auth_dir"
+    "$DARLING_ROOT$pam_dir" "$DARLING_ROOT$auth_dir" "$DARLING_ROOT$account_dir"
+if (( account_build_status == 0 )); then
+    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/account-contract" "$DARLING_ROOT$account_dir/account-contract"
+    cmp "$work/bin/account-contract" "$DARLING_ROOT$account_dir/account-contract"
+fi
 for name in command denied-command; do
     sudo -n install -o 0 -g 0 -m 0755 "$work/bin/policy-command" "$DARLING_ROOT$policy_dir/$name"
     cmp "$work/bin/policy-command" "$DARLING_ROOT$policy_dir/$name"
@@ -306,6 +321,20 @@ run_suite() {
     printf '%s\n' "$status" >"$root_work/results/$name.status"
     return "$status"
 }
+# These read-only cases use the ordinary caller and do not depend on the
+# independently failing privileged-entry or guest-ownership metadata gates.
+account_status=$account_build_status
+(( pam_stage_status == 0 )) || account_status=$pam_stage_status
+if (( account_status == 0 )); then
+    run_suite account-contracts account-contracts "$root_work/account-contracts/results/ctest.xml" \
+        -DACCOUNT_GUEST_BINARY="$account_dir/account-contract" \
+        -DACCOUNT_CALLER_UID="$host_uid" -DACCOUNT_CALLER_GID="$host_gid" \
+        -DACCOUNT_FIXTURE_USER=darling-sudo-test-auth -DACCOUNT_FIXTURE_UID=60010 \
+        -DACCOUNT_FIXTURE_GID=60020 -DACCOUNT_UNKNOWN_UID=60013 \
+        -DPAM_SERVICE=darling-sudo-test || account_status=$?
+else
+    printf '%s\n' "$account_status" >"$root_work/results/account-contracts.status"
+fi
 pam_status=$pam_build_status
 (( pam_stage_status == 0 )) || pam_status=$pam_stage_status
 if (( pam_status == 0 )); then
@@ -351,4 +380,4 @@ if (( auth_status == 0 )); then
 else
     printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
 fi
-(( policy_status == 0 && command_status == 0 && pam_status == 0 && auth_status == 0 && pam_metadata_status == 0 && pam_inputs_status == 0 ))
+(( policy_status == 0 && command_status == 0 && pam_status == 0 && auth_status == 0 && account_status == 0 && pam_metadata_status == 0 && pam_inputs_status == 0 ))

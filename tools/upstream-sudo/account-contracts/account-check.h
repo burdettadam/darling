@@ -1,0 +1,18 @@
+#ifndef DARLING_ACCOUNT_CHECK_H
+#define DARLING_ACCOUNT_CHECK_H
+
+#include <stdbool.h>
+#include <sys/types.h>
+
+struct account_groups {
+    int count;
+    gid_t *values;
+};
+
+void account_check(bool passed, const char *description);
+bool account_groups_read(struct account_groups *groups);
+bool account_groups_equal(const struct account_groups *left, const struct account_groups *right);
+void account_groups_free(struct account_groups *groups);
+void account_directory(const char *const names[4], uid_t uid, gid_t gid);
+
+#endif
