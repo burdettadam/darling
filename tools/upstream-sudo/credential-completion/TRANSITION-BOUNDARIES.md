@@ -116,6 +116,32 @@ this milestone 2 gate still needs its own explicit, source-bound evidence. The
 separate [saved-ID review](../credential-pairs/SAVED-ID-REVIEW.md) also remains
 unresolved and cannot be filled by these boundary tests.
 
+## Observer review: follow current process authority
+
+The selected [Process implementation][process-source] replaces its task in
+`notifyCheckin`. A task port obtained before replacement identifies that task;
+reading its tokens alone cannot establish which task the Process currently uses.
+An observer must follow the current authority through a permitted public lookup,
+and distinguish inaccessible or retired tasks from a successful observation.
+Otherwise an old-task result can hide an incorrectly early task replacement.
+
+The [token implementation][token-source] exposes real/effective IDs, but those
+tokens contain neither saved IDs nor installed supplementary groups. They are
+partial observations. The selected [process-info adapter][process-info-source]
+is also unsuitable as a complete observer: its BSD process-info UID/GID fields
+are assigned from cached caller `sys_getuid()`/`sys_getgid()` values, including
+the fields labelled effective and saved. It does not independently report the
+target process's six-ID state. Fixing that general adapter is separate work; a
+test must not treat it as an oracle in its current form.
+
+Current credential readers do not wait on the pending-exec counter, but future
+valid serialization must not be rejected merely because a reader blocks while
+an experiment holds an exec boundary. The harness must release the controlled
+transition and distinguish correct bounded serialization from failed cleanup or
+deadlock. A native syscall event can establish when native exec was attempted;
+it cannot by itself establish the guest credential commit. No tracing harness
+or complete successful-exec observer has been implemented or qualified here.
+
 ## Provenance
 
 This contract uses public API manuals, the supplied working architecture, and
@@ -131,3 +157,6 @@ was used.
 [fork-snapshot-test]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/host/fork_snapshot_test.cpp
 [fork-reservation-test]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/host/fork_reservation_test.cpp
 [checkin-test]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/host/call_fork_checkin_test.cpp
+[process-source]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/src/process.cpp
+[token-source]: https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/duct-tape/src/task-credentials.c
+[process-info-source]: https://github.com/burdettadam/darling-xnu/blob/e61ed455cde64a992715ccc09afd2657d1eb9211/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/proc_info.c

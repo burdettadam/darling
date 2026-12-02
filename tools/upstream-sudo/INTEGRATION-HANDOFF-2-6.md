@@ -1,11 +1,12 @@
 # Integration handoff for milestones 2–6
 
-The latest combined preparation candidate is
-[`ca6624f4c3b700360692e80464c5b279180dedb5`](https://github.com/burdettadam/darling/commit/ca6624f4c3b700360692e80464c5b279180dedb5),
-tree `26499c2e31161a66b41dd230758d7937e261ef91`.
-Its [sixth validation run](https://github.com/burdettadam/darling/actions/runs/46853640335)
-concluded **NOT QUALIFIED: 6 passed, 11 failed and 5 not-run gates**.
-See [SIXTH-CANDIDATE-RESULTS.md](SIXTH-CANDIDATE-RESULTS.md) for the actual
+The latest candidate with recorded guest execution is
+[`66609f4fc45a792dd277f3e18e2d0a2d782f012e`](https://github.com/burdettadam/darling/commit/66609f4fc45a792dd277f3e18e2d0a2d782f012e),
+tree `b2032db14580d668b3f10356d86e4b830bf930cf`.
+Its [seventh validation run](https://github.com/burdettadam/darling/actions/runs/46870214267)
+concluded **NOT QUALIFIED: 7 passed, 11 failed and 6 not-run gates**.
+The new ordinary-account gate passed all six cases and 150 checks.
+See [SEVENTH-CANDIDATE-RESULTS.md](SEVENTH-CANDIDATE-RESULTS.md) for the actual
 runtime observations. This document specifies integration interfaces; it
 supplies no successful runtime evidence itself.
 
@@ -21,9 +22,9 @@ path, shared filesystem entry points, server `Process` credential authority and
 Libinfo → OpenDirectory → PAM layering. First target Root startup with an
 ordinary guest caller; Rootless and NonRoot require separate evidence.
 
-The continuation adds these interfaces without changing the milestone 1
-ownership below. They are new preparation, not a reinterpretation of the sixth
-run or its absent evidence:
+The architecture-aligned continuation uses these interfaces, with their latest
+evidence in the seventh-candidate report. Milestone 1 retains the ownership
+described below:
 
 | Work | Interface | Qualification boundary |
 |---|---|---|

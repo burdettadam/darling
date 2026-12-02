@@ -77,6 +77,16 @@ The direct integration uses `darling-sudo-test-auth`, UIDs 60010–60012, group
 ordinary host launcher user and validates them inside every guest case. Caller
 and fixture IDs must be nonzero. No caller credential mutation is attempted.
 
+## Recorded guest execution
+
+The [seventh candidate](../SEVENTH-CANDIDATE-RESULTS.md),
+`66609f4fc45a792dd277f3e18e2d0a2d782f012e`, compiled and signed the real three-source
+fixture and passed all six cases with **150 checks and zero failures**. Its
+ordinary-account acceptance gate passed with unchanged before/after input
+receipts and completed cleanup. The report records the exact image/receipt
+hashes and account-only PAM results. Existing privileged ownership, password,
+session and sudo-command gates remain independently failed or unqualified.
+
 ## Host controls and their limits
 
 ```

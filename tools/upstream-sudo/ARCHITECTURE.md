@@ -7,12 +7,13 @@ approval or a claim that replacement works. The follow-up supersedes the earlier
 suggestion to start with fuse-overlayfs: continue the next storage experiment on
 the existing path whose recorded selection was `overlayfs`.
 
-The latest executed baseline remains
-[`ca6624f4c3b700360692e80464c5b279180dedb5`](https://github.com/burdettadam/darling/commit/ca6624f4c3b700360692e80464c5b279180dedb5),
-with **6 passed, 11 failed and 5 not-run gates** in
-[run 46853640335](https://github.com/burdettadam/darling/actions/runs/46853640335).
-The later report revision is documentation, not another execution. See
-[SIXTH-CANDIDATE-RESULTS.md](SIXTH-CANDIDATE-RESULTS.md).
+The latest executed baseline is
+[`66609f4fc45a792dd277f3e18e2d0a2d782f012e`](https://github.com/burdettadam/darling/commit/66609f4fc45a792dd277f3e18e2d0a2d782f012e),
+with **7 passed, 11 failed and 6 not-run gates** in
+[run 46870214267](https://github.com/burdettadam/darling/actions/runs/46870214267).
+All six new ordinary-account cases passed, including real account-only PAM.
+Later diagnostic/report revisions are identified separately and supply no new
+guest execution. See [SEVENTH-CANDIDATE-RESULTS.md](SEVENTH-CANDIDATE-RESULTS.md).
 
 ## Scope and evidence
 
