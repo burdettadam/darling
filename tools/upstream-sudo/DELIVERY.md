@@ -84,8 +84,13 @@ never changes host account credentials or the ownership/lifecycle backend.
 
 `prepare` and `apply` require the exact candidate/run acceptance ledger's sealed
 prerequisites to pass. Every existing gate is required except the delivery
-runtime gate being established. This includes credential/fork/exec, persistent
+runtime gate being established and the later package-manager lifecycle gate,
+which depends on this installation and would otherwise create a cycle.
+This includes credential/fork/exec, persistent
 ownership, direct and active policy, real PAM, commands and prefix lifecycle.
+The normal manifest verifier rechecks actual clean source/gitlinks and installed
+runtime bytes immediately before preparation and application. It runs as the
+original unprivileged runner user, without broadening Git's ownership trust.
 The system stage is independently inspected again during preparation. Current
 missing PAM and milestone 1 results prevent this transaction from applying.
 
@@ -107,8 +112,10 @@ python3 tools/upstream-sudo/delivery-transaction.py restore \
 ```
 
 The runner invokes these with host `sudo -n`, explicitly preserving only the
-required `GITHUB_ACTIONS`, `RUNNER_ENVIRONMENT`, `GITHUB_REPOSITORY` and
-`RUNNER_TEMP` environment values. The native paths default to the existing
+required `GITHUB_ACTIONS`, `RUNNER_ENVIRONMENT`, `GITHUB_REPOSITORY`,
+`RUNNER_TEMP`, `DARLING_SRC`, `SUDO_SRC`, `DARLING_PREFIX` and `INPUT_MANIFEST`
+environment values. Host sudo supplies `SUDO_UID` and `SUDO_GID` for the
+unprivileged manifest check. The native paths default to the existing
 `/usr/libexec/darling` runtime and `/usr/bin/darling` launcher. The CLI accepts
 no override to bypass prerequisite checks. The ordinary guest must still start
 as the original unprivileged runner user.
@@ -137,7 +144,9 @@ prepared, applying, installed and restored states and records retained state.
 The `delivery-runtime` CMake project reuses the same eleven policy, seven command
 and one PAM lifecycle tests. It fixes sudo to `/usr/bin/sudo`, visudo to
 `/usr/sbin/visudo`, and active policy to `/etc/sudoers`; isolated-path overrides
-are rejected. The existing signed fixtures, reviewed PAM service and disposable
+are rejected. Full account-matrix and real session-accounting PAM flags are
+required (`PAM_FIXTURE_ACCOUNTS=ON`, `PAM_UTMPX_SESSION=ON`) when composing the
+corresponding PAM fixture component. The existing signed fixtures, reviewed PAM service and disposable
 guest account/password files must already be provisioned by their owning
 runner. No fake authentication service or host credentials are introduced.
 
@@ -149,6 +158,7 @@ cmake -S tools/upstream-sudo/delivery-runtime -B "$work/delivery-fresh-ctest" \
   -DCOMMAND_CONTRACT_GUEST_BINARY=/opt/darling-command-contracts/command-contract \
   -DCOMMAND_PROBE_GUEST_BINARY=/opt/darling-command-contracts/command-probe \
   -DPAM_GUEST_BINARY=/opt/darling-pam-contracts/pam-contract \
+  -DPAM_SERVICE="$reviewed_pam_service" \
   -DPAM_FIXTURE_USER="$disposable_guest_user" \
   -DPAM_CORRECT_PASSWORD_FILE="$correct_guest_file" \
   -DPAM_WRONG_PASSWORD_FILE="$wrong_guest_file"
@@ -203,7 +213,7 @@ configure layouts, immutable build/signing inputs, dependency and service
 omissions, guest absolute symlinks, mode checks, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
 
-The registered `upstream_sudo_delivery_transaction` runs 11 additional host and
+The registered `upstream_sudo_delivery_transaction` runs 12 additional host and
 CTest-discovery controls, including original inode/hardlink/xattr restoration,
 interrupted installation, preservation after edits, and all 19 reused normal-path
 cases for each scenario. These controls never execute the synthetic guest runner

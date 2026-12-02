@@ -137,14 +137,43 @@ class Transaction(unittest.TestCase):
             self.plan()
 
     def test_all_prerequisites_required_and_delivery_target_is_not_circular(self):
-        report = {'receipt': {'status': 'passed'}, 'gates': [
+        report = {'receipt': {'status': 'passed', 'sha256': 'c' * 64}, 'gates': [
             {'gate': 'Real PAM and account/session', 'status': 'not_run'},
-            {'gate': 'Normal-path fresh/upgrade/persistence/rollback', 'status': 'not_run'}]}
-        with mock.patch.object(transaction.acceptance, 'collect', return_value=report):
+            {'gate': 'Normal-path fresh/upgrade/persistence/rollback', 'status': 'not_run'},
+            {'gate': 'Package-manager install, upgrade and removal', 'status': 'not_run'}]}
+        with mock.patch.object(transaction.acceptance, 'collect', return_value=report), \
+                mock.patch.object(transaction, 'verify_live_sources', return_value='c' * 64) as verifier:
             with self.assertRaises(ValueError):
                 transaction.prerequisite_report(self.base, 'a' * 40, '1:1')
+            verifier.assert_not_called()
             report['gates'][0]['status'] = 'passed'
             self.assertEqual(transaction.prerequisite_report(self.base, 'a' * 40, '1:1'), report)
+            verifier.assert_called_once_with(self.base, 'a' * 40)
+            verifier.side_effect = ValueError('actual installed image changed')
+            with self.assertRaises(ValueError):
+                transaction.prerequisite_report(self.base, 'a' * 40, '1:1')
+
+    def test_live_verification_uses_existing_manifest_and_drops_native_root(self):
+        receipt = self.base / 'runtime-inputs.json'
+        receipt.write_text('{}')
+        checksum = transaction.acceptance.digest(receipt)
+        environment = {'DARLING_SRC': str(self.base / 'darling'), 'SUDO_SRC': str(self.base / 'sudo'),
+                       'DARLING_PREFIX': '/usr', 'INPUT_MANIFEST': str(receipt),
+                       'SUDO_UID': '1001', 'SUDO_GID': '1002'}
+        with mock.patch.dict(os.environ, environment), \
+                mock.patch.object(transaction.acceptance, 'source_receipt',
+                                  return_value={'status': 'passed', 'sha256': checksum}), \
+                mock.patch.object(transaction.subprocess, 'run',
+                                  return_value=subprocess.CompletedProcess([], 0, '', '')) as invoke:
+            self.assertEqual(transaction.verify_live_sources(self.base, 'a' * 40), checksum)
+            self.assertIn(str(RECIPE / 'manifest.py'), invoke.call_args.args[0])
+            self.assertEqual(invoke.call_args.kwargs['user'], 1001)
+            self.assertEqual(invoke.call_args.kwargs['group'], 1002)
+            self.assertEqual(invoke.call_args.kwargs['extra_groups'], [])
+            self.assertEqual(invoke.call_args.kwargs['env']['GIT_CONFIG_GLOBAL'], os.devnull)
+            invoke.return_value = subprocess.CompletedProcess([], 1, '', 'changed image')
+            with self.assertRaises(ValueError):
+                transaction.verify_live_sources(self.base, 'a' * 40)
 
     def test_cli_cannot_apply_outside_the_public_hosted_runner(self):
         environment = dict(os.environ)
@@ -165,6 +194,7 @@ class Transaction(unittest.TestCase):
             '-DCOMMAND_CONTRACT_GUEST_BINARY=/opt/fixture/driver',
             '-DCOMMAND_PROBE_GUEST_BINARY=/opt/fixture/probe',
             '-DPAM_GUEST_BINARY=/opt/fixture/pam', '-DPAM_FIXTURE_USER=darling-sudo-test-fixture',
+            '-DPAM_SERVICE=darling-sudo-test',
             '-DPAM_CORRECT_PASSWORD_FILE=/opt/fixture/correct',
             '-DPAM_WRONG_PASSWORD_FILE=/opt/fixture/wrong', *extra], text=True, capture_output=True)
         return result, build

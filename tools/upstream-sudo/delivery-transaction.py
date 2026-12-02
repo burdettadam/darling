@@ -262,12 +262,47 @@ def restore_plan(plan, transaction):
 
 def prerequisite_report(work, source_sha, run_id):
     report = acceptance.collect(work, source_sha, run_id)
+    # Both target operations depend on this installation being exercised first.
+    # Requiring their final results here would make qualification circular.
+    later = {'Normal-path fresh/upgrade/persistence/rollback',
+             'Package-manager install, upgrade and removal'}
     required = [gate for gate in report['gates']
-                if gate['gate'] != 'Normal-path fresh/upgrade/persistence/rollback']
+                if gate['gate'] not in later]
     missing = [gate['gate'] for gate in required if gate['status'] != 'passed']
     if report['receipt']['status'] != 'passed' or missing:
         raise ValueError('Normal-path installation prerequisites have not passed: ' + ', '.join(missing))
+    if verify_live_sources(work, source_sha) != report['receipt']['sha256']:
+        raise ValueError('Live verification differs from the prerequisite runtime receipt')
     return report
+
+
+def verify_live_sources(work, source_sha):
+    """Recheck actual sources/images, as the original unprivileged runner user."""
+    receipt = acceptance.source_receipt(work, source_sha)
+    if receipt['status'] != 'passed':
+        raise ValueError('Runtime receipt cannot be verified: ' + receipt['reason'])
+    inputs = {}
+    for name in ('DARLING_SRC', 'SUDO_SRC', 'DARLING_PREFIX', 'INPUT_MANIFEST'):
+        value = os.environ.get(name)
+        if not value or not Path(value).is_absolute():
+            raise ValueError(name + ' is required for live delivery verification')
+        inputs[name] = Path(value).resolve()
+    if inputs['INPUT_MANIFEST'] != work / 'runtime-inputs.json' or inputs['DARLING_PREFIX'] != Path('/usr'):
+        raise ValueError('Live delivery verification must use this experiment and installed /usr prefix')
+    uid, gid = int(os.environ.get('SUDO_UID', '-1')), int(os.environ.get('SUDO_GID', '-1'))
+    if uid <= 0 or gid <= 0:
+        raise ValueError('Host sudo must record the original ordinary runner UID/GID')
+    command = [sys.executable, str(Path(__file__).with_name('manifest.py')), 'verify',
+               '--darling-source', str(inputs['DARLING_SRC']), '--sudo-source', str(inputs['SUDO_SRC']),
+               '--prefix', str(inputs['DARLING_PREFIX']), '--manifest', str(inputs['INPUT_MANIFEST'])]
+    environment = dict(os.environ, GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+    result = subprocess.run(command, user=uid, group=gid, extra_groups=[], env=environment,
+                            text=True, capture_output=True, check=False)
+    if result.returncode:
+        raise ValueError('Live delivery source/runtime verification failed: ' + (result.stdout + result.stderr).strip())
+    if acceptance.digest(inputs['INPUT_MANIFEST']) != receipt['sha256']:
+        raise ValueError('Runtime receipt changed during live verification')
+    return receipt['sha256']
 
 
 def check_runner(work, runtime, launcher):
