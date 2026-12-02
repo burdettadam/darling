@@ -95,6 +95,15 @@ no archive upload is added. Current unsatisfied guest prerequisites keep this
 full path blocked. It has not been exercised as a complete candidate package
 build; host format controls do not establish full recipe completion.
 
+The runner publishes a compact JSON report in the job log, including blockers,
+candidate/run and receipt hashes, command results, and output archive hashes.
+It prints at most 64 build-output records and explicitly counts any omitted
+records; it never prints the archive-member inventory. For each available build
+stdout/stderr file, it publishes the last 60 lines within the final 16 KiB,
+quoting each line. This retains bounded failure context and provenance when the
+disposable VM is removed. Publication does not change command statuses or
+qualification flags. Blocked runs publish their report without build log tails.
+
 Exactly one new unsigned `.changes` file must enumerate the outputs. Every
 SHA-256 and size must match; the `Files` and checksum inventories must agree.
 Unlisted `.deb`/`.ddeb` files are rejected. Actual archive package names and

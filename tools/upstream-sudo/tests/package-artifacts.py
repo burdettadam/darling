@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Native Debian-format controls; no package install, guest or qualification."""
 import copy
+import contextlib
 import hashlib
 import importlib.util
 import io
@@ -395,7 +396,9 @@ class DebianArchives(unittest.TestCase):
         report = {'receipt': {'status': 'passed', 'sha256': 'c' * 64}, 'gates': [
             {'gate': row[0], 'status': 'failed' if row[0] == 'Prefix lifecycle and shutdown' else 'passed'}
             for row in producer.acceptance.REQUIREMENTS]}
-        with mock.patch.object(runner.acceptance, 'collect', return_value=report), \
+        published = io.StringIO()
+        with contextlib.redirect_stdout(published), \
+                mock.patch.object(runner.acceptance, 'collect', return_value=report), \
                 mock.patch.object(runner, 'copy_sources') as source, mock.patch.object(runner, 'command') as build, \
                 mock.patch.object(artifacts, 'inspect_artifacts') as inspect:
             self.assertEqual(runner.prepare(self.work, self.checkout, 'a' * 40, '1:1', {}), 1)
@@ -411,6 +414,12 @@ class DebianArchives(unittest.TestCase):
         self.assertEqual((self.work / 'results/package-artifacts.status').read_text(), 'blocked\n')
         self.assertFalse((self.work / 'package-artifacts/results/archives.json').exists())
         self.assertFalse((self.work / 'results/package-lifecycle.status').exists())
+        public = json.loads(next(line.removeprefix('Debian artifact report: ')
+            for line in published.getvalue().splitlines() if line.startswith('Debian artifact report: ')))
+        self.assertEqual(public['status'], 'blocked')
+        self.assertEqual(public['commands'], [])
+        self.assertFalse(public['package_manager_qualified'])
+        self.assertNotIn('tail (', published.getvalue())
 
     def test_changes_checksums_define_complete_new_archive_set(self):
         directory = self.root / 'outputs'
@@ -434,6 +443,55 @@ class DebianArchives(unittest.TestCase):
 
 
 class RunnerControls(unittest.TestCase):
+    def test_public_report_keeps_hashes_without_archive_member_inventory(self):
+        with tempfile.TemporaryDirectory(prefix='sudo-package-public-report-') as temporary:
+            phase = Path(temporary)
+            report = {'status': 'inspected', 'source_sha': 'a' * 40, 'run_id': '1:1',
+                'guest_execution': False, 'package_manager_qualified': False,
+                'commands': [{'status': 0, 'command_sha256': 'b' * 64}],
+                'archives_receipt_sha256': 'c' * 64, 'archive_count': 65,
+                'debian_build_metadata': {'path': '/fixture/darling.changes', 'sha256': 'd' * 64,
+                    'version': '1.2.3-1', 'outputs': {f'fixture-{i:02d}.deb':
+                        {'sha256': 'e' * 64, 'size': 123} for i in range(65)}},
+                'archives': [{'members': {'never-print-large-member-inventory': {}}}]}
+            before = copy.deepcopy(report)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                runner.publish_report(phase, report)
+            public = json.loads(output.getvalue().removeprefix('Debian artifact report: '))
+            self.assertEqual(public['commands'], report['commands'])
+            self.assertEqual(public['archives_receipt_sha256'], 'c' * 64)
+            self.assertEqual(public['debian_build_metadata']['output_count'], 65)
+            self.assertEqual(public['debian_build_metadata']['outputs_omitted'], 1)
+            self.assertEqual(len(public['debian_build_metadata']['outputs']), runner.PUBLISHED_OUTPUTS)
+            self.assertNotIn('members', output.getvalue())
+            self.assertEqual(report, before)
+
+    def test_public_failure_keeps_status_and_bounded_native_command_tails(self):
+        with tempfile.TemporaryDirectory(prefix='sudo-package-public-failure-') as temporary:
+            phase = Path(temporary)
+            (phase / 'logs').mkdir()
+            result = runner.command([sys.executable, '-c',
+                'import sys; print("EARLY-OMITTED\\n" + "x"*20000); '
+                '[print("line-%03d" % n) for n in range(100)]; '
+                'print("native-build-failure",file=sys.stderr); sys.exit(17)'],
+                phase, os.environ.copy(), phase)
+            report = {'status': 'failed', 'commands': [result], 'guest_execution': False,
+                      'package_manager_qualified': False, 'problems': ['Native recipe failed']}
+            before = copy.deepcopy(report)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                runner.publish_report(phase, report)
+            text = output.getvalue()
+            public = json.loads(text.splitlines()[0].removeprefix('Debian artifact report: '))
+            self.assertEqual(public['commands'][0]['status'], 17)
+            self.assertIn('native-build-failure', text)
+            self.assertIn('line-099', text)
+            self.assertNotIn('line-039', text)
+            self.assertNotIn('EARLY-OMITTED', text)
+            self.assertLess(len(text), 2 * runner.LOG_TAIL_BYTES + 4096)
+            self.assertEqual(report, before)
+
     def test_source_copy_keeps_exact_tracked_materialized_bytes_and_links_only(self):
         with tempfile.TemporaryDirectory(prefix='sudo-package-source-copy-') as temporary:
             root = Path(temporary)

@@ -22,6 +22,9 @@ import package_artifacts as artifacts
 import package_producer as producer
 
 RECIPE = Path(__file__).resolve().parent
+LOG_TAIL_BYTES = 16 * 1024
+LOG_TAIL_LINES = 60
+PUBLISHED_OUTPUTS = 64
 
 
 def write_json(path, value):
@@ -122,6 +125,41 @@ def command(command, cwd, environment, phase, *, timeout=7200):
             'stderr': {'path': str(err.relative_to(phase.parent)), 'sha256': artifacts.digest(err)}}
 
 
+def publish_report(phase, report):
+    """Keep compact provenance and bounded diagnostics in the hosted job log."""
+    keys = ('format', 'kind', 'source_sha', 'run_id', 'status', 'guest_execution',
+            'installation_changed', 'package_manager_qualified', 'support_scope',
+            'runtime_receipt_sha256', 'system_inventory_sha256', 'source_copy',
+            'commands', 'problems', 'archive_count', 'archives_receipt_sha256')
+    public = {key: report[key] for key in keys if key in report}
+    metadata = report.get('debian_build_metadata')
+    if metadata is not None:
+        outputs = sorted(metadata['outputs'].items())
+        public['debian_build_metadata'] = {
+            key: metadata[key] for key in ('path', 'sha256', 'version')}
+        public['debian_build_metadata'].update(outputs=dict(outputs[:PUBLISHED_OUTPUTS]),
+            output_count=len(outputs), outputs_omitted=max(0, len(outputs) - PUBLISHED_OUTPUTS))
+    print('Debian artifact report: ' + json.dumps(public, sort_keys=True))
+    for name in ('build.stdout', 'build.stderr'):
+        path = phase / 'logs' / name
+        if not path.exists():
+            continue
+        try:
+            with path.open('rb') as stream:
+                size = stream.seek(0, os.SEEK_END)
+                stream.seek(max(0, size - LOG_TAIL_BYTES))
+                lines = stream.read(LOG_TAIL_BYTES).decode(errors='replace').splitlines()
+            print('Debian artifact %s tail (at most %d lines/%d bytes; original %d bytes):'
+                  % (name, LOG_TAIL_LINES, LOG_TAIL_BYTES, size))
+            for line in lines[-LOG_TAIL_LINES:]:
+                # JSON quoting preserves unusual compiler output without
+                # interpreting it as job-log workflow command syntax.
+                print('  ' + json.dumps(line))
+        except OSError as error:
+            # Publishing diagnostics must not change the recorded build result.
+            print('Debian artifact log tail unavailable: ' + str(error), file=sys.stderr)
+
+
 def prepare(work, checkout, source_sha, run_id, environment):
     phase = work / 'package-artifacts'
     phase.mkdir(mode=0o700)
@@ -184,6 +222,7 @@ def prepare(work, checkout, source_sha, run_id, environment):
     print('Debian artifact preparation: ' + report['status'])
     for problem in report['problems']:
         print(problem, file=sys.stderr)
+    publish_report(phase, report)
     return 0 if report['status'] == 'inspected' else 1
 
 
