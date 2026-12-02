@@ -435,6 +435,25 @@ static bool credentials(struct actor_result *value)
     return prctl(PR_GET_PDEATHSIG, &value->death_signal) == 0;
 }
 
+static bool empty_groups(const char *status)
+{
+    bool found = false;
+    for (const char *line = status; *line;) {
+        const char *end = strchr(line, '\n');
+        if (!end) return false;
+        if ((size_t)(end - line) >= 7 && !memcmp(line, "Groups:", 7)) {
+            if (found) return false;
+            /* proc status may separate an empty list with tabs and spaces.
+             * No token, duplicate field or unterminated line is acceptable. */
+            for (const char *at = line + 7; at < end; ++at)
+                if (*at != ' ' && *at != '\t') return false;
+            found = true;
+        }
+        line = end + 1;
+    }
+    return found;
+}
+
 static bool process_status(int host_pid, struct actor_result *out, bool verify)
 {
     char path[64], bytes[16384];
@@ -451,7 +470,7 @@ static bool process_status(int host_pid, struct actor_result *out, bool verify)
         sscanf(gid, "\nGid:\t%u %u %u %u", &g[0], &g[1], &g[2], &g[3]) != 4) return false;
     if (verify) {
         if (actual_pid != host_pid || actual_parent != out->parent_host_pid ||
-            memcmp(u, out->uids, sizeof(u)) || memcmp(g, out->gids, sizeof(g)) || !strstr(bytes, "\nGroups:\t\n")) return false;
+            memcmp(u, out->uids, sizeof(u)) || memcmp(g, out->gids, sizeof(g)) || !empty_groups(bytes)) return false;
         const char *fields[] = {"CapInh:", "CapPrm:", "CapEff:", "CapBnd:", "CapAmb:"};
         for (size_t i = 0; i < sizeof(fields) / sizeof(fields[0]); ++i) {
             char *field = strstr(bytes, fields[i]), *end;

@@ -526,9 +526,40 @@ int main(int argc, char **argv) {
         "actual wait status and reaped pidfd retain teardown evidence");
     if (!waited && child > 0) { kill(child, SIGKILL); waitpid(child, &status, 0); }
     if (fd >= 0) close(fd);
+    const char *empty_status[] = {"Name:\tcontrol\nGroups:\t\n", "Name:\tcontrol\nGroups:\t \n",
+        "Name:\tcontrol\nGroups: \t \t\n"};
+    for (size_t i = 0; i < sizeof(empty_status) / sizeof(empty_status[0]); ++i)
+        check(empty_groups(empty_status[i]), "empty supplementary groups permit only horizontal whitespace");
+    const char *invalid_status[] = {"Name:\tcontrol\nGroups:\t0\n", "Name:\tcontrol\nGroups:\t 27 \n",
+        "Name:\tcontrol\nGroups:\tx\n", "Name:\tcontrol\nGroups:\t\v\n", "Name:\tcontrol\nGroups:\t\r\n",
+        "Name:\tcontrol\nGroups:\t ", "Name:\tcontrol\nUid:\t1000\n",
+        "Name:\tcontrol\nGroups:\t\nGroups:\t\n", "Name:\tcontrol\nXGroups:\t\n"};
+    for (size_t i = 0; i < sizeof(invalid_status) / sizeof(invalid_status[0]); ++i)
+        check(!empty_groups(invalid_status[i]), "nonempty malformed missing or duplicate supplementary groups fail closed");
     free(tree); close(root);
     printf("Native ordinary controls: %d checks, %d failures\n", checks, failures);
     return failures ? 1 : 0;
+}
+'''
+
+
+# This control uses the pre-existing process_status interface, so the same
+# source can be compiled against the published failing probe and the repair.
+# Its positive precondition is observed, never assumed from the host label.
+PROCESS_STATUS_CONTROL = r'''
+#define main fixed_probe_main
+#include "probe.c"
+#undef main
+int main(void) {
+    struct actor_result own = {0};
+    if (geteuid() == 0 || !credentials(&own) || !process_status(0, &own, false)) return 2;
+    bool expected = own.groups == 0 && own.capabilities_zero == 1 && own.no_new_privs == 1;
+    bool observed = process_status(own.host_pid, &own, true);
+    printf("{\"uid\":%u,\"gid\":%u,\"groups\":%d,\"capabilities_zero\":%s,\"no_new_privs\":%d,"
+           "\"empty_dropped_context\":%s,\"observer_accepted\":%s}\n",
+           own.uids[0], own.gids[0], own.groups, own.capabilities_zero ? "true" : "false", own.no_new_privs,
+           expected ? "true" : "false", observed ? "true" : "false");
+    return observed == expected ? 0 : 1;
 }
 '''
 
@@ -543,9 +574,12 @@ class NativeControls(unittest.TestCase):
         cls.base = Path(cls.temporary.name)
         cls.probe = cls.base / 'probe'
         cls.control = cls.base / 'control'
+        cls.status_control = cls.base / 'status-control'
         source = cls.base / 'control.c'
         source.write_text(NATIVE_CONTROL)
-        for selected, output in ((HERE / 'probe.c', cls.probe), (source, cls.control)):
+        status_source = cls.base / 'status-control.c'
+        status_source.write_text(PROCESS_STATUS_CONTROL)
+        for selected, output in ((HERE / 'probe.c', cls.probe), (source, cls.control), (status_source, cls.status_control)):
             result = subprocess.run(['/usr/bin/cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2',
                                      '-I', str(HERE), str(selected), '-o', str(output)],
                                     text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20)
@@ -558,7 +592,16 @@ class NativeControls(unittest.TestCase):
         result = subprocess.run([str(self.control), str(root)], text=True, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, timeout=10)
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertIn('Native ordinary controls: 22 checks, 0 failures', result.stdout)
+        self.assertIn('Native ordinary controls: 34 checks, 0 failures', result.stdout)
+
+    def test_existing_observer_interface_against_actual_proc_status(self):
+        result = subprocess.run([str(self.status_control)], text=True, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['observer_accepted'], value['empty_dropped_context'])
+        self.assertEqual(value['groups'], len(os.getgroups()))
+        print('Actual process_status control context: ' + result.stdout.strip())
 
     def test_actual_probe_blocks_before_any_privileged_operation(self):
         root = self.base / 'not-created'

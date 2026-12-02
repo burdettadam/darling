@@ -230,12 +230,19 @@ Run the focused ordinary controls from the checkout with:
 python3 -B tools/upstream-sudo/ownership-backend/tests.py
 ```
 
-The 30 unittest cases include 22 compiled checks that execute the actual C
-helpers using ordinary real files, hardlinks, descriptors and pidfds. They
+The 31 unittest cases include 34 compiled checks that execute the actual C
+helpers using ordinary real files, hardlinks, descriptors and pidfds, plus
+strict empty-group parser inputs. They
 cover native read/rename observations, missing and oversized objects, atime
 versus ctime, mount-ID rejection, symlink/unknown-entry/depth/object cleanup
 rejection, canonical root identity, protocol deadlines and actual
-alive/zombie/reaped pidfd transitions. The ordinary native executable is also
+alive/zombie/reaped pidfd transitions. A separate compiled regression executes
+the existing `process_status` observer against the actual ordinary process's
+`/proc` status. It reports the observed group/capability/no-new-privileges
+preconditions: an already empty, fully dropped local context exercises
+acceptance, while a default CI user with supplementary groups exercises
+rejection. Neither context is silently substituted for the other.
+The ordinary native executable is also
 required to block before privilege or namespace work. Synthetic receipt
 controls cover missing/duplicate phases, changed argv, failed prerequisites,
 wrong credentials/lifetimes, first-unmount failures, absent/stale upper backing,
@@ -247,6 +254,27 @@ separate privileged workflow. No privileged mount or namespace run is performed
 in the local executor. Actual mount success, actor write/rename behavior,
 remount results and native privileged cleanup remain pending that workflow's
 observations; host controls cannot replace them.
+
+### First actual run and observer repair
+
+Public-fork run `46951523767`, job `143713860431`, candidate
+`64e9bc919795aa5630b5cd3cfa7d9b0aa5a43c73`, mounted the first OverlayFS
+request successfully. The native actor reported four ordinary UIDs/GIDs,
+zero groups and capabilities, no-new-privileges and the expected parent-death
+signal, but the independent observer rejected it before any write or rename.
+The native result was stage 6 / `EPROTO`; teardown and bounded cleanup completed,
+outer inputs remained unchanged, and all support fields remained `null`.
+
+The observer had required an exact `Groups:\t\n` byte sequence. An actual
+ordinary local `/proc` read with zero supplementary groups instead contained
+`Groups:\t \n`. With zero capabilities and no-new-privileges also observed,
+the unchanged published `process_status` interface rejected this process;
+the repaired interface accepts the same real status. The repair accepts only
+spaces and tabs on the single complete `Groups:` line. It rejects every group
+token, duplicate or missing field, vertical whitespace and missing newline.
+All other credential and lifetime requirements remain unchanged. A fresh
+privileged CI run is still required to verify the complete experiment after
+this repair.
 
 ## Public contract and provenance
 
@@ -264,6 +292,11 @@ or function body was copied or translated.
   documents the parent race and credential changes that clear the setting.
 - [pidfd_open(2)](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
   documents retained process identity and terminal readiness before/after reaping.
+- [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html)
+  identifies `Groups` as the supplementary-group list and documents the
+  four UID/GID columns and capability/no-new-privileges fields. The empty-list
+  whitespace regression comes from actual public `/proc` observations, not an
+  inferred credential-policy change.
 - Review also consulted Linux
   [OverlayFS rename](https://code.googlesource.com/linux/torvalds/linux/+/21e4675d9305f6ccd20b95d943882d607c8ae288/fs/overlayfs/dir.c)
   and [copy-up](https://code.googlesource.com/linux/torvalds/linux/+/21e4675d9305f6ccd20b95d943882d607c8ae288/fs/overlayfs/copy_up.c)
