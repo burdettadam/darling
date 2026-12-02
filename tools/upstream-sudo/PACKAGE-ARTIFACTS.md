@@ -108,6 +108,12 @@ no archive upload is added. Current unsatisfied guest prerequisites keep this
 full path blocked. It has not been exercised as a complete candidate package
 build; host format controls do not establish full recipe completion.
 
+The [eighth candidate](EIGHTH-CANDIDATE-RESULTS.md) passed the registered
+55-control artifact runner in both full sudo recipes. Its actual artifact phase
+recorded 16 unsatisfied prerequisites, an empty command list and no installation
+change, then returned its explicit blocked result. No genuine candidate package
+build or package-manager lifecycle operation ran in that phase.
+
 The runner publishes a compact JSON report in the job log, including blockers,
 candidate/run and receipt hashes, command results, and output archive hashes.
 It prints at most 64 build-output records and explicitly counts any omitted

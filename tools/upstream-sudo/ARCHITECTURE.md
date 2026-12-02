@@ -8,12 +8,14 @@ suggestion to start with fuse-overlayfs: continue the next storage experiment on
 the existing path whose recorded selection was `overlayfs`.
 
 The latest executed baseline is
-[`66609f4fc45a792dd277f3e18e2d0a2d782f012e`](https://github.com/burdettadam/darling/commit/66609f4fc45a792dd277f3e18e2d0a2d782f012e),
+[`9aa282ff908d92fd0134ac85f9d697834c6ee7fe`](https://github.com/burdettadam/darling/commit/9aa282ff908d92fd0134ac85f9d697834c6ee7fe),
 with **7 passed, 11 failed and 6 not-run gates** in
-[run 46870214267](https://github.com/burdettadam/darling/actions/runs/46870214267).
-All six new ordinary-account cases passed, including real account-only PAM.
-Later diagnostic/report revisions are identified separately and supply no new
-guest execution. See [SEVENTH-CANDIDATE-RESULTS.md](SEVENTH-CANDIDATE-RESULTS.md).
+[run 46903583888](https://github.com/burdettadam/darling/actions/runs/46903583888).
+All eight ordinary-account cases passed 185 checks, including real account-only
+PAM and the new reentrant cases. The partial fork producer built but stopped at
+its required effective-root entry; the argument-limit exec body was not reached.
+Later source reviews and report revisions supply no new guest execution.
+See [EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md).
 
 ## Scope and evidence
 
@@ -93,7 +95,7 @@ the previous committed credentials. Preserve real IDs, supplementary groups and
 the native host boundary according to the public contracts.
 
 The [credential completion suite](credential-completion/README.md) and existing
-group, paired-ID and privilege suites remain independent evidence. Their sixth
+group, paired-ID and privilege suites remain independent evidence. Their eighth
 candidate entry failures did not execute the transition bodies or distinguish
 between alternative lifecycle implementations. The general paired-ID saved-ID
 rule remains a separate unresolved milestone 2 decision; neither this design nor
@@ -108,9 +110,11 @@ those useful tests, but require the separate
 before claiming actual fork capture or managed-exec commit/cancellation coverage.
 The [fork-only producer](credential-boundaries/README.md) now supplies a separate
 controlled experiment, whose guest entry, native ordering and cleanup all need
-actual evidence. Its partial outputs cannot fill the full gate. The managed-exec
-transaction witness remains missing milestone 2 work; host models, returned-call
-checks and prefix startup/shutdown results cannot fill it.
+actual evidence. The eighth candidate rejected guest entry before attachment;
+it supplied no fork-ordering observation. Its partial outputs cannot fill the
+full gate. The managed-exec transaction witness remains missing milestone 2 work;
+host models, returned-call checks and prefix startup/shutdown results cannot
+fill it.
 
 ## Account lookup, OpenDirectory and PAM
 
@@ -138,6 +142,8 @@ Reentrant passwd/group APIs must retain caller-owned records and buffers across
 concurrent lookups. Buffer tests use valid bounded storage, inspect only the
 documented `ERANGE` and exterior guards after an insufficient-buffer error, and
 retry with full storage. Directory lookup must not mutate installed groups.
+The [Libinfo follow-up](account-contracts/LIBINFO-FOLLOWUP.md) records selected
+source findings that remain separate from these bounded passing cases.
 
 ## Delivery and composition
 

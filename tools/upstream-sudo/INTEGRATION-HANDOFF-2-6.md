@@ -1,12 +1,13 @@
 # Integration handoff for milestones 2–6
 
 The latest candidate with recorded guest execution is
-[`66609f4fc45a792dd277f3e18e2d0a2d782f012e`](https://github.com/burdettadam/darling/commit/66609f4fc45a792dd277f3e18e2d0a2d782f012e),
-tree `b2032db14580d668b3f10356d86e4b830bf930cf`.
-Its [seventh validation run](https://github.com/burdettadam/darling/actions/runs/46870214267)
+[`9aa282ff908d92fd0134ac85f9d697834c6ee7fe`](https://github.com/burdettadam/darling/commit/9aa282ff908d92fd0134ac85f9d697834c6ee7fe),
+tree `dec67acc87216fa50af68a4ae863118beb79a0ce`.
+Its [eighth validation run](https://github.com/burdettadam/darling/actions/runs/46903583888)
 concluded **NOT QUALIFIED: 7 passed, 11 failed and 6 not-run gates**.
-The new ordinary-account gate passed all six cases and 150 checks.
-See [SEVENTH-CANDIDATE-RESULTS.md](SEVENTH-CANDIDATE-RESULTS.md) for the actual
+The ordinary-account gate passed all eight cases and 185 checks. The new partial
+fork fixture built, then rejected its effective-root entry before tracing.
+See [EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md) for the actual
 runtime observations. This document specifies integration interfaces; it
 supplies no successful runtime evidence itself.
 
@@ -23,12 +24,12 @@ Libinfo → OpenDirectory → PAM layering. First target Root startup with an
 ordinary guest caller; Rootless and NonRoot require separate evidence.
 
 The architecture-aligned continuation uses these interfaces, with their latest
-evidence in the seventh-candidate report. Milestone 1 retains the ownership
+evidence in the eighth-candidate report. Milestone 1 retains the ownership
 described below:
 
 | Work | Interface | Qualification boundary |
 |---|---|---|
-| Ordinary accounts and PAM account-only behavior | `results/account-contracts.status`, `account-contracts/results/ctest.xml`, phase `direct` | All eight `guest-accounts.*` cases, unchanged before/after real inputs, bound fixture dependency and complete direct cleanup. The two reentrant cases are new requirements awaiting the next candidate's evidence. Does not qualify privileged metadata, passwords, credentials, sessions or sudo authentication. |
+| Ordinary accounts and PAM account-only behavior | `results/account-contracts.status`, `account-contracts/results/ctest.xml`, phase `direct` | All eight `guest-accounts.*` cases passed in the eighth candidate, with unchanged before/after real inputs, bound fixture dependency and complete direct cleanup. Does not qualify privileged metadata, passwords, credentials, sessions or sudo authentication. |
 | Actual credential transition boundaries | `results/credential-transition-boundaries.status`, `privilege-contracts/results/credential-transition-boundaries.xml`, phase `primitives` | Required M2 evidence for `guest-credentials.fork-boundary-snapshot` and `.exec-transaction-boundary`. The fork-only producer emits separate partial observations; an independent exec transaction witness is still missing. Existing child-independence and returning exec-failure cases cannot substitute. |
 | Partial actual-fork experiment | `results/credential-fork-boundary.status`, `privilege-contracts/results/credential-fork-boundary.{json,xml}`, phase `primitives` | Verified fixture-only native tracing, parent transition while the newborn is stopped, child inheritance and complete controller cleanup. A passing partial result cannot fill the full gate; precondition and ordering failures stay explicit. |
 | Finished Debian archive preparation | `results/package-artifacts.status`, `package-artifacts/results/{prerequisites,report,archives}.json`, phase `package-artifacts` | Archive inspection only after every earlier gate except native package lifecycle passes. No new acceptance gate or package lifecycle result is supplied; blocked preparation has no archives receipt. |

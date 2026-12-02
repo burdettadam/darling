@@ -184,8 +184,23 @@ The workflow stopped before source preparation or guest execution. The control
 now compiles the group TU independently, allowing its own feature selection;
 only the main TU receives the declaration-only Darwin header. All warnings and
 strict-group rejection assertions remain enabled. The corrected nine pure
-controls pass locally, and the next exact candidate must rerun all 28 controls
-before the full build. No host pass qualifies the actual guest fork boundary.
+controls pass locally. The corrected
+[candidate `9aa282f`](https://github.com/burdettadam/darling/commit/9aa282ff908d92fd0134ac85f9d697834c6ee7fe)
+then passed all **28 controls** before the full build in
+[run 46903583888](https://github.com/burdettadam/darling/actions/runs/46903583888).
+Both complete 29-test sudo recipes passed as well.
+
+The real source-SDK image compiled, was signed and independently installed with
+native ownership/mode `0:0:6755`. Its actual guest invocation rejected entry:
+real/effective UID and GID were all 1001, while effective UID/GID zero were
+required. The partial report returned `not_reached` at `connect`, with runtime
+status 1, an empty event list and completed entry-failure cleanup. No native
+attachment, controlled fork, parent transition or child observation was reached.
+This is a failed prerequisite, not a skipped or passing boundary case. Its
+error packet does not supply an installed-group observation. The complete
+two-case gate's status/XML remain absent. See the
+[eighth-candidate report](../EIGHTH-CANDIDATE-RESULTS.md) for exact hashes and
+the distinction between packet assertion error and syscall errno.
 
 ## Provenance
 

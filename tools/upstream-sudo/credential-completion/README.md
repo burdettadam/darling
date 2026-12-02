@@ -47,9 +47,11 @@ state at the actual native fork boundary and install it before the first guest
 operation. The selected [XNU fork path][fork] waits for child check-in before the
 parent returns from `fork()`. Since this fixture changes the parent only after
 that return, it cannot reject a snapshot incorrectly deferred until check-in.
-It also does not exercise a concurrent parent setter across that boundary. A
-separate test with controlled ordering through the existing fork/check-in
-machinery is needed; an unordered race cannot prescribe one expected snapshot.
+It also does not exercise a concurrent parent setter across that boundary. The
+separate [fork-only producer](../credential-boundaries/README.md) implements a
+controlled native-fork experiment, whose eighth-candidate invocation failed its
+required set-ID entry before tracing. An unordered race cannot prescribe one
+expected snapshot, and this completion case cannot replace that experiment.
 
 For managed-image exec, preparation must leave committed credentials intact,
 and only a confirmed replacement main-thread check-in may commit the new state.
@@ -89,6 +91,13 @@ or runtime acceptance result is introduced by this fixture correction.
 Each case has its own CTest result, and the preparation/execution status is
 recorded separately from every other primitive suite. The existing credential,
 group, ownership and host-boundary tests remain required.
+
+In the [eighth candidate](../EIGHTH-CANDIDATE-RESULTS.md), source-SDK preparation
+passed, including the new argument-limit lane. All three real guest cases then
+observed IDs `1001:1001:1001:1001`, expecting `1001:0:1001:0`, and returned before
+dispatching their bodies. No valid-image `E2BIG` guest call or later transition
+assertion ran. Both full 29-test recipes passed the host control suite; those
+passes do not change the failed guest entry result.
 
 Fourteen host controls use actual threads, pipes, fork, exec and wait with an explicit
 synthetic credential model. They require the fixture to reject stale

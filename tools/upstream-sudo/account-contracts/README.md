@@ -105,15 +105,16 @@ and fixture IDs must be nonzero. No caller credential mutation is attempted.
 
 ## Recorded guest execution
 
-The [seventh candidate](../SEVENTH-CANDIDATE-RESULTS.md),
-`66609f4fc45a792dd277f3e18e2d0a2d782f012e`, compiled and signed the real three-source
-fixture and passed all six cases with **150 checks and zero failures**. Its
-ordinary-account acceptance gate passed with unchanged before/after input
-receipts and completed cleanup. The report records the exact image/receipt
-hashes and account-only PAM results. Existing privileged ownership, password,
-session and sudo-command gates remain independently failed or unqualified.
-The two reentrant cases were added afterward and have not yet been built or
-executed against the real source SDK/guest in that recorded run.
+The [eighth candidate](../EIGHTH-CANDIDATE-RESULTS.md),
+`9aa282ff908d92fd0134ac85f9d697834c6ee7fe`, compiled and signed the real four-source
+fixture and passed all eight cases with **185 checks and zero failures**.
+The concurrent case passed 15 checks, including 64 calls per API across four
+threads; the insufficient-buffer case passed 20 checks. The original six cases
+retained their 150 checks. Before/after real inputs matched and cleanup completed.
+The report records exact image/receipt hashes and account-only PAM results.
+Existing privileged ownership, password, session and sudo-command gates remain
+independently failed or unqualified. The [seventh candidate](../SEVENTH-CANDIDATE-RESULTS.md)
+preserves the earlier six-case evidence.
 
 ## Host controls and their limits
 
