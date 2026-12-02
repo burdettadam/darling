@@ -47,8 +47,10 @@ python3 tools/upstream-sudo/manifest.py create \
 ```
 
 The JSON receipt records both source commits, all recursive Darling gitlinks,
-and SHA-256 hashes of the native launcher/server/loader, dyld, libSystem, kernel,
-libc, libutil, PAM, matching TLS libraries and linker. Creating it requires clean,
+and SHA-256 hashes of the native launcher/server/loader, guest shell, dyld,
+libSystem, kernel, libc, libutil, PAM, matching TLS libraries and linker. The
+shell is recorded at its installed `/bin/sh` path, hashing the in-prefix target
+when that path is a symlink. Creating it requires clean,
 initialized sources at the expected pins and every required installed file.
 Verification rejects changed files, changed source, missing components, or a
 receipt that omits a required runtime image. Hashes establish consistency across

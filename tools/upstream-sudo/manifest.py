@@ -16,6 +16,7 @@ import sys
 RUNTIME_FILES = (
     'bin/darling',
     'bin/darlingserver',
+    'libexec/darling/bin/sh',
     'libexec/darling/usr/libexec/darling/mldr',
     'libexec/darling/usr/lib/dyld',
     'libexec/darling/usr/lib/libSystem.B.dylib',

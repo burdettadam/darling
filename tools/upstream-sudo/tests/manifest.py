@@ -123,6 +123,65 @@ class Manifest(unittest.TestCase):
                              '--sudo-commit', self.sudo_commit, check=False)
         self.assertNotEqual(result.returncode, 0)
 
+    def test_create_requires_guest_shell(self):
+        shell = self.prefix / 'libexec/darling/bin/sh'
+        if shell.exists():
+            shell.unlink()
+        result = self.invoke('create', '--darling-commit', self.darling_commit,
+                             '--sudo-commit', self.sudo_commit, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(str(shell), result.stderr)
+
+    def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
+        name = 'libexec/darling/bin/sh'
+        shell = self.prefix / name
+        shell.parent.mkdir(parents=True, exist_ok=True)
+        original = b'installed guest shell'
+        shell.write_bytes(original)
+        receipt = self.create()
+        for change in ('replace', 'remove', 'omit from receipt'):
+            shell.write_bytes(original)
+            self.receipt.write_text(json.dumps(receipt))
+            with self.subTest(change=change):
+                if change == 'replace':
+                    shell.write_bytes(b'different guest shell')
+                elif change == 'remove':
+                    shell.unlink()
+                else:
+                    incomplete = json.loads(json.dumps(receipt))
+                    incomplete['runtime']['files'].pop(name, None)
+                    self.receipt.write_text(json.dumps(incomplete))
+                self.assertNotEqual(self.verify(check=False).returncode, 0)
+        shell.write_bytes(original)
+        self.receipt.write_text(json.dumps(receipt))
+        self.verify()
+
+    def test_guest_shell_symlink_records_and_verifies_in_prefix_target(self):
+        name = 'libexec/darling/bin/sh'
+        shell = self.prefix / name
+        shell.parent.mkdir(parents=True, exist_ok=True)
+        if shell.exists():
+            shell.unlink()
+        target = shell.with_name('bash')
+        original = b'installed guest shell target'
+        target.write_bytes(original)
+        shell.symlink_to(target.name)
+        receipt = self.create()
+        with self.subTest(change='record target hash'):
+            self.assertEqual(receipt['runtime']['files'].get(name),
+                             hashlib.sha256(original).hexdigest())
+        self.verify()
+        for change in ('replace target', 'remove target'):
+            target.write_bytes(original)
+            with self.subTest(change=change):
+                if change == 'replace target':
+                    target.write_bytes(b'different guest shell target')
+                else:
+                    target.unlink()
+                self.assertNotEqual(self.verify(check=False).returncode, 0)
+        target.write_bytes(original)
+        self.verify()
+
 
 if __name__ == '__main__':
     unittest.main()
