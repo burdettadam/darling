@@ -4,7 +4,7 @@
     "tools/darwin-credential-contracts/OBSERVATIONS.md": "735f5209df236411f3a6f14f2a4c2cd32205142cc1080a302238cba9629abafc",
     "tools/darwin-credential-contracts/credential-pairs.c": "733213c407ce00977133c594af726e4263ca5c024a037963f348772d5fe8b65a",
     "tools/upstream-sudo/credential-pairs/CMakeLists.txt": "4c3b651e3f235a466d4dc830606c52998079f3408f25a73ec7b74a7742d31c60",
-    "tools/upstream-sudo/credential-pairs/SAVED-ID-REVIEW.md": "41ec3fe1669a7a33332afaed22a14b58ded84fe89c1f06c68f9b1a1c27982721",
+    "tools/upstream-sudo/credential-pairs/SAVED-ID-REVIEW.md": "68171e19f8fad7a966bf9cf62a903ac2d88787d3536e78443bc577a44a7b4676",
     "tools/upstream-sudo/darling-clang": "fc2b1dfa598a763c58351bf42c034fc0deb989a1348a5d33144ea92c09a0a22b"
   },
   "cases": [
@@ -415,7 +415,7 @@
   ],
   "review_qualified": false,
   "review_status": "unresolved",
-  "reviewed_candidate": "33bdb061c3fc3f90a86917c009d1ee1b788e43bb",
+  "reviewed_candidate": "2954931baa6f40c2d984fd072ee82571112046fc",
   "runtime_qualified": false,
   "security_rule_approved": false,
   "unresolved_questions": [

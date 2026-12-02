@@ -8,7 +8,7 @@ fixture's assertions, or qualify a Darling runtime. The separate
 `Reviewed saved-ID transition rules` acceptance gate must remain blocked.
 
 The reviewed fixture is `tools/darwin-credential-contracts/credential-pairs.c`
-at candidate `33bdb061c3fc3f90a86917c009d1ee1b788e43bb`. Its SHA-256 is
+at candidate `2954931baa6f40c2d984fd072ee82571112046fc`. Its SHA-256 is
 `733213c407ce00977133c594af726e4263ca5c024a037963f348772d5fe8b65a`.
 It is byte-identical to the fixture used by the existing native run described
 below. [saved-id-review.json](saved-id-review.json) records the source bindings,
