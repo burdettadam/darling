@@ -27,8 +27,11 @@ add_test(NAME upstream_sudo_pam_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/tests.py)
 add_test(NAME upstream_sudo_command_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/command-contracts/tests.py)
+add_test(NAME upstream_sudo_credential_completion
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/credential-completion/tests.py)
 set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
-	upstream_sudo_delivery upstream_sudo_pam_runner upstream_sudo_command_runner PROPERTIES TIMEOUT 60)
+	upstream_sudo_delivery upstream_sudo_pam_runner upstream_sudo_command_runner
+	upstream_sudo_credential_completion PROPERTIES TIMEOUT 60)
 foreach(script darling-clang configure-sudo.sh build-and-stage.sh prepare-libressl-prefix.sh)
 	add_test(NAME upstream_sudo_syntax_${script}
 		COMMAND ${SH_EXECUTABLE} -n ${CMAKE_CURRENT_SOURCE_DIR}/${script})

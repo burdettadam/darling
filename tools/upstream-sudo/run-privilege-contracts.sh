@@ -239,6 +239,39 @@ cat "$work/logs/credential-pairs-build.log"
 printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs-build.status"
 printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
 
+# Thread visibility, fork activation and exec completion use an independent
+# public-contract fixture. Never mix the synthetic host controls into this build.
+completion_guest_dir=/opt/darling-credential-completion
+prepare_completion() {
+    local entry name mode
+    [[ ! -e "$DARLING_ROOT$completion_guest_dir" && ! -L "$DARLING_ROOT$completion_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE \
+        -Wall -Wextra -Werror -pthread \
+        "$recipe/credential-completion/credential-completion.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/credential-completion" || return
+    "$SIGNER" "$work/bin/credential-completion" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$completion_guest_dir" || return
+    for entry in ordinary:0755 privileged:6755; do
+        name=${entry%%:*}
+        mode=${entry#*:}
+        sudo -n install -o 0 -g 0 -m "$mode" "$work/bin/credential-completion" \
+            "$DARLING_ROOT$completion_guest_dir/$name" || return
+        cmp "$work/bin/credential-completion" "$DARLING_ROOT$completion_guest_dir/$name" || return
+    done
+    printf 'Deliberately invalid executable image.\n' >"$work/invalid-image" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/invalid-image" \
+        "$DARLING_ROOT$completion_guest_dir/invalid" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/ordinary") == 0:0:755 ]] || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/privileged") == 0:0:6755 ]] || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/invalid") == 0:0:6755 ]] || return
+    file "$work/bin/credential-completion"
+}
+completion_status=0
+prepare_completion >"$work/logs/credential-completion-build.log" 2>&1 || completion_status=$?
+cat "$work/logs/credential-completion-build.log"
+printf '%s\n' "$completion_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-completion-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-completion.status"
+
 # Query-format coverage runs as an ordinary user, independently of the later
 # ownership and privilege assertions. Keep preparation failures visible too.
 prepare_attributes() {
@@ -371,6 +404,22 @@ if (( pair_status == 0 )); then
     fi
 fi
 printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
+
+if (( completion_status == 0 )); then
+    cmake -S "$recipe/credential-completion" -B "$work/completion-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_CREDENTIAL_DIR="$completion_guest_dir" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/credential-completion-configure.log" 2>&1 || completion_status=$?
+    cat "$work/logs/credential-completion-configure.log"
+    if (( completion_status == 0 )); then
+        ctest --test-dir "$work/completion-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/credential-completion.xml" \
+            >"$work/logs/credential-completion.log" 2>&1 || completion_status=$?
+        cat "$work/logs/credential-completion.log"
+    fi
+fi
+printf '%s\n' "$completion_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-completion.status"
 # This ordinary-user object test has its own CTest project and result. Continue
 # to the privilege matrix on failure so both independent gaps remain visible.
 cmake -S "$recipe/file-identity" -B "$work/file-ctest" \
@@ -395,4 +444,4 @@ ctest --test-dir "$work/ctest" --output-on-failure --no-tests=error \
     --output-junit "$work/results/ctest.xml" >"$work/logs/ctest.log" 2>&1 || status=$?
 cat "$work/logs/ctest.log"
 printf '%s\n' "$status" >"$SUDO_DARLING_EXPERIMENT/results/guest-privileges.status"
-(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && status == 0 && file_status == 0 ))
+(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && completion_status == 0 && status == 0 && file_status == 0 ))
