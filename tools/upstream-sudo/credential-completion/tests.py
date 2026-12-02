@@ -105,6 +105,7 @@ class Controls(unittest.TestCase):
         else:
             self.assertNotEqual(result.returncode, 0, output)
             self.assertIn("FAIL:", output)
+        return output
 
     def test_thread_visibility(self):
         self.run_case("concurrent")
@@ -113,7 +114,12 @@ class Controls(unittest.TestCase):
         self.run_case("fork-activation")
 
     def test_exec_contract(self):
-        self.run_case("exec-transitions")
+        output = self.run_case("exec-transitions")
+        # The model passes argv to the actual native exec. This proves fixture
+        # sanity and the returned-error check, not Darling's exec transaction.
+        self.assertIn(f"CREDENTIAL_FAILED_EXEC expected_errno={errno.E2BIG} "
+                      f"actual_errno={errno.E2BIG} returned=-1", output)
+        self.assertIn("CREDENTIAL_EXEC_ARGUMENT_LIMIT bytes=", output)
 
     def test_reject_stale_thread_cache(self):
         self.run_case("concurrent", "thread-cache", False)
@@ -132,6 +138,21 @@ class Controls(unittest.TestCase):
 
     def test_reject_old_saved_ids_after_ordinary_exec(self):
         self.run_case("exec-transitions", "exec-keeps-saved", False)
+
+    def test_reject_saved_id_change_on_oversized_exec(self):
+        self.run_case("exec-transitions", "e2big-saved", False)
+
+    def test_reject_effective_id_change_on_oversized_exec(self):
+        self.run_case("exec-transitions", "e2big-effective", False)
+
+    def test_reject_wrong_oversized_exec_error(self):
+        self.run_case("exec-transitions", "e2big-errno", False)
+
+    def test_reject_unavailable_argument_limit(self):
+        self.run_case("exec-transitions", "arg-limit-unavailable", False)
+
+    def test_reject_excessive_argument_limit(self):
+        self.run_case("exec-transitions", "arg-limit-unbounded", False)
 
 
 if __name__ == "__main__":

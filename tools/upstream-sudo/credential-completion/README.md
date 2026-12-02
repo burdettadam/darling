@@ -14,13 +14,16 @@ fixture or the ordinary host credential tests:
   children exercise the same ordering. This checks independence after child
   registration; it does not establish when the snapshot was captured.
 * `exec-transitions` checks successful ordinary and set-ID execs, failed missing
-  and malformed binary images, preservation of real IDs, and the documented
-  saved-ID effect of exec. Each successful exec runs the same independently
-  staged image.
+  and malformed binary images, and a valid ordinary image with an argument
+  larger than the public `_SC_ARG_MAX` limit. The three returning failures must
+  preserve real/effective IDs and the previously saved privilege. Each
+  successful exec runs the same independently staged image and checks the
+  documented saved-ID effect of replacement.
 
 The source is written from the public
 [effective-ID contract](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/seteuid.2.html),
 [exec contract](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html),
+[argument-limit query](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/sysconf.3.html),
 [POSIX fork contract](https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html)
 and [pthread interfaces](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread.3.html).
 No Apple implementation code is used. These cases do not assert an undocumented
@@ -50,14 +53,24 @@ machinery is needed; an unordered race cannot prescribe one expected snapshot.
 
 For managed-image exec, preparation must leave committed credentials intact,
 and only a confirmed replacement main-thread check-in may commit the new state.
-The failed-exec assertions here retain their original `ENOENT`/`ENOEXEC` return
-checks, real/effective ID checks, and saved-ID recovery checks. When they pass,
+The failed-exec assertions retain their original `ENOENT`/`ENOEXEC` return
+checks and add `E2BIG` for oversized arguments to the valid ordinary image.
+The fixture queries `_SC_ARG_MAX`, rejects an unavailable/nonpositive limit or
+one above 8 MiB, and allocates a NUL-terminated argument whose byte count already
+exceeds that entire limit. It does not guess a Darwin constant or accept an
+unbounded allocation. Every returning failure retains the real/effective ID
+checks and saved-ID recovery checks. When they pass,
 they establish observable state after a rejected call, not every intermediate
 protocol state.
 In particular, the unrecognised binary uses a non-managed checkout in the
 selected [exec path][exec-source]; it does not exercise cancellation after a
-pending managed-image checkout. Successful ordinary/set-ID exec observations
-also cannot, by themselves, establish the precise internal commit point.
+pending managed-image checkout. The valid-image `E2BIG` case is intended to
+exercise that failure path in the selected source, but it has no independent
+checkpoint witness. Its returned error and preserved state cannot establish
+that preparation was actually reached, or the internal cancellation ordering.
+Successful ordinary/set-ID exec observations likewise cannot establish the
+precise internal commit point. None of these cases fills the separate
+`credential-transition-boundaries` gate.
 
 The former invalid fixture was printable text beginning with `Deliberately`.
 The selected exec path classifies four printable leading bytes as a shell script
@@ -77,16 +90,22 @@ Each case has its own CTest result, and the preparation/execution status is
 recorded separately from every other primitive suite. The existing credential,
 group, ownership and host-boundary tests remain required.
 
-Nine host controls use actual threads, pipes, fork, exec and wait with an explicit
+Fourteen host controls use actual threads, pipes, fork, exec and wait with an explicit
 synthetic credential model. They require the fixture to reject stale
 per-thread IDs, incorrect fork inheritance, unauthorized setters, state changes
 on a failed setter/exec, and retained saved privilege after ordinary exec. They
-use the production writer's malformed binary for the failed-exec lane. Three
+use the production writer's malformed binary for the failed-exec lane. The
+oversized argument reaches the actual native `execv`; controls reject a wrong
+returned error, effective-ID mutation or lost saved IDs specifically after
+`E2BIG`, as well as unavailable and excessive argument limits. The model stages
+the next image's synthetic IDs in its environment and leaves committed IDs
+unchanged on a returning call. These are fixture controls, not proof of the
+guest transaction. Three
 additional controls execute that writer without the runner's installation or
 runtime body, check its binary-format invariant, reject the former text input,
 and confirm native `exec` returns `ENOEXEC` for the produced bytes. That native
 check is fixture sanity only, not evidence of Darwin credential semantics.
-All twelve controls are submodule-independent, do not alter host IDs, and never
+All seventeen controls are submodule-independent, do not alter host IDs, and never
 fill a guest acceptance gate. Run them with `python3 tests.py` in this directory.
 
 [fork]: https://github.com/burdettadam/darling-xnu/blob/e61ed455cde64a992715ccc09afd2657d1eb9211/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/fork.c

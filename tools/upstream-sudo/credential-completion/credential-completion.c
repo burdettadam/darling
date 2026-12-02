@@ -256,20 +256,55 @@ static void fork_case(void)
     }
 }
 
-static void failed_exec(const char *path, int expected_error)
+static void failed_exec_arguments(const char *path, char *const arguments[], int expected_error)
 {
-    char *const arguments[] = { (char *)path, NULL };
     int result, error;
     check(seteuid(real_uid) == 0 && setegid(real_gid) == 0,
         "drop effective IDs before a failing exec");
     errno = 0;
     result = execv(path, arguments);
     error = errno;
+    printf("CREDENTIAL_FAILED_EXEC expected_errno=%d actual_errno=%d returned=%d\n",
+        expected_error, error, result);
     check(result == -1 && error == expected_error, "failed exec returns its documented error");
     check_ids(real_uid, real_gid);
     check(setegid(0) == 0 && seteuid(0) == 0,
         "failed exec preserves the previous saved IDs");
     check_ids(0, 0);
+}
+
+static void failed_exec(const char *path, int expected_error)
+{
+    char *const arguments[] = { (char *)path, NULL };
+    failed_exec_arguments(path, arguments, expected_error);
+}
+
+static void oversized_exec(const char *ordinary)
+{
+    long limit = sysconf(_SC_ARG_MAX);
+    char *payload;
+    char *arguments[] = { (char *)ordinary, (char *)"--oversized-exec-unexpected", NULL, NULL };
+    size_t length;
+
+    /* An unavailable or excessive limit is a failed fixture precondition, never
+     * a guessed Darwin limit or an unbounded allocation. A single argument
+     * already exceeds the published total, regardless of argv/environment
+     * accounting. The target remains the real, valid managed executable. */
+    check(limit > 0 && limit <= 8 * 1024 * 1024,
+        "argument limit is available and within the fixture's 8 MiB bound");
+    if (limit <= 0 || limit > 8 * 1024 * 1024)
+        return;
+    length = (size_t)limit + 1;
+    payload = malloc(length + 1);
+    check(payload != NULL, "allocate the bounded oversized argument");
+    if (!payload)
+        return;
+    memset(payload, 'x', length);
+    payload[length] = '\0';
+    arguments[2] = payload;
+    printf("CREDENTIAL_EXEC_ARGUMENT_LIMIT bytes=%ld payload_bytes=%zu\n", limit, length + 1);
+    failed_exec_arguments(ordinary, arguments, E2BIG);
+    free(payload);
 }
 
 static int exec_check(int argc, char **argv)
@@ -316,6 +351,7 @@ static void exec_case(const char *ordinary, const char *privileged, const char *
     unsigned lane;
     failed_exec("", ENOENT);
     failed_exec(invalid, ENOEXEC);
+    oversized_exec(ordinary);
     /* Ordinary image from elevated and dropped states, then set-ID image. */
     for (lane = 0; lane < 3; ++lane) {
         pid_t child;
