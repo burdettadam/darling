@@ -17,6 +17,8 @@ contracts="$recipe/contracts"
 work="$SUDO_DARLING_EXPERIMENT/privilege-contracts"
 guest_dir=/opt/darling-privilege-contracts
 group_guest_dir=/opt/darling-group-contracts
+ownership_guest_dir=/opt/darling-ownership-contracts
+ownership_root=/private/var/tmp/darling-ownership-persistence
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$guest_dir" ]]
 mkdir -p "$work/bin" "$work/logs" "$work/results" "$work/build/toolchain"
 export DPREFIX="$work/prefix"
@@ -272,6 +274,34 @@ cat "$work/logs/credential-completion-build.log"
 printf '%s\n' "$completion_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-completion-build.status"
 printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-completion.status"
 
+# Persistent guest metadata is checked by an ordinary image across a real
+# stop/restart. A separate lower file must copy up without changing the runtime.
+prepare_ownership() {
+    [[ ! -e "$DARLING_ROOT$ownership_guest_dir" && ! -L "$DARLING_ROOT$ownership_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
+        "$recipe/ownership-persistence/ownership-persistence.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/ownership-persistence" || return
+    "$SIGNER" "$work/bin/ownership-persistence" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$ownership_guest_dir" || return
+    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/ownership-persistence" \
+        "$DARLING_ROOT$ownership_guest_dir/ownership-persistence" || return
+    cmp "$work/bin/ownership-persistence" "$DARLING_ROOT$ownership_guest_dir/ownership-persistence" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$ownership_guest_dir/ownership-persistence") == 0:0:755 ]] || return
+    printf 'Darling copy-up lower payload.\n' >"$work/copy-up-lower" || return
+    sudo -n install -o 0 -g 0 -m 0666 "$work/copy-up-lower" \
+        "$DARLING_ROOT$ownership_guest_dir/lower" || return
+    python3 "$recipe/ownership-persistence/inspect.py" snapshot \
+        --runtime-root "$DARLING_ROOT" --guest-file "$ownership_guest_dir/lower" \
+        >"$work/results/ownership-lower-before.json" || return
+    file "$work/bin/ownership-persistence" || return
+    cat "$work/results/ownership-lower-before.json"
+}
+ownership_build_status=0
+prepare_ownership >"$work/logs/ownership-build.log" 2>&1 || ownership_build_status=$?
+cat "$work/logs/ownership-build.log"
+printf '%s\n' "$ownership_build_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
+
 # Query-format coverage runs as an ordinary user, independently of the later
 # ownership and privilege assertions. Keep preparation failures visible too.
 prepare_attributes() {
@@ -444,4 +474,76 @@ ctest --test-dir "$work/ctest" --output-on-failure --no-tests=error \
     --output-junit "$work/results/ctest.xml" >"$work/logs/ctest.log" 2>&1 || status=$?
 cat "$work/logs/ctest.log"
 printf '%s\n' "$status" >"$SUDO_DARLING_EXPERIMENT/results/guest-privileges.status"
-(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && completion_status == 0 && status == 0 && file_status == 0 ))
+
+stop_ownership() {
+    local label=$1 shutdown_status=0 survivor_status=0
+    timeout -s KILL 30 "$launcher" shutdown </dev/null \
+        >"$work/logs/ownership-stop-$label.log" 2>&1 || shutdown_status=$?
+    cat "$work/logs/ownership-stop-$label.log" || return
+    assert_stopped || survivor_status=$?
+    if (( shutdown_status != 0 || survivor_status != 0 )); then
+        printf '1\n' >"$SUDO_DARLING_EXPERIMENT/results/ownership-stop-$label.status"
+        return 1
+    fi
+    started=false
+    printf '0\n' >"$SUDO_DARLING_EXPERIMENT/results/ownership-stop-$label.status"
+}
+
+verify_ownership_backing() {
+    local label=$1 result=0
+    # Caller has just proved shutdown; no host-side prefix access while active.
+    python3 "$recipe/ownership-persistence/inspect.py" verify \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/lower" \
+        --receipt "$work/results/ownership-lower-before.json" \
+        >"$work/results/ownership-backing-$label.json" \
+        2>"$work/logs/ownership-backing-$label.log" || result=$?
+    cat "$work/results/ownership-backing-$label.json" "$work/logs/ownership-backing-$label.log" || return
+    printf '%s\n' "$result" >"$SUDO_DARLING_EXPERIMENT/results/ownership-backing-$label.status" || return
+    return "$result"
+}
+
+run_ownership_sequence() {
+    local case prepare_status=0 operation_status=0 backing_status=0 restart_status=0 configure_status=0 ctest_status=not-run
+    (( ownership_build_status == 0 )) || return 1
+    for case in persistence copy-up; do
+        operation_status=0
+        "$contracts/run-contract.sh" "$launcher" "$ownership_guest_dir/ownership-persistence" \
+            prepare "$case" "$ownership_root" "$ownership_guest_dir/lower" \
+            "$host_uid" "$host_gid" 0 0 >"$work/logs/ownership-prepare-$case.log" 2>&1 || operation_status=$?
+        cat "$work/logs/ownership-prepare-$case.log" || return
+        printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-prepare-$case.status" || return
+        (( operation_status == 0 )) || prepare_status=1
+    done
+    stop_ownership prepared || return 1
+    verify_ownership_backing prepared || backing_status=1
+    started=true
+    "$contracts/run-contract.sh" "$launcher" /usr/bin/id \
+        >"$work/logs/ownership-restart.log" 2>&1 || restart_status=$?
+    cat "$work/logs/ownership-restart.log" || return
+    printf '%s\n' "$restart_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-restart.status" || return
+    (( restart_status == 0 )) || return 1
+    cmake -S "$recipe/ownership-persistence" -B "$work/ownership-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_OWNERSHIP_BINARY="$ownership_guest_dir/ownership-persistence" \
+        -DGUEST_PERSISTENT_ROOT="$ownership_root" -DGUEST_COPY_UP_FILE="$ownership_guest_dir/lower" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/ownership-configure.log" 2>&1 || configure_status=$?
+    cat "$work/logs/ownership-configure.log" || return
+    if (( configure_status == 0 )); then
+        ctest_status=0
+        ctest --test-dir "$work/ownership-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/ownership-persistence.xml" \
+            >"$work/logs/ownership-ctest.log" 2>&1 || ctest_status=$?
+        cat "$work/logs/ownership-ctest.log" || return
+    fi
+    printf '%s\n' "$configure_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-configure.status" || return
+    printf '%s\n' "$ctest_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-ctest.status" || return
+    stop_ownership verified || return 1
+    verify_ownership_backing verified || backing_status=1
+    (( prepare_status == 0 && backing_status == 0 && configure_status == 0 && ctest_status == 0 ))
+}
+ownership_status=0
+run_ownership_sequence || ownership_status=$?
+printf '%s\n' "$ownership_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
+(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && completion_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))
