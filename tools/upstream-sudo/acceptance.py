@@ -164,6 +164,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_process_info",
     "darlingserver_exec_attempts",
     "darlingserver_monitor_registration",
+    "darlingserver_vchroot_publication",
     "xnu_process_info_credentials",
     "libinfo_reentrant_storage",
     "libinfo_cold_initialization",

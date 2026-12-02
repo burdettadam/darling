@@ -7,18 +7,21 @@ questions and answers; it was not a separate owner of the remaining milestone 1
 code. Milestones 1–6 now continue together with separately reviewable component
 changes and independent acceptance gates.
 
-**Replacement remains NOT QUALIFIED.** Two recovered continuation candidates
-completed full source compilation, installation and guest execution. The latest
-complete composition, the tenth candidate, passed 7 gates, failed 12 and did not
-run 5. Root prefix lifecycle and all eight ordinary-account cases passed again.
-Its host suite passed 133/134 cases; the sole failure was a newly exposed
-unchecked allocation result in the Libinfo native fixture's selected production
-source. The eleventh candidate composed the reviewed allocation, owner-denial,
-exec cancellation, monitor cleanup and native isolation work, but stopped at the
-new early isolation control before source preparation. Its private-root mount
-stage failed with `EINVAL`; cleanup completed and outer inputs were unchanged.
-The next composition corrects that namespace setup and requires its own complete
-execution. No guest result is inherited from the tenth candidate.
+**Replacement remains NOT QUALIFIED.** The latest complete composition, the
+twelfth candidate, passed 9 gates, failed 10 and did not run 5. Full source
+compilation and installation succeeded; all 136 required host tests and both
+32-test unchanged-sudo recipe suites passed. The file-object gate now passes,
+including the existing forbidden owner-change assertions. Root prefix lifecycle
+passed all four cases and ordinary accounts passed all eight cases and 189
+checks. The native isolation control also completed with distinct private
+namespaces, live-worker teardown, unchanged outer inputs and a removed private
+root. None of that grants guest, package or replacement qualification.
+
+Privileged entry and trusted-lower ownership still fail their unchanged
+preconditions, so the dependent credential, sudo and copy-up scenarios remain
+unqualified. The next composition adds the separately published virtual-root
+repair and its required host test. It needs a new full execution; the twelfth
+candidate's results do not establish behavior of that new source composition.
 
 ## Recovered evidence and source boundary
 
@@ -37,6 +40,8 @@ execution. No guest result is inherited from the tenth candidate.
 | Second continuation execution | [46932242846, attempt 1](https://github.com/burdettadam/darling/actions/runs/46932242846), job `143643831329`; 7 passed, 12 failed, 5 not-run gates |
 | Third recovered continuation candidate | `8a85323194099ac839e5f286bc4f8995f9057f8b`, tree `31fdbd61e851d9d4fda3c1cd29f57d2ad7e7a839` |
 | Third continuation execution | [46935714419, attempt 1](https://github.com/burdettadam/darling/actions/runs/46935714419), job `143656722864`; early native isolation failed, source build and guest phases not run |
+| Fourth recovered continuation candidate | `473b1769a8b42db5dd116f51a276407de2bdeea2`, tree `1c542080321b65b4842158cd938ae8a2b9900c31` |
+| Fourth continuation execution | [46937688023, attempt 1](https://github.com/burdettadam/darling/actions/runs/46937688023), job `143663482865`; 9 passed, 10 failed, 5 not-run gates; actual native isolation passed |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -74,6 +79,15 @@ experiment. Cleanup and outer-input checks completed. Source preparation,
 component host tests, sudo recipes and all guest phases did not run; no full
 24-gate acceptance ledger was produced.
 
+The [twelfth-candidate report](TWELFTH-CANDIDATE-RESULTS.md) records the corrected
+native isolation setup and the first full execution of the reviewed allocation,
+owner-denial, exec cancellation and monitor changes. All 136 host cases and both
+32-case recipe suites passed. File-object contracts passed, while privileged
+entry and trusted-lower owner preconditions still failed. The hard-link fixture
+did not reach its intended writable open or rename; its later missing renamed
+path is not evidence of alias loss. The acceptance receipt is
+`b6b9c66f3f7e1fb798616c7ab17fff0d06c2cf0357b29f45b25f2ee19e8b71e1`.
+
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
 
@@ -95,7 +109,7 @@ against the reviewed local source before pinning:
 
 | Component | Fork branch | Published revision |
 |---|---|---|
-| darlingserver | `burdettadam/darlingserver:work/sudo-runtime-foundations` | `9d3d3f866eef9b84ac7983d59a15b4f8c25f1ce1` |
+| darlingserver | `burdettadam/darlingserver:work/sudo-runtime-foundations` | `4c6c93b349caae7735fd8b05c3daeb99193137f8` |
 | XNU | `burdettadam/darling-xnu:work/sudo-owner-denial` | `c22807a0d9caf8eec275560cb77bb77f6a4f61f7` |
 | Libinfo | `burdettadam/darling-Libinfo:fix/cold-account-initialization` | `52801f36331f16328d8c532684b207933196ff8a` |
 
@@ -208,6 +222,34 @@ the close-on-exec checkout pipes does not identify which concurrent attempt won.
 Attempt-bound candidate credentials, loader handoff and independent guest
 transaction observations remain outstanding. These controls do not qualify
 managed-exec credentials or establish an undocumented saved-ID formula.
+
+### Transactional virtual-root publication
+
+The separately reviewed server follow-up prepares a vchroot descriptor and its
+cached path completely before publishing either field. The temporary buffer has
+RAII ownership. Nonthrowing swaps publish the pair under the existing Process
+write lock; former state is released after unlocking, and an existing reader's
+shared descriptor remains valid until that reader releases it.
+
+The RPC allocates its shared descriptor wrapper before consuming its raw field,
+then clears that field before calling the fallible setter. Allocation failure
+therefore leaves cleanup with the generated call destructor, while later failure
+leaves cleanup with the shared wrapper. A rejected candidate cannot leave two
+owners that later close a reused descriptor number. The path RPC also derives
+bytes and full length from one captured path, closing its two-snapshot race.
+
+The fixture executes the actual setter/getter/RPC bodies, FD utility and
+generated call destructor. Against server `9d3d3f8`, the same 50 checks reproduce
+18 failures; the repair passes all 50, independently repeated, and also passes
+ASan/UBSan. The registered `darlingserver_vchroot_publication` CTest passed.
+Native descriptor reuse and deterministic reader/writer interleavings remain
+separate from actual guest/SCM_RIGHTS and remote-memory execution.
+
+Existing error mappings, zero-size path behavior and the 4095-byte readlink
+bound, including its existing truncation behavior, are retained. No ownership
+policy, persistent metadata, new filesystem authority or saved-ID transition
+is introduced. The twelfth candidate uses the older server pin; this repair
+requires a subsequent composed execution.
 
 ### Internal pinned-object foundation
 
@@ -366,7 +408,9 @@ before binding it, instead of entering through a directory descriptor retained
 from the outer mount namespace. Pinned directory identity is checked both before
 the bind and after re-entering the new mount. An ordinary actual-source control
 checks valid, replaced and missing paths, without attempting a mount or claiming
-namespace evidence. A fresh privileged run must confirm the corrected setup.
+namespace evidence. The twelfth candidate's actual privileged execution then
+reached the complete stage with distinct mount/PID namespaces, a live detached
+worker before teardown, successful forced termination and verified cleanup.
 
 The ordinary controller records the exact source, fixed commands, copied tool
 hashes and before/after outer package-database and mount observations. It
@@ -390,12 +434,13 @@ the same approved public runner. No package acceptance prerequisite is waived.
 | Server current-Process observer | 39 checks passed | Actual snapshot/RPC code exercised with native lifetime, task-lock and registry controls; no guest qualification. |
 | Managed-exec attempt cancellation | 27 checks passed | Actual attempt and callback bodies preserve newer checkouts after delayed failure; no winning-attempt protocol or guest credential qualification. |
 | Native monitor registration | 33 checks passed | Real epoll/allocation failure, lock release, retry and deferred/in-flight descriptor lifetime; no full server event-loop execution. |
+| Virtual-root publication | 50 checks passed | Actual Process/RPC/FD/destructor paths preserve complete state and exact ownership across allocation/readlink failure and concurrent observation; no guest transport qualification. |
 | XNU process-info/sysctl adapters | 24 checks passed | Selected production adapters consume coherent target credentials and preserve relevant errors in a native fixture. |
 | XNU owner-change rejection | 71 checks passed | Actual adapters reject forbidden ordinary owner changes after target validation; full ownership mutation remains incomplete. |
 | Libinfo caller-storage controls | 4,196 checks passed | Actual copy routines, alignment, real bounded capacities, guards and numerical limits; original component recorded 56 failed alignment assertions. |
 | Pinned filesystem objects | 46 assertions passed | Real native descriptor, alias, escape, mount, permission and lifetime behavior as an ordinary user. |
 | Missing filesystem declarations | 5 controls passed | Actual source compiles with selected syscall/UAPI declarations absent and returns required errors without replacing outputs. |
-| Cold account initialization and allocation failure | 10 controls passed | Actual production initialization/public lookup fixture and fallible dynamic fallback under ThreadSanitizer and ASan/UBSan; fresh composed CI is required. |
+| Cold account initialization and allocation failure | 10 controls passed | Actual production initialization/public lookup fixture and fallible dynamic fallback under ThreadSanitizer and ASan/UBSan; the twelfth candidate's registered host test also passed. |
 | Lifecycle producer/receipt controls | 26 tests passed | Ordered events, independent observations, preserved failures, mount-record parsing and exact provenance checks. |
 | Ownership producer/receipt controls | 51 tests passed | Required single-file and hard-link backing, mounted observation and preserved-precondition controls. |
 | Historical package baseline | 23 tests passed; official archive inspected | Actual archive/control identity and bounded failure paths; no package installation or lifecycle pass. |
@@ -409,19 +454,131 @@ fixture's before state was an absent component/build failure, not an executed
 behavioral baseline. Do not treat its introduction as a reproduced guest fix.
 
 These counts describe different fixtures and are not a replacement acceptance
-total. None changes the eighth candidate's 7/11/6 or ninth candidate's 7/12/5
-ledger, or the tenth candidate's 7/12/5 ledger. A fresh full build must compile
-the real matched sources, run all 136
+total. None changes any earlier candidate's historical ledger. The twelfth
+candidate's independently collected ledger is 9/10/5. A fresh full build of the
+virtual-root repair must compile the real matched sources, run all 137
 required host cases and 32 unchanged-sudo recipe cases in each layout, then
 execute all guest phases with new matching receipts.
 
+## Next shared filesystem implementation boundary
+
+The current source has several distinct ownership views. Both stat conversion
+ABIs substitute the querying process's guest IDs, while attribute-list scalar
+packing exposes native owner/group fields. Open, access, mode changes and some
+extended ownership paths still act on native backing objects. The recent
+owner-denial helper is only a necessary rejection. Changing one reporting path
+would leave these views and authorization inconsistent.
+
+The first policy-independent repair makes `Process::setVchrootDirectory` publish
+its descriptor and cached path as one prepared pair and transfers the received
+RPC descriptor to exactly one owner before later operations can throw. The
+twelfth candidate's older server assigns the descriptor before fallible path
+preparation, and its RPC clears the descriptor field only after the throwing
+setter. Failure can therefore leave mixed root state and duplicate descriptor
+ownership. The repair is published separately at `4c6c93b3` and pinned for the
+next candidate. Its implementation and native evidence are recorded above.
+
+Next, preserve the actual object descriptor produced by `vch_resolve` through
+the operation instead of converting it back to a pathname and resolving again.
+Pair that object/root selection with the existing coherent Process credential
+snapshot. Preserve guest absolute symlinks, final-link handling, case lookup,
+thread cwd and explicit host-export traversal. A startup-owned root/image
+registration must remain distinct from a client-supplied vchroot descriptor.
+These foundations alone do not establish trusted lower ownership.
+
+Before activating a complete ownership view, record these decisions and their
+supporting evidence:
+
+| Dependency | Required decision or evidence |
+|---|---|
+| Trusted image origin | Identify the production installation/image authority and generation, record genuine setup-created origins, and distinguish pre-existing prefix objects. `mirrorBelow` currently leaves no origin record for mirrored upper directories. A matching pathname cannot confer root ownership. |
+| Persistent object identity | Select and document a representation that covers hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse, interrupted updates and existing-prefix migration. Current native metadata observations are not durable object keys. |
+| Mounted backend behavior | Measure alias and identity behavior on the existing configuration independently of the blocked guest preconditions. The effective overlay index setting remains unknown. Any proposed option change needs its own capability evidence and recorded decision. |
+| Native backing access | Explain how guest-authorized operations on managed objects can execute while preserving the invoking user's native credentials and host restrictions. A logical owner record alone cannot grant access to restrictive backing objects. |
+| Host identity projection | Resolve the provisional owner/group mapping and unmapped cases in `ARCHITECTURE.md`; descriptor lifetime repair does not select that policy. |
+
+The first ownership activation must use the same metadata source and resolved
+object across stat/attribute queries, access and open checks, owner/group/mode
+changes, and creation/namespace operations. Ancestor search and real/effective
+identity semantics remain required. The saved-ID target contract is a separate
+decision and does not prevent use of the current credential snapshot.
+
+## Fork and exec continuation boundary
+
+The fork path is XNU `sys_fork` → loader `__mldr_native_fork` → native libc
+`fork` → child check-in → server `Call::create`/`Process` construction.
+`sys_vfork` and ordinary `sys_posix_spawn` reuse that fork path. Existing
+`tryCaptureForkCredentials` and `ForkReservation` helpers are not connected to
+it. The constructor selects parent state at registration, and retaining the
+parent task does not freeze the credentials that task contains.
+
+A coherent prepare-before-fork snapshot alone does not meet the actual-boundary
+contract: another thread can change credentials/groups between preparation and
+native fork. Select and document an ordering mechanism that covers that interval
+without holding native server locks across RPC waits. Any restriction on parent
+mutations must end after native fork and before waiting for child check-in. The
+independent test deliberately holds the newborn while a later parent mutation
+must complete. Preserve the loader socket-bitmap lock and libc fork path,
+including its [registered fork handlers](https://man7.org/linux/man-pages/man2/fork.2.html).
+
+The connected fork increment needs authenticated preparation, immutable child
+installation, native-boundary ordering/release, one-use child consumption and
+reservation-specific completion, with cleanup for rejected registration and
+parent/child death. A client `parent_pid` field or transferable reservation
+descriptor is not by itself proof of native parentage. Architecture, vchroot,
+image/code-signing state and special ports also need an explicit inheritance
+policy; a retained mutable parent is not a snapshot of those fields.
+
+The current registration constructor initially selects a parent using the
+kernel's native `PPid`, but a positive client-named namespace PID can replace
+that selection for a new fork check-in. The selected parent's availability is
+checked before its credential record is inherited; its relationship to the
+caller is not validated there. Native sender credentials, registry collisions
+and thread-membership checks authenticate the caller, not that replacement
+inheritance source. The override was intended to handle a parent that died
+before child registration. Supporting that case requires authenticated
+historical-parent authority, rather than trusting a supplied PID. This is a
+source-level finding, not an executed exploit or a guest qualification result.
+
+The managed-exec path is XNU `sys_execve` → server checkout → native exec →
+loader private startup/re-exec handling → `setup_space` main check-in → server
+`notifyCheckin`. Checkout currently returns no attempt body, and check-in carries
+no attempt identity. The new cancellation set therefore cannot identify the
+winning replacement. A successful native exec closes all close-on-exec writers,
+including competing attempts' pipes.
+
+An internal completion operation can first be made exact and failure-preserving:
+unknown, cancelled, replayed, obsolete or wrong-Process attempts must not replace
+tasks or threads. Activating it then requires a reviewed handoff across the RPC,
+XNU and loader, including initial launch, loader retries, architecture re-exec
+and worker-thread exec. Bind the attempt to the Process incarnation; an unchanged
+issuer TID is unsuitable because Linux
+[changes the execing thread's ID](https://man7.org/linux/man-pages/man2/ptrace.2.html)
+when a non-leader thread replaces the image. An environment token or descriptor
+can carry identity but cannot independently authorize credential elevation.
+
+Image authority is a further dependency. The current XNU classification FD is
+closed before checkout, and loader `setup_space` checks in before
+`code_signing_gate`. Neither that earlier pathname classification nor later
+code-signing registration supplies trusted guest owner/mode provenance at the
+credential commit point. Preserve existing ordinary-exec behavior and the
+unresolved saved-ID formula while connecting the lifecycle protocol.
+
+The observer, reservation and cancellation host controls remain useful
+components, but they cannot supply the actual fork ordering or managed-exec
+transaction gate. Those gates still require new independent runtime evidence
+from the exact composed candidate.
+
 ## Outstanding work in order
 
-1. Run the follow-up component gitlinks through the existing public fork
-   workflow using `ci-approval`. Confirm the Libinfo allocation repair and
-   sanitizer execution, both new server controls, unchanged guest owner-denial
-   assertions, continued lifecycle/account results and the separate native
-   isolation capability control before claiming results for that composition.
+1. Run the new virtual-root gitlink and all 137 required host cases through
+   the existing public fork workflow using `ci-approval`, retaining the 32
+   recipe cases and all guest gates. The twelfth candidate already confirms
+   the earlier allocation, owner-denial, exec cancellation, monitor and native
+   isolation repairs in its exact composition. Separately measure the existing
+   overlay recipe using a fixed ordinary native writer; record actual write,
+   alias, rename and remount observations without claiming guest ownership
+   authority or changing the production mount options.
 2. Integrate the complete shared filesystem operation authority. Establish
    trusted lower-image ownership through the general interface, preserve the
    existing owner precondition, and exercise ordinary write/copy-up with changed
