@@ -2,6 +2,7 @@
 """Synthetic ledger controls only; no control is guest replacement evidence."""
 import importlib.util
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -152,6 +153,20 @@ class LedgerControls(unittest.TestCase):
         self.make_receipt()
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
+    def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 21)
+        self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
+        self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
+        labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
+        for label in labels:
+            with self.subTest(label=label):
+                required = next(row for row in ledger.REQUIREMENTS if row[0] == label)
+                fake = (label, required[1], ('control',), 'results/control.xml', required[4], required[5])
+                self.write_cases(ledger.SUDO_RECIPE_CASES)
+                self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'passed')
+                self.write_cases(tuple('unrelated-' + str(i) for i in range(21)))
+                self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
+
     def test_different_candidate_cannot_pass(self):
         self.make_receipt()
         self.assertEqual(ledger.source_receipt(self.work, "d" * 40)["status"], "failed")
@@ -204,8 +219,55 @@ class LedgerControls(unittest.TestCase):
         root = ET.Element('testsuite', tests=str(len(requirement[4])), failures='0', errors='0')
         for name in requirement[4]:
             ET.SubElement(root, 'testcase', name=name)
-        return {'results/direct-policy.status': '0\n', 'results/direct-runtime.status': '0\n',
-                requirement[3]: ET.tostring(root, encoding='unicode')}
+        # Explicit synthetic evidence for this ledger control. The real checker
+        # separately validates actual files, profiles and dependency closure.
+        stage = '{}\n'
+        inputs = json.dumps({'format': 1, 'kind': 'installed-pam-inputs', 'source_sha': SOURCE,
+            'runtime_inputs_sha256': ledger.digest(self.work / 'runtime-inputs.json'),
+            'account_stage_manifest_sha256': hashlib.sha256(stage.encode()).hexdigest(),
+            'signed_images': {'synthetic-image': 'a' * 64}, 'services': {'synthetic': {}},
+            'modules': {'synthetic': {}}})
+        result = {'results/' + name + '.status': '0\n' for name in requirement[2]}
+        result.update({requirement[3]: ET.tostring(root, encoding='unicode'),
+            'direct-contracts/account-stage/manifest.json': stage,
+            'direct-contracts/results/pam-inputs-before.json': inputs,
+            'direct-contracts/results/pam-inputs-after.json': inputs})
+        return result
+
+    def test_pam_status_without_input_receipts_cannot_pass(self):
+        self.make_receipt()
+        outputs = self.direct_outputs()
+        del outputs['direct-contracts/results/pam-inputs-before.json']
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
+                    if row['gate'] == 'Direct sudo and policy')
+        self.assertEqual(gate['status'], 'failed')
+        self.assertIn('PAM input verification lacks', ' '.join(gate['problems']))
+
+    def test_different_pam_before_after_receipts_cannot_pass(self):
+        self.make_receipt()
+        outputs = self.direct_outputs()
+        path = 'direct-contracts/results/pam-inputs-after.json'
+        changed = json.loads(outputs[path])
+        changed['modules'] = {'changed': {}}
+        outputs[path] = json.dumps(changed)
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
+                    if row['gate'] == 'Direct sudo and policy')
+        self.assertEqual(gate['status'], 'failed')
+
+    def test_matching_pam_receipts_from_other_cohort_cannot_pass(self):
+        self.make_receipt()
+        outputs = self.direct_outputs()
+        for path in ('direct-contracts/results/pam-inputs-before.json',
+                     'direct-contracts/results/pam-inputs-after.json'):
+            changed = json.loads(outputs[path])
+            changed['source_sha'] = 'd' * 40
+            outputs[path] = json.dumps(changed)
+        self.assertEqual(self.run_phase(outputs=outputs).returncode, 0)
+        gate = next(row for row in ledger.collect(self.work, SOURCE, RUN)['gates']
+                    if row['gate'] == 'Direct sudo and policy')
+        self.assertEqual(gate['status'], 'failed')
 
     def phase(self, phase='direct', source=SOURCE, run_id=RUN):
         receipt = ledger.source_receipt(self.work, source)
@@ -239,6 +301,20 @@ class LedgerControls(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(path.read_text(), 'old evidence\n')
         self.assertFalse((self.work / ledger.phase_record_path('direct', started=True)).exists())
+
+    def test_build_seal_rejects_coordinated_signing_and_configuration_rewrite(self):
+        receipt = self.make_receipt()
+        outputs = {'runtime-inputs.json': receipt.read_text(),
+                   'results/runtime-inputs.sha256': (self.work / 'results/runtime-inputs.sha256').read_text()}
+        names = ('build-configuration.json', 'input-manifest.json', 'config.h', 'signing-manifest.json')
+        outputs.update({'sudo-build/' + name: 'original ' + name + '\n' for name in names})
+        receipt.unlink()
+        (self.work / 'results/runtime-inputs.sha256').unlink()
+        self.assertEqual(self.run_phase(phase='build', outputs=outputs).returncode, 0)
+        self.assertEqual(self.phase('build')['status'], 'passed')
+        for name in ('build-configuration.json', 'signing-manifest.json'):
+            (self.work / 'sudo-build' / name).write_text('coordinated replacement\n')
+        self.assertEqual(self.phase('build')['status'], 'failed')
 
     def test_phase_cannot_be_reused_or_reassigned_to_another_run(self):
         self.make_receipt()

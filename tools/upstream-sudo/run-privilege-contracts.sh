@@ -246,7 +246,7 @@ prepare_completion() {
     local entry name mode
     [[ ! -e "$DARLING_ROOT$completion_guest_dir" && ! -L "$DARLING_ROOT$completion_guest_dir" ]] || return 1
     BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE \
-        -Wall -Wextra -Werror -pthread \
+        -Wall -Wextra -Werror \
         "$recipe/credential-completion/credential-completion.c" \
         -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/credential-completion" || return
     "$SIGNER" "$work/bin/credential-completion" || return

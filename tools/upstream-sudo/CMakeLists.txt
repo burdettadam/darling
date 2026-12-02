@@ -28,13 +28,28 @@ add_test(NAME upstream_sudo_delivery_transaction
 		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})
 add_test(NAME upstream_sudo_pam_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/tests.py)
+add_test(NAME upstream_sudo_pam_accounts
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/test-account.py)
+add_test(NAME upstream_sudo_pam_install
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/test-install.py)
+add_test(NAME upstream_sudo_pam_inputs
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pam-contracts/test-inputs.py)
+add_test(NAME upstream_sudo_authenticated_policy
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/sudo-authentication/test-policy.py)
+add_test(NAME upstream_sudo_authentication
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/sudo-authentication/tests.py)
 add_test(NAME upstream_sudo_command_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/command-contracts/tests.py)
 add_test(NAME upstream_sudo_credential_completion
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/credential-completion/tests.py)
+add_test(NAME upstream_sudo_direct_runner
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/direct-runner.py)
 set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
 	upstream_sudo_delivery upstream_sudo_delivery_transaction upstream_sudo_pam_runner
-	upstream_sudo_command_runner upstream_sudo_credential_completion PROPERTIES TIMEOUT 60)
+	upstream_sudo_pam_accounts upstream_sudo_pam_install upstream_sudo_authenticated_policy
+	upstream_sudo_pam_inputs upstream_sudo_authentication
+	upstream_sudo_command_runner upstream_sudo_credential_completion
+	upstream_sudo_direct_runner PROPERTIES TIMEOUT 60)
 foreach(script darling-clang configure-sudo.sh build-and-stage.sh prepare-libressl-prefix.sh)
 	add_test(NAME upstream_sudo_syntax_${script}
 		COMMAND ${SH_EXECUTABLE} -n ${CMAKE_CURRENT_SOURCE_DIR}/${script})

@@ -154,6 +154,32 @@ libm_signbit_header
 dyld_host_tests
 """.split())
 
+# Both installation layouts must exercise every registered recipe control and
+# the actual pinned-source input/build cases. A matching count is insufficient.
+SUDO_RECIPE_CASES = tuple("""
+upstream_sudo_manifest
+upstream_sudo_contract_runner
+upstream_sudo_acceptance_ledger
+upstream_sudo_policy_runner
+upstream_sudo_delivery
+upstream_sudo_delivery_transaction
+upstream_sudo_pam_runner
+upstream_sudo_pam_accounts
+upstream_sudo_pam_install
+upstream_sudo_pam_inputs
+upstream_sudo_authenticated_policy
+upstream_sudo_authentication
+upstream_sudo_command_runner
+upstream_sudo_credential_completion
+upstream_sudo_direct_runner
+upstream_sudo_syntax_darling-clang
+upstream_sudo_syntax_configure-sudo.sh
+upstream_sudo_syntax_build-and-stage.sh
+upstream_sudo_syntax_prepare-libressl-prefix.sh
+upstream_sudo_inputs
+upstream_sudo_build
+""".split())
+
 # Each tuple is (label, milestone, status files, JUnit file, required cases,
 # minimum count). The remaining interfaces describe evidence that is still
 # required; an unwired project remains NOT RUN, never a successful placeholder.
@@ -161,8 +187,7 @@ REQUIREMENTS = (
     ("Complete CLI and host regressions", 6, ("build-integration", "darling-ctest"),
         "results/darling-ctest.xml", BASELINE_HOST_CASES, 128),
     ("Unchanged sudo build", 3, ("sudo-recipe-ctest",),
-        "results/sudo-recipe-ctest.xml", ("upstream_sudo_manifest", "upstream_sudo_inputs",
-        "upstream_sudo_build", "upstream_sudo_contract_runner"), 8),
+        "results/sudo-recipe-ctest.xml", SUDO_RECIPE_CASES, len(SUDO_RECIPE_CASES)),
     ("Ordinary IPC", 2, ("ordinary-ipc",),
         "privilege-contracts/results/ordinary-ipc.xml",
         ("guest-ipc.payload-trailers-timeouts", "guest-ipc.cross-process",
@@ -193,7 +218,7 @@ REQUIREMENTS = (
     ("Persistent ownership and copy-up", 2, ("ownership-persistence",),
         "privilege-contracts/results/ownership-persistence.xml",
         ("guest-files.persistence", "guest-files.copy-up"), 2),
-    ("Direct sudo and policy", 3, ("direct-policy", "direct-runtime"),
+    ("Direct sudo and policy", 3, ("direct-policy", "direct-runtime", "pam-inputs"),
         "policy-contracts/results/ctest.xml",
         tuple("guest-sudo-policy." + case for case in ("direct-root", "valid-policy",
             "invalid-policy", "wrong-owner", "wrong-mode", "deny-command", "deny-argument",
@@ -202,20 +227,20 @@ REQUIREMENTS = (
         "active-policy/results/ctest.xml",
         tuple("guest-sudo-policy.active-" + case for case in
               ("wrong-owner", "wrong-mode", "invalid-policy")), 3),
-    ("Real PAM and account/session", 4, ("pam-contracts",),
+    ("Real PAM and account/session", 4, ("pam-contracts", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
         "pam-contracts/results/ctest.xml", ("guest-pam.password-lifecycle",), 1),
-    ("Sudo authentication and account rejection", 4, ("sudo-authentication",),
+    ("Sudo authentication and account rejection", 4, ("sudo-authentication", "pam-inputs", "pam-guest-metadata", "direct-runtime"),
         "pam-contracts/results/sudo-authentication.xml",
         tuple("guest-sudo-auth." + case for case in
               ("correct-password", "wrong-password", "unknown-account", "locked-account", "session-close")), 5),
-    ("Arguments, environment, PTY, signals, status", 4, ("command-contracts", "direct-runtime"),
+    ("Arguments, environment, PTY, signals, status", 4, ("command-contracts", "direct-runtime", "pam-inputs"),
         "command-contracts/results/ctest.xml",
         tuple("guest-sudo-command." + case for case in
               ("argv", "environment", "pipe", "pty", "exit", "signal", "signal-pty")), 7),
     ("System layout build", 5, ("system-layout",),
-        "system-layout/results/ctest.xml", ("upstream_sudo_inputs", "upstream_sudo_build"), 13),
+        "system-layout/results/ctest.xml", SUDO_RECIPE_CASES, len(SUDO_RECIPE_CASES)),
     ("Package inventory and file rehearsal", 5, ("delivery-inventory", "delivery-files"),
-        "system-layout/results/ctest.xml", ("upstream_sudo_inputs", "upstream_sudo_build"), 13),
+        "system-layout/results/ctest.xml", SUDO_RECIPE_CASES, len(SUDO_RECIPE_CASES)),
     ("Normal-path fresh/upgrade/persistence/rollback", 5, ("delivery-runtime",),
         "delivery-runtime/results/ctest.xml",
         ("guest-delivery.fresh", "guest-delivery.upgrade", "guest-delivery.persistence",
@@ -238,14 +263,25 @@ PHASE_FOR_STATUS = {
     "ownership-persistence": "primitives",
     "lifecycle": "primitives", "direct-policy": "direct", "direct-runtime": "direct",
     "command-contracts": "direct", "pam-contracts": "direct", "sudo-authentication": "direct",
+    "pam-inputs": "direct", "pam-guest-metadata": "direct",
     "direct-active-policy": "active-policy", "system-layout": "system",
     "delivery-inventory": "system", "delivery-files": "system", "delivery-runtime": "system",
     "package-lifecycle": "system",
 }
 PHASE_EXTRA_OUTPUTS = {
-    "build": ("runtime-inputs.json", "results/runtime-inputs.sha256"),
+    "build": ("runtime-inputs.json", "results/runtime-inputs.sha256",
+        "sudo-build/build-configuration.json", "sudo-build/input-manifest.json",
+        "sudo-build/config.h", "sudo-build/signing-manifest.json"),
     "system": ("logs/delivery-inventory.json", "logs/delivery-files.json"),
-    "primitives": (), "direct": (), "active-policy": (),
+    "primitives": (),
+    "direct": ("direct-contracts/account-stage/manifest.json",
+        "direct-contracts/auth-policy/manifest.json",
+        "direct-contracts/results/pam-inputs-before.json",
+        "direct-contracts/results/pam-inputs-after.json",
+        "direct-contracts/results/pam-metadata-expected.txt",
+        "direct-contracts/logs/pam-metadata.log",
+        "direct-contracts/logs/pam-metadata-stderr.log"),
+    "active-policy": (),
 }
 
 
@@ -454,6 +490,29 @@ def inspect_gate(work, requirement):
     return result
 
 
+def pam_input_evidence(work, source_sha, runtime_digest):
+    """A zero checker status also needs its matching sealed before/after data.
+
+    The input checker owns dependency/file validation. The ledger requires its
+    actual output, equality and cohort binding instead of trusting status alone.
+    """
+    before = "direct-contracts/results/pam-inputs-before.json"
+    after = "direct-contracts/results/pam-inputs-after.json"
+    stage = "direct-contracts/account-stage/manifest.json"
+    checksums = {name: output_digest(work, name) for name in (before, after, stage)}
+    if any(value is None for value in checksums.values()):
+        raise ValueError("PAM input verification lacks before/after or account-stage evidence")
+    first = json.loads((work / before).read_text())
+    last = json.loads((work / after).read_text())
+    if (not isinstance(first, dict) or first != last or first.get("format") != 1 or
+            first.get("kind") != "installed-pam-inputs" or first.get("source_sha") != source_sha or
+            first.get("runtime_inputs_sha256") != runtime_digest or
+            first.get("account_stage_manifest_sha256") != checksums[stage] or
+            not first.get("signed_images") or not first.get("services") or not first.get("modules")):
+        raise ValueError("PAM input receipts are incomplete, changed or belong to another cohort")
+    return checksums
+
+
 def collect(work, source_sha, run_id):
     receipt = source_receipt(work, source_sha)
     phases = {phase: inspect_phase(work, phase, source_sha, run_id, receipt.get("sha256"))
@@ -472,6 +531,12 @@ def collect(work, source_sha, run_id):
             gate["problems"].append("phase " + phase + ": " + evidence["reason"])
         else:
             gate["phase_seal_sha256"] = evidence["sha256"]
+        if "pam-inputs" in requirement[2] and gate["status"] == "passed":
+            try:
+                gate["evidence"].update(pam_input_evidence(work, source_sha, receipt.get("sha256")))
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                gate["status"] = "failed"
+                gate["problems"].append(str(error))
         gates.append(gate)
     # A rejection is meaningful only after the same candidate's direct positive
     # profile has worked. Do not rely on workflow ordering to enforce this when

@@ -14,22 +14,96 @@ work="$root_work/direct-contracts"
 launcher=${DARLING_LAUNCHER:-/usr/bin/darling}
 policy_dir=/opt/darling-sudo-policy
 command_dir=/opt/darling-command-contracts
+pam_dir=/opt/darling-pam-contracts
+auth_dir=/opt/darling-sudo-auth
 sudo_guest=/opt/sudo-upstream/bin/sudo
 active_policy="$DARLING_ROOT/opt/sudo-upstream/etc/sudoers"
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$policy_dir" && ! -e "$DARLING_ROOT$command_dir" ]]
+for directory in "$policy_dir" "$command_dir" "$pam_dir" "$auth_dir"; do
+    [[ ! -e "$DARLING_ROOT$directory" && ! -L "$DARLING_ROOT$directory" ]]
+done
 mkdir -p "$work/bin" "$work/build/toolchain" "$work/logs" \
-    "$root_work/policy-contracts/results" "$root_work/command-contracts/results"
+    "$work/results" "$root_work/policy-contracts/results" \
+    "$root_work/command-contracts/results" "$root_work/pam-contracts/results"
 export DPREFIX="$work/prefix"
 unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD
 started=false
 policy_replaced=false
-for name in direct-policy command-contracts pam-contracts; do
+runtime_ready=false
+runtime_failed=false
+account_restored=false
+pam_inputs_status=1
+pam_inputs_recorded=false
+policy_status=1
+for name in direct-policy command-contracts pam-contracts sudo-authentication pam-inputs pam-guest-metadata; do
     printf 'not-run\n' >"$root_work/results/$name.status"
 done
 
 assert_stopped() { sudo -n python3 "$recipe/runtime-stopped.py" "$DARLING_ROOT" "$launcher"; }
+account_transaction() {
+    local operation=$1
+    local -a stage_arguments=()
+    [[ $operation != apply ]] || stage_arguments=(--stage "$work/account-stage")
+    sudo -n env GITHUB_ACTIONS="$GITHUB_ACTIONS" RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
+        GITHUB_REPOSITORY="$GITHUB_REPOSITORY" RUNNER_TEMP="$RUNNER_TEMP" \
+        DARLING_SRC="$DARLING_SRC" SUDO_SRC="$SUDO_SRC" DARLING_PREFIX="$DARLING_PREFIX" \
+        INPUT_MANIFEST="$INPUT_MANIFEST" SUDO_DARLING_EXPERIMENT="$root_work" \
+        python3 "$recipe/pam-contracts/install-account.py" "$operation" \
+        --work "$root_work" --prefix "$DPREFIX" "${stage_arguments[@]}" \
+        --transaction "$work/account-transaction" --source-sha "$GITHUB_SHA" \
+        --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
+}
+pam_inputs() {
+    local -a image_arguments=(--image "$policy_dir/command" --image "$policy_dir/denied-command"
+        --image "$command_dir/command-contract" --image "$command_dir/command-probe")
+    (( pam_build_status != 0 )) || image_arguments+=(--image "$pam_dir/pam-contract")
+    (( auth_build_status != 0 )) || image_arguments+=(--image "$auth_dir/sudo-auth-contract" --image "$auth_dir/session-probe")
+    sudo -n python3 "$recipe/pam-contracts/inputs.py" "$@" \
+        --work "$root_work" --stage "$work/account-stage" --prefix "$DPREFIX" \
+        --runtime-root "$DARLING_ROOT" --source-sha "$GITHUB_SHA" \
+        --sudo-build "$BUILD_DIR" "${image_arguments[@]}"
+}
+restore_accounts() {
+    if ! $account_restored && sudo -n test -f "$work/account-transaction/state.json"; then
+        account_transaction restore >"$work/logs/pam-account-restore.log" 2>&1 || {
+            local status=$?
+            cat "$work/logs/pam-account-restore.log"
+            return "$status"
+        }
+        cat "$work/logs/pam-account-restore.log"
+        account_restored=true
+    fi
+}
+start_guest() {
+    local label=$1 status=0
+    runtime_ready=false
+    started=true
+    "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/id \
+        >"$work/logs/$label-startup.log" 2>&1 || status=$?
+    cat "$work/logs/$label-startup.log"
+    if (( status != 0 )); then
+        runtime_failed=true
+        return "$status"
+    fi
+    runtime_ready=true
+}
+stop_guest() {
+    local label=$1 status=0
+    timeout -s KILL 30 "$launcher" shutdown </dev/null \
+        >"$work/logs/$label-shutdown.log" 2>&1 || status=$?
+    cat "$work/logs/$label-shutdown.log"
+    if (( status != 0 )); then
+        runtime_failed=true
+        return "$status"
+    fi
+    if ! assert_stopped; then
+        runtime_failed=true
+        return 1
+    fi
+    started=false
+}
 cleanup() {
-    local status=$? shutdown=0 survivors=0 restore=0
+    local status=$? shutdown=0 survivors=0 restore=0 runtime_status=0
     trap - EXIT
     if $started; then
         timeout -s KILL 30 "$launcher" shutdown </dev/null >"$work/logs/shutdown.log" 2>&1 || shutdown=$?
@@ -37,13 +111,32 @@ cleanup() {
     fi
     assert_stopped || survivors=$?
     if (( shutdown == 0 && survivors == 0 )); then
+        if $pam_inputs_recorded; then
+            pam_inputs verify --receipt "$work/results/pam-inputs-before.json" \
+                >"$work/results/pam-inputs-after.json" 2>"$work/logs/pam-inputs-after.log" || pam_inputs_status=$?
+            cat "$work/logs/pam-inputs-after.log"
+        fi
+        restore_accounts || restore=$?
         if $policy_replaced; then
             sudo -n cp -a "$work/original-sudoers" "$active_policy" || restore=$?
         fi
-        printf 'runtime_stopped=true\n' >>"$GITHUB_OUTPUT"
+        if (( restore == 0 )) && ! $runtime_failed; then
+            printf 'runtime_stopped=true\n' >>"$GITHUB_OUTPUT"
+        fi
     fi
     (( shutdown == 0 && survivors == 0 && restore == 0 )) || status=1
-    printf '%s\n' "$status" >"$root_work/results/direct-runtime.status"
+    if $runtime_failed; then status=1; fi
+    (( pam_inputs_status == 0 )) || status=1
+    if ! $runtime_ready || $runtime_failed || (( shutdown != 0 || survivors != 0 || restore != 0 )); then
+        runtime_status=1
+    fi
+    # Lifecycle/preparation integrity is independent of a suite's assertions.
+    # A failing PAM or command case does not erase a complete policy result.
+    printf '%s\n' "$runtime_status" >"$root_work/results/direct-runtime.status"
+    printf '%s\n' "$pam_inputs_status" >"$root_work/results/pam-inputs.status"
+    if (( policy_status == 0 && runtime_status == 0 && pam_inputs_status == 0 )); then
+        printf 'policy_passed=true\n' >>"$GITHUB_OUTPUT"
+    fi
     exit "$status"
 }
 trap cleanup EXIT
@@ -63,22 +156,37 @@ compile() {
 compile "$recipe/policy/command.c" policy-command
 compile "$recipe/command-contracts/command-contract.c" command-contract -lutil
 compile "$recipe/command-contracts/command-probe.c" command-probe
-# Compile the real PAM probe now, without supplying a host account or a fake
-# success service. Its actual account/service fixture is a separate prerequisite.
+# Real PAM uses only disposable guest accounts and the installed real modules.
 pam_build_status=0
 (
-    compile "$recipe/pam-contracts/pam-contract.c" pam-contract -lpam
+    compile "$recipe/pam-contracts/pam-contract.c" pam-contract -lpam -lutil
 ) >"$work/logs/pam-fixture-build.log" 2>&1 || pam_build_status=$?
 cat "$work/logs/pam-fixture-build.log"
 printf '%s\n' "$pam_build_status" >"$root_work/results/pam-fixture-build.status"
-printf 'blocked\n' >"$root_work/results/pam-contracts.status"
-printf 'Real guest PAM requires its disposable account and reviewed authentication/account/session service.\n'
+auth_build_status=0
+(
+    compile "$recipe/sudo-authentication/sudo-auth-contract.c" sudo-auth-contract -lutil &&
+    compile "$recipe/sudo-authentication/session-probe.c" session-probe
+) >"$work/logs/sudo-auth-build.log" 2>&1 || auth_build_status=$?
+cat "$work/logs/sudo-auth-build.log"
+printf '%s\n' "$auth_build_status" >"$root_work/results/sudo-auth-build.status"
 
-sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$policy_dir" "$DARLING_ROOT$command_dir"
+sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$policy_dir" "$DARLING_ROOT$command_dir" \
+    "$DARLING_ROOT$pam_dir" "$DARLING_ROOT$auth_dir"
 for name in command denied-command; do
     sudo -n install -o 0 -g 0 -m 0755 "$work/bin/policy-command" "$DARLING_ROOT$policy_dir/$name"
     cmp "$work/bin/policy-command" "$DARLING_ROOT$policy_dir/$name"
 done
+if (( pam_build_status == 0 )); then
+    sudo -n install -o 0 -g 0 -m 4755 "$work/bin/pam-contract" "$DARLING_ROOT$pam_dir/pam-contract"
+    cmp "$work/bin/pam-contract" "$DARLING_ROOT$pam_dir/pam-contract"
+fi
+if (( auth_build_status == 0 )); then
+    sudo -n install -o 0 -g 0 -m 4755 "$work/bin/sudo-auth-contract" "$DARLING_ROOT$auth_dir/sudo-auth-contract"
+    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/session-probe" "$DARLING_ROOT$auth_dir/session-probe"
+    cmp "$work/bin/sudo-auth-contract" "$DARLING_ROOT$auth_dir/sudo-auth-contract"
+    cmp "$work/bin/session-probe" "$DARLING_ROOT$auth_dir/session-probe"
+fi
 sudo -n install -o 0 -g 0 -m 0755 "$recipe/policy/check-policy.sh" "$DARLING_ROOT$policy_dir/check-policy.sh"
 for name in command-contract command-probe; do
     sudo -n install -o 0 -g 0 -m 0755 "$work/bin/$name" "$DARLING_ROOT$command_dir/$name"
@@ -104,15 +212,63 @@ done <"$work/fixture-install.tsv"
 cat "$work/policy-fixtures/manifest.json"
 sha256sum "$work/bin/"*
 
-started=true
-"$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/id >"$work/logs/startup.log" 2>&1 || {
-    status=$?
-    cat "$work/logs/startup.log"
-    exit "$status"
-}
-cat "$work/logs/startup.log"
+# Startup creates the original guest account files. All subsequent preparation
+# and policy changes happen only after verified shutdown.
+start_guest initialize
+stop_guest initialize
+pam_stage_status=0
+python3 "$recipe/pam-contracts/prepare-account.py" --prefix "$DPREFIX" \
+    --output "$work/account-stage" --uid 60010 --gid 60020 --include-sudo-service \
+    >"$work/logs/pam-account-stage.log" 2>&1 || pam_stage_status=$?
+cat "$work/logs/pam-account-stage.log"
+if (( pam_stage_status == 0 )); then
+    account_transaction apply >"$work/logs/pam-account-install.log" 2>&1 || pam_stage_status=$?
+    cat "$work/logs/pam-account-install.log"
+fi
+if (( pam_stage_status != 0 )); then
+    # A partial installer failure must be restored before any further startup.
+    restore_accounts
+fi
+printf '%s\n' "$pam_stage_status" >"$root_work/results/pam-account-stage.status"
+if (( pam_stage_status == 0 )); then
+    pam_inputs_status=0
+    pam_inputs snapshot >"$work/results/pam-inputs-before.json" \
+        2>"$work/logs/pam-inputs-before.log" || pam_inputs_status=$?
+    cat "$work/logs/pam-inputs-before.log"
+    (( pam_inputs_status != 0 )) || pam_inputs_recorded=true
+fi
+start_guest direct
+
+# The installer records native metadata only. Query the ordinary guest's view
+# before any PAM result is allowed to qualify these account fixtures.
+pam_metadata_status=$pam_stage_status
+if (( pam_metadata_status == 0 )); then
+    python3 - "$work/account-stage/manifest.json" "$work/results" <<'PY'
+import json
+from pathlib import Path
+import stat
+import sys
+manifest = json.loads(Path(sys.argv[1]).read_text())
+results = Path(sys.argv[2])
+paths, expected = [], []
+for entry in manifest['files']:
+    paths.append('/' + entry['path'])
+    kind = stat.S_IFDIR if entry.get('kind') == 'directory' else stat.S_IFREG
+    expected.append(f"{entry['guest_uid']}:{entry['guest_gid']}:{kind | int(entry['mode'], 8):o}")
+(results / 'pam-metadata-paths.txt').write_text('\n'.join(paths) + '\n')
+(results / 'pam-metadata-expected.txt').write_text('\n'.join(expected) + '\n')
+PY
+    mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"
+    "$recipe/contracts/run-contract.sh" "$launcher" /usr/bin/stat -f '%u:%g:%p' \
+        "${pam_metadata_paths[@]}" >"$work/logs/pam-metadata.log" \
+        2>"$work/logs/pam-metadata-stderr.log" || pam_metadata_status=$?
+    cat "$work/logs/pam-metadata.log"
+    cat "$work/logs/pam-metadata-stderr.log"
+    cmp "$work/results/pam-metadata-expected.txt" "$work/logs/pam-metadata.log" || pam_metadata_status=1
+fi
+printf '%s\n' "$pam_metadata_status" >"$root_work/results/pam-guest-metadata.status"
 run_suite() {
-    local name=$1 project=$2 result_name=$3 status=0
+    local name=$1 project=$2 result_file=$3 status=0
     shift 3
     cmake -S "$recipe/$project" -B "$work/$name-ctest" \
         -DGUEST_RUNNER="$recipe/contracts/run-contract.sh;$launcher" "$@" \
@@ -120,23 +276,56 @@ run_suite() {
     cat "$work/logs/$name-configure.log"
     if (( status == 0 )); then
         ctest --test-dir "$work/$name-ctest" --verbose --output-on-failure --no-tests=error \
-            --output-junit "$root_work/$result_name/results/ctest.xml" \
+            --output-junit "$result_file" \
             >"$work/logs/$name-ctest.log" 2>&1 || status=$?
         cat "$work/logs/$name-ctest.log"
     fi
     printf '%s\n' "$status" >"$root_work/results/$name.status"
     return "$status"
 }
+pam_status=$pam_build_status
+(( pam_stage_status == 0 )) || pam_status=$pam_stage_status
+if (( pam_status == 0 )); then
+    run_suite pam-contracts pam-contracts "$root_work/pam-contracts/results/ctest.xml" \
+        -DPAM_GUEST_BINARY="$pam_dir/pam-contract" -DPAM_SERVICE=darling-sudo-test \
+        -DPAM_FIXTURE_USER=darling-sudo-test-auth \
+        -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
+        -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" \
+        -DPAM_FIXTURE_ACCOUNTS=ON -DPAM_UTMPX_SESSION=ON || pam_status=$?
+else
+    printf '%s\n' "$pam_status" >"$root_work/results/pam-contracts.status"
+fi
 policy_status=0
-run_suite direct-policy policy policy-contracts \
+run_suite direct-policy policy "$root_work/policy-contracts/results/ctest.xml" \
     -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" || policy_status=$?
 command_status=0
-run_suite command-contracts command-contracts command-contracts \
+run_suite command-contracts command-contracts "$root_work/command-contracts/results/ctest.xml" \
     -DSUDO_GUEST_BINARY="$sudo_guest" \
     -DCOMMAND_CONTRACT_GUEST_BINARY="$command_dir/command-contract" \
     -DCOMMAND_PROBE_GUEST_BINARY="$command_dir/command-probe" || command_status=$?
-if (( policy_status == 0 )); then
-    printf 'policy_passed=true\n' >>"$GITHUB_OUTPUT"
+# A separately generated authenticated policy is installed only after the
+# policy/command profile has stopped. These cases directly invoke unchanged
+# upstream sudo after the driver permanently drops its child caller identity.
+stop_guest direct
+auth_status=$auth_build_status
+(( pam_stage_status == 0 )) || auth_status=$pam_stage_status
+if (( auth_status == 0 )); then
+    python3 "$recipe/sudo-authentication/prepare-policy.py" \
+        --account-manifest "$work/account-stage/manifest.json" --output "$work/auth-policy" \
+        --pam-service darling-sudo-test >"$work/logs/auth-policy-stage.log" 2>&1 || auth_status=$?
+    cat "$work/logs/auth-policy-stage.log"
 fi
-# PAM remains an explicit missing gate, not a passing password-rejection case.
-(( policy_status == 0 && command_status == 0 && pam_build_status == 0 ))
+if (( auth_status == 0 )); then
+    sudo -n install -o 0 -g 0 -m 0440 "$work/auth-policy/sudoers" "$active_policy"
+    start_guest authenticated
+    run_suite sudo-authentication sudo-authentication "$root_work/pam-contracts/results/sudo-authentication.xml" \
+        -DSUDO_GUEST_BINARY="$sudo_guest" \
+        -DSUDO_AUTH_GUEST_BINARY="$auth_dir/sudo-auth-contract" \
+        -DSUDO_AUTH_PROBE_GUEST_BINARY="$auth_dir/session-probe" \
+        -DPAM_FIXTURE_USER=darling-sudo-test-auth -DPAM_FIXTURE_UID=60010 -DPAM_FIXTURE_GID=60020 \
+        -DPAM_UNKNOWN_UID=60013 -DPAM_CORRECT_PASSWORD_FILE="$pam_dir/correct-password" \
+        -DPAM_WRONG_PASSWORD_FILE="$pam_dir/wrong-password" || auth_status=$?
+else
+    printf '%s\n' "$auth_status" >"$root_work/results/sudo-authentication.status"
+fi
+(( policy_status == 0 && command_status == 0 && pam_status == 0 && auth_status == 0 && pam_metadata_status == 0 && pam_inputs_status == 0 ))

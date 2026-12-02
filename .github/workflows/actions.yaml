@@ -83,7 +83,7 @@ jobs:
           printf '%s\n' "$status" > "$SUDO_DARLING_EXPERIMENT/results/upstream-sudo.status"
           exit "$status"
 
-      - name: Run direct sudo policy and command contracts in a separate fresh prefix
+      - name: Run direct policy, real PAM, authenticated sudo and command contracts
         id: direct
         if: always() && steps.build.outputs.sudo_ready == 'true' && steps.sudo.outputs.runtime_stopped == 'true'
         run: |
@@ -121,7 +121,7 @@ jobs:
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
             printf '| Normal-path build and delivery inventory | %s |\n' "$SYSTEM_OUTCOME"
-            printf '| Direct policy and command suites | %s |\n' "$DIRECT_OUTCOME"
+            printf '| Direct policy, real PAM, authenticated sudo and command suites | %s |\n' "$DIRECT_OUTCOME"
             printf '| Unsafe active policy after positive control | %s |\n' "$ACTIVE_OUTCOME"
             printf '\nBootstrap execution is diagnostic evidence. It does not qualify normal set-ID execution or authentication. '
             printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
