@@ -51,7 +51,9 @@ The required `--sudo-build` directory must contain the isolated build's
 configuration, input and signing receipts. Their digests must agree, and its
 input manifest must be byte-identical to the recorded runtime manifest. All
 signed images, including dynamically loaded sudo plugins, become required
-closure roots and must match their installed bytes. This extends the existing
+closure roots and must match their installed bytes. The fixed isolated recipe
+requires entries for `sudo`, `visudo` and its dynamic `sudoers.so` policy plugin,
+even if an incomplete signing receipt omits one. This extends the existing
 build receipt; it does not supply a separate source or signing trust mechanism.
 
 The receipt binds the candidate SHA and the source/runtime receipt already

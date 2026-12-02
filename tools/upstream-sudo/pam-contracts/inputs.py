@@ -26,6 +26,8 @@ import delivery
 SERVICE = "darling-sudo-test"
 MODULES = tuple("/usr/lib/pam/" + name for name in
     ("pam_opendirectory.so.2", "pam_deny.so.2", "pam_uwtmp.so.2"))
+SUDO_IMAGES = ("/opt/sudo-upstream/bin/sudo", "/opt/sudo-upstream/sbin/visudo",
+    "/opt/sudo-upstream/libexec/sudo/sudoers.so")
 
 
 def json_input(path, private=False):
@@ -194,8 +196,11 @@ def signed_sudo_inputs(build, runtime_digest, roots):
         if record["sha256"] != item["sha256"]:
             raise ValueError("An installed sudo image differs from the signed build: /" + name)
         result["/" + name] = item["sha256"]
-    if not {"/opt/sudo-upstream/bin/sudo", "/opt/sudo-upstream/sbin/visudo"}.issubset(result):
-        raise ValueError("The signing receipt must include sudo and visudo")
+    # This fixed isolated recipe uses upstream's default dynamic policy plugin.
+    # Requiring it explicitly prevents a self-consistent but incomplete signing
+    # receipt from dropping a plugin that is not an LC_LOAD dependency of sudo.
+    if not set(SUDO_IMAGES).issubset(result):
+        raise ValueError("The signing receipt must include sudo, visudo and the sudoers policy plugin")
     return checksum, result
 
 

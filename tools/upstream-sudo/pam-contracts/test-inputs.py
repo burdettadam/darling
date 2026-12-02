@@ -254,6 +254,16 @@ class Inputs(unittest.TestCase):
         with self.assertRaises(ValueError):
             inputs.verify(*self.arguments, self.receipt, images=(name,))
 
+    def test_a_matching_signing_receipt_cannot_omit_the_dynamic_policy_plugin(self):
+        signed_path = self.build / "signing-manifest.json"
+        signed = json.loads(signed_path.read_text())
+        signed["images"] = [item for item in signed["images"] if not item["path"].endswith("/sudoers.so")]
+        signed_path.write_text(json.dumps(signed))
+        self.build_configuration()
+        (self.runtime / "opt/sudo-upstream/libexec/sudo/sudoers.so").write_bytes(b"unrecorded changed plugin")
+        with self.assertRaises(ValueError):
+            self.snapshot()
+
     def test_cli_emits_only_public_json_and_rejects_changed_inputs(self):
         command = [sys.executable, str(HERE / "inputs.py"), "snapshot", "--work", str(self.work),
             "--stage", str(self.stage), "--prefix", str(self.prefix), "--runtime-root", str(self.runtime),
