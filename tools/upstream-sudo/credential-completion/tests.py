@@ -4,8 +4,10 @@
 These controls validate the fixture, not Darling or the host's credential API.
 The guest build never includes the model or its preprocessor substitutions.
 """
+import errno
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -13,6 +15,58 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parent
+
+
+def write_invalid_image(path):
+    # Execute the actual production writer without sourcing the runner's
+    # installation/runtime body. There is no production test-mode switch.
+    source = (ROOT.parent / "run-privilege-contracts.sh").read_text()
+    function = re.search(r"^write_completion_invalid_image\(\) \{\n.*?^\}",
+                         source, re.MULTILINE | re.DOTALL)
+    if function is None:
+        raise ValueError("The credential fixture's invalid-image writer was not found")
+    subprocess.run(["bash", "--noprofile", "--norc", "-c",
+        function.group() + '\nwrite_completion_invalid_image "$1"\n',
+        "invalid-image-control", str(path)], check=True, env={"PATH": os.defpath},
+        stdin=subprocess.DEVNULL, capture_output=True, timeout=5)
+
+
+def require_invalid_binary(data):
+    # This fixture invariant deliberately excludes text and all executable
+    # signatures below. It is not a model of the guest's exec implementation.
+    magic = {bytes.fromhex(value) for value in (
+        "feedface", "cefaedfe", "feedfacf", "cffaedfe",
+        "cafebabe", "bebafeca", "cafebabf", "bfbafeca", "7f454c46")}
+    if len(data) < 4 or data[:4] in magic or data.startswith(b"#!"):
+        raise ValueError("Expected at least four bytes with unrecognised binary magic")
+    if any(0x20 <= value < 0x7f for value in data[:4]):
+        raise ValueError("The invalid fixture must start with four nonprintable bytes")
+
+
+class InvalidImage(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="credential-invalid-image-")
+        self.addCleanup(temporary.cleanup)
+        self.path = Path(temporary.name) / "invalid"
+        write_invalid_image(self.path)
+        self.path.chmod(0o755)
+
+    def test_actual_writer_produces_unrecognised_binary(self):
+        require_invalid_binary(self.path.read_bytes())
+
+    def test_former_text_is_not_a_binary_failure_fixture(self):
+        # At selected XNU e61ed455..., these printable leading bytes select
+        # /bin/sh. Reject the old fixture without treating that behavior as a
+        # Darwin contract or reproducing the internal source classifier here.
+        with self.assertRaisesRegex(ValueError, "nonprintable"):
+            require_invalid_binary(b"Deliberately invalid executable image.\n")
+
+    def test_actual_binary_is_rejected_by_native_exec(self):
+        # Native rejection is fixture sanity only, never guest qualification.
+        with self.assertRaises(OSError) as error:
+            subprocess.run([str(self.path)], check=False, stdin=subprocess.DEVNULL,
+                           capture_output=True, timeout=5)
+        self.assertEqual(error.exception.errno, errno.ENOEXEC)
 
 
 class Controls(unittest.TestCase):
@@ -27,7 +81,7 @@ class Controls(unittest.TestCase):
             "-o", str(cls.work / "privileged")], check=True)
         shutil.copyfile(cls.work / "privileged", cls.work / "ordinary")
         (cls.work / "ordinary").chmod(0o755)
-        (cls.work / "invalid").write_text("not an executable image\n")
+        write_invalid_image(cls.work / "invalid")
         (cls.work / "invalid").chmod(0o755)
 
     @classmethod

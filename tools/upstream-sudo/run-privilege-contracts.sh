@@ -253,6 +253,11 @@ printf '%s\n' "$review_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-sav
 # Thread visibility, fork activation and exec completion use an independent
 # public-contract fixture. Never mix the synthetic host controls into this build.
 completion_guest_dir=/opt/darling-credential-completion
+write_completion_invalid_image() {
+    # Four or more binary bytes with no recognised executable magic. Printable
+    # text enters the selected exec path's shell fallback instead of returning.
+    printf '\000\001\002\003\004\005\006\007' >"$1"
+}
 prepare_completion() {
     local entry name mode
     [[ ! -e "$DARLING_ROOT$completion_guest_dir" && ! -L "$DARLING_ROOT$completion_guest_dir" ]] || return 1
@@ -269,9 +274,10 @@ prepare_completion() {
             "$DARLING_ROOT$completion_guest_dir/$name" || return
         cmp "$work/bin/credential-completion" "$DARLING_ROOT$completion_guest_dir/$name" || return
     done
-    printf 'Deliberately invalid executable image.\n' >"$work/invalid-image" || return
+    write_completion_invalid_image "$work/invalid-image" || return
     sudo -n install -o 0 -g 0 -m 6755 "$work/invalid-image" \
         "$DARLING_ROOT$completion_guest_dir/invalid" || return
+    cmp "$work/invalid-image" "$DARLING_ROOT$completion_guest_dir/invalid" || return
     [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/ordinary") == 0:0:755 ]] || return
     [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/privileged") == 0:0:6755 ]] || return
     [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$completion_guest_dir/invalid") == 0:0:6755 ]] || return
