@@ -26,6 +26,7 @@ plan, not a limit on the number of fixes the experiment may uncover.
 | Native Darwin evidence | `darling:test/darwin-credential-contracts` | Independently observe public paired-ID calls on disposable macOS runners; saved-ID observations require review before adoption. |
 | Credential activation | Coordinated server/XNU/Libc branches | Token readers, fork-time inheritance, exec, groups, taint and the legacy thread-identity interface remain gates. Activate as one tested cohort. |
 | Guest token coherence | `darlingserver:fix/guest-token-coherence` | Project guest token IDs from authoritative credentials and reserve kernel role for explicit startup; preserve the activation fixture and stale-token authorization regressions. |
+| RPC reply descriptor ownership | `darlingserver:fix/rpc-reply-descriptor-ownership` and `darling-xnu:fix/rpc-reply-truncation-flags` | Validate received rights before output or forwarding, release rejected/unclaimed descriptors exactly once, and use matching native truncation flags. |
 | Ownership and access contracts | `darling:experiment/guest-file-metadata` | Reproduce the guest ownership, private-file access, set-ID exec and native-host boundary independently of sudo. |
 | File object lifetime | `darling:feature/guest-file-identity` | CTest for descriptors, hard links, rename, unlink/name reuse, mutation failures and mode enforcement; independent of the backend choice. |
 | Ownership input errors | `darling-xnu:fix/ownership-input-validation` | Validate descriptors, paths and supported flags through existing stat/resolver code; ownership and access authority remain separate. |
@@ -63,8 +64,8 @@ explicit so checkout cannot resolve their fork-only commits against upstream.
 
 | Selected component | Exact revision |
 |---|---|
-| darlingserver | `8c56af43dcbd83b88e25368744043c5ca3af6016` |
-| XNU | `625ede4977af783d58729b985982a60b9d32d786` |
+| darlingserver | `27efd2912b7300b735f766d66019c5d5d1beea86` |
+| XNU | `0ad86bde13f5dad1e2f206be48f75a502f030c3a` |
 | Libc | `9f761b94f48513692bb0dd7c30b948ceb7bd6843` |
 | libutil | `1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955` |
 
@@ -88,6 +89,9 @@ The cohort also includes these independently reviewable checkpoints:
 | Fortified resolver fixture | [af37aec1](https://github.com/burdettadam/darling-xnu/commit/af37aec15dbb18f6c9fdf94e466011d5b7a62328) | Allocate and bound the fixture's realpath result; retain every resolver assertion and hardening. |
 | Complete failed CTest logs | [303fae62](https://github.com/burdettadam/darling/commit/303fae62a4e74e9642b6a6bf02c58f3fea6d8498) | Print full failing suite output so early assertions are not lost in a final tail. |
 | Guest token coherence | [8c56af43](https://github.com/burdettadam/darlingserver/commit/8c56af43dcbd83b88e25368744043c5ca3af6016) | Explicit trusted kernel construction, coherent guest initialization/internal updates, unchanged failing activation fixture and reviewed preparation-test migration. |
+| Received RPC descriptor ownership | [27efd291](https://github.com/burdettadam/darlingserver/commit/27efd2912b7300b735f766d66019c5d5d1beea86) | Validate a separate received-FD inventory and complete reply mappings; close malformed, ignored and borrowed-forwarded descriptors exactly once. Preserve negative/EINTR ownership and wire layouts. |
+| Native RPC truncation flags | [0ad86bde](https://github.com/burdettadam/darling-xnu/commit/0ad86bde13f5dad1e2f206be48f75a502f030c3a) | Define the generated client's result-flag constants through the existing Linux conversion header; ordinary receive flags and S2C/push behavior are unchanged. |
+| Complete successful CTest logs | [264e550d](https://github.com/burdettadam/darling/commit/264e550d1a6235ae575332667e84c0021a1474f0) | Print all host and sudo-recipe CTest rows on success as well as failure, preserving commands, statuses and other log tails. |
 
 The recursive gitlink receipt in each run records the exact composed server,
 XNU and remaining component commits. No dependency is selected by a moving
@@ -155,16 +159,36 @@ host CTests pass.
 
 ## Current evidence and newly identified dependencies
 
-The current candidate selects the separate guest token-coherence component at
-`8c56af43`. Its [review and focused evidence](https://github.com/burdettadam/darlingserver/blob/8c56af43dcbd83b88e25368744043c5ca3af6016/tests/credential-token-coherence.md)
+The current candidate pairs the separate RPC descriptor-ownership server
+component `27efd291` with its XNU flag provider `0ad86bde`. The
+[server evidence](https://github.com/burdettadam/darlingserver/blob/27efd2912b7300b735f766d66019c5d5d1beea86/tests/rpc-reply-descriptor-ownership.md)
+retains 38 failures from the original generator against the same appended
+fixture. The repair passes all 148 reached checks with ASan/UBSan, including
+real socket and forwarding ownership cases, and the registered CTest has a
+20-second timeout. Its public/internal protocol headers remain byte-identical.
+The [matching native provider](https://github.com/burdettadam/darling-xnu/blob/0ad86bde13f5dad1e2f206be48f75a502f030c3a/darling/tests/rpc-reply-ownership.md)
+and generated client compile against the source SDK. These are component and
+compile results; the newly selected pair requires its own complete runtime run.
+The successful-CTest logging component now exposes individual test rows.
+Private fork activation, atomic CLOEXEC receipt, S2C validation and push
+acknowledgement/lifetime behavior remain separate work. No guest contract,
+native identity change, ownership shortcut or saved-ID observation is adopted.
+
+The completed token candidate selected the separate guest token-coherence
+component at `8c56af43`. Its [review and focused evidence](https://github.com/burdettadam/darlingserver/blob/8c56af43dcbd83b88e25368744043c5ca3af6016/tests/credential-token-coherence.md)
 preserve the original four-assertion activation fixture byte-for-byte, record
 its three baseline failures and current host pass, and retain deliberate stale
 token/read-side-mutation controls. The actual construction functions pass 33
 checks, including the distinction between kernel attachment and zero-NSID guest
 creation, through CMake/CTest 3.13 with sanitizers and fortification. These host
-results require a new full matching integration run; guest behavior and sudo
-replacement are not yet qualified for this selected revision. XNU, Libc, libutil,
-all guest contracts and the public-runner workflow remain unchanged.
+results now have a [completed matching integration run](TOKEN-COHERENCE-2026-12-01.md)
+at main `30a92d90`: all 127 host CTests, eight unchanged-sudo recipe tests and
+four ordinary guest IPC cases pass. The 98-check file suite still has two
+failures; group lanes retain 0/2/1/2 failures and privilege lanes retain
+6/7/9/14 failures. Direct sudo still rejects guest-visible ownership. Both fresh
+prefixes shut down cleanly. Guest behavior and sudo replacement remain
+unqualified. XNU, Libc, libutil, all guest contracts and the public-runner
+workflow are unchanged from the preceding cohort.
 
 The [credential cohort report](CREDENTIAL-COHORT-2026-12-01.md) records the
 latest completed run before token coherence, `95b284c7`, and preserves the
