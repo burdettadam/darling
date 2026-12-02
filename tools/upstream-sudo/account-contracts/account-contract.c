@@ -137,14 +137,27 @@ static void groups(const char *const names[4], gid_t gid)
     account_check(count < ENUMERATION_LIMIT && seen == 1, "bounded group enumeration finds the fixture once");
     for (unsigned index = 0; index < 3; ++index) {
 #ifdef __APPLE__
-        int discovered[64];
+        int discovered[64] = {0};
 #else
-        gid_t discovered[64];
+        gid_t discovered[64] = {0};
 #endif
         int size = 64;
         status = getgrouplist(names[index], gid, discovered, &size);
         account_check(status == 0 && size == 1 && (gid_t)discovered[0] == gid,
-            "directory group discovery returns the one staged group without duplicates");
+            "the staged membership does not duplicate the supplied base group");
+
+        /* A supplied base group is included even without directory results.
+         * Use a distinct fixed-width value to make membership discovery observable.
+         * This query does not install either group in the process credentials.
+         */
+        gid_t other_base = gid == (gid_t)1 ? (gid_t)2 : (gid_t)1;
+        memset(discovered, 0, sizeof(discovered));
+        size = 64;
+        status = getgrouplist(names[index], other_base, discovered, &size);
+        bool membership = status == 0 && size == 2 &&
+            (((gid_t)discovered[0] == other_base && (gid_t)discovered[1] == gid) ||
+             ((gid_t)discovered[1] == other_base && (gid_t)discovered[0] == gid));
+        account_check(membership, "directory discovery adds the staged membership beyond a distinct supplied base group");
     }
 }
 

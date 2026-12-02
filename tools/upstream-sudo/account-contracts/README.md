@@ -17,7 +17,7 @@ process group list are different observations.
 | CTest case | Actual interfaces and assertions |
 | --- | --- |
 | `guest-accounts.lookup` | Reentrant passwd lookups by name and UID plus bounded enumeration agree on the three staged users' public names, IDs, homes and shells. The reserved absent name and UID return no record. |
-| `guest-accounts.groups` | Reentrant group lookups and bounded enumeration agree on the staged group and its three explicit members. `getgrouplist` independently discovers the expected single group for each fixture user. |
+| `guest-accounts.groups` | Reentrant group lookups and bounded enumeration agree on the staged group and its three explicit members. `getgrouplist` de-duplicates the same supplied base group, then independently discovers fixture membership in addition to a distinct supplied base group. |
 | `guest-accounts.opendirectory` | Real local and search nodes resolve the same users, numeric UID queries and group membership, with public attributes consistent with Libinfo. The reserved absent user has no directory record. |
 | `guest-accounts.pam-same-user` | Resolve the actual current UID, round-trip its name, then run `pam_start`, `pam_set_item(PAM_RUSER)`, `pam_acct_mgmt` and `pam_end` for that exact established caller. Require `PAM_SUCCESS`. |
 | `guest-accounts.pam-denied-shell` | First complete a successful account-only transaction for the valid fixture user; then require `PAM_PERM_DENIED` for its `/usr/bin/false` sibling. |
@@ -34,6 +34,12 @@ claim lockout, expiry, password acceptance, credential installation, session
 accounting, privileged execution, or the complete `login -f` application path.
 It does not claim cache freshness after a database change during a running
 prefix; provisioning precedes the tested startup.
+
+`getgrouplist` includes its supplied base GID even when membership discovery
+returns no groups. That inclusion alone is not directory evidence. The second
+query supplies GID 1 (or 2 if the fixture GID were 1), which cannot equal the
+fixture GID or overflow, and requires both IDs exactly once in either order.
+It does not install the supplied base group or change process credentials.
 
 ## Build and integration
 

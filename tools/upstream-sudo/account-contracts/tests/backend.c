@@ -108,7 +108,12 @@ int getgrouplist(const char *name, gid_t gid, gid_t *values, int *size)
 {
     (void)name;
     if (*size<1) return -1;
+    int capacity = *size;
     *size=1; values[0]=gid;
+    if (gid != fixture_group.gr_gid && !selected("directory-base-only")) {
+        if (capacity < 2) return -1;
+        *size=2; values[1]=fixture_group.gr_gid;
+    }
     if (selected("directory-group-drift")) values[0]++;
     return selected("directory-group-error") ? -1 : 0;
 }

@@ -73,7 +73,8 @@ class Driver(unittest.TestCase):
                 self.invoke('lookup', control)
 
     def test_group_identity_and_directory_discovery_errors_fail(self):
-        for control in ('wrong-group-fields', 'directory-group-drift', 'directory-group-error'):
+        for control in ('wrong-group-fields', 'directory-group-drift', 'directory-group-error',
+                        'directory-base-only'):
             with self.subTest(control=control):
                 self.invoke('groups', control)
 
