@@ -54,7 +54,7 @@ Install these two signed images through the selected guest ownership mechanism:
 
 - `/opt/darling-sudo-auth/sudo-auth-contract`: the genuine root-owned set-ID
   fixture entry, entered by an ordinary guest user. The integration fixture
-  uses mode `6755`; its actual guest metadata must be independently checked.
+  uses mode `4755`; its actual guest metadata must be independently checked.
 - `/opt/darling-sudo-auth/session-probe`: an ordinary root-owned mode-`0755`
   command. It never changes identities or launches another program.
 
