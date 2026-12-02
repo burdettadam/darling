@@ -8,15 +8,20 @@ approval or a claim that replacement works. The follow-up supersedes the earlier
 suggestion to start with fuse-overlayfs: continue the next storage experiment on
 the existing path whose recorded selection was `overlayfs`.
 
-The latest executed baseline is
+The recovered pre-continuation baseline is
 [`9aa282ff908d92fd0134ac85f9d697834c6ee7fe`](https://github.com/burdettadam/darling/commit/9aa282ff908d92fd0134ac85f9d697834c6ee7fe),
 with **7 passed, 11 failed and 6 not-run gates** in
 [run 46903583888](https://github.com/burdettadam/darling/actions/runs/46903583888).
 All eight ordinary-account cases passed 185 checks, including real account-only
 PAM and the new reentrant cases. The partial fork producer built but stopped at
 its required effective-root entry; the argument-limit exec body was not reached.
-Later source reviews and report revisions supply no new guest execution.
-See [EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md).
+Those results are preserved in
+[EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md).
+The combined continuation has since executed changed component pins and a real
+milestone 1 lifecycle producer. Consult
+[CONTINUATION-2026-12-02.md](CONTINUATION-2026-12-02.md) for the current candidate,
+execution results and remaining work; this design does not substitute for that
+source-bound evidence.
 
 ## Scope and evidence
 

@@ -7,15 +7,20 @@ reviews, or update branches backing existing upstream pull requests as part of
 this work. Upstream submission waits for an end-to-end replacement and the
 owner's review of the complete scope and the proposed split.
 
-The [milestones 2–6 continuation](MILESTONES-2-6.md) develops independently on
-`test/sudo-milestones-2-6` while ownership/process-lifecycle milestone 1 is handled
-separately. This continuation adds direct qualification and delivery work without
-changing the selected implementation components or the shared integration head.
+The [recovered continuation](CONTINUATION-2026-12-02.md) includes milestone 1
+ownership and lifecycle implementation together with milestones 2–6, following
+the user's explicit 2 December instruction. The other conversation supplied
+maintainer questions and proposed answers; it was not a separate implementation
+owner. The current combined candidates run on `test/sudo-milestones-2-6` and
+select changed components through exact published gitlinks.
 
 Develop the component branches in parallel and qualify their exact revisions
-together on `burdettadam/darling:integration/sudo-replacement`. A passing component
-test does not qualify the replacement. The initial eight-way split was a review
-plan, not a limit on the number of fixes the experiment may uncover.
+together on that test branch. Preserve the existing
+`integration/sudo-replacement` head and the branch backing upstream PR #2831.
+A passing component test does not qualify the replacement. The initial
+eight-way split was a review plan, not a limit on the number of fixes the
+experiment may uncover. Current execution and remaining work are tracked in the
+recovered continuation; the checkpoints below preserve the earlier history.
 
 ## Parallel tracks
 

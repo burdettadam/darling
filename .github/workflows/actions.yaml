@@ -38,6 +38,16 @@ jobs:
           set -euo pipefail
           timeout -s KILL 60 python3 -B tools/upstream-sudo/lifecycle/tests.py </dev/null
 
+      - name: Validate native package isolation before the source build
+        id: package_isolation_controls
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 python3 -B tools/upstream-sudo/package-isolation/tests.py </dev/null
+          # Fixed read-only dpkg query in a separate root and PID namespace.
+          # No package install, maintainer script, guest or lifecycle gate runs.
+          timeout -s KILL 180 python3 -B tools/upstream-sudo/package-isolation/run.py \
+            --work "$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+
       - name: Prepare the disposable source-build runner
         run: |
           set -euo pipefail
@@ -142,6 +152,7 @@ jobs:
         env:
           BOUNDARY_CONTROLS_OUTCOME: ${{ steps.boundary_controls.outcome }}
           LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.lifecycle_controls.outcome }}
+          PACKAGE_ISOLATION_OUTCOME: ${{ steps.package_isolation_controls.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
           SUDO_OUTCOME: ${{ steps.sudo.outcome }}
@@ -159,6 +170,7 @@ jobs:
             printf '| Gate | Workflow step outcome |\n|---|---|\n'
             printf '| Native fork controller controls before source preparation | %s |\n' "$BOUNDARY_CONTROLS_OUTCOME"
             printf '| Lifecycle result controls before source preparation | %s |\n' "$LIFECYCLE_CONTROLS_OUTCOME"
+            printf '| Native package isolation capability; no package transaction | %s |\n' "$PACKAGE_ISOLATION_OUTCOME"
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
@@ -171,6 +183,14 @@ jobs:
             printf 'Replacement remains NOT QUALIFIED until every gate in tools/upstream-sudo/SERIES.md is met. '
             printf 'Nonzero guest results, incomplete execution, shutdown failures and host CTest failures remain failures.\n'
           } >> "$GITHUB_STEP_SUMMARY"
+          isolation_work="$RUNNER_TEMP/package-isolation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for name in report.json native.log tool-inventory.json build.log loader.log; do
+            if [[ -f "$isolation_work/$name" ]]; then
+              printf '::group::package-isolation/%s\n' "$name"
+              cat "$isolation_work/$name"
+              printf '::endgroup::\n'
+            fi
+          done
           work=${SUDO_DARLING_EXPERIMENT:-}
           if [[ -z "$work" ]]; then
             exit 0

@@ -1,6 +1,6 @@
 # Integration handoff for milestones 2–6
 
-The latest candidate with recorded guest execution is
+The recovered pre-continuation candidate with recorded guest execution is
 [`9aa282ff908d92fd0134ac85f9d697834c6ee7fe`](https://github.com/burdettadam/darling/commit/9aa282ff908d92fd0134ac85f9d697834c6ee7fe),
 tree `dec67acc87216fa50af68a4ae863118beb79a0ce`.
 Its [eighth validation run](https://github.com/burdettadam/darling/actions/runs/46903583888)
@@ -15,9 +15,11 @@ The user's 2 December instruction includes milestone 1 implementation in this
 combined continuation. The saved-ID decision and native package lifecycle gaps
 below remain independent milestone 2 and 5 contracts; prefix lifecycle results
 cannot supply either gate. See [CONTINUATION-2026-12-02.md](CONTINUATION-2026-12-02.md)
-for the new implementation and local evidence after the frozen eighth candidate.
-No upstream
-submission or maintainer message is authorized by this handoff.
+for current implementation, composed executions and outstanding work after the
+frozen eighth candidate. The ninth candidate already supplies genuine Root
+lifecycle observations and expanded ordinary-account results; its remaining
+failures are recorded in [NINTH-CANDIDATE-RESULTS.md](NINTH-CANDIDATE-RESULTS.md).
+No upstream submission or maintainer message is authorized by this handoff.
 
 ## Architecture-aligned continuation interface
 
@@ -26,8 +28,9 @@ path, shared filesystem entry points, server `Process` credential authority and
 Libinfo → OpenDirectory → PAM layering. First target Root startup with an
 ordinary guest caller; Rootless and NonRoot require separate evidence.
 
-The architecture-aligned continuation uses these interfaces, with their latest
-evidence in the eighth-candidate report. The interfaces remain independent
+The architecture-aligned continuation uses these interfaces, with their original
+evidence in the eighth-candidate report and subsequent executions tracked in the
+combined continuation. The interfaces remain independent
 within the combined implementation track:
 
 | Work | Interface | Qualification boundary |
@@ -67,11 +70,12 @@ All result paths here are relative to `$SUDO_DARLING_EXPERIMENT`.
 | Required cases | `guest-lifecycle.fresh`, `guest-lifecycle.existing`, `guest-lifecycle.shutdown`, `guest-lifecycle.no-survivors` |
 | Owning phase | `primitives` |
 
-The frozen eighth candidate declares this interface but did not implement its
-runtime producer. The combined continuation must supply genuine lifecycle observations
-before the primitives command returns and [run-phase.py](run-phase.py) seals
-its outputs. A successful shutdown log or `runtime_stopped=true` workflow output
-does not fill this independent lifecycle gate.
+The frozen eighth candidate declared this interface without a runtime producer.
+The combined continuation now supplies genuine lifecycle observations before
+the primitives command returns and [run-phase.py](run-phase.py) seals its
+outputs; all four cases passed in the ninth candidate's Root-mode execution.
+Each new composition must repeat them. A successful shutdown log or
+`runtime_stopped=true` workflow output alone does not fill this independent gate.
 
 Every result must identify the same full source candidate, workflow run/attempt
 and verified runtime receipt. A completed phase cannot acquire additional

@@ -7,13 +7,15 @@ questions and answers; it was not a separate owner of the remaining milestone 1
 code. Milestones 1–6 now continue together with separately reviewable component
 changes and independent acceptance gates.
 
-**Replacement remains NOT QUALIFIED.** The first recovered continuation
-candidate completed its full source build and guest execution: 7 gates passed,
-12 failed and 5 were not run. Its new Root lifecycle gate and expanded ordinary
-account cases passed. The follow-up composition below repairs its one failing
-host control, adds the reviewed cold account initialization fixes, and extends
-the ownership and historical-package evidence. That composition still requires
-its own complete execution.
+**Replacement remains NOT QUALIFIED.** Both recovered continuation candidates
+completed full source compilation, installation and guest execution. The latest
+executed composition, the tenth candidate, passed 7 gates, failed 12 and did not
+run 5. Root prefix lifecycle and all eight ordinary-account cases passed again.
+Its host suite passed 133/134 cases; the sole failure was a newly exposed
+unchecked allocation result in the Libinfo native fixture's selected production
+source. The next composition below addresses that failure and adds the reviewed
+owner-denial, exec cancellation, monitor cleanup and native isolation work. It
+requires its own complete execution.
 
 ## Recovered evidence and source boundary
 
@@ -28,6 +30,8 @@ its own complete execution.
 | Unchanged upstream sudo source | `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` |
 | First recovered continuation candidate | `a1734f509880b0b3599b2d3a79573ba413b0631a`, tree `849d35fa826a9b0ed732a90cebee21b9ac713cc4` |
 | First continuation execution | [46926279803, attempt 1](https://github.com/burdettadam/darling/actions/runs/46926279803), job `143621909542`; 7 passed, 12 failed, 5 not-run gates |
+| Second recovered continuation candidate | `d2026b7bb05179dd534dc268473f7a85484d434a`, tree `6cc9288602be47a8521def50c1209c7ff1c5b25a` |
+| Second continuation execution | [46932242846, attempt 1](https://github.com/burdettadam/darling/actions/runs/46932242846), job `143643831329`; 7 passed, 12 failed, 5 not-run gates |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -45,6 +49,17 @@ test problem with the runner's newer libc headers and repaired without changing
 production behavior or expected errors. Privileged entry and trusted-lower
 ownership still failed; direct sudo, actual credential transitions and package
 delivery remain unqualified.
+
+The [tenth-candidate report](TENTH-CANDIDATE-RESULTS.md) records the second
+continuation execution. The repaired filesystem capability control passed,
+and all original 128 host cases passed. The new cold-initialization native
+fixture failed compilation because Ubuntu GCC 15.2.0 treats its unchecked
+production `asprintf` return as an error; none of that fixture's sanitizer
+cases executed. Both unchanged-sudo recipes passed 31/31, all four Root
+lifecycle cases passed and ordinary accounts again passed 189 checks. The
+actual ownership mount was kernel `overlay`; the new hard-link experiment
+stopped at trusted-lower owner preconditions before writable open or rename.
+Its failure does not establish a copy-up or hard-link mutation result.
 
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
@@ -67,9 +82,9 @@ against the reviewed local source before pinning:
 
 | Component | Fork branch | Published revision |
 |---|---|---|
-| darlingserver | `burdettadam/darlingserver:work/sudo-runtime-foundations` | `fdcbd48853a260be5430dffa69ef49f07d647c17` |
-| XNU | `burdettadam/darling-xnu:work/sudo-process-observer` | `8812a76705edf71298b5679425a93811e4e9dc58` |
-| Libinfo | `burdettadam/darling-Libinfo:fix/cold-account-initialization` | `275ece46d597351456ab4bf400b20ef5d3737518` |
+| darlingserver | `burdettadam/darlingserver:work/sudo-runtime-foundations` | `9d3d3f866eef9b84ac7983d59a15b4f8c25f1ce1` |
+| XNU | `burdettadam/darling-xnu:work/sudo-owner-denial` | `c22807a0d9caf8eec275560cb77bb77f6a4f61f7` |
+| Libinfo | `burdettadam/darling-Libinfo:fix/cold-account-initialization` | `52801f36331f16328d8c532684b207933196ff8a` |
 
 The server history separates the pinned-filesystem foundation from the process
 observer. Libinfo uses an explicit public fork URL in `.gitmodules`.
@@ -151,6 +166,36 @@ This is a current-state observer. It does **not** prove that fork capture occurs
 at the actual boundary or supply an attempt-bound managed-exec preparation,
 commit or cancellation witness. It changes no saved-ID transition rule.
 
+### Managed-exec cancellation and native monitor cleanup
+
+The next server revision replaces the shared pending-exec counter with unique,
+monotonically allocated attempt identities. A failed checkout cancels only its
+own identity. Successful replacement retires the old image's entire cohort
+before the first unlocked cleanup interval, so a delayed callback from that
+image cannot consume a new image's checkout. Dead-process, allocation and
+identity-exhaustion errors preserve the caller's output and existing attempts.
+Monitor construction or registration failure rolls back only its new attempt.
+
+The separate monitor repair reserves active or deferred ownership capacity
+before changing the native epoll registration. Both registry and monitor locks
+use RAII, and publication after a successful kernel operation is nonthrowing.
+Allocation and native operation failures preserve the previous registration.
+Removed callbacks retain the existing deferred and in-flight lifetime rules.
+
+The actual-source exec fixture passes 27 checks; its before state failed 16
+assertions in the 24 shared checks. The monitor fixture uses real epoll,
+eventfd and pipe descriptors: the original methods failed six assertions in
+29 checks, while the repaired methods pass 33 checks including safe retries.
+Both repaired fixtures also pass ASan/UBSan. Their required host names are
+`darlingserver_exec_attempts` and `darlingserver_monitor_registration`.
+
+This is cancellation/accounting and registration repair. The existing main
+check-in message still carries no winning exec-attempt identity, and EOF on
+the close-on-exec checkout pipes does not identify which concurrent attempt won.
+Attempt-bound candidate credentials, loader handoff and independent guest
+transaction observations remain outstanding. These controls do not qualify
+managed-exec credentials or establish an undocumented saved-ID formula.
+
 ### Internal pinned-object foundation
 
 The internal darlingserver filesystem helper owns close-on-exec object
@@ -173,6 +218,30 @@ snapshot and keep query, mutation and access decisions on the same object.
 The original ownership/copy-up assertions remain required. The follow-up adds
 the independent lower hard-link experiment described below.
 
+### Necessary rejection of forbidden owner changes
+
+The XNU follow-up applies the public
+[chown ownership restriction](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/chown.2.html)
+through the existing shared path and descriptor adapters. After their existing
+target validation, a fallible Process credential read supplies the current
+effective guest UID. An ordinary caller requesting an owner other than that
+UID receives `EPERM`. The unchanged-owner sentinel bypasses this additional
+check; native and unexpected credential errors remain explicit errors.
+
+The 71-check native fixture exercises actual path/descriptor adapters and
+resolution with invalid targets, unsigned UIDs, the unchanged sentinel and
+credential failures. The baseline failed 22 assertions; the repair passes all
+71 normally and under ASan/UBSan. The original guest give-away assertions are
+unchanged and must execute again on the combined candidate.
+
+This is a necessary rejection check, not a complete ownership mutation
+implementation. A zero helper result does not establish object-owner authority,
+group-change authorization or permission to modify native ownership. Existing
+same-UID, group-only and root stub-success paths still need the complete shared
+query/mutation/access authority. No native `chown` activation or stat-only
+ownership projection is introduced, and separate extended-chmod paths remain
+outside this repair.
+
 ### Libinfo reentrant result storage and guest assertions
 
 The Libinfo component preserves `size_t` capacity through reentrant passwd and
@@ -190,7 +259,7 @@ ordinary-account guest cases passed on the ninth candidate.
 
 ### Cold account initialization follow-up
 
-The next Libinfo revision removes unsynchronized search-provider pointer caches
+The Libinfo continuation removes unsynchronized search-provider pointer caches
 and sends built-in module access through the providers' existing once factories.
 The cache factory initializes each category mutex once, rolls back only locks
 that were successfully initialized, and publishes its private storage only
@@ -204,6 +273,17 @@ The harness substitutes a native once wrapper for the guest dispatch wrapper;
 this is not a claim that guest cold initialization has run. The required host
 case is `libinfo_cold_initialization`; missing sanitizer support remains a
 failure, with no global host ASLR change.
+
+The tenth candidate exposed the existing dynamic-plugin fallback's unchecked
+`asprintf` return under the newer native headers/compiler. The next revision
+returns on a negative allocation result before inspecting or using its output,
+preserves that failure's errno and releases the existing module lock. It retains
+the defensive null-output check and normal successful-path cleanup. Two added
+actual-source controls cover null and unspecified failure outputs and verify
+lock release and retry. The strict warning remains enabled. The expanded ten
+cases pass locally normally, under ThreadSanitizer and under ASan/UBSan;
+the old warning was reproduced and the repair compiled with the actual Ubuntu
+2.43 headers. This local evidence does not replace a fresh composed CI result.
 
 ### Mounted ownership and hard-link copy-up experiment
 
@@ -225,7 +305,15 @@ held prefix descriptor's mount ID matched to the pinned server's mountinfo.
 Those observations are separate from the configured mode and bound to the
 candidate, run, runtime receipt, observer and exact commands. An absent index
 option remains unknown. No backend switch, ownership projection or mount-option
-change is introduced. Guest execution of the new experiment remains pending.
+change is introduced.
+
+The tenth candidate executed the new experiment. Preparation observed exactly
+two lower hard links and a shared live identity, but failed the directory and
+both files' trusted-owner checks. No write or rename occurred. Verification
+after restart therefore found the expected renamed alias absent. Both native
+mount observations report kernel `overlay`, `rw,relatime` and `nouserxattr`;
+neither reports an index option. Copy-up behavior and the effective index setting
+remain unqualified.
 
 ### Authentic historical package baseline
 
@@ -244,19 +332,53 @@ unverified. Installation, dependency resolution, runtime, migration and rollback
 qualification all remain false. A genuine native package transaction producer
 is still required.
 
+### Native package isolation prerequisite
+
+The new [bounded isolation control](package-isolation/README.md) prepares a
+fresh private root using the existing package-root guard. It copies only the
+installed native `dpkg-query` and its inspected loader/library closure, then
+runs a fixed read-only query against an empty private package database.
+
+The native supervisor creates private mount and PID namespaces, switches to
+the private root, detaches the former root, closes inherited filesystem
+descriptors and mounts private procfs. It observes distinct root, `/usr`,
+`/etc`, package database and process/mount namespace identities. A detached
+worker must be alive before forced PID-1 termination; retained pidfds and
+reaping establish the bounded teardown result. Missing capabilities, timeouts,
+malformed reports or incomplete cleanup cannot become a passing result.
+
+The ordinary controller records the exact source, fixed commands, copied tool
+hashes and before/after outer package-database and mount observations. It
+verifies that private markers never appear in the outer paths. An existing
+source-installed runtime receipt is checked when present; the planned early
+workflow invocation records its absence explicitly. That absence is not proof
+of runtime restoration.
+
+This control proves only its observed filesystem/process separation. It is
+not a general security sandbox and executes no package installation,
+maintainer script or Darling guest. Install, upgrade, removal, runtime,
+rollback and original-runtime-restoration qualification flags remain false.
+The new recipe case tests the producer and failure controls; the actual
+privileged namespace execution runs separately before source preparation on
+the same approved public runner. No package acceptance prerequisite is waived.
+
 ## Local validation and limits
 
 | Check | Recorded local result | What it establishes |
 |---|---:|---|
 | Server current-Process observer | 39 checks passed | Actual snapshot/RPC code exercised with native lifetime, task-lock and registry controls; no guest qualification. |
+| Managed-exec attempt cancellation | 27 checks passed | Actual attempt and callback bodies preserve newer checkouts after delayed failure; no winning-attempt protocol or guest credential qualification. |
+| Native monitor registration | 33 checks passed | Real epoll/allocation failure, lock release, retry and deferred/in-flight descriptor lifetime; no full server event-loop execution. |
 | XNU process-info/sysctl adapters | 24 checks passed | Selected production adapters consume coherent target credentials and preserve relevant errors in a native fixture. |
+| XNU owner-change rejection | 71 checks passed | Actual adapters reject forbidden ordinary owner changes after target validation; full ownership mutation remains incomplete. |
 | Libinfo caller-storage controls | 4,196 checks passed | Actual copy routines, alignment, real bounded capacities, guards and numerical limits; original component recorded 56 failed alignment assertions. |
 | Pinned filesystem objects | 46 assertions passed | Real native descriptor, alias, escape, mount, permission and lifetime behavior as an ordinary user. |
 | Missing filesystem declarations | 5 controls passed | Actual source compiles with selected syscall/UAPI declarations absent and returns required errors without replacing outputs. |
-| Cold account initialization | 8 controls passed | Actual production initialization/public lookup fixture under ThreadSanitizer and ASan/UBSan; guest once implementation still requires composed execution. |
+| Cold account initialization and allocation failure | 10 controls passed | Actual production initialization/public lookup fixture and fallible dynamic fallback under ThreadSanitizer and ASan/UBSan; fresh composed CI is required. |
 | Lifecycle producer/receipt controls | 26 tests passed | Ordered events, independent observations, preserved failures, mount-record parsing and exact provenance checks. |
 | Ownership producer/receipt controls | 51 tests passed | Required single-file and hard-link backing, mounted observation and preserved-precondition controls. |
 | Historical package baseline | 23 tests passed; official archive inspected | Actual archive/control identity and bounded failure paths; no package installation or lifecycle pass. |
+| Native package isolation producer | 26 controls passed | Actual ordinary pidfd/helper checks and explicit parser/failure controls; actual privileged namespace execution remains separate. |
 | Acceptance collector controls | 71 tests passed | Required evidence and seal validation, including rejection of fabricated lifecycle, hard-link or mount success. |
 
 Relevant component controls also passed ASan/UBSan where recorded in their
@@ -267,16 +389,18 @@ behavioral baseline. Do not treat its introduction as a reproduced guest fix.
 
 These counts describe different fixtures and are not a replacement acceptance
 total. None changes the eighth candidate's 7/11/6 or ninth candidate's 7/12/5
-ledger. A fresh full build must compile the real matched sources, run all 134
-required host cases and 31 unchanged-sudo recipe cases in each layout, then
+ledger, or the tenth candidate's 7/12/5 ledger. A fresh full build must compile
+the real matched sources, run all 136
+required host cases and 32 unchanged-sudo recipe cases in each layout, then
 execute all guest phases with new matching receipts.
 
 ## Outstanding work in order
 
 1. Run the follow-up component gitlinks through the existing public fork
-   workflow using `ci-approval`. Confirm the reproduced host-control repair,
-   cold initialization controls, continued lifecycle/account results and new
-   actual mount observations before claiming those gates for that composition.
+   workflow using `ci-approval`. Confirm the Libinfo allocation repair and
+   sanitizer execution, both new server controls, unchanged guest owner-denial
+   assertions, continued lifecycle/account results and the separate native
+   isolation capability control before claiming results for that composition.
 2. Integrate the complete shared filesystem operation authority. Establish
    trusted lower-image ownership through the general interface, preserve the
    existing owner precondition, and exercise ordinary write/copy-up with changed

@@ -1,6 +1,10 @@
 # Milestones 2–6: independent qualification work
 
-**Replacement remains NOT QUALIFIED.** The latest completed candidate is
+**Replacement remains NOT QUALIFIED.** Current combined milestone 1–6 execution
+and remaining work are tracked in
+[CONTINUATION-2026-12-02.md](CONTINUATION-2026-12-02.md).
+
+The recovered pre-continuation candidate is
 `9aa282ff908d92fd0134ac85f9d697834c6ee7fe`, with **7 passed, 11 failed and
 6 not-run gates** in [run 46903583888](https://github.com/burdettadam/darling/actions/runs/46903583888).
 All 128 baseline host tests, both 29-test sudo recipes and all 28 early native
@@ -54,7 +58,7 @@ immutable original receipt and does not inherit prior guest qualification.
 It supplies no `guest-packages.*` cases and cannot fill the native package
 lifecycle gate. See [PACKAGE-ARTIFACTS.md](PACKAGE-ARTIFACTS.md).
 
-The eighth candidate records the actual build and runtime evidence for these
+The eighth candidate records the pre-continuation build and runtime evidence for these
 additions. The separate Libinfo and current-Process observer reviews identify
 general component follow-ups without claiming runtime defects or completed
 fixes in that recorded candidate. The user's subsequent 2 December instruction
@@ -118,6 +122,14 @@ the new partial fork producer built and recorded failed privileged entry.
 Its report also preserves the preceding early-control failure and correction.
 See [EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md).
 
+The ninth candidate, `a1734f509880b0b3599b2d3a79573ba413b0631a`, records
+7 passed, 12 failed and 5 not-run gates. Full compilation and installation
+succeeded; 132/133 host tests and both 30-case sudo recipes passed. The new Root
+lifecycle gate passed all four cases, and the expanded ordinary-account suite
+passed all eight cases and 189 checks. The one failing host control and the
+remaining ownership/privilege prerequisites are recorded separately in
+[NINTH-CANDIDATE-RESULTS.md](NINTH-CANDIDATE-RESULTS.md).
+
 Milestone 1 ownership and prefix-lifecycle work now belongs to this combined
 continuation, as explicitly requested by the user on 2 December. Its
 qualification remains independently required. The original milestones 2–6
@@ -130,6 +142,10 @@ exact gitlinks into a fresh fork candidate; the existing integration branch
 and the branch behind upstream PR #2831 remain excluded from these updates.
 
 ## Components and acceptance boundaries
+
+The following table preserves the recovered eighth candidate's acceptance
+boundary. Later implementation and actual execution are recorded in the linked
+continuation and candidate reports, without rewriting this historical evidence.
 
 | Milestone | Implemented preparation and test machinery | Actual acceptance boundary |
 |---|---|---|

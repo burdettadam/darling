@@ -162,6 +162,8 @@ COMPONENT_HOST_CASES = (
     "darlingserver_filesystem_object",
     "darlingserver_filesystem_capabilities",
     "darlingserver_process_info",
+    "darlingserver_exec_attempts",
+    "darlingserver_monitor_registration",
     "xnu_process_info_credentials",
     "libinfo_reentrant_storage",
     "libinfo_cold_initialization",
@@ -186,6 +188,7 @@ upstream_sudo_production_pam
 upstream_sudo_package_producer
 upstream_sudo_package_artifacts
 upstream_sudo_package_baseline
+upstream_sudo_package_isolation
 upstream_sudo_account_contracts
 upstream_sudo_saved_id_review
 upstream_sudo_authenticated_policy
