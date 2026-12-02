@@ -323,6 +323,17 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(self.phase(run_id='46800000000:2')['status'], 'failed')
         self.assertEqual(self.phase(source='d' * 40)['status'], 'failed')
 
+    def test_system_seal_rejects_coordinated_signing_and_configuration_rewrite(self):
+        self.make_receipt()
+        names = ('build-configuration.json', 'input-manifest.json', 'config.h', 'signing-manifest.json')
+        outputs = {'sudo-system-build/' + name: 'original ' + name + '\n' for name in names}
+        outputs.update({'logs/delivery-inventory.json': '{}\n', 'logs/delivery-files.json': '{}\n'})
+        self.assertEqual(self.run_phase(phase='system', outputs=outputs).returncode, 0)
+        self.assertEqual(self.phase('system')['status'], 'passed')
+        for name in ('build-configuration.json', 'signing-manifest.json'):
+            (self.work / 'sudo-system-build' / name).write_text('coordinated replacement\n')
+        self.assertEqual(self.phase('system')['status'], 'failed')
+
     def test_changed_or_late_outputs_invalidate_phase(self):
         self.make_receipt()
         self.assertEqual(self.run_phase(outputs=self.direct_outputs()).returncode, 0)
