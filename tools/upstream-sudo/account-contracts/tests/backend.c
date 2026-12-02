@@ -145,6 +145,26 @@ int pam_get_item(const pam_handle_t *handle, int item, const void **value)
     return PAM_SUCCESS;
 }
 
+static void ignored_conversation(pam_handle_t *handle, const char *phase)
+{
+    const char *faults[] = {"zero-count", "large-count", "null-messages", "null-message",
+        "null-responses", "unsupported-style"};
+    for (unsigned index = 0; index < sizeof(faults) / sizeof(faults[0]); ++index) {
+        char mode[128];
+        snprintf(mode, sizeof(mode), "pam-ignored-%s-%s", phase, faults[index]);
+        if (!selected(mode)) continue;
+        struct pam_message message = {PAM_TEXT_INFO, "control information"};
+        const struct pam_message *messages[] = {&message};
+        struct pam_response *responses = NULL;
+        int count = index == 0 ? 0 : index == 1 ? 33 : 1;
+        if (index == 3) messages[0] = NULL;
+        if (index == 5) message.msg_style = -1;
+        (void)handle->conversation.conv(count, index == 2 ? NULL : messages,
+            index == 4 ? NULL : &responses, handle->conversation.appdata_ptr);
+        free(responses);
+    }
+}
+
 int pam_acct_mgmt(pam_handle_t *handle, int flags)
 {
     printf("CONTROL_ACCOUNT_TARGET %s\n",handle->user);
@@ -155,6 +175,8 @@ int pam_acct_mgmt(pam_handle_t *handle, int flags)
         struct pam_response *response=NULL;
         return handle->conversation.conv(1,messages,&response,handle->conversation.appdata_ptr);
     }
+    ignored_conversation(handle, strstr(handle->user, "-unknown") || strstr(handle->user, "-shell") ?
+        "negative" : "positive");
     if (strstr(handle->user,"-unknown")) return selected("wrong-rejection") ? PAM_PERM_DENIED : PAM_USER_UNKNOWN;
     if (strstr(handle->user,"-shell")) return selected("wrong-rejection") ? PAM_USER_UNKNOWN : PAM_PERM_DENIED;
     return selected("positive-rejected") ? PAM_USER_UNKNOWN : PAM_SUCCESS;
@@ -163,6 +185,7 @@ int pam_acct_mgmt(pam_handle_t *handle, int flags)
 int pam_end(pam_handle_t *handle, int status)
 {
     (void)status;
+    ignored_conversation(handle, "end");
     free(handle);
     return selected("pam-end-error") ? PAM_SYSTEM_ERR : PAM_SUCCESS;
 }

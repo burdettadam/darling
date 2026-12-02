@@ -102,6 +102,16 @@ class Driver(unittest.TestCase):
             self.assertIn('CONTROL_ACCOUNT_TARGET darling-sudo-test-auth\n', text)
             self.invoke(case, 'wrong-rejection')
 
+    def test_ignored_callback_errors_fail_positive_negative_and_end_transactions(self):
+        for phase, cases in (('positive', ('pam-same-user',)),
+                             ('negative', ('pam-denied-shell', 'pam-unknown')),
+                             ('end', ('pam-same-user',))):
+            for case in cases:
+                for fault in ('zero-count', 'large-count', 'null-messages', 'null-message',
+                              'null-responses', 'unsupported-style'):
+                    with self.subTest(phase=phase, case=case, fault=fault):
+                        self.invoke(case, 'pam-ignored-' + phase + '-' + fault)
+
     def test_bad_case_or_invalid_identity_cannot_emit_success(self):
         for position, value in ((1, 'unknown-case'), (2, '../service'), (3, 'host-user'),
                                 (4, '0'), (6, '60014'), (7, '0'), (8, '-1')):

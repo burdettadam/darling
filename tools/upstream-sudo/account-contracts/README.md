@@ -26,6 +26,8 @@ process group list are different observations.
 The account cases use the installed real service and its real
 `pam_opendirectory` account module. The conversation refuses every authentication
 prompt; setup, backend, conversation, identity or teardown errors fail the case.
+Callback failures are counted through teardown even if a module ignores the
+callback return value and produces an otherwise expected account status.
 Negative cases cannot pass because a module or service is unavailable. The
 fixture never reads or prints the passwd password field. This lane does not
 claim lockout, expiry, password acceptance, credential installation, session
