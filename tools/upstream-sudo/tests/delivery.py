@@ -28,6 +28,105 @@ def image(*dependencies):
                        sum(map(len, commands)), 0, 0) + b''.join(commands)
 
 
+def universal(*slices, wide=False, swapped=False):
+    """Synthetic public fat_header/fat_arch records; never executable evidence."""
+    endian = '<' if swapped else '>'
+    row_size = 32 if wide else 20
+    offset = (8 + len(slices) * row_size + 31) & ~31
+    rows, payload = [], bytearray(offset)
+    for cpu, subtype, contents in slices:
+        fields = (cpu, subtype, offset, len(contents), 5)
+        rows.append(struct.pack(endian + ('IIQQII' if wide else 'IIIII'),
+                                *(fields + (0,) if wide else fields)))
+        payload.extend(contents)
+        payload.extend(b'\0' * (-len(payload) % 32))
+        offset = len(payload)
+    table = struct.pack(endian + 'II', 0xCAFEBABF if wide else 0xCAFEBABE,
+                        len(slices)) + b''.join(rows)
+    payload[:len(table)] = table
+    return bytes(payload)
+
+
+class ImageMetadata(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='macho-metadata-')
+        self.addCleanup(temporary.cleanup)
+        self.path = Path(temporary.name) / 'image'
+        self.selected = image('/usr/lib/selected.dylib')
+        other = bytearray(image('/usr/lib/other-architecture.dylib'))
+        struct.pack_into('<I', other, 4, 0x0100000C)
+        self.other = bytes(other)
+        self.slices = ((0x0100000C, 3, self.other), (0x01000007, 3, self.selected))
+
+    def read(self, data):
+        self.path.write_bytes(data)
+        return delivery.linked_images(self.path)
+
+    def test_thin_and_all_four_universal_encodings_select_only_x86_64(self):
+        self.assertEqual(self.read(self.selected), ['/usr/lib/selected.dylib'])
+        for wide in (False, True):
+            for swapped in (False, True):
+                with self.subTest(wide=wide, swapped=swapped):
+                    self.assertEqual(self.read(universal(*self.slices, wide=wide, swapped=swapped)),
+                                     ['/usr/lib/selected.dylib'])
+
+    def test_missing_or_duplicate_x86_64_slice_is_rejected(self):
+        for data in (self.other, universal(self.slices[0]),
+                     universal(self.slices[1], self.slices[1])):
+            with self.subTest(data=data[:8]), self.assertRaises(ValueError):
+                self.read(data)
+
+    def test_truncated_empty_or_excessive_architecture_tables_are_rejected(self):
+        for data in (b'\xca\xfe\xba\xbe', struct.pack('>II', 0xCAFEBABE, 0),
+                     struct.pack('>II', 0xCAFEBABE, 1) + b'\0' * 19,
+                     struct.pack('>II', 0xCAFEBABE, 129) + b'\0' * (129 * 20)):
+            with self.subTest(length=len(data)), self.assertRaises(ValueError):
+                self.read(data)
+
+    def test_slice_bounds_alignment_and_reserved_fields_are_checked(self):
+        for wide in (False, True):
+            original = universal(self.slices[1], wide=wide)
+            # Public table offsets: cputype(8), subtype(12), offset(16), then
+            # size and alignment; fat_arch_64 adds a zero reserved word.
+            fields = [(16, 'Q' if wide else 'I', 8),
+                      (16, 'Q' if wide else 'I', 0xfffffff0),
+                      (24 if wide else 20, 'Q' if wide else 'I', 0),
+                      (24 if wide else 20, 'Q' if wide else 'I', len(original)),
+                      (32 if wide else 24, 'I', 64 if wide else 32)]
+            fields.append((16, 'Q' if wide else 'I', (64 if wide else 32) + 1))
+            if wide:
+                fields.append((36, 'I', 1))
+            for offset, encoding, value in fields:
+                with self.subTest(wide=wide, offset=offset, value=value):
+                    data = bytearray(original)
+                    struct.pack_into('>' + encoding, data, offset, value)
+                    with self.assertRaises(ValueError):
+                        self.read(data)
+
+    def test_slices_cannot_overlap_even_for_an_unused_architecture(self):
+        data = bytearray(universal(*self.slices))
+        first_offset = struct.unpack_from('>I', data, 16)[0]
+        struct.pack_into('>I', data, 36, first_offset)
+        with self.assertRaisesRegex(ValueError, 'Overlapping'):
+            self.read(data)
+
+    def test_selected_slice_must_match_table_cpu_and_subtype(self):
+        for offset, value in ((4, 0x0100000C), (8, 8), (0, 0xFEEDFACE)):
+            changed = bytearray(self.selected)
+            struct.pack_into('<I', changed, offset, value)
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                self.read(universal((0x01000007, 3, bytes(changed))))
+        for contents in (self.selected[:31], universal(self.slices[1])):
+            with self.assertRaises(ValueError):
+                self.read(universal((0x01000007, 3, contents)))
+
+    def test_load_commands_cannot_escape_the_selected_slice(self):
+        changed = bytearray(self.selected)
+        struct.pack_into('<I', changed, 20, len(changed))
+        with self.assertRaises(ValueError):
+            self.read(universal((0x01000007, 3, bytes(changed)), self.slices[0]))
+
+
 class Delivery(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='delivery-test-')
@@ -133,15 +232,31 @@ class Delivery(unittest.TestCase):
         self.assertEqual(result['pam_services']['/etc/pam.d/sudo']['path'], '/private/etc/pam.d/sudo')
 
     def test_extra_image_and_changed_recorded_runtime_are_rejected(self):
-        extra = self.write(self.stage, 'usr/libexec/sudo/extra.dylib', image())
-        with self.assertRaises(ValueError):
-            self.inspect()
-        extra.unlink()
+        for contents in (image(), universal((0x01000007, 3, image()))):
+            extra = self.write(self.stage, 'usr/libexec/sudo/extra.dylib', contents)
+            with self.assertRaises(ValueError):
+                self.inspect()
+            extra.unlink()
         inputs = json.loads((self.build / 'input-manifest.json').read_text())
         inputs['runtime']['files']['libexec/darling/usr/lib/libSystem.B.dylib'] = '0' * 64
         (self.build / 'input-manifest.json').write_text(json.dumps(inputs))
         self.receipt()
         with self.assertRaises(ValueError):
+            self.inspect()
+
+    def test_universal_dependency_receipt_hashes_the_complete_file(self):
+        contents = universal((0x01000007, 3, image()), (0x0100000C, 3, b'unselected slice'))
+        path = self.write(self.runtime, 'usr/lib/libSystem.B.dylib', contents)
+        result = self.inspect()
+        self.assertEqual(result['blockers'], [])
+        self.assertEqual(result['dependencies']['/usr/lib/libSystem.B.dylib']['sha256'],
+                         delivery.digest(path))
+        inputs = json.loads((self.build / 'input-manifest.json').read_text())
+        inputs['runtime']['files']['libexec/darling/usr/lib/libSystem.B.dylib'] = delivery.digest(path)
+        (self.build / 'input-manifest.json').write_text(json.dumps(inputs))
+        self.receipt()
+        path.write_bytes(contents.replace(b'unselected slice', b'modified--slice!'))
+        with self.assertRaisesRegex(ValueError, 'runtime differs'):
             self.inspect()
 
     def test_unresolved_context_and_malformed_images_block_delivery(self):

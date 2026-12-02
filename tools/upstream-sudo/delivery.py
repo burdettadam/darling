@@ -19,6 +19,11 @@ import tempfile
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
+FAT_FORMATS = {
+    b'\xca\xfe\xba\xbe': ('>', False), b'\xbe\xba\xfe\xca': ('<', False),
+    b'\xca\xfe\xba\xbf': ('>', True), b'\xbf\xba\xfe\xca': ('<', True),
+}
+MACHO_MAGICS = {b'\xcf\xfa\xed\xfe', *FAT_FORMATS}
 
 
 def digest(path):
@@ -92,9 +97,47 @@ def virtual_file(roots, name):
     raise FileNotFoundError(f'Missing guest dependency: {name}')
 
 
+def x86_64_slice(data, path):
+    """Select a bounded, unambiguous slice from public Mach-O fat metadata."""
+    if data[:4] not in FAT_FORMATS:
+        return data
+    if len(data) < 8:
+        raise ValueError(f'Truncated universal Mach-O header: {path}')
+    endian, wide = FAT_FORMATS[data[:4]]
+    count = struct.unpack_from(endian + 'I', data, 4)[0]
+    row_size = 32 if wide else 20
+    table_end = 8 + count * row_size
+    if not 1 <= count <= 128 or table_end > len(data):
+        raise ValueError(f'Invalid universal Mach-O architecture table: {path}')
+    slices, matches = [], []
+    for index in range(count):
+        values = struct.unpack_from(endian + ('IIQQII' if wide else 'IIIII'),
+                                    data, 8 + index * row_size)
+        cpu, subtype, offset, size, alignment = values[:5]
+        if (wide and values[5] != 0) or not 0 <= alignment < (64 if wide else 32):
+            raise ValueError(f'Invalid universal Mach-O architecture metadata: {path}')
+        if (size == 0 or offset < table_end or offset > len(data) or
+                size > len(data) - offset or offset % (1 << alignment)):
+            raise ValueError(f'Invalid universal Mach-O slice bounds/alignment: {path}')
+        slices.append((offset, offset + size))
+        if cpu == 0x01000007:
+            matches.append((offset, size, subtype))
+    ordered = sorted(slices)
+    if any(previous[1] > following[0] for previous, following in zip(ordered, ordered[1:])):
+        raise ValueError(f'Overlapping universal Mach-O slices: {path}')
+    if len(matches) != 1:
+        raise ValueError(f'Expected exactly one x86_64 Mach-O slice: {path}')
+    offset, size, subtype = matches[0]
+    selected = data[offset:offset + size]
+    if (len(selected) < 32 or selected[:4] != b'\xcf\xfa\xed\xfe' or
+            struct.unpack_from('<II', selected, 4) != (0x01000007, subtype)):
+        raise ValueError(f'Universal Mach-O slice disagrees with its architecture table: {path}')
+    return selected
+
+
 def linked_images(path):
-    """Read public Mach-O load-command metadata, without executing an image."""
-    data = path.read_bytes()
+    """Read x86_64 load commands from a thin or universal public Mach-O image."""
+    data = x86_64_slice(path.read_bytes(), path)
     if len(data) < 32 or data[:4] != b'\xcf\xfa\xed\xfe':
         raise ValueError(f'Expected a thin x86_64 Mach-O image: {path}')
     header = struct.unpack_from('<8I', data)
@@ -181,7 +224,7 @@ def inspect(stage, runtime, build, services):
     for name, value in files.items():
         if value['kind'] == 'file':
             with (stage / name).open('rb') as stream:
-                if stream.read(4) == b'\xcf\xfa\xed\xfe':
+                if stream.read(4) in MACHO_MAGICS:
                     staged_images.add(name)
     if staged_images != {image['path'] for image in images}:
         raise ValueError('Staged Mach-O image set differs from the signing receipt')

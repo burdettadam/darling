@@ -35,6 +35,15 @@ commands of executables, plugins and PAM modules. Absolute guest symlinks are
 resolved within their guest tree. Missing libraries, malformed metadata and
 unresolved contextual load paths remain failures. This conservative inspector
 requires every declared dylib dependency, including weak loads, to be present.
+
+Dependency inspection accepts a thin x86_64 image or selects exactly one x86_64
+slice from a universal image. Both byte orders and 32/64-bit fat architecture
+tables are supported, with a 128-entry inspection bound. Truncated tables,
+out-of-file or overlapping slices, invalid alignment, ambiguous/missing x86_64
+slices and disagreement between a selected slice and its architecture record
+fail inspection. Load commands remain bounded by the selected slice. Receipts
+hash the complete image, including unselected slices; this is metadata inspection
+and does not establish that an image can load or execute in the guest.
 It records file bytes and modes; it does not establish guest ownership authority.
 
 The default service is `/etc/pam.d/sudo`. Add `--pam-service NAME` for each
@@ -218,13 +227,16 @@ milestone 1; this helper supplies no substitute metadata migration.
 
 Path configuration follows the pinned upstream
 [sudo installation options](https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/INSTALL.md).
-The image inspector reads public Mach-O header/load-command fields; it performs
-no instruction-level inspection. Implementation and fixtures were written for
+The image inspector reads public Mach-O header/load-command fields, including
+the universal structures documented in LLVM's public
+[MachO.h](https://github.com/llvm/llvm-project/blob/main/llvm/include/llvm/BinaryFormat/MachO.h);
+it performs no instruction-level inspection. Implementation and fixtures were written for
 this recipe without copied third-party implementation or restricted sources.
 
-`python3 tools/upstream-sudo/tests/delivery.py` runs 11 host tests covering both
+`python3 tools/upstream-sudo/tests/delivery.py` runs 19 host tests covering both
 configure layouts, immutable build/signing inputs, dependency and service
-omissions, guest absolute symlinks, mode checks, malformed images, preservation
+omissions, guest absolute symlinks, mode checks, thin/universal image bounds,
+complete-file hash binding, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
 
 The registered `upstream_sudo_delivery_transaction` runs 22 additional host and
