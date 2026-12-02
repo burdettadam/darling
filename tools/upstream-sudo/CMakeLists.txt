@@ -25,6 +25,8 @@ add_test(NAME upstream_sudo_delivery
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/delivery.py)
 add_test(NAME upstream_sudo_production_pam
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/pam-policy.py)
+add_test(NAME upstream_sudo_package_producer
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/package-producer.py ${CMAKE_COMMAND})
 add_test(NAME upstream_sudo_delivery_transaction
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/delivery-transaction.py
 		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})
@@ -51,7 +53,8 @@ add_test(NAME upstream_sudo_ownership_persistence
 add_test(NAME upstream_sudo_saved_id_review
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/credential-pairs/test-review.py)
 set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
-	upstream_sudo_delivery upstream_sudo_production_pam upstream_sudo_delivery_transaction upstream_sudo_pam_runner
+	upstream_sudo_delivery upstream_sudo_production_pam upstream_sudo_package_producer
+	upstream_sudo_delivery_transaction upstream_sudo_pam_runner
 	upstream_sudo_pam_accounts upstream_sudo_pam_install upstream_sudo_authenticated_policy
 	upstream_sudo_pam_inputs upstream_sudo_authentication
 	upstream_sudo_command_runner upstream_sudo_credential_completion

@@ -1,0 +1,12 @@
+# The qualified provider installs only into a package DESTDIR, never a live
+# installation. Recheck the full prerequisite and stage binding at install time.
+if(NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr" OR "$ENV{DESTDIR}" STREQUAL "")
+	message(FATAL_ERROR "Qualified sudo requires a /usr package install with an explicit DESTDIR")
+endif()
+execute_process(COMMAND "@Python3_EXECUTABLE@" "@DARLING_SUDO_PRODUCER@" install
+	--selection "@DARLING_SUDO_SELECTION@" --destdir "$ENV{DESTDIR}"
+	RESULT_VARIABLE sudo_package_status OUTPUT_VARIABLE sudo_package_output ERROR_VARIABLE sudo_package_error)
+if(NOT sudo_package_status EQUAL 0)
+	message(FATAL_ERROR "Qualified sudo package installation failed: ${sudo_package_output}${sudo_package_error}")
+endif()
+message(STATUS "${sudo_package_output}")

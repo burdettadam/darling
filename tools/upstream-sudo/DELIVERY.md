@@ -214,11 +214,13 @@ The transaction proves file replacement mechanics once run; it does not prove
 Debian/RPM package ownership, dependency declarations, maintainer scripts or
 upgrade/remove behavior. `src/tools/CMakeLists.txt` currently places the shim in
 the `cli` install component, which Debian and RPM map to `darling-cli`. That
-component already sits above the system/PAM framework dependencies. The upstream
-system stage must become the single producer of those normal guest paths in
-that same component before building actual candidate packages;
-an unrelated overlay package with forced file overwrites would not establish
-that packaging behavior.
+component already sits above the system/PAM framework dependencies. The
+[qualified package producer](PACKAGE-PRODUCER.md) now supplies an explicit
+`DARLING_SUDO_PROVIDER=qualified-stage` choice in that actual install graph.
+The shim remains the default; only a fully checked prerequisite run can select
+the system stage as the sole producer. Existing Debian/RPM recipes carry this
+choice and bind package modes/configuration metadata. They introduce no overlay
+package and do not qualify package-manager behavior by themselves.
 
 Use the existing package build and installation workflow on the same public
 disposable runner. Inspect the actual candidate archives (`dpkg-deb --contents`,

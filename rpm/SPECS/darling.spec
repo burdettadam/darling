@@ -26,6 +26,19 @@
 %{!?darling_archs:%global darling_archs i386;x86_64;arm64}
 %endif
 
+# The existing CLI component remains the only owner of the normal guest sudo.
+# Opt-in requires the same sealed evidence and source comparison as CMake.
+%bcond_with upstream_sudo
+%if %{with upstream_sudo}
+%if !%{with macho}
+%{error:upstream_sudo requires the Mach-O package build}
+%endif
+%{!?darling_sudo_work:%{error:define darling_sudo_work for the qualified stage}}
+%{!?darling_sudo_verified_checkout:%{error:define darling_sudo_verified_checkout}}
+%{!?darling_sudo_source_sha:%{error:define darling_sudo_source_sha}}
+%{!?darling_sudo_run_id:%{error:define darling_sudo_run_id}}
+%endif
+
 # explicitly ignore all the bogus dependencies that the auto-scanner finds in `/usr/libexec/darling`
 #
 # note that we *don't* want to simply use `__requires_exclude_from` to exclude `/usr/libexec/darling` from scanning,
@@ -63,6 +76,9 @@ BuildRequires:  ffmpeg-devel pulseaudio-libs-devel openssl-devel giflib-devel
 BuildRequires:  libXrandr-devel libXi-devel libXcursor-devel libxkbfile-devel dbus-devel mesa-libGLU-devel
 BuildRequires:  vulkan-headers llvm-devel libcap-devel bash vulkan-loader-devel
 BuildRequires:  ruby perl gperf unifdef python3
+%if %{with upstream_sudo}
+BuildRequires:  git
+%endif
 
 Requires: darling-cli darling-python2 darling-ruby darling-perl darling-gui darling-gui-stubs darling-pyobjc
 
@@ -265,6 +281,13 @@ pushd build
 %if %{with macho}
 	           -DDARLING_SWIFT_WMO=ON \
 	           "-DDARLING_ARCHS=%{darling_archs}" \
+%if %{with upstream_sudo}
+	           -DDARLING_SUDO_PROVIDER=qualified-stage \
+	           "-DDARLING_SUDO_WORK=%{darling_sudo_work}" \
+	           "-DDARLING_SUDO_VERIFIED_CHECKOUT=%{darling_sudo_verified_checkout}" \
+	           "-DDARLING_SUDO_SOURCE_SHA=%{darling_sudo_source_sha}" \
+	           "-DDARLING_SUDO_RUN_ID=%{darling_sudo_run_id}" \
+%endif
 %else
 	           -DDARLING_BUILD_MACHO=OFF \
 %endif
@@ -328,6 +351,11 @@ pushd build
 		find tmp/${PACKAGE_SUFFIXES[index]} \( ! -type d -o -type d -empty \) -printf '"/%%P"\n' > files.${PACKAGE_SUFFIXES[index]}.txt
 		cp -rla tmp/${PACKAGE_SUFFIXES[index]}/. %{?buildroot}/
 	done
+%if %{with upstream_sudo}
+	python3 ../tools/upstream-sudo/package_producer.py metadata --selection sudo-package-selection.json \
+		--destdir "%{buildroot}" --format rpm-file-list --file-list files.cli.txt > files.cli.sudo-new
+	mv files.cli.sudo-new files.cli.txt
+%endif
 
 %if %{with macho}
 	# pack up a "source" (actually binary) tarball for `darling-cli-devenv`

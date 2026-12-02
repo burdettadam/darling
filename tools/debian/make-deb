@@ -35,4 +35,5 @@ case "$1" in
     ;;
 esac
 
-debuild --preserve-envvar 'CCACHE_*' --no-lintian -us -uc ${ARG}
+debuild --preserve-envvar 'CCACHE_*' --preserve-envvar 'DARLING_SUDO_*' \
+    --preserve-envvar DARLING_DEB_ARCHS --no-lintian -us -uc ${ARG}
