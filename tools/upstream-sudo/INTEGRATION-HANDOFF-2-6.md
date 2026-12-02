@@ -1,0 +1,148 @@
+# Integration handoff for milestones 2–6
+
+The combined preparation candidate is
+[`29b5fc8ded60ff8fcbdac53c1f1213403df113ad`](https://github.com/burdettadam/darling/commit/29b5fc8ded60ff8fcbdac53c1f1213403df113ad),
+tree `21c5d57b5e53a9977f6c4a81912f6b8bfb67a780`.
+Its [fifth validation run](https://github.com/burdettadam/darling/actions/runs/46849355001)
+is the source of runtime results for this candidate. This document specifies
+integration interfaces; it supplies no successful runtime evidence itself.
+
+Milestone 1 remains in the other implementation track. The saved-ID decision
+and native package lifecycle gaps below are independent milestone 2 and 5 work;
+they are not silently transferred to the milestone 1 owner. No upstream
+submission or maintainer message is authorized by this handoff.
+
+## Milestone 1 lifecycle interface
+
+The exact acceptance interface is declared in [acceptance.py](acceptance.py).
+All result paths here are relative to `$SUDO_DARLING_EXPERIMENT`.
+
+| Field | Required evidence |
+|---|---|
+| Gate | `Prefix lifecycle and shutdown` |
+| Status | `results/lifecycle.status`, containing `0` after actual successful execution |
+| JUnit | `lifecycle/results/ctest.xml` |
+| Required cases | `guest-lifecycle.fresh`, `guest-lifecycle.existing`, `guest-lifecycle.shutdown`, `guest-lifecycle.no-survivors` |
+| Owning phase | `primitives` |
+
+The frozen candidate declares this interface but does not implement its runtime
+producer. The implementation track must supply genuine lifecycle observations
+before the primitives command returns and [run-phase.py](run-phase.py) seals
+its outputs. A successful shutdown log or `runtime_stopped=true` workflow output
+does not fill this independent lifecycle gate.
+
+Every result must identify the same full source candidate, workflow run/attempt
+and verified runtime receipt. A completed phase cannot acquire additional
+evidence afterwards. Integration of new implementation commits therefore needs
+a new exact candidate, rebuild and fresh experiment.
+
+## Existing independent backend contracts
+
+[run-privilege-contracts.sh](run-privilege-contracts.sh) already produces the
+following interfaces. Status files are under `results/`; JUnit files are under
+`privilege-contracts/results/`. Each required status must be zero and each
+required case must pass without a failure, skip or missing assertion.
+
+| Gate | Status file | JUnit file | Required cases |
+|---|---|---|---|
+| File object contracts | `file-identity.status` | `file-identity.xml` | `guest-files.object-lifecycle` |
+| Independent set-ID and access | `guest-privileges.status` | `ctest.xml` | `guest-privileges.normal`, `.setuid`, `.setgid`, `.setid` |
+| Supplementary groups | `groups.status` | `groups.xml` | `guest-groups.normal`, `.setuid`, `.setgid`, `.setid` |
+| Credential activation and exec completion | `credential-completion.status` | `credential-completion.xml` | `guest-credentials.concurrent`, `.fork-activation`, `.exec-transitions` |
+| Documented paired IDs | `credential-pairs.status` | `credential-pairs.xml` | `guest-credentials.pairs` |
+| Persistent ownership and copy-up | `ownership-persistence.status` | `ownership-persistence.xml` | `guest-files.persistence`, `guest-files.copy-up` |
+| Independent guest run completion | `privilege-contracts.status` | `ordinary-ipc.xml` | `guest-ipc.payload-trailers-timeouts`, `.cross-process`, `.port-sets`, `.out-of-line` |
+
+The last row also retains runner cleanup failures. Passing individual suites
+cannot hide incomplete execution or a failed shutdown boundary. The ordinary
+IPC and file-attribute gates must continue passing as well.
+
+### Persistent ownership evidence
+
+The [ownership producer](ownership-persistence/README.md) requires all thirteen
+`results/ownership-<stage>.status` values to be zero:
+
+`build`, `stop-initialized`, `mode-selection`, `mode-startup`,
+`prepare-persistence`, `prepare-copy-up`, `stop-prepared`, `backing-prepared`,
+`restart`, `configure`, `ctest`, `stop-verified`, `backing-verified`.
+
+The sealed primitive output inventory also includes `probes.sha256` and these
+receipts under `privilege-contracts/results/`:
+
+- `ownership-lower-before.json`
+- `ownership-mode-selection.json`
+- `ownership-backing-prepared.json`
+- `ownership-backing-verified.json`
+
+[inspect.py](ownership-persistence/inspect.py) checks an explicit supported
+overlay mode, initial upper-object absence, the unchanged lower object, a
+distinct modified upper object, and matching stopped observations. These native
+backing checks remain separate from the ordinary guest ownership, mode, content,
+hard-link, rename and access assertions. Copy mode cannot stand in for copy-up.
+
+## Downstream execution still required
+
+After backend integration, the existing direct producers must independently
+pass the eleven policy cases, three active-policy rejection cases, one raw-PAM
+account/session case, five actual-sudo authentication cases and seven command
+cases. Their exact names and status/JUnit paths remain in [acceptance.py](acceptance.py).
+
+The [direct runner](run-direct-contracts.sh) checks the unchanged signed sudo,
+actual merged configuration, fixture and PAM dependencies before and after the
+test sequence. PAM/authentication additionally require the intended guest
+metadata. Early ownership or privilege-entry failure cannot qualify a negative
+policy or account case. The [active-policy runner](run-active-policy-contracts.sh)
+requires the same candidate's passing positive direct profile.
+
+The [normal-path runner](delivery-runtime/README.md) excludes only its own gate
+and the later native package gate from prerequisites. It will not mutate the
+installation until all other gates, including lifecycle and reviewed saved IDs,
+pass. Its 72 original guest cases and seven derived assertions cover the
+fresh/existing/restarted scenarios and exact restoration observations. They do
+not establish released-package upgrade compatibility or old-policy authentication
+after rollback.
+
+## Independent saved-ID decision
+
+The `Reviewed saved-ID transition rules` gate requires
+`results/credential-saved-ids.status = 0`,
+`privilege-contracts/results/credential-saved-ids.xml`, and the actual guest case
+`guest-credentials.saved-ids`, all in the `primitives` phase.
+
+The current [saved-ID review](credential-pairs/SAVED-ID-REVIEW.md) remains
+unresolved. Its source-bound diagnostic producer exits **2**, writes
+`credential-saved-id-review.json`, and leaves both review and runtime
+qualification flags false. That receipt, bounded native observations, or a
+passing `guest-credentials.pairs` case cannot replace the separate gate.
+A reviewed target contract and corresponding independent guest evidence are
+still required; no general update formula has been invented.
+
+## Independent native package lifecycle
+
+The existing [CLI package producer](PACKAGE-PRODUCER.md) requires all earlier
+gates, including normal-path runtime and restoration. It excludes the native
+package lifecycle gate itself so that package construction is not circular.
+
+The reserved `packages` phase still needs a real execution producer and workflow
+integration for:
+
+| Field | Required evidence |
+|---|---|
+| Gate | `Package-manager install, upgrade and removal` |
+| Status | `results/package-lifecycle.status = 0` |
+| JUnit | `delivery-runtime/results/package-lifecycle.xml` |
+| Required cases | `guest-packages.install`, `guest-packages.upgrade`, `guest-packages.remove`, `guest-packages.rollback` |
+
+Parsed native recipes, archive ownership/modes/signatures/configuration
+metadata, and real package-manager install/upgrade/remove/rollback observations
+remain necessary. Host file staging, Debian/RPM loop controls and the normal-path
+file transaction cannot supply those results.
+
+## Review boundary
+
+The test branch remains an exact frozen candidate. Later report and handoff
+documentation can advance the separate review branch without changing that
+candidate's result. Component pins and the milestone 1 integration branch stay
+under their existing owners. Every newly integrated implementation requires
+fresh matching receipts; no earlier failed result is waived or carried forward
+as a pass.
