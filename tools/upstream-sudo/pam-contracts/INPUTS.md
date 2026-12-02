@@ -41,9 +41,12 @@ required guest contract.
 
 Both installed service profiles, the three manifest-listed PAM modules, and
 their complete transitive Mach-O dependencies are recorded as public paths and
-hashes. The resolver reuses the delivery inspector, selecting the prefix before
-the installed runtime. An alias that cannot be completed within the prefix is
-rejected instead of silently selecting another runtime file. `@loader_path`
+hashes. The resolver selects each guest path component from the prefix before
+the installed runtime and merges real directories. Thus the runtime's
+`/etc -> private/etc` alias can reach account files installed only in the prefix.
+Aliases are resolved within that merged guest namespace, never as native host
+paths. An unresolved alias is rejected instead of falling back to an object at
+its original name in another layer. `@loader_path`
 dependencies are resolved; unresolved contextual paths such as `@rpath` require
 a reviewed closure and fail this check.
 

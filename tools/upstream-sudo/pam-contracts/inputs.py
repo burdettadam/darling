@@ -57,21 +57,56 @@ def plain_path(root, name):
 
 
 def visible_file(roots, name):
+    """Resolve the merged guest namespace without following native symlinks."""
     relative = PurePosixPath(name)
     if not relative.is_absolute() or ".." in relative.parts or str(relative) != name:
         raise ValueError("Expected a normalized absolute guest input path")
-    value = delivery.virtual_file(roots, name)
-    if value[0] == "runtime":
-        # virtual_file selects complete files from each root. An unresolved
-        # prefix alias must not silently select a different runtime object.
-        path = roots[0][1]
-        for part in relative.parts[1:]:
-            path /= part
-            if path.is_symlink():
-                raise ValueError("An overlay alias cannot be resolved completely: " + name)
-            if not path.exists():
-                break
-    return value
+    pending, resolved, links = list(relative.parts[1:]), [], 0
+    directories = [list(roots)]
+    while pending:
+        part = pending.pop(0)
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if not resolved:
+                raise ValueError("Guest input alias escapes its root: " + name)
+            resolved.pop()
+            directories.pop()
+            continue
+        candidates = []
+        for label, directory in directories[-1]:
+            path = directory / part
+            try:
+                metadata = path.lstat()
+            except FileNotFoundError:
+                continue
+            candidates.append((label, path, metadata.st_mode))
+        if not candidates:
+            if links:
+                raise ValueError("A guest input alias cannot be resolved completely: " + name)
+            raise FileNotFoundError("Missing guest dependency: " + name)
+        label, path, mode = candidates[0]
+        if stat.S_ISLNK(mode):
+            links += 1
+            if links > 40:
+                raise ValueError("Guest input symlink loop: " + name)
+            target = os.readlink(path)
+            if target.startswith("/"):
+                resolved, directories = [], [list(roots)]
+            pending = target.split("/") + pending
+            continue
+        resolved.append(part)
+        if not pending:
+            if not stat.S_ISREG(mode):
+                raise ValueError("Guest dependency is not a regular file: " + name)
+            return label, path, "/" + "/".join(resolved)
+        if not stat.S_ISDIR(mode):
+            raise ValueError("Non-directory in guest input path: " + name)
+        # Merge real directories only. A lower layer's hidden symlink must
+        # never become a native ancestor when the upper layer is a directory.
+        directories.append([(label, path) for label, path, mode in candidates
+                            if stat.S_ISDIR(mode)])
+    raise ValueError("Guest dependency is not a regular file: " + name)
 
 
 def public_file(roots, name):

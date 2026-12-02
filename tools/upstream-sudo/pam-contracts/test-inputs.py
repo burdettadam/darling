@@ -90,7 +90,9 @@ class Inputs(unittest.TestCase):
                 path.mkdir(parents=True, mode=0o700)
             payloads.append({"path": name, "kind": "directory", "mode": "0700",
                 "guest_uid": 60010 + offset, "guest_gid": 60020})
-        (self.prefix / "etc").symlink_to("/private/etc")
+        # Real installed topology: the alias lives in the runtime, while
+        # accounts and service profiles live only in the writable prefix.
+        (self.runtime / "etc").symlink_to("private/etc")
         self.account = {"format": 1, "installed": False, "authentication_qualified": False,
             "prefix": str(self.prefix), "service": inputs.SERVICE, "include_sudo_service": True,
             "accounts": accounts, "first_uid": 60010, "unknown_uid": 60013, "gid": 60020,
@@ -135,6 +137,65 @@ class Inputs(unittest.TestCase):
         self.assertNotIn(self.account["accounts"]["valid"], text)
         self.assertFalse(result["guest_ownership_qualified"])
         self.assertFalse(result["authentication_qualified"])
+
+    def test_runtime_etc_alias_reaches_prefix_accounts_and_service_profiles(self):
+        self.assertFalse((self.prefix / "etc").exists())
+        self.assertEqual((self.runtime / "etc").readlink(), Path("private/etc"))
+        self.assertFalse((self.runtime / "private/etc/passwd").exists())
+        result = self.snapshot()
+        self.assertEqual(inputs.verify(*self.arguments, self.receipt), result)
+        for name, record in result["services"].items():
+            self.assertEqual(record["source"], "prefix")
+            self.assertEqual(record["path"], "/private" + name)
+        roots = [("prefix", self.prefix), ("runtime", self.runtime)]
+        self.assertEqual(inputs.visible_file(roots, "/etc/passwd"),
+            ("prefix", self.prefix / "private/etc/passwd", "/private/etc/passwd"))
+        self.write(self.runtime, "private/etc/passwd", b"hidden lower account file")
+        self.assertEqual(inputs.verify(*self.arguments, self.receipt), result)
+
+    def test_prefix_alias_can_reach_runtime_target_but_never_original_name(self):
+        name = inputs.MODULES[0]
+        alias = self.prefix / name[1:]
+        alias.parent.mkdir(parents=True)
+        alias.symlink_to("/usr/lib/pam/selected-module.dylib")
+        target = self.write(self.runtime, "usr/lib/pam/selected-module.dylib", image(self.system))
+        record = self.snapshot()["modules"][name]
+        self.assertEqual((record["source"], record["path"]),
+            ("runtime", "/usr/lib/pam/selected-module.dylib"))
+        target.unlink()
+        self.assertTrue((self.runtime / name[1:]).is_file())
+        with self.assertRaises(ValueError):
+            self.snapshot()
+
+    def test_runtime_leaf_alias_can_select_a_prefix_target(self):
+        name = inputs.MODULES[0]
+        alias = self.runtime / name[1:]
+        alias.unlink()
+        alias.symlink_to("../selected-module.dylib")
+        self.write(self.prefix, "usr/lib/selected-module.dylib", image(self.system))
+        record = self.snapshot()["modules"][name]
+        self.assertEqual((record["source"], record["path"]),
+            ("prefix", "/usr/lib/selected-module.dylib"))
+
+    def test_directory_overlay_does_not_follow_a_hidden_lower_native_alias(self):
+        roots = [("prefix", self.prefix), ("runtime", self.runtime)]
+        outside = self.write(self.work, "outside/secret", b"outside native file")
+        (self.prefix / "merged").mkdir()
+        (self.runtime / "merged").symlink_to(outside.parent)
+        with self.assertRaises(FileNotFoundError):
+            inputs.visible_file(roots, "/merged/secret")
+
+    def test_guest_aliases_reject_native_escape_loops_and_non_directories(self):
+        roots = [("prefix", self.prefix), ("runtime", self.runtime)]
+        outside = self.write(self.work, "outside/secret", b"outside native file")
+        self.write(self.prefix, "regular", b"not a directory")
+        alias = self.prefix / "alias"
+        for target in (str(outside), "../outside/secret", "/alias", "/regular/child"):
+            with self.subTest(target=target):
+                alias.symlink_to(target)
+                with self.assertRaises(ValueError):
+                    inputs.visible_file(roots, "/alias")
+                alias.unlink()
 
     def test_installed_private_data_or_mode_changes_fail_without_disclosing_values(self):
         self.snapshot()
