@@ -26,6 +26,21 @@ separately. The independent native overlay experiment completed and measured
 hard-link content divergence after successful write, rename and remount, without
 qualifying guest ownership or selecting production mount options.
 
+## Accepted lifecycle continuation
+
+The user accepted the remaining-work item 2 proposal: keep the current Process
+credential authority, require matched server/XNU/loader components for the first
+managed Mach-O path, distinguish registration from exec completion, and develop
+the shared readable-object and per-operation fork foundations in parallel.
+The [implementation record](LIFECYCLE-TRANSITIONS-2026-12-02.md) describes the
+connected exact-attempt exec protocol, deferred ordinary credential completion,
+allocation/lock discipline, component controls and remaining activation gates.
+This source increment adds five required host names, raising the composed
+requirement to 142 without replacing any original case. Its host controls do not
+supply the missing privileged-entry, trusted ownership or actual-boundary proof.
+The thirteenth candidate above remains the latest complete execution until the
+new exact composition has run.
+
 ## Recovered evidence and source boundary
 
 | Record | Exact value |

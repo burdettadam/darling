@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Build the actual XNU exec caller with controlled host boundaries."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import tempfile
+
+
+def extract(text, path, names):
+    lines = text.splitlines(keepends=True)
+    output = []
+    for name in names:
+        starts = [index for index, line in enumerate(lines)
+                  if re.match(r"^[^\s#].*\b" + re.escape(name) + r"\(", line)]
+        if len(starts) != 1:
+            raise RuntimeError(f"expected one top-level definition of {name}")
+        first = starts[0]
+        last = next((index for index in range(first + 1, len(lines))
+                     if re.fullmatch(r"};?\s*", lines[index])), None)
+        if last is None:
+            raise RuntimeError(f"missing top-level closing brace for {name}")
+        # Bodies are copied byte-for-byte. Only include/ABI adapters live in
+        # the fixture; a changed definition format fails extraction explicitly.
+        output.append(f'#line {first + 1} "{path}"\n')
+        output.extend(lines[first:last + 1])
+        output.append("\n")
+    return "".join(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
+    parser.add_argument("--execve-source", type=Path)
+    parser.add_argument("--sanitize", action="store_true")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[2]
+    xnu_include = root / "src/external/xnu/darling/src/libsystem_kernel/emulation/include"
+    source = (args.execve_source or root /
+              "src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c").resolve()
+    data = source.read_bytes()
+    text = data.decode("utf-8")
+    # This selects only the fixture's old/new RPC signatures for a historical
+    # comparison. The selected sys_execve and helper bodies remain unchanged.
+    protocol = int("#include <darlingserver/exec-transition.h>" in text)
+    names = ("istext", "env_has_name", "env_value", "env_append",
+             "android_ld_library_path", "sys_execve")
+    extracted = extract(text, source, names)
+    print(f"SOURCE {source} sha256={hashlib.sha256(data).hexdigest()} protocol_adapter={protocol}", flush=True)
+    with tempfile.TemporaryDirectory(prefix="darling-xnu-exec-") as directory:
+        work = Path(directory)
+        body = work / "execve.inc"
+        body.write_text(extracted)
+        binary = work / "test"
+        command = shlex.split(args.cc) + [
+            "-std=gnu11", "-O1", "-g", "-Wall", "-Wextra", "-Werror",
+            "-Wno-unused-function", "-Wno-unused-parameter",
+            f'-DXNU_EXECVE_INC="{body}"', f"-DXNU_EXEC_PROTOCOL={protocol}",
+            f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}",
+        ]
+        if args.sanitize:
+            command += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+        command += [str(root / "tests/mldr/xnu_exec_transition.c"), "-o", str(binary)]
+        subprocess.run(command, check=True, timeout=30)
+        return subprocess.run([str(binary), str(work)], timeout=15).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

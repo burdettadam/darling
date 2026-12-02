@@ -168,3 +168,15 @@ endif()
 add_executable(mldr_exec_policy_test ${CMAKE_SOURCE_DIR}/tests/mldr/exec_policy.c exec_policy.c)
 target_include_directories(mldr_exec_policy_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME mldr_exec_policy COMMAND mldr_exec_policy_test)
+
+# Actual loader startup/stack/retry bodies with controlled RPC and mapping boundaries.
+add_test(NAME mldr_exec_transition
+	COMMAND python3 "${CMAKE_SOURCE_DIR}/tests/mldr/run-exec-transition.py"
+		--source-root "${CMAKE_SOURCE_DIR}" --cc "${CMAKE_C_COMPILER}")
+set_tests_properties(mldr_exec_transition PROPERTIES TIMEOUT 30 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+
+# Actual XNU exec caller with controlled RPC/native-exec boundaries and real FDs.
+add_test(NAME mldr_xnu_exec_transition
+	COMMAND python3 "${CMAKE_SOURCE_DIR}/tests/mldr/run-xnu-exec-transition.py"
+		--cc "${CMAKE_C_COMPILER}")
+set_tests_properties(mldr_xnu_exec_transition PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")

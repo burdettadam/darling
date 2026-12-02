@@ -1,0 +1,504 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+// Actual loader control flow and stack building; no synthetic credential model.
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <pthread.h>
+#include <setjmp.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/personality.h>
+#include <sys/prctl.h>
+#include <sys/resource.h>
+#include <sys/socket.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
+#include <sys/un.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#pragma GCC diagnostic push
+// The existing generated call-name helper is not used by these loader bodies.
+#pragma GCC diagnostic ignored "-Wattributes"
+#pragma GCC diagnostic ignored "-Wunused-function"
+#include <darlingserver/rpc.h>
+#pragma GCC diagnostic pop
+#include <darlingserver/exec-transition.h>
+#include "loader.h"
+#include "elfcalls/elfcalls.h"
+
+#define PAGE_SIZE 4096UL
+#define LAYOUT_RETRY_ENV "__mldr_layout_retry"
+#define LAYOUT_RETRY_MAX 8
+#define CPU_TYPE_X86 7
+
+static unsigned checks, failures;
+#define CHECK(condition, label) do { ++checks; if (!(condition)) { ++failures; \
+    printf("FAIL: %s\n", label); } else printf("PASS: %s\n", label); } while (0)
+static void require(bool condition, const char* label) {
+    if (!condition) { fprintf(stderr, "BLOCKED: %s (errno=%d)\n", label, errno); exit(2); }
+}
+
+static struct load_results mldr_load_results;
+static struct sockaddr_un __dserver_socket_address_data;
+static int __dserver_main_thread_socket_fd, __dserver_process_lifetime_pipe_fd;
+static void* __mldr_main_stack_top;
+static const char* exec_path;
+static unsigned int inherited_nofile[2];
+static bool have_inherited_nofile;
+static int socket_bitmap;
+static char** original_environ;
+
+static jmp_buf outcome;
+static char events[128];
+static size_t event_count;
+static unsigned legacy_calls, begin_calls, complete_calls, lifetime_creations, close_calls;
+static uint32_t advertised_version;
+static int version_error, legacy_error, begin_error, complete_error, fail_stage;
+static bool pidfd_kernel, mapping_conflict, arguments_ok, image_loaded, stack_ready;
+static bool guest_started, guest_carrier, native_carrier, original_carrier, ordinary_env_preserved;
+static bool retry_carrier, real_retry;
+static int retry_pipe, retry_calls, exited, expected_lifetime;
+static uint64_t expected_process, expected_attempt;
+static unsigned char stack_storage[256 * 1024];
+static char argument_storage[256], environment_storage[2048];
+static char* arguments[4];
+static char* original_environment[16];
+static char* native_environment[16];
+static size_t environment_used, environment_count;
+
+static void event(char value) {
+    if (event_count + 1 >= sizeof(events)) abort();
+    events[event_count++] = value;
+    events[event_count] = 0;
+}
+static _Noreturn void controlled_exit(int value) { exited = value; longjmp(outcome, 1); }
+static _Noreturn void controlled_abort(void) { controlled_exit(134); }
+
+static bool contains_carrier(char* const* values) {
+    for (size_t i = 0; values && values[i]; ++i)
+        if (dserver_exec_transition_is_env(values[i])) return true;
+    return false;
+}
+
+int dserver_rpc_checkin(bool forked, int32_t parent, void* stack, int reader) {
+    event('K'); ++legacy_calls;
+    arguments_ok &= !forked && parent == 0 && stack != NULL && reader == expected_lifetime;
+    return legacy_error;
+}
+int dserver_rpc_mldr_path(char* buffer, uint64_t size, uint64_t* length, uint32_t* version) {
+    event('V');
+    arguments_ok &= !buffer && size == 0 && length && version && *version == 0;
+    if (version_error) return version_error;
+    *length = 17; *version = advertised_version;
+    return 0;
+}
+int dserver_rpc_exec_checkin(uint64_t process, uint64_t attempt, void* stack) {
+    event('B'); ++begin_calls;
+    arguments_ok &= process == expected_process && attempt == expected_attempt && stack != NULL;
+    return begin_error;
+}
+int dserver_rpc_exec_complete(uint64_t process, uint64_t attempt) {
+    event('C'); ++complete_calls;
+    arguments_ok &= process == expected_process && attempt == expected_attempt && image_loaded && stack_ready &&
+        strstr(events, "DNUA") != NULL;
+    return complete_error;
+}
+int dserver_rpc_vchroot_path(char* buffer, uint64_t capacity, uint64_t* length) {
+    event('R'); arguments_ok &= buffer && capacity == 4096 && length;
+    *length = 0;
+    return 0;
+}
+int dserver_rpc_set_dyld_info(uint64_t address, uint64_t length) {
+    (void)address; (void)length; event('D'); return fail_stage == 3 ? -EIO : 0;
+}
+int dserver_rpc_set_executable_path(const char* path, uint64_t size) {
+    event('N'); arguments_ok &= path && size == strlen(path); return fail_stage == 4 ? -EIO : 0;
+}
+int dserver_rpc_set_executable_uuid(const void* uuid) {
+    event('U'); arguments_ok &= uuid != NULL; return fail_stage == 5 ? -EIO : 0;
+}
+
+static int controlled_prctl(int option, ...) { (void)option; return 0; }
+static int controlled_personality(unsigned long value) { (void)value; return 0; }
+static int controlled_close(int fd) { if (fd >= 0) ++close_calls; return 0; }
+static int __mldr_create_rpc_socket(void) { return 101; }
+static void __mldr_close_rpc_socket(int fd) { controlled_close(fd); }
+static bool is_kernel_at_least(int major, int minor) { require(major == 5 && minor == 3, "known lifetime predicate"); return pidfd_kernel; }
+static int __mldr_create_process_lifetime_pipe(int* fds) {
+    bool use_pidfd = is_kernel_at_least(5, 3);
+    if (!use_pidfd) ++lifetime_creations;
+    fds[0] = use_pidfd ? -1 : 31;
+    fds[1] = use_pidfd ? -1 : 32;
+    return 0;
+}
+static void __mldr_close_process_lifetime_pipe(int fd) { controlled_close(fd); }
+static int socket_bitmap_place(int* bitmap, int fd) { (void)bitmap; return fd + 100; }
+static unsigned long commpage_address(bool wide) { (void)wide; return (unsigned long)(stack_storage + sizeof(stack_storage)); }
+static unsigned long commpage_length(bool wide) { (void)wide; return PAGE_SIZE; }
+static void commpage_setup(bool wide) { (void)wide; }
+static void mldr_apply_exec_policy(struct load_results* lr, bool narrow, uint32_t flags) { (void)lr; (void)narrow; (void)flags; }
+static void* compatible_mmap(void* address, size_t length, int prot, int flags, int fd, off_t offset) {
+    (void)length; (void)flags; (void)fd; (void)offset;
+    if (prot == PROT_NONE && mapping_conflict) { errno = EEXIST; return MAP_FAILED; }
+    return address;
+}
+static int controlled_munmap(void* address, size_t length) { (void)address; (void)length; return 0; }
+static ssize_t controlled_readlink(const char* path, char* buffer, size_t size) {
+    if (real_retry) return readlink(path, buffer, size);
+    const char name[] = "/private/control-mldr";
+    require(size >= sizeof(name), "readlink control capacity");
+    memcpy(buffer, name, sizeof(name) - 1);
+    return sizeof(name) - 1;
+}
+static int controlled_execv(const char* path, char* const argv[]) {
+    dserver_exec_transition_t transition;
+    bool present = false;
+    ++retry_calls;
+    retry_carrier = dserver_exec_transition_from_env((const char* const*)environ, &transition, &present) && present &&
+        transition.process_identity == expected_process && transition.attempt == expected_attempt;
+    if (real_retry) {
+        if (!retry_carrier || write(retry_pipe, "H", 1) != 1) _exit(3);
+        return execv(path, argv);
+    }
+    if (strstr(path, "mldr32")) longjmp(outcome, 3);
+    errno = ENOENT;
+    return -1;
+}
+
+#define exit controlled_exit
+#define abort controlled_abort
+#include "environment.inc"
+#define munmap controlled_munmap
+#define readlink controlled_readlink
+#define execv controlled_execv
+#define personality controlled_personality
+#include "retry.inc"
+#undef personality
+#undef execv
+#undef readlink
+#undef munmap
+#define close controlled_close
+#include "registration.inc"
+#undef close
+#undef abort
+#undef exit
+
+void elfcalls_make(struct elf_calls* calls) {
+    event('S');
+    if (fail_stage == 2) controlled_exit(1);
+    memset(calls, 0, sizeof(*calls));
+    stack_ready = true;
+}
+#if defined(__aarch64__)
+uintptr_t __darling_arm64_tsd_slot_offset(void) { return 0; }
+bool __darling_arm64_rseq_cpu_offset(intptr_t* offset) { (void)offset; return false; }
+#endif
+#define GEN_64BIT
+#define exit controlled_exit
+#pragma GCC diagnostic push
+// Existing stack.c uses signed loop indices and retains an unused local.
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#include "stack.c"
+#pragma GCC diagnostic pop
+#undef exit
+#undef GEN_64BIT
+static void setup_stack32(const char* path, struct load_results* lr) { (void)path; (void)lr; controlled_exit(2); }
+
+static void load(const char* path, int architecture, bool dylinker, char** argv, struct load_results* lr) {
+    (void)path; (void)architecture; (void)dylinker; (void)argv;
+    event('L');
+    if (fail_stage == 6) controlled_exit(1);
+    setup_space(lr, true);
+    event('Q'); // The unchanged image-load/code-signing boundary is controlled.
+    if (fail_stage == 1) controlled_exit(1);
+    image_loaded = true;
+    event('I');
+}
+static void vchroot_unexpand_interpreter(struct load_results* lr) { (void)lr; }
+static void maybe_disable_ptrauth(void) { event('A'); }
+static _Noreturn void start_thread(struct load_results* lr) {
+    event('G'); guest_started = true;
+    unsigned long* words = (unsigned long*)lr->stack_top;
+    size_t argc = words[1];
+    char** environment = (char**)&words[2 + argc + 1];
+    guest_carrier = contains_carrier(environment);
+    native_carrier = contains_carrier(environ);
+    original_carrier = contains_carrier(original_environment);
+    const char* first = getenv("KEEP_ONE");
+    const char* second = getenv("KEEP_TWO");
+    ordinary_env_preserved = first && second && !strcmp(first, "first") && !strcmp(second, "second");
+    longjmp(outcome, 2);
+}
+
+#define main actual_loader_main
+#define exit controlled_exit
+#define abort controlled_abort
+#define prctl controlled_prctl
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#include "main.inc"
+#pragma GCC diagnostic pop
+#undef prctl
+#undef abort
+#undef exit
+#undef main
+
+// Actual native thread teardown body: stand-ins preserve its longjmp route,
+// while the real generated declarations check the appended Checkout outputs.
+static __thread jmp_buf t_jmpbuf;
+static __thread int t_server_socket = -1;
+static __thread void* t_freeaddr;
+static __thread size_t t_freesize;
+static unsigned checkout_calls, explicit_checkout_calls;
+static int checkout_error;
+int dserver_rpc_checkout(int fd, bool macho, uint64_t* attempt, uint64_t* process) {
+    ++checkout_calls; arguments_ok &= fd == -1 && !macho && !attempt && !process; return checkout_error;
+}
+int dserver_rpc_explicit_checkout(int socket, int fd, bool macho, uint64_t* attempt, uint64_t* process) {
+    ++explicit_checkout_calls;
+    arguments_ok &= socket == t_server_socket && fd == -1 && !macho && !attempt && !process;
+    return checkout_error;
+}
+int dserver_rpc_kprintf(const char* text, uint64_t size) { (void)text; (void)size; return 0; }
+int dserver_rpc_explicit_kprintf(int socket, const char* text, uint64_t size) { (void)socket; (void)text; (void)size; return 0; }
+static int controlled_sigmask(int how, const sigset_t* set, sigset_t* previous) { (void)how; (void)set; (void)previous; return 0; }
+static long controlled_syscall(long number) { require(number == SYS_gettid, "thread teardown syscall"); return getpid() + 1; }
+#define pthread_sigmask controlled_sigmask
+#define syscall controlled_syscall
+#if !MLDR_HAS_PROTOCOL
+// Signature-only baseline adaptation: the old teardown body supplies no outputs.
+#define dserver_rpc_checkout(fd, macho) dserver_rpc_checkout(fd, macho, NULL, NULL)
+#define dserver_rpc_explicit_checkout(socket, fd, macho) dserver_rpc_explicit_checkout(socket, fd, macho, NULL, NULL)
+#endif
+#pragma GCC diagnostic push
+// The production teardown signature currently leaves pthobj_size unused.
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#include "termination.inc"
+#pragma GCC diagnostic pop
+#if !MLDR_HAS_PROTOCOL
+#undef dserver_rpc_checkout
+#undef dserver_rpc_explicit_checkout
+#endif
+#undef syscall
+#undef pthread_sigmask
+
+static void add_environment(const char* text) {
+    size_t length = strlen(text) + 1;
+    require(environment_count + 1 < 16 && environment_used + length <= sizeof(environment_storage), "bounded test environment");
+    char* value = environment_storage + environment_used;
+    memcpy(value, text, length); environment_used += length;
+    original_environment[environment_count++] = value;
+    original_environment[environment_count] = NULL;
+}
+static void reset(const char* carrier, bool separate) {
+    memset(&mldr_load_results, 0, sizeof(mldr_load_results));
+    memset(&__dserver_socket_address_data, 0, sizeof(__dserver_socket_address_data));
+    memset(stack_storage, 0, sizeof(stack_storage));
+    event_count = 0; events[0] = 0;
+    legacy_calls = begin_calls = complete_calls = lifetime_creations = close_calls = 0;
+    advertised_version = DSERVER_EXEC_PROTOCOL_VERSION;
+    version_error = legacy_error = begin_error = complete_error = fail_stage = exited = retry_calls = 0;
+    arguments_ok = pidfd_kernel = true;
+    mapping_conflict = image_loaded = stack_ready = guest_started = false;
+    guest_carrier = native_carrier = original_carrier = ordinary_env_preserved = false;
+    retry_carrier = real_retry = false;
+    expected_process = 99; expected_attempt = 7; expected_lifetime = -1;
+    environment_used = environment_count = 0;
+    add_environment("KEEP_ONE=first");
+    add_environment("__mldr_sockpath=/private/controlled.sock");
+    add_environment("KEEP_TWO=second");
+    if (carrier) add_environment(carrier);
+    memcpy(native_environment, original_environment, sizeof(native_environment));
+    environ = separate ? native_environment : original_environment;
+    const char first[] = "mldr!/guest/control";
+    const char second[] = "guest-argv0";
+    memcpy(argument_storage, first, sizeof(first));
+    memcpy(argument_storage + sizeof(first), second, sizeof(second));
+    arguments[0] = argument_storage; arguments[1] = argument_storage + sizeof(first); arguments[2] = NULL;
+}
+static void invoke(void) {
+    if (setjmp(outcome) == 0) {
+        (void)actual_loader_main(2, arguments, original_environment);
+        require(false, "loader must transfer control or terminate");
+    }
+}
+
+static void registration_controls(void) {
+#if MLDR_HAS_PROTOCOL
+    int stack;
+    struct load_results lr = {0};
+    reset(NULL, false); expected_lifetime = 31;
+    CHECK(checkin_process(&lr, &stack, 31) == 0 && !strcmp(events, "KV") && arguments_ok,
+          "initial registration sends its lifetime reader before version negotiation");
+    reset(NULL, false); legacy_error = -EIO;
+    CHECK(checkin_process(&lr, &stack, -1) == -EIO && !strcmp(events, "K"),
+          "initial check-in failure stops before version negotiation");
+    reset(NULL, false); advertised_version = 0;
+    CHECK(checkin_process(&lr, &stack, -1) == -EPROTONOSUPPORT && !strcmp(events, "KV"),
+          "initial registration rejects an unmatched server version");
+    lr.has_exec_transition = true; lr.exec_transition = (dserver_exec_transition_t){99, 7};
+    reset(NULL, false);
+    CHECK(checkin_process(&lr, &stack, -1) == 0 && !strcmp(events, "VB") && arguments_ok,
+          "managed check-in negotiates before sending the exact operation tuple");
+    reset(NULL, false); advertised_version = 2;
+    CHECK(checkin_process(&lr, &stack, -1) == -EPROTONOSUPPORT && !strcmp(events, "V") && !legacy_calls && !begin_calls,
+          "managed version mismatch sends no new call and has no legacy fallback");
+    reset(NULL, false); version_error = -EPROTO;
+    CHECK(checkin_process(&lr, &stack, -1) == -EPROTO && !strcmp(events, "V"),
+          "known-RPC transport failure is preserved without a new call");
+    reset(NULL, false); begin_error = -ESTALE;
+    CHECK(checkin_process(&lr, &stack, -1) == -ESTALE && !strcmp(events, "VB") && !legacy_calls,
+          "managed begin rejection preserves the error and never falls back");
+#endif
+}
+
+static void startup_controls(void) {
+    const char* token = "__mldr_exec=1:99:7";
+    reset(NULL, false); invoke();
+    CHECK(guest_started && !strcmp(events, "LKVRQISDNUAG") && !complete_calls && arguments_ok,
+          "initial launch keeps legacy registration and never completes an exec attempt");
+    reset(token, false); invoke();
+    CHECK(guest_started && !strcmp(events, "LVBRQISDNUACG") && complete_calls == 1 && !legacy_calls && arguments_ok,
+          "managed completion follows loading, real stack construction and per-image metadata");
+    CHECK(!guest_carrier && !native_carrier && !original_carrier && ordinary_env_preserved,
+          "carrier is absent from native and original environments and the actual guest stack");
+    CHECK(!lifetime_creations && __dserver_process_lifetime_pipe_fd == -1,
+          "managed pidfd lifetime requires no inherited pipe or replacement pipe");
+    reset(token, true); invoke();
+    CHECK(guest_started && !guest_carrier && !native_carrier && !original_carrier && ordinary_env_preserved,
+          "separate native environ preserves ordinary strings while removing a final carrier");
+    reset("__mldr_exec=1:99:7", true);
+    add_environment("TAIL=preserved");
+    memcpy(native_environment, original_environment, sizeof(native_environment));
+    invoke();
+    CHECK(guest_started && !guest_carrier && !original_carrier && ordinary_env_preserved &&
+          getenv("TAIL") && !strcmp(getenv("TAIL"), "preserved"),
+          "middle carrier removal preserves subsequent native environment addresses");
+    reset(NULL, false); pidfd_kernel = false; expected_lifetime = 31; invoke();
+    CHECK(guest_started && lifetime_creations == 1 && arguments_ok && strstr(events, "KV"),
+          "legacy-kernel initial launch delivers its created lifetime reader first");
+    reset(token, false); pidfd_kernel = false; invoke();
+    CHECK(!guest_started && !legacy_calls && !begin_calls && !complete_calls && !lifetime_creations,
+          "managed legacy-kernel launch rejects a missing writer without inventing a lifetime");
+    reset(token, false); pidfd_kernel = false;
+    add_environment("__mldr_lifetime_pipe=41"); environ = original_environment; invoke();
+    CHECK(guest_started && !lifetime_creations && __dserver_process_lifetime_pipe_fd == 141 && arguments_ok,
+          "managed legacy-kernel launch preserves its inherited writer through placement");
+    reset(token, false); complete_error = -ESTALE; invoke();
+    CHECK(!guest_started && complete_calls == 1 && image_loaded && stack_ready && exited == 1,
+          "completion rejection terminates the replacement before guest code");
+    for (int stage = 1; stage <= 6; ++stage) {
+        reset(token, false); fail_stage = stage; invoke();
+        CHECK(!guest_started && !complete_calls && exited == 1,
+              "load, stack or image-metadata failure cannot complete or enter guest code");
+    }
+    reset(token, false); begin_error = -ESTALE; invoke();
+    CHECK(!guest_started && begin_calls == 1 && !legacy_calls && !complete_calls && exited == 1,
+          "managed check-in rejection cannot enter loading completion or guest code");
+    reset(token, false); advertised_version = 0; invoke();
+    CHECK(!guest_started && !begin_calls && !legacy_calls && !complete_calls && exited == 1,
+          "unmatched protocol cannot send new exec calls or run the managed image");
+    reset(token, false); version_error = -EIO; invoke();
+    CHECK(!guest_started && !begin_calls && !legacy_calls && !complete_calls && exited == 1,
+          "version-query failure has no managed fallback");
+    const char* bad[] = {"__mldr_exec=", "__mldr_exec=1:0:7", "__mldr_exec=1:99:0", "__mldr_exec=2:99:7",
+                         "__mldr_exec=01:99:7", "__mldr_exec=1:99:7x", "__mldr_exec=1:18446744073709551616:7"};
+    for (size_t i = 0; i < sizeof(bad)/sizeof(bad[0]); ++i) {
+        reset(bad[i], false); invoke();
+        CHECK(!guest_started && !events[0] && exited == 1,
+              "malformed carrier is rejected before loader registration or mapping");
+    }
+    reset(token, false); add_environment(token); environ = original_environment; invoke();
+    CHECK(!guest_started && !events[0] && exited == 1, "duplicate original carriers cannot be hidden by getenv");
+    reset("__mldr_exec=1:18446744073709551615:18446744073709551615", false);
+    expected_process = expected_attempt = UINT64_MAX; invoke();
+    CHECK(guest_started && arguments_ok && complete_calls == 1, "maximum uint64 identities reach begin and completion unchanged");
+    reset("__mldr_exec_extra=ordinary", false); invoke();
+    CHECK(guest_started && legacy_calls == 1 && !begin_calls && !complete_calls && getenv("__mldr_exec_extra"),
+          "similar ordinary variable names are preserved without selecting managed exec");
+}
+
+static void retry_controls(void) {
+    reset("__mldr_exec=1:99:7", false);
+    struct load_results lr = {.argv = arguments, .envp = original_environment};
+    process_special_env(&lr); mapping_conflict = true;
+    ensure_top_range_free(&lr, true, 65536);
+    CHECK(retry_calls == 1 && retry_carrier && !legacy_calls && !begin_calls && getenv(DSERVER_EXEC_ENV_NAME),
+          "layout retry retains the exact carrier before registration and after returning failure");
+    reset("__mldr_exec=1:99:7", false);
+    lr = (struct load_results){.argv = arguments, .envp = original_environment};
+    process_special_env(&lr);
+    if (!setjmp(outcome)) reexec32(arguments);
+    CHECK(retry_calls == 1 && retry_carrier && !legacy_calls && !begin_calls && getenv(DSERVER_EXEC_ENV_NAME),
+          "architecture re-exec carries the exact operation before registration");
+}
+
+static void termination_controls(void) {
+    for (volatile int explicit = 0; explicit < 2; ++explicit) {
+        for (volatile int failing = 0; failing < 2; ++failing) {
+            arguments_ok = true; checkout_calls = explicit_checkout_calls = 0;
+            checkout_error = failing ? -EIO : 0; t_server_socket = explicit ? 51 : -1;
+            if (!setjmp(t_jmpbuf)) __darling_thread_terminate((void*)42, 123, 0);
+            CHECK(arguments_ok && checkout_calls == (unsigned)!explicit && explicit_checkout_calls == (unsigned)explicit &&
+                  t_freeaddr == (void*)42 && t_freesize == 123,
+                  "native thread teardown supplies null exec outputs and preserves its exit route");
+        }
+    }
+}
+
+static void retry_child(char** argv) {
+    real_retry = mapping_conflict = true;
+    expected_process = 99; expected_attempt = 7;
+    retry_pipe = atoi(argv[2]);
+    dserver_exec_transition_t transition; bool present;
+    if (!dserver_exec_transition_from_env((const char* const*)environ, &transition, &present) || !present ||
+        transition.process_identity != 99 || transition.attempt != 7) _exit(4);
+    struct load_results lr = {.argv = argv};
+    ensure_top_range_free(&lr, true, 65536);
+    if (!getenv(LAYOUT_RETRY_ENV) || strcmp(getenv(LAYOUT_RETRY_ENV), "8") || write(retry_pipe, "D", 1) != 1) _exit(5);
+    _exit(0);
+}
+
+static void native_retry_control(void) {
+    environ = original_environ;
+    int pipefd[2]; require(pipe(pipefd) == 0, "native retry pipe");
+    fflush(NULL);
+    pid_t child = fork(); require(child >= 0, "native retry child");
+    if (child == 0) {
+        close(pipefd[0]); char descriptor[32]; snprintf(descriptor, sizeof(descriptor), "%d", pipefd[1]);
+        if (setenv(DSERVER_EXEC_ENV_NAME, "1:99:7", 1) || setenv(LAYOUT_RETRY_ENV, "7", 1)) _exit(6);
+        char* args[] = {"/proc/self/exe", "--retry-carrier", descriptor, NULL};
+        execv(args[0], args); _exit(7);
+    }
+    close(pipefd[1]);
+    char observed[4] = {0}; size_t used = 0; bool blocked = false;
+    for (;;) {
+        struct pollfd wait = {.fd = pipefd[0], .events = POLLIN};
+        if (poll(&wait, 1, 3000) <= 0) { blocked = true; break; }
+        char byte; ssize_t amount = read(pipefd[0], &byte, 1);
+        if (!amount) break;
+        if (amount != 1 || used >= sizeof(observed) - 1) { blocked = true; break; }
+        observed[used++] = byte;
+    }
+    if (blocked) kill(child, SIGKILL);
+    close(pipefd[0]); int status;
+    require(waitpid(child, &status, 0) == child, "reap native retry child");
+    CHECK(!blocked && WIFEXITED(status) && WEXITSTATUS(status) == 0 && !strcmp(observed, "HD"),
+          "actual native loader retry replacement preserves the carrier and stops at its budget");
+}
+
+int main(int argc, char** argv) {
+    original_environ = environ;
+    if (argc == 3 && !strcmp(argv[1], "--retry-carrier")) retry_child(argv);
+    registration_controls(); startup_controls(); retry_controls(); termination_controls(); native_retry_control();
+    environ = original_environ;
+    printf("loader exec checks=%u failures=%u\n", checks, failures);
+    return failures ? 1 : 0;
+}

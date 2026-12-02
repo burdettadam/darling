@@ -168,6 +168,11 @@ COMPONENT_HOST_CASES = (
     "xnu_process_info_credentials",
     "libinfo_reentrant_storage",
     "libinfo_cold_initialization",
+    "darlingserver_fork_completion",
+    "darlingserver_readable_object",
+    "darlingserver_exec_protocol_transport",
+    "mldr_exec_transition",
+    "mldr_xnu_exec_transition",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 

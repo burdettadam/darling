@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <darlingserver/exec-transition.h>
 
 struct load_results {
 	unsigned long mh;
@@ -25,6 +26,11 @@ struct load_results {
 	char* socket_path;
 	int kernfd;
 	int lifetime_pipe;
+
+	// Private matched-runtime operation identity, not executable authority.
+	// Retained through loader retries; never placed on the guest stack.
+	dserver_exec_transition_t exec_transition;
+	bool has_exec_transition;
 
 	// seal the read-only segments of the images mldr maps (code_signing_gate())
 	bool seal_images;

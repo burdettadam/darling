@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Compile actual loader bodies and stack builder with controlled native boundaries."""
+from pathlib import Path
+import argparse
+import os
+import re
+import shlex
+import subprocess
+import tempfile
+
+
+def function(source, name, optional=False):
+    # Mask comments/literals without moving offsets; extract the complete
+    # definition, never a prototype or a hand-written replacement body.
+    token = r'/\*[\s\S]*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\''
+    masked = re.sub(token, lambda match: re.sub(r'[^\n]', ' ', match[0]), source)
+    match = re.search(r'(?m)^[^\n;{}]*\b' + re.escape(name) + r'\([^;{}]*\)\s*\{', masked)
+    if not match:
+        if optional:
+            return ''
+        raise ValueError('missing actual source function: ' + name)
+    opening = masked.index('{', match.start())
+    depth = 0
+    for end in range(opening, len(masked)):
+        depth += (masked[end] == '{') - (masked[end] == '}')
+        if not depth:
+            return source[match.start():end + 1] + '\n'
+    raise ValueError('unterminated actual source function: ' + name)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source-root', type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument('--cc', default=os.environ.get('CC_FOR_BUILD', 'cc'))
+    parser.add_argument('--sanitize', action='store_true')
+    parser.add_argument('--baseline', help='read exact root commit files without moving the checkout')
+    args = parser.parse_args()
+    root = args.source_root.resolve()
+    fixture = Path(__file__).with_name('exec_transition.c')
+
+    def read(relative):
+        if args.baseline:
+            return subprocess.check_output(['git', '-C', str(root), 'show', args.baseline + ':' + relative], text=True)
+        return (root / relative).read_text()
+
+    source = read('src/startup/mldr/mldr.c')
+    threads = read('src/startup/mldr/elfcalls/threads.c')
+    with tempfile.TemporaryDirectory(prefix='darling-loader-exec-') as temporary:
+        work = Path(temporary)
+        staged = work / 'loader'
+        (staged / 'elfcalls').mkdir(parents=True)
+        for relative in ['loader.h', 'stack.c', 'elfcalls/elfcalls.h']:
+            (staged / relative).write_text(read('src/startup/mldr/' + relative))
+        config = read('src/include/darling-config.h.in')
+        system_root = re.search(r'(?m)^#define SYSTEM_ROOT .+$', config)
+        if not system_root:
+            raise ValueError('missing source-tree SYSTEM_ROOT declaration')
+        (work / 'darling-config.h').write_text(system_root[0] + '\n')
+        (work / 'environment.inc').write_text(function(source, 'process_special_env') + function(source, 'unset_special_env'))
+        checkin = function(source, 'checkin_process', optional=True)
+        (work / 'registration.inc').write_text(checkin + function(source, 'setup_space'))
+        (work / 'retry.inc').write_text(function(source, 'ensure_top_range_free') + function(source, 'reexec32'))
+        (work / 'main.inc').write_text(function(source, 'main'))
+        (work / 'termination.inc').write_text(function(threads, '__darling_thread_terminate'))
+        server = root / 'src/external/darlingserver'
+        subprocess.run(['python3', '-B', str(server / 'scripts/generate-rpc-wrappers.py'),
+                        str(work / 'darlingserver/rpc.h'), str(work / 'rpc-internal.h'),
+                        str(work / 'rpc.c'), 'darlingserver/rpc.h'], check=True)
+        command = shlex.split(args.cc) + ['-std=gnu11', '-g', '-O1', '-Wall', '-Wextra', '-Werror',
+                   '-pthread', '-I' + str(work), '-I' + str(staged), '-I' + str(server / 'include'),
+                   '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0')]
+        if args.sanitize:
+            command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
+        command += [str(fixture), '-o', str(work / 'test')]
+        subprocess.run(command, check=True)
+        result = subprocess.run([str(work / 'test')], timeout=20)
+        return result.returncode
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

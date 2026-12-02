@@ -282,8 +282,9 @@ int main(int argc, char** argv, char** envp)
 		vchroot_unexpand_interpreter(&mldr_load_results);
 	}
 
-	// adjust envp (remove special mldr variables)
-	// NOTE: same as for argv; here we assume the envp strings are contiguous
+	// Remove private variables from the original guest environment as well.
+	// setenv during a layout retry may have given native environ a different
+	// pointer array, so retain the addresses of all surviving strings.
 	for (size_t i = 0; i < mldr_load_results.envc; ++i) {
 		if (!mldr_load_results.envp[i]) {
 			mldr_load_results.envc = i;
@@ -300,21 +301,17 @@ int main(int argc, char** argv, char** envp)
 			ENV_VAR_MATCHES("__mldr_bprefs=")   ||
 			ENV_VAR_MATCHES("__mldr_sockpath=") ||
 			ENV_VAR_MATCHES("__mldr_nofile=")   ||
-			ENV_VAR_MATCHES("__mldr_layout_retry=")
+			ENV_VAR_MATCHES("__mldr_layout_retry=") ||
+			ENV_VAR_MATCHES(DSERVER_EXEC_ENV_PREFIX)
 		) {
-			size_t len_after = 0;
-			const char* orig_envp_i_plus_one = mldr_load_results.envp[i + 1];
+			char* removed_env = mldr_load_results.envp[i];
 
 			--mldr_load_results.envc;
 
-			for (size_t j = i; j < mldr_load_results.envc; ++j) {
-				mldr_load_results.envp[j] = mldr_load_results.envp[i] + len_after;
-				len_after += strlen(mldr_load_results.envp[j + 1]) + 1;
-			}
+			for (size_t j = i; j < mldr_load_results.envc; ++j)
+				mldr_load_results.envp[j] = mldr_load_results.envp[j + 1];
 			mldr_load_results.envp[mldr_load_results.envc] = NULL;
-
-			memmove(mldr_load_results.envp[i], orig_envp_i_plus_one, len_after);
-			memset(mldr_load_results.envp[i] + len_after, 0, len);
+			memset(removed_env, 0, len);
 
 			// we have to check this index again because it now points to a different string
 			--i;
@@ -360,6 +357,16 @@ int main(int argc, char** argv, char** envp)
 	// Before any of the program's code runs; it needs the darlingserver connection,
 	// and it must be called from main() (see the helper).
 	maybe_disable_ptrauth();
+
+	// Loading, code-signing checks, stack construction and image metadata have
+	// all succeeded. Only this exact replacement can complete its ordinary
+	// exec credential transition; a rejected completion never starts guest code.
+	if (mldr_load_results.has_exec_transition &&
+		dserver_rpc_exec_complete(mldr_load_results.exec_transition.process_identity,
+			mldr_load_results.exec_transition.attempt) < 0) {
+		fprintf(stderr, "Failed to complete exec transition with darlingserver\n");
+		exit(1);
+	}
 
 	start_thread(&mldr_load_results);
 
@@ -547,6 +554,15 @@ static void process_special_env(struct load_results* lr) {
 	const char* str;
 	static char root_path[4096];
 
+	// Parse the original environment: getenv would hide duplicate carriers.
+	// Keep it there until setup_space; both layout and architecture retries
+	// execute the loader again before any process registration takes place.
+	if (!dserver_exec_transition_from_env((const char* const*)lr->envp,
+		&lr->exec_transition, &lr->has_exec_transition)) {
+		fprintf(stderr, "mldr: invalid or duplicate " DSERVER_EXEC_ENV_NAME " transition\n");
+		exit(1);
+	}
+
 	lr->bprefs[0] = lr->bprefs[1] = lr->bprefs[2] = lr->bprefs[3] = 0;
 	str = getenv("__mldr_bprefs");
 
@@ -603,6 +619,7 @@ static void unset_special_env() {
 	unsetenv("__mldr_lifetime_pipe");
 	unsetenv("__mldr_nofile");
 	unsetenv(LAYOUT_RETRY_ENV);
+	unsetenv(DSERVER_EXEC_ENV_NAME);
 };
 
 int __mldr_inherited_nofile_limit(unsigned int limits[2]) {
@@ -839,6 +856,30 @@ static bool map_main_stack_i386(struct load_results* lr, unsigned long reserve) 
 }
 #endif
 
+static int checkin_process(struct load_results* lr, void* stack_hint, int lifetime_reader) {
+	int code;
+	if (!lr->has_exec_transition) {
+		// Initial registration must deliver its lifetime reader before any
+		// ordinary RPC could create this Process without the descriptor.
+		code = dserver_rpc_checkin(false, 0, stack_hint, lifetime_reader);
+		if (code < 0) return code;
+	}
+
+	uint64_t length = 0;
+	uint32_t version = 0;
+	code = dserver_rpc_mldr_path(NULL, 0, &length, &version);
+	if (code < 0) return code;
+	if (version != DSERVER_EXEC_PROTOCOL_VERSION) return -EPROTONOSUPPORT;
+
+	if (lr->has_exec_transition) {
+		// Negotiate through the known call before sending a new RPC. A managed
+		// operation never falls back to legacy initial-launch check-in.
+		return dserver_rpc_exec_checkin(lr->exec_transition.process_identity,
+			lr->exec_transition.attempt, stack_hint);
+	}
+	return 0;
+}
+
 static void setup_space(struct load_results* lr, bool is_64_bit) {
 	struct rlimit limit;
 	getrlimit(RLIMIT_STACK, &limit);
@@ -898,7 +939,7 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 
 	__dserver_main_thread_socket_fd = lr->kernfd;
 
-	int lifetime_pipe[2];
+	int lifetime_pipe[2] = { -1, -1 };
 
 	// this process is created using exec from another Darling process.
 	// darlingserver should already have the read pipe, so we don't need
@@ -916,6 +957,14 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 		}
 
 		lifetime_pipe[0] = -1;
+	} else if (lr->has_exec_transition) {
+		// Newer kernels use the existing Process pidfd and need no pipe. On
+		// older kernels exec must retain its previous writer: this protocol
+		// does not register a replacement lifetime reader at exec check-in.
+		if (!is_kernel_at_least(5, 3)) {
+			fprintf(stderr, "mldr: managed exec is missing its process lifetime pipe\n");
+			exit(1);
+		}
 	} else {
 		if (__mldr_create_process_lifetime_pipe(lifetime_pipe) == -1) {
 			fprintf(stderr, "Failed to create process lifetime pipe: %d (%s)\n", errno, strerror(errno));
@@ -929,7 +978,7 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 	__dserver_process_lifetime_pipe_fd = lifetime_pipe[1];
 
 	int dummy_stack_variable;
-	if (dserver_rpc_checkin(false, 0, &dummy_stack_variable, lifetime_pipe[0]) < 0) {
+	if (checkin_process(lr, &dummy_stack_variable, lifetime_pipe[0]) < 0) {
 		fprintf(stderr, "Failed to checkin with darlingserver\n");
 		exit(1);
 	}
