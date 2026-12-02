@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Host-only transaction controls; no guest lifecycle or authentication proof."""
 import importlib.util
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -18,6 +21,9 @@ sys.path.insert(0, str(RECIPE))
 spec = importlib.util.spec_from_file_location('transaction', RECIPE / 'delivery-transaction.py')
 transaction = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(transaction)
+spec = importlib.util.spec_from_file_location('delivery_fixtures', RECIPE / 'tests/delivery.py')
+delivery_fixtures = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(delivery_fixtures)
 CMAKE, CTEST = (sys.argv[1:3] if len(sys.argv) == 3 else (None, None))
 
 
@@ -251,6 +257,176 @@ class Transaction(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         result, unused = self.configure(scenario='unknown')
         self.assertNotEqual(result.returncode, 0)
+
+
+class SystemInventoryBinding(unittest.TestCase):
+    """Synthetic system phase evidence; these controls never qualify a guest."""
+
+    def setUp(self):
+        self.fixture = delivery_fixtures.Delivery('test_records_exact_images_and_transitive_pam_dependencies')
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.work, self.runtime = self.fixture.root, self.fixture.runtime
+        self.stage, self.build = self.work / 'sudo-system-stage', self.work / 'sudo-system-build'
+        self.fixture.stage.rename(self.stage)
+        self.fixture.build.rename(self.build)
+        self.fixture.stage, self.fixture.build = self.stage, self.build
+        self.journal = self.work / 'transaction'
+        self.source, self.run_id = 'd' * 40, '1:1'
+        self.runtime_digest = transaction.delivery.digest(self.build / 'input-manifest.json')
+        self.inventory = self.fixture.inspect()
+        self.assertEqual(self.inventory['blockers'], [])
+        transaction.save(self.work / 'inventory-control.json', self.inventory)
+        (self.work / 'logs').mkdir()
+        (self.work / 'inventory-control.json').rename(self.work / 'logs/delivery-inventory.json')
+        (self.work / 'results/phases').mkdir(parents=True)
+        identity = {'format': 1, 'phase': 'system', 'source': self.source, 'run_id': self.run_id,
+            'invocation': 'a' * 32, 'runtime_before': self.runtime_digest,
+            'verified_runtime_before': self.runtime_digest, 'command_sha256': 'b' * 64}
+        started = self.work / transaction.acceptance.phase_record_path('system', started=True)
+        transaction.save(started, identity)
+        outputs = {name: transaction.acceptance.output_digest(self.work, name)
+                   for name in transaction.acceptance.expected_outputs('system')}
+        seal = dict(identity, completed=True, command_status=0, runtime_after=self.runtime_digest,
+                    verified_runtime_after=self.runtime_digest, problems=[], outputs=outputs,
+                    started_sha256=transaction.delivery.digest(started))
+        transaction.save(self.work / transaction.acceptance.phase_record_path('system'), seal)
+        phase = transaction.acceptance.inspect_phase(self.work, 'system', self.source, self.run_id,
+                                                    self.runtime_digest)
+        self.assertEqual(phase['status'], 'passed')
+        self.report = {'source': self.source, 'run_id': self.run_id,
+            'receipt': {'status': 'passed', 'sha256': self.runtime_digest}, 'phases': {'system': phase}}
+
+    def verify(self, stage=None, build=None):
+        return transaction.verified_system_inventory(self.work, stage or self.stage, self.runtime,
+                                                     build or self.build, self.report)
+
+    def invoke(self, command, stage=None, build=None):
+        arguments = [str(RECIPE / 'delivery-transaction.py'), command,
+            '--work', str(self.work), '--transaction', str(self.journal),
+            '--source-sha', self.source, '--run-id', self.run_id,
+            '--runtime-root', str(self.runtime)]
+        if command == 'prepare':
+            arguments += ['--stage', str(stage or self.stage), '--build', str(build or self.build)]
+        prerequisites = mock.Mock(return_value=self.report)
+        if command == 'restore':
+            prerequisites.side_effect = AssertionError('restore must not require passing prerequisites')
+        # Only the public-runner/preexisting-prerequisite boundary is mocked.
+        # Inventory checks and the temporary-tree transaction remain real.
+        with mock.patch.object(sys, 'argv', arguments), \
+                mock.patch.object(transaction, 'check_runner'), \
+                mock.patch.object(transaction, 'prerequisite_report', prerequisites), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return transaction.main()
+
+    def test_exact_inventory_is_bound_during_preparation(self):
+        inspection, checksum = self.verify()
+        self.assertEqual(inspection, self.inventory)
+        self.assertEqual(checksum, transaction.delivery.digest(self.work / 'logs/delivery-inventory.json'))
+        self.assertEqual(self.invoke('prepare'), 0)
+        plan = json.loads((self.journal / 'plan.json').read_text())
+        self.assertEqual(plan['inventory_sha256'], checksum)
+        self.assertEqual(plan['stage_inventory'], self.inventory['files'])
+        self.assertEqual(json.loads((self.journal / 'state.json').read_text())['status'], 'prepared')
+        self.assertFalse((self.runtime / 'usr/bin/sudo').exists())
+
+    def test_coherent_image_configuration_and_signing_rewrite_is_not_a_new_qualification(self):
+        (self.stage / 'usr/bin/sudo').write_bytes(delivery_fixtures.image('/usr/lib/libSystem.B.dylib') + b'changed')
+        (self.stage / 'usr/bin/sudo').chmod(0o4755)
+        (self.build / 'config.h').write_text('#define HAVE_PAM 1\n#define OTHER_BUILD_SETTING 1\n')
+        self.fixture.receipt()
+        # Ordinary inspection accepts this internally consistent new build.
+        # It must still fail against the actual previously sealed inventory.
+        self.assertEqual(self.fixture.inspect()['blockers'], [])
+        with self.assertRaises(ValueError):
+            self.invoke('prepare')
+        self.assertFalse(self.journal.exists())
+        self.assertFalse((self.runtime / 'usr/bin/sudo').exists())
+
+    def test_unsigned_staged_policy_changes_cannot_reuse_old_inventory(self):
+        policy = self.stage / 'etc/sudoers'
+        policy.chmod(0o640)
+        policy.write_text('different synthetically valid policy\n')
+        policy.chmod(0o440)
+        self.assertEqual(self.fixture.inspect()['blockers'], [])
+        with self.assertRaises(ValueError):
+            self.invoke('prepare')
+        self.assertFalse(self.journal.exists())
+
+    def test_alternate_or_aliased_inputs_cannot_leave_canonical_receipts_untouched(self):
+        alternate_stage, alternate_build = self.work / 'other-stage', self.work / 'other-build'
+        shutil.copytree(self.stage, alternate_stage)
+        shutil.copytree(self.build, alternate_build)
+        for stage, build in ((alternate_stage, self.build), (self.stage, alternate_build),
+                             (alternate_stage, alternate_build)):
+            with self.subTest(stage=stage.name, build=build.name):
+                with self.assertRaises(ValueError):
+                    self.invoke('prepare', stage, build)
+                self.assertFalse(self.journal.exists())
+        self.stage.rename(self.work / 'moved-stage')
+        self.stage.symlink_to(self.work / 'moved-stage')
+        with self.assertRaises(ValueError):
+            self.invoke('prepare')
+
+    def test_inventory_file_cannot_be_replaced_after_its_phase_is_sealed(self):
+        value = dict(self.inventory, extra='unsealed addition')
+        transaction.save(self.work / 'logs/delivery-inventory.json', value)
+        with self.assertRaises(ValueError):
+            self.invoke('prepare')
+        self.assertFalse(self.journal.exists())
+
+    def test_configuration_only_drift_is_rejected_at_apply_and_prepared_restore_is_available(self):
+        self.invoke('prepare')
+        (self.build / 'config.h').write_text('#define HAVE_PAM 1\n#define OTHER_BUILD_SETTING 1\n')
+        self.fixture.receipt()
+        self.assertEqual(self.fixture.inspect()['blockers'], [])
+        with mock.patch.object(transaction, 'apply_plan') as apply:
+            with self.assertRaises(ValueError):
+                self.invoke('apply')
+            apply.assert_not_called()
+        (self.work / 'logs/delivery-inventory.json').unlink()
+        self.assertEqual(self.invoke('restore'), 0)
+        state = json.loads((self.journal / 'state.json').read_text())
+        self.assertEqual(state['status'], 'restored')
+        self.assertTrue(state['no_effects'])
+        self.assertFalse((self.runtime / 'usr/bin/sudo').exists())
+
+    def test_dependency_drift_after_prepare_is_rejected_before_any_apply(self):
+        self.invoke('prepare')
+        dependency = self.runtime / 'usr/lib/pam/fixture.so.2'
+        dependency.write_bytes(dependency.read_bytes() + b'changed dependency')
+        self.assertEqual(self.fixture.inspect()['blockers'], [])
+        with mock.patch.object(transaction, 'apply_plan') as apply:
+            with self.assertRaises(ValueError):
+                self.invoke('apply')
+            apply.assert_not_called()
+        self.assertEqual(json.loads((self.journal / 'state.json').read_text())['status'], 'prepared')
+        self.assertEqual(self.invoke('restore'), 0)
+
+    def test_applied_original_can_be_restored_after_build_and_dependency_evidence_is_lost(self):
+        original = self.fixture.write(self.runtime, 'usr/bin/sudo', b'original temporary fixture', 0o755)
+        before = transaction.object_receipt(original)
+        self.invoke('prepare')
+        plan = json.loads((self.journal / 'plan.json').read_text())
+        # Native ownership for this low-level host tree only; no CLI override.
+        owner = [os.getuid(), os.getgid()]
+        plan['native_owner'] = owner
+        for item in plan['files']:
+            item['installed'].update(uid=owner[0], gid=owner[1])
+        for item in plan['directories']:
+            item['native_owner'] = owner
+        transaction.save(self.journal / 'plan.json', plan)
+        transaction.save(self.journal / 'plan.sha256.json',
+                         {'sha256': transaction.delivery.digest(self.journal / 'plan.json')})
+        transaction.apply_plan(plan, self.journal)
+        (self.build / 'signing-manifest.json').unlink()
+        (self.work / 'logs/delivery-inventory.json').unlink()
+        dependency = self.runtime / 'usr/lib/pam/fixture.so.2'
+        dependency.write_bytes(b'changed temporary dependency')
+        with mock.patch.object(transaction, 'verified_system_inventory',
+                               side_effect=AssertionError('restore must not requalify inputs')):
+            self.assertEqual(self.invoke('restore'), 0)
+        self.assertEqual(transaction.object_receipt(original), before)
 
 
 if __name__ == '__main__':

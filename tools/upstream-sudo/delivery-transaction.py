@@ -223,6 +223,12 @@ def restore_plan(plan, transaction):
     state = json.loads((transaction / 'state.json').read_text())
     if state['status'] == 'restored':
         raise ValueError('Transaction is already restored')
+    if state['status'] == 'prepared':
+        # apply_plan marks itself applying before touching any destination.
+        # Failed prerequisite/inventory rechecks therefore leave a safe no-op.
+        state.update(status='restored', no_effects=True, retained_state_directories=[])
+        save(transaction / 'state.json', state)
+        return state
     if state['status'] not in ('applying', 'installed'):
         raise ValueError('No applied transaction can be restored')
     for item in plan['preserved']:
@@ -316,6 +322,42 @@ def prerequisite_report(work, source_sha, run_id):
     return report
 
 
+def verified_system_inventory(work, stage, runtime, build, report):
+    """Bind today's inputs to the actual inventory sealed by the system phase."""
+    for path, name in ((stage, 'sudo-system-stage'), (build, 'sudo-system-build')):
+        if path != work / name or path.resolve() != path or not path.is_dir():
+            raise ValueError('Delivery requires this experiment\'s canonical ' + name + ' directory')
+    phase = report['phases']['system']
+    if phase.get('status') != 'passed':
+        raise ValueError('A completed matching system phase is required for delivery')
+
+    def check_phase():
+        current = acceptance.inspect_phase(work, 'system', report['source'], report['run_id'],
+                                           report['receipt']['sha256'])
+        if current != phase:
+            raise ValueError('System phase evidence changed after prerequisite verification')
+
+    check_phase()
+    seal = json.loads((work / acceptance.phase_record_path('system')).read_text())
+    name = 'logs/delivery-inventory.json'
+    expected_digest = seal['outputs'].get(name)
+    content = (work / name).read_bytes()
+    if not expected_digest or hashlib.sha256(content).hexdigest() != expected_digest:
+        raise ValueError('Delivery inventory does not match the completed system phase')
+    recorded = json.loads(content)
+    if (not isinstance(recorded, dict) or recorded.get('format') != 1 or
+            recorded.get('kind') != 'sudo-system-delivery' or recorded.get('blockers') != [] or
+            recorded.get('build_configuration', {}).get('inputs_sha256') != report['receipt']['sha256']):
+        raise ValueError('Sealed delivery inventory does not describe this qualified source/runtime cohort')
+    inspection = delivery.inspect(stage, runtime, build, ['sudo'])
+    if inspection['blockers']:
+        raise ValueError('System stage inspection remains incomplete')
+    if inspection != recorded:
+        raise ValueError('Current system stage, build or dependencies differ from the sealed delivery inventory')
+    check_phase()
+    return inspection, expected_digest
+
+
 def verify_live_sources(work, source_sha):
     """Recheck actual sources/images, as the original unprivileged runner user."""
     receipt = acceptance.source_receipt(work, source_sha)
@@ -384,13 +426,12 @@ def main():
             parser.error('prepare requires --stage and --build')
         report = prerequisite_report(work, args.source_sha, args.run_id)
         stage, build = args.stage.resolve(), args.build.resolve()
-        if work not in stage.parents or work not in build.parents:
-            parser.error('Build and stage must belong to this experiment')
-        inspection = delivery.inspect(stage, runtime, build, ['sudo'])
-        if inspection['blockers']:
-            raise ValueError('System stage inspection remains incomplete')
+        inspection, inventory_digest = verified_system_inventory(work, stage, runtime, build, report)
         plan = make_plan(stage, runtime)
+        if plan['stage_inventory'] != inspection['files']:
+            raise ValueError('System stage changed while the transaction was being prepared')
         plan.update(source=args.source_sha, run_id=args.run_id, build=str(build),
+                    inventory_sha256=inventory_digest,
                     prerequisite_sha256=hashlib.sha256(json.dumps(report, sort_keys=True).encode()).hexdigest())
         transaction.mkdir(mode=0o700)
         save(transaction / 'prerequisites.json', report)
@@ -413,6 +454,10 @@ def main():
             raise ValueError('Prerequisite evidence changed after preparation')
         if json.loads((transaction / 'state.json').read_text())['status'] != 'prepared':
             raise ValueError('Transaction application cannot be repeated')
+        unused_inspection, inventory_digest = verified_system_inventory(
+            work, Path(plan['stage']), runtime, Path(plan['build']), report)
+        if inventory_digest != plan.get('inventory_sha256'):
+            raise ValueError('Delivery inventory differs from the prepared transaction')
         result = apply_plan(plan, transaction)
     else:
         result = restore_plan(plan, transaction)

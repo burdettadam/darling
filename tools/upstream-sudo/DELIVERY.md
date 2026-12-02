@@ -91,8 +91,18 @@ ownership, direct and active policy, real PAM, commands and prefix lifecycle.
 The normal manifest verifier rechecks actual clean source/gitlinks and installed
 runtime bytes immediately before preparation and application. It runs as the
 original unprivileged runner user, without broadening Git's ownership trust.
-The system stage is independently inspected again during preparation. Current
-missing PAM and milestone 1 results prevent this transaction from applying.
+Preparation and application each inspect the canonical
+`$work/sudo-system-stage` against `$work/sudo-system-build` and the stopped
+runtime. The complete fresh result must equal `logs/delivery-inventory.json`
+from the validated system-phase seal, including staged files and modes,
+configuration/signing/input digests, source cohort, runtime dependency images
+and PAM profiles. A different but internally consistent build is not qualified
+by an earlier inventory. Alternate build/stage directories and aliases are
+rejected. The journal records the sealed inventory digest, and application
+requires that same digest again before any file changes. The phase evidence is
+rechecked around inspection, so a concurrent inventory/seal change is rejected.
+Current missing PAM and milestone 1 results prevent this transaction from
+applying.
 
 The interface is:
 
@@ -130,10 +140,14 @@ cross-filesystem backup is refused. New payload ownership is native `0:0`, with
 staged modes applied after ownership changes. Guest-visible ownership remains
 a runtime assertion, not a claim derived from native metadata.
 
-Restoration does not require the qualification ledger to remain green: a failed
-test must still be recoverable. It verifies the whole affected file set before
-restoring anything, preserves intervening edits, and can restore an original
-after an interrupted payload copy. Existing configurations are never replaced.
+Restoration does not require the qualification ledger or build/inventory inputs
+to remain valid: a failed test or missing build receipt must still be
+recoverable. A prepared transaction rejected by a later input recheck has made
+no file changes and restores as an explicit successful no-op. For an applying
+or installed transaction, restoration verifies the whole affected file set
+before restoring anything, preserves intervening edits, and can restore an
+original after an interrupted payload copy. Existing configurations are never
+replaced.
 New runtime-created state is retained; nonempty new directories are recorded
 instead of recursively deleted. Access/change timestamps affected by inspection
 or rename are not claimed to be unchanged. The JSON journal distinguishes
@@ -213,8 +227,11 @@ configure layouts, immutable build/signing inputs, dependency and service
 omissions, guest absolute symlinks, mode checks, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
 
-The registered `upstream_sudo_delivery_transaction` runs 14 additional host and
+The registered `upstream_sudo_delivery_transaction` runs 22 additional host and
 CTest-discovery controls, including original inode/hardlink/xattr restoration,
 interrupted installation, preservation after edits, and all 19 reused normal-path
-cases for each scenario. These controls never execute the synthetic guest runner
-and do not supply runtime or package-manager acceptance evidence.
+cases for each scenario. Inventory controls reject coherently rewritten signed
+images/configuration, changed unsigned policy, alternate inputs, changed sealed
+inventory and runtime-dependency drift after preparation; restoration remains
+available after those failures. These controls never execute the synthetic
+guest runner and do not supply runtime or package-manager acceptance evidence.
