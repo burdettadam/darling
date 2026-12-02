@@ -10,6 +10,13 @@ the system inventory lacked `/etc/pam.d/sudo`. See
 Subsequent fixture and transaction work below has not yet supplied passing guest
 acceptance evidence.
 
+The second candidate, `20cc8b5480cfc96bfc2733ec74b4d9eba04208e0`, recorded
+5 passed, 11 failed and 6 not-run gates. Both layouts passed 21/21 recipe tests;
+account preparation/install/restore completed, but direct guest suites were not
+reached. The post-install restart timed out, with cause unresolved. See
+[SECOND-CANDIDATE-RESULTS.md](SECOND-CANDIDATE-RESULTS.md) for the preserved
+results, confirmed fixture fixes and remaining evidence.
+
 Milestone 1 (ownership backend and process-lifecycle boundaries) belongs to the
 other chat. Its implementation and qualification remain prerequisites; this
 track does not replace that work. The continuation starts at candidate
