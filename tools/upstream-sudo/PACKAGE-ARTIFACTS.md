@@ -44,8 +44,8 @@ The four fixed phase outputs are:
 |---|---|
 | `results/package-artifacts.status` | `blocked`, `1` for failure, or `0` after actual archive inspection |
 | `package-artifacts/results/prerequisites.json` | Exact prior acceptance report |
-| `package-artifacts/results/report.json` | Blockers, source-copy summary, command/log hashes, and final preparation result |
-| `package-artifacts/results/archives.json` | Created only after all actual archives and native build metadata pass inspection |
+| `package-artifacts/results/report.json` | Blockers, source-copy summary, command/log hashes, original-identity checks, and candidate summary |
+| `package-artifacts/results/archives.json` | Created only after all actual archives, native candidate/runtime projection, build metadata and final original-identity checks pass |
 
 Missing prerequisites produce a blocked report with an empty command list,
 `guest_execution=false`, `installation_changed=false`, and
@@ -66,7 +66,11 @@ copies tracked source and recursive-component files into
 `package-artifacts/source`, preserving actual materialized LFS bytes and symlink
 targets. Git metadata and untracked checkout files are not copied. The original
 checkout, installed runtime, stage and build receipts remain separate. Tracked
-source content is checked again before and after the native build.
+source content is checked again before and after the native build. The final
+check runs even when the build or archive inspection fails: it independently
+checks the original source and installed runtime, then the completed source
+copy. The exact original `runtime-inputs.json` bytes must retain their earlier
+digest. A coherent replacement of that receipt cannot excuse runtime drift.
 
 The runner calls the existing recipe, as an ordinary host user:
 
@@ -78,15 +82,24 @@ DARLING_SUDO_VERIFIED_CHECKOUT="$verified_checkout" \
 DARLING_SUDO_SOURCE_SHA="$candidate_sha" \
 DARLING_SUDO_RUN_ID="$run_id:$run_attempt" \
 CCACHE_DISABLE=1 \
-sh tools/debian/make-deb --indep-only
+sh tools/debian/make-deb
 ```
 
-This builds the existing **Debian architecture-independent package set** with
-x86_64 Mach-O slices. It is not a CLI-only archive wrapper, a native
-`darling-core-native` build, or an all-architecture build. The Debian package's
-`Architecture: all` and the guest image's `x86_64` slice describe different
-things and are recorded separately. The existing Debian component graph,
-dependency generation, mode-restoration and conffile hooks remain in use.
+The existing no-option recipe invokes `debuild -b`, building **both** the
+architecture-independent package collection with x86_64 Mach-O slices and
+`darling-core-native` for the native amd64 host. One invocation generates one
+real source version/changelog for both package classes. It does not assign a
+different version to manufacture a baseline or an upgrade. The native build
+uses the existing `debbuild-native`, `DARLING_BUILD_MACHO=OFF` and `core_native`
+component; the independent build uses `debbuild` and the existing component
+collection. The normal build-dependency checks, native tests, dependency
+generation, stripping, mode-restoration and conffile hooks remain enabled.
+
+The Debian guest packages' `Architecture: all`, the native package's `amd64`,
+and the guest images' x86_64 slices describe different things. These are recorded
+separately; this is not an all-architecture build. The generated collection may
+contain mutually conflicting GUI/developer variants, so it is not an install
+argument list. The concrete CLI dependency subset is derived as described below.
 
 The native recipe runs with stdin closed, a two-hour command bound, and retained
 stdout/stderr hashes. On timeout its process group is killed. The command does
@@ -108,9 +121,11 @@ Exactly one new unsigned `.changes` file must enumerate the outputs. Every
 SHA-256 and size must match; the `Files` and checksum inventories must agree.
 Unlisted `.deb`/`.ddeb` files are rejected. Actual archive package names and
 versions must equal the `.changes` `Binary` and `Version` fields. The output
-receipt binds the complete emitted indep archive set and its build metadata.
+receipt binds the complete emitted combined archive set and its build metadata,
+including any actual native debug-symbol archives. A missing native package,
+mixed source/version, or non-amd64 native package fails inspection.
 
-The runner requires the native `debuild` and `dpkg-deb` tools. Their absence is a
+The runner requires the native `debuild`, `dpkg-deb` and `dpkg` tools. Their absence is a
 failure after qualification, not permission to substitute a simulated builder.
 RPM production and inspection are outside this increment and remain untested.
 
@@ -123,10 +138,15 @@ python3 tools/upstream-sudo/package_artifacts.py \
   --selection "$work/package-artifacts/source/debbuild/sudo-package-selection.json" \
   --archive "$work/package-artifacts/darling-cli_VERSION_all.deb" \
   --archive "$work/package-artifacts/darling-system_VERSION_all.deb" \
+  --archive "$work/package-artifacts/darling-core_VERSION_all.deb" \
+  --archive "$work/package-artifacts/darling-core-native_VERSION_amd64.deb" \
+  --archive "$work/package-artifacts/darling-cli-gui-common_VERSION_all.deb" \
+  --archive "$work/package-artifacts/darling-cli-python2-common_VERSION_all.deb" \
   --output "$work/package-artifacts/results/archives.json"
 ```
 
-Supply the full relevant archive set. The standalone tool records ownership
+The example names the current CLI closure; add a repeated `--archive` for every
+other emitted archive when inspecting a complete build. The standalone tool records ownership
 only within the explicitly supplied set; it does not claim the native package
 database or an omitted package has been inspected. The generator additionally
 requires the complete output set from the real `.changes` file. Output files are
@@ -160,15 +180,96 @@ the complete archive's digest/size. It requires:
   parent aliases, hard-link cycles, unsupported special objects, or unreviewed
   archive ACL/xattr metadata.
 
-The selection and every archive are checked again after inspection. Selection
+The selection and every archive are checked again after successful inspection;
+selection/live identity is also rechecked after failed inspection. Selection
 loading repeats the prerequisite, clean-source/runtime and canonical sealed
 inventory comparison. Configuration/signing/image changes cannot be excused by
 updating a local selection JSON. Native dpkg tool identity/version and the source,
 run, runtime, system-inventory and selection digests accompany the receipt.
 
-Dependency fields are preserved for review; their presence does not establish
-that a native package manager can resolve/install them. This increment does not
-provide a missing exact-version native package or a previous released baseline.
+## Candidate set and CLI dependency closure
+
+`package_candidate.py` consumes the decoded real archives. It requires one
+amd64 `darling-core-native`, the existing architecture-all CLI components, and
+one `darling` source/version across the collection. Its `candidate_set` receipt
+binds the source SHA, actual package/version/architecture identities and each
+archive's hash, size and path. It does not infer Git provenance from a Debian
+version: the runner separately binds the materialized source copy to the exact
+verified checkout and records the real `.changes` output inventory.
+
+Starting at `darling-cli`, it follows the actual binary `Depends` and
+`Pre-Depends` fields through concrete candidate archives. Version constraints
+use native `dpkg --compare-versions`; `darling-core` must require exactly the
+same-version native core. Missing or ambiguous internal alternatives, mixed
+candidate/external alternatives, virtual candidate providers, unsupported
+architecture qualifiers, and an applicable `Conflicts`/`Breaks` relationship
+inside the selected subset fail closed. This deliberately supports the existing
+binary recipe rather than acting as a replacement package-manager solver.
+
+The receipt lists every selected package/hash, dependency edge, external
+dependency clause, excluded package, and applicable conflict among excluded
+variants. The current metadata gives a six-package CLI subset: `darling-cli`,
+`darling-system`, `darling-core`, `darling-core-native`,
+`darling-cli-gui-common`, and `darling-cli-python2-common`. The generated GUI and
+CLI developer variants remain outside this subset; their conflicting metadata
+is preserved. External dependencies are recorded for the native resolver and
+`native_dependency_resolution_qualified` remains false. No `--force`, ignored
+dependencies, native install or simulated dependency success is introduced.
+
+## Separate archive-derived runtime expectation
+
+The inspector projects every path in the immutable original runtime receipt,
+including all 13 mandatory `manifest.RUNTIME_FILES`, through the **selected CLI
+subset only**. This differs from the existing selected-sudo ownership checks,
+which continue to inspect the complete supplied collection for competing sudo
+payloads and parent aliases. Excluded GUI variants cannot substitute a runtime
+file into the intended CLI installation.
+
+The selected source component rules provide the following ownership map. The
+finished archive inspection still fails if actual emitted files disagree or
+are absent; source rules alone are not archive evidence.
+
+| Mandatory runtime paths, relative to `/usr` | Existing component/package |
+|---|---|
+| `bin/darling`, `bin/darlingserver`, guest `usr/libexec/darling/mldr`, developer `DarlingCLT/usr/bin/ld` | `core_native` / `darling-core-native` |
+| Guest `bin/sh` | `system` / `darling-system` |
+| Guest `usr/lib/dyld`, `libSystem.B.dylib`, `system/libsystem_kernel.dylib`, `system/libsystem_c.dylib` | `core` / `darling-core` |
+| Guest `usr/lib/libutil1.0.dylib` | `cli` / `darling-cli` |
+| Guest `usr/lib/libssl.48.dylib`, `libcrypto.46.dylib` | TLS library stack under `system` and `cli`; exact owner recorded from the emitted archives |
+| Guest `usr/lib/libpam.2.dylib` | `cli_gui_common` / `darling-cli-gui-common` |
+
+Here “guest” means the `libexec/darling/` subtree; the developer linker is under
+`libexec/darling/Library/Developer/`. These component defaults are selected in
+`src/CMakeLists.txt`, with the package relationship closure in `debian/control`.
+
+Resolution uses archive members only, never the host filesystem. Every required
+file and ancestor must exist in that subset. Directory metadata must agree
+across owners and be `0:0`, mode `0755`; nondirectory owners must be unique.
+Relative links may move through leading parent components, and absolute targets
+must stay under `/usr`. Targets must remain within their owning archive. Missing
+targets, cycles, more than 40 link traversals, excessive path/component lengths,
+parent traversal after an unresolved named component, competing owners and
+non-directory ancestors fail. Hard-link metadata checks remain in force. The
+receipt retains each alias and terminal path with the owning archive digest.
+
+All projected objects must have root numeric ownership and no group/world
+writability. Native expected modes are `04755` for the launcher and `0755` for
+the server, ordinary loader and developer linker. The native payload must have
+an ELF64 little-endian AMD64 header, `ET_EXEC` or `ET_DYN`, a nonzero entry and
+bounded program-header table coordinates. This is **header, architecture and
+type validation**, not proof of complete program integrity, successful loading,
+set-ID execution or guest credentials. The previously qualified selected sudo
+and plugin bytes retain the existing Mach-O/signing/inventory checks.
+
+Each projected file records its original receipt hash and the packaged hash.
+The receipt lists all differing paths and binds the original receipt digest.
+Rebuilt or stripped native files, and rebuilt guest files, may legitimately
+differ; those bytes become a separate `archive-derived-runtime-expectation`.
+They never replace `runtime-inputs.json`, inherit earlier guest results, or
+silently satisfy the existing live-runtime verifier. Even an exact hash match
+leaves `observed_runtime`, `runtime_qualified` and
+`prior_qualification_inherited` false. Observation after actual installation and
+fresh guest qualification are separate work.
 
 ## Qualification that remains separate
 
@@ -177,14 +278,31 @@ The future `packages` phase still requires genuine `guest-packages.install`,
 configuration/state retention, and guest execution against package-installed
 files. It needs exact baseline and candidate packages, a compatible disposable
 native distribution, Root-mode evidence, and bounded shutdown/recovery. Neither
-an archive pass nor normal-path file restoration can fill that gate.
+an archive pass nor normal-path file restoration can fill that gate. Candidate
+generation is executable but remains blocked until all earlier gates pass.
+A genuine prior baseline and its provenance have not been supplied; no previous
+version or baseline qualification is synthesized here.
+
+A future installed baseline/candidate must have its own immutable,
+archive-bound observation and guest results. If it runs inside the existing
+`packages` phase, that outer phase must still restore and verify the original
+source-installed runtime/receipt before sealing. Package-state, configuration
+and data retention, the previous package database, maintainer-script effects,
+and recovery after failure require an actual native transaction. A projected
+hash inventory does not implement that recovery or make this a runnable native
+lifecycle test without those inputs.
 
 `tests/package-artifacts.py` uses native `dpkg-deb --build` on small synthetic
 payloads, and deliberately corrupts copies for rejection controls. It covers
 bytes, owners, modes including set-ID, links, conffiles, path/container ambiguity,
 unique ownership, compatible shared directories and cross-package ancestor
 conflicts, live selection/inventory binding, source copies, build metadata,
-timeouts, and a blocked preflight. Qualification mocks exist only in Python test
+timeouts, and a blocked preflight. Additional candidate controls compile a tiny
+host ELF image without executing it, put its bytes into real dpkg-built native
+archives, and check native identity/modes, dependency closure/conflicts, all
+required runtime paths, package-local links and explicit rebuilt-byte differences.
+They also check final original-identity verification after build/inspection
+failure and reject rewriting the original receipt. Qualification mocks exist only in Python test
 contexts; the production CLI has no bypass. The controls never install packages,
 start a guest, execute the fixture payloads, or write lifecycle JUnit.
 
@@ -193,7 +311,10 @@ python3 tools/upstream-sudo/tests/package-artifacts.py
 ```
 
 The implementation uses the existing repository's package/receipt interfaces,
-native dpkg command documentation (`dpkg-deb --help`), and independently written
-archive validation. No restricted Apple source or external implementation was
+native dpkg command documentation (`dpkg-deb --help`, `dpkg --help`),
+[Debian relationship policy](https://www.debian.org/doc/debian-policy/ch-relationships.html),
+the [public ELF header specification](https://gabi.xinuos.com/elf/02-eheader.html)
+and installed public ELF definitions, and independently written archive
+validation. No restricted Apple source or external implementation was
 copied. This is preparation for the existing Root-first work, not an upstream
 approval or a change to milestone 1 ownership/storage responsibility.

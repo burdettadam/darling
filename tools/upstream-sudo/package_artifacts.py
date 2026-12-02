@@ -21,6 +21,7 @@ import threading
 
 sys.dont_write_bytecode = True
 import package_producer as producer
+import package_candidate as candidate
 
 DPKG_DEB = '/usr/bin/dpkg-deb'
 MAX_MEMBERS = 1000000
@@ -134,7 +135,7 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300):
                         total += item.size
                         if total > MAX_UNPACKED:
                             raise ValueError('Archive uncompressed size exceeds inspection bound')
-                        checksum, count, captured = hashlib.sha256(), 0, bytearray()
+                        checksum, count, captured, header = hashlib.sha256(), 0, bytearray(), bytearray()
                         capture = command == '--ctrl-tarfile' and name in ('control', 'conffiles')
                         if capture and item.size > MAX_CONTROL:
                             raise ValueError('Package control file exceeds inspection bound')
@@ -142,11 +143,14 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300):
                         for block in iter(lambda: stream.read(1024 * 1024), b''):
                             checksum.update(block)
                             count += len(block)
+                            header.extend(block[:max(0, 64 - len(header))])
                             if capture:
                                 captured.extend(block)
                         if count != item.size:
                             raise ValueError('Truncated archive file: ' + name)
                         value.update(kind='file', size=count, sha256=checksum.hexdigest())
+                        if command == '--fsys-tarfile' and (header[:4] == b'\x7fELF' or name in candidate.NATIVE_FILES):
+                            value['header64'] = header.hex()
                         if capture:
                             contents[name] = bytes(captured)
                     else:
@@ -301,7 +305,7 @@ def inspect_payloads(selected, archives, *, dpkg=DPKG_DEB):
         actual = cli['members'][name]
         if actual['kind'] == 'hardlink':
             actual = effective_file(cli['members'], name)
-        comparable = {key: value for key, value in actual.items() if key not in ('uid', 'gid', 'size')}
+        comparable = {key: value for key, value in actual.items() if key not in ('uid', 'gid', 'size', 'header64')}
         if comparable != expected or (actual['uid'], actual['gid']) != (0, 0):
             raise ValueError('Archive payload bytes, type, ownership or mode differ: ' + guest)
         owners[name] = sorted(found)
@@ -325,9 +329,19 @@ def inspect_artifacts(selection_path, archives):
     regular(selection_path)
     selected = producer.load_selection(selection_path)
     selection_digest = digest(selection_path)
-    receipt = inspect_payloads(selected, archives)
-    if producer.load_selection(selection_path) != selected or digest(selection_path) != selection_digest:
-        raise ValueError('Qualified selection changed during archive inspection')
+    try:
+        receipt = inspect_payloads(selected, archives)
+        original_path = regular(Path(selected['work']) / 'runtime-inputs.json')
+        original_digest = digest(original_path)
+        receipt['candidate_set'] = candidate.inspect(selected, receipt['archives'],
+            json.loads(original_path.read_text()), original_digest)
+        if digest(original_path) != original_digest:
+            raise ValueError('Original runtime receipt changed during archive inspection')
+    finally:
+        # Also recheck after malformed archives/failed candidate inspection.
+        # load_selection revalidates live source/runtime and sealed inventory.
+        if producer.load_selection(selection_path) != selected or digest(selection_path) != selection_digest:
+            raise ValueError('Qualified selection changed during archive inspection')
     for archive in receipt['archives']:
         path = regular(Path(archive['path']))
         if digest(path) != archive['sha256'] or path.stat().st_size != archive['size']:
@@ -339,7 +353,9 @@ def inspect_artifacts(selection_path, archives):
                        'rootless_qualified': False, 'nonroot_qualified': False,
                        'storage_migration': False},
         tool={'path': DPKG_DEB, 'sha256': digest(Path(DPKG_DEB)),
-              'version': subprocess.check_output([DPKG_DEB, '--version'], text=True, timeout=10).strip()})
+              'version': subprocess.check_output([DPKG_DEB, '--version'], text=True, timeout=10).strip()},
+        version_comparison_tool={'path': candidate.DPKG, 'sha256': digest(Path(candidate.DPKG)),
+              'version': subprocess.check_output([candidate.DPKG, '--version'], text=True, timeout=10).strip()})
     return receipt
 
 

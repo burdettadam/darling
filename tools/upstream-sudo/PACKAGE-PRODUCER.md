@@ -120,7 +120,12 @@ verification; their build dependencies now declare it.
 The separate [native Debian artifact preparation](PACKAGE-ARTIFACTS.md) can invoke
 this existing producer after the earlier guest gates pass, then inspect the
 actual emitted archives and their build metadata. It retains the independent
-package-manager lifecycle boundary and leaves runtime qualification false.
+package-manager lifecycle boundary and leaves runtime qualification false. That
+runner uses the recipe's combined `-b` path to include the same-version native
+core package, derives the concrete CLI dependency subset from archive metadata,
+and records a separate archive-derived runtime expectation. Rebuilt package
+bytes never replace the original source-installed runtime receipt or inherit
+its guest qualification; a genuine prior package baseline is still required.
 
 This seam does not establish package installation or upgrade behavior. The
 owner must inspect actual candidate archives and compare their sudo/plugin

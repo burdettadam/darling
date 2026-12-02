@@ -125,12 +125,29 @@ def command(command, cwd, environment, phase, *, timeout=7200):
             'stderr': {'path': str(err.relative_to(phase.parent)), 'sha256': artifacts.digest(err)}}
 
 
+def verify_identity(work, checkout, source, source_sha, original_digest):
+    """The original receipt is immutable, including on a failed native build."""
+    path = artifacts.regular(work / 'runtime-inputs.json')
+    if artifacts.digest(path) != original_digest:
+        raise ValueError('Original runtime receipt bytes changed during package preparation')
+    # Always verify the original checkout/runtime independently of a build copy.
+    producer.verify_sources(work, checkout, checkout, source_sha)
+    if source is not None:
+        expected = json.loads(path.read_text())
+        producer.verify_source_copy(checkout, source, expected['darling']['submodules'])
+    if artifacts.digest(path) != original_digest:
+        raise ValueError('Original runtime receipt changed during identity verification')
+    return {'status': 'verified', 'source_sha': source_sha,
+            'runtime_receipt_sha256': original_digest, 'source_copy_checked': source is not None}
+
+
 def publish_report(phase, report):
     """Keep compact provenance and bounded diagnostics in the hosted job log."""
     keys = ('format', 'kind', 'source_sha', 'run_id', 'status', 'guest_execution',
             'installation_changed', 'package_manager_qualified', 'support_scope',
             'runtime_receipt_sha256', 'system_inventory_sha256', 'source_copy',
-            'commands', 'problems', 'archive_count', 'archives_receipt_sha256')
+            'commands', 'problems', 'archive_count', 'archives_receipt_sha256',
+            'generation_scope', 'identity_before', 'identity_after', 'candidate_summary')
     public = {key: report[key] for key in keys if key in report}
     metadata = report.get('debian_build_metadata')
     if metadata is not None:
@@ -168,8 +185,10 @@ def prepare(work, checkout, source_sha, run_id, environment):
     report = {'format': 1, 'kind': 'sudo-package-artifact-preparation', 'source_sha': source_sha,
         'run_id': run_id, 'status': 'failed', 'guest_execution': False, 'installation_changed': False,
         'package_manager_qualified': False, 'commands': [], 'problems': [],
+        'generation_scope': 'combined Debian binary packages (-b), native amd64 and x86_64 guest slices',
         'support_scope': {'intended_startup_mode': 'Root', 'observed_startup_mode': None,
                           'rootless_qualified': False, 'nonroot_qualified': False, 'storage_migration': False}}
+    original_digest, copied_source, inspected = None, None, None
     try:
         prerequisites = acceptance.collect(work, source_sha, run_id)
         artifacts.write_new(phase / 'results/prerequisites.json', prerequisites)
@@ -184,18 +203,23 @@ def prepare(work, checkout, source_sha, run_id, environment):
             unused, checksum, runtime_checksum = producer.qualified_inventory(
                 work, checkout, checkout, source_sha, run_id)
             report.update(system_inventory_sha256=checksum, runtime_receipt_sha256=runtime_checksum)
-            for path in ('/usr/bin/debuild', artifacts.DPKG_DEB):
+            original_digest = runtime_checksum
+            report['identity_before'] = verify_identity(work, checkout, None, source_sha, original_digest)
+            for path in ('/usr/bin/debuild', artifacts.DPKG_DEB, artifacts.candidate.DPKG):
                 if not Path(path).is_file() or not os.access(path, os.X_OK):
                     raise ValueError('Required native Debian tool is unavailable: ' + path)
             expected = json.loads((work / 'runtime-inputs.json').read_text())
             source = phase / 'source'
             report['source_copy'] = copy_sources(checkout, source, expected['darling']['submodules'])
+            copied_source = source
             producer.verify_sources(work, checkout, source, source_sha)
             build_environment = dict(environment)
             build_environment.update(DARLING_SUDO_PROVIDER='qualified-stage', DARLING_DEB_ARCHS='x86_64',
                 DARLING_SUDO_WORK=str(work), DARLING_SUDO_VERIFIED_CHECKOUT=str(checkout),
                 DARLING_SUDO_SOURCE_SHA=source_sha, DARLING_SUDO_RUN_ID=run_id, CCACHE_DISABLE='1')
-            result = command(['sh', str(source / 'tools/debian/make-deb'), '--indep-only'],
+            # The existing no-option path uses debuild -b, so both package
+            # classes share one recipe-generated source version/changelog.
+            result = command(['sh', str(source / 'tools/debian/make-deb')],
                              source, build_environment, phase)
             report['commands'].append(result)
             if result['status'] != 0:
@@ -210,11 +234,31 @@ def prepare(work, checkout, source_sha, run_id, environment):
                 raise ValueError('Native archive identities disagree with the actual build metadata')
             inspected['debian_build_metadata'] = changes
             inspected['source_copy'] = report['source_copy']
-            artifacts.write_new(phase / 'results/archives.json', inspected)
-            report.update(status='inspected', archives_receipt_sha256=artifacts.digest(phase / 'results/archives.json'),
-                          archive_count=len(archives), debian_build_metadata=changes)
+            candidate = inspected['candidate_set']
+            projection = candidate['runtime_projection']
+            report.update(status='inspected', archive_count=len(archives), debian_build_metadata=changes,
+                candidate_summary={'source_package': candidate['source_package'], 'version': candidate['version'],
+                    'native_package': candidate['native_package'], 'cli_packages': candidate['cli_closure']['packages'],
+                    'excluded_packages': [item['package'] for item in candidate['cli_closure']['excluded_packages']],
+                    'runtime_projection_sha256': hashlib.sha256(json.dumps(projection, sort_keys=True).encode()).hexdigest(),
+                    'runtime_differing_paths': projection['differing_paths'],
+                    'runtime_qualified': False, 'baseline_supplied': False})
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, artifacts.tarfile.TarError) as error:
+        report['status'] = 'failed'
         report['problems'].append(str(error))
+    finally:
+        if original_digest is not None:
+            try:
+                report['identity_after'] = verify_identity(work, checkout, copied_source, source_sha, original_digest)
+            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+                report['identity_after'] = {'status': 'failed', 'problem': str(error)}
+                report['status'] = 'failed'
+                report['problems'].append('Final source/original runtime verification failed: ' + str(error))
+    if report['status'] == 'inspected':
+        # No successful archive evidence is published until final identity
+        # verification succeeds. A failing build/inspection still records it.
+        artifacts.write_new(phase / 'results/archives.json', inspected)
+        report['archives_receipt_sha256'] = artifacts.digest(phase / 'results/archives.json')
     write_json(phase / 'results/report.json', report)
     value = 'blocked' if report['status'] == 'blocked' else ('0' if report['status'] == 'inspected' else '1')
     with (work / 'results/package-artifacts.status').open('x') as stream:

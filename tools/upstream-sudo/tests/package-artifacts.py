@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -21,6 +22,7 @@ RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
 import package_artifacts as artifacts
 import package_producer as producer
+import package_candidate as candidate
 import delivery
 
 spec = importlib.util.spec_from_file_location('artifact_runner', RECIPE / 'run-package-artifacts.py')
@@ -440,6 +442,430 @@ class DebianArchives(unittest.TestCase):
         shutil.copyfile(path, directory / 'unlisted.deb')
         with self.assertRaisesRegex(ValueError, 'omitted'):
             runner.changed_archives(directory)
+
+
+class CandidateArchives(unittest.TestCase):
+    """Real dpkg containers and compiled ELF bytes; nothing is installed/run."""
+    build = DebianArchives.build
+    rewrite_tar = DebianArchives.rewrite_tar
+
+    @classmethod
+    def setUpClass(cls):
+        cls.native_directory = tempfile.TemporaryDirectory(prefix='sudo-package-elf-')
+        cls.addClassCleanup(cls.native_directory.cleanup)
+        image = Path(cls.native_directory.name) / 'native-control'
+        subprocess.run(['cc', '-x', 'c', '-fPIE', '-pie', '-o', str(image), '-'],
+                       input=b'int main(void) { return 0; }\n', capture_output=True, check=True)
+        cls.native_bytes = image.read_bytes()
+
+    def setUp(self):
+        DebianArchives.setUp(self)
+        self.package_roots = {'darling-cli': self.package}
+        self.archive_paths = {'darling-cli': self.archive}
+        control = self.package / 'DEBIAN/control'
+        control.write_text(control.read_text() + 'Source: darling\n')
+        for name, architecture, relationships in (
+                ('darling-core-native', 'amd64', 'Depends: libc6 (>= 2.34)\n'),
+                ('darling-core', 'all', 'Depends: darling-core-native (= 1.2.3-1), xdg-user-dirs\n'
+                 'Breaks: darling-system (<< 1.2.3-1)\n'),
+                ('darling-system', 'all', 'Depends: darling-core\n'),
+                ('darling-cli-gui-common', 'all', 'Depends: darling-system\n'),
+                ('darling-cli-python2-common', 'all', 'Depends: darling-core\n'),
+                ('darling-cli-devenv', 'all', 'Depends: darling-cli\nConflicts: darling-gui, darling-gui-stubs\n'),
+                ('darling-gui', 'all', 'Depends: darling-system\n'),
+                ('darling-gui-stubs', 'all', 'Depends: darling-gui\n')):
+            self.new_package(name, architecture, relationships)
+        files = {}
+        for relative in producer.manifest.RUNTIME_FILES:
+            path = 'usr/' + relative
+            owner = ('darling-core-native' if path in candidate.NATIVE_FILES else
+                     'darling-cli' if relative.endswith('/bin/sh') else 'darling-core')
+            data = self.native_bytes if owner == 'darling-core-native' else ('Guest image fixture: ' + relative).encode()
+            mode = candidate.NATIVE_FILES.get(path, 0o755 if relative.endswith('/bin/sh') else 0o644)
+            target = self.payload(owner, path, data, mode)
+            if relative.endswith('/bin/sh'):
+                target.rename(target.with_name('bash'))
+                target.symlink_to('bash')
+            files[relative] = hashlib.sha256(data).hexdigest()
+        self.original = {'format': 1, 'darling': {'commit': 'a' * 40, 'submodules': {}},
+                         'sudo': {'commit': producer.acceptance.SUDO_COMMIT}, 'runtime': {'files': files}}
+        self.original_path = self.work / 'runtime-inputs.json'
+        self.original_path.write_text(json.dumps(self.original, sort_keys=True) + '\n')
+        self.original_digest = artifacts.digest(self.original_path)
+        self.selected['runtime_receipt_sha256'] = self.original_digest
+        self.selection.write_text(json.dumps(self.selected))
+        for name in self.package_roots:
+            self.rebuild(name)
+
+    def new_package(self, name, architecture='all', relationships=''):
+        root = self.root / name
+        (root / 'DEBIAN').mkdir(parents=True)
+        (root / 'DEBIAN/control').write_text('Package: ' + name + '\nVersion: 1.2.3-1\nSource: darling\n'
+            'Architecture: ' + architecture + '\nMaintainer: Fixture <fixture@example.invalid>\n'
+            'Description: Synthetic native candidate format control\n' + relationships)
+        self.package_roots[name] = root
+        self.archive_paths[name] = self.root / (name + '_1.2.3-1_' + architecture + '.deb')
+
+    def payload(self, package, name, data, mode=0o644):
+        path = self.package_roots[package] / name
+        producer.create_parents(self.package_roots[package], path.parent)
+        path.write_bytes(data)
+        path.chmod(mode)
+        return path
+
+    def rebuild(self, name):
+        self.build(root=self.package_roots[name], output=self.archive_paths[name])
+
+    def field(self, name, key, value):
+        path = self.package_roots[name] / 'DEBIAN/control'
+        lines = [line for line in path.read_text().splitlines() if not line.startswith(key + ':')]
+        path.write_text('\n'.join([*lines, key + ': ' + value]) + '\n')
+        self.rebuild(name)
+
+    def parsed(self):
+        return artifacts.inspect_payloads(self.selected, list(self.archive_paths.values()), dpkg=DPKG)
+
+    def inspect(self):
+        return candidate.inspect(self.selected, self.parsed()['archives'], self.original, self.original_digest)
+
+    def test_combined_native_set_derives_exact_cli_closure_and_complete_runtime_expectation(self):
+        receipt = self.inspect()
+        closure = receipt['cli_closure']
+        self.assertEqual({item['package'] for item in closure['packages']}, {
+            'darling-cli', 'darling-core', 'darling-core-native', 'darling-system',
+            'darling-cli-gui-common', 'darling-cli-python2-common'})
+        self.assertEqual({item['package'] for item in closure['excluded_packages']},
+                         {'darling-cli-devenv', 'darling-gui', 'darling-gui-stubs'})
+        self.assertEqual({item['target'] for item in closure['excluded_conflicts']},
+                         {'darling-gui', 'darling-gui-stubs'})
+        self.assertIn('libc6 (>= 2.34)', [item['text'] for item in closure['external_dependencies']])
+        projection = receipt['runtime_projection']
+        self.assertEqual(set(projection['files']), set(producer.manifest.RUNTIME_FILES))
+        self.assertTrue(projection['all_files_match_original'])
+        self.assertEqual(projection['differing_paths'], [])
+        for name, mode in candidate.NATIVE_FILES.items():
+            item = projection['files'][name.removeprefix('usr/')]
+            self.assertEqual((item['package'], item['file']['mode']), ('darling-core-native', mode))
+            self.assertEqual(item['native_elf']['machine'], 'EM_X86_64')
+            self.assertEqual(item['archive_sha256'], artifacts.digest(self.archive_paths['darling-core-native']))
+        for value in (receipt, projection, closure):
+            for key in ('package_manager_qualified', 'guest_execution', 'baseline_supplied',
+                        'runtime_qualified', 'observed_runtime', 'prior_qualification_inherited',
+                        'native_dependency_resolution_qualified'):
+                if key in value:
+                    self.assertFalse(value[key], key)
+
+    def test_rebuilt_native_and_guest_bytes_are_separate_unqualified_expectations(self):
+        before = self.original_path.read_bytes()
+        for owner, path in (('darling-core-native', 'usr/bin/darling'),
+                            ('darling-core', 'usr/libexec/darling/usr/lib/dyld')):
+            target = self.package_roots[owner] / path
+            mode = target.stat().st_mode & 0o7777
+            with target.open('ab') as stream:
+                stream.write(b'changed build bytes')
+            target.chmod(mode)  # An ordinary host write clears the fixture's set-ID bit.
+            self.rebuild(owner)
+        projection = self.inspect()['runtime_projection']
+        self.assertEqual(projection['differing_paths'], ['bin/darling', 'libexec/darling/usr/lib/dyld'])
+        self.assertFalse(projection['all_files_match_original'])
+        self.assertFalse(projection['runtime_qualified'])
+        self.assertFalse(projection['prior_qualification_inherited'])
+        self.assertEqual(self.original_path.read_bytes(), before)
+
+    def test_native_archive_is_mandatory_and_exact_architecture_source_version_is_required(self):
+        path = self.archive_paths.pop('darling-core-native')
+        with self.assertRaisesRegex(ValueError, 'actual amd64'):
+            self.inspect()
+        self.archive_paths['darling-core-native'] = path
+        for key, bad, good in (('Architecture', 'arm64', 'amd64'),
+                               ('Version', '1.2.4-1', '1.2.3-1'),
+                               ('Source', 'other-source', 'darling'),
+                               ('Source', 'darling (1.2.2-1)', 'darling')):
+            self.field('darling-core-native', key, bad)
+            with self.subTest(key=key, value=bad), self.assertRaises(ValueError):
+                self.inspect()
+            self.field('darling-core-native', key, good)
+
+    def test_actual_elf_class_endianness_machine_type_and_bounds_are_checked(self):
+        path = self.package_roots['darling-core-native'] / 'usr/bin/darling'
+        for offset, data in ((4, b'\x01'), (5, b'\x02'), (18, struct.pack('<H', 183)),
+                             (16, struct.pack('<H', 1)), (24, b'\0' * 8),
+                             (32, struct.pack('<Q', 2 ** 63))):
+            changed = bytearray(self.native_bytes)
+            changed[offset:offset + len(data)] = data
+            path.write_bytes(changed)
+            path.chmod(0o4755)
+            self.rebuild('darling-core-native')
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'ELF|amd64'):
+                self.inspect()
+
+    def test_native_launcher_and_ordinary_loader_modes_are_distinct(self):
+        for name, wrong in (('usr/bin/darling', 0o755),
+                             ('usr/libexec/darling/usr/libexec/darling/mldr', 0o4755),
+                             ('usr/bin/darlingserver', 0o775)):
+            path = self.package_roots['darling-core-native'] / name
+            path.chmod(wrong)
+            self.rebuild('darling-core-native')
+            with self.subTest(path=name), self.assertRaisesRegex(ValueError, 'mode|writable'):
+                self.inspect()
+            path.chmod(candidate.NATIVE_FILES[name])
+
+    def test_native_numeric_uid_gid_and_owner_package_are_required(self):
+        for key in ('uid', 'gid'):
+            self.rebuild('darling-core-native')
+            def change(members):
+                for item, unused in members:
+                    if item.name.removeprefix('./') == 'usr/bin/darling':
+                        setattr(item, key, 60010)
+            self.rewrite_tar('data.tar', change, self.archive_paths['darling-core-native'])
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'root-owned'):
+                self.inspect()
+        source = self.package_roots['darling-core-native'] / 'usr/bin/darling'
+        self.payload('darling-system', 'usr/bin/darling', source.read_bytes(), 0o4755)
+        source.unlink()
+        self.rebuild('darling-core-native')
+        self.rebuild('darling-system')
+        with self.assertRaisesRegex(ValueError, 'Native runtime owner'):
+            self.inspect()
+
+    def test_missing_and_competing_cli_closure_runtime_objects_fail(self):
+        name = 'usr/libexec/darling/usr/lib/dyld'
+        source = self.package_roots['darling-core'] / name
+        data = source.read_bytes()
+        source.unlink()
+        self.rebuild('darling-core')
+        with self.assertRaisesRegex(ValueError, 'Missing packaged runtime'):
+            self.inspect()
+        self.payload('darling-core', name, data)
+        self.payload('darling-system', name, data)
+        self.rebuild('darling-core')
+        self.rebuild('darling-system')
+        with self.assertRaisesRegex(ValueError, 'Competing packaged runtime owners'):
+            self.inspect()
+
+    def test_excluded_gui_variant_does_not_change_cli_runtime_projection(self):
+        self.payload('darling-gui', 'usr/bin/darling', b'Excluded conflicting GUI payload')
+        self.rebuild('darling-gui')
+        receipt = self.inspect()
+        self.assertEqual(receipt['runtime_projection']['files']['bin/darling']['package'], 'darling-core-native')
+        self.assertIn('darling-gui', [item['package'] for item in receipt['cli_closure']['excluded_packages']])
+
+    def test_package_local_absolute_and_relative_symlinks_are_bound(self):
+        path = self.package / 'usr/libexec/darling/bin/sh'
+        for target in ('bash', '../bin/bash', '/usr/libexec/darling/bin/bash'):
+            path.unlink()
+            path.symlink_to(target)
+            self.rebuild('darling-cli')
+            item = self.inspect()['runtime_projection']['files']['libexec/darling/bin/sh']
+            self.assertEqual(item['resolved_path'], '/usr/libexec/darling/bin/bash')
+            self.assertEqual(item['links'][0]['target'], target)
+
+    def test_runtime_alias_escape_dangling_cycle_and_traversal_bound_fail(self):
+        path = self.package / 'usr/libexec/darling/bin/sh'
+        for target in ('/etc/passwd', '../../../../../outside', 'absent', 'sh', 'absent/../bash'):
+            path.unlink()
+            path.symlink_to(target)
+            self.rebuild('darling-cli')
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, 'escapes|Missing|cycle|parent traversal'):
+                self.inspect()
+        path.unlink()
+        path.symlink_to('link-00')
+        for index in range(42):
+            path.with_name('link-%02d' % index).symlink_to('bash' if index == 41 else 'link-%02d' % (index + 1))
+        self.rebuild('darling-cli')
+        with self.assertRaisesRegex(ValueError, 'traversal bound'):
+            self.inspect()
+
+    def test_runtime_alias_cannot_borrow_another_packages_target(self):
+        path = self.package / 'usr/libexec/darling/bin/bash'
+        self.payload('darling-system', 'usr/libexec/darling/bin/bash', path.read_bytes(), 0o755)
+        path.unlink()
+        self.rebuild('darling-cli')
+        self.rebuild('darling-system')
+        with self.assertRaisesRegex(ValueError, 'another package'):
+            self.inspect()
+
+    def test_archive_runtime_hardlink_binds_the_same_unique_native_owner(self):
+        name = 'usr/bin/darlingserver'
+        source = self.package_roots['darling-core-native'] / name
+        source.rename(source.with_name('darlingserver-image'))
+        os.link(source.with_name('darlingserver-image'), source)
+        self.rebuild('darling-core-native')
+        item = self.inspect()['runtime_projection']['files']['bin/darlingserver']
+        # dpkg chooses one inode name as the stored file and the other as a
+        # hard link. Both are inspected, with identical metadata and bytes.
+        archive = artifacts.inspect_deb(self.archive_paths['darling-core-native'])
+        self.assertIn('hardlink', {archive['members'][name]['kind'], archive['members'][name + '-image']['kind']})
+        self.assertEqual(item['file']['sha256'], self.original['runtime']['files']['bin/darlingserver'])
+        self.payload('darling-system', 'usr/bin/darlingserver-image', self.native_bytes, 0o755)
+        self.rebuild('darling-system')
+        # The requested name may be the stored file. Inspect the aliased inode
+        # name as well to force the competing-owner path to be observed.
+        packages = {item['control']['package']: item for item in self.parsed()['archives']}
+        with self.assertRaisesRegex(ValueError, 'Competing'):
+            candidate.resolve_runtime(packages, name + '-image')
+
+    def test_runtime_parent_conflict_is_checked_in_cli_closure(self):
+        name = 'usr/libexec/darling/bin'
+        for bad in ('mode', 'uid', 'type'):
+            root = self.package_roots['darling-system']
+            producer.create_parents(root, root / name)
+            self.rebuild('darling-system')
+            def change(members):
+                for item, unused in members:
+                    if item.name.removeprefix('./').removesuffix('/') == name:
+                        if bad == 'type':
+                            item.type, item.linkname = tarfile.SYMTYPE, '/outside'
+                        else:
+                            setattr(item, bad, 0o777 if bad == 'mode' else 60010)
+            self.rewrite_tar('data.tar', change, self.archive_paths['darling-system'])
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'metadata|Competing'):
+                self.inspect()
+
+    def test_dependency_metadata_cannot_omit_ambiguate_or_conflict_the_cli_closure(self):
+        original = (self.package / 'DEBIAN/control').read_text()
+        for dependency in ('darling-absent', 'darling-system | darling-core',
+                             'darling-system | external-provider'):
+            self.field('darling-cli', 'Depends', dependency)
+            with self.subTest(dependency=dependency), self.assertRaisesRegex(ValueError, 'dependency'):
+                self.inspect()
+        (self.package / 'DEBIAN/control').write_text(original)
+        self.field('darling-system', 'Conflicts', 'darling-cli')
+        self.rebuild('darling-cli')
+        with self.assertRaisesRegex(ValueError, 'package conflict'):
+            self.inspect()
+
+    def test_exact_native_dependency_and_concrete_provider_scope_are_enforced(self):
+        for dependency in ('darling-core-native (>= 1.2.3-1)', 'darling-core-native (= 1.2.4-1)'):
+            self.field('darling-core', 'Depends', dependency)
+            with self.subTest(dependency=dependency), self.assertRaisesRegex(ValueError, 'native core|dependency'):
+                self.inspect()
+        self.field('darling-core', 'Depends', 'darling-core-native (= 1.2.3-1)')
+        self.field('darling-system', 'Provides', 'virtual-darling-runtime')
+        with self.assertRaisesRegex(ValueError, 'virtual package'):
+            self.inspect()
+
+    def test_native_debug_archive_can_be_retained_without_becoming_a_runtime_dependency(self):
+        name = 'darling-core-native-dbgsym'
+        self.new_package(name, 'amd64', 'Depends: darling-core-native (= 1.2.3-1)\n')
+        self.field(name, 'Source', 'darling (1.2.3-1)')
+        receipt = self.inspect()
+        self.assertIn(name, [item['package'] for item in receipt['cli_closure']['excluded_packages']])
+
+    def test_complete_original_runtime_and_source_binding_are_mandatory(self):
+        receipt = self.parsed()
+        for original, checksum in ((dict(self.original, darling={'commit': 'f' * 40}), self.original_digest),
+                                   (dict(self.original, runtime={'files': {}}), self.original_digest),
+                                   (self.original, 'f' * 64)):
+            with self.subTest(original=original), self.assertRaisesRegex(ValueError, 'receipt|runtime'):
+                candidate.inspect(self.selected, receipt['archives'], original, checksum)
+
+    def test_production_inspector_binds_candidate_and_checks_again_after_bad_archive(self):
+        with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load:
+            receipt = artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
+        self.assertEqual(load.call_count, 2)
+        self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
+        with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load, \
+                self.assertRaisesRegex(ValueError, 'actual amd64'):
+            artifacts.inspect_artifacts(self.selection, [self.archive])
+        self.assertEqual(load.call_count, 2)
+
+    @contextlib.contextmanager
+    def qualified_runner(self, build, inspection=None):
+        report = {'receipt': {'status': 'passed', 'sha256': self.original_digest},
+                  'gates': [{'gate': row[0], 'status': 'passed'} for row in producer.acceptance.REQUIREMENTS]}
+        is_file, access = Path.is_file, os.access
+        def copy_sources(checkout, target, submodules):
+            target.mkdir()
+            return {'path': str(target), 'tracked_objects': 0, 'tracked_content_sha256': 'd' * 64}
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            stack.enter_context(contextlib.redirect_stderr(io.StringIO()))
+            stack.enter_context(mock.patch.object(runner.acceptance, 'collect', return_value=report))
+            stack.enter_context(mock.patch.object(producer, 'qualified_inventory',
+                return_value=({}, 'b' * 64, self.original_digest)))
+            sources = stack.enter_context(mock.patch.object(producer, 'verify_sources'))
+            stack.enter_context(mock.patch.object(producer, 'verify_source_copy'))
+            stack.enter_context(mock.patch.object(runner, 'copy_sources', side_effect=copy_sources))
+            stack.enter_context(mock.patch.object(Path, 'is_file', lambda path: True if str(path) == '/usr/bin/debuild' else is_file(path)))
+            stack.enter_context(mock.patch.object(os, 'access', side_effect=lambda path, mode:
+                True if str(path) == '/usr/bin/debuild' else access(path, mode)))
+            command = stack.enter_context(mock.patch.object(runner, 'command', side_effect=build))
+            if inspection is not None:
+                stack.enter_context(mock.patch.object(runner, 'changed_archives', return_value=(list(self.archive_paths.values()),
+                    {'binary': ', '.join(self.archive_paths), 'version': '1.2.3-1', 'path': '/fixture/changes',
+                     'sha256': 'e' * 64, 'outputs': {}})))
+                stack.enter_context(mock.patch.object(artifacts, 'inspect_artifacts', side_effect=inspection))
+            yield sources, command
+
+    def test_failed_combined_build_still_checks_original_identity_and_keeps_exit_status(self):
+        with self.qualified_runner(lambda *args: {'status': 17}) as (sources, command):
+            status = runner.prepare(self.work, self.checkout, 'a' * 40, '1:1', {})
+        self.assertEqual(status, 1)
+        self.assertEqual(command.call_args.args[0], ['sh', str(self.work / 'package-artifacts/source/tools/debian/make-deb')])
+        self.assertEqual(sources.call_args.args, (self.work, self.checkout, self.checkout, 'a' * 40))
+        report = json.loads((self.work / 'package-artifacts/results/report.json').read_text())
+        self.assertEqual(report['commands'][0]['status'], 17)
+        self.assertEqual(report['identity_after']['status'], 'verified')
+        self.assertEqual(report['identity_before']['runtime_receipt_sha256'], self.original_digest)
+        self.assertFalse((self.work / 'package-artifacts/results/archives.json').exists())
+        self.assertEqual(artifacts.digest(self.original_path), self.original_digest)
+
+    def test_failed_candidate_inspection_still_checks_original_identity(self):
+        with self.qualified_runner(lambda *args: {'status': 0},
+                                   lambda *args: (_ for _ in ()).throw(ValueError('Actual archive failure'))) as (sources, unused):
+            self.assertEqual(runner.prepare(self.work, self.checkout, 'a' * 40, '1:1', {}), 1)
+        self.assertEqual(sources.call_args.args, (self.work, self.checkout, self.checkout, 'a' * 40))
+        report = json.loads((self.work / 'package-artifacts/results/report.json').read_text())
+        self.assertEqual(report['identity_after']['status'], 'verified')
+        self.assertIn('Actual archive failure', report['problems'])
+        self.assertFalse((self.work / 'package-artifacts/results/archives.json').exists())
+
+    def test_rewriting_original_receipt_after_inspection_cannot_publish_candidate_evidence(self):
+        def inspect(*unused):
+            result = self.parsed()
+            result['candidate_set'] = self.inspect()
+            self.original_path.write_text(self.original_path.read_text() + '\n')
+            return result
+        with self.qualified_runner(lambda *args: {'status': 0}, inspect):
+            self.assertEqual(runner.prepare(self.work, self.checkout, 'a' * 40, '1:1', {}), 1)
+        report = json.loads((self.work / 'package-artifacts/results/report.json').read_text())
+        self.assertEqual(report['identity_after']['status'], 'failed')
+        self.assertIn('receipt bytes changed', report['identity_after']['problem'])
+        self.assertEqual((self.work / 'results/package-artifacts.status').read_text(), '1\n')
+        self.assertFalse((self.work / 'package-artifacts/results/archives.json').exists())
+        self.assertFalse((self.work / 'results/package-lifecycle.status').exists())
+
+    def test_successful_preparation_only_emits_unqualified_archives_after_final_identity(self):
+        def inspect(*unused):
+            result = self.parsed()
+            result['candidate_set'] = self.inspect()
+            return result
+        with self.qualified_runner(lambda *args: {'status': 0}, inspect):
+            self.assertEqual(runner.prepare(self.work, self.checkout, 'a' * 40, '1:1', {}), 0)
+        report = json.loads((self.work / 'package-artifacts/results/report.json').read_text())
+        self.assertEqual(report['identity_after']['status'], 'verified')
+        self.assertEqual(report['archives_receipt_sha256'], artifacts.digest(self.work / 'package-artifacts/results/archives.json'))
+        self.assertFalse(report['candidate_summary']['runtime_qualified'])
+        self.assertFalse(report['candidate_summary']['baseline_supplied'])
+        self.assertEqual(artifacts.digest(self.original_path), self.original_digest)
+        self.assertFalse((self.work / 'results/package-lifecycle.status').exists())
+
+    def test_failed_live_original_verification_prevents_successful_archive_publication(self):
+        def inspect(*unused):
+            result = self.parsed()
+            result['candidate_set'] = self.inspect()
+            return result
+        with self.qualified_runner(lambda *args: {'status': 0}, inspect) as (sources, unused):
+            def verify(work, checkout, source, source_sha):
+                if source == checkout and sources.call_count > 1:
+                    raise ValueError('Live original runtime changed')
+            sources.side_effect = verify
+            self.assertEqual(runner.prepare(self.work, self.checkout, 'a' * 40, '1:1', {}), 1)
+        report = json.loads((self.work / 'package-artifacts/results/report.json').read_text())
+        self.assertEqual(report['identity_after']['status'], 'failed')
+        self.assertEqual(artifacts.digest(self.original_path), self.original_digest)
+        self.assertFalse((self.work / 'package-artifacts/results/archives.json').exists())
 
 
 class RunnerControls(unittest.TestCase):
