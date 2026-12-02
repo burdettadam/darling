@@ -33,10 +33,19 @@ a policy, executable, authentication input or product installation change.
 
 The runner snapshots the lower file's native identity, ownership, mode, link
 count, size, modification time and complete-file hash before guest startup.
-After verified shutdown it requires the lower object to remain unchanged and a
-distinct regular upper object to contain the modified bytes. A recorded
-`overlayfs` or `fuse-overlayfs` prefix mode is required; eager `copy` mode cannot
-claim this copy-up gate. Symlink aliases, lower-object replacement and an upper
+After the preceding ordinary API suites, the runner stops the initialized
+prefix before ownership preparation. It selects `overlayfs` explicitly if the
+mode preference is absent, or preserves an existing `overlayfs` or
+`fuse-overlayfs` selection, and requires the upper file to be absent. An existing
+`copy` preference is rejected without changing it. The runner clears
+`DARLING_NOOVERLAYFS` and the nonroot/rootless overrides before every startup.
+A mode marker alone is therefore never treated as evidence of copy-up.
+
+After verified shutdown the receipt requires the lower object to remain
+unchanged and a distinct regular upper object to contain the modified bytes.
+The prefix's selection must still match the recorded pre-preparation selection;
+a launcher fallback changing it fails this candidate's gate. Symlink aliases,
+lower-object replacement and an upper
 hard link to the lower object are rejected. These native observations establish
 where the write went. Guest ownership is asserted separately by the guest C
 fixture; the native receipt always reports `guest_ownership_qualified: false`.
@@ -64,12 +73,13 @@ while the runtime is stopped. The standalone CMake project registers exactly the
 two verification cases above, with the bounded guest runner, required zero-
 failure output and failure-marker rejection.
 
-`python3 tools/upstream-sudo/ownership-persistence/tests.py` runs 23 host controls.
+`python3 tools/upstream-sudo/ownership-persistence/tests.py` runs 28 host controls.
 They compile the actual C source and execute native file operations as an
 ordinary process, reject missing preparation, wrong identity, changed bytes or
 modes, split hard links and symlink substitution, and validate lower/upper
 receipt integrity. Native shell doubles exercise the real orchestration's
-ordering and failure retention. No native result is written to a guest ledger.
+ordering, override clearing and failure retention. No native result is written
+to a guest ledger.
 
 ## Provenance
 

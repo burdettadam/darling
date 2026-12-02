@@ -121,14 +121,16 @@ class BackingReceipts(unittest.TestCase):
         self.upper.parent.mkdir(parents=True)
         self.lower.write_bytes(backing.LOWER)
         self.lower.chmod(0o666)
-        self.upper.write_bytes(backing.CHANGED)
         (self.prefix / '.darling-fsmode').write_text('overlayfs\n')
         info = self.lower.stat()
         self.owner = (info.st_uid, info.st_gid)
         self.receipt = backing.snapshot(self.runtime, self.guest, expected_owner=self.owner)
+        self.selection = backing.select_mode(self.runtime, self.prefix, self.guest,
+                                             self.receipt, expected_owner=self.owner)
+        self.upper.write_bytes(backing.CHANGED)
 
     def verify(self):
-        return backing.verify(self.runtime, self.prefix, self.guest, self.receipt,
+        return backing.verify(self.runtime, self.prefix, self.guest, self.receipt, self.selection,
                               expected_owner=self.owner)
 
     def test_distinct_upper_and_unchanged_lower(self):
@@ -179,6 +181,36 @@ class BackingReceipts(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def test_default_prefix_gets_explicit_selection_before_preparation(self):
+        self.upper.unlink()
+        mode = self.prefix / '.darling-fsmode'
+        mode.unlink()
+        result = backing.select_mode(self.runtime, self.prefix, self.guest, self.receipt,
+                                     expected_owner=self.owner)
+        self.assertEqual(mode.read_text(), 'overlayfs\n')
+        self.assertEqual(result['selected_mode'], 'overlayfs')
+        self.assertTrue(result['upper_absent_before_preparation'])
+        self.assertFalse(result['guest_ownership_qualified'])
+
+    def test_mode_selection_rejects_an_eagerly_copied_upper(self):
+        with self.assertRaisesRegex(ValueError, 'absent upper'):
+            backing.select_mode(self.runtime, self.prefix, self.guest, self.receipt,
+                                expected_owner=self.owner)
+
+    def test_existing_copy_preference_is_preserved_and_rejected(self):
+        self.upper.unlink()
+        mode = self.prefix / '.darling-fsmode'
+        mode.write_text('copy\n')
+        with self.assertRaisesRegex(ValueError, 'non-overlay'):
+            backing.select_mode(self.runtime, self.prefix, self.guest, self.receipt,
+                                expected_owner=self.owner)
+        self.assertEqual(mode.read_text(), 'copy\n')
+
+    def test_selection_from_another_prefix_is_rejected(self):
+        self.selection['prefix'] = str(self.work / 'other-prefix')
+        with self.assertRaises(ValueError):
+            self.verify()
+
 
 class Sequence(unittest.TestCase):
     """Execute the actual shell orchestration with named native test doubles."""
@@ -193,6 +225,7 @@ class Sequence(unittest.TestCase):
 set -eu
 if [[ $2 == /usr/bin/id ]]; then
     printf 'restart\\n' >>"$EVENTS"
+    if [[ -v DARLING_NOOVERLAYFS ]]; then exit 99; fi
     exit "${RESTART_FAILURE:-0}"
 fi
 printf 'prepare:%s\\n' "$4" >>"$EVENTS"
@@ -201,6 +234,7 @@ if [[ $4 == copy-up ]]; then exit "${PREPARE_FAILURE:-0}"; fi
         runner.chmod(0o755)
         source = (ROOT.parent / 'run-privilege-contracts.sh').read_text()
         self.functions = source[source.index('stop_ownership() {'):source.index('\nownership_status=0\n')]
+        self.unset = next(line for line in source.splitlines() if line.startswith('unset '))
 
     def run_sequence(self, **faults):
         script = self.work / 'sequence.sh'
@@ -223,13 +257,17 @@ backing_calls=0
 timeout() { printf 'stop\\n' >>"$EVENTS"; return "${STOP_FAILURE:-0}"; }
 assert_stopped() { printf 'survivors\\n' >>"$EVENTS"; return "${SURVIVOR_FAILURE:-0}"; }
 python3() {
+    if [[ $2 == select-mode ]]; then
+        printf 'mode-selection\\n' >>"$EVENTS"
+        return "${SELECTION_FAILURE:-0}"
+    fi
     printf 'backing\\n' >>"$EVENTS"
     backing_calls=$((backing_calls + 1))
     if (( backing_calls == 1 )); then return "${BACKING_FAILURE:-0}"; fi
 }
 cmake() { printf 'configure\\n' >>"$EVENTS"; return "${CONFIGURE_FAILURE:-0}"; }
 ctest() { printf 'ctest\\n' >>"$EVENTS"; return "${CTEST_FAILURE:-0}"; }
-''' + self.functions + '''
+''' + self.unset + '\n' + self.functions + '''
 result=0
 run_ownership_sequence || result=$?
 printf '%s\\n' "$started" >"$work/started"
@@ -238,6 +276,7 @@ exit "$result"
         environment = {key: value for key, value in os.environ.items() if not key.endswith('_FAILURE')}
         environment.update({key.upper() + '_FAILURE': str(value) for key, value in faults.items()})
         environment['EVENTS'] = str(self.work / 'events')
+        environment['DARLING_NOOVERLAYFS'] = '1'
         result = subprocess.run(['bash', str(script), str(self.work)], text=True,
                                 capture_output=True, env=environment, timeout=5)
         self.events = (self.work / 'events').read_text().splitlines()
@@ -247,13 +286,20 @@ exit "$result"
     def test_exact_preparation_stop_restart_verification_order(self):
         result = self.run_sequence()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.events, ['prepare:persistence', 'prepare:copy-up', 'stop', 'survivors',
+        self.assertEqual(self.events, ['stop', 'survivors', 'mode-selection', 'restart',
+            'prepare:persistence', 'prepare:copy-up', 'stop', 'survivors',
             'backing', 'restart', 'configure', 'ctest', 'stop', 'survivors', 'backing'])
         self.assertEqual(self.started, 'false')
 
     def test_failed_preparation_is_retained_after_later_success(self):
         self.assertNotEqual(self.run_sequence(prepare=1).returncode, 0)
         self.assertIn('ctest', self.events)
+        self.assertEqual(self.started, 'false')
+
+    def test_failed_mode_selection_prevents_preparation_and_startup(self):
+        self.assertNotEqual(self.run_sequence(selection=1).returncode, 0)
+        self.assertNotIn('restart', self.events)
+        self.assertNotIn('prepare:persistence', self.events)
         self.assertEqual(self.started, 'false')
 
     def test_failed_shutdown_prevents_host_prefix_inspection_and_restart(self):

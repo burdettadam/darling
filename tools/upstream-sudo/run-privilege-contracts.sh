@@ -22,7 +22,7 @@ ownership_root=/private/var/tmp/darling-ownership-persistence
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$guest_dir" ]]
 mkdir -p "$work/bin" "$work/logs" "$work/results" "$work/build/toolchain"
 export DPREFIX="$work/prefix"
-unset DARLING_NONROOT DARLING_ROOTLESS LD_LIBRARY_PATH LD_PRELOAD
+unset DARLING_NONROOT DARLING_ROOTLESS DARLING_NOOVERLAYFS LD_LIBRARY_PATH LD_PRELOAD
 host_uid=$(id -u)
 host_gid=$(id -g)
 started=false
@@ -496,6 +496,7 @@ verify_ownership_backing() {
         --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
         --guest-file "$ownership_guest_dir/lower" \
         --receipt "$work/results/ownership-lower-before.json" \
+        --selection "$work/results/ownership-mode-selection.json" \
         >"$work/results/ownership-backing-$label.json" \
         2>"$work/logs/ownership-backing-$label.log" || result=$?
     cat "$work/results/ownership-backing-$label.json" "$work/logs/ownership-backing-$label.log" || return
@@ -506,6 +507,27 @@ verify_ownership_backing() {
 run_ownership_sequence() {
     local case prepare_status=0 operation_status=0 backing_status=0 restart_status=0 configure_status=0 ctest_status=not-run
     (( ownership_build_status == 0 )) || return 1
+    # A fresh default-overlay prefix may have no preference file. Select the
+    # existing documented mode while stopped, before any ownership mutation,
+    # and prove the upper file has not already been eagerly copied. The inherited
+    # DARLING_NOOVERLAYFS override is cleared above for every guest startup.
+    stop_ownership initialized || return 1
+    operation_status=0
+    python3 "$recipe/ownership-persistence/inspect.py" select-mode \
+        --runtime-root "$DARLING_ROOT" --prefix "$DPREFIX" \
+        --guest-file "$ownership_guest_dir/lower" \
+        --receipt "$work/results/ownership-lower-before.json" \
+        >"$work/results/ownership-mode-selection.json" \
+        2>"$work/logs/ownership-mode-selection.log" || operation_status=$?
+    cat "$work/results/ownership-mode-selection.json" "$work/logs/ownership-mode-selection.log" || return
+    printf '%s\n' "$operation_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mode-selection.status" || return
+    (( operation_status == 0 )) || return 1
+    started=true
+    "$contracts/run-contract.sh" "$launcher" /usr/bin/id \
+        >"$work/logs/ownership-mode-startup.log" 2>&1 || restart_status=$?
+    cat "$work/logs/ownership-mode-startup.log" || return
+    printf '%s\n' "$restart_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-mode-startup.status" || return
+    (( restart_status == 0 )) || return 1
     for case in persistence copy-up; do
         operation_status=0
         "$contracts/run-contract.sh" "$launcher" "$ownership_guest_dir/ownership-persistence" \
