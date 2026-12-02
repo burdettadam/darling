@@ -60,6 +60,8 @@ add_test(NAME upstream_sudo_direct_runner
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/direct-runner.py)
 add_test(NAME upstream_sudo_ownership_persistence
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/ownership-persistence/tests.py)
+add_test(NAME upstream_sudo_lifecycle
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/lifecycle/tests.py)
 add_test(NAME upstream_sudo_saved_id_review
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/credential-pairs/test-review.py)
 set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
@@ -70,7 +72,7 @@ set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
 	upstream_sudo_pam_inputs upstream_sudo_authentication
 	upstream_sudo_command_runner upstream_sudo_credential_completion upstream_sudo_credential_boundaries
 	upstream_sudo_direct_runner upstream_sudo_ownership_persistence
-	upstream_sudo_saved_id_review PROPERTIES TIMEOUT 60)
+	upstream_sudo_saved_id_review upstream_sudo_lifecycle PROPERTIES TIMEOUT 60)
 foreach(script darling-clang configure-sudo.sh build-and-stage.sh prepare-libressl-prefix.sh)
 	add_test(NAME upstream_sudo_syntax_${script}
 		COMMAND ${SH_EXECUTABLE} -n ${CMAKE_CURRENT_SOURCE_DIR}/${script})

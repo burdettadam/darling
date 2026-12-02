@@ -91,7 +91,7 @@ class Driver(unittest.TestCase):
         for case in ('reentrant-concurrent', 'reentrant-buffers'):
             for control in ('reentrant-foreign-user', 'reentrant-foreign-members',
                             'reentrant-shared-result', 'reentrant-unterminated-user',
-                            'reentrant-short-vector', 'full-suffix-write'):
+                            'reentrant-short-vector', 'reentrant-unaligned-members', 'full-suffix-write'):
                 with self.subTest(case=case, control=control):
                     self.invoke(case, control)
 

@@ -11,9 +11,12 @@ See [EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md) for the actual
 runtime observations. This document specifies integration interfaces; it
 supplies no successful runtime evidence itself.
 
-Milestone 1 remains in the other implementation track. The saved-ID decision
-and native package lifecycle gaps below are independent milestone 2 and 5 work;
-they are not silently transferred to the milestone 1 owner. No upstream
+The user's 2 December instruction includes milestone 1 implementation in this
+combined continuation. The saved-ID decision and native package lifecycle gaps
+below remain independent milestone 2 and 5 contracts; prefix lifecycle results
+cannot supply either gate. See [CONTINUATION-2026-12-02.md](CONTINUATION-2026-12-02.md)
+for the new implementation and local evidence after the frozen eighth candidate.
+No upstream
 submission or maintainer message is authorized by this handoff.
 
 ## Architecture-aligned continuation interface
@@ -24,8 +27,8 @@ Libinfo → OpenDirectory → PAM layering. First target Root startup with an
 ordinary guest caller; Rootless and NonRoot require separate evidence.
 
 The architecture-aligned continuation uses these interfaces, with their latest
-evidence in the eighth-candidate report. Milestone 1 retains the ownership
-described below:
+evidence in the eighth-candidate report. The interfaces remain independent
+within the combined implementation track:
 
 | Work | Interface | Qualification boundary |
 |---|---|---|
@@ -41,7 +44,7 @@ tests remain independently required. The new artifact phase is separate from
 `packages`, so artifact preparation cannot seal or fill later lifecycle outputs.
 
 The transition-boundary gate remains milestone 2 work, including its missing
-exec producer and actual guest qualification. It is not transferred to milestone 1. See
+exec producer and actual guest qualification, independently of milestone 1. See
 [credential-completion/TRANSITION-BOUNDARIES.md](credential-completion/TRANSITION-BOUNDARIES.md)
 for the observable ordering and failure/commit requirements.
 
@@ -64,8 +67,8 @@ All result paths here are relative to `$SUDO_DARLING_EXPERIMENT`.
 | Required cases | `guest-lifecycle.fresh`, `guest-lifecycle.existing`, `guest-lifecycle.shutdown`, `guest-lifecycle.no-survivors` |
 | Owning phase | `primitives` |
 
-The frozen candidate declares this interface but does not implement its runtime
-producer. The implementation track must supply genuine lifecycle observations
+The frozen eighth candidate declares this interface but did not implement its
+runtime producer. The combined continuation must supply genuine lifecycle observations
 before the primitives command returns and [run-phase.py](run-phase.py) seals
 its outputs. A successful shutdown log or `runtime_stopped=true` workflow output
 does not fill this independent lifecycle gate.
@@ -181,7 +184,8 @@ file transaction cannot supply those results.
 
 The test branch remains an exact frozen candidate. Later report and handoff
 documentation can advance the separate review branch without changing that
-candidate's result. Component pins and the milestone 1 integration branch stay
-under their existing owners. Every newly integrated implementation requires
+candidate's result. The combined continuation composes component pins in a new
+fork candidate while preserving the existing integration branch and the branch
+behind upstream PR #2831. Every newly integrated implementation requires
 fresh matching receipts; no earlier failed result is waived or carried forward
 as a pass.

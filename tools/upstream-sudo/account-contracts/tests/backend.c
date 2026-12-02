@@ -122,6 +122,7 @@ static int copy_group(struct group *record, char *buffer, size_t capacity, struc
     char *end = NULL;
     memcpy(buffer + padding + 3 * sizeof(end), &end, sizeof(end));
     if (selected("reentrant-foreign-members")) record->gr_mem = members;
+    if (selected("reentrant-unaligned-members")) record->gr_mem = (char **)((char *)record->gr_mem + 1);
     if (selected("reentrant-short-vector")) record->gr_mem = (char **)(buffer + capacity - sizeof(char *));
     if (selected("full-suffix-write")) buffer[capacity] = 0;
     *result = record;

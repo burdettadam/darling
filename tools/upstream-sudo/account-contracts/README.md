@@ -23,7 +23,7 @@ process group list are different observations.
 | `guest-accounts.pam-denied-shell` | First complete a successful account-only transaction for the valid fixture user; then require `PAM_PERM_DENIED` for its `/usr/bin/false` sibling. |
 | `guest-accounts.pam-unknown` | First complete the same successful positive control; then require `PAM_USER_UNKNOWN` for the reserved absent fixture account. |
 | `guest-accounts.reentrant-concurrent` | Four pthread callers each perform 16 rounds of all four reentrant passwd/group lookup APIs. Separate caller structures and buffers retain the expected public fields after every caller completes the other lookups. All 256 calls must succeed without crossing the caller's buffer bounds. |
-| `guest-accounts.reentrant-buffers` | Establish each existing fixture record, require `ERANGE` from each reentrant API with two insufficient nonzero buffer sizes, check guards outside the supplied buffers, then require successful full-buffer retries. |
+| `guest-accounts.reentrant-buffers` | Establish each existing fixture record, require `ERANGE` from each reentrant API with two insufficient nonzero buffer sizes, check guards outside the supplied buffers, then require successful full-buffer retries and valid returned storage at every caller base alignment. |
 
 The account cases use the installed real service and its real
 `pam_opendirectory` account module. The conversation refuses every authentication
@@ -46,7 +46,9 @@ It does not install the supplied base group or change process credentials.
 The reentrant cases cover `getpwnam_r`, `getpwuid_r`, `getgrnam_r`, and
 `getgrgid_r`. On success the returned record must be the caller's structure;
 public strings and the group-member vector must reside within that call's
-32 KiB buffer and be bounded before they are read. No password member is
+32 KiB buffer and be bounded before they are read. The returned member vector
+must be pointer-aligned. The buffer case varies the caller byte buffer across
+every pointer-alignment offset. No password member is
 inspected, including its pointer. The short-buffer case uses valid pointers
 with lengths 1 and `sizeof(void *)`; each is too short for any staged name.
 It examines only the status and 64-byte guards on each side after an error,
@@ -143,11 +145,12 @@ The controls do **not** compile `account-directory.c` or prove real Libinfo,
 OpenDirectory, PAM, source-SDK linking or guest behavior. Those require the real
 source-SDK build and the sealed guest results described above.
 
-The separate [Libinfo follow-up](LIBINFO-FOLLOWUP.md) records four findings in
-the selected component source, with bounded fixes and tests at that owning
-layer. They are not reproduced runtime failures or completed implementation
-changes. The new cases do not close cold module publication, returned-vector
-alignment or integer-width arithmetic coverage merely by passing.
+The separate [Libinfo follow-up](LIBINFO-FOLLOWUP.md) preserves the original
+component review. The current continuation corrects result storage in the
+Libinfo fork and adds the alignment assertions above; its component controls
+exercise numerical capacity limits independently. A fresh full guest run is
+still required. Cold provider publication and cache initialization remain
+separate follow-ups.
 
 ## Provenance
 

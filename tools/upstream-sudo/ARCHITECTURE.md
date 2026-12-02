@@ -1,7 +1,8 @@
 # Working architecture for the sudo replacement
 
-This is the fork's working design for continuing milestones 2–6 alongside the
-milestone 1 implementation track. It incorporates the architecture proposal and
+This is the fork's working design for continuing milestones 1–6 in one
+implementation track, following the user's 2 December instruction to include
+milestone 1 code. It incorporates the architecture proposal and
 its integration follow-up supplied on 2 December 2026. It is not an upstream
 approval or a claim that replacement works. The follow-up supersedes the earlier
 suggestion to start with fuse-overlayfs: continue the next storage experiment on
@@ -168,9 +169,11 @@ independent lifecycle requirements.
 
 Every newly composed implementation needs an exact candidate, fresh build and
 experiment, and evidence produced inside its owning phase before sealing. Keep
-the previous failed and absent results intact. Milestone 1 remains with its
-implementation track; saved-ID review remains milestone 2, account/PAM work
-milestone 4, and native packaging milestone 5. No upstream submission or message
+the previous failed and absent results intact. This continuation includes
+milestone 1 implementation; saved-ID review remains milestone 2, account/PAM
+work milestone 4, and native packaging milestone 5. The recovered scope and
+new local evidence are recorded in [CONTINUATION-2026-12-02.md](CONTINUATION-2026-12-02.md).
+No upstream submission or message
 follows from this working design or a partial ledger.
 
 ## Provenance

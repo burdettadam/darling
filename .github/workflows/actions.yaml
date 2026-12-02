@@ -1,4 +1,4 @@
-# Fork-only qualification; milestones 2-6 use a branch independent of lifecycle work.
+# Fork-only qualification; includes the recovered milestone 1 lifecycle work.
 name: Sudo replacement integration
 
 on:
@@ -31,6 +31,12 @@ jobs:
           # Actual native fork/socket/ptrace controls; no Darling guest, mock
           # replacement, global ptrace-policy change, or skipped prerequisite.
           timeout -s KILL 60 python3 -B tools/upstream-sudo/credential-boundaries/tests.py </dev/null
+
+      - name: Validate lifecycle result controls before the source build
+        id: lifecycle_controls
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 python3 -B tools/upstream-sudo/lifecycle/tests.py </dev/null
 
       - name: Prepare the disposable source-build runner
         run: |
@@ -135,6 +141,7 @@ jobs:
         if: always()
         env:
           BOUNDARY_CONTROLS_OUTCOME: ${{ steps.boundary_controls.outcome }}
+          LIFECYCLE_CONTROLS_OUTCOME: ${{ steps.lifecycle_controls.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PRIVILEGE_OUTCOME: ${{ steps.privileges.outcome }}
           SUDO_OUTCOME: ${{ steps.sudo.outcome }}
@@ -151,6 +158,7 @@ jobs:
             printf 'Source: `%s`. Full source build: `COMPONENTS=cli`, x86_64, no binary baseline packages.\n\n' "$GITHUB_SHA"
             printf '| Gate | Workflow step outcome |\n|---|---|\n'
             printf '| Native fork controller controls before source preparation | %s |\n' "$BOUNDARY_CONTROLS_OUTCOME"
+            printf '| Lifecycle result controls before source preparation | %s |\n' "$LIFECYCLE_CONTROLS_OUTCOME"
             printf '| Full CLI, host CTests, source/runtime receipt, unchanged sudo build | %s |\n' "$BUILD_OUTCOME"
             printf '| IPC/file/group/set-ID/access CTests; fresh prefix | %s |\n' "$PRIVILEGE_OUTCOME"
             printf '| Upstream sudo plus separate bootstrap diagnostics; second fresh prefix | %s |\n' "$SUDO_OUTCOME"
@@ -197,6 +205,15 @@ jobs:
           if [[ -f "$work/runtime-inputs.json" ]]; then
             sha256sum "$work/runtime-inputs.json"
           fi
+          for log in "$work"/lifecycle/logs/*.log \
+              "$work"/privilege-contracts/logs/lifecycle{,-build}.log \
+              "$work"/lifecycle/results/observations.json "$work"/lifecycle/results/ctest.xml; do
+            if [[ -f "$log" ]]; then
+              printf '::group::%s\n' "${log#"$work"/}"
+              cat "$log"
+              printf '::endgroup::\n'
+            fi
+          done
           python3 tools/upstream-sudo/acceptance.py --work "$work" \
             --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
             --output "$work/results/acceptance.json" --markdown "$GITHUB_STEP_SUMMARY"

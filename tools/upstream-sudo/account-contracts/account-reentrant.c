@@ -28,12 +28,12 @@ static const char *const operation_names[OPERATIONS] = {
 };
 
 struct guarded_storage {
-    /* The interior buffer is pointer-aligned, including for a gr_mem vector.
-     * One array owns both guards, so intentional guard faults in native controls
-     * do not access outside the allocated C object.
+    /* One array owns both guards and enough space to shift the interior byte
+     * buffer through every pointer-alignment offset. Intentional guard faults
+     * in native controls remain inside the allocated C object.
      */
-    union { void *alignment; unsigned char bytes[STORAGE_SIZE + 2 * GUARD_SIZE]; } block;
-    size_t capacity;
+    union { void *alignment; unsigned char bytes[STORAGE_SIZE + 2 * GUARD_SIZE + sizeof(void *)]; } block;
+    size_t capacity, shift;
 };
 
 struct answer {
@@ -45,21 +45,21 @@ struct answer {
 
 static char *data(struct guarded_storage *storage)
 {
-    return (char *)storage->block.bytes + GUARD_SIZE;
+    return (char *)storage->block.bytes + GUARD_SIZE + storage->shift;
 }
 
 static bool guards_intact(const struct guarded_storage *storage)
 {
     for (size_t index = 0; index < GUARD_SIZE; ++index)
-        if (storage->block.bytes[index] != GUARD_VALUE ||
-            storage->block.bytes[GUARD_SIZE + storage->capacity + index] != GUARD_VALUE)
+        if (storage->block.bytes[storage->shift + index] != GUARD_VALUE ||
+            storage->block.bytes[GUARD_SIZE + storage->shift + storage->capacity + index] != GUARD_VALUE)
             return false;
     return true;
 }
 
 static bool span(const struct guarded_storage *storage, const void *pointer, size_t size, size_t *offset)
 {
-    uintptr_t base = (uintptr_t)(storage->block.bytes + GUARD_SIZE);
+    uintptr_t base = (uintptr_t)(storage->block.bytes + GUARD_SIZE + storage->shift);
     uintptr_t address = (uintptr_t)pointer;
     /* Integer differences avoid relational comparisons between unrelated C
      * pointers. Dereferences below use only the validated caller-owned array.
@@ -74,7 +74,7 @@ static bool text_matches(const struct guarded_storage *storage, const char *poin
 {
     size_t offset;
     if (!span(storage, pointer, 1, &offset)) return false;
-    const unsigned char *start = storage->block.bytes + GUARD_SIZE + offset;
+    const unsigned char *start = storage->block.bytes + GUARD_SIZE + storage->shift + offset;
     const unsigned char *end = memchr(start, 0, storage->capacity - offset);
     size_t length = strlen(expected);
     return end && (size_t)(end - start) == length && !memcmp(start, expected, length);
@@ -97,6 +97,7 @@ static bool public_fields(const struct answer *answer, enum operation operation,
     size_t offset;
     if (answer->group_result != &answer->group || answer->group.gr_gid != gid ||
         !text_matches(&answer->storage, answer->group.gr_name, names[0]) ||
+        (uintptr_t)answer->group.gr_mem % __alignof__(char *) != 0 ||
         !span(&answer->storage, answer->group.gr_mem, 4 * sizeof(char *), &offset)) return false;
     unsigned seen[3] = {0};
     for (unsigned index = 0; index < 4; ++index) {
@@ -104,7 +105,7 @@ static bool public_fields(const struct answer *answer, enum operation operation,
         /* The array span is checked before copying a pointer, and memcpy also
          * avoids an unchecked alignment assumption about a backend result.
          */
-        memcpy(&member, answer->storage.block.bytes + GUARD_SIZE + offset + index * sizeof(member), sizeof(member));
+        memcpy(&member, answer->storage.block.bytes + GUARD_SIZE + answer->storage.shift + offset + index * sizeof(member), sizeof(member));
         if (index == 3) return member == NULL && seen[0] == 1 && seen[1] == 1 && seen[2] == 1;
         for (unsigned expected = 0; expected < 3; ++expected)
             if (text_matches(&answer->storage, member, names[expected])) ++seen[expected];
@@ -112,12 +113,13 @@ static bool public_fields(const struct answer *answer, enum operation operation,
     return false;
 }
 
-static void query(struct answer *answer, enum operation operation,
-    const char *const names[4], uid_t uid, gid_t gid, unsigned user_index, size_t capacity)
+static void query_shifted(struct answer *answer, enum operation operation,
+    const char *const names[4], uid_t uid, gid_t gid, unsigned user_index, size_t capacity, size_t shift)
 {
     memset(answer, 0, sizeof(*answer));
     memset(answer->storage.block.bytes, GUARD_VALUE, sizeof(answer->storage.block.bytes));
     answer->storage.capacity = capacity;
+    answer->storage.shift = shift;
     switch (operation) {
     case USER_NAME:
         answer->status = getpwnam_r(names[user_index], &answer->user, data(&answer->storage), capacity, &answer->user_result);
@@ -132,6 +134,12 @@ static void query(struct answer *answer, enum operation operation,
         answer->status = getgrgid_r(gid, &answer->group, data(&answer->storage), capacity, &answer->group_result);
         break;
     }
+}
+
+static void query(struct answer *answer, enum operation operation,
+    const char *const names[4], uid_t uid, gid_t gid, unsigned user_index, size_t capacity)
+{
+    query_shifted(answer, operation, names, uid, gid, user_index, capacity, 0);
 }
 
 static void operation_check(bool passed, enum operation operation, const char *description)
@@ -150,13 +158,21 @@ void account_reentrant_buffers(const char *const names[4], uid_t uid, gid_t gid)
      */
     const size_t small_sizes[] = {1, sizeof(void *)};
     for (enum operation operation = USER_NAME; operation <= GROUP_ID; ++operation) {
-        bool established = true, ranges = true, guards = true, retries = true;
+        bool established = true, ranges = true, guards = true, retries = true, alignment = true;
         unsigned users = operation <= USER_ID ? 3 : 1;
         for (unsigned user_index = 0; user_index < users; ++user_index) {
             query(&answer, operation, names, uid, gid, user_index, STORAGE_SIZE);
             bool positive = public_fields(&answer, operation, names, uid, gid, user_index) && guards_intact(&answer.storage);
             established = established && positive;
             if (!positive) continue;
+            /* Each offset is a valid caller-owned char buffer. Successful
+             * group results must still return an aligned char ** vector.
+             */
+            for (size_t shift = 0; shift < __alignof__(char *); ++shift) {
+                query_shifted(&answer, operation, names, uid, gid, user_index, STORAGE_SIZE, shift);
+                alignment = alignment && public_fields(&answer, operation, names, uid, gid, user_index) &&
+                    guards_intact(&answer.storage);
+            }
             for (unsigned size = 0; size < sizeof(small_sizes) / sizeof(small_sizes[0]); ++size) {
                 query(&answer, operation, names, uid, gid, user_index, small_sizes[size]);
                 ranges = ranges && answer.status == ERANGE;
@@ -170,6 +186,7 @@ void account_reentrant_buffers(const char *const names[4], uid_t uid, gid_t gid)
             }
         }
         operation_check(established, operation, "establishes each existing record in caller-owned storage");
+        operation_check(established && alignment, operation, "returns valid caller storage at every base alignment");
         operation_check(established && ranges, operation, "returns ERANGE for both insufficient nonzero buffer sizes");
         operation_check(established && guards, operation, "preserves both guards outside each short supplied buffer");
         operation_check(established && retries, operation, "succeeds with bounded public fields when retried with full storage");

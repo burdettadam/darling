@@ -376,8 +376,44 @@ fi
 for phase in configure discovery ctest; do
     printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/attributes-$phase.status"
 done
+
+# Prefix lifecycle has its own fresh/restarted prefix and cannot inherit a pass
+# from the ownership suite's separate preparation or cleanup. It runs in this
+# primitives invocation before any output is sealed.
+prepare_lifecycle() {
+    local lifecycle_guest_dir=/opt/darling-lifecycle-contracts
+    [[ ! -e "$DARLING_ROOT$lifecycle_guest_dir" && ! -L "$DARLING_ROOT$lifecycle_guest_dir" ]] || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+        "$recipe/lifecycle/probe.c" -Wl,-syslibroot,"$DARLING_ROOT" \
+        -o "$work/bin/lifecycle-probe" || return
+    "$SIGNER" "$work/bin/lifecycle-probe" || return
+    cc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -Werror -I"$DARLING_SRC/src/startup" \
+        "$recipe/lifecycle/observe-mode.c" "$DARLING_SRC/src/startup/launcher-server.c" \
+        -o "$work/bin/lifecycle-mode" || return
+    chmod 0755 "$work/bin/lifecycle-mode" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$lifecycle_guest_dir" || return
+    sudo -n install -o 0 -g 0 -m 0755 "$work/bin/lifecycle-probe" "$DARLING_ROOT$lifecycle_guest_dir/probe" || return
+    cmp "$work/bin/lifecycle-probe" "$DARLING_ROOT$lifecycle_guest_dir/probe" || return
+    file "$work/bin/lifecycle-probe" "$work/bin/lifecycle-mode" || return
+}
+lifecycle_status=0
+prepare_lifecycle >"$work/logs/lifecycle-build.log" 2>&1 || lifecycle_status=$?
+cat "$work/logs/lifecycle-build.log"
+printf '%s\n' "$lifecycle_status" >"$SUDO_DARLING_EXPERIMENT/results/lifecycle-build.status"
 sha256sum "$work/bin/"* >"$work/results/probes.sha256"
 cat "$work/results/probes.sha256"
+
+if (( lifecycle_status == 0 )); then
+    python3 "$recipe/lifecycle/run.py" --work "$SUDO_DARLING_EXPERIMENT" \
+        --root "$DARLING_ROOT" --launcher "$launcher" --observer "$work/bin/lifecycle-mode" \
+        --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" \
+        >"$work/logs/lifecycle.log" 2>&1 || lifecycle_status=$?
+    cat "$work/logs/lifecycle.log"
+fi
+printf '%s\n' "$lifecycle_status" >"$SUDO_DARLING_EXPERIMENT/results/lifecycle.status"
+# No later guest startup follows an unverified lifecycle stop, even if a failed
+# lifecycle result has already been written.
+assert_stopped
 
 started=true
 "$contracts/run-contract.sh" "$launcher" /usr/bin/id >"$work/logs/startup.log" 2>&1 || {
@@ -634,4 +670,4 @@ run_ownership_sequence() {
 ownership_status=0
 run_ownership_sequence || ownership_status=$?
 printf '%s\n' "$ownership_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
-(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && completion_status == 0 && fork_boundary_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))
+(( lifecycle_status == 0 && ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && completion_status == 0 && fork_boundary_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))

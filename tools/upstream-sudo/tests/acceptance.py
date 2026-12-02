@@ -149,12 +149,25 @@ class LedgerControls(unittest.TestCase):
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
+    def test_recovered_component_controls_are_required_with_baseline(self):
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 5)
+        required = ledger.REQUIREMENTS[0]
+        fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
+        self.write_cases(ledger.REQUIRED_HOST_CASES)
+        self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'passed')
+        for missing in ledger.COMPONENT_HOST_CASES:
+            with self.subTest(missing=missing):
+                self.write_cases(tuple(name for name in ledger.REQUIRED_HOST_CASES if name != missing)
+                                 + ('unrelated-control',))
+                self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
+
     def test_matching_receipt_passes(self):
         self.make_receipt()
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 29)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 30)
+        self.assertIn('upstream_sudo_lifecycle', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_credential_boundaries', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
         for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer',

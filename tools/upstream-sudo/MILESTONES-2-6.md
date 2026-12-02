@@ -57,8 +57,10 @@ lifecycle gate. See [PACKAGE-ARTIFACTS.md](PACKAGE-ARTIFACTS.md).
 The eighth candidate records the actual build and runtime evidence for these
 additions. The separate Libinfo and current-Process observer reviews identify
 general component follow-ups without claiming runtime defects or completed
-fixes. The milestone 1 owner retains ownership and lifecycle implementation;
-no general saved-ID rule is inferred.
+fixes in that recorded candidate. The user's subsequent 2 December instruction
+includes milestone 1 ownership and lifecycle implementation in this
+continuation; see [CONTINUATION-2026-12-02.md](CONTINUATION-2026-12-02.md) for the
+new component work and its separate evidence. No general saved-ID rule is inferred.
 
 ## Recorded candidate history
 
@@ -116,14 +118,16 @@ the new partial fork producer built and recorded failed privileged entry.
 Its report also preserves the preceding early-control failure and correction.
 See [EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md).
 
-Milestone 1 (ownership backend and process-lifecycle boundaries) belongs to the
-other chat. Its implementation and qualification remain prerequisites; this
-track does not replace that work. The continuation starts at candidate
+Milestone 1 ownership and prefix-lifecycle work now belongs to this combined
+continuation, as explicitly requested by the user on 2 December. Its
+qualification remains independently required. The original milestones 2–6
+continuation started at candidate
 `c5a461469684328fa5fb47a4b9c9c4e192cbf0ba`, whose recorded
 [integration run](https://github.com/burdettadam/darling/actions/runs/46808696358)
-built successfully but did not qualify replacement. Component pins remain
-unchanged. The isolated `test/sudo-milestones-2-6` fork branch prevents this work
-from moving `integration/sudo-replacement` while milestone 1 is in progress.
+built successfully but did not qualify replacement. The recorded eighth
+candidate retained its component pins. New component work must be composed by
+exact gitlinks into a fresh fork candidate; the existing integration branch
+and the branch behind upstream PR #2831 remain excluded from these updates.
 
 ## Components and acceptance boundaries
 

@@ -156,6 +156,17 @@ libm_signbit_header
 dyld_host_tests
 """.split())
 
+# Preserve the earlier 128-case baseline above as historical evidence. These
+# new component controls must also run for candidates built after recovery.
+COMPONENT_HOST_CASES = (
+    "darlingserver_filesystem_object",
+    "darlingserver_filesystem_capabilities",
+    "darlingserver_process_info",
+    "xnu_process_info_credentials",
+    "libinfo_reentrant_storage",
+)
+REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
+
 # Both installation layouts must exercise every registered recipe control and
 # the actual pinned-source input/build cases. A matching count is insufficient.
 SUDO_RECIPE_CASES = tuple("""
@@ -181,6 +192,7 @@ upstream_sudo_command_runner
 upstream_sudo_credential_completion
 upstream_sudo_credential_boundaries
 upstream_sudo_ownership_persistence
+upstream_sudo_lifecycle
 upstream_sudo_direct_runner
 upstream_sudo_syntax_darling-clang
 upstream_sudo_syntax_configure-sudo.sh
@@ -215,7 +227,7 @@ DELIVERY_CASES = DELIVERY_SUMMARY_CASES + tuple(
 # required; an unwired project remains NOT RUN, never a successful placeholder.
 REQUIREMENTS = (
     ("Complete CLI and host regressions", 6, ("build-integration", "darling-ctest"),
-        "results/darling-ctest.xml", BASELINE_HOST_CASES, 128),
+        "results/darling-ctest.xml", REQUIRED_HOST_CASES, len(REQUIRED_HOST_CASES)),
     ("Unchanged sudo build", 3, ("sudo-recipe-ctest",),
         "results/sudo-recipe-ctest.xml", SUDO_RECIPE_CASES, len(SUDO_RECIPE_CASES)),
     ("Ordinary IPC", 2, ("ordinary-ipc",),
@@ -313,6 +325,12 @@ PHASE_EXTRA_OUTPUTS = {
         "sudo-system-build/config.h", "sudo-system-build/signing-manifest.json",
         "sudo-system-build/pam-policy.json"),
     "primitives": ("privilege-contracts/results/probes.sha256",
+        "results/lifecycle-build.status", "lifecycle/results/observations.json",
+        "privilege-contracts/logs/lifecycle-build.log", "privilege-contracts/logs/lifecycle.log") + tuple(
+            "lifecycle/logs/" + stage + ".log" for stage in (
+                "initial-stopped", "fresh", "fresh-mode", "fresh-shutdown", "fresh-stopped",
+                "existing", "existing-mode", "existing-shutdown", "existing-stopped",
+                "cleanup-shutdown", "cleanup-stopped")) + (
         # Partial fork-only observations never fill the required two-case
         # transition-boundary status/JUnit interface above.
         "results/credential-fork-boundary-build.status",
@@ -686,6 +704,19 @@ def delivery_runtime_evidence(work, source_sha, run_id, phases):
     return checksums
 
 
+def lifecycle_evidence(work, source_sha, run_id, receipt_hash):
+    """Require actual startup modes, ordinary identities and both stop boundaries."""
+    if (work / "results/lifecycle-build.status").read_text().strip() != "0":
+        raise ValueError("Lifecycle fixture/observer build did not pass")
+    path = Path(__file__).with_name('lifecycle') / 'run.py'
+    spec = importlib.util.spec_from_file_location('prefix_lifecycle_results', path)
+    producer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(producer)
+    checksums = producer.verify_evidence(work, source_sha, run_id, receipt_hash)
+    checksums['results/lifecycle-build.status'] = digest(work / 'results/lifecycle-build.status')
+    return checksums
+
+
 def collect(work, source_sha, run_id):
     receipt = source_receipt(work, source_sha)
     phases = {phase: inspect_phase(work, phase, source_sha, run_id, receipt.get("sha256"))
@@ -719,6 +750,12 @@ def collect(work, source_sha, run_id):
         if requirement[0] == 'Persistent ownership and copy-up' and gate['status'] == 'passed':
             try:
                 gate['evidence'].update(ownership_evidence(work))
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                gate['status'] = 'failed'
+                gate['problems'].append(str(error))
+        if requirement[0] == 'Prefix lifecycle and shutdown' and gate['status'] == 'passed':
+            try:
+                gate['evidence'].update(lifecycle_evidence(work, source_sha, run_id, receipt.get('sha256')))
             except (OSError, ValueError, KeyError, TypeError) as error:
                 gate['status'] = 'failed'
                 gate['problems'].append(str(error))
