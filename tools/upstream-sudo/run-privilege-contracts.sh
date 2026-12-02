@@ -218,6 +218,27 @@ for phase in configure discovery ctest; do
     printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/groups-$phase.status"
 done
 
+# The same public paired-ID fixture used for native observations is a separate
+# guest gate. Its saved-ID output stays observation-only; no runtime rule is
+# inferred from it. A real set-ID invocation is required before its cases run.
+prepare_pairs() {
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE \
+        -Wall -Wextra -Werror \
+        "$DARLING_SRC/tools/darwin-credential-contracts/credential-pairs.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/credential-pairs" || return
+    "$SIGNER" "$work/bin/credential-pairs" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/bin/credential-pairs" \
+        "$DARLING_ROOT$guest_dir/credential-pairs" || return
+    cmp "$work/bin/credential-pairs" "$DARLING_ROOT$guest_dir/credential-pairs" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$guest_dir/credential-pairs") == 0:0:6755 ]] || return
+    file "$work/bin/credential-pairs"
+}
+pair_status=0
+prepare_pairs >"$work/logs/credential-pairs-build.log" 2>&1 || pair_status=$?
+cat "$work/logs/credential-pairs-build.log"
+printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
+
 # Query-format coverage runs as an ordinary user, independently of the later
 # ownership and privilege assertions. Keep preparation failures visible too.
 prepare_attributes() {
@@ -334,6 +355,22 @@ if (( group_status == 0 )); then
     fi
 fi
 printf '%s\n' "$group_status" >"$SUDO_DARLING_EXPERIMENT/results/groups.status"
+
+if (( pair_status == 0 )); then
+    cmake -S "$recipe/credential-pairs" -B "$work/pair-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_PAIR_FIXTURE="$guest_dir/credential-pairs" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/credential-pairs-configure.log" 2>&1 || pair_status=$?
+    cat "$work/logs/credential-pairs-configure.log"
+    if (( pair_status == 0 )); then
+        ctest --test-dir "$work/pair-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/credential-pairs.xml" \
+            >"$work/logs/credential-pairs.log" 2>&1 || pair_status=$?
+        cat "$work/logs/credential-pairs.log"
+    fi
+fi
+printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
 # This ordinary-user object test has its own CTest project and result. Continue
 # to the privilege matrix on failure so both independent gaps remain visible.
 cmake -S "$recipe/file-identity" -B "$work/file-ctest" \
@@ -357,4 +394,5 @@ status=0
 ctest --test-dir "$work/ctest" --output-on-failure --no-tests=error \
     --output-junit "$work/results/ctest.xml" >"$work/logs/ctest.log" 2>&1 || status=$?
 cat "$work/logs/ctest.log"
-(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && status == 0 && file_status == 0 ))
+printf '%s\n' "$status" >"$SUDO_DARLING_EXPERIMENT/results/guest-privileges.status"
+(( ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && status == 0 && file_status == 0 ))
