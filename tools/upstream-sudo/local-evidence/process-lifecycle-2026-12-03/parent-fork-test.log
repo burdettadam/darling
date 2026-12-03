@@ -1,0 +1,102 @@
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: ordinary Process has no managed attachment and preserves output
+PASS: explicit caller-owned context attaches without consulting native identity
+PASS: an existing attachment is not silently replaced
+PASS: process cwd uses the actual retained directory and search rules
+PASS: another registered thread observes shared process cwd and actual bytes
+PASS: authored guest metadata stays distinct from ordinary native owner and mode
+PASS: explicit-offset write changes real data through the existing authority
+PASS: nonroot data mutation uses shared revision and set-ID clearing
+PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+PASS: in-flight selection prevents attachment retirement
+PASS: fresh lookup of a closed handle fails without changing output
+PASS: closing one entry preserves captured operation and duplicated grant
+PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+PASS: prior cwd remains usable after refusals
+PASS: relative managed dirfd selects its retained directory
+PASS: absolute open ignores an invalid relative handle
+PASS: relative selection rejects wrong-kind and unknown managed handles
+PASS: absolute chdir and create also ignore invalid relative handles
+PASS: process cwd follows its object through managed rename
+PASS: managed directory handle also survives rename
+PASS: explicit registered-thread cwd override selects its own retained object
+PASS: thread override leaves process cwd for other threads intact
+PASS: clearing an override resumes process cwd
+PASS: guest mask changes process state and reports prior mask
+PASS: exclusive creation consumes current task credentials and process mask
+PASS: creation uses explicit guest UID, parent GID and masked permissions
+PASS: exclusive duplicate-name refusal preserves the prior handle
+PASS: only nine permission bits belong to the guest creation mask
+PASS: attached retained context prevents authority close
+PASS: filesystem snapshots release task ownership without credential publication
+PASS: Process pathname status preserves explicit follow and retain policies
+PASS: Process readlink returns the literal retained target
+PASS: pathname refusals preserve caller output and existing resolver errors
+PASS: access uses current real IDs while the admitted data grant used effective IDs
+PASS: absolute pathname reads ignore invalid and foreign directory arguments
+PASS: relative pathname selection refuses stale foreign and non-directory anchors
+PASS: namespace-only creation works while all Process handle slots are occupied
+PASS: mkdir receives current guest ownership and creation mask
+PASS: symlink preserves literal contents and the authority's unmasked link mode
+PASS: pathname and retained chmod use the shared authority and explicit symlink policy
+PASS: pathname chown uses the selected supplementary group set
+PASS: chown through a pathname updates the open object and clears set-ID bits
+PASS: metadata calls reselect current groups and retained chown shares that policy
+PASS: retained grants do not substitute old task ownership for current metadata credentials
+PASS: retained-symlink chown leaves its literal target intact
+PASS: link uses both retained directory anchors and preserves the object identity
+PASS: rename moves the selected name between independently retained directories
+PASS: each absolute operand independently ignores its own directory argument
+PASS: invalid second anchors refuse both name operations before modifying the source
+PASS: remove forwards the explicit directory intent and removes a link without following it
+PASS: pathname consumers reuse the exact calling thread's selected cwd
+PASS: one admission retains both anchors and credentials across close and later exec checkout
+PASS: fresh pathname operations refuse the active replacement after an admitted mutation finishes
+PASS: fresh pathname traversal observes replacement credentials rather than the completed snapshot
+PASS: paired admission and refusals balance both task lifetimes
+PASS: pathname truncate follows explicit path selection and changes real bytes
+PASS: pathname truncate shares content revision and nonroot set-ID clearing
+PASS: pathname truncate preserves shared and independent offsets and status flags
+PASS: retained truncate requires a current writable data grant before changing bytes
+PASS: pathname truncate rechecks permission while a retained writable grant can extend with zero bytes
+PASS: retained truncate also leaves every open description's cursor unchanged
+PASS: retained truncate preserves the authority's size bound
+PASS: explicit development capacities reject zero and over-limit values
+PASS: duplicate refuses exhausted table before changing output
+PASS: create reserves a table slot before native namespace mutation
+PASS: foreign process handle and unrelated registered-thread owner both refuse
+PASS: thread override capacity has an explicit independent bound
+PASS: expired thread override slot can be reused by an exact new identity
+PASS: new attachment never revives an older opaque handle
+PASS: opaque serial exhaustion fails without wraparound
+PASS: attachment identity exhaustion also refuses instead of reusing names
+PASS: task wait retries current IDs groups and mask as one coherent selection
+PASS: the same retried snapshot retains the changed cwd with its selected credentials
+PASS: retried context selects current retained cwd
+PASS: contended selection rechecks the handle table after an intervening close
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: observed native lifetime closure refuses before delayed Process death notification
+PASS: all contended and refused selections balance task retains
+PASS: open completion refuses a replaced registered Thread and preserves output
+PASS: failed completion releases its preallocated reservation
+PASS: even a canceled intervening checkout invalidates a delayed handle publication
+PASS: actual credential-vector allocation failure happens after unlock and preserves output
+PASS: actual open preparation allocation failure retires a reserved slot without table publication
+PASS: pre-native allocation refusal leaves the authority active and creates no name
+PASS: real record-publication failure keeps existing uncertain-mutation outcome
+PASS: authority poisoning withdraws fresh and already-captured managed reads
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+FAIL: prepared fork captures managed state with current task IDs and groups
+BLOCKED: fixture prepared filesystem snapshot exists (errno=2: No such file or directory)

@@ -1,0 +1,96 @@
+{
+  "status": "HOST_COMPONENT_CHECKED_NOT_GUEST_QUALIFIED",
+  "base": "b29c2f45acc64e306f4753814829a24d3c818f01",
+  "source_manifest": "candidate-source.json",
+  "changed_files": 18,
+  "changed_file_bytes": 375433,
+  "checks": {
+    "ctest": "6/6 passed, 4.88 seconds",
+    "registered_output_summaries": [
+      "process_filesystem: 280/280 controls passed",
+      "open_file_description: 218/218 controls passed",
+      "OK (0 failures)",
+      "OK (0 failures)",
+      "OK (37 checks, 0 failures)",
+      "exec attempt controls: 147 checks, 0 failures"
+    ],
+    "asan_ubsan": "280/280 Process filesystem controls, ASAN_OPTIONS=detect_leaks=0",
+    "production_syntax": "4/4 complete actual translation units, production headers and normal-build Clang flags"
+  },
+  "predecessor_controls": {
+    "fork": "unchanged parent capture body fails managed-state assertion",
+    "exec": "unchanged parent completion body fails storage, CLOEXEC, cwd and final detach controls",
+    "initial_exec_control": "Preserved initial std::bad_alloc diagnostic caused by fixture injector; tiny reverse patch restores exact failed fixture"
+  },
+  "evidence": {
+    "recovered-draft.patch": {
+      "bytes": 43277,
+      "sha256": "bb9051e4025de891995af41559351c9f5a8938a78f78f2105fae0de8e9608d4f"
+    },
+    "recovered-draft.json": {
+      "bytes": 1655,
+      "sha256": "2f7932538c8b5e7cd068b3a6c269a6fc556219be58133e31b9a478d9a85da5c7"
+    },
+    "recovered-draft-test.log": {
+      "bytes": 21369,
+      "sha256": "7103083f4632a3f781494f93b7643b6328bd21d28b6cc93fa61ceccabf5bfa71"
+    },
+    "parent-exec-test.log": {
+      "bytes": 9724,
+      "sha256": "05838badbb0e9dde95575223e5e6adb6dc74154609dbac7fa42c60647baae039"
+    },
+    "parent-exec-assertions-test.log": {
+      "bytes": 10411,
+      "sha256": "87a0bba06dea35d3ea9fb3bdaf891fa04820cc5b2aaaeb2b21026364dfa8d970"
+    },
+    "parent-fork-test.log": {
+      "bytes": 7569,
+      "sha256": "d376fec15b83358e3e7cd4111164aa587ec2929a1cdbf34c728219299c3f50f0"
+    },
+    "restore-failed-predecessor-fixture.patch": {
+      "bytes": 1328,
+      "sha256": "bc56b3c12599e4f9a3b694ec84c595685fc266846933a11f5cd1e4c6a9d2403a"
+    },
+    "pre-assertion-reset-source.json": {
+      "bytes": 2916,
+      "sha256": "24c09f30a4ffcd853c0bd9fc05a4c1ef5f3574dfe5c8d4fe43c1d6f70bffc190"
+    },
+    "ctest-final.log": {
+      "bytes": 881,
+      "sha256": "f9fb519ef4b2b8fcffcad0c284d4b8c85ec65a419c6dc4d0c9b009417ce83c03"
+    },
+    "filesystem-final-asan-ubsan.log": {
+      "bytes": 21833,
+      "sha256": "04380b049fb24e108a6d58a7bf99a8643d01bd105d24a14c3373d7874453af8e"
+    },
+    "production-syntax.json": {
+      "bytes": 2548,
+      "sha256": "a71503118c7598ac7d6e3808ebabcc5c83770e8c3c3ede20b451f27a1c93c29b"
+    }
+  },
+  "limits": [
+    "Internal development attachment only",
+    "No native fork registration or caller authentication activated",
+    "No guest FD wire API activated",
+    "Full native fork/exec delivery and Thread teardown remain unqualified",
+    "Stored thread cwd refuses fork capture with EOPNOTSUPP",
+    "LeakSanitizer disabled; prior runtime failures preserved"
+  ],
+  "provenance": "Existing public Darling APIs and Apple execve/close documented behavior; no restricted source, no upstream changes, no held drafts",
+  "commit": "62a4ca823dcf190aa6871075ebd671164805d6b2",
+  "tree": "81d7f5b794ab8329693f351cc49f53bba544da34",
+  "branch": "work/process-filesystem-lifecycle",
+  "published_commit": "39f22ce6af250c0d472cb68c26cae3b26670d8d3",
+  "published_branch": "work/sudo-runtime-foundations",
+  "complete_local_evidence_directory": "/workspace/scratch/6a66045ed456/server-lifecycle-evidence/continuation",
+  "retained_in_this_checkpoint": [
+    "candidate-source.json",
+    "ctest-final.log",
+    "parent-exec-assertions-test.log",
+    "parent-exec-test.log",
+    "parent-fork-test.log",
+    "pre-assertion-reset-source.json",
+    "production-syntax.json",
+    "restore-failed-predecessor-fixture.patch"
+  ]
+}

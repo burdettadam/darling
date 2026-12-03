@@ -1,0 +1,19 @@
+--- a/tests/host/process_filesystem_test.cpp
++++ b/tests/host/process_filesystem_test.cpp
+@@ -817,13 +817,11 @@
+ 		"foreign and stale exec completions leave the prepared descriptor table intact");
+ 	failNextAllocation = true; allocationFailureObserved = false;
+ 	int allocationResult = process.completeExecReplacement(process.eternalID(), 3);
+-	const bool retirementAllocationFailed = allocationFailureObserved;
+-	// A predecessor that does not prepare storage must reach the assertion;
+-	// its still-armed injector must not escape into the diagnostic itself.
+-	failNextAllocation = false;
+-	check(allocationResult == -ENOMEM && retirementAllocationFailed && process._activeExecAttempt == 3 &&
++	check(allocationResult == -ENOMEM && allocationFailureObserved && process._activeExecAttempt == 3 &&
+ 		process.closeOnExec(flagged) && process.execNotifications == 0,
+ 		"retirement storage failure preserves the active attempt and descriptor table for retry");
++	// Reset only the injector if an earlier implementation did not allocate.
++	failNextAllocation = false;
+ 	check(process.completeExecReplacement(process.eternalID(), 3) == 0 && process.execNotifications == 1 &&
+ 		process.developmentFilesystemRead(thread, flagged, 0, 1, bytes) == -EBADF &&
+ 		process.developmentFilesystemStatus(thread, directory, status) == -EBADF,
