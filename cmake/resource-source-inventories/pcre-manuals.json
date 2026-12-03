@@ -1,0 +1,719 @@
+{
+  "format": 1,
+  "kind": "darling-resource-source-inventory",
+  "family": "pcre-manuals",
+  "source_repository": "https://github.com/darlinghq/darling-pcre.git",
+  "source_commit": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+  "policy": {
+    "directory": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "file": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644"
+    },
+    "symlink": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777"
+    }
+  },
+  "trees": [],
+  "inputs": [
+    {
+      "path": "CMakeLists.txt",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b40cdc4e13d5200b4c0f9afe1d7d6b5d3f6bdcb5",
+      "sha256": "09105eb7d5247d9ca451b69d3285d36d35a0772b7675996567a04a074b348232",
+      "size": 3485
+    },
+    {
+      "path": "pcre/LICENCE",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "57a544814c8c67a627c27ea81ad6189141e965ce",
+      "sha256": "0dd9c13864dbb9ee4d77a1557e96be29b2d719fb6584192ee36611aae264c4a3",
+      "size": 3182
+    },
+    {
+      "path": "pcre/doc/pcre-config.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "52eb4fb22647405375967a082cd467678ca44c48",
+      "sha256": "87ff5019948e7b4a18a0308511d9f49139110ab4bb34acc5196390af57428bed",
+      "size": 2731
+    },
+    {
+      "path": "pcre/doc/pcre.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "716d58044c73b20f76d0d34ee2de33d04bc22962",
+      "sha256": "6416067562dac7233b12811b52d41354d0adc578061009900db717c8e7525ac3",
+      "size": 9277
+    },
+    {
+      "path": "pcre/doc/pcre16.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "85126a679230e33aa58e22bbff312efc86a9295e",
+      "sha256": "9ec9bab668870f0daceef180f7d997689c114b71f4455614f8871a084bf7f768",
+      "size": 13298
+    },
+    {
+      "path": "pcre/doc/pcre32.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "7cde8c087726659b9a224c4324502989a29e36d5",
+      "sha256": "e7f3501536e39435e20a82f08e6e203a50d9bc59162ad4b4a1a3e5da5a3eb118",
+      "size": 13184
+    },
+    {
+      "path": "pcre/doc/pcre_assign_jit_stack.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0ecf6f2c60f7531e6ab814e3f1dde737163b6f46",
+      "sha256": "0a0da0666ad554a9b1b786e6154ad033e41591ac3fccff781d6443c03770c32e",
+      "size": 1938
+    },
+    {
+      "path": "pcre/doc/pcre_compile.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "5c16ebe26d56e8b7807a22fba9762689aa7f3376",
+      "sha256": "fda690fac79ca451ab4ce0b2f3dc7c4e21d0638c5542d7c111d0730cf794a620",
+      "size": 4169
+    },
+    {
+      "path": "pcre/doc/pcre_compile2.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "377420180e9b75d5f799b0a24e8ef8928b982d95",
+      "sha256": "e9116a881d28fc2b3ced7aca427c58a8608ca183feb0428afaa4c6403f7a75bf",
+      "size": 4330
+    },
+    {
+      "path": "pcre/doc/pcre_config.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "d14ffdadeb18060f4b6c4fe07e7a46028587eefc",
+      "sha256": "2d03aa70d67e5d1121c6186be0e48a1934171f4df9cc382be113597848de472d",
+      "size": 3393
+    },
+    {
+      "path": "pcre/doc/pcre_copy_named_substring.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "52582aecb2b85788aa08f84bc23c3e2fa0415eb3",
+      "sha256": "720b0505370d0e07f514d610f9d7922120928fedb4062af9e68d3717d41be30c",
+      "size": 1773
+    },
+    {
+      "path": "pcre/doc/pcre_copy_substring.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "83af6e800afd56ecb12ee41272bb016e51da1254",
+      "sha256": "c86b6609334fddb61dd2378dd5c7d485fbcb0dcad562f8ad9d355ee707cacdb6",
+      "size": 1545
+    },
+    {
+      "path": "pcre/doc/pcre_dfa_exec.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "39c2e836dac49decd1c93e11873527d39f82cac3",
+      "sha256": "a0437e609c3157b1741ddf2ca1471b1bd2f79d4dabb3c2a796d26479f58e06ab",
+      "size": 5317
+    },
+    {
+      "path": "pcre/doc/pcre_exec.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "4686bd6de063b017387abc625bf8af231e30d4b4",
+      "sha256": "d3f5f36cc80fe4735a83023274e76346dfc439c4ea52cf7d3851df1b8f853a36",
+      "size": 4455
+    },
+    {
+      "path": "pcre/doc/pcre_free_study.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "8826b73597bc574a66288f779c51551615cb880b",
+      "sha256": "73f6997946ff623adfa826c59f4028e141c7dc0d9b8d94a8f619aa41dd13a211",
+      "size": 702
+    },
+    {
+      "path": "pcre/doc/pcre_free_substring.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "88c04019f400e3ec320d55d950b5f8936dea518c",
+      "sha256": "7846e360407d0d15224bc72394ac746d69b5282419b1df47ebba28cffb2978e3",
+      "size": 749
+    },
+    {
+      "path": "pcre/doc/pcre_free_substring_list.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "248b4bd01b97c19a955a4542afe04e0aceb71d34",
+      "sha256": "680ac9ba4106ebbb641cb442cf446e1ff82936c741d84c67fc9aff72ae919a1c",
+      "size": 751
+    },
+    {
+      "path": "pcre/doc/pcre_fullinfo.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "c9b2c656da5acd16d12d98083eb89d01f97bf386",
+      "sha256": "4d97c74d610855af543eaeb5a1ad79795eb85f7ec236b2d29083052e7e1c1ce4",
+      "size": 4584
+    },
+    {
+      "path": "pcre/doc/pcre_get_named_substring.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "84d4ee7dbbf5171d738bb99eea601970c7f27d61",
+      "sha256": "942f52ae9e46cbe4d17f5bbbf1c5f30310ee2672f2aefb43e73f8578603df14e",
+      "size": 1877
+    },
+    {
+      "path": "pcre/doc/pcre_get_stringnumber.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "9fc5291dc88d16363923d762e989bc300433e9df",
+      "sha256": "a88c59d1d123f9ab2afc0e1d75b1464131ae80a01a18680b7d4a9672ce0d2748",
+      "size": 1223
+    },
+    {
+      "path": "pcre/doc/pcre_get_stringtable_entries.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "5c58c90c0e4c0ecb4fc0e1f62a87282dc244e144",
+      "sha256": "515a26b44640bed7b872890022115108503b2fe63a28e966726a868d57aab5db",
+      "size": 1497
+    },
+    {
+      "path": "pcre/doc/pcre_get_substring.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "1e62b2c0c611f27f771713c5804f20c65ec9cc6e",
+      "sha256": "b4a547cbddc573ea2bfcb2c81c69dd64cfb87568a50895a9050d7d1092088d3c",
+      "size": 1676
+    },
+    {
+      "path": "pcre/doc/pcre_get_substring_list.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "511a4a39d673d19ba85c31e60e9ef900bf9f84fd",
+      "sha256": "19b26f9d564bc696ce69f7002ed0f601a3e39c072d65e5bc07b2171ffd0b9386",
+      "size": 1635
+    },
+    {
+      "path": "pcre/doc/pcre_jit_exec.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "ba85168178a0d55d065acea025fb98f7ec12d52a",
+      "sha256": "01c6ed1346eca0af1d7a62ae71cff82725948fcb481cb9dc07b512b273aa927f",
+      "size": 4200
+    },
+    {
+      "path": "pcre/doc/pcre_jit_stack_alloc.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "11c97a0fc8a3ccb4e30e51ed1144081c0faadc21",
+      "sha256": "703deed28ca6953036555b8cb0a8f2995d895e3e668ca16a373cd5eb438c8535",
+      "size": 1163
+    },
+    {
+      "path": "pcre/doc/pcre_jit_stack_free.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "494724e844f727796cf6bee74e7f7471cc7fadc3",
+      "sha256": "b8e9a6ddde44e5a82eb9391188a0e6cd9014e561e12304f4099975b085f6a3ae",
+      "size": 731
+    },
+    {
+      "path": "pcre/doc/pcre_maketables.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b2c3d23aa6885092683b6ec30c89e0e7da163898",
+      "sha256": "962e718f707a5e3729ddb8bf1c7fde5c0e309986a5a27d48f262cd09a55946f9",
+      "size": 870
+    },
+    {
+      "path": "pcre/doc/pcre_pattern_to_host_byte_order.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b0c41c38e89433ef8ed2e8fbd31c56bcd502eeed",
+      "sha256": "72c9fede6a45a391f2c6300824230cb4e0c49c176c666694078b39f26b1fc225",
+      "size": 1397
+    },
+    {
+      "path": "pcre/doc/pcre_refcount.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "45a41fef6a0bf80752832d77b054721437aa234c",
+      "sha256": "488da8b97f6dc6d8cb99e0c571aee22e66f293ef2c9f2185ddd93b63ef9b6a4d",
+      "size": 906
+    },
+    {
+      "path": "pcre/doc/pcre_study.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "1200e0a668374bd6f8d4b2b7188c4cbfa5e44798",
+      "sha256": "4ede4e7e5b06e3e790e6b3b7f85b0f3160d9ffb1930af5b52683bc3d7994572d",
+      "size": 1575
+    },
+    {
+      "path": "pcre/doc/pcre_utf16_to_host_byte_order.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "1851b619dad46d52ab4b251e47c45359cb3c0138",
+      "sha256": "e9cb80f06bdb03a1ae5be79ef5c14a604b7f4a1e50119a4547e432927974d794",
+      "size": 1494
+    },
+    {
+      "path": "pcre/doc/pcre_utf32_to_host_byte_order.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "a415dcf5fad5c33481ba6340ac575f9c3dea547e",
+      "sha256": "d28451636848d8e1d1276ebcc928db0029453f6ee367bd3a56dcfd73788595e1",
+      "size": 1491
+    },
+    {
+      "path": "pcre/doc/pcre_version.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0f4973f9c7d7aa7d4ef9b2e2fdb7e56917d6048d",
+      "sha256": "25885c1ee3d2b55c44af860defb34c383795e9ada74eff29dcd6f3b26335be8a",
+      "size": 650
+    },
+    {
+      "path": "pcre/doc/pcreapi.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "d79217818a6ac357570e0b3f4f7bf42f78d2999e",
+      "sha256": "cdf8313eec5adf43ee3603eddb8379b7ef2415da326a575b45493b5aec87507a",
+      "size": 129126
+    },
+    {
+      "path": "pcre/doc/pcrebuild.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "403f2ae32f14186671eb5fccc0f74208d190a34f",
+      "sha256": "df24afe0675e0568a32a0fb947535207b08553275a8ffe86769a482997e8bba3",
+      "size": 19745
+    },
+    {
+      "path": "pcre/doc/pcrecallout.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "8ebc995952085d7e9803ae8e5c794ea472b03d5f",
+      "sha256": "a8a967c050286122197667c85640de0b432763caa688c0965e4a90961b2b347f",
+      "size": 10374
+    },
+    {
+      "path": "pcre/doc/pcrecompat.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "6156e776f5394d813083d06fc4f40efd1dca079e",
+      "sha256": "0240435dc2c3eb10458f8ef677358349c38fe5b10213cd06db10369132a87de9",
+      "size": 9178
+    },
+    {
+      "path": "pcre/doc/pcrecpp.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "fbddd86ab31ad245f97b6d009dfb862bbb06ce9e",
+      "sha256": "9aae1472acedeb4900368e60c32a70d25076ca201e52627fdbf25eea3373ba63",
+      "size": 12709
+    },
+    {
+      "path": "pcre/doc/pcredemo.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "194629b1fac51296ea56acd507205451992fbf92",
+      "sha256": "946d7ada60742e5e7b0591e89af2a1da562056c7a0a5d5f448d7c002ec7229dd",
+      "size": 15682
+    },
+    {
+      "path": "pcre/doc/pcregrep.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "988667542f24cae86948c46bed70e623d98a8e71",
+      "sha256": "73b871cf752aef725721b911c239d1e3adfdffdd800359abdd59f62eac52f9c9",
+      "size": 35450
+    },
+    {
+      "path": "pcre/doc/pcrejit.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "3b785f0f6318f878f8d0886247f8af601692ab70",
+      "sha256": "758c7e05e5ad4c67d6e5de861030431f1fe9189bd4c6d837542878b760aee41b",
+      "size": 20124
+    },
+    {
+      "path": "pcre/doc/pcrelimits.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "423d6a276848920716bfedeac41a8b94b2351ced",
+      "sha256": "f942f0c6ac4d6aba33d7ae3018d57c24e56169638cadbc24f90914470440e35b",
+      "size": 2657
+    },
+    {
+      "path": "pcre/doc/pcrematching.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "268baf9b8c6e3ebd4c20fe95b036b956dfbb7001",
+      "sha256": "0f5c3c0742c4dce0c07ae424960f82cbe85f894cf838275cbdc8794df0a6c6a0",
+      "size": 9472
+    },
+    {
+      "path": "pcre/doc/pcrepartial.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "14d0124f1c271fef49809d2f01eab3667342849a",
+      "sha256": "47e8a36b27f14151cf82d85202cabcf68e53ecb1b87f89ffe8b029504ecce3d6",
+      "size": 21605
+    },
+    {
+      "path": "pcre/doc/pcrepattern.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "97df217fdb20ce744ad058d93d66c8846844d3c2",
+      "sha256": "61eeea93bb6136487c077b1624ef048aa429b6c5d7edb5a0cec4c60c0293889a",
+      "size": 136538
+    },
+    {
+      "path": "pcre/doc/pcreperform.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "fb2aa95926a6f31d4e89146e31848c38467dde8f",
+      "sha256": "9dd40e3ffc8750f1127d0fbf0e0a91f14acdd2195b28db0e1235bf15c28ff9aa",
+      "size": 7275
+    },
+    {
+      "path": "pcre/doc/pcreposix.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "77890f36b46635e75be21ebcdc317caae19e4ac0",
+      "sha256": "14053288c3b15a1a6b3b605f1d9a7b4ef45c5a6287be135b2b960e8e1f039126",
+      "size": 10693
+    },
+    {
+      "path": "pcre/doc/pcreprecompile.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "40f257a98cba4be8b1347b37e562584cefae3078",
+      "sha256": "35264269aff14f9e3c8742feac20279554ab1c5d2f15c07c30541a4e0cf9f93d",
+      "size": 6285
+    },
+    {
+      "path": "pcre/doc/pcresample.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "d7fe7ec546b462361ae2561ef81581581403a7c7",
+      "sha256": "b31537bb0cb94539c04c8511cab02efe6360a1bba48bb41cabc1c4a64d5a8529",
+      "size": 3215
+    },
+    {
+      "path": "pcre/doc/pcrestack.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "798f0bca63e01c99c309dc2161ade9e0d2cdc191",
+      "sha256": "16acc66262d122bd4aef42cd5a2bb05fe870079c1edd0b388f29f88075fdd03b",
+      "size": 8901
+    },
+    {
+      "path": "pcre/doc/pcresyntax.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0850369f7aa64b12835b586d1baa47a878ece388",
+      "sha256": "6897f9ac83b7a437bfdf46ebe7a4b6a22d6f0565ecf338df38c8eaf5584c0dd9",
+      "size": 13589
+    },
+    {
+      "path": "pcre/doc/pcretest.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "fec964d782a64b5d3b2d4d60590ad56647e4875e",
+      "sha256": "26069cf6e0405bbdb8d7e837d1c4dd58c4053e7e5bf8c554c60a8cda8235ca2a",
+      "size": 49267
+    },
+    {
+      "path": "pcre/doc/pcreunicode.3",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "cb5e5269a41aeab160fae60d2e9e73498e48dc0a",
+      "sha256": "af4c887650469b30f322a3527516d235d23f1b300e773a0f7c4fd41f9dccb827",
+      "size": 10746
+    }
+  ],
+  "outputs": [
+    {
+      "path": "usr/share/man/man1/pcre-config.1",
+      "type": "file",
+      "source": "pcre/doc/pcre-config.1"
+    },
+    {
+      "path": "usr/share/man/man1/pcregrep.1",
+      "type": "file",
+      "source": "pcre/doc/pcregrep.1"
+    },
+    {
+      "path": "usr/share/man/man1/pcretest.1",
+      "type": "file",
+      "source": "pcre/doc/pcretest.1"
+    },
+    {
+      "path": "usr/share/man/man3/pcre.3",
+      "type": "file",
+      "source": "pcre/doc/pcre.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre16.3",
+      "type": "file",
+      "source": "pcre/doc/pcre16.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre32.3",
+      "type": "file",
+      "source": "pcre/doc/pcre32.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_assign_jit_stack.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_assign_jit_stack.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_compile.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_compile.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_compile2.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_compile2.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_config.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_config.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_copy_named_substring.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_copy_named_substring.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_copy_substring.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_copy_substring.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_dfa_exec.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_dfa_exec.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_exec.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_exec.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_free_study.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_free_study.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_free_substring.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_free_substring.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_free_substring_list.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_free_substring_list.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_fullinfo.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_fullinfo.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_get_named_substring.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_get_named_substring.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_get_stringnumber.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_get_stringnumber.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_get_stringtable_entries.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_get_stringtable_entries.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_get_substring.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_get_substring.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_get_substring_list.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_get_substring_list.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_jit_exec.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_jit_exec.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_jit_stack_alloc.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_jit_stack_alloc.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_jit_stack_free.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_jit_stack_free.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_maketables.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_maketables.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_pattern_to_host_byte_order.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_pattern_to_host_byte_order.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_refcount.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_refcount.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_study.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_study.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_utf16_to_host_byte_order.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_utf16_to_host_byte_order.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_utf32_to_host_byte_order.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_utf32_to_host_byte_order.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcre_version.3",
+      "type": "file",
+      "source": "pcre/doc/pcre_version.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcreapi.3",
+      "type": "file",
+      "source": "pcre/doc/pcreapi.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrebuild.3",
+      "type": "file",
+      "source": "pcre/doc/pcrebuild.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrecallout.3",
+      "type": "file",
+      "source": "pcre/doc/pcrecallout.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrecompat.3",
+      "type": "file",
+      "source": "pcre/doc/pcrecompat.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrecpp.3",
+      "type": "file",
+      "source": "pcre/doc/pcrecpp.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcredemo.3",
+      "type": "file",
+      "source": "pcre/doc/pcredemo.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrejit.3",
+      "type": "file",
+      "source": "pcre/doc/pcrejit.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrelimits.3",
+      "type": "file",
+      "source": "pcre/doc/pcrelimits.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrematching.3",
+      "type": "file",
+      "source": "pcre/doc/pcrematching.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrepartial.3",
+      "type": "file",
+      "source": "pcre/doc/pcrepartial.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrepattern.3",
+      "type": "file",
+      "source": "pcre/doc/pcrepattern.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcreperform.3",
+      "type": "file",
+      "source": "pcre/doc/pcreperform.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcreposix.3",
+      "type": "file",
+      "source": "pcre/doc/pcreposix.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcreprecompile.3",
+      "type": "file",
+      "source": "pcre/doc/pcreprecompile.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcresample.3",
+      "type": "file",
+      "source": "pcre/doc/pcresample.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcrestack.3",
+      "type": "file",
+      "source": "pcre/doc/pcrestack.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcresyntax.3",
+      "type": "file",
+      "source": "pcre/doc/pcresyntax.3"
+    },
+    {
+      "path": "usr/share/man/man3/pcreunicode.3",
+      "type": "file",
+      "source": "pcre/doc/pcreunicode.3"
+    }
+  ],
+  "excluded_sources": [],
+  "existing_ancestors": [
+    "usr",
+    "usr/share",
+    "usr/share/man",
+    "usr/share/man/man1",
+    "usr/share/man/man3",
+    "usr/share/man/man5",
+    "usr/share/man/man7"
+  ],
+  "alias_rule": null
+}

@@ -98,7 +98,8 @@ def source_state(profiles):
         # inventories. The metadata verifier separately checks their contracts.
         for family, module in (("vim", "vim"), ("zsh-shared", "zsh"),
                                ("libc-locales", "libc"), ("curl-manuals", "curl"),
-                               ("groff-static", "groff"), ("file-magic", "file")):
+                               ("groff-static", "groff"), ("file-magic", "file"),
+                               ("pcre-manuals", "pcre")):
             inventory = json.loads((ROOT / "cmake/resource-source-inventories" / (family + ".json")).read_text())
             scopes["src/external/" + module] = sorted({
                 entry["path"] for entry in inventory["trees"] + inventory["inputs"]})

@@ -1,0 +1,40 @@
+{
+  "parent": "a7eac2af4fd151dc38c8e65808a3fdc6414c5b67",
+  "source_files": [
+    {
+      "path": "cmake/darling_resource_metadata.cmake",
+      "bytes": 4453,
+      "sha256": "0959843797c2acf461d52a667c9c61c613b6686d1457c737dd9f5493535beceb"
+    },
+    {
+      "path": "cmake/verify-resource-source.py",
+      "bytes": 20096,
+      "sha256": "6f66369a492364268ba6bbb9464124f43fa2fc5a29c2d442657daf1207ffb220"
+    },
+    {
+      "path": "cmake/resource-source-inventories/pcre-manuals.json",
+      "bytes": 21855,
+      "sha256": "89640371b7fad6c2c9423ef913ed54726300bb0f494e3661fb50aaee5b76b048"
+    },
+    {
+      "path": "src/CMakeLists.txt",
+      "bytes": 27202,
+      "sha256": "f312e9c26df13cf81335850728b50dc8916753567749ccacd18e415ebf17cfcb"
+    },
+    {
+      "path": "tests/guest-resource-metadata.py",
+      "bytes": 31934,
+      "sha256": "91a1286ff6f38d6e4fcb41c1cb2c9ce8a69bf54eecb7b885a64576e13330880a"
+    },
+    {
+      "path": "tools/install/resource-family-metadata.md",
+      "bytes": 10588,
+      "sha256": "7b3c568e2e95642e2484702fafd6186e2e9274f419199587b8353bb3e8d13ccc"
+    },
+    {
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "bytes": 30983,
+      "sha256": "255cd21b2f6fee5052563d91b51e842376e05e1d0735ffcfc407938b67ef4a1a"
+    }
+  ]
+}

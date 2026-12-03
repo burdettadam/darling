@@ -43,6 +43,9 @@ FAMILIES = {
                      ('gen/usr',)),
     'file-magic': ('https://github.com/darlinghq/darling-file.git',
                    ('file/magic/Magdir',)),
+    # The producer lists each manual explicitly; unrelated documentation is
+    # not a selected tree and does not become installed guest metadata.
+    'pcre-manuals': ('https://github.com/darlinghq/darling-pcre.git', ()),
 }
 # This is explicit guest executable policy for the pinned static-content
 # producer. Git and native mode bits never select guest permissions.
@@ -217,7 +220,7 @@ def load_inventory(filename, family):
             and name.rpartition('/')[0] in ('curl/docs/libcurl', 'curl/docs/libcurl/opts')))
     require(exclusions == expected_exclusions and all(name in selected for name in exclusions), 'invalid explicit exclusions')
     ancestors = value['existing_ancestors']
-    expected_ancestors = MANUAL_ANCESTORS if family in ('curl-manuals', 'groff-static', 'file-magic') else BASE_ANCESTORS
+    expected_ancestors = MANUAL_ANCESTORS if family in ('curl-manuals', 'groff-static', 'file-magic', 'pcre-manuals') else BASE_ANCESTORS
     if family == 'groff-static':
         expected_ancestors = expected_ancestors + ['usr/bin', 'usr/lib']
     require(ancestors == expected_ancestors, 'unknown shared ancestor policy')

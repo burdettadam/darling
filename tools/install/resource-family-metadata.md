@@ -16,7 +16,8 @@ or derive guest ownership and permissions from native filesystem observations.
 | curl manuals | 497 | 0 | 0 | 497 | `cli` |
 | groff static content and manual aliases | 369 | 33 | 3 | 405 | `cli` |
 | file magic data and manuals | 323 | 2 | 0 | 325 | `cli` |
-| **New family declarations** | **4,783** | **559** | **844** | **6,186** | |
+| PCRE explicitly selected manuals | 51 | 0 | 0 | 51 | `cli` |
+| **Family declarations** | **4,834** | **559** | **844** | **6,237** | |
 
 All declarations explicitly select guest UID/GID `0:0`. Directories use `0755`,
 ordinary resource files use `0644`, and symbolic links use `0777` with their
@@ -37,7 +38,8 @@ The families reuse shared ancestors owned by core. This change also extends
 the existing owner in `src/launchd/CMakeLists.txt` to author and install
 `usr/share/man/man3`, `man5` and `man7` with guest `0:0` and `0755`; those three
 parents were previously missing. They bring this unit to **6,189 new
-declarations**. The root's fourteen-directory policy is unchanged. The families
+declarations** for the original six-family unit. PCRE adds 51 regular-file
+declarations while reusing the same manual parents. The root's fourteen-directory policy is unchanged. The families
 do not redeclare their parents. Vim's manual is copied to two separate regular
 paths by the existing producer; equal bytes do not imply a hard-link group.
 
@@ -49,7 +51,7 @@ child. The wrapper captures that component; it does not hardcode `cli`.
 The zsh call stays inside the existing `COMPONENT_system` branch, and curl,
 groff and file calls stay inside `COMPONENT_cli`. Locale and file-magic
 declarations also follow their producers' `DARLING_NO_EXECUTABLES` conditions.
-Curl manuals and groff static content retain their existing independent
+Curl and PCRE manuals and groff static content retain their existing independent
 installation behavior when executable construction is disabled.
 
 Arguments are strict `FAMILY` and `COMPONENT` pairs. Unsupported families,
@@ -71,6 +73,12 @@ against its recorded SHA-256, Git blob ID and size. It opens source ancestors
 without following symlinks, refuses unsupported kinds and unknown children,
 and checks file stability during each bounded read. Only after the whole
 family verifies does it emit calls to the existing declaration API.
+
+PCRE's producer explicitly lists three section-1 and 48 section-3 manuals.
+Its inventory binds those 51 file objects, its unchanged `CMakeLists.txt`, and
+`pcre/LICENCE` as individual inputs; no complete documentation tree is selected.
+An adjacent file outside that fixed list remains uninstalled and unauthored.
+The original library targets and aliases are outside this manual-only policy.
 
 The zsh help aliases match the exact rows in its bound `help.txt`. groff's
 three aliases are explicitly listed and bound to the unchanged CMake producer.
@@ -114,7 +122,7 @@ includes each unchanged selected producer, suppresses only unrelated target
 construction and compiler detection, and installs privately through `DESTDIR`
 with a prefix containing spaces. Nothing installed is executed.
 
-The all-family fixture has 6,199 non-root entries: 6,186 family declarations
+The all-family fixture has 6,250 non-root entries: 6,237 family declarations
 plus thirteen shared directories. It consumes the actual core directory-owner
 block, including the three newly authored manual parents, instead of creating
 synthetic manual-parent declarations. It compares native bytes, kinds, modes and literal
@@ -136,6 +144,14 @@ source tuple. The earlier 6,195-entry fixture synthesized its manual parents
 and therefore did not detect their missing production declarations; that
 historical result is retained separately from this corrected fixture.
 
+The PCRE controls exercise both ordinary and no-executable configurations,
+the real explicit FILES installs under the inherited `cli` component, unchanged
+native data permissions, exclusion of unlisted adjacent documentation, and
+install-time refusal of changed, missing or symlink-replaced selected manuals.
+Core-only installation ignores a damaged unselected PCRE manual. The fixture
+suppresses the library-target aliases together with unrelated compilation;
+all actual PCRE manual install clauses remain unchanged.
+
 ## Provenance
 
 The mappings follow these public, unchanged Darling producer commits and their
@@ -148,3 +164,4 @@ native owner/mode inference is used:
 - [curl](https://github.com/darlinghq/darling-curl/tree/098513685a84ac6a7c1500ef448017b265694e20): root producer, selected manual tree and two explicit manuals, and `curl/COPYING`.
 - [groff](https://github.com/darlinghq/darling-groff/tree/10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714): root producer, `gen/usr`, `groff/COPYING` and `groff/LICENSE`.
 - [file](https://github.com/darlinghq/darling-file/tree/c6ee65265d253d24b1a496f8ca54b5e449fe108c): selected producer, magic source tree, committed database/manuals and `file/COPYING`.
+- [PCRE](https://github.com/darlinghq/darling-pcre/tree/6f67e33869a2b08da9465034c41e64e16fc7faf9): root producer, its 51 explicitly listed manuals and `pcre/LICENCE`. The BSD license applies to the documentation; no manual text is copied into this root repository.

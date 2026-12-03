@@ -31,6 +31,7 @@ FAMILIES = {
     'curl-manuals': ('curl', 'curl', 'cli', 497),
     'groff-static': ('groff', 'groff', 'cli', 405),
     'file-magic': ('file', 'file/file', 'cli', 325),
+    'pcre-manuals': ('pcre', 'pcre', 'cli', 51),
 }
 PARENTS = ('Library', 'usr', 'usr/bin', 'usr/lib', 'usr/share')
 SHARED_DIRECTORIES = ('usr/share/man', 'usr/share/man/man1', 'usr/share/man/man3',
@@ -177,6 +178,11 @@ class ResourceMetadata(unittest.TestCase):
                  'if(CMAKE_CURRENT_SOURCE_DIR STREQUAL "${CMAKE_SOURCE_DIR}/src/external/zsh" AND ARGV0 STREQUAL "FILES")\nreturn()\nendif()\n'
                  'if(CMAKE_CURRENT_SOURCE_DIR STREQUAL "${CMAKE_SOURCE_DIR}/src/external/curl" AND ARGV0 STREQUAL "CODE")\nreturn()\nendif()\n'
                  '_install(${ARGV})\nendfunction()\n')
+        # PCRE's library aliases belong to the suppressed native targets,
+        # independently of its unchanged, explicitly listed manual installs.
+        text += ('function(InstallSymlink)\n'
+                 'if(CMAKE_CURRENT_SOURCE_DIR STREQUAL "${CMAKE_SOURCE_DIR}/src/external/pcre")\nreturn()\nendif()\n'
+                 '_InstallSymlink(${ARGV})\nendfunction()\n')
         for name in PARENTS:
             text += ('install(DIRECTORY DESTINATION ' + literal('libexec/darling/' + name)
                      + ' COMPONENT core)\n' + declarations.call(declarations.record(name)))
@@ -234,7 +240,7 @@ class ResourceMetadata(unittest.TestCase):
         (directory / 'metadata').chmod(0o700)
         return directory
 
-    def test_actual_producers_keep_native_outputs_and_complete_6199_entries(self):
+    def test_actual_producers_keep_native_outputs_and_complete_6250_entries(self):
         self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
         baseline = self.configure(policy=False)
         previous = self.fixture.install(baseline)
@@ -245,7 +251,7 @@ class ResourceMetadata(unittest.TestCase):
             self.assertEqual(len(inventory['outputs']), FAMILIES[family][3])
             expected.update((entry['path'], entry) for entry in inventory['outputs'])
             components.update((entry['path'], FAMILIES[family][2]) for entry in inventory['outputs'])
-        self.assertEqual(len(expected), 6199)
+        self.assertEqual(len(expected), 6250)
         self.assertEqual(set(native), set(expected), 'the unchanged producer namespace differs from the authored family')
         project = self.configure(complete=True)
         for component in (None, 'core', 'system', 'cli_python_common', 'cli', 'unrelated'):
@@ -271,7 +277,7 @@ class ResourceMetadata(unittest.TestCase):
                     plan = project.build / 'guest-image/declarations.json'
                     completed = self.stage(destination, 'completed')
                     receipt = envelope.complete(completed, plan, 'a' * 32)
-                    self.assertEqual(receipt['entry_count'], 6199)
+                    self.assertEqual(receipt['entry_count'], 6250)
                     for flag in envelope.contract.FALSE_QUALIFICATIONS:
                         self.assertIs(receipt[flag], False)
                     for kind in ('extra', 'bytes', 'link'):
@@ -318,6 +324,56 @@ class ResourceMetadata(unittest.TestCase):
         self.assertEqual(stat.S_IMODE((destination / 'libexec/darling/usr/share/zsh/5.7.1/functions/_sudo').stat().st_mode), 0o644)
         actual_scripts = {name for name, entry in records.items() if entry['type'] == 'file' and entry['mode'] == '0755'}
         self.assertEqual(actual_scripts, EXECUTABLES)
+
+    def test_pcre_explicit_manuals_keep_cli_selection_without_executables(self):
+        expected = {entry['path'] for entry in INVENTORIES['pcre-manuals']['outputs']}
+        self.assertEqual(len(expected), 51)
+        self.assertEqual(sum(name.startswith('usr/share/man/man1/') for name in expected), 3)
+        for no_executables in (False, True):
+            with self.subTest(no_executables=no_executables):
+                project = self.configure(families=('pcre-manuals',), no_executables=no_executables)
+                # The producer lists FILES explicitly: an adjacent unlisted
+                # manual must acquire neither installation nor guest policy.
+                docs = project.source / 'src/external/pcre/pcre/doc'
+                (docs / 'unlisted.3').write_bytes(b'not a selected manual')
+                (docs / 'pcre.3').chmod(0o600)
+                destination = self.fixture.install(project, 'cli')
+                records = self.records(destination)
+                self.assertEqual(set(records), expected)
+                for name, entry in records.items():
+                    self.assertEqual((entry['type'], entry['uid'], entry['gid'], entry['mode']),
+                                     ('file', 0, 0, '0644'))
+                    self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / name).stat().st_mode), 0o644)
+                self.assertFalse((destination / 'libexec/darling/usr/share/man/man3/unlisted.3').exists())
+                core = self.fixture.install(project, 'core')
+                self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+                self.assertFalse((core / 'libexec/darling/usr/share/man/man3/pcre.3').exists())
+
+    def test_pcre_selected_manual_changes_refuse_before_copy(self):
+        project = self.configure(families=('pcre-manuals',))
+        manual = project.source / 'src/external/pcre/pcre/doc/pcre.3'
+        original = manual.read_bytes()
+        for kind in ('bytes', 'missing', 'symlink'):
+            with self.subTest(kind=kind):
+                if manual.is_symlink() or manual.exists():
+                    manual.unlink()
+                if kind == 'bytes':
+                    manual.write_bytes(original + b'changed after configuration')
+                elif kind == 'symlink':
+                    manual.symlink_to('../LICENCE')
+                destination = self.fixture.root / ('pcre-refused-' + kind)
+                result = self.fixture.command(declarations.CMAKE, '-DCOMPONENT=cli', '-P',
+                                              project.build / 'cmake_install.cmake',
+                                              env={'DESTDIR': str(destination)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('Resource source inventory:', result.stdout)
+                self.assertFalse((destination / project.prefix.relative_to('/') /
+                                  'libexec/darling/usr/share/man/man3/pcre.3').exists())
+                core = self.fixture.install(project, 'core')
+                self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+                if manual.is_symlink() or manual.exists():
+                    manual.unlink()
+                manual.write_bytes(original)
 
     def test_install_rechecks_selected_source_before_copy_and_ignores_unselected_family(self):
         project = self.configure(families=('vim', 'libc-locales'))

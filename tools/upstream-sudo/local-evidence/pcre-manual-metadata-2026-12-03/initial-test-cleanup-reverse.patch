@@ -1,0 +1,12 @@
+--- final/tests/guest-resource-metadata.py
++++ initial/tests/guest-resource-metadata.py
+@@ -355,8 +355,7 @@
+         original = manual.read_bytes()
+         for kind in ('bytes', 'missing', 'symlink'):
+             with self.subTest(kind=kind):
+-                if manual.is_symlink() or manual.exists():
+-                    manual.unlink()
++                manual.unlink()
+                 if kind == 'bytes':
+                     manual.write_bytes(original + b'changed after configuration')
+                 elif kind == 'symlink':

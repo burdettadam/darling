@@ -1,0 +1,7 @@
+test_pcre_explicit_manuals_keep_cli_selection_without_executables (__main__.ResourceMetadata.test_pcre_explicit_manuals_keep_cli_selection_without_executables) ... ok
+test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.589s
+
+OK

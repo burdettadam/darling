@@ -1,0 +1,156 @@
+test_pcre_explicit_manuals_keep_cli_selection_without_executables (__main__.ResourceMetadata.test_pcre_explicit_manuals_keep_cli_selection_without_executables) ... 
+  test_pcre_explicit_manuals_keep_cli_selection_without_executables (__main__.ResourceMetadata.test_pcre_explicit_manuals_keep_cli_selection_without_executables) (no_executables=False) ... FAIL
+  test_pcre_explicit_manuals_keep_cli_selection_without_executables (__main__.ResourceMetadata.test_pcre_explicit_manuals_keep_cli_selection_without_executables) (no_executables=True) ... FAIL
+test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) ... 
+  test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) (kind='bytes') ... FAIL
+  test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) (kind='missing') ... FAIL
+  test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) (kind='symlink') ... ERROR
+
+======================================================================
+ERROR: test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) (kind='symlink')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/pcre-metadata/tests/guest-resource-metadata.py", line 358, in test_pcre_selected_manual_changes_refuse_before_copy
+    manual.unlink()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1342, in unlink
+    os.unlink(self)
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/project-1/source/src/external/pcre/pcre/doc/pcre.3'
+
+======================================================================
+FAIL: test_pcre_explicit_manuals_keep_cli_selection_without_executables (__main__.ResourceMetadata.test_pcre_explicit_manuals_keep_cli_selection_without_executables) (no_executables=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/pcre-metadata/tests/guest-resource-metadata.py", line 342, in test_pcre_explicit_manuals_keep_cli_selection_without_executables
+    self.assertEqual(set(records), expected)
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man3/pcre_copy_substring.3'
+'usr/share/man/man3/pcreprecompile.3'
+'usr/share/man/man3/pcrepartial.3'
+'usr/share/man/man3/pcre_get_substring.3'
+'usr/share/man/man3/pcre_free_study.3'
+'usr/share/man/man3/pcreunicode.3'
+'usr/share/man/man3/pcrestack.3'
+'usr/share/man/man3/pcre_free_substring.3'
+'usr/share/man/man3/pcrejit.3'
+'usr/share/man/man3/pcrematching.3'
+'usr/share/man/man3/pcre_utf32_to_host_byte_order.3'
+'usr/share/man/man3/pcre_maketables.3'
+'usr/share/man/man3/pcre_get_stringtable_entries.3'
+'usr/share/man/man3/pcrepattern.3'
+'usr/share/man/man3/pcre_fullinfo.3'
+'usr/share/man/man3/pcre_free_substring_list.3'
+'usr/share/man/man3/pcre_jit_stack_free.3'
+'usr/share/man/man3/pcre_copy_named_substring.3'
+'usr/share/man/man3/pcre_config.3'
+'usr/share/man/man3/pcre_dfa_exec.3'
+'usr/share/man/man3/pcreapi.3'
+'usr/share/man/man3/pcreperform.3'
+'usr/share/man/man3/pcre_pattern_to_host_byte_order.3'
+'usr/share/man/man3/pcre_get_stringnumber.3'
+'usr/share/man/man3/pcresyntax.3'
+'usr/share/man/man3/pcrecallout.3'
+'usr/share/man/man3/pcreposix.3'
+'usr/share/man/man3/pcrebuild.3'
+'usr/share/man/man1/pcretest.1'
+'usr/share/man/man3/pcre_utf16_to_host_byte_order.3'
+'usr/share/man/man3/pcre_exec.3'
+'usr/share/man/man3/pcre_version.3'
+'usr/share/man/man3/pcresample.3'
+'usr/share/man/man3/pcre_refcount.3'
+'usr/share/man/man1/pcre-config.1'
+'usr/share/man/man3/pcredemo.3'
+'usr/share/man/man3/pcre_compile2.3'
+'usr/share/man/man3/pcrelimits.3'
+'usr/share/man/man3/pcre.3'
+'usr/share/man/man3/pcre_get_substring_list.3'
+'usr/share/man/man1/pcregrep.1'
+'usr/share/man/man3/pcre_jit_stack_alloc.3'
+'usr/share/man/man3/pcre_jit_exec.3'
+'usr/share/man/man3/pcre32.3'
+'usr/share/man/man3/pcrecompat.3'
+'usr/share/man/man3/pcre_study.3'
+'usr/share/man/man3/pcre_compile.3'
+'usr/share/man/man3/pcre_get_named_substring.3'
+'usr/share/man/man3/pcre_assign_jit_stack.3'
+'usr/share/man/man3/pcrecpp.3'
+'usr/share/man/man3/pcre16.3'
+
+======================================================================
+FAIL: test_pcre_explicit_manuals_keep_cli_selection_without_executables (__main__.ResourceMetadata.test_pcre_explicit_manuals_keep_cli_selection_without_executables) (no_executables=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/pcre-metadata/tests/guest-resource-metadata.py", line 342, in test_pcre_explicit_manuals_keep_cli_selection_without_executables
+    self.assertEqual(set(records), expected)
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man3/pcre_copy_substring.3'
+'usr/share/man/man3/pcreprecompile.3'
+'usr/share/man/man3/pcrepartial.3'
+'usr/share/man/man3/pcre_get_substring.3'
+'usr/share/man/man3/pcre_free_study.3'
+'usr/share/man/man3/pcreunicode.3'
+'usr/share/man/man3/pcrestack.3'
+'usr/share/man/man3/pcre_free_substring.3'
+'usr/share/man/man3/pcrejit.3'
+'usr/share/man/man3/pcrematching.3'
+'usr/share/man/man3/pcre_utf32_to_host_byte_order.3'
+'usr/share/man/man3/pcre_maketables.3'
+'usr/share/man/man3/pcre_get_stringtable_entries.3'
+'usr/share/man/man3/pcrepattern.3'
+'usr/share/man/man3/pcre_fullinfo.3'
+'usr/share/man/man3/pcre_free_substring_list.3'
+'usr/share/man/man3/pcre_jit_stack_free.3'
+'usr/share/man/man3/pcre_copy_named_substring.3'
+'usr/share/man/man3/pcre_config.3'
+'usr/share/man/man3/pcre_dfa_exec.3'
+'usr/share/man/man3/pcreapi.3'
+'usr/share/man/man3/pcreperform.3'
+'usr/share/man/man3/pcre_pattern_to_host_byte_order.3'
+'usr/share/man/man3/pcre_get_stringnumber.3'
+'usr/share/man/man3/pcresyntax.3'
+'usr/share/man/man3/pcrecallout.3'
+'usr/share/man/man3/pcreposix.3'
+'usr/share/man/man3/pcrebuild.3'
+'usr/share/man/man1/pcretest.1'
+'usr/share/man/man3/pcre_utf16_to_host_byte_order.3'
+'usr/share/man/man3/pcre_exec.3'
+'usr/share/man/man3/pcre_version.3'
+'usr/share/man/man3/pcresample.3'
+'usr/share/man/man3/pcre_refcount.3'
+'usr/share/man/man1/pcre-config.1'
+'usr/share/man/man3/pcredemo.3'
+'usr/share/man/man3/pcre_compile2.3'
+'usr/share/man/man3/pcrelimits.3'
+'usr/share/man/man3/pcre.3'
+'usr/share/man/man3/pcre_get_substring_list.3'
+'usr/share/man/man1/pcregrep.1'
+'usr/share/man/man3/pcre_jit_stack_alloc.3'
+'usr/share/man/man3/pcre_jit_exec.3'
+'usr/share/man/man3/pcre32.3'
+'usr/share/man/man3/pcrecompat.3'
+'usr/share/man/man3/pcre_study.3'
+'usr/share/man/man3/pcre_compile.3'
+'usr/share/man/man3/pcre_get_named_substring.3'
+'usr/share/man/man3/pcre_assign_jit_stack.3'
+'usr/share/man/man3/pcrecpp.3'
+'usr/share/man/man3/pcre16.3'
+
+======================================================================
+FAIL: test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) (kind='bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/pcre-metadata/tests/guest-resource-metadata.py", line 367, in test_pcre_selected_manual_changes_refuse_before_copy
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_pcre_selected_manual_changes_refuse_before_copy (__main__.ResourceMetadata.test_pcre_selected_manual_changes_refuse_before_copy) (kind='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/pcre-metadata/tests/guest-resource-metadata.py", line 368, in test_pcre_selected_manual_changes_refuse_before_copy
+    self.assertIn('Resource source inventory:', result.stdout)
+AssertionError: 'Resource source inventory:' not found in '-- Install configuration: ""\n-- Install component: "cli"\n-- Installing: /workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/pcre-refused-missing/workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/project-1/prefix with spaces/libexec/darling/usr/share/man/man1/pcre-config.1\n-- Installing: /workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/pcre-refused-missing/workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/project-1/prefix with spaces/libexec/darling/usr/share/man/man1/pcregrep.1\n-- Installing: /workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/pcre-refused-missing/workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/project-1/prefix with spaces/libexec/darling/usr/share/man/man1/pcretest.1\nCMake Error at project-1/build/selected-pcre-manuals/cmake_install.cmake:49 (file):\n  file INSTALL cannot find\n  "/workspace/scratch/79e0bb195ad2/pcre-parent-hook-evidence/fixture-nr0v7iuv/project-1/source/src/external/pcre/pcre/doc/pcre.3":\n  No such file or directory.\nCall Stack (most recent call first):\n  project-1/build/cmake_install.cmake:94 (include)\n\n\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.155s
+
+FAILED (failures=4, errors=1)
