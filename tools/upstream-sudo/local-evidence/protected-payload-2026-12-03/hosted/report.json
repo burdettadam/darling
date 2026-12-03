@@ -1,0 +1,234 @@
+{
+  "build": {
+    "binary_sha256": "aa0eba763f47e719dfb2950be3ccb6ff42593f3a008463d960c38f629968af77",
+    "command": [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O1",
+      "-g",
+      "-D_FORTIFY_SOURCE=3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/runner/work/darling/darling/src/external/darlingserver/internal-include",
+      "-DINSTALLATION_FIXTURE_INC=\"/home/runner/work/_temp/installation-protection-47066108124-1/fixture.inc\"",
+      "-DSTARTUP_HELPERS_INC=\"/home/runner/work/_temp/installation-protection-47066108124-1/startup.inc\"",
+      "/home/runner/work/darling/darling/tools/upstream-sudo/installation-protection/probe.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/guest-metadata.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/protected-installation.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/startup-directories.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/filesystem-object.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/readable-object.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/utility.cpp",
+      "/home/runner/work/darling/darling/src/external/darlingserver/src/prefix-setup.cpp",
+      "-lcrypto",
+      "-o",
+      "/home/runner/work/_temp/installation-protection-47066108124-1/probe"
+    ],
+    "fixture_bytes_sha256": "8885d1d3f5f36eb2a14d47595577566ef99adacb91273ee3b1f465841e2e867f",
+    "ordinary_installed_fixture_sha256": {
+      "conflict/core.json": "09dda11ae3ae343b6b9847fd451d8695889ce507cdf4d005a671734f4ebcadcf",
+      "conflict/generation.manifest": "02ccf17de988ae0d6b698a6c9886112eb81a9e005026699a9d9685c4df56f8e4",
+      "conflict/payloads.manifest": "4325987bced3e151e552278deea43adbf225b2cc943617676c801c9cec4f8b1a",
+      "conflict/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685",
+      "descendant/core.json": "5ac103e34598190d57c431c5b30f6e8779b58323295f7ce7718341d0aa5f1ae2",
+      "descendant/generation.manifest": "000807c5127194fd6a7b728064ac697bdb94baa2661d12a6d8ad049b8835d6c9",
+      "descendant/payloads.manifest": "ffd72c295020d45d16bb3e049e44468423ee726d428c50413a0a9fd42f5bfa3c",
+      "descendant/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685",
+      "fixture/core.json": "23edb0a8b8063d42dea93fc2124534f3a67270bbad753efb425509c828ba6541",
+      "fixture/generation.manifest": "c53173cfa58a79ab51e9d06cb33bdafae6d1b5fa02118fbb25d80f66441cf303",
+      "fixture/payloads.manifest": "7cca9e1a619f9d1a97433cb551f1d552f70d8405b49f9dbac500963204fb5af1",
+      "fixture/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685"
+    },
+    "startup_helpers_sha256": "0f21b1e3bfbec6f8009528c1b379d6aa1b3a8855d0ca9d609321e982386fbf5e"
+  },
+  "cleanup_established": true,
+  "command": [
+    "/usr/bin/sudo",
+    "-n",
+    "--",
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "70",
+    "/home/runner/work/_temp/installation-protection-47066108124-1/probe",
+    "1001",
+    "1001"
+  ],
+  "context": {
+    "attempt": "1",
+    "cmake_executable": "/usr/bin/cmake",
+    "event_sha256": "d47054365a2118df05f8d881ff23ebc84ff30c427c461a24b28c66fd1ece8804",
+    "kernel": "7.0.0-1018-aws",
+    "kernel_observation": {
+      "machine": "x86_64",
+      "release": "7.0.0-1018-aws",
+      "system": "Linux",
+      "version": "#19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026"
+    },
+    "native_gid": 1001,
+    "native_uid": 1001,
+    "ref": "refs/heads/test/sudo-installation-protection",
+    "repository": "burdettadam/darling",
+    "run_id": "47066108124",
+    "runner": "ubuntu-26.04"
+  },
+  "errors": [],
+  "log_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.jsonl": "29ced619a91de24372545857940e6086e8f3589aa1045e1ce383d18c0ee31321",
+    "native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer.log": "8f4b1a72f0c0d13039b3053706dbf0b511fad3387633b630fa0b3a66332ae4b2"
+  },
+  "missing_required_receipts": [],
+  "native_execution": "STARTED",
+  "observations": [
+    {
+      "event": "fixture-parent",
+      "filesystem_magic": 61267,
+      "gid": 0,
+      "mode": 16877,
+      "path": "/usr/lib",
+      "uid": 0
+    },
+    {
+      "event": "fixture",
+      "path": "/usr/lib/darling-installation-protection-UXwz6K"
+    },
+    {
+      "block_size": 4096,
+      "device": 64512,
+      "event": "native-backing",
+      "filesystem_magic": 61267,
+      "lower_gid": 0,
+      "lower_uid": 0,
+      "ordinary_upper_gid": 1001,
+      "ordinary_upper_uid": 1001
+    },
+    {
+      "errno": 0,
+      "event": "kernel-overlay-capture",
+      "result": "PASS"
+    },
+    {
+      "errno": 0,
+      "event": "protected-root-snapshot-and-final-directory",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "ordinary-owned-catalog",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "ordinary-owned-payload-node",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "writable-intermediate-parent",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "writable-lower-root",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "writable-catalog-directory",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "declared-child-through-writable-directory",
+      "result": "PASS"
+    },
+    {
+      "errno": -22,
+      "event": "conflicting-held-hardlink-declarations",
+      "result": "PASS"
+    },
+    {
+      "errno": 0,
+      "event": "protected-payload-sealed-copy",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "ordinary-owned-payload-record",
+      "result": "PASS"
+    },
+    {
+      "errno": -1,
+      "event": "writable-payload-record",
+      "result": "PASS"
+    },
+    {
+      "errno": -22,
+      "event": "malformed-payload-record",
+      "result": "PASS"
+    },
+    {
+      "errno": -116,
+      "event": "mismatched-payload-generation",
+      "result": "PASS"
+    },
+    {
+      "errno": 0,
+      "event": "native-payload-byte-change",
+      "result": "PASS"
+    },
+    {
+      "errno": 0,
+      "event": "changed-native-payload-refused",
+      "result": "PASS"
+    },
+    {
+      "errno": 0,
+      "event": "restored-protected-payload-sealed-copy",
+      "result": "PASS"
+    },
+    {
+      "errno": -95,
+      "event": "idmapped-native-mount-refused",
+      "result": "PASS"
+    },
+    {
+      "errno": -95,
+      "event": "fuse-specific-mount-refused",
+      "result": "NOT_RUN"
+    },
+    {
+      "errno": 0,
+      "event": "all-native-children-reaped",
+      "result": "PASS"
+    },
+    {
+      "errno": 0,
+      "event": "cleanup",
+      "result": "PASS"
+    },
+    {
+      "errno": 0,
+      "event": "native-installation-protection",
+      "result": "PASS"
+    }
+  ],
+  "production_protected_payload_capture_observed": true,
+  "production_protected_snapshot_observed": true,
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "result": "PASS",
+  "stage": "complete",
+  "status": 0
+}

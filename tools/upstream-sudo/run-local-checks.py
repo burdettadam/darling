@@ -20,7 +20,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 SERVER = "src/external/darlingserver"
 XNU = "src/external/xnu"
-PROFILES = ("metadata", "filesystem", "exec")
+PROFILES = ("metadata", "filesystem", "exec", "packages")
 
 
 def digest(path):
@@ -50,6 +50,14 @@ def source_state(profiles):
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
                         "src/libsimple/include", "src/libsimple/src/lock.c"]
+    if "packages" in profiles:
+        scopes["."] += ["tools/upstream-sudo/" + name for name in (
+            "CMakeLists.txt", "package_lifecycle.py", "prepare-package-lifecycle.py",
+            "tests/package-lifecycle.py", "tests/package-artifacts.py", "tests/package-baseline.py",
+            "run-package-artifacts.py", "package_artifacts.py", "package_baseline.py",
+            "package_candidate.py", "package_producer.py", "acceptance.py", "manifest.py",
+            "delivery.py", "delivery-transaction.py", "pam_policy.py",
+            "package-baseline/official-20260608.json")]
     if {"filesystem", "exec"} & set(profiles):
         scopes[SERVER] = ["CMakeLists.txt", "include", "internal-include", "src", "tests",
                           "scripts/generate-rpc-wrappers.py", "duct-tape/include",
@@ -162,12 +170,18 @@ def cases(profiles, tools, sanitize):
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_call_fork_checkin", SERVER + "/tests/run-host.sh", "call_fork_checkin",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_thread_registration", SERVER + "/tests/run-host.sh", "thread_registration",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_call_thread_owner", SERVER + "/tests/run-host.sh", "call_thread_owner",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_exec_protocol_transport", SERVER + "/tests/run-exec-protocol-transport.sh",
             cc, str(ROOT / SERVER), cxx)
         add("mldr_xnu_exec_transition", "tests/mldr/run-xnu-exec-transition.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         add("mldr_exec_transition", "tests/mldr/run-exec-transition.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+    if "packages" in profiles:
+        add("upstream_sudo_package_lifecycle", "tools/upstream-sudo/tests/package-lifecycle.py")
     return selected
 
 
@@ -207,7 +221,7 @@ def run_case(case, environment, output, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", action="append", choices=PROFILES,
-                        help="repeat to combine profiles; default: all three")
+                        help="repeat to combine profiles; default: all four")
     parser.add_argument("--output", type=Path, help="new directory for report and logs")
     parser.add_argument("--cc", default=os.environ.get("CC_FOR_BUILD", os.environ.get("CC", "cc")))
     parser.add_argument("--cxx", default=os.environ.get("CXX_FOR_BUILD", os.environ.get("CXX", "c++")))
@@ -245,6 +259,9 @@ def main():
         report["tools"]["cxx"] = tool("C++ compiler", args.cxx)
         if {"metadata", "filesystem"} & set(profiles):
             report["tools"]["cmake"] = tool("CMake", args.cmake)
+        if "packages" in profiles:
+            report["tools"]["dpkg"] = tool("Debian package manager", "/usr/bin/dpkg")
+            report["tools"]["dpkg-deb"] = tool("Debian archive inspector", "/usr/bin/dpkg-deb")
         before = source_state(profiles)
         (output / "sources-before.json").write_text(json.dumps(before, indent=2, sort_keys=True) + "\n")
         environment = dict(os.environ)

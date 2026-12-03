@@ -1,0 +1,34 @@
+{
+  "source_base": "c0942ccd003b181db7ab389539a8e9e7914df695",
+  "inputs": {
+    "src/thread.cpp": "dbf1d861ea27ce705c3241cf82fcb83463a6a2afd89aaa06999d2fe76e9a0538",
+    "src/call.cpp": "ad34c1e71ada3e26c5b9b0b9332fc9949866839483fe57bcd28884a3382b5478",
+    "src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "internal-include/darlingserver/thread.hpp": "26860e266ca1bf16e99c987f8c73a2c76527a9303ec47c0d64b178de4cb52dac",
+    "internal-include/darlingserver/process.hpp": "193eb3e71f44d8c543990d7e1ce94f1b38871513bc1fa3a76c55581fac72ccf5",
+    "internal-include/darlingserver/registry.hpp": "56a2354ba8e7cbb55eda585846fd272d44841f545d8e7ad73e04ecaceffd9549",
+    "internal-include/darlingserver/message.hpp": "2f1fdec749c314e63871eaba1bfd8b2a63419ede25ecceb8407719d4886383d3",
+    "internal-include/darlingserver/prepared-kernel-work.hpp": "341b3b5161efb2ba8d4aaef6de69dd274b9c0bdb8afebf1db9fcff294dde81da",
+    "tests/host/thread-registration-inc.sh": "c8afceb0d0b462984823890f33012d1d167c382e6da1f794ca9c7a620fa4b550",
+    "tests/host/thread_registration_test.cpp": "eae74a3d9dd255f4c907f78bc5327f16dbec0cefbb2d6a5d9a6fa3e4754cf3fe",
+    "tests/host/call_stubs.hpp": "94646de81d7ab284c5f771b6b44cc2217352245ba37d008b6bfad75e98f8feb3",
+    "tests/host/call_thread_owner_test.cpp": "f5c7b6c3b72b1414cd0aa28b9373a9101b3dfb2014ef37b647ee8c777b568829",
+    "tests/run-host.sh": "e998688b6dd4dc1fff08f4c20b3357310821705df7f2ff33cc2453a6446bd4ed",
+    "tests/CMakeLists.txt": "36ec2bceee3a7313caf453d0a4b606184d96ae70d8b1db97facc228938e919ce",
+    "tests/host/exec_attempts_test.cpp": "474005bf0f4a37d42f48eb1a4a0c3bd433ad2a233237ba82f10fc75aea84ff9b",
+    "tests/run-exec-attempts.sh": "a201abaacd66a166ea379098fb83c399471b4b54e45faad2f70a66e2053481aa",
+    "tests/host/kernel_cleanup_test.cpp": "aca60f639d7d388371d6308fe8f2fa210a11aca2ef7b5d2999485cf866b0df51",
+    "tests/host/kernel-cleanup-inc.sh": "7ebb05112d86606b76de9ea456339a393d296ed130d1ef17e1b1c4e39859f340",
+    "tests/host/microthread_stubs.hpp": "87f3c94e6db02273a8200425e1e0bf1884f87764faa9f60e63d59b36a8d2c15c",
+    "tests/host/microthread-inc.sh": "4b62997a912efd935a97d04cc2c98e93c1f85d7e442a43217b835f831d2d3443",
+    "tests/host/extract-static.sh": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16",
+    "tests/host/extract-function.py": "993a6c6db277a93dab7750a9d1e112b73534e370286e29cf4e9a33d591c0283f",
+    "scripts/generate-rpc-wrappers.py": "9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da"
+  },
+  "syntax_generator": {
+    "root/src/startup/rtsig.c": "dc04e95cc356a9cde5bf9a8ed503fab35894bce1edb2bd5a24b8eb4e9744044d"
+  },
+  "baseline": {
+    "src/thread.cpp": "213c4871d20901bd6413f7958f541287f8dd77e89b57e0924b4e14d61c2fb2cb"
+  }
+}

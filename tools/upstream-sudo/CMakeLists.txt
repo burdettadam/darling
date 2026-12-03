@@ -35,6 +35,9 @@ set_tests_properties(upstream_sudo_package_baseline PROPERTIES TIMEOUT 120)
 add_test(NAME upstream_sudo_package_isolation
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/package-isolation/tests.py)
 set_tests_properties(upstream_sudo_package_isolation PROPERTIES TIMEOUT 60)
+add_test(NAME upstream_sudo_package_lifecycle
+	COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/package-lifecycle.py)
+set_tests_properties(upstream_sudo_package_lifecycle PROPERTIES TIMEOUT 60)
 add_test(NAME upstream_sudo_account_contracts
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/account-contracts/tests.py
 		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})

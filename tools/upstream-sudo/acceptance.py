@@ -185,6 +185,7 @@ COMPONENT_HOST_CASES = (
     "direct_uninstall",
     "darlingserver_workqueue_prepared",
     "darlingserver_kernel_cleanup",
+    "darlingserver_thread_registration",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 
@@ -207,6 +208,7 @@ upstream_sudo_package_producer
 upstream_sudo_package_artifacts
 upstream_sudo_package_baseline
 upstream_sudo_package_isolation
+upstream_sudo_package_lifecycle
 upstream_sudo_account_contracts
 upstream_sudo_saved_id_review
 upstream_sudo_authenticated_policy

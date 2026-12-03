@@ -150,7 +150,7 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 26)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 27)
         self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_shared_path_operations', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_metadata_mutations', ledger.COMPONENT_HOST_CASES)
@@ -159,6 +159,7 @@ class LedgerControls(unittest.TestCase):
         self.assertIn('direct_uninstall', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_workqueue_prepared', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_kernel_cleanup', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_thread_registration', ledger.COMPONENT_HOST_CASES)
         required = ledger.REQUIREMENTS[0]
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
         self.write_cases(ledger.REQUIRED_HOST_CASES)
@@ -174,12 +175,13 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 32)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 33)
         self.assertIn('upstream_sudo_lifecycle', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_credential_boundaries', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
         for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer',
-                     'package_artifacts', 'package_baseline', 'package_isolation', 'account_contracts', 'saved_id_review'):
+                     'package_artifacts', 'package_baseline', 'package_isolation', 'package_lifecycle',
+                     'account_contracts', 'saved_id_review'):
             self.assertIn('upstream_sudo_' + name, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
         labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
@@ -189,6 +191,9 @@ class LedgerControls(unittest.TestCase):
                 fake = (label, required[1], ('control',), 'results/control.xml', required[4], required[5])
                 self.write_cases(ledger.SUDO_RECIPE_CASES)
                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'passed')
+                self.write_cases(tuple(name for name in ledger.SUDO_RECIPE_CASES
+                                       if name != 'upstream_sudo_package_lifecycle') + ('unrelated-control',))
+                self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
                 self.write_cases(tuple('unrelated-' + str(i) for i in range(21)))
                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 

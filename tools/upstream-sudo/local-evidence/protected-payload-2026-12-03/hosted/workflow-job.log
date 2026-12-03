@@ -1,0 +1,739 @@
+﻿2026-12-03T08:23:43.8110922Z Current runner version: '2.338.2'
+2026-12-03T08:23:43.8128275Z ##[group]Runner Image Provisioner
+2026-12-03T08:23:43.8128897Z Hosted Compute Agent
+2026-12-03T08:23:43.8129397Z Version: 20261111.635
+2026-12-03T08:23:43.8129848Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T08:23:43.8130581Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T08:23:43.8131135Z Worker ID: {9168427a-23d0-459e-8779-bed00f3eee8e}
+2026-12-03T08:23:43.8131641Z Region: us-west-2
+2026-12-03T08:23:43.8132041Z Cloud: AWS
+2026-12-03T08:23:43.8132413Z ##[endgroup]
+2026-12-03T08:23:43.8133363Z ##[group]Operating System
+2026-12-03T08:23:43.8133830Z Ubuntu
+2026-12-03T08:23:43.8134191Z 26.04.1
+2026-12-03T08:23:43.8134549Z LTS
+2026-12-03T08:23:43.8134919Z ##[endgroup]
+2026-12-03T08:23:43.8135302Z ##[group]Runner Image
+2026-12-03T08:23:43.8136030Z Image: ubuntu-26.04
+2026-12-03T08:23:43.8136447Z Version: 20261129.15.1
+2026-12-03T08:23:43.8137438Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T08:23:43.8138491Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T08:23:43.8139223Z ##[endgroup]
+2026-12-03T08:23:43.8140034Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T08:23:43.8141667Z Contents: read
+2026-12-03T08:23:43.8142066Z Metadata: read
+2026-12-03T08:23:43.8142475Z ##[endgroup]
+2026-12-03T08:23:43.8143908Z Secret source: Actions
+2026-12-03T08:23:43.8144552Z Cache mode: write
+2026-12-03T08:23:43.8145109Z Prepare workflow directory
+2026-12-03T08:23:43.8376420Z Prepare all required actions
+2026-12-03T08:23:43.8426513Z Getting action download info
+2026-12-03T08:23:44.3042948Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T08:23:46.2005410Z Complete job name: observe
+2026-12-03T08:23:46.2591413Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-03T08:23:46.2592026Z with:
+2026-12-03T08:23:46.2592341Z   persist-credentials: false
+2026-12-03T08:23:46.2592641Z   repository: burdettadam/darling
+2026-12-03T08:23:46.2594918Z   token: ***
+2026-12-03T08:23:46.2595187Z   ssh-strict: true
+2026-12-03T08:23:46.2595466Z   ssh-user: git
+2026-12-03T08:23:46.2595726Z   clean: true
+2026-12-03T08:23:46.2596264Z   sparse-checkout-cone-mode: true
+2026-12-03T08:23:46.2596608Z   fetch-depth: 1
+2026-12-03T08:23:46.2596869Z   fetch-tags: false
+2026-12-03T08:23:46.2597187Z   show-progress: true
+2026-12-03T08:23:46.2597455Z   lfs: false
+2026-12-03T08:23:46.2597707Z   submodules: false
+2026-12-03T08:23:46.2598015Z   set-safe-directory: true
+2026-12-03T08:23:46.2598316Z   allow-unsafe-pr-checkout: false
+2026-12-03T08:23:46.2598768Z ##[endgroup]
+2026-12-03T08:23:49.7707918Z Syncing repository: burdettadam/darling
+2026-12-03T08:23:49.7709597Z ##[group]Getting Git version info
+2026-12-03T08:23:49.7710158Z Working directory is '/home/runner/work/darling/darling'
+2026-12-03T08:23:49.7710860Z [command]/usr/bin/git version
+2026-12-03T08:23:49.7728935Z git version 2.56.1
+2026-12-03T08:23:49.7741002Z ##[endgroup]
+2026-12-03T08:23:49.7752060Z Temporarily overriding HOME='/home/runner/work/_temp/029212a8-cc9b-480b-b638-f425ec31a0ec' before making global git config changes
+2026-12-03T08:23:49.7752781Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:23:49.7755209Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-03T08:23:49.7849017Z Deleting the contents of '/home/runner/work/darling/darling'
+2026-12-03T08:23:49.7860215Z ##[group]Initializing the repository
+2026-12-03T08:23:49.7863134Z [command]/usr/bin/git init /home/runner/work/darling/darling
+2026-12-03T08:23:49.9350365Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T08:23:49.9351167Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T08:23:49.9351665Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T08:23:49.9352369Z hint: call:
+2026-12-03T08:23:49.9352673Z hint:
+2026-12-03T08:23:49.9353168Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T08:23:49.9353502Z hint:
+2026-12-03T08:23:49.9354157Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T08:23:49.9354692Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T08:23:49.9355087Z hint:
+2026-12-03T08:23:49.9355388Z hint: 	git branch -m <name>
+2026-12-03T08:23:49.9355642Z hint:
+2026-12-03T08:23:49.9356201Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T08:23:49.9377904Z Initialized empty Git repository in /home/runner/work/darling/darling/.git/
+2026-12-03T08:23:49.9386288Z [command]/usr/bin/git remote add origin https://github.com/burdettadam/darling
+2026-12-03T08:23:49.9448582Z ##[endgroup]
+2026-12-03T08:23:49.9449068Z ##[group]Disabling automatic garbage collection
+2026-12-03T08:23:49.9450905Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T08:23:49.9473127Z ##[endgroup]
+2026-12-03T08:23:49.9473586Z ##[group]Setting up auth
+2026-12-03T08:23:49.9477636Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:23:49.9499641Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T08:23:50.2767849Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:23:50.2794469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T08:23:50.2972571Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:23:50.2993305Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T08:23:50.3162985Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T08:23:50.3186728Z ##[endgroup]
+2026-12-03T08:23:50.3187381Z ##[group]Fetching the repository
+2026-12-03T08:23:50.3193197Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +60111e1c62422bba8848904039d02a117fa0e420:refs/remotes/origin/test/sudo-installation-protection
+2026-12-03T08:23:52.0595191Z From https://github.com/burdettadam/darling
+2026-12-03T08:23:52.0596323Z  * [new ref]           60111e1c62422bba8848904039d02a117fa0e420 -> origin/test/sudo-installation-protection
+2026-12-03T08:23:52.0605483Z ##[endgroup]
+2026-12-03T08:23:52.0606290Z ##[group]Determining the checkout info
+2026-12-03T08:23:52.0606879Z ##[endgroup]
+2026-12-03T08:23:52.0608732Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T08:23:52.0662316Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T08:23:52.0683184Z ##[group]Checking out the ref
+2026-12-03T08:23:52.0686126Z [command]/usr/bin/git checkout --progress --force -B test/sudo-installation-protection refs/remotes/origin/test/sudo-installation-protection
+2026-12-03T08:23:52.6509420Z Switched to a new branch 'test/sudo-installation-protection'
+2026-12-03T08:23:52.6517815Z branch 'test/sudo-installation-protection' set up to track 'origin/test/sudo-installation-protection'.
+2026-12-03T08:23:52.6534249Z ##[endgroup]
+2026-12-03T08:23:52.6581593Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T08:23:52.6601253Z 60111e1c62422bba8848904039d02a117fa0e420
+2026-12-03T08:23:52.6607602Z ##[group]Removing auth
+2026-12-03T08:23:52.6610501Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:23:52.6630410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T08:23:52.6859381Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:23:52.6874793Z http.https://github.com/.extraheader
+2026-12-03T08:23:52.6879598Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T08:23:52.6900112Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T08:23:52.7103874Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:23:52.7123970Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T08:23:52.7323837Z ##[endgroup]
+2026-12-03T08:23:52.7480477Z ##[group]Run set -euo pipefail
+2026-12-03T08:23:52.7480847Z [36;1mset -euo pipefail[0m
+2026-12-03T08:23:52.7481418Z [36;1mtest "$(git config -f .gitmodules --get submodule.src/external/darlingserver.url)" = "https://github.com/burdettadam/darlingserver.git"[0m
+2026-12-03T08:23:52.7482122Z [36;1mtimeout -s KILL 90 git -c protocol.file.allow=never submodule update --init --depth=1 -- src/external/darlingserver[0m
+2026-12-03T08:23:52.7503853Z shell: /usr/bin/bash -e {0}
+2026-12-03T08:23:52.7504163Z ##[endgroup]
+2026-12-03T08:23:52.7803487Z Submodule 'src/external/darlingserver' (https://github.com/burdettadam/darlingserver.git) registered for path 'src/external/darlingserver'
+2026-12-03T08:23:52.7830961Z Cloning into '/home/runner/work/darling/darling/src/external/darlingserver'...
+2026-12-03T08:23:54.8213614Z From https://github.com/burdettadam/darlingserver
+2026-12-03T08:23:54.8214135Z  * branch            c0942ccd003b181db7ab389539a8e9e7914df695 -> FETCH_HEAD
+2026-12-03T08:23:54.9590241Z Submodule path 'src/external/darlingserver': checked out 'c0942ccd003b181db7ab389539a8e9e7914df695'
+2026-12-03T08:23:54.9634432Z ##[group]Run set -euo pipefail
+2026-12-03T08:23:54.9634781Z [36;1mset -euo pipefail[0m
+2026-12-03T08:23:54.9635110Z [36;1msudo -n /usr/bin/timeout -s KILL 60 /usr/bin/apt-get update[0m
+2026-12-03T08:23:54.9635540Z [36;1msudo -n /usr/bin/env DEBIAN_FRONTEND=noninteractive /usr/bin/timeout -s KILL 90 \[0m
+2026-12-03T08:23:54.9636405Z [36;1m  /usr/bin/apt-get install -y --no-install-recommends cmake[0m
+2026-12-03T08:23:54.9653581Z shell: /usr/bin/bash -e {0}
+2026-12-03T08:23:54.9653897Z ##[endgroup]
+2026-12-03T08:23:55.0617063Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-03T08:23:55.1341043Z Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-03T08:23:55.1341894Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-03T08:23:55.1779885Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-03T08:23:55.1795962Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-03T08:23:55.2125052Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-03T08:23:55.3082074Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [938 kB]
+2026-12-03T08:23:55.3192350Z Get:15 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [195 kB]
+2026-12-03T08:23:55.3303148Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [209 kB]
+2026-12-03T08:23:55.3354210Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [434 kB]
+2026-12-03T08:23:55.3423642Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [140 kB]
+2026-12-03T08:23:55.3448439Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [662 kB]
+2026-12-03T08:23:55.3511874Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [136 kB]
+2026-12-03T08:23:55.3542919Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-03T08:23:55.3571428Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-03T08:23:55.3600352Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [773 kB]
+2026-12-03T08:23:55.3691972Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [169 kB]
+2026-12-03T08:23:55.3712956Z Get:20 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [180 kB]
+2026-12-03T08:23:55.3734264Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [247 kB]
+2026-12-03T08:23:55.3782916Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [82.8 kB]
+2026-12-03T08:24:06.3351451Z Fetched 4614 kB in 1s (8959 kB/s)
+2026-12-03T08:24:06.8413158Z Reading package lists...
+2026-12-03T08:24:06.8699232Z Reading package lists...
+2026-12-03T08:24:06.9653461Z Building dependency tree...
+2026-12-03T08:24:06.9659371Z Reading state information...
+2026-12-03T08:24:07.0297891Z Solving dependencies...
+2026-12-03T08:24:07.1089412Z The following additional packages will be installed:
+2026-12-03T08:24:07.1095432Z   cmake-data libjsoncpp26 librhash1
+2026-12-03T08:24:07.1101957Z Suggested packages:
+2026-12-03T08:24:07.1102418Z   cmake-doc cmake-format elpa-cmake-mode ninja-build
+2026-12-03T08:24:07.2301269Z The following NEW packages will be installed:
+2026-12-03T08:24:07.2305636Z   cmake cmake-data libjsoncpp26 librhash1
+2026-12-03T08:24:07.2463831Z 0 upgraded, 4 newly installed, 0 to remove and 49 not upgraded.
+2026-12-03T08:24:07.2464284Z Need to get 16.9 MB of archives.
+2026-12-03T08:24:07.2464611Z After this operation, 59.8 MB of additional disk space will be used.
+2026-12-03T08:24:07.2465546Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-03T08:24:07.3309527Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 cmake-data all 4.2.3-2ubuntu2 [2581 kB]
+2026-12-03T08:24:07.6930410Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libjsoncpp26 amd64 1.9.6-5 [85.0 kB]
+2026-12-03T08:24:07.7685013Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 librhash1 amd64 1.4.6-1.1 [133 kB]
+2026-12-03T08:24:07.8430040Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 cmake amd64 4.2.3-2ubuntu2 [14.1 MB]
+2026-12-03T08:24:09.7369425Z Fetched 16.9 MB in 2s (10.5 MB/s)
+2026-12-03T08:24:09.8349542Z Selecting previously unselected package cmake-data.
+2026-12-03T08:24:09.9353048Z (Reading database ... 
+2026-12-03T08:24:09.9353442Z (Reading database ... 5%
+2026-12-03T08:24:09.9353723Z (Reading database ... 10%
+2026-12-03T08:24:09.9353943Z (Reading database ... 15%
+2026-12-03T08:24:09.9354221Z (Reading database ... 20%
+2026-12-03T08:24:09.9354468Z (Reading database ... 25%
+2026-12-03T08:24:09.9354698Z (Reading database ... 30%
+2026-12-03T08:24:09.9354931Z (Reading database ... 35%
+2026-12-03T08:24:09.9355284Z (Reading database ... 40%
+2026-12-03T08:24:09.9355589Z (Reading database ... 45%
+2026-12-03T08:24:09.9356020Z (Reading database ... 50%
+2026-12-03T08:24:10.5685913Z (Reading database ... 55%
+2026-12-03T08:24:10.6619776Z (Reading database ... 60%
+2026-12-03T08:24:10.7349449Z (Reading database ... 65%
+2026-12-03T08:24:10.8272056Z (Reading database ... 70%
+2026-12-03T08:24:10.9954632Z (Reading database ... 75%
+2026-12-03T08:24:12.3592959Z (Reading database ... 80%
+2026-12-03T08:24:14.0645159Z (Reading database ... 85%
+2026-12-03T08:24:15.4244579Z (Reading database ... 90%
+2026-12-03T08:24:16.5303742Z (Reading database ... 95%
+2026-12-03T08:24:16.5304163Z (Reading database ... 100%
+2026-12-03T08:24:16.5304554Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-03T08:24:16.5345985Z Preparing to unpack .../cmake-data_4.2.3-2ubuntu2_all.deb ...
+2026-12-03T08:24:16.5429493Z Unpacking cmake-data (4.2.3-2ubuntu2) ...
+2026-12-03T08:24:16.8738153Z Selecting previously unselected package libjsoncpp26:amd64.
+2026-12-03T08:24:16.8856670Z Preparing to unpack .../libjsoncpp26_1.9.6-5_amd64v3.deb ...
+2026-12-03T08:24:16.9244983Z Unpacking libjsoncpp26:amd64 (1.9.6-5) ...
+2026-12-03T08:24:16.9386413Z Selecting previously unselected package librhash1:amd64.
+2026-12-03T08:24:16.9483830Z Preparing to unpack .../librhash1_1.4.6-1.1_amd64v3.deb ...
+2026-12-03T08:24:16.9487483Z Unpacking librhash1:amd64 (1.4.6-1.1) ...
+2026-12-03T08:24:16.9929609Z Selecting previously unselected package cmake.
+2026-12-03T08:24:17.0025367Z Preparing to unpack .../cmake_4.2.3-2ubuntu2_amd64v3.deb ...
+2026-12-03T08:24:17.0029140Z Unpacking cmake (4.2.3-2ubuntu2) ...
+2026-12-03T08:24:17.1742957Z Setting up libjsoncpp26:amd64 (1.9.6-5) ...
+2026-12-03T08:24:17.1753035Z Setting up cmake-data (4.2.3-2ubuntu2) ...
+2026-12-03T08:24:17.1814058Z Setting up librhash1:amd64 (1.4.6-1.1) ...
+2026-12-03T08:24:17.1824633Z Setting up cmake (4.2.3-2ubuntu2) ...
+2026-12-03T08:24:17.1838726Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-03T08:24:17.2497497Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T08:24:17.2505745Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-03T08:24:25.3102408Z 
+2026-12-03T08:24:25.3103044Z Running kernel seems to be up-to-date.
+2026-12-03T08:24:25.3103305Z 
+2026-12-03T08:24:25.3103662Z Restarting services...
+2026-12-03T08:24:25.3177262Z 
+2026-12-03T08:24:25.3177842Z Service restarts being deferred:
+2026-12-03T08:24:25.3182879Z  systemctl restart hosted-compute-agent.service
+2026-12-03T08:24:25.3183285Z 
+2026-12-03T08:24:25.3183401Z No containers need to be restarted.
+2026-12-03T08:24:25.3183613Z 
+2026-12-03T08:24:25.3183786Z No user sessions are running outdated binaries.
+2026-12-03T08:24:25.3183979Z 
+2026-12-03T08:24:25.3184442Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T08:24:25.9692549Z ##[group]Run set -euo pipefail
+2026-12-03T08:24:25.9692890Z [36;1mset -euo pipefail[0m
+2026-12-03T08:24:25.9693138Z [36;1mexport PATH=/usr/bin:/bin[0m
+2026-12-03T08:24:25.9693540Z [36;1mtimeout -s KILL 180 python3 -B tools/upstream-sudo/installation-protection/run.py \[0m
+2026-12-03T08:24:25.9694104Z [36;1m  --work "$RUNNER_TEMP/installation-protection-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null[0m
+2026-12-03T08:24:25.9712130Z shell: /usr/bin/bash -e {0}
+2026-12-03T08:24:25.9712535Z ##[endgroup]
+2026-12-03T08:24:34.9579458Z {"qualification": {"credential_transition_qualified": false, "fork_boundary_qualified": false, "guest_execution_qualified": false, "guest_ownership_activation_qualified": false, "installation_freshness_qualified": false, "native_payload_immutable": false, "prefix_migration_qualified": false, "set_id_exec_qualified": false}, "result": "PASS", "work": "/home/runner/work/_temp/installation-protection-47066108124-1"}
+2026-12-03T08:24:34.9709446Z ##[group]Run set -euo pipefail
+2026-12-03T08:24:34.9709840Z [36;1mset -euo pipefail[0m
+2026-12-03T08:24:34.9710056Z [36;1m{[0m
+2026-12-03T08:24:34.9710344Z [36;1m  printf '# Native installation protection\n\n'[0m
+2026-12-03T08:24:34.9710657Z [36;1m  printf 'Source: `%s`\n\n' "$GITHUB_SHA"[0m
+2026-12-03T08:24:34.9710989Z [36;1m  printf 'Run: `%s:%s`\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"[0m
+2026-12-03T08:24:34.9711393Z [36;1m  printf 'Measurement step outcome: **%s**.\n\n' "$OBSERVATION_OUTCOME"[0m
+2026-12-03T08:24:34.9711973Z [36;1m  printf 'This bounded native fixture exercises declaration protection using a real disposable overlay and ordinary native children. '[0m
+2026-12-03T08:24:34.9712684Z [36;1m  printf 'Full Darling build, guest execution, ownership/set-ID policy and replacement remain separately unqualified.\n'[0m
+2026-12-03T08:24:34.9713315Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-03T08:24:34.9713825Z [36;1mobservation_work="$RUNNER_TEMP/installation-protection-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"[0m
+2026-12-03T08:24:34.9714526Z [36;1mfor name in report.json native.jsonl native.stderr build.log producer.log source-inventory.json tool-inventory.json; do[0m
+2026-12-03T08:24:34.9715032Z [36;1m  if [[ -f "$observation_work/$name" ]]; then[0m
+2026-12-03T08:24:34.9715385Z [36;1m    printf '::group::installation-protection/%s\n' "$name"[0m
+2026-12-03T08:24:34.9715724Z [36;1m    cat "$observation_work/$name"[0m
+2026-12-03T08:24:34.9716195Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-03T08:24:34.9716460Z [36;1m  fi[0m
+2026-12-03T08:24:34.9716666Z [36;1mdone[0m
+2026-12-03T08:24:34.9734335Z shell: /usr/bin/bash -e {0}
+2026-12-03T08:24:34.9734656Z env:
+2026-12-03T08:24:34.9734885Z   OBSERVATION_OUTCOME: success
+2026-12-03T08:24:34.9735133Z ##[endgroup]
+2026-12-03T08:24:34.9766186Z ##[group]installation-protection/report.json
+2026-12-03T08:24:34.9782273Z {
+2026-12-03T08:24:34.9782508Z   "build": {
+2026-12-03T08:24:34.9783020Z     "binary_sha256": "aa0eba763f47e719dfb2950be3ccb6ff42593f3a008463d960c38f629968af77",
+2026-12-03T08:24:34.9783558Z     "command": [
+2026-12-03T08:24:34.9783898Z       "/usr/bin/c++",
+2026-12-03T08:24:34.9784206Z       "-std=c++17",
+2026-12-03T08:24:34.9784494Z       "-O1",
+2026-12-03T08:24:34.9784756Z       "-g",
+2026-12-03T08:24:34.9785067Z       "-D_FORTIFY_SOURCE=3",
+2026-12-03T08:24:34.9785357Z       "-Wall",
+2026-12-03T08:24:34.9785696Z       "-Wextra",
+2026-12-03T08:24:34.9786112Z       "-Werror",
+2026-12-03T08:24:34.9786445Z       "-I/home/runner/work/darling/darling/src/external/darlingserver/internal-include",
+2026-12-03T08:24:34.9787051Z       "-DINSTALLATION_FIXTURE_INC=\"/home/runner/work/_temp/installation-protection-47066108124-1/fixture.inc\"",
+2026-12-03T08:24:34.9787628Z       "-DSTARTUP_HELPERS_INC=\"/home/runner/work/_temp/installation-protection-47066108124-1/startup.inc\"",
+2026-12-03T08:24:34.9788195Z       "/home/runner/work/darling/darling/tools/upstream-sudo/installation-protection/probe.cpp",
+2026-12-03T08:24:34.9788733Z       "/home/runner/work/darling/darling/src/external/darlingserver/src/guest-metadata.cpp",
+2026-12-03T08:24:34.9789245Z       "/home/runner/work/darling/darling/src/external/darlingserver/src/protected-installation.cpp",
+2026-12-03T08:24:34.9789802Z       "/home/runner/work/darling/darling/src/external/darlingserver/src/startup-directories.cpp",
+2026-12-03T08:24:34.9790352Z       "/home/runner/work/darling/darling/src/external/darlingserver/src/filesystem-object.cpp",
+2026-12-03T08:24:34.9790885Z       "/home/runner/work/darling/darling/src/external/darlingserver/src/readable-object.cpp",
+2026-12-03T08:24:34.9791361Z       "/home/runner/work/darling/darling/src/external/darlingserver/src/utility.cpp",
+2026-12-03T08:24:34.9791817Z       "/home/runner/work/darling/darling/src/external/darlingserver/src/prefix-setup.cpp",
+2026-12-03T08:24:34.9792198Z       "-lcrypto",
+2026-12-03T08:24:34.9792424Z       "-o",
+2026-12-03T08:24:34.9792976Z       "/home/runner/work/_temp/installation-protection-47066108124-1/probe"
+2026-12-03T08:24:34.9793337Z     ],
+2026-12-03T08:24:34.9793724Z     "fixture_bytes_sha256": "8885d1d3f5f36eb2a14d47595577566ef99adacb91273ee3b1f465841e2e867f",
+2026-12-03T08:24:34.9794193Z     "ordinary_installed_fixture_sha256": {
+2026-12-03T08:24:34.9794602Z       "conflict/core.json": "09dda11ae3ae343b6b9847fd451d8695889ce507cdf4d005a671734f4ebcadcf",
+2026-12-03T08:24:34.9795133Z       "conflict/generation.manifest": "02ccf17de988ae0d6b698a6c9886112eb81a9e005026699a9d9685c4df56f8e4",
+2026-12-03T08:24:34.9795718Z       "conflict/payloads.manifest": "4325987bced3e151e552278deea43adbf225b2cc943617676c801c9cec4f8b1a",
+2026-12-03T08:24:34.9796397Z       "conflict/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685",
+2026-12-03T08:24:34.9796917Z       "descendant/core.json": "5ac103e34598190d57c431c5b30f6e8779b58323295f7ce7718341d0aa5f1ae2",
+2026-12-03T08:24:34.9797460Z       "descendant/generation.manifest": "000807c5127194fd6a7b728064ac697bdb94baa2661d12a6d8ad049b8835d6c9",
+2026-12-03T08:24:34.9798093Z       "descendant/payloads.manifest": "ffd72c295020d45d16bb3e049e44468423ee726d428c50413a0a9fd42f5bfa3c",
+2026-12-03T08:24:34.9798621Z       "descendant/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685",
+2026-12-03T08:24:34.9799132Z       "fixture/core.json": "23edb0a8b8063d42dea93fc2124534f3a67270bbad753efb425509c828ba6541",
+2026-12-03T08:24:34.9799680Z       "fixture/generation.manifest": "c53173cfa58a79ab51e9d06cb33bdafae6d1b5fa02118fbb25d80f66441cf303",
+2026-12-03T08:24:34.9800243Z       "fixture/payloads.manifest": "7cca9e1a619f9d1a97433cb551f1d552f70d8405b49f9dbac500963204fb5af1",
+2026-12-03T08:24:34.9800820Z       "fixture/private/file": "7554a25b91721c3b889ca950c87b85689efac05a8f458b1a1140067120a21685"
+2026-12-03T08:24:34.9801313Z     },
+2026-12-03T08:24:34.9801697Z     "startup_helpers_sha256": "0f21b1e3bfbec6f8009528c1b379d6aa1b3a8855d0ca9d609321e982386fbf5e"
+2026-12-03T08:24:34.9802106Z   },
+2026-12-03T08:24:34.9802350Z   "cleanup_established": true,
+2026-12-03T08:24:34.9802633Z   "command": [
+2026-12-03T08:24:34.9802871Z     "/usr/bin/sudo",
+2026-12-03T08:24:34.9803110Z     "-n",
+2026-12-03T08:24:34.9803367Z     "--",
+2026-12-03T08:24:34.9803605Z     "/usr/bin/timeout",
+2026-12-03T08:24:34.9803823Z     "-s",
+2026-12-03T08:24:34.9804021Z     "KILL",
+2026-12-03T08:24:34.9804219Z     "70",
+2026-12-03T08:24:34.9804585Z     "/home/runner/work/_temp/installation-protection-47066108124-1/probe",
+2026-12-03T08:24:34.9804973Z     "1001",
+2026-12-03T08:24:34.9805198Z     "1001"
+2026-12-03T08:24:34.9805406Z   ],
+2026-12-03T08:24:34.9805599Z   "context": {
+2026-12-03T08:24:34.9805976Z     "attempt": "1",
+2026-12-03T08:24:34.9806230Z     "cmake_executable": "/usr/bin/cmake",
+2026-12-03T08:24:34.9806586Z     "event_sha256": "d47054365a2118df05f8d881ff23ebc84ff30c427c461a24b28c66fd1ece8804",
+2026-12-03T08:24:34.9806980Z     "kernel": "7.0.0-1018-aws",
+2026-12-03T08:24:34.9807223Z     "kernel_observation": {
+2026-12-03T08:24:34.9807468Z       "machine": "x86_64",
+2026-12-03T08:24:34.9807728Z       "release": "7.0.0-1018-aws",
+2026-12-03T08:24:34.9807984Z       "system": "Linux",
+2026-12-03T08:24:34.9808290Z       "version": "#19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026"
+2026-12-03T08:24:34.9808581Z     },
+2026-12-03T08:24:34.9808783Z     "native_gid": 1001,
+2026-12-03T08:24:34.9809037Z     "native_uid": 1001,
+2026-12-03T08:24:34.9809314Z     "ref": "refs/heads/test/sudo-installation-protection",
+2026-12-03T08:24:34.9809635Z     "repository": "burdettadam/darling",
+2026-12-03T08:24:34.9809895Z     "run_id": "47066108124",
+2026-12-03T08:24:34.9810175Z     "runner": "ubuntu-26.04"
+2026-12-03T08:24:34.9810429Z   },
+2026-12-03T08:24:34.9810626Z   "errors": [],
+2026-12-03T08:24:34.9810846Z   "log_sha256": {
+2026-12-03T08:24:34.9811158Z     "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-03T08:24:34.9811603Z     "native.jsonl": "29ced619a91de24372545857940e6086e8f3589aa1045e1ce383d18c0ee31321",
+2026-12-03T08:24:34.9812204Z     "native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-03T08:24:34.9812694Z     "producer.log": "8f4b1a72f0c0d13039b3053706dbf0b511fad3387633b630fa0b3a66332ae4b2"
+2026-12-03T08:24:34.9813057Z   },
+2026-12-03T08:24:34.9813262Z   "missing_required_receipts": [],
+2026-12-03T08:24:34.9813530Z   "native_execution": "STARTED",
+2026-12-03T08:24:34.9813798Z   "observations": [
+2026-12-03T08:24:34.9814013Z     {
+2026-12-03T08:24:34.9814230Z       "event": "fixture-parent",
+2026-12-03T08:24:34.9814484Z       "filesystem_magic": 61267,
+2026-12-03T08:24:34.9814729Z       "gid": 0,
+2026-12-03T08:24:34.9815081Z       "mode": 16877,
+2026-12-03T08:24:34.9815335Z       "path": "/usr/lib",
+2026-12-03T08:24:34.9815556Z       "uid": 0
+2026-12-03T08:24:34.9815906Z     },
+2026-12-03T08:24:34.9816132Z     {
+2026-12-03T08:24:34.9816353Z       "event": "fixture",
+2026-12-03T08:24:34.9816648Z       "path": "/usr/lib/darling-installation-protection-UXwz6K"
+2026-12-03T08:24:34.9817015Z     },
+2026-12-03T08:24:34.9817229Z     {
+2026-12-03T08:24:34.9817453Z       "block_size": 4096,
+2026-12-03T08:24:34.9817684Z       "device": 64512,
+2026-12-03T08:24:34.9817952Z       "event": "native-backing",
+2026-12-03T08:24:34.9818182Z       "filesystem_magic": 61267,
+2026-12-03T08:24:34.9818442Z       "lower_gid": 0,
+2026-12-03T08:24:34.9818676Z       "lower_uid": 0,
+2026-12-03T08:24:34.9818911Z       "ordinary_upper_gid": 1001,
+2026-12-03T08:24:34.9819228Z       "ordinary_upper_uid": 1001
+2026-12-03T08:24:34.9819504Z     },
+2026-12-03T08:24:34.9819740Z     {
+2026-12-03T08:24:34.9819953Z       "errno": 0,
+2026-12-03T08:24:34.9820176Z       "event": "kernel-overlay-capture",
+2026-12-03T08:24:34.9820460Z       "result": "PASS"
+2026-12-03T08:24:34.9820698Z     },
+2026-12-03T08:24:34.9820894Z     {
+2026-12-03T08:24:34.9821103Z       "errno": 0,
+2026-12-03T08:24:34.9821373Z       "event": "protected-root-snapshot-and-final-directory",
+2026-12-03T08:24:34.9821705Z       "result": "PASS"
+2026-12-03T08:24:34.9821921Z     },
+2026-12-03T08:24:34.9822115Z     {
+2026-12-03T08:24:34.9822353Z       "errno": -1,
+2026-12-03T08:24:34.9822588Z       "event": "ordinary-owned-catalog",
+2026-12-03T08:24:34.9822861Z       "result": "PASS"
+2026-12-03T08:24:34.9823095Z     },
+2026-12-03T08:24:34.9823284Z     {
+2026-12-03T08:24:34.9823507Z       "errno": -1,
+2026-12-03T08:24:34.9823754Z       "event": "ordinary-owned-payload-node",
+2026-12-03T08:24:34.9824038Z       "result": "PASS"
+2026-12-03T08:24:34.9824249Z     },
+2026-12-03T08:24:34.9824426Z     {
+2026-12-03T08:24:34.9824658Z       "errno": -1,
+2026-12-03T08:24:34.9824899Z       "event": "writable-intermediate-parent",
+2026-12-03T08:24:34.9825172Z       "result": "PASS"
+2026-12-03T08:24:34.9825418Z     },
+2026-12-03T08:24:34.9825646Z     {
+2026-12-03T08:24:34.9826044Z       "errno": -1,
+2026-12-03T08:24:34.9826272Z       "event": "writable-lower-root",
+2026-12-03T08:24:34.9826538Z       "result": "PASS"
+2026-12-03T08:24:34.9826762Z     },
+2026-12-03T08:24:34.9826956Z     {
+2026-12-03T08:24:34.9827172Z       "errno": -1,
+2026-12-03T08:24:34.9827402Z       "event": "writable-catalog-directory",
+2026-12-03T08:24:34.9827654Z       "result": "PASS"
+2026-12-03T08:24:34.9827889Z     },
+2026-12-03T08:24:34.9828099Z     {
+2026-12-03T08:24:34.9828315Z       "errno": -1,
+2026-12-03T08:24:34.9828578Z       "event": "declared-child-through-writable-directory",
+2026-12-03T08:24:34.9828868Z       "result": "PASS"
+2026-12-03T08:24:34.9829101Z     },
+2026-12-03T08:24:34.9829287Z     {
+2026-12-03T08:24:34.9829496Z       "errno": -22,
+2026-12-03T08:24:34.9829774Z       "event": "conflicting-held-hardlink-declarations",
+2026-12-03T08:24:34.9830069Z       "result": "PASS"
+2026-12-03T08:24:34.9830286Z     },
+2026-12-03T08:24:34.9830496Z     {
+2026-12-03T08:24:34.9830698Z       "errno": 0,
+2026-12-03T08:24:34.9830950Z       "event": "protected-payload-sealed-copy",
+2026-12-03T08:24:34.9831220Z       "result": "PASS"
+2026-12-03T08:24:34.9831441Z     },
+2026-12-03T08:24:34.9831630Z     {
+2026-12-03T08:24:34.9831911Z       "errno": -1,
+2026-12-03T08:24:34.9832175Z       "event": "ordinary-owned-payload-record",
+2026-12-03T08:24:34.9832445Z       "result": "PASS"
+2026-12-03T08:24:34.9832656Z     },
+2026-12-03T08:24:34.9832946Z     {
+2026-12-03T08:24:34.9833175Z       "errno": -1,
+2026-12-03T08:24:34.9833437Z       "event": "writable-payload-record",
+2026-12-03T08:24:34.9833696Z       "result": "PASS"
+2026-12-03T08:24:34.9833904Z     },
+2026-12-03T08:24:34.9834117Z     {
+2026-12-03T08:24:34.9834312Z       "errno": -22,
+2026-12-03T08:24:34.9834556Z       "event": "malformed-payload-record",
+2026-12-03T08:24:34.9834871Z       "result": "PASS"
+2026-12-03T08:24:34.9835125Z     },
+2026-12-03T08:24:34.9835343Z     {
+2026-12-03T08:24:34.9835583Z       "errno": -116,
+2026-12-03T08:24:34.9836018Z       "event": "mismatched-payload-generation",
+2026-12-03T08:24:34.9836346Z       "result": "PASS"
+2026-12-03T08:24:34.9836549Z     },
+2026-12-03T08:24:34.9836784Z     {
+2026-12-03T08:24:34.9837070Z       "errno": 0,
+2026-12-03T08:24:34.9837304Z       "event": "native-payload-byte-change",
+2026-12-03T08:24:34.9837583Z       "result": "PASS"
+2026-12-03T08:24:34.9837791Z     },
+2026-12-03T08:24:34.9838004Z     {
+2026-12-03T08:24:34.9838189Z       "errno": 0,
+2026-12-03T08:24:34.9838451Z       "event": "changed-native-payload-refused",
+2026-12-03T08:24:34.9838731Z       "result": "PASS"
+2026-12-03T08:24:34.9838937Z     },
+2026-12-03T08:24:34.9839145Z     {
+2026-12-03T08:24:34.9839332Z       "errno": 0,
+2026-12-03T08:24:34.9839580Z       "event": "restored-protected-payload-sealed-copy",
+2026-12-03T08:24:34.9839890Z       "result": "PASS"
+2026-12-03T08:24:34.9840097Z     },
+2026-12-03T08:24:34.9840300Z     {
+2026-12-03T08:24:34.9840501Z       "errno": -95,
+2026-12-03T08:24:34.9840760Z       "event": "idmapped-native-mount-refused",
+2026-12-03T08:24:34.9841049Z       "result": "PASS"
+2026-12-03T08:24:34.9841263Z     },
+2026-12-03T08:24:34.9841464Z     {
+2026-12-03T08:24:34.9841669Z       "errno": -95,
+2026-12-03T08:24:34.9841913Z       "event": "fuse-specific-mount-refused",
+2026-12-03T08:24:34.9842195Z       "result": "NOT_RUN"
+2026-12-03T08:24:34.9842457Z     },
+2026-12-03T08:24:34.9842674Z     {
+2026-12-03T08:24:34.9842875Z       "errno": 0,
+2026-12-03T08:24:34.9843112Z       "event": "all-native-children-reaped",
+2026-12-03T08:24:34.9843384Z       "result": "PASS"
+2026-12-03T08:24:34.9843596Z     },
+2026-12-03T08:24:34.9843787Z     {
+2026-12-03T08:24:34.9844004Z       "errno": 0,
+2026-12-03T08:24:34.9844221Z       "event": "cleanup",
+2026-12-03T08:24:34.9844482Z       "result": "PASS"
+2026-12-03T08:24:34.9844696Z     },
+2026-12-03T08:24:34.9844889Z     {
+2026-12-03T08:24:34.9845097Z       "errno": 0,
+2026-12-03T08:24:34.9845336Z       "event": "native-installation-protection",
+2026-12-03T08:24:34.9845613Z       "result": "PASS"
+2026-12-03T08:24:34.9846019Z     }
+2026-12-03T08:24:34.9846233Z   ],
+2026-12-03T08:24:34.9846500Z   "production_protected_payload_capture_observed": true,
+2026-12-03T08:24:34.9846871Z   "production_protected_snapshot_observed": true,
+2026-12-03T08:24:34.9847177Z   "qualification": {
+2026-12-03T08:24:34.9847427Z     "credential_transition_qualified": false,
+2026-12-03T08:24:34.9847724Z     "fork_boundary_qualified": false,
+2026-12-03T08:24:34.9847997Z     "guest_execution_qualified": false,
+2026-12-03T08:24:34.9848298Z     "guest_ownership_activation_qualified": false,
+2026-12-03T08:24:34.9848709Z     "installation_freshness_qualified": false,
+2026-12-03T08:24:34.9849094Z     "native_payload_immutable": false,
+2026-12-03T08:24:34.9849453Z     "prefix_migration_qualified": false,
+2026-12-03T08:24:34.9849800Z     "set_id_exec_qualified": false
+2026-12-03T08:24:34.9850124Z   },
+2026-12-03T08:24:34.9850377Z   "result": "PASS",
+2026-12-03T08:24:34.9850663Z   "stage": "complete",
+2026-12-03T08:24:34.9850903Z   "status": 0
+2026-12-03T08:24:34.9851117Z }
+2026-12-03T08:24:34.9851564Z ##[endgroup]
+2026-12-03T08:24:34.9851993Z ##[group]installation-protection/native.jsonl
+2026-12-03T08:24:34.9852639Z {"event":"fixture-parent","path":"/usr/lib","uid":0,"gid":0,"mode":16877,"filesystem_magic":61267}
+2026-12-03T08:24:34.9853110Z {"event":"fixture","path":"/usr/lib/darling-installation-protection-UXwz6K"}
+2026-12-03T08:24:34.9853716Z {"event":"native-backing","filesystem_magic":61267,"block_size":4096,"device":64512,"lower_uid":0,"lower_gid":0,"ordinary_upper_uid":1001,"ordinary_upper_gid":1001}
+2026-12-03T08:24:34.9854264Z {"event":"kernel-overlay-capture","result":"PASS","errno":0}
+2026-12-03T08:24:34.9854695Z {"event":"protected-root-snapshot-and-final-directory","result":"PASS","errno":0}
+2026-12-03T08:24:34.9855146Z {"event":"ordinary-owned-catalog","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9855551Z {"event":"ordinary-owned-payload-node","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9856109Z {"event":"writable-intermediate-parent","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9856461Z {"event":"writable-lower-root","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9856862Z {"event":"writable-catalog-directory","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9857402Z {"event":"declared-child-through-writable-directory","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9857862Z {"event":"conflicting-held-hardlink-declarations","result":"PASS","errno":-22}
+2026-12-03T08:24:34.9858293Z {"event":"protected-payload-sealed-copy","result":"PASS","errno":0}
+2026-12-03T08:24:34.9858677Z {"event":"ordinary-owned-payload-record","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9859115Z {"event":"writable-payload-record","result":"PASS","errno":-1}
+2026-12-03T08:24:34.9859473Z {"event":"malformed-payload-record","result":"PASS","errno":-22}
+2026-12-03T08:24:34.9859906Z {"event":"mismatched-payload-generation","result":"PASS","errno":-116}
+2026-12-03T08:24:34.9860306Z {"event":"native-payload-byte-change","result":"PASS","errno":0}
+2026-12-03T08:24:34.9860678Z {"event":"changed-native-payload-refused","result":"PASS","errno":0}
+2026-12-03T08:24:34.9861125Z {"event":"restored-protected-payload-sealed-copy","result":"PASS","errno":0}
+2026-12-03T08:24:34.9861549Z {"event":"idmapped-native-mount-refused","result":"PASS","errno":-95}
+2026-12-03T08:24:34.9861959Z {"event":"fuse-specific-mount-refused","result":"NOT_RUN","errno":-95}
+2026-12-03T08:24:34.9862342Z {"event":"all-native-children-reaped","result":"PASS","errno":0}
+2026-12-03T08:24:34.9862668Z {"event":"cleanup","result":"PASS","errno":0}
+2026-12-03T08:24:34.9863027Z {"event":"native-installation-protection","result":"PASS","errno":0}
+2026-12-03T08:24:34.9863506Z ##[endgroup]
+2026-12-03T08:24:34.9863875Z ##[group]installation-protection/native.stderr
+2026-12-03T08:24:34.9864449Z ##[endgroup]
+2026-12-03T08:24:34.9864900Z ##[group]installation-protection/build.log
+2026-12-03T08:24:34.9865403Z ##[endgroup]
+2026-12-03T08:24:34.9866005Z ##[group]installation-protection/producer.log
+2026-12-03T08:24:34.9866593Z -- Found Python3: /usr/bin/python3 (found suitable version "3.14.4", minimum required is "3.7") found components: Interpreter
+2026-12-03T08:24:34.9867048Z -- Configuring done (0.1s)
+2026-12-03T08:24:34.9867304Z -- Generating done (0.0s)
+2026-12-03T08:24:34.9867831Z -- Build files have been written to: /home/runner/work/_temp/installation-protection-47066108124-1/producer-fixture
+2026-12-03T08:24:34.9868405Z -- Install configuration: ""
+2026-12-03T08:24:34.9868908Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-fixture/installed/libexec/darling/private/file
+2026-12-03T08:24:34.9869606Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-fixture/installed/libexec/darling/alias
+2026-12-03T08:24:34.9870309Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-fixture/installed/libexec/darling/private/tmp/child
+2026-12-03T08:24:34.9871060Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-fixture/installed/share/darling/guest-metadata/core.json
+2026-12-03T08:24:34.9871888Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-fixture/installed/share/darling/guest-metadata/generation.manifest
+2026-12-03T08:24:34.9872679Z Guest metadata payloads: recorded 2 regular files; SHA256 7cca9e1a619f9d1a97433cb551f1d552f70d8405b49f9dbac500963204fb5af1
+2026-12-03T08:24:34.9873397Z -- Found Python3: /usr/bin/python3 (found suitable version "3.14.4", minimum required is "3.7") found components: Interpreter
+2026-12-03T08:24:34.9873846Z -- Configuring done (0.1s)
+2026-12-03T08:24:34.9874087Z -- Generating done (0.0s)
+2026-12-03T08:24:34.9874508Z -- Build files have been written to: /home/runner/work/_temp/installation-protection-47066108124-1/producer-descendant
+2026-12-03T08:24:34.9874977Z -- Install configuration: ""
+2026-12-03T08:24:34.9875442Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-descendant/installed/libexec/darling/private/file
+2026-12-03T08:24:34.9876330Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-descendant/installed/libexec/darling/alias
+2026-12-03T08:24:34.9877097Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-descendant/installed/libexec/darling/private/tmp/child
+2026-12-03T08:24:34.9877845Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-descendant/installed/share/darling/guest-metadata/core.json
+2026-12-03T08:24:34.9878656Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-descendant/installed/share/darling/guest-metadata/generation.manifest
+2026-12-03T08:24:34.9879376Z Guest metadata payloads: recorded 3 regular files; SHA256 ffd72c295020d45d16bb3e049e44468423ee726d428c50413a0a9fd42f5bfa3c
+2026-12-03T08:24:34.9879988Z -- Found Python3: /usr/bin/python3 (found suitable version "3.14.4", minimum required is "3.7") found components: Interpreter
+2026-12-03T08:24:34.9880576Z -- Configuring done (0.1s)
+2026-12-03T08:24:34.9880906Z -- Generating done (0.0s)
+2026-12-03T08:24:34.9881424Z -- Build files have been written to: /home/runner/work/_temp/installation-protection-47066108124-1/producer-conflict
+2026-12-03T08:24:34.9881955Z -- Install configuration: ""
+2026-12-03T08:24:34.9882526Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-conflict/installed/libexec/darling/private/file
+2026-12-03T08:24:34.9883214Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-conflict/installed/libexec/darling/alias
+2026-12-03T08:24:34.9884245Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-conflict/installed/libexec/darling/private/tmp/child
+2026-12-03T08:24:34.9885022Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-conflict/installed/share/darling/guest-metadata/core.json
+2026-12-03T08:24:34.9885965Z -- Installing: /home/runner/work/_temp/installation-protection-47066108124-1/producer-conflict/installed/share/darling/guest-metadata/generation.manifest
+2026-12-03T08:24:34.9886696Z Guest metadata payloads: recorded 2 regular files; SHA256 4325987bced3e151e552278deea43adbf225b2cc943617676c801c9cec4f8b1a
+2026-12-03T08:24:34.9887359Z ##[endgroup]
+2026-12-03T08:24:34.9887751Z ##[group]installation-protection/source-inventory.json
+2026-12-03T08:24:34.9888111Z {
+2026-12-03T08:24:34.9888309Z   "after": {
+2026-12-03T08:24:34.9888526Z     "files": {
+2026-12-03T08:24:34.9888942Z       ".github/workflows/installation-protection.yaml": "aa139f49a794eb421e0ff813ffd9095f8612126bd84679db15f775db8a831def",
+2026-12-03T08:24:34.9889489Z       ".gitmodules": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+2026-12-03T08:24:34.9890030Z       "cmake/darling_guest_metadata.cmake": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730",
+2026-12-03T08:24:34.9890594Z       "cmake/guest-metadata-payloads.py": "7c7844ce176721358ace8ffd8c1f0767524d589e91f0c04e651fa0ddaa8e47e4",
+2026-12-03T08:24:34.9891355Z       "src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+2026-12-03T08:24:34.9892171Z       "src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340",
+2026-12-03T08:24:34.9892946Z       "src/external/darlingserver/internal-include/darlingserver/prefix-setup.hpp": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292",
+2026-12-03T08:24:34.9893776Z       "src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+2026-12-03T08:24:34.9894590Z       "src/external/darlingserver/internal-include/darlingserver/readable-object.hpp": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc",
+2026-12-03T08:24:34.9895368Z       "src/external/darlingserver/internal-include/darlingserver/run-mode.hpp": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+2026-12-03T08:24:34.9896303Z       "src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+2026-12-03T08:24:34.9897123Z       "src/external/darlingserver/internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+2026-12-03T08:24:34.9897846Z       "src/external/darlingserver/src/darlingserver.cpp": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640",
+2026-12-03T08:24:34.9898501Z       "src/external/darlingserver/src/filesystem-object.cpp": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+2026-12-03T08:24:34.9899150Z       "src/external/darlingserver/src/guest-metadata.cpp": "0b66884e06c00ea3c710932928a6a53f34e2a73518a5d2773c5e02c0172f11a3",
+2026-12-03T08:24:34.9899794Z       "src/external/darlingserver/src/prefix-setup.cpp": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547",
+2026-12-03T08:24:34.9900459Z       "src/external/darlingserver/src/protected-installation.cpp": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+2026-12-03T08:24:34.9901151Z       "src/external/darlingserver/src/readable-object.cpp": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950",
+2026-12-03T08:24:34.9901848Z       "src/external/darlingserver/src/startup-directories.cpp": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+2026-12-03T08:24:34.9902488Z       "src/external/darlingserver/src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+2026-12-03T08:24:34.9903137Z       "src/external/darlingserver/tests/host/extract-static.sh": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16",
+2026-12-03T08:24:34.9903809Z       "tools/upstream-sudo/installation-protection/README.md": "3e882a7ee06837279734839ff97002c33257713f06fec04cdac82820fe5b415c",
+2026-12-03T08:24:34.9904492Z       "tools/upstream-sudo/installation-protection/probe.cpp": "76c6bc3e96e211db1070a9819ded00a3e987125dd4f0df402114d03cbe6ed93a",
+2026-12-03T08:24:34.9905175Z       "tools/upstream-sudo/installation-protection/run.py": "c67a8ab67a90437a36327f1da8a0098e370ca5dcb470029b480be0488c12c90e"
+2026-12-03T08:24:34.9905638Z     },
+2026-12-03T08:24:34.9906019Z     "root_commit": "60111e1c62422bba8848904039d02a117fa0e420",
+2026-12-03T08:24:34.9906363Z     "server_commit": "c0942ccd003b181db7ab389539a8e9e7914df695"
+2026-12-03T08:24:34.9906662Z   },
+2026-12-03T08:24:34.9906876Z   "before": {
+2026-12-03T08:24:34.9907076Z     "files": {
+2026-12-03T08:24:34.9907508Z       ".github/workflows/installation-protection.yaml": "aa139f49a794eb421e0ff813ffd9095f8612126bd84679db15f775db8a831def",
+2026-12-03T08:24:34.9908057Z       ".gitmodules": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+2026-12-03T08:24:34.9908598Z       "cmake/darling_guest_metadata.cmake": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730",
+2026-12-03T08:24:34.9909227Z       "cmake/guest-metadata-payloads.py": "7c7844ce176721358ace8ffd8c1f0767524d589e91f0c04e651fa0ddaa8e47e4",
+2026-12-03T08:24:34.9909896Z       "src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+2026-12-03T08:24:34.9910702Z       "src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340",
+2026-12-03T08:24:34.9911467Z       "src/external/darlingserver/internal-include/darlingserver/prefix-setup.hpp": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292",
+2026-12-03T08:24:34.9912260Z       "src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+2026-12-03T08:24:34.9913208Z       "src/external/darlingserver/internal-include/darlingserver/readable-object.hpp": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc",
+2026-12-03T08:24:34.9913957Z       "src/external/darlingserver/internal-include/darlingserver/run-mode.hpp": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+2026-12-03T08:24:34.9914843Z       "src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+2026-12-03T08:24:34.9915620Z       "src/external/darlingserver/internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+2026-12-03T08:24:34.9916485Z       "src/external/darlingserver/src/darlingserver.cpp": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640",
+2026-12-03T08:24:34.9917188Z       "src/external/darlingserver/src/filesystem-object.cpp": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+2026-12-03T08:24:34.9917818Z       "src/external/darlingserver/src/guest-metadata.cpp": "0b66884e06c00ea3c710932928a6a53f34e2a73518a5d2773c5e02c0172f11a3",
+2026-12-03T08:24:34.9918483Z       "src/external/darlingserver/src/prefix-setup.cpp": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547",
+2026-12-03T08:24:34.9919146Z       "src/external/darlingserver/src/protected-installation.cpp": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+2026-12-03T08:24:34.9919832Z       "src/external/darlingserver/src/readable-object.cpp": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950",
+2026-12-03T08:24:34.9920500Z       "src/external/darlingserver/src/startup-directories.cpp": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+2026-12-03T08:24:34.9921151Z       "src/external/darlingserver/src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+2026-12-03T08:24:34.9921800Z       "src/external/darlingserver/tests/host/extract-static.sh": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16",
+2026-12-03T08:24:34.9922465Z       "tools/upstream-sudo/installation-protection/README.md": "3e882a7ee06837279734839ff97002c33257713f06fec04cdac82820fe5b415c",
+2026-12-03T08:24:34.9923153Z       "tools/upstream-sudo/installation-protection/probe.cpp": "76c6bc3e96e211db1070a9819ded00a3e987125dd4f0df402114d03cbe6ed93a",
+2026-12-03T08:24:34.9923819Z       "tools/upstream-sudo/installation-protection/run.py": "c67a8ab67a90437a36327f1da8a0098e370ca5dcb470029b480be0488c12c90e"
+2026-12-03T08:24:34.9924260Z     },
+2026-12-03T08:24:34.9924538Z     "root_commit": "60111e1c62422bba8848904039d02a117fa0e420",
+2026-12-03T08:24:34.9924875Z     "server_commit": "c0942ccd003b181db7ab389539a8e9e7914df695"
+2026-12-03T08:24:34.9925178Z   }
+2026-12-03T08:24:34.9925375Z }
+2026-12-03T08:24:34.9925919Z ##[endgroup]
+2026-12-03T08:24:34.9926341Z ##[group]installation-protection/tool-inventory.json
+2026-12-03T08:24:34.9926627Z {
+2026-12-03T08:24:34.9926852Z   "runtime_libraries": {
+2026-12-03T08:24:34.9927096Z     "/lib64/ld-linux-x86-64.so.2": {
+2026-12-03T08:24:34.9927432Z       "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+2026-12-03T08:24:34.9927892Z       "sha256": "1fe5c066cc2b552c8bf2a50f1a53d8e7054c19beadea4442dbd5128190b126f0",
+2026-12-03T08:24:34.9928227Z       "size": 250768
+2026-12-03T08:24:34.9928457Z     },
+2026-12-03T08:24:34.9928672Z     "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+2026-12-03T08:24:34.9928958Z       "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+2026-12-03T08:24:34.9929344Z       "sha256": "883d187bcffe07c648cc89570f75fc7fccbedb56bc2b960b070271ae7b191126",
+2026-12-03T08:24:34.9929695Z       "size": 2206992
+2026-12-03T08:24:34.9929945Z     },
+2026-12-03T08:24:34.9930167Z     "/usr/lib/x86_64-linux-gnu/libcrypto.so.3": {
+2026-12-03T08:24:34.9930484Z       "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+2026-12-03T08:24:34.9930890Z       "sha256": "d119ef0e18d65f6d20cc4a7621caf4be38bb153ee5f46ba24b0f3eaac6f4a1ff",
+2026-12-03T08:24:34.9931233Z       "size": 6386528
+2026-12-03T08:24:34.9931450Z     },
+2026-12-03T08:24:34.9931669Z     "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+2026-12-03T08:24:34.9931960Z       "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+2026-12-03T08:24:34.9932404Z       "sha256": "54136d206555a71414389995ea4f284730c83edb8faad99f5a722ba6663b5470",
+2026-12-03T08:24:34.9932756Z       "size": 183008
+2026-12-03T08:24:34.9932969Z     },
+2026-12-03T08:24:34.9933185Z     "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+2026-12-03T08:24:34.9933456Z       "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+2026-12-03T08:24:34.9933862Z       "sha256": "c5f5b1313b8efd37fbbe61ab49832fb1780aeda203e1cc3d6adeb0bab0682e7d",
+2026-12-03T08:24:34.9934199Z       "size": 919848
+2026-12-03T08:24:34.9934406Z     },
+2026-12-03T08:24:34.9934632Z     "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": {
+2026-12-03T08:24:34.9934944Z       "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+2026-12-03T08:24:34.9935375Z       "sha256": "51c87d96c1058a08dd8ad0f7cf2af7c8e7824977dd54fe60a0cad2e157382e2b",
+2026-12-03T08:24:34.9935711Z       "size": 2764384
+2026-12-03T08:24:34.9936049Z     },
+2026-12-03T08:24:34.9936275Z     "/usr/lib/x86_64-linux-gnu/libz.so.1": {
+2026-12-03T08:24:34.9936582Z       "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+2026-12-03T08:24:34.9936970Z       "sha256": "da78d3cbf7c96c9a8d2f6428c9e3e499488cb921673353a699478d12dea75e44",
+2026-12-03T08:24:34.9937305Z       "size": 121272
+2026-12-03T08:24:34.9937501Z     },
+2026-12-03T08:24:34.9937733Z     "/usr/lib/x86_64-linux-gnu/libzstd.so.1": {
+2026-12-03T08:24:34.9938060Z       "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+2026-12-03T08:24:34.9938446Z       "sha256": "086554979dc7896c657e676942f71421ccccca788003335512d1a4e62b81671b",
+2026-12-03T08:24:34.9938768Z       "size": 751768
+2026-12-03T08:24:34.9938948Z     }
+2026-12-03T08:24:34.9939247Z   },
+2026-12-03T08:24:34.9939437Z   "tools": {
+2026-12-03T08:24:34.9939658Z     "/bin/sh": {
+2026-12-03T08:24:34.9939885Z       "path": "/usr/bin/dash",
+2026-12-03T08:24:34.9940211Z       "sha256": "2f86ee371c7250d927f3e32ccb449986ee9e7c4d5b5c96d4e619d6c6f29ef92e",
+2026-12-03T08:24:34.9940578Z       "size": 133952
+2026-12-03T08:24:34.9940786Z     },
+2026-12-03T08:24:34.9940999Z     "/usr/bin/c++": {
+2026-12-03T08:24:34.9941249Z       "path": "/usr/bin/x86_64-linux-gnu-g++-15",
+2026-12-03T08:24:34.9941651Z       "sha256": "fd8730a05275b1f8a149b7df3e38ef67cf7a21ec817a706206955cd2929b900b",
+2026-12-03T08:24:34.9941993Z       "size": 1309400,
+2026-12-03T08:24:34.9942718Z       "version": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+2026-12-03T08:24:34.9943446Z     },
+2026-12-03T08:24:34.9943694Z     "/usr/bin/cmake": {
+2026-12-03T08:24:34.9943931Z       "path": "/usr/bin/cmake",
+2026-12-03T08:24:34.9944262Z       "sha256": "767c1c3481023b2a52587659ed30e14bd4efe82c4f7cd9474c402a805420cd2d",
+2026-12-03T08:24:34.9944595Z       "size": 14490840,
+2026-12-03T08:24:34.9945034Z       "version": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+2026-12-03T08:24:34.9945458Z     },
+2026-12-03T08:24:34.9945657Z     "/usr/bin/git": {
+2026-12-03T08:24:34.9946058Z       "path": "/usr/bin/git",
+2026-12-03T08:24:34.9946417Z       "sha256": "8fb7c4c2a0e5ec847626098c2a375ff01d6a9e5f81352e3ae56f30b41ec850cd",
+2026-12-03T08:24:34.9946773Z       "size": 4771424,
+2026-12-03T08:24:34.9947024Z       "version": "git version 2.56.1\n"
+2026-12-03T08:24:34.9947266Z     },
+2026-12-03T08:24:34.9947464Z     "/usr/bin/ldd": {
+2026-12-03T08:24:34.9947711Z       "path": "/usr/bin/ldd",
+2026-12-03T08:24:34.9948035Z       "sha256": "c1e7e48ebb430dc26245c77811202791937f2eee9283d153dff6c4d74effa6df",
+2026-12-03T08:24:34.9948374Z       "size": 5390,
+2026-12-03T08:24:34.9949180Z       "version": "ldd (Ubuntu GLIBC 2.43-2ubuntu2.7) 2.43\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.\n"
+2026-12-03T08:24:34.9950084Z     },
+2026-12-03T08:24:34.9950309Z     "/usr/bin/python3": {
+2026-12-03T08:24:34.9950554Z       "path": "/usr/bin/python3.14",
+2026-12-03T08:24:34.9950910Z       "sha256": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd",
+2026-12-03T08:24:34.9951249Z       "size": 7468968,
+2026-12-03T08:24:34.9951471Z       "version": "Python 3.14.4\n"
+2026-12-03T08:24:34.9951745Z     },
+2026-12-03T08:24:34.9951943Z     "/usr/bin/sudo": {
+2026-12-03T08:24:34.9952225Z       "path": "/usr/lib/cargo/bin/sudo",
+2026-12-03T08:24:34.9952606Z       "sha256": "cae93ae43f5e0917a86ca2524d9b53e6d24c7ff02d67057aec862f9de1150cff",
+2026-12-03T08:24:34.9953030Z       "size": 1090848,
+2026-12-03T08:24:34.9953315Z       "version": "sudo-rs 0.2.13-0ubuntu1.2\n"
+2026-12-03T08:24:34.9953574Z     },
+2026-12-03T08:24:34.9953772Z     "/usr/bin/timeout": {
+2026-12-03T08:24:34.9954037Z       "path": "/usr/lib/cargo/bin/coreutils/timeout",
+2026-12-03T08:24:34.9954392Z       "sha256": "27a7d8f6a005702618e92c88f20b829d38247ad3369e0c35b1ff219d15194bd1",
+2026-12-03T08:24:34.9954755Z       "size": 11807104,
+2026-12-03T08:24:34.9955007Z       "version": "timeout (uutils coreutils) 0.10.0\n"
+2026-12-03T08:24:34.9955300Z     }
+2026-12-03T08:24:34.9955543Z   }
+2026-12-03T08:24:34.9955722Z }
+2026-12-03T08:24:34.9956279Z ##[endgroup]
+2026-12-03T08:24:35.0047392Z Post job cleanup.
+2026-12-03T08:24:35.0692213Z [command]/usr/bin/git version
+2026-12-03T08:24:35.0716699Z git version 2.56.1
+2026-12-03T08:24:35.0827303Z Temporarily overriding HOME='/home/runner/work/_temp/b7d81471-47cb-4b4d-8eaf-06f636b176a0' before making global git config changes
+2026-12-03T08:24:35.0828206Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:24:35.0828970Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-03T08:24:35.0830191Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:24:35.0833542Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T08:24:35.0993289Z Entering 'src/external/darlingserver'
+2026-12-03T08:24:35.1048007Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:24:35.1072474Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T08:24:35.1278503Z Entering 'src/external/darlingserver'
+2026-12-03T08:24:35.1324284Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:24:35.1343839Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T08:24:35.1540837Z Entering 'src/external/darlingserver'
+2026-12-03T08:24:35.1555465Z file:/home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config	remote.origin.url
+2026-12-03T08:24:35.1583197Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:24:35.1714704Z Cleaning up orphan processes
+2026-12-03T08:24:35.1994460Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

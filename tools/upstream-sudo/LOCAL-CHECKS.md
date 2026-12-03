@@ -1,6 +1,6 @@
 # Focused local checks
 
-Run the changed metadata and managed-exec components without configuring or
+Run the changed metadata, lifecycle and package preparation components without configuring or
 building the full Darling tree:
 
 ```sh
@@ -9,7 +9,7 @@ python3 -I tools/upstream-sudo/run-local-checks.py \
 ```
 
 The output directory must be new. Omit `--output` to create a temporary directory
-whose path is printed. The default is all three profiles, with two independent
+whose path is printed. The default is all four profiles, with two independent
 drivers running at once and a 60-second limit per driver. No guest, privileged
 mount, remote service, workflow or full Darling build is started.
 
@@ -17,7 +17,8 @@ mount, remote service, workflow or full Darling build is started.
 | --- | --- |
 | `metadata` | CMake declarations, exact catalog/manifest generations, installed payload hashes, staged installation and component/full updates, bounded direct uninstall |
 | `filesystem` | Server declaration snapshots and held membership, installer-bound sealed payload copies, protected-input rejection, startup references, filesystem descriptors, XNU shared pathname/access adapters and retained-object metadata queries/mutations |
-| `exec` | Process attempt/check-in lifecycle, shared-owner-first initialization and rollback, prepared queue/cleanup scheduling, constructor/Call lifetime ownership, registry publication and factory unwinding, generated RPC transport, XNU exec caller, loader registration/completion |
+| `exec` | Process and Thread registration ownership, partial initialization and delayed teardown, Process attempt/check-in lifecycle, prepared queue/cleanup scheduling, constructor/Call lifetime ownership, registry publication and factory unwinding, generated RPC transport, XNU exec caller, loader registration/completion |
+| `packages` | Real native archive inspection, exact lifecycle prerequisites, migration input preparation and explicit refusal to count preparation as package execution |
 
 Use repeated `--profile` options to select a smaller affected batch:
 
@@ -48,7 +49,8 @@ driver before continuing.
 ## Source and tool record
 
 The report records compiler/interpreter executable paths, binary hashes and
-version output. `sources-before.json` and `sources-after.json` record the root
+version output, including native `dpkg` and `dpkg-deb` when package controls run.
+`sources-before.json` and `sources-after.json` record the root
 and selected component HEAD/tree, scoped source-file hashes, file modes and
 symlink targets. New files are included before staging, including ignored new
 tests. A changed selected source or repository HEAD during the batch makes the

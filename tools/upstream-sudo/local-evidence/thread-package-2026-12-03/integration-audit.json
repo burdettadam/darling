@@ -1,0 +1,22 @@
+{
+  "acceptance_tests_passed": 71,
+  "all_passed": true,
+  "composed_drivers": 22,
+  "created_utc": "2026-12-03T08:37:55.435153+00:00",
+  "full_server_build": false,
+  "future_required_host_names": 155,
+  "future_required_recipe_names_per_layout": 33,
+  "guest_execution": false,
+  "kind": "thread-package-local-registration-and-source-audit",
+  "runtime_qualified": false,
+  "server_published_commit": "1eb530e41636204ab30dba69f90b4844464667a6",
+  "source_identity_note": "Execution receipts retain precommit HEADs and working-tree hashes. Publication changes commit identities, not the tested scoped source bytes.",
+  "source_stable_during_execution": true,
+  "standalone_recipe_opt_in_absent": [
+    "upstream_sudo_inputs",
+    "upstream_sudo_build"
+  ],
+  "standalone_recipe_registered_unique": 31,
+  "tested_source_files_match_current": 867,
+  "tested_symlinks_match_current": 18
+}

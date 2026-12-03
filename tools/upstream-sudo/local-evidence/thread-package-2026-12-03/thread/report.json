@@ -1,0 +1,262 @@
+{
+  "schema": "darling-thread-registration-local-v1",
+  "base": "c0942ccd003b181db7ab389539a8e9e7914df695",
+  "source_receipt": "source-receipt.json",
+  "new_ctest": "darlingserver_thread_registration",
+  "checks": [
+    {
+      "name": "original common Thread behavior",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "thread_registration",
+        "/workspace/scratch/4f20db6481f9/thread-registration-evidence/baseline"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 1,
+      "checks": 25,
+      "failures": 16,
+      "log": "baseline.log",
+      "source": "c0942ccd003b181db7ab389539a8e9e7914df695"
+    },
+    {
+      "name": "current Thread UBSan",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "thread_registration"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "checks": 35,
+      "failures": 0,
+      "log": "current-ubsan.log"
+    },
+    {
+      "name": "current Thread ASan/UBSan without leak scanning",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "thread_registration"
+      ],
+      "environment": {
+        "SANITIZE": "address,undefined",
+        "ASAN_OPTIONS": "detect_leaks=0"
+      },
+      "exit_code": 0,
+      "checks": 35,
+      "failures": 0,
+      "log": "current-asan.log"
+    },
+    {
+      "name": "current Call thread registration",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_thread_owner"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "checks": 16,
+      "failures": 0,
+      "log": "call-thread-owner.log"
+    },
+    {
+      "name": "existing cleanup worker regression",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "kernel_cleanup"
+      ],
+      "exit_code": 0,
+      "checks": 6,
+      "failures": 0,
+      "startup_allocation_refusals": 14,
+      "log": "kernel-cleanup.log"
+    },
+    {
+      "name": "existing exec transaction regression",
+      "command": [
+        "sh",
+        "tests/run-exec-attempts.sh"
+      ],
+      "exit_code": 0,
+      "checks": 146,
+      "failures": 0,
+      "log": "exec-attempts.log"
+    }
+  ],
+  "cmake": [
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/4f20db6481f9/thread-registration-cmake/source",
+        "-B",
+        "/workspace/scratch/4f20db6481f9/thread-registration-cmake/build"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7181150630003685
+    },
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/4f20db6481f9/thread-registration-cmake/build",
+        "--target",
+        "dserver_thread_registration_test",
+        "dserver_call_thread_owner_test",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 3.380395303998739
+    },
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/4f20db6481f9/thread-registration-cmake/build",
+        "--output-on-failure",
+        "-R",
+        "^darlingserver_(thread_registration|call_thread_owner)$"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03290694700081076
+    }
+  ],
+  "syntax": [
+    {
+      "command": [
+        "python3",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/scripts/generate-rpc-wrappers.py",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/include/darlingserver/rpc.h",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/internal-include/darlingserver/rpc.internal.h",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/src/rpc.c",
+        "\"../include/darlingserver/rpc.h\""
+      ],
+      "exit_code": 0,
+      "seconds": 0.11573354599931918
+    },
+    {
+      "command": [
+        "cc",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../startup/rtsig.c",
+        "-o",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/rtsig"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06446324900025502
+    },
+    {
+      "command": [
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/rtsig",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/rtsig.h"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0014165760003379546
+    },
+    {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-Wno-attributes",
+        "-pthread",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_ASAN=0",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../libsimple/include",
+        "-I",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/include",
+        "-I",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/internal-include",
+        "-I",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/thread.cpp"
+      ],
+      "exit_code": 0,
+      "seconds": 2.3712198619996343
+    },
+    {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-Wno-attributes",
+        "-pthread",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_ASAN=0",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../libsimple/include",
+        "-I",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/include",
+        "-I",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax/internal-include",
+        "-I",
+        "/workspace/scratch/4f20db6481f9/thread-registration-syntax",
+        "-idirafter",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk",
+        "-idirafter",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/call.cpp"
+      ],
+      "exit_code": 0,
+      "seconds": 3.3254029620002257
+    }
+  ],
+  "preserved_unsuccessful_attempts": [
+    {
+      "name": "baseline initial strict compilation",
+      "exit_code": 1,
+      "stage": "compilation",
+      "reason": "Original destructor signed namespace-ID comparison; no behavioral test executed. Both lanes use -Wno-sign-compare thereafter.",
+      "log": "baseline-initial-compile.log"
+    },
+    {
+      "name": "ASan/UBSan with LeakSanitizer",
+      "exit_code": 1,
+      "stage": "leak scan after behavioral controls",
+      "reason": "LeakSanitizer reported its ptrace environment limitation; not a successful leak scan.",
+      "log": "current-asan-leak-scan-unavailable.log"
+    }
+  ],
+  "limitations": {
+    "full_server_build": false,
+    "server_link": false,
+    "guest_execution": false,
+    "real_dtape_teardown": false,
+    "leak_scan": false,
+    "native_fork_boundary": false,
+    "guest_exec_transaction": false
+  },
+  "log_sha256": {
+    "call-thread-owner.log": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b",
+    "kernel-cleanup.log": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+    "current-asan.log": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572",
+    "baseline-initial-compile.log": "1d08d065dc7e3823c147c3af7c65a540e326f92b1052b7d13af04f58b3d054b6",
+    "current-ubsan.log": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572",
+    "exec-attempts.log": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d",
+    "cmake.log": "127df945e3fcdd32942e46ed813d4d09f722cc68499f874d787f0333afa63055",
+    "current-asan-leak-scan-unavailable.log": "8153517c84cc4215a9aca6ddbf78e76b8b63faacd10cd30e4b2428ddbb8c0caf",
+    "syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline.log": "cfc2787bf552db40917543ba3a78f4d02ba7d2443d060eaec351d27dcf8dd271"
+  }
+}

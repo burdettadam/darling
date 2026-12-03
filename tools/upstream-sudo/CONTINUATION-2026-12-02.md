@@ -1,5 +1,10 @@
 # Recovered sudo replacement continuation — 2 December 2026
 
+The [3 December continuation](CONTINUATION-2026-12-03.md) is the current entry
+point. It preserves this history and records the recovered payload/Process
+batch, ordinary Thread rollback, native protected-payload execution, package
+preparation and exact remaining qualification/review boundaries.
+
 This continuation recovers the work, plan and architecture from **Branch ·
 Integration Result Review** and includes the user's final instruction to
 implement milestone 1 here. The other conversation supplied proposed maintainer

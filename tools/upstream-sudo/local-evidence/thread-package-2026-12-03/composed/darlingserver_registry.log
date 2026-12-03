@@ -1,0 +1,76 @@
+PASS a throwing factory restores locking for a subsequent lookup
+PASS a throwing factory restores locking for a subsequent lookup
+PASS a throwing factory restores locking for a subsequent lookup
+PASS factory failure preserves the original registry
+PASS a factory cannot skip another instance's native lock
+PASS a factory can look up its own existing entries without relocking
+PASS nested factories preserve every held instance and restore outer scope on return or throw
+PASS a rejected factory result is destroyed after the registry lock is released
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS initialization can read its parent but cannot observe pending empty index slots
+PASS callback failure rolls back all unpublished slots without altering existing entries
+PASS a failed native initialization's reserved identity is never handed to the next callback
+PASS no allocation follows a successful publication callback and failed reservations leave an identity gap
+PASS existing entries and empty factories do not invoke initialization
+PASS callback exception unwinding leaves native lookup locking active
+PASS each registry-slot allocation failure occurs before native initialization and leaves no indexes
+PASS a slot allocation failure before initialization consumes no identity
+PASS each registry-slot allocation failure occurs before native initialization and leaves no indexes
+PASS a slot allocation failure before initialization consumes no identity
+PASS each registry-slot allocation failure occurs before native initialization and leaves no indexes
+PASS a slot allocation failure before initialization consumes no identity
+PASS each registry-slot allocation failure occurs before native initialization and leaves no indexes
+PASS a slot allocation failure before initialization consumes no identity
+PASS each registry-slot allocation failure occurs before native initialization and leaves no indexes
+PASS a slot allocation failure before initialization consumes no identity
+PASS each registry-slot allocation failure occurs before native initialization and leaves no indexes
+PASS a slot allocation failure before initialization consumes no identity
+PASS the initialization boundary was tested across all three map allocations
+75 checks, 0 failures
