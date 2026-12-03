@@ -1,0 +1,14 @@
+{
+  "command": [
+    "bash",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+    "machport_admission",
+    "/workspace/scratch/4f20db6481f9/impersonation-admission-evidence/baseline"
+  ],
+  "environment": {
+    "LIBSIMPLE_ROOT": "/workspace/scratch/8c7f57c41726/darling/src/libsimple",
+    "SANITIZE": "undefined"
+  },
+  "exit_code": 1,
+  "seconds": 2.1138014499993005
+}

@@ -1,0 +1,4 @@
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/server.cpp: In constructor ‘DarlingServer::Server::Server(std::string, DarlingServer::Filesystem::StartupDirectories)’:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/server.cpp:639:99: error: ‘DARLING_GUEST_METADATA_PATH’ was not declared in this scope
+  639 |         _installationDeclarations(Filesystem::InstallationDeclarations::load(_startupDirectories, DARLING_GUEST_METADATA_PATH)),
+      |                                                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,50 @@
+PASS: bounded canonical record graph encodes
+PASS: full opaque bytes and explicit metadata round-trip
+PASS: opaque key length is part of identity
+PASS: opaque handle type is part of identity
+PASS: immutable generation is part of identity
+PASS: volume domain is part of identity
+PASS: all opaque handle bytes are compared
+PASS: digest failure preserves output snapshot
+PASS: noncanonical clean flag refuses even with valid digest
+PASS: noncanonical immutable read-only flag refuses
+PASS: trailing record bytes refuse
+PASS: truncated record refuses
+PASS: all-ones owner is not a persistent credential
+PASS: all-ones group is not a persistent credential
+PASS: content revision zero refuses
+PASS: record mode outside public permission bits refuses
+PASS: logical count must match managed namespace edges
+PASS: duplicate parent/name edge refuses
+PASS: edge is one component, not a guest path
+PASS: oversized key refuses
+PASS: mixed-generation records refuse
+PASS: root cannot acquire an incoming alias
+PASS: orphan directory cannot own live descendants
+PASS: clean checkpoint cannot retain an unreachable object
+PASS: active checkpoint may retain open-unlinked objects
+PASS: encode refusal preserves caller bytes
+PASS: second independent owner cannot lock the active record store
+PASS: record publication has bounded private regular-file backing
+PASS: actual record file reads complete snapshot
+PASS: atomic replacement exposes the new complete active snapshot
+PASS: record snapshot survives descriptor retirement
+PASS: record file with another native name refuses
+PASS: pending publication residue is not repaired implicitly
+PASS: record file name is never followed through a symlink
+PASS: corrupt persisted bytes refuse instead of becoming defaults
+PASS: publication boundary reports failure: write
+PASS: before-rename residue refuses implicit replay: write
+PASS: publication boundary reports failure: written
+PASS: before-rename residue refuses implicit replay: written
+PASS: publication boundary reports failure: file-sync
+PASS: before-rename residue refuses implicit replay: file-sync
+PASS: publication boundary reports failure: rename
+PASS: before-rename residue refuses implicit replay: rename
+PASS: publication boundary reports failure: renamed
+PASS: after-rename failure retains complete new bytes: renamed
+PASS: publication boundary reports failure: directory-sync
+PASS: after-rename failure retains complete new bytes: directory-sync
+==40==LeakSanitizer has encountered a fatal error.
+==40==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==40==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)

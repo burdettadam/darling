@@ -169,6 +169,7 @@ def cases(profiles, tools, sanitize):
         add("darlingserver_guest_metadata", SERVER + "/tests/run-guest-metadata.sh", cxx)
         add("darlingserver_startup_directories", SERVER + "/tests/run-startup-directories.sh", cxx)
         add("darlingserver_filesystem_object", SERVER + "/tests/run-filesystem-object.sh")
+        add("darlingserver_filesystem_authority", SERVER + "/tests/run-filesystem-authority.sh")
         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         add("xnu_vchroot_ancestor_resolution", XNU + "/darling/tests/vchroot-ancestors/run-host.py",
@@ -190,6 +191,10 @@ def cases(profiles, tools, sanitize):
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_ordinary_lifetime_scheduler", SERVER + "/tests/run-host.sh", "ordinary_lifetime_scheduler",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_impersonation_admission", SERVER + "/tests/run-host.sh", "impersonation_admission",
+             environment={"SANITIZE": "undefined"})
+        add("darlingserver_machport_admission", SERVER + "/tests/run-host.sh", "machport_admission",
+             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_stack_pool", SERVER + "/tests/run-host.sh", "stack_pool",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_logging", SERVER + "/tests/run-host.sh", "logging",
@@ -311,7 +316,7 @@ def main():
         (output / "sources-before.json").write_text(json.dumps(before, indent=2, sort_keys=True) + "\n")
         environment = dict(os.environ)
         for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
-                     "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE",
+                      "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE", "FILESYSTEM_AUTHORITY_SANITIZE",
                      "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE", "SANITIZE"):
             environment.pop(name, None)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -322,7 +327,7 @@ def main():
                     environment[variable + "_FOR_BUILD"] = report["tools"][key]["path"]
         if args.sanitize:
             for name in ("GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE", "EXEC_PROTOCOL_SANITIZE",
-                         "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE",
+                          "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE", "FILESYSTEM_AUTHORITY_SANITIZE",
                          "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE"):
                 environment[name] = "1"
         selected = cases(profiles, report["tools"], args.sanitize)

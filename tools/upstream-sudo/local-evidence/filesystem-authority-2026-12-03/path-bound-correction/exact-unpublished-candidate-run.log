@@ -1,0 +1,31 @@
+PASS: record codec accepts exact 4096-byte graph paths
+FAIL: independent record validation rejects a 4097-byte graph path
+FAIL: encoding overlong graph refuses without replacing caller bytes
+FAIL: decoding valid-digest overlong graph refuses without output mutation
+FAIL: create rejects 4097-byte relative path before native staging
+FAIL: overlong create leaves namespace, staging and persistent records unchanged
+FAIL: overlong create keeps component usable and preserves caller output
+FAIL: create: refusal permits confirmed orderly close
+FAIL: create: complete graph resumes after valid refusal
+FAIL: hardlink rejects 4097-byte relative alias before native linkat
+FAIL: overlong hardlink leaves namespace, staging and records unchanged
+FAIL: overlong hardlink preserves actual source identity, bytes and managed count
+PASS: existing data reference remains writable after path refusal
+FAIL: link: refusal permits confirmed orderly close
+FAIL: link: complete graph resumes after valid refusal
+FAIL: rename rejects overlong descendants even when moved directory's own 4095-byte path fits
+FAIL: refused subtree rename leaves both parents, staging and records unchanged
+PASS: subtree refusal retains usable original objects
+FAIL: subtree rename: refusal permits confirmed orderly close
+FAIL: subtree rename: complete graph resumes after valid refusal
+PASS: create accepts exactly 4096 relative-path bytes using component-native calls
+PASS: hardlink accepts exactly 4096 relative-path bytes
+PASS: rename accepts exactly 4096 relative-path bytes
+PASS: exact-limit aliases and retained data use real native identities
+PASS: exact limit: refusal permits confirmed orderly close
+PASS: exact limit: complete graph resumes after valid refusal
+FAIL: directory depth65 refuses before staging and keeps component active
+FAIL: over-depth refusal has no staging or record side effects
+FAIL: directory depth: refusal permits confirmed orderly close
+FAIL: directory depth: complete graph resumes after valid refusal
+filesystem accumulated path-bound control: 9/30 controls passed

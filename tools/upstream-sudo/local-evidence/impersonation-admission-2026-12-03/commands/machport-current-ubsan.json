@@ -1,0 +1,13 @@
+{
+  "command": [
+    "bash",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+    "machport_admission"
+  ],
+  "environment": {
+    "LIBSIMPLE_ROOT": "/workspace/scratch/8c7f57c41726/darling/src/libsimple",
+    "SANITIZE": "undefined"
+  },
+  "exit_code": 0,
+  "seconds": 2.1445508649994736
+}

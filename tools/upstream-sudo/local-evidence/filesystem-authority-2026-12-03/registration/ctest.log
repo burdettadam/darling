@@ -1,0 +1,258 @@
+UpdateCTestConfiguration  from :/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/DartConfiguration.tcl
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 62
+    Start 62: darlingserver_filesystem_records
+
+62: Test command: /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_filesystem_records_test"
+62: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+62: Test timeout computed to be: 60
+62: PASS: bounded canonical record graph encodes
+62: PASS: full opaque bytes and explicit metadata round-trip
+62: PASS: opaque key length is part of identity
+62: PASS: opaque handle type is part of identity
+62: PASS: immutable generation is part of identity
+62: PASS: volume domain is part of identity
+62: PASS: all opaque handle bytes are compared
+62: PASS: digest failure preserves output snapshot
+62: PASS: noncanonical clean flag refuses even with valid digest
+62: PASS: noncanonical immutable read-only flag refuses
+62: PASS: trailing record bytes refuse
+62: PASS: truncated record refuses
+62: PASS: all-ones owner is not a persistent credential
+62: PASS: all-ones group is not a persistent credential
+62: PASS: content revision zero refuses
+62: PASS: record mode outside public permission bits refuses
+62: PASS: logical count must match managed namespace edges
+62: PASS: duplicate parent/name edge refuses
+62: PASS: edge is one component, not a guest path
+62: PASS: oversized key refuses
+62: PASS: mixed-generation records refuse
+62: PASS: root cannot acquire an incoming alias
+62: PASS: orphan directory cannot own live descendants
+62: PASS: clean checkpoint cannot retain an unreachable object
+62: PASS: active checkpoint may retain open-unlinked objects
+62: PASS: encode refusal preserves caller bytes
+62: PASS: second independent owner cannot lock the active record store
+62: PASS: record publication has bounded private regular-file backing
+62: PASS: actual record file reads complete snapshot
+62: PASS: atomic replacement exposes the new complete active snapshot
+62: PASS: record snapshot survives descriptor retirement
+62: PASS: record file with another native name refuses
+62: PASS: pending publication residue is not repaired implicitly
+62: PASS: record file name is never followed through a symlink
+62: PASS: corrupt persisted bytes refuse instead of becoming defaults
+62: PASS: publication boundary reports failure: write
+62: PASS: before-rename residue refuses implicit replay: write
+62: PASS: publication boundary reports failure: written
+62: PASS: before-rename residue refuses implicit replay: written
+62: PASS: publication boundary reports failure: file-sync
+62: PASS: before-rename residue refuses implicit replay: file-sync
+62: PASS: publication boundary reports failure: rename
+62: PASS: before-rename residue refuses implicit replay: rename
+62: PASS: publication boundary reports failure: renamed
+62: PASS: after-rename failure retains complete new bytes: renamed
+62: PASS: publication boundary reports failure: directory-sync
+62: PASS: after-rename failure retains complete new bytes: directory-sync
+62: filesystem records: 47/47 controls passed
+1/4 Test #62: darlingserver_filesystem_records ......   Passed    0.03 sec
+test 63
+    Start 63: darlingserver_filesystem_account
+
+63: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_filesystem_account_test
+63: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+63: Test timeout computed to be: 60
+63: PASS: nested directory accounting survives opaque-key order opposite to topology
+63: PASS: actual accounting body agrees with independent graph validation
+63: filesystem account production-body control: 2/2 controls passed
+2/4 Test #63: darlingserver_filesystem_account ......   Passed    0.00 sec
+test 64
+    Start 64: darlingserver_filesystem_authority
+
+64: Test command: /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_filesystem_authority_test"
+64: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+64: Test timeout computed to be: 60
+64: NATIVE_HANDLE: subject=. type=1 bytes=8 live_mount=214
+64: PASS: actual native handle available: .
+64: NATIVE_HANDLE: subject=regular type=1 bytes=8 live_mount=214
+64: PASS: actual native handle available: regular
+64: NATIVE_HANDLE: subject=symlink type=1 bytes=8 live_mount=214
+64: PASS: actual native handle available: symlink
+64: PASS: production activation remains unavailable
+64: PASS: undeclared native object cannot acquire inferred metadata
+64: PASS: root metadata is a required explicit declaration
+64: PASS: conflicting explicit metadata for native hard aliases refuses
+64: PASS: duplicate declaration cannot substitute for another object
+64: PASS: declaration kind must agree with retained native object
+64: PASS: seed owner sentinel cannot become persistent metadata
+64: PASS: staging directory cannot be inside managed data
+64: PASS: record store cannot be inside managed data
+64: PASS: ordinary store protection is required even for development
+64: PASS: staging residue blocks admission without cleanup guesses
+64: PASS: declared guest root/set-ID metadata stays separate from ordinary native owner and mode
+64: PASS: active component retains exclusive store ownership
+64: PASS: factory cannot replace an active component output
+64: PASS: orderly close requires every issued reference retired
+64: PASS: confirmed close reports its disposition
+64: PASS: owner class takes precedence over a more permissive matching group
+64: PASS: effective group permission opens actual bytes
+64: PASS: supplementary group participates in real-ID access
+64: PASS: access uses real IDs while regular open uses effective IDs
+64: PASS: public Darwin privileged X_OK policy does not require a recorded execute bit
+64: PASS: recorded permission cannot bypass native access denial
+64: PASS: symlink target interpretation is explicitly unavailable
+64: PASS: component API rejects path expressions
+64: PASS: development ancestor recheck is conservative and not public dirfd compatibility
+64: PASS: ordinary record owner cannot assign another UID or an unheld group
+64: PASS: optional unchanged is distinct from invalid all-ones IDs
+64: PASS: malformed credential snapshot refuses
+64: PASS: QUIRK: special creation bits refuse, including a nonmember parent group
+64: PASS: QUIRK: nonmember set-GID chmod refuses instead of granting group authority
+64: PASS: unqualified symlink chmod remains unavailable
+64: PASS: readlink returns actual retained literal bytes
+64: PASS: actual aliases share complete native key and one explicit record
+64: PASS: logical symlink count uses only managed edges despite actual native nlink divergence
+64: PASS: ordinary write changes actual aliases, revision and both recorded set-ID bits
+64: PASS: public Darwin root write exception preserves recorded set-ID bits
+64: PASS: truncate participates in content and privilege revision accounting
+64: PASS: ordinary ownership call clears set-ID without fabricating a data change
+64: PASS: root ownership policy changes shared record without native-owner remap
+64: PASS: nonroot regular-file sticky chmod refuses
+64: PASS: hardlinking a symlink adjusts managed accounting independently of hidden native alias
+64: PASS: rename preserves retained object and data reference
+64: PASS: rename between hard aliases is a successful no-op
+64: PASS: open-unlinked lifetime uses admitted retained object without handle re-encoding
+64: PASS: unlinked retained writes stay within revision accounting
+64: PASS: name reuse creates a distinct native object while the retired object remains readable
+64: PASS: copied internal reference retains the same open object
+64: PASS: orderly restart preserves complete symlink identity and logical accounting
+64: PASS: actual directory creation uses explicit parent GID, umask and logical subdirectory counts
+64: PASS: creation grant remains usable while recorded mode zero does not change native backing
+64: PASS: subsequent opens enforce recorded creation mode
+64: PASS: QUIRK: literal symlink creation has explicit fixed mode and never follows target
+64: PASS: unsupported symlink creation mode refuses explicitly
+64: PASS: atomic native replacement preserves separately retained old target
+64: PASS: directory cannot be renamed beneath itself
+64: PASS: nonempty rmdir and directory hard links refuse before mutation
+64: PASS: directory replacement changes both parents and retires old directory record
+64: PASS: sticky protection checks recorded directory and target owners
+64: PASS: sticky target owner can retire its own link
+64: PASS: immutable read-only configuration bounds access and data opening
+64: PASS: read-only component refuses every record/namespace mutation class
+64: PASS: references cannot cross component authority despite equal configured volume IDs
+64: PASS: restart cannot change immutable read-only mount-generation policy
+64: PASS: actual write failure withdraws authority: before-native
+64: PASS: poisoned instance refuses reads, mutations and clean close: before-native
+64: PASS: native side effect receipt is preserved without rollback claims: before-native
+64: PASS: active or partial checkpoint cannot resume after write failure: before-native
+64: PASS: actual write failure withdraws authority: native-sync
+64: PASS: poisoned instance refuses reads, mutations and clean close: native-sync
+64: PASS: native side effect receipt is preserved without rollback claims: native-sync
+64: PASS: active or partial checkpoint cannot resume after write failure: native-sync
+64: PASS: actual write failure withdraws authority: after-native
+64: PASS: poisoned instance refuses reads, mutations and clean close: after-native
+64: PASS: native side effect receipt is preserved without rollback claims: after-native
+64: PASS: active or partial checkpoint cannot resume after write failure: after-native
+64: PASS: actual write failure withdraws authority: record-write
+64: PASS: poisoned instance refuses reads, mutations and clean close: record-write
+64: PASS: native side effect receipt is preserved without rollback claims: record-write
+64: PASS: active or partial checkpoint cannot resume after write failure: record-write
+64: PASS: actual write failure withdraws authority: record-written
+64: PASS: poisoned instance refuses reads, mutations and clean close: record-written
+64: PASS: native side effect receipt is preserved without rollback claims: record-written
+64: PASS: active or partial checkpoint cannot resume after write failure: record-written
+64: PASS: actual write failure withdraws authority: record-sync
+64: PASS: poisoned instance refuses reads, mutations and clean close: record-sync
+64: PASS: native side effect receipt is preserved without rollback claims: record-sync
+64: PASS: active or partial checkpoint cannot resume after write failure: record-sync
+64: PASS: actual write failure withdraws authority: record-rename
+64: PASS: poisoned instance refuses reads, mutations and clean close: record-rename
+64: PASS: native side effect receipt is preserved without rollback claims: record-rename
+64: PASS: active or partial checkpoint cannot resume after write failure: record-rename
+64: PASS: actual write failure withdraws authority: record-renamed
+64: PASS: poisoned instance refuses reads, mutations and clean close: record-renamed
+64: PASS: native side effect receipt is preserved without rollback claims: record-renamed
+64: PASS: active or partial checkpoint cannot resume after write failure: record-renamed
+64: PASS: actual write failure withdraws authority: store-sync
+64: PASS: poisoned instance refuses reads, mutations and clean close: store-sync
+64: PASS: native side effect receipt is preserved without rollback claims: store-sync
+64: PASS: active or partial checkpoint cannot resume after write failure: store-sync
+64: PASS: failed creation withdraws component and preserves publication residue
+64: PASS: staged object remains owned and unpublished on early failure
+64: PASS: per-instance failure injection does not affect another component
+64: PASS: before-clean-rename failure reports unavailable checkpoint
+64: PASS: failed close withdraws all live authoritative operations
+64: PASS: failed pre-rename close cannot be reinterpreted as an orderly checkpoint
+64: PASS: after-clean-rename failure reports indeterminate acknowledgement, never confirmed close
+64: PASS: failed close withdraws all live authoritative operations
+64: PASS: explicit development resume may revalidate observed coherent clean checkpoint after lost acknowledgement
+64: PASS: previous successful data synchronization matches observed clean record
+64: PASS: after-clean-rename failure reports indeterminate acknowledgement, never confirmed close
+64: PASS: failed close withdraws all live authoritative operations
+64: PASS: explicit development resume may revalidate observed coherent clean checkpoint after lost acknowledgement
+64: PASS: previous successful data synchronization matches observed clean record
+64: PASS: fresh executable revalidates native keys and persistent data/metadata/edges
+64: filesystem independent resume: 1/1 controls passed
+64: PASS: orderly restart works without prior process memory or descriptors
+64: PASS: different generation cannot reuse persisted authority
+64: PASS: ordinary destruction never fabricates a clean shutdown
+64: PASS: observed out-of-band name replacement withdraws authority rather than relabeling new object
+64: PASS: mismatch also withdraws retained-record reads
+64: PASS: restart scans every native name instead of validating only recorded names
+64: PASS: same path and empty graph cannot substitute for persisted full root identity
+64: PASS: volume lock serializes actual writes with record revisions
+64: filesystem authority actual-native component: 124/124 controls passed
+3/4 Test #64: darlingserver_filesystem_authority ....   Passed    0.16 sec
+test 65
+    Start 65: darlingserver_filesystem_path_bound
+
+65: Test command: /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_filesystem_path_bound_test"
+65: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+65: Test timeout computed to be: 60
+65: PASS: record codec accepts exact 4096-byte graph paths
+65: PASS: independent record validation rejects a 4097-byte graph path
+65: PASS: encoding overlong graph refuses without replacing caller bytes
+65: PASS: decoding valid-digest overlong graph refuses without output mutation
+65: PASS: create rejects 4097-byte relative path before native staging
+65: PASS: overlong create leaves namespace, staging and persistent records unchanged
+65: PASS: overlong create keeps component usable and preserves caller output
+65: PASS: create: refusal permits confirmed orderly close
+65: PASS: create: complete graph resumes after valid refusal
+65: PASS: hardlink rejects 4097-byte relative alias before native linkat
+65: PASS: overlong hardlink leaves namespace, staging and records unchanged
+65: PASS: overlong hardlink preserves actual source identity, bytes and managed count
+65: PASS: existing data reference remains writable after path refusal
+65: PASS: link: refusal permits confirmed orderly close
+65: PASS: link: complete graph resumes after valid refusal
+65: PASS: rename rejects overlong descendants even when moved directory's own 4095-byte path fits
+65: PASS: refused subtree rename leaves both parents, staging and records unchanged
+65: PASS: subtree refusal retains usable original objects
+65: PASS: subtree rename: refusal permits confirmed orderly close
+65: PASS: subtree rename: complete graph resumes after valid refusal
+65: PASS: create accepts exactly 4096 relative-path bytes using component-native calls
+65: PASS: hardlink accepts exactly 4096 relative-path bytes
+65: PASS: rename accepts exactly 4096 relative-path bytes
+65: PASS: exact-limit aliases and retained data use real native identities
+65: PASS: exact limit: refusal permits confirmed orderly close
+65: PASS: exact limit: complete graph resumes after valid refusal
+65: PASS: directory depth65 refuses before staging and keeps component active
+65: PASS: over-depth refusal has no staging or record side effects
+65: PASS: directory depth: refusal permits confirmed orderly close
+65: PASS: directory depth: complete graph resumes after valid refusal
+65: filesystem accumulated path-bound control: 30/30 controls passed
+4/4 Test #65: darlingserver_filesystem_path_bound ...   Passed    0.70 sec
+
+The following tests passed:
+	darlingserver_filesystem_records
+	darlingserver_filesystem_account
+	darlingserver_filesystem_authority
+	darlingserver_filesystem_path_bound
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.90 sec

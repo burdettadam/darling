@@ -1,0 +1,51 @@
+{
+  "scope": "Exact production-body replay of an unpublished in-progress draft; synthetic opaque keys test ordering only, not native identity",
+  "results": [
+    {
+      "variant": "unpublished-draft",
+      "source_sha256": "66262ff1f90e80d56d2c3de1f3d66d5ec2e481f9487411df6f478f5c71f4db83",
+      "returncode": 1,
+      "output": "FAIL: nested directory accounting survives opaque-key order opposite to topology\nFAIL: actual accounting body agrees with independent graph validation\nfilesystem account production-body control: 0/2 controls passed\n",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "-DFILESYSTEM_AUTHORITY_SOURCE=\"/workspace/scratch/4f20db6481f9/filesystem-component-evidence/unpublished-account-draft/filesystem-authority.cpp\"",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/filesystem_account_test.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/4f20db6481f9/filesystem-component-evidence/unpublished-account-draft/unpublished-draft-control"
+      ]
+    },
+    {
+      "variant": "corrected",
+      "source_sha256": "9e1bf6cb02a7d74191a8bd93d9347d6f01f2e3ef984a9afcd2d8dbb82396edf3",
+      "returncode": 0,
+      "output": "PASS: nested directory accounting survives opaque-key order opposite to topology\nPASS: actual accounting body agrees with independent graph validation\nfilesystem account production-body control: 2/2 controls passed\n",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "-DFILESYSTEM_AUTHORITY_SOURCE=\"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp\"",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/filesystem_account_test.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/4f20db6481f9/filesystem-component-evidence/unpublished-account-draft/corrected-control"
+      ]
+    }
+  ]
+}

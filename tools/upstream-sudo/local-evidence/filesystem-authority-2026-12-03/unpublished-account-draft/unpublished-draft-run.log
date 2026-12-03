@@ -1,0 +1,3 @@
+FAIL: nested directory accounting survives opaque-key order opposite to topology
+FAIL: actual accounting body agrees with independent graph validation
+filesystem account production-body control: 0/2 controls passed

@@ -21,9 +21,11 @@ It is not a passing runtime observation.
 | General kernel work ownership and retirement | Server `b8384ae6cbc60706966b5862264fa66e253b8901` | 16/16 controls in each worker mode; exact baseline has 12 failures; seven focused CTests passed |
 | Prepared fork-snapshot release | Server `c3de65d0e30487cfefd2e8cd335cd21734134348` | 17/17 controls; exact baseline preserves the original twelve and fails five additions; three CTests passed |
 | Ordinary Process/Thread primary release | Server `24af312792548551006c1666fb56f2e4a1174b6a` | Nine primary-ownership and six scheduler controls passed; both exact baseline comparisons fail every new control; eight focused CTests passed |
+| Scoped Thread admission and MachPort refusal | Server `5fe02e1f8ee25f76b2b8cd4d40672e728da06459` | 20/20 admission controls in both worker modes, 27/27 caller controls and nine focused CTests passed; exact unpublished candidate fails two added controls |
+| Development filesystem operation and record component | Server `46ca29cc770a4b3866ac5b885e122ad2891343f2`; [source and results](FILESYSTEM-AUTHORITY-RESULTS-2026-12-03.md) | 204/204 ordinary and ASan/UBSan controls; exact unpublished path-bound candidate passes 9/30 versus corrected 30/30; production activation remains unavailable |
 | Source-bound development decision and independent guest fixture | Root `af466d6467f551fd0074f92577d1b589128c550d` | 15 decision/input tests, 26 host fixture tests and 75 acceptance tests passed; actual published development decision validated; no guest result supplied |
 | Native managed-volume discriminator and API correction | Root `9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`, then `9729c2a19a191e4065b97828339d4b5dbf9f03db` | Corrected native execution measured all 27 requirements: 25 passed, two metadata requirements failed; all qualification fields remain false |
-| Independent installation-generation publisher | Current root composition; [frozen source and results](IMAGE-GENERATION-RESULTS-2026-12-03.md) | 38 ordinary controls, exact root CTest registration and 75 acceptance controls passed; actual native-root publication and runtime admission remain unqualified |
+| Independent installation-generation publisher | Root `08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc`; [frozen source and results](IMAGE-GENERATION-RESULTS-2026-12-03.md) | 38 ordinary controls, exact root CTest registration and 75 acceptance controls passed; actual native-root publication and runtime admission remain unqualified |
 
 The matching component branches are `work/sudo-runtime-foundations` in
 `burdettadam/darlingserver` and `work/sudo-owner-denial` in
@@ -84,6 +86,23 @@ tree to its held descriptor. Existing partial catalogs cannot supply the whole
 image input. Its ordinary test publications remain explicitly untrusted, and
 the real production CLI refuses that ordinary context.
 
+The [development filesystem component](FILESYSTEM-AUTHORITY-RESULTS-2026-12-03.md)
+now provides one internal operation layer over explicit guest records, retained
+native objects and full opaque keys. Managed namespace edges determine logical
+link counts, and an open unlinked object keeps its record. Query, access, open,
+data mutation, creation and namespace operations share that state. Persistent
+records, poisoning after uncertain mutation, and explicit orderly close/resume
+are covered together. It still returns `EOPNOTSUPP` for production activation.
+
+Independent review found that a legal component name could make an accumulated
+path impossible to rescan after restart. The correction checks every candidate
+edge, including moved descendants, before native mutation. Exact 4096-byte paths
+remain valid; overlong paths and depth 65 refuse before staging and leave the
+component active and resumable. The exact earlier candidate fails 21 of the new
+30 controls. The earlier 174 controls all remain passing. These ordinary native
+subtree results neither admit the indexed OverlayFS candidate nor supply a guest
+filesystem result.
+
 ## Reviewed concurrency corrections
 
 The [server ownership record](https://github.com/burdettadam/darlingserver/blob/b8384ae6cbc60706966b5862264fa66e253b8901/tests/kernel-async-ownership.md)
@@ -122,16 +141,39 @@ published predecessor and that exact earlier candidate. The complete
 [evidence](local-evidence/ordinary-lifetime-2026-12-03/index.json) preserves those
 failures and the earlier fixture/include-path failures separately.
 
+The subsequent [scoped admission unit](IMPERSONATION-ADMISSION-RESULTS-2026-12-03.md)
+now refuses fresh borrowing after death, release submission or native disposal.
+Nested scopes preserve the previous admitted context, unrelated public deferral,
+and prepared wake ownership. MachPort modify, read and inline processing contain
+refusal through their existing reply or event outcomes. Independent review found
+and corrected an omitted running-observer notification and a late scheduler item
+recreating pending work after disposal. The exact unpublished candidate passes
+18/20; the corrected source passes 20/20 in both queue modes. The dead active-call
+completion control continues to pass.
+
 These controls use actual production bodies with explicit native-resource and
-dispatch seams. They do not establish a linked server or guest result. An
-ordinary active-call wake can still allocate; fresh impersonation admission
-after death, native Thread-birth task selection and broader channel teardown
-remain separate. Native StackPool failure cleanup was stopped by automatic
-review as recorded below.
+dispatch seams. They do not establish a linked server or guest result. Ordinary
+active-call wake allocation, native Thread-birth task selection and broader
+channel teardown remain separate. Native StackPool failure cleanup was stopped
+by automatic review as recorded below.
 
-## Combined local checkpoint
+## Combined local checkpoints
 
-The [combined focused evidence](local-evidence/approved-component-composition-2026-12-03/index.json)
+The [latest combined focused evidence](local-evidence/final-component-composition-2026-12-03/index.json)
+records **42/42 drivers passed in 92.015 seconds**, with all **1,074 scoped source
+files** unchanged (218 root, 298 server and 558 XNU). Acceptance passed **75/75**
+with the expanded 171-name host requirement. The exact registered filesystem
+CTest subset separately passed **4/4**, covering 204 internal controls.
+
+This latest batch used root HEAD `08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc`
+with the manifested root edits, server
+`46ca29cc770a4b3866ac5b885e122ad2891343f2`, and XNU
+`59c72a5cbc6a9e666aa321ad0177ed15878c06eb`. Later root publication composes
+those tested bytes and exact gitlinks. The root publication was not the HEAD
+during execution. The source/tool receipt preserves that distinction; full-build,
+guest-execution and runtime-qualification fields remain false.
+
+The [earlier combined focused evidence](local-evidence/approved-component-composition-2026-12-03/index.json)
 records **38/38 drivers passed in 72.618 seconds**, with all **1,053 scoped
 source files** unchanged. The expanded acceptance controls passed **75/75**.
 This composition includes package finalization, retained filesystem operations,
@@ -147,7 +189,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **165 unique host test names** and
+Future complete compositions require **171 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.
@@ -157,10 +199,13 @@ root `092e31bc8e46d751a4eddfbeb335c1da5c266bf7`, run `47006150795:1`, job
 `143911697024`: **9 passed / 10 failed / 5 not run — NOT_QUALIFIED**.
 Early registration remains distinct from managed-exec completion.
 
-The complete filesystem authority still needs one coherent implementation
-across explicit installed ownership, ancestor search, query, access/open,
-mutations, namespace/creation, alias identity, ordinary copy-up and restart.
-Native ownership or a stat-only remapping cannot supply that contract.
+The development operation/record layer and standalone image publisher are now
+implemented, but production filesystem authority still needs their coherent
+integration with complete authored installation input, the admitted native
+backing arrangement, authenticated server requests, public ancestor/cwd/dirfd
+resolution and all descriptor/mutation routes. The internal API's supplied
+credential snapshot is not itself an authenticated public request. Native
+ownership or a stat-only remapping cannot supply that contract.
 The [source-backed filesystem assessment](FILESYSTEM-AUTHORITY-ASSESSMENT-2026-12-03.md)
 selects a fresh managed-volume engine for development and identifies a
 candidate indexed OverlayFS configuration with an immutable lower generation.
@@ -169,11 +214,12 @@ now establish the specified opaque-handle and data relationships on the observed
 configuration. The first run's invalid 256-byte API request remains preserved;
 the corrected run made all required handles available and passed 25 requirements.
 Both original metadata requirements still fail because a symlink's native link
-count changes from one to two across remount. The next internal operation/record
-component must own logical namespace accounting along with explicit guest
-metadata. It cannot adopt native metadata wholesale or activate a partial stat
-view. The current production backend and its older alias-divergence result are
-unchanged.
+count changes from one to two across remount. The new internal operation/record
+component owns logical namespace accounting along with explicit guest metadata;
+that design does not waive either failed native requirement. It cannot activate
+a partial stat view. The current production backend and its older alias-divergence
+result are unchanged. Fresh-generation publication in an actual trusted native
+context, selection, full runtime admission and migration have not been executed.
 Actual fork-boundary activation, independent exec completion, unchanged sudo,
 policy/PAM, command/terminal controls, normal-path delivery, and real package
 fresh install/upgrade/removal/rollback still require their own observations.

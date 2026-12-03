@@ -1,0 +1,13 @@
+{
+  "scope": "Receipt collection only; no test or gate change.",
+  "initial_collector": "Expected the former CTest sentence: 100% tests passed, 0 tests failed out of4. Assertion occurred after ctest returned0 and all four Passed lines were saved.",
+  "actual_summary": "100% tests passed out of 4",
+  "correction": "Parsed four expected registered names and all four Passed lines plus204 constituent control totals from existing saved output. No test rerun.",
+  "original_command_returncodes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

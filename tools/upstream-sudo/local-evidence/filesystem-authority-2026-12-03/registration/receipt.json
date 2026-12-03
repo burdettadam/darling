@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "scope": "Four actual registrations from server tests/CMakeLists, selected targets built and run once; no other CTests run. No production activation or guest/package/backend qualification.",
+  "approved_source_manifest_sha256": "46a30d936e684f0d95d66dc8e0e72c8d1d08a9e2dec5511b7893b25e629f6436",
+  "approved_twelve_hashes_checked_before_execution_and_after": true,
+  "source_stable": true,
+  "source_sha256": {
+    "internal-include/darlingserver/filesystem-authority.hpp": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8",
+    "internal-include/darlingserver/filesystem-records.hpp": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071",
+    "src/filesystem-authority.cpp": "bd27b04d46ab506548c0a9dc95135617e23721cea76e9680b94e79daf12041a5",
+    "src/filesystem-records.cpp": "583bb6e78b149ae26a7fcf23124e6bf43767a697486a39294b839f26ef915005",
+    "tests/filesystem-authority.md": "6abf7ee8929e94340c9c020954716bf335d0a99ac032bb15073e306f95f7cc0a",
+    "tests/host/filesystem_authority_support.hpp": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578",
+    "tests/host/filesystem_records_test.cpp": "7a7e9a144c33b05d885fdc64155617eedab1eed20ddfbfa809df707563e57b58",
+    "tests/host/filesystem_account_test.cpp": "afe698e30ccb335e4dde35861633b5f223b54a9f412cfcf7793111ffa5dad8df",
+    "tests/host/filesystem_authority_test.cpp": "b614a1a99a5112cf0653da89c7655434289c39df6a55f3540cb0442315e6f299",
+    "tests/run-filesystem-authority.sh": "3b63fda1800c693d27e251d33c93af8afa4eda2b83bb44075bbf25fb21514d5d",
+    "tests/host/filesystem_path_bound_test.cpp": "f75701f4ba9e3fb38a699c1771666aec46aba7d076b7263d2f57284d66015c45",
+    "tests/filesystem-authority-results.json": "37bc1156897d2b6e7caf5180052e648d21964409c5f506a263b8c8d0914c1ddc",
+    "tests/CMakeLists.txt": "c486bdffe450a81a8f99eb6ba28f1e9c2236b8642d3017e674946f8e234ff2c3",
+    "tests/run-host.sh": "bbc819ebc6919245cd0cb30701684d49650515d039ff018a6df873194b0242d2",
+    "tests/host/with-temp-dir.sh": "fd35fe08669bf0f067395cc56fb159684677c1207c05119e215c988ff5416da2",
+    "src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+  },
+  "fixture": {
+    "path": "/workspace/scratch/4f20db6481f9/kernel-async-cmake/source/CMakeLists.txt",
+    "sha256": "a35905543901fd60a0fd97fe3855e8e1c5cbf11be5f35fad4b0240712c6613a9",
+    "contents": "cmake_minimum_required(VERSION 3.20)\nproject(kernel_async LANGUAGES C CXX)\nenable_testing()\nfind_package(OpenSSL REQUIRED)\ninclude_directories(\"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include\" \"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include\" \"/workspace/scratch/4f20db6481f9/kernel-async-syntax\")\nadd_compile_definitions(DSERVER_SINGLE_THREADED=1 DSERVER_ASAN=0)\nadd_subdirectory(\"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests\" server-tests)\n"
+  },
+  "server_base_commit": "5fe02e1f8ee25f76b2b8cd4d40672e728da06459",
+  "environment_overrides": {
+    "TMPDIR": "/workspace/scratch/4f20db6481f9"
+  },
+  "ctest_names": [
+    "darlingserver_filesystem_account",
+    "darlingserver_filesystem_authority",
+    "darlingserver_filesystem_path_bound",
+    "darlingserver_filesystem_records"
+  ],
+  "ctest_passed": 4,
+  "internal_controls_passed": 204,
+  "runs": [
+    {
+      "step": "dispatch-syntax",
+      "command": [
+        "bash",
+        "-n",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh"
+      ],
+      "returncode": 0,
+      "elapsed_seconds_from_original_controller_output": 0.003,
+      "output_file": "dispatch-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "step": "configure",
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/4f20db6481f9/kernel-async-cmake/source",
+        "-B",
+        "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build"
+      ],
+      "returncode": 0,
+      "elapsed_seconds_from_original_controller_output": 0.254,
+      "output_file": "configure.log",
+      "sha256": "e7947cf7c02cd706aa3d09552d17562fb9f09713ad1bc891772ceac6f4002099",
+      "bytes": 147
+    },
+    {
+      "step": "build",
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build",
+        "--target",
+        "dserver_filesystem_records_test",
+        "dserver_filesystem_account_test",
+        "dserver_filesystem_authority_test",
+        "dserver_filesystem_path_bound_test",
+        "-j2"
+      ],
+      "returncode": 0,
+      "elapsed_seconds_from_original_controller_output": 8.085,
+      "output_file": "build.log",
+      "sha256": "b8ea8bde87d5d3c4ad1897692bbaeb4f34271fb0ffbea5583fd51ea3459c2597",
+      "bytes": 2759
+    },
+    {
+      "step": "inventory",
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build",
+        "--show-only=json-v1",
+        "-R",
+        "^darlingserver_filesystem_(records|account|authority|path_bound)$"
+      ],
+      "returncode": 0,
+      "elapsed_seconds_from_original_controller_output": 0.017,
+      "output_file": "inventory.json",
+      "sha256": "44badcebe26522416fe859fce3680848e5b2e4a6db63b4614803481f4c2fe021",
+      "bytes": 4214
+    },
+    {
+      "step": "ctest",
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build",
+        "--no-tests=error",
+        "-V",
+        "--output-on-failure",
+        "-R",
+        "^darlingserver_filesystem_(records|account|authority|path_bound)$"
+      ],
+      "returncode": 0,
+      "elapsed_seconds_from_original_controller_output": 0.906,
+      "output_file": "ctest.log",
+      "sha256": "5df418497a977047fc3fe5e7d67cb6a4d6f64f08fc1b66844e127bb18ad4e8f1",
+      "bytes": 17274
+    }
+  ],
+  "aggregate_standalone_entry": "tests/run-host.sh filesystem_authority -> tests/run-filesystem-authority.sh",
+  "aggregate_dispatch_verification": "bash -n plus code review; the full aggregate already passed source-bound ordinary and ASan/UBSan runs before registration; no duplicate aggregate execution",
+  "collector_note": {
+    "scope": "Receipt collection only; no test or gate change.",
+    "initial_collector": "Expected the former CTest sentence: 100% tests passed, 0 tests failed out of4. Assertion occurred after ctest returned0 and all four Passed lines were saved.",
+    "actual_summary": "100% tests passed out of 4",
+    "correction": "Parsed four expected registered names and all four Passed lines plus204 constituent control totals from existing saved output. No test rerun.",
+    "original_command_returncodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

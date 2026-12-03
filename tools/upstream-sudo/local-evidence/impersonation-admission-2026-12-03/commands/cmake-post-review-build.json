@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build",
+    "-j",
+    "2",
+    "--target",
+    "dserver_thread_registration_test",
+    "dserver_ordinary_lifetime_test",
+    "dserver_ordinary_lifetime_scheduler_test",
+    "dserver_impersonation_admission_test",
+    "dserver_machport_admission_test",
+    "dserver_microthread_migration_test",
+    "dserver_kernel_cleanup_test",
+    "dserver_kernel_async_test"
+  ],
+  "environment": {},
+  "exit_code": 0,
+  "seconds": 21.56379220999952,
+  "log": "cmake-post-review-build.log"
+}

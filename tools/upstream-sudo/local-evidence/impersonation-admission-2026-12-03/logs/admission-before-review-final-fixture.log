@@ -1,0 +1,52 @@
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/src/lock.c:75:10: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   75 | uint32_t cmpxchg_wrapper_u32(_Atomic uint32_t* atom, uint32_t expected, uint32_t desired) {
+      |          ^~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/libsimple/src/lock.c:5:
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/microthread_stubs.hpp:26,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/impersonation_admission_test.cpp:11:
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+PASS death refuses a fresh borrow before primary cleanup executes (child=0)
+PASS scheduled release refuses fresh admission even before dead state is published (child=0)
+PASS final native disposal refuses admission while a C++ observer still exists (child=0)
+PASS self, null and noncurrent callers are refused without changing admitted context (child=0)
+PASS same-target and ancestor reuse preserve the existing reservation and restore each nested context (child=0)
+PASS nested scopes retain the previous native context through death and restore without re-admission (child=0)
+PASS allocation exception becomes ENOMEM after releasing only the owned reservation (child=0)
+PASS system exception becomes its errno after restoring the prior context (child=0)
+PASS other operation exceptions become EIO without escaping async admission (child=0)
+PASS external deferral remains owned by its caller and only external undefer resumes pending work (child=0)
+PASS death cancels a waiting reservation without clearing another host's running use (child=0)
+PASS competing reservations cancel independently and the admitted borrower alone retires running ownership (child=0)
+PASS nested contention returns EAGAIN while retaining the previous admitted native context (child=0)
+scoped pre-reservation allocation refusals: 3
+PASS each state, prepared-item and control-block allocation fails before reservation and permits retry (child=0)
+PASS reservation unwind posts its real prepared wake without allocation or replacing the permanent route (child=0)
+PASS canceled reservation retains its pending wake until the running host exits and leaves no owner cycle (child=0)
+PASS extra native retain preserves its C++ owner after primary release and never reopens admission (child=0)
+FAIL new admission notifies an already waiting running-state observer before its operation completes (child=1)
+FAIL a late owned queue item after exact native disposal cannot recreate a pending wake for delayed canceled reservations (child=73)
+PASS terminal queue refusal still allows a dead Thread's admitted active call to complete before primary release (child=0)
+IMPERSONATION_ADMISSION_RESULT checks=20 failures=2

@@ -1,0 +1,9 @@
+{
+  "command": [
+    "bash",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+    "impersonation_admission"
+  ],
+  "exit_code": 0,
+  "seconds": 9.200806683002156
+}

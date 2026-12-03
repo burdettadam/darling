@@ -1,0 +1,50 @@
+{
+  "record_type": "Recorded result of the independent collaboration review, not a new execution",
+  "reviewer": "/root/server_recovery/ordinary_lifetime_review",
+  "decision": "APPROVED within documented host component scope; no remaining blocking finding",
+  "review_date": "2026-12-03",
+  "manifest_sha256": "8a0cb5f91fe72268746721ddfc1ce52991c535769717ae6648eedf3759748c73",
+  "receipt_sha256": "015a7b9022d97a66b6363c4e1c50cf5a6f0dc8b59af1d8967ab7ce1ae4c78920",
+  "verified_counts": {
+    "frozen_files": 20,
+    "sources": 18,
+    "controls": 23,
+    "native_dependencies": 2,
+    "generated_support_files": 5,
+    "raw_logs": 35,
+    "run_records": 29,
+    "pre_review_files": 20
+  },
+  "findings_and_resolution": [
+    {
+      "finding": "Successful admission omitted the earlier running-state notification.",
+      "resolution": "Notify after releasing target lock and before invoking operation.",
+      "exact_pre_review_control": "observer child1",
+      "corrected": "pass",
+      "published 24af": "pass"
+    },
+    {
+      "finding": "A late queue item could recreate pending work after exact disposal detached its prepared slot while canceled reservations remained.",
+      "resolution": "Discard queue entry only when primary release is scheduled or native pointer absent; preserve dead active-call completion.",
+      "exact_pre_review_control": "explicit terminate handler child73",
+      "corrected": "pass",
+      "published 24af": "different terminal-admission failure child1"
+    }
+  ],
+  "final_tests": {
+    "ctest_tests": 9,
+    "ctest_failures": 0,
+    "core_single_and_multi": "20/20 each",
+    "caller": "27/27",
+    "registration": 35,
+    "ordinary_lifetime": 9,
+    "scheduler": 6,
+    "migration": 9,
+    "cleanup": 6,
+    "async": 16,
+    "exec": 146
+  },
+  "syntax": "Thread, Server, Kqchan and Call successful; refreshed Thread plus unchanged source checks verified",
+  "review_actions": "Read-only source/evidence/hash/diff review; no edits and no additional test runs",
+  "limits": "Host production-body components and source integration only; no linked native server, guest MachPort, package, native allocator or held-work qualification."
+}

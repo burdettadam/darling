@@ -1,0 +1,45 @@
+{
+  "variant": "ordinary",
+  "started_utc": "2026-12-03T12:31:17.772352+00:00",
+  "elapsed_seconds": 26.203,
+  "command": [
+    "sh",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-authority.sh"
+  ],
+  "environment_overrides": {
+    "TMPDIR": "/workspace/scratch/4f20db6481f9",
+    "FILESYSTEM_AUTHORITY_SANITIZE": "0"
+  },
+  "returncode": 0,
+  "source_stable": true,
+  "new_files_sha256": {
+    "internal-include/darlingserver/filesystem-authority.hpp": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8",
+    "internal-include/darlingserver/filesystem-records.hpp": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071",
+    "src/filesystem-authority.cpp": "bd27b04d46ab506548c0a9dc95135617e23721cea76e9680b94e79daf12041a5",
+    "src/filesystem-records.cpp": "583bb6e78b149ae26a7fcf23124e6bf43767a697486a39294b839f26ef915005",
+    "tests/filesystem-authority.md": "6abf7ee8929e94340c9c020954716bf335d0a99ac032bb15073e306f95f7cc0a",
+    "tests/host/filesystem_authority_support.hpp": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578",
+    "tests/host/filesystem_records_test.cpp": "7a7e9a144c33b05d885fdc64155617eedab1eed20ddfbfa809df707563e57b58",
+    "tests/host/filesystem_account_test.cpp": "afe698e30ccb335e4dde35861633b5f223b54a9f412cfcf7793111ffa5dad8df",
+    "tests/host/filesystem_authority_test.cpp": "b614a1a99a5112cf0653da89c7655434289c39df6a55f3540cb0442315e6f299",
+    "tests/run-filesystem-authority.sh": "3b63fda1800c693d27e251d33c93af8afa4eda2b83bb44075bbf25fb21514d5d",
+    "tests/host/filesystem_path_bound_test.cpp": "f75701f4ba9e3fb38a699c1771666aec46aba7d076b7263d2f57284d66015c45"
+  },
+  "dependency_sha256": {
+    "internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+  },
+  "counts": {
+    "records": 47,
+    "accounting_body": 2,
+    "native_authority": 124,
+    "fresh_exec_resume": 1,
+    "native_path_bounds": 30
+  },
+  "log_sha256": "7e3daf2e0a12322ae67d521ff2a690bafecc9d6bda614f93693d2d22a44067e8",
+  "native_handle_receipts": [
+    "NATIVE_HANDLE: subject=. type=1 bytes=8 live_mount=214",
+    "NATIVE_HANDLE: subject=regular type=1 bytes=8 live_mount=214",
+    "NATIVE_HANDLE: subject=symlink type=1 bytes=8 live_mount=214"
+  ]
+}

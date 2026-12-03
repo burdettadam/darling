@@ -128,14 +128,13 @@ trusted lower object that requires `0:0`. It stopped before opening for write or
 mutating that object. An absent upper object therefore does not independently
 demonstrate a copy-up failure.
 
-The next milestone 1 experiment must establish that lower object's guest
+The remaining milestone 1 guest experiment must establish that lower object's guest
 ownership through the general interface, retain the existing assertion, then
 exercise the permitted ordinary-user write and verify changed upper bytes,
 unchanged lower bytes, guest ownership and restart persistence. Preserve the
-passing ordinary persistence case. Consider fuse-overlayfs or a new metadata
-store only against a concrete requirement the existing path cannot meet.
-Persistent format, stable object keys, migration, symlink support and backend
-identity still need their own evidence. See
+passing ordinary persistence case. The later native experiment and development
+record component below now supply bounded key and metadata evidence; they do
+not supply this public guest operation or migration result. See
 [FILESYSTEM-BACKEND.md](FILESYSTEM-BACKEND.md).
 
 The separate [native backing-access experiment](NATIVE-BACKING-ACCESS-RESULTS-2026-12-02.md)
@@ -161,6 +160,19 @@ link counts therefore need explicit namespace accounting alongside the authored
 UID/GID/mode records; native metadata cannot be adopted as the complete guest
 view. The existing production backend remains unchanged and unqualified.
 
+The reviewed [development operation and record component](FILESYSTEM-AUTHORITY-RESULTS-2026-12-03.md)
+now combines explicit guest metadata, actual retained native objects, full opaque
+object keys, managed namespace edges and logical link accounting. Query, access,
+open, data operations, creation and namespace mutations use that same state.
+The component retains unlinked objects, records content revisions, poisons
+uncertain mutations, and supports explicit orderly close and re-admission after
+full namespace reconciliation. Every edge, alias and moved descendant must fit
+the shared path and depth bounds before native mutation. Its 204 controls include
+actual native operations and a fresh-exec resume; representation/accounting seams
+are labeled separately. Production activation returns `EOPNOTSUPP`. It does not
+yet join the installer, managed OverlayFS mount, public syscall adapters,
+credential sampling or executable handoff, and it provides no crash recovery.
+
 Installation generations must also be independent of the mutable installed
 tree. The selected publication design requires an explicit root declaration,
 complete namespace and ancestor coverage, declared alias groups, fresh copied
@@ -170,6 +182,13 @@ the lower image beneath an existing indexed upper. A fixed native backing policy
 is separate from the guest metadata, and its runtime access arrangement still
 requires its own native evidence. Current partial catalogs cannot satisfy this
 complete-generation input contract.
+
+The [standalone image publisher](IMAGE-GENERATION-RESULTS-2026-12-03.md) implements
+this copy/publication unit with nonwritable live object pins, a held and named
+staging-root check, atomic no-replace publication, and explicit uncertain-outcome
+retention. Its 38 controls exercise the untrusted development API. Actual trusted
+native-root publication, complete authored installation input, generation
+selection and the runtime backing-access join remain separate requirements.
 
 ## Server credential authority and existing lifecycle boundaries
 
@@ -235,6 +254,18 @@ it supplied no fork-ordering observation. Its partial outputs cannot fill the
 full gate. The managed-exec transaction witness remains missing milestone 2 work;
 host models, returned-call checks and prefix startup/shutdown results cannot
 fill it.
+
+The reviewed [scoped Thread admission unit](IMPERSONATION-ADMISSION-RESULTS-2026-12-03.md)
+keeps fresh borrowing separate from an already admitted native use. Death,
+release submission and disposal refuse fresh admission; nested scopes restore
+the previous admitted context without re-admitting it. Owned reservations and
+prepared wakes preserve unrelated public deferral and running-state observers.
+Late work after disposal is discarded while a dead Thread's active call can
+still finish. The three MachPort callers contain refusal with their existing
+wire outcomes. Host controls cover the real production bodies and explicit
+native/dispatch seams; linked-server execution, broader channel teardown,
+ordinary active-call wake allocation and selected-task birth/exec coordination
+remain separate.
 
 ## Account lookup, OpenDirectory and PAM
 

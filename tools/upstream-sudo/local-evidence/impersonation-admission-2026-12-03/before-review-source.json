@@ -1,0 +1,11 @@
+{
+  "source": "/workspace/scratch/4f20db6481f9/impersonation-admission-evidence/before-review",
+  "provenance": "Exact five production files from frozen unpublished candidate; every hash verified against before-review-manifest.json. Remaining baseline support is exact24af.",
+  "sha256": {
+    "src/thread.cpp": "d9c9b2520741e5bb09513c07163e0e7f09d8921c8604c1ffbd2f7f0d1be6d690",
+    "src/server.cpp": "d56383989e6cb70747eb106d74965e29da2c11aaa705a3dc7ecf66a1580d9a76",
+    "src/kqchan.cpp": "6551641dbb2ccc1b8c558e9791fb6c8ae58414f882510317e709466783aacbf7",
+    "internal-include/darlingserver/thread.hpp": "c2d14f1029af4fb77b7488d16a8c391e004516ee26e71c6ffac31f6e35066fc2",
+    "internal-include/darlingserver/server.hpp": "1d3c72edaaf8bc34cf7c6adfd3483d96e13d1f4b896c4cd89e2b2bbb2cb0fd84"
+  }
+}

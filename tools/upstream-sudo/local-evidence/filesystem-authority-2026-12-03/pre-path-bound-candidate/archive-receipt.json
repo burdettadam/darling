@@ -1,0 +1,25 @@
+{
+  "scope": "Exact unpublished 11-file reviewed candidate before accumulated-path-bound correction; original174-control evidence retained unchanged",
+  "manifest_sha256": "376820be07dd67850cde7254a36e3ecf00df264e9e5bdf4d095eb67f48e17ede",
+  "new_files": {
+    "internal-include/darlingserver/filesystem-authority.hpp": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8",
+    "internal-include/darlingserver/filesystem-records.hpp": "71bac8b0744bae1526f4e08f66749a47e3d1439d0f430f47c2e36fee6216094c",
+    "src/filesystem-authority.cpp": "9e1bf6cb02a7d74191a8bd93d9347d6f01f2e3ef984a9afcd2d8dbb82396edf3",
+    "src/filesystem-records.cpp": "814964fd49bc542ee4b98a68e69307ff21676820c4e82bcb49859ec5c451b820",
+    "tests/filesystem-authority.md": "22139d77ef536558c49d900a488b30d392e119925c0cf9f9d136a1964abc1fad",
+    "tests/host/filesystem_authority_support.hpp": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578",
+    "tests/host/filesystem_records_test.cpp": "7a7e9a144c33b05d885fdc64155617eedab1eed20ddfbfa809df707563e57b58",
+    "tests/host/filesystem_account_test.cpp": "afe698e30ccb335e4dde35861633b5f223b54a9f412cfcf7793111ffa5dad8df",
+    "tests/host/filesystem_authority_test.cpp": "b614a1a99a5112cf0653da89c7655434289c39df6a55f3540cb0442315e6f299",
+    "tests/run-filesystem-authority.sh": "e8f34127d8b8565abafffb08808e8d93d7888dcbf91ec1da29a22bbc7614363f",
+    "tests/filesystem-authority-results.json": "908d8b5dbaab86539103652ceaf308d72f82932af6fa942da735e4628bbb062c"
+  },
+  "evidence": {
+    "asan-ubsan-controls.log": "611ea73fbc1e6a57c724cd2b1acf1685c5c683f6bbac94152ecd473453f18d50",
+    "final-controls.log": "2a2afdf5720240e649aa42a87eb2ed0593415c4f3beed29699b5353edaddbe30",
+    "final-run.json": "cc7eba6a1978749a23a6450edd191824fd290bd1dca2e8208d98a205c5462939",
+    "frozen-files.json": "376820be07dd67850cde7254a36e3ecf00df264e9e5bdf4d095eb67f48e17ede",
+    "initial-controls.log": "b429e13bddd5a9a10fc5f583478bfaf5269a6cdbd563f38b03f75c57dfb99102",
+    "sanitized-controls.log": "fce252a98471cc6ee028161c5a71c5be8b5846bb71e8c7127ad66b2241aae0b6"
+  }
+}

@@ -1,0 +1,371 @@
+UpdateCTestConfiguration  from :/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/DartConfiguration.tcl
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 48
+    Start 48: darlingserver_thread_registration
+
+48: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_thread_registration_test
+48: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+48: Test timeout computed to be: 25
+48: PASS unavailable cleanup preparation acquires no native thread or semaphore
+48: PASS NULL native thread creation refuses registration before Process publication
+48: PASS NULL native thread creation leaves no semaphore resources
+48: PASS each partial semaphore acquisition refuses both public registries
+48: PASS partial initialization preserves its raw context until queued cleanup executes
+48: PASS cleanup releases only acquired semaphores before final native thread disposal
+48: PASS each partial semaphore acquisition refuses both public registries
+48: PASS partial initialization preserves its raw context until queued cleanup executes
+48: PASS cleanup releases only acquired semaphores before final native thread disposal
+48: PASS each partial semaphore acquisition refuses both public registries
+48: PASS partial initialization preserves its raw context until queued cleanup executes
+48: PASS cleanup releases only acquired semaphores before final native thread disposal
+48: PASS each partial semaphore acquisition refuses both public registries
+48: PASS partial initialization preserves its raw context until queued cleanup executes
+48: PASS cleanup releases only acquired semaphores before final native thread disposal
+48: PASS a late initialization exception leaves no published owner
+48: PASS a late initialization exception retires its entire native resource set
+48: PASS each registry index allocation fails before native acquisition and permits retry
+48: PASS each registry index allocation fails before native acquisition and permits retry
+48: PASS each registry index allocation fails before native acquisition and permits retry
+48: PASS Process-list allocation failure keeps the unpublished native owner on prepared cleanup
+48: PASS same native thread retries with a distinct reserved identity while failed cleanup is outstanding
+48: PASS first cleanup release keeps an extra-retained context alive and leaves its successor registered
+48: PASS final failed-context disposal cannot remove the retry's Process slot
+48: PASS retry and failed predecessor both release all of their resources
+48: PASS pending move assignment posts previous cleanup without allocating
+48: PASS pending move leaves one new owner and retires the old native context
+48: PASS native procfs identity is preserved and the callback context is owned before creation
+48: PASS all four ordinary semaphores retain their established initial counts
+48: PASS scheduled release retains its context while an independent native reference remains
+48: PASS actual final disposal releases the scheduled owner's self reference
+48: PASS stale native disposal cannot clear a replacement pointer or its owning context
+48: PASS a retired predecessor cannot erase its still-registered successor's Process membership
+48: PASS a predecessor retiring after its successor accepts an absent slot without a second death notification
+48: PASS the parent fixture ends without native resources or registry entries
+48: 35 checks, 0 failures
+1/9 Test #48: darlingserver_thread_registration ...........   Passed    0.00 sec
+test 49
+    Start 49: darlingserver_ordinary_lifetime
+
+49: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_ordinary_lifetime_test
+49: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+49: Test timeout computed to be: 45
+49: PASS prepared ordinary death preserves ordering, retires outside locks, and releases each primary reference once under allocation and logging failure
+49: PASS a NOTE_EXIT delivery exception is preserved after native death and primary cleanup are attempted
+49: PASS an active-call wake failure retains native ownership until modeled call completion posts the prepared release
+49: PASS rollback after published death leaves an active call's prepared primary release owned until modeled completion
+49: PASS Process rollback after published death cannot post a second primary release
+49: PASS Thread rollback after published death preserves the extra retain and does not release twice
+49: PASS Process death after publication and before commit permits commit after semaphore retirement and preserves an extra native retain
+49: PASS Thread death after publication and before commit permits commit after exact native disposal
+49: PASS death during Thread initialization prevents reinsertion into the retired Process map
+49: ORDINARY_LIFETIME_RESULT checks=9 failures=0
+2/9 Test #49: darlingserver_ordinary_lifetime .............   Passed    0.01 sec
+test 50
+    Start 50: darlingserver_ordinary_lifetime_scheduler
+
+50: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_ordinary_lifetime_scheduler_test
+50: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+50: Test timeout computed to be: 35
+50: PASS call completion cannot release the native pointer while the dying callback still uses it (child=0)
+50: PASS a deactivated call's running scheduler retains native state through native exit and then releases once (child=0)
+50: PASS scheduler exit posts the deferred primary release with every C++ allocation denied (child=0)
+50: PASS an impersonation already in progress at death retains native state until target exit (child=0)
+50: PASS scoped impersonation preserves public deferral while posting its now-safe deferred primary release (child=0)
+50: PASS bootstrap fallback refusal preserves ownership and a retried release is submitted only once (child=0)
+50: ORDINARY_LIFETIME_SCHEDULER_RESULT checks=6 failures=0
+3/9 Test #50: darlingserver_ordinary_lifetime_scheduler ...   Passed    0.01 sec
+test 51
+    Start 51: darlingserver_impersonation_admission
+
+51: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_impersonation_admission_test
+51: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+51: Test timeout computed to be: 95
+51: PASS death refuses a fresh borrow before primary cleanup executes (child=0)
+51: PASS scheduled release refuses fresh admission even before dead state is published (child=0)
+51: PASS final native disposal refuses admission while a C++ observer still exists (child=0)
+51: PASS self, null and noncurrent callers are refused without changing admitted context (child=0)
+51: PASS same-target and ancestor reuse preserve the existing reservation and restore each nested context (child=0)
+51: PASS nested scopes retain the previous native context through death and restore without re-admission (child=0)
+51: PASS allocation exception becomes ENOMEM after releasing only the owned reservation (child=0)
+51: PASS system exception becomes its errno after restoring the prior context (child=0)
+51: PASS other operation exceptions become EIO without escaping async admission (child=0)
+51: PASS external deferral remains owned by its caller and only external undefer resumes pending work (child=0)
+51: PASS death cancels a waiting reservation without clearing another host's running use (child=0)
+51: PASS competing reservations cancel independently and the admitted borrower alone retires running ownership (child=0)
+51: PASS nested contention returns EAGAIN while retaining the previous admitted native context (child=0)
+51: scoped pre-reservation allocation refusals: 3
+51: PASS each state, prepared-item and control-block allocation fails before reservation and permits retry (child=0)
+51: PASS reservation unwind posts its real prepared wake without allocation or replacing the permanent route (child=0)
+51: PASS canceled reservation retains its pending wake until the running host exits and leaves no owner cycle (child=0)
+51: PASS extra native retain preserves its C++ owner after primary release and never reopens admission (child=0)
+51: PASS new admission notifies an already waiting running-state observer before its operation completes (child=0)
+51: PASS a late owned queue item after exact native disposal cannot recreate a pending wake for delayed canceled reservations (child=0)
+51: PASS terminal queue refusal still allows a dead Thread's admitted active call to complete before primary release (child=0)
+51: IMPERSONATION_ADMISSION_RESULT checks=20 failures=0
+4/9 Test #51: darlingserver_impersonation_admission .......   Passed    0.02 sec
+test 52
+    Start 52: darlingserver_machport_admission
+
+52: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_machport_admission_test
+52: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+52: Test timeout computed to be: 20
+52: PASS missing target returns modify ESRCH without a native call
+52: PASS missing target returns zeroed read ESRCH and balances the memory operation
+52: PASS inline missing target remains unprocessed
+52: PASS modify rejects a registry thread from another Process
+52: PASS read rejects a registry thread from another Process
+52: PASS inline retains its existing same-Process restriction
+52: PASS death after modify lookup becomes an ESRCH reply
+52: PASS death after read lookup becomes zeroed ESRCH with balanced completion
+52: PASS death after inline lookup leaves arming unconsumed and the event unprocessed
+52: PASS modify preparation refusal becomes an error reply
+52: PASS modify callback exception becomes an error reply after scope cleanup
+52: PASS read preparation refusal completes with a zeroed error reply
+52: PASS read callback exception clears partially written event data and completes once
+52: PASS inline preparation refusal leaves an unprocessed event
+52: PASS inline callback exception does not mark arming processed or leak partial event data
+52: PASS successful modification preserves its acknowledgement and post-send event check
+52: PASS empty read preserves the existing no-event code and reopens notifications
+52: PASS successful read preserves event data and completion
+52: PASS armed read with MORE preserves acknowledgement backpressure
+52: PASS vanished read preserves final-event handling
+52: PASS empty inline receive preserves the none event and does not consume arming
+52: PASS successful inline receive preserves sequence and arming consumption
+52: PASS inline MORE preserves read backpressure
+52: PASS inline vanished event preserves final-event state
+52: PASS already-consumed inline arming preserves wanted and suppresses duplicate processing
+52: PASS refused read completes before the pending detach acknowledgement
+52: PASS helper catches callable-conversion allocation before entering Thread admission
+52: MACHPORT_ADMISSION_RESULT checks=27 failures=0
+5/9 Test #52: darlingserver_machport_admission ............   Passed    0.00 sec
+test 53
+    Start 53: darlingserver_microthread_migration
+
+53: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_microthread_migration_test
+53: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+53: Test timeout computed to be: 10000000
+53: PASS migration scenario 0
+53: PASS migration scenario 1
+53: PASS migration scenario 2
+53: PASS migration scenario 3
+53: PASS migration scenario 4
+53: PASS migration scenario 5
+53: PASS migration scenario 6
+53: PASS suspension lock survives host handoff
+53: PASS stale continuation is dropped
+6/9 Test #53: darlingserver_microthread_migration .........   Passed    0.00 sec
+test 54
+    Start 54: darlingserver_kernel_cleanup
+
+54: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_kernel_cleanup_test
+54: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+54: Test timeout computed to be: 35
+54: PASS cleanup preparation refuses before the permanent worker is ready
+54: PASS every injected startup allocation fails before dtape acquisition and releases its ordinary stack/owner state
+54: PASS successful startup creates an owned dtape context and parks with all later C++ allocations denied
+54: PASS a NULL bootstrap thread leaves no raw context or prepared stack behind
+54: PASS bootstrap failure reaches startup while its existing raw context remains owned and registration stays unavailable
+54: startup allocation refusals exercised: 14
+54: PASS prepared posts, queued owner lifetime, lock suspension, resume wake and later reuse survive complete C++ allocation denial
+54: 6 checks, 0 failures
+7/9 Test #54: darlingserver_kernel_cleanup ................   Passed    0.02 sec
+test 55
+    Start 55: darlingserver_kernel_async
+
+55: Test command: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_kernel_async_test
+55: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+55: Test timeout computed to be: 95
+55: PASS submission before cleanup readiness rejects without native context acquisition
+55: admission allocation refusals exercised: 17
+55: PASS every admission allocation refusal releases owners and locks, accepts no job, and permits retry
+55: PASS NULL native creation leaves no accepted job or resource and later submission recovers
+55: PASS native acquisition, accepted startup and idle reuse need no further C++ allocation
+55: PASS submission and dispatch move a callback whose copy constructor would throw
+55: PASS last callback-capture destruction can submit new work outside the admission lock
+55: PASS a suspended general job can depend on another general job without blocking the cleanup lane
+55: PASS concurrent native submitters execute each accepted callback exactly once
+55: PASS temporary workers retire without allocation or self-cycles and extra native retention delays exact final disposal
+55: PASS diagnostic stream-construction failures cannot prevent admission rollback or temporary retirement
+55: PASS diagnostic formatting failures cannot prevent admission rollback or temporary retirement
+55: PASS kernelSync finishes notification before the native caller can destroy its completion state
+55: PASS kernelSync signals completion, rethrows the original callback exception, and permits subsequent work
+55: PASS kernelSync refuses a microthread caller before a native blocking wait
+55: PASS an unhandled async callback exception reaches the explicit fatal boundary
+55: PASS empty async callbacks are rejected before admission
+55: KERNEL_ASYNC_RESULT checks=16 failures=0
+8/9 Test #55: darlingserver_kernel_async ..................   Passed    0.11 sec
+test 63
+    Start 63: darlingserver_exec_attempts
+
+63: Test command: /usr/bin/sh "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-exec-attempts.sh" "/usr/bin/c++"
+63: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+63: Test timeout computed to be: 30
+63: PASS: B check-in replaces once and retires the old image's cohort
+63: PASS: A's delayed failure cannot consume C's checkout
+63: PASS: C still completes its own replacement and emits its normal exec notification
+63: PASS: late managed EOF callbacks and worker check-in cannot repeat replacement
+63: PASS: simultaneous pending attempts have distinct identities
+63: PASS: cancellation removes only its own current attempt
+63: PASS: duplicate and unknown cancellation preserve the other attempt
+63: PASS: successful replacement retires every old-image attempt
+63: PASS: all retired cohort callbacks leave the new cohort untouched
+63: PASS: a fully cancelled cohort cannot trigger replacement
+63: PASS: replacement retires its cohort before unlocked old-task cleanup
+63: PASS: active replacement explicitly refuses a new checkout during unlocked cleanup
+63: PASS: a subsequent checkout survives old-image cleanup and delayed cancellation
+63: PASS: the preserved checkout can complete afterward
+63: PASS: old attempts are retired before unlocked worker-thread retirement
+63: PASS: active replacement refuses a new checkout during worker retirement
+63: PASS: later accounting survives callbacks from every replacement cleanup unlock
+63: PASS: initial main-thread registration does not replace a task
+63: PASS: worker registration cannot consume a pending managed exec
+63: PASS: fork-child registration wakes its parent without consuming either process's exec state
+63: PASS: the actual Checkin handler refuses a worker's fork announcement without consuming the transition
+63: PASS: ordinary worker registration leaves the child's main-thread transition available
+63: PASS: the actual main-thread Checkin handler completes the constructor-bound fork once
+63: PASS: repeated main-thread acknowledgement cannot wake a future fork waiter or emit another NOTE_FORK
+63: PASS: a completed transition does not turn worker fork announcements into valid replays
+63: PASS: a Process constructed through ordinary registration cannot invent a fork notification
+63: PASS: concurrent duplicate arrivals acknowledge one transition and publish only one parent notification
+63: PASS: an orphan completes its transition without notifying the recorded reaper
+63: PASS: a child whose parent is unavailable still consumes its own transition
+63: PASS: a duplicate after parent disappearance cannot manufacture a delayed parent notification
+63: PASS: pending managed exec takes precedence over a completed fork replay
+63: PASS: a registered replacement retires the old image's fork-check-in classification
+63: PASS: death takes precedence over every fork-check-in phase
+63: PASS: monitor construction failure rolls back only its new checkout
+63: PASS: monitor registration failure cannot leave a phantom managed checkout
+63: PASS: returning non-managed exec failure leaves managed accounting unchanged
+63: PASS: non-managed exec keeps the existing death path and retires pending attempts
+63: PASS: a dead Process cannot allocate a new attempt or modify its output
+63: PASS: cancellation after death is harmless
+63: PASS: attempt allocation failure preserves pending records, ID sequence and output
+63: PASS: the last representable identity is usable without wrap
+63: PASS: identity exhaustion fails explicitly without reusing a retired ID
+63: PASS: zero Process identity cannot select a pending replacement
+63: PASS: zero attempt cannot select a pending replacement
+63: PASS: another Process incarnation cannot select this pending replacement
+63: PASS: unknown attempt cannot select an unrelated pending replacement
+63: PASS: a worker check-in cannot select even the correct replacement tuple
+63: PASS: invalid architecture is rejected before task or registration mutation
+63: PASS: an unknown architecture value is rejected before task or registration mutation
+63: PASS: an unversioned main check-in cannot consume a pending exact attempt
+63: PASS: matching begin establishes the new task without committing credentials or NOTE_EXEC
+63: PASS: completion during unlocked task preparation is explicitly refused
+63: PASS: reads during active replacement preserve all copied IDs, taint and groups
+63: PASS: group publication cannot cross an active replacement even for an authorized adapter
+63: PASS: credential writers fail unchanged while replacement is active
+63: PASS: active replacement refuses a second checkout without publishing an identity
+63: PASS: duplicate begin cannot replace the prepared task again
+63: PASS: legacy main and fork check-ins cannot disturb an active replacement
+63: PASS: a late cancellation cannot erase an attempt already selected by the new image
+63: PASS: invalid completion tuples cannot commit credentials or emit NOTE_EXEC
+63: PASS: the matching completion commits exactly one ordinary exec effect and notification
+63: PASS: replayed completion cannot repeat the credential effect or notification
+63: PASS: ordinary group and credential paths resume after matching completion
+63: PASS: the actual Checkout handler replies with its Process and attempt identities
+63: PASS: the actual legacy Checkin handler propagates unmatched replacement refusal
+63: PASS: the actual ExecCheckin handler preserves Process-incarnation rejection
+63: PASS: the actual ExecCheckin handler establishes only the selected ordinary task
+63: PASS: the actual ExecComplete handler refuses a worker's completion
+63: PASS: the actual main-thread completion handler commits the selected attempt
+63: PASS: the actual completion handler propagates replay refusal
+63: PASS: completion waits on a retained task outside the native Process lock
+63: PASS: a resumed completion reselects the active tuple instead of committing a retired task
+63: PASS: death during credential-lock contention prevents any delayed completion
+63: PASS: death during unlocked old-task cleanup cannot publish a ready replacement
+63: PASS: death during unlocked worker retirement cannot create a replacement task
+63: PASS: a null native staging allocation leaves committed state and completion unchanged
+63: PASS: each unpublished staged resource is disposed exactly once outside native locks
+63: PASS: a null native staging allocation leaves committed state and completion unchanged
+63: PASS: each unpublished staged resource is disposed exactly once outside native locks
+63: PASS: a null native staging allocation leaves committed state and completion unchanged
+63: PASS: each unpublished staged resource is disposed exactly once outside native locks
+63: PASS: a null native staging allocation leaves committed state and completion unchanged
+63: PASS: each unpublished staged resource is disposed exactly once outside native locks
+63: PASS: a null native staging allocation leaves committed state and completion unchanged
+63: PASS: each unpublished staged resource is disposed exactly once outside native locks
+63: PASS: a null native staging allocation leaves committed state and completion unchanged
+63: PASS: each unpublished staged resource is disposed exactly once outside native locks
+63: PASS: a null native staging allocation leaves committed state and completion unchanged
+63: PASS: each unpublished staged resource is disposed exactly once outside native locks
+63: PASS: disposing an unpublished native thread preserves the current Thread context
+63: PASS: disposing the retired native thread preserves the replacement context
+63: PASS: disposing the exact current native thread releases its final reference outside the Thread lock
+63: PASS: cancellation acknowledges absence of its attempt before or after the pipe monitor runs
+63: PASS: acknowledged returning failure preserves the current task, all IDs, groups and event state
+63: PASS: a duplicate acknowledgement and delayed pipe callback preserve a concurrent checkout
+63: PASS: the remaining checkout can still replace and complete normally
+63: PASS: acknowledging an older issued ID never rolls back an already completed image
+63: PASS: cancellation acknowledges absence of its attempt before or after the pipe monitor runs
+63: PASS: acknowledged returning failure preserves the current task, all IDs, groups and event state
+63: PASS: a duplicate acknowledgement and delayed pipe callback preserve a concurrent checkout
+63: PASS: the remaining checkout can still replace and complete normally
+63: PASS: acknowledging an older issued ID never rolls back an already completed image
+63: PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+63: PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+63: PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+63: PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+63: PASS: cancellation cannot undo the selected attempt while native replacement preparation runs unlocked
+63: PASS: an active ready replacement refuses cancellation without committing or restoring an image
+63: PASS: returning failure from an authenticated worker can retire its Process checkout
+63: PASS: the supplied identity cannot select another Process through the cancellation handler
+63: PASS: a missing caller cannot acknowledge cancellation
+63: PASS: a dead Process cannot issue a successful cancellation acknowledgement
+63: PASS: checkout pins the actual readable source independently of its borrowed descriptor
+63: PASS: reusing the caller FD for a different object cannot select or retarget the held source
+63: PASS: an independent hard-link FD selects the same held object after rename and unlink
+63: PASS: matching completion retires the actual source FD outside Process and Thread locks
+63: PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+63: PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+63: PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+63: PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+63: PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+63: PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+63: PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+63: PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+63: PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+63: PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+63: PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+63: PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+63: PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+63: PASS: an unbound script attempt cannot acquire a source object at check-in
+63: PASS: image-owner or pending-map allocation failure closes the unpublished pin and preserves the output
+63: PASS: image-owner or pending-map allocation failure closes the unpublished pin and preserves the output
+63: PASS: cancellation retires only its own real source reference outside native locks
+63: PASS: duplicate source cancellation preserves the other pending reference
+63: PASS: selecting one source retires its old-image peers outside native locks
+63: PASS: a delayed cancellation cannot retire the active selected source
+63: PASS: Process death retires the active source outside native locks
+63: PASS: the actual Checkout handler binds its received source descriptor to the replied attempt
+63: PASS: the actual ExecCheckin handler propagates received-object mismatch
+63: PASS: the actual ExecCheckin handler establishes only its descriptor-matched ordinary replacement
+63: PASS: an image-bearing teardown or nonmanaged checkout cannot kill the calling thread
+63: PASS: an image-bearing teardown or nonmanaged checkout cannot kill the calling thread
+63: PASS: the source reference closes outside native locks before cancellation acknowledgement is sent
+63: PASS: retiring the server source keeps the independently owned caller descriptor intact
+63: PASS: a later pipe callback cannot revive or close an already retired source again
+63: PASS: all connected image controls restore their native descriptor count
+63: exec attempt controls: 146 checks, 0 failures
+9/9 Test #63: darlingserver_exec_attempts .................   Passed    4.18 sec
+
+The following tests passed:
+	darlingserver_thread_registration
+	darlingserver_ordinary_lifetime
+	darlingserver_ordinary_lifetime_scheduler
+	darlingserver_impersonation_admission
+	darlingserver_machport_admission
+	darlingserver_microthread_migration
+	darlingserver_kernel_cleanup
+	darlingserver_kernel_async
+	darlingserver_exec_attempts
+
+100% tests passed out of 9
+
+Total Test time (real) =   4.36 sec

@@ -1,0 +1,1898 @@
+/**
+ * This file is part of Darling.
+ *
+ * Copyright (C) 2021 Darling developers
+ *
+ * Darling is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Darling is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include <darlingserver/process.hpp>
+#include <darlingserver/registry.hpp>
+#include <sys/syscall.h>
+#include <unistd.h>
+#include <sys/uio.h>
+#include <darlingserver/logging.hpp>
+#include <darlingserver/code-signing.hpp>
+#include <darlingserver/system-config.hpp>
+#include <darlingserver/iosurface.hpp>
+#include <darlingserver/readable-object.hpp>
+#include <kern/cs_blobs.h>
+
+#include <fstream>
+#include <sstream>
+#include <dirent.h>
+#include <cstdio>
+#include <cstring>
+
+#include <sys/mman.h>
+#include <sys/ioctl.h>
+#include <poll.h>
+#include <fcntl.h>
+#include <linux/fs.h>
+#include <atomic>
+#include <algorithm>
+#include <string>
+#include <limits>
+#include <new>
+
+#include "procmap-query.h"
+
+static DarlingServer::Log processLog("process");
+
+DarlingServer::Process::Process(ID id, NSID nsid, Architecture architecture, FD pipe, bool forkChild, NSID):
+	_pid(id),
+	_nspid(nsid),
+	_forkCheckinState(forkChild ? ForkCheckinState::Pending : ForkCheckinState::NotForkChild),
+	_architecture(architecture)
+{
+	FD pidfd(pipe.fd() >= 0 ? pipe.extract() : syscall(SYS_pidfd_open, _pid, 0));
+	if (pidfd.fd() < 0) {
+		throw std::system_error(errno, std::generic_category(), "Failed to open pidfd for process");
+	}
+
+	_pidfd = std::make_shared<FD>(std::move(pidfd));
+};
+
+DarlingServer::Process::PendingRegistration DarlingServer::Process::prepare(ID id, NSID nsid, Architecture architecture, FD pipe, bool forkChild, NSID forkParentNSID) {
+	PendingRegistration pending;
+	pending._process = std::shared_ptr<Process>(new Process(id, nsid, architecture, std::move(pipe), forkChild, forkParentNSID));
+	pending._forkChild = forkChild;
+	pending._forkParentNSID = forkParentNSID;
+	// Allocate this owner and dispatch node before acquiring any dtape object.
+	// The callback context stays owned until final task disposal, even when
+	// releasing our reference is not itself the final task release.
+	pending._process->_primaryRelease = Thread::prepareKernelCleanup([weakProcess = std::weak_ptr<Process>(pending._process)] {
+		auto process = weakProcess.lock();
+		if (!process) std::terminate();
+		process->_releasePrimaryResources();
+	});
+	return pending;
+}
+
+void DarlingServer::Process::PendingRegistration::_rollback() noexcept {
+	std::unique_ptr<PreparedKernelWork> work;
+	bool release = false;
+	if (!_committed && _process) {
+		std::unique_lock lock(_process->_rwlock);
+		work = std::move(_process->_primaryRelease);
+		if (work && _process->_dtapeTask) {
+			_process->_dead = true;
+			_process->_selfReference = _process;
+			release = true;
+		}
+	}
+	if (release) Thread::postKernelCleanup(std::move(work));
+	_process.reset();
+}
+
+DarlingServer::Process::PendingRegistration::~PendingRegistration() {
+	_rollback();
+}
+
+DarlingServer::Process::PendingRegistration& DarlingServer::Process::PendingRegistration::operator=(PendingRegistration&& other) noexcept {
+	if (this != &other) {
+		_rollback();
+		_process = std::move(other._process);
+		_forkChild = other._forkChild;
+		_forkParentNSID = other._forkParentNSID;
+		_initializationAttempted = other._initializationAttempted;
+		_initializationComplete = other._initializationComplete;
+		_committed = other._committed;
+	}
+	return *this;
+}
+
+void DarlingServer::Process::PendingRegistration::initialize(EternalID reservedID) {
+	if (!_process || !_process->_primaryRelease || _initializationAttempted) {
+		throw std::logic_error("Invalid pending Process initialization");
+	}
+	_initializationAttempted = true;
+	_process->_setEternalID(reservedID);
+	_process->_initialize(_forkChild, _forkParentNSID);
+	_initializationComplete = true;
+}
+
+void DarlingServer::Process::PendingRegistration::commit() noexcept {
+	if (!_process) return;
+	if (!_initializationComplete) std::terminate();
+	_committed = true;
+}
+
+void DarlingServer::Process::_initialize(bool forkChild, NSID forkParentNSID) {
+
+	// we could use stat instead of status, but it's more complicated with comm potentially getting in the way of parsing (it can include whitespace and parentheses)
+	std::ifstream statusFile("/proc/" + std::to_string(_pid) + "/status");
+	std::string line;
+
+	std::shared_ptr<Process> parentProcess = nullptr;
+
+	while (std::getline(statusFile, line)) {
+		if (line.substr(0, sizeof("PPid") - 1) == "PPid") {
+			auto pos = line.find_last_of('\t');
+			std::string id;
+
+			if (pos != line.npos) {
+				id = line.substr(pos + 1);
+			}
+
+			if (id.empty()) {
+				throw std::runtime_error("Failed to parse parent process ID");
+			}
+
+			if (auto maybeParentProcess = processRegistry().lookupEntryByID(std::stoi(id))) {
+				parentProcess = *maybeParentProcess;
+				_parentProcess = parentProcess;
+			}
+
+			break;
+		}
+	}
+
+	if (forkChild && forkParentNSID > 0) {
+		// the process that called fork() may have died before this check-in, in which case the kernel
+		// already reports the container's reaper as the parent
+		if (auto maybeForker = processRegistry().lookupEntryByNSID(forkParentNSID)) {
+			parentProcess = *maybeForker;
+			_parentProcess = parentProcess;
+		} else {
+			_forkParentGone = true;
+		}
+	}
+
+	// Construction runs on the native server loop. The final task reference can
+	// require IPC teardown, so release it in a kernel microthread and keep its
+	// Process context alive until that release has completed.
+	// The selected task can change during an exec. Prepare storage for the
+	// exact retained task before taking that reference, and keep its owner in
+	// the job independently of the child.
+	auto retainedParentTask = std::make_shared<dtape_task_t*>(nullptr);
+	auto parentCleanup = parentProcess ? Thread::prepareKernelCleanup([parentProcess, retainedParentTask] {
+		dtape_task_release(*retainedParentTask);
+	}) : nullptr;
+	auto releaseParentTask = [work = std::move(parentCleanup)](dtape_task_t*) mutable noexcept {
+		Thread::postKernelCleanup(std::move(work));
+	};
+	std::unique_ptr<dtape_task_t, decltype(releaseParentTask)> parentTask(nullptr, std::move(releaseParentTask));
+
+	if (parentProcess) {
+		std::shared_lock parentLock(parentProcess->_rwlock);
+		// notifyDead marks the process before scheduling its task's final release.
+		// A selected parent that has already died cannot supply a safe snapshot.
+		if (parentProcess->_dead || !parentProcess->_dtapeTask) {
+			throw std::system_error(ESRCH, std::generic_category(), "Parent exited before process registration");
+		}
+		// Exec replaces _dtapeTask under this lock. Retain one task for both
+		// inheritance calls below, without holding the Process lock while they
+		// acquire task locks. The guard also releases it if construction throws.
+		dtape_task_retain(parentProcess->_dtapeTask);
+		*retainedParentTask = parentProcess->_dtapeTask;
+		parentTask.reset(parentProcess->_dtapeTask);
+
+		// inherit vchroot from parent process
+		_vchrootDescriptor = parentProcess->_vchrootDescriptor;
+		_cachedVchrootPath = parentProcess->_cachedVchrootPath;
+
+		// inherit groups from parent process
+		_groups = parentProcess->_groups;
+
+		// a forked process runs the same code as its parent, in the same sandbox,
+		// but has not denied attachment itself
+		_csState = parentProcess->_csState;
+		_csState.darling_flags = CodeSigning::darlingFlagsInheritedByFork(_csState.darling_flags);
+		_csImage = parentProcess->_csImage;
+
+		// fork does not change a task's architecture, only exec does. The task of a program run
+		// under an emulator was registered by the host-native loader, so its fork child reports a
+		// different architecture than its parent's task has.
+		if (forkChild) {
+			_architecture = parentProcess->_architecture;
+			// Keep the image description from this same parent-state selection.
+			// Looking it up again at check-in could instead describe a later exec.
+			_executablePath = parentProcess->_executablePath;
+			_executableUuid = parentProcess->_executableUuid;
+		}
+	} else {
+		_resetCodeSigningState();
+
+		// the first process has no parent to inherit from, so it may register once
+		_csMayRegister = (_nspid == 1);
+	}
+
+	// PendingRegistration already owns this callback context and its cleanup
+	// dispatch. A failed constructor can no longer leave a dangling raw this.
+	_dtapeTask = dtape_task_create(parentTask.get(), _nspid, this, static_cast<dserver_rpc_architecture_t>(_architecture));
+	if (!_dtapeTask) {
+		throw std::system_error(ENOMEM, std::generic_category(), "Failed to create process task");
+	}
+	if (parentTask && forkChild) {
+		// a fork child's dyld does not run again to report its image information (an exec reports it anew)
+		dtape_task_inherit_dyld_info(_dtapeTask, parentTask.get());
+	}
+	parentTask.reset();
+	_dtapeForkWaitSemaphore = dtape_semaphore_create(_dtapeTask, 0);
+	if (!_dtapeForkWaitSemaphore) {
+		throw std::system_error(ENOMEM, std::generic_category(), "Failed to create process fork semaphore");
+	}
+
+	processLog.info() << "New process created with ID " << _pid << " and NSID " << _nspid;
+};
+
+DarlingServer::Process::Process(KernelProcessConstructorTag tag):
+	_pid(-1),
+	_nspid(0)
+{
+#if __x86_64__
+	_architecture = Architecture::x86_64;
+#elif __i386__
+	_architecture = Architecture::i386;
+#elif __aarch64__
+	_architecture = Architecture::ARM64;
+#elif __arm__
+	_architecture = Architecture::ARM32;
+#else
+	#error Unknown architecture
+#endif
+	_resetCodeSigningState();
+	_dtapeTask = dtape_task_attach_kernel_context(this);
+};
+
+DarlingServer::Process::~Process() {
+	try {
+		processLog.info() << *this << ": process being destroyed" << processLog.endLog;
+	} catch (...) {
+		// Optional diagnostics cannot prevent ownership retirement.
+	}
+	_closeMapsDescriptor();
+	_closeSmapsDescriptor();
+};
+
+DarlingServer::Process::ID DarlingServer::Process::id() const {
+	return _pid;
+};
+
+DarlingServer::Process::NSID DarlingServer::Process::nsid() const {
+	return _nspid;
+};
+
+DarlingServer::EternalID DarlingServer::Process::eternalID() const {
+	return _eid;
+};
+
+void DarlingServer::Process::_setEternalID(EternalID eid) {
+	_eid = eid;
+};
+
+std::vector<std::shared_ptr<DarlingServer::Thread>> DarlingServer::Process::threads() const {
+	std::vector<std::shared_ptr<DarlingServer::Thread>> result;
+	std::shared_lock lock(_rwlock);
+
+	for (auto& [nsid, maybeThread]: _threads) {
+		if (auto thread = maybeThread.lock()) {
+			result.push_back(thread);
+		}
+	}
+
+	return result;
+};
+
+std::string DarlingServer::Process::vchrootPath() const {
+	std::shared_lock lock(_rwlock);
+	return _cachedVchrootPath;
+};
+
+void DarlingServer::Process::setVchrootDirectory(std::shared_ptr<FD> directoryDescriptor) {
+	// Prepare the complete candidate before replacing either published field.
+	// Keep the temporary buffer owned if readlink or string allocation fails.
+	std::unique_ptr<char[]> tmp(new char[4096]);
+
+	auto fdPath = "/proc/self/fd/" + std::to_string(directoryDescriptor->fd());
+	auto len = readlink(fdPath.c_str(), tmp.get(), 4095);
+
+	if (len < 0) {
+		throw std::system_error(errno, std::generic_category(), "readlink");
+	}
+
+	std::string path(tmp.get(), len);
+	{
+		std::unique_lock lock(_rwlock);
+		_vchrootDescriptor.swap(directoryDescriptor);
+		_cachedVchrootPath.swap(path);
+	}
+	// The former descriptor and path are released after unlocking. Readers
+	// which retained the old descriptor continue to own that reference.
+};
+
+std::shared_ptr<DarlingServer::Process> DarlingServer::Process::currentProcess() {
+	auto thread = Thread::currentThread();
+	if (!thread) {
+		return nullptr;
+	}
+
+	return thread->process();
+};
+
+std::shared_ptr<DarlingServer::Process> DarlingServer::Process::parentProcess() const {
+	return _parentProcess.lock();
+};
+
+std::shared_ptr<DarlingServer::Process> DarlingServer::Process::kernelProcess() {
+	static std::shared_ptr<Process> process = [&]() {
+		auto proc = std::make_shared<Process>(KernelProcessConstructorTag());
+		processRegistry().registerEntry(proc, true);
+		return proc;
+	}();
+	return process;
+};
+
+bool DarlingServer::Process::startSuspended() const {
+	std::shared_lock lock(_rwlock);
+	return _startSuspended;
+};
+
+void DarlingServer::Process::setStartSuspended(bool startSuspended) {
+	std::unique_lock lock(_rwlock);
+	_startSuspended = startSuspended;
+};
+
+bool DarlingServer::Process::stoppedAtStart() const {
+	std::shared_lock lock(_rwlock);
+	return _stoppedAtStart;
+};
+
+void DarlingServer::Process::setStoppedAtStart(bool stoppedAtStart) {
+	std::unique_lock lock(_rwlock);
+	_stoppedAtStart = stoppedAtStart;
+};
+
+bool DarlingServer::Process::_readOrWriteMemory(bool isWrite, uintptr_t remoteAddress, void* localBuffer, size_t length, int* errorCode) const {
+	struct iovec local;
+	struct iovec remote;
+	const auto func = isWrite ? process_vm_writev : process_vm_readv;
+	static DarlingServer::Log processMemoryAccessLog("procmem");
+
+	if (isDead()) {
+		processMemoryAccessLog.error()
+			<< "Failed to "
+			<< (isWrite ? "write " : "read ")
+			<< length
+			<< " byte(s) at 0x"
+			<< std::hex << remoteAddress << std::dec
+			<< " in process "
+			<< id()
+			<< " ("
+			<< nsid()
+			<< "): process dead"
+			<< processMemoryAccessLog.endLog;
+		if (errorCode) {
+			*errorCode = ESRCH;
+		}
+		return false;
+	}
+
+	local.iov_base = localBuffer;
+	local.iov_len = length;
+
+	remote.iov_base = (void*)remoteAddress;
+	remote.iov_len = length;
+
+	ssize_t transferred = func(id(), &local, 1, &remote, 1, 0);
+	if (transferred < 0 || static_cast<size_t>(transferred) != length) {
+		// Linux may stop at an inaccessible page after copying a prefix. These
+		// boolean helpers promise a complete transfer, not a byte count.
+		int code = transferred < 0 ? errno : EFAULT;
+		processMemoryAccessLog.error()
+			<< "Failed to "
+			<< (isWrite ? "write " : "read ")
+			<< length
+			<< " byte(s) at 0x"
+			<< std::hex << remoteAddress << std::dec
+			<< " in process "
+			<< id()
+			<< " ("
+			<< nsid()
+			<< "): "
+			<< code
+			<< " ("
+			<< strerror(code)
+			<< ")"
+			<< processMemoryAccessLog.endLog;
+		if (errorCode) {
+			*errorCode = code;
+		}
+		return false;
+	} else {
+		processMemoryAccessLog.debug()
+			<< "Successfully "
+			<< (isWrite ? "wrote " : "read ")
+			<< length
+			<< " byte(s) at 0x"
+			<< std::hex << remoteAddress << std::dec
+			<< " in process "
+			<< id()
+			<< " ("
+			<< nsid()
+			<< ")"
+			<< processMemoryAccessLog.endLog;
+		if (errorCode) {
+			*errorCode = 0;
+		}
+		return true;
+	}
+};
+
+bool DarlingServer::Process::readMemory(uintptr_t remoteAddress, void* localBuffer, size_t length, int* errorCode) const {
+	return _readOrWriteMemory(false, remoteAddress, localBuffer, length, errorCode);
+};
+
+bool DarlingServer::Process::writeMemory(uintptr_t remoteAddress, const void* localBuffer, size_t length, int* errorCode) const {
+	// the const_cast is safe; when writing to a process' memory, localBuffer is not modified
+	return _readOrWriteMemory(true, remoteAddress, const_cast<void*>(localBuffer), length, errorCode);
+};
+
+int DarlingServer::Process::notifyCheckin(Architecture architecture, bool isFork, bool fromMainThread) {
+	{
+		std::unique_lock lock(_rwlock);
+		if (_dead) return -ESRCH;
+		// Initial/fork/thread registration cannot select a pending managed
+		// exec. A matched replacement must carry its exact attempt identity.
+		if ((isFork || fromMainThread) &&
+			(!_pendingExecAttempts.empty() || _activeExecAttempt != 0)) return -EPROTO;
+		if (isFork) {
+			if (!fromMainThread || _forkCheckinState == ForkCheckinState::NotForkChild) return -EPROTO;
+			if (_forkCheckinState == ForkCheckinState::Complete) return 0;
+			// Consume the constructor-bound transition before releasing the lock.
+			// Duplicate or concurrent requests must not wake a later fork waiter.
+			_forkCheckinState = ForkCheckinState::Complete;
+		}
+	}
+	if (isFork) {
+		// only a fork child's check-in: its parent waits in fork() for exactly this one. a check-in
+		// from an exec'd image whose exec has not been reported yet must not wake the parent, or the
+		// parent's next fork() returns before that child has checked in and inherited its ports.
+		// notify the parent process (if we have one) that we've arrived
+		if (auto parent = _parentProcess.lock()) {
+			// when the forking process was gone, the process above is only the reaper that inherited this child;
+			// it did not fork it and does not wait for it, so it must not be woken for it (its next fork() would
+			// return before that child has checked in and inherited its ports)
+			if (!_forkParentGone) {
+				{
+					// the parent may have died (or be dying) before we checked in;
+					// its fork-wait semaphore is gone then and there's no one left to wake up
+					std::shared_lock parentLock(parent->_rwlock);
+					if (parent->_dtapeForkWaitSemaphore) {
+						dtape_semaphore_up(parent->_dtapeForkWaitSemaphore);
+					}
+				}
+				parent->_notifyListeningKqchannels(NOTE_FORK, nsid());
+			}
+		}
+	}
+	return 0;
+};
+
+int DarlingServer::Process::beginExecReplacement(Architecture architecture, bool fromMainThread,
+	uint64_t processIdentity, ExecAttemptID attempt, int imageFD) {
+	using TaskOwner = std::unique_ptr<dtape_task_t, decltype(&dtape_task_release)>;
+	using ThreadOwner = std::unique_ptr<dtape_thread_t, decltype(&dtape_thread_release)>;
+	using SemaphoreOwner = std::unique_ptr<dtape_semaphore_t, decltype(&dtape_semaphore_destroy)>;
+
+	// These owners outlive both native locks. Construction and final release
+	// may wait in duct-tape, so neither runs while a Process/Thread lock is held.
+	std::shared_ptr<Thread> mainThread;
+	std::shared_ptr<Filesystem::ReadableObject> sourceImage;
+	Filesystem::ReadableObject presentedImage;
+	decltype(_pendingExecAttempts) retiredAttempts;
+	TaskOwner retainedTask(nullptr, dtape_task_release);
+	TaskOwner replacementTask(nullptr, dtape_task_release);
+	ThreadOwner replacementThread(nullptr, dtape_thread_release);
+	SemaphoreOwner forkWait(nullptr, dtape_semaphore_destroy);
+	SemaphoreOwner perform(nullptr, dtape_semaphore_destroy);
+	SemaphoreOwner reply(nullptr, dtape_semaphore_destroy);
+	SemaphoreOwner interruptEnter(nullptr, dtape_semaphore_destroy);
+	SemaphoreOwner interruptExit(nullptr, dtape_semaphore_destroy);
+	std::unique_lock lock(_rwlock);
+	if (_dead || !_dtapeTask) return -ESRCH;
+	if (!processIdentity || !attempt || imageFD < -1) return -EINVAL;
+	switch (architecture) {
+		case Architecture::i386:
+		case Architecture::x86_64:
+		case Architecture::ARM32:
+		case Architecture::ARM64: break;
+		default: return -EINVAL;
+	}
+	if (processIdentity != eternalID()) return -ESRCH;
+	if (!fromMainThread) return -EPERM;
+	if (_activeExecAttempt != 0) return -EBUSY;
+	auto pending = _pendingExecAttempts.find(attempt);
+	if (pending == _pendingExecAttempts.end()) return -ESTALE;
+	sourceImage = pending->second;
+	auto mainEntry = _threads.find(_nspid);
+	if (mainEntry == _threads.end() || !(mainThread = mainEntry->second.lock())) return -ESRCH;
+	lock.unlock();
+	if (sourceImage) {
+		if (imageFD < 0) return -EINVAL;
+		int code = Filesystem::ReadableObject::pin(imageFD, presentedImage);
+		if (code < 0) return code;
+		bool matches = false;
+		code = sourceImage->matches(presentedImage.descriptor(), matches);
+		if (code < 0) return code;
+		if (!matches) return -ESTALE;
+	} else if (imageFD >= 0) {
+		return -EINVAL;
+	}
+
+	// Acquire the two locks together; other thread operations can consult
+	// Process state while holding their Thread lock.
+	std::unique_lock threadLock(mainThread->_rwlock, std::defer_lock);
+	std::lock(lock, threadLock);
+	if (_dead || !_dtapeTask || mainThread->_dead || !mainThread->_dtapeThread) return -ESRCH;
+	if (_activeExecAttempt != 0) return -EBUSY;
+	if (_pendingExecAttempts.find(attempt) == _pendingExecAttempts.end()) return -ESTALE;
+	mainEntry = _threads.find(_nspid);
+	if (mainEntry == _threads.end() || mainEntry->second.lock() != mainThread) return -ESRCH;
+
+	// Every pending checkout belongs to the replaced image. Select exactly
+	// this attempt before any suspending work, retiring the entire old cohort.
+	_activeExecAttempt = attempt;
+	_activeExecImage = std::move(sourceImage);
+	_execReplacementReady = false;
+	_pendingExecAttempts.swap(retiredAttempts);
+	dtape_task_retain(_dtapeTask);
+	retainedTask.reset(_dtapeTask);
+	auto expectedThread = mainThread->_dtapeThread;
+	threadLock.unlock();
+	lock.unlock();
+	retiredAttempts.clear();
+
+	// The native image has already changed. On preparation failure the loader
+	// must exit; the prior committed credentials remain observable, but the
+	// old native image cannot be resumed. Never publish a partial replacement.
+	replacementTask.reset(dtape_task_create(retainedTask.get(), _nspid, this,
+		static_cast<dserver_rpc_architecture_t>(architecture)));
+	if (!replacementTask) return -ENOMEM;
+	replacementThread.reset(dtape_thread_create(replacementTask.get(), mainThread->_nstid, mainThread.get()));
+	if (!replacementThread) return -ENOMEM;
+	forkWait.reset(dtape_semaphore_create(replacementTask.get(), 0));
+	if (!forkWait) return -ENOMEM;
+	perform.reset(dtape_semaphore_create(replacementTask.get(), 1));
+	if (!perform) return -ENOMEM;
+	reply.reset(dtape_semaphore_create(replacementTask.get(), 0));
+	if (!reply) return -ENOMEM;
+	interruptEnter.reset(dtape_semaphore_create(replacementTask.get(), 0));
+	if (!interruptEnter) return -ENOMEM;
+	interruptExit.reset(dtape_semaphore_create(replacementTask.get(), 0));
+	if (!interruptExit) return -ENOMEM;
+
+	lock.lock();
+	for (;;) {
+		if (_dead || _activeExecAttempt != attempt || _dtapeTask != retainedTask.get()) return -ESRCH;
+		std::shared_ptr<Thread> worker;
+		for (auto it = _threads.begin(); it != _threads.end(); ++it) {
+			if (it->first == static_cast<uint64_t>(_nspid) || !(worker = it->second.lock())) continue;
+			// A pinned live entry can be detached before dropping the lock.
+			// Expired weak entries are left for their in-progress destructor.
+			worker->_process = nullptr;
+			_threads.erase(it);
+			break;
+		}
+		if (!worker) break;
+		lock.unlock();
+		worker->notifyDead();
+		worker.reset();
+		lock.lock();
+	}
+	lock.unlock();
+	std::lock(lock, threadLock);
+	if (_dead || _activeExecAttempt != attempt || _dtapeTask != retainedTask.get() ||
+		mainThread->_dead || mainThread->_dtapeThread != expectedThread) return -ESRCH;
+	mainEntry = _threads.find(_nspid);
+	if (mainEntry == _threads.end() || mainEntry->second.lock() != mainThread) return -ESRCH;
+
+	processLog.info() << *this << ": replacing process with a new task (with architecture \"" << architectureToString(architecture) << "\")" << processLog.endLog;
+
+	// All required objects exist. Swap their owning references as one locked
+	// publication; the local owners now hold only the retired objects.
+	auto retiredTask = _dtapeTask;
+	_dtapeTask = replacementTask.release();
+	replacementTask.reset(retiredTask);
+	auto retiredThread = mainThread->_dtapeThread;
+	mainThread->_dtapeThread = replacementThread.release();
+	replacementThread.reset(retiredThread);
+	auto publishSemaphore = [](dtape_semaphore_t*& destination, SemaphoreOwner& prepared) {
+		auto retired = destination;
+		destination = prepared.release();
+		prepared.reset(retired);
+	};
+	publishSemaphore(_dtapeForkWaitSemaphore, forkWait);
+	publishSemaphore(mainThread->_s2cPerformSempahore, perform);
+	publishSemaphore(mainThread->_s2cReplySempahore, reply);
+	publishSemaphore(mainThread->_s2cInterruptEnterSemaphore, interruptEnter);
+	publishSemaphore(mainThread->_s2cInterruptExitSemaphore, interruptExit);
+
+	_architecture = architecture;
+	_forkCheckinState = ForkCheckinState::NotForkChild;
+	_closeMapsDescriptor();
+	_closeSmapsDescriptor();
+	mainThread->_cancelMarkedAddress = 0;
+	_executableUuid = {};
+
+	// Calls in flight and abandoned mappings belonged to the prior image.
+	mainThread->_s2cReply = std::nullopt;
+	mainThread->_s2cCallInFlight = false;
+	mainThread->_s2cStaleReplyPending = false;
+	mainThread->_s2cStaleReplyUsedInterrupt = false;
+	mainThread->_s2cInterruptAbandoned = 0;
+	mainThread->_s2cInterruptEntered = false;
+	mainThread->_s2cStaleMappingLength = 0;
+	mainThread->_s2cStaleMappingReusable = false;
+	mainThread->_s2cStaleMappings.clear();
+	mainThread->_s2cReusableStaleMappings.clear();
+
+	// The loader has not verified the new image. Retain the existing policy
+	// restrictions and allow its code-signing registration to run next.
+	auto kept = CodeSigning::darlingFlagsKeptAcrossExec(_csState.darling_flags);
+	_resetCodeSigningState();
+	_csState.darling_flags |= kept;
+	_csMayRegister = true;
+	threadLock.unlock();
+	lock.unlock();
+
+	interruptExit.reset();
+	interruptEnter.reset();
+	reply.reset();
+	perform.reset();
+	forkWait.reset();
+	replacementThread.reset();
+	replacementTask.reset();
+	retainedTask.reset();
+
+	lock.lock();
+	if (_dead || _activeExecAttempt != attempt) return -ESRCH;
+	_execReplacementReady = true;
+	lock.unlock();
+	IOSurfaceRegistry::sharedInstance().forgetProcess(id());
+	return 0;
+};
+
+int DarlingServer::Process::completeExecReplacement(uint64_t processIdentity, ExecAttemptID attempt) {
+	for (;;) {
+		std::unique_ptr<dtape_task_t, decltype(&dtape_task_release)> task(nullptr, dtape_task_release);
+		std::shared_ptr<Filesystem::ReadableObject> retiredImage;
+		bool completed = false;
+		{
+			std::unique_lock lock(_rwlock);
+			if (_dead || !_dtapeTask) return -ESRCH;
+			if (!processIdentity || !attempt) return -EINVAL;
+			if (processIdentity != eternalID()) return -ESRCH;
+			if (_activeExecAttempt != attempt) return -ESTALE;
+			if (!_execReplacementReady) return -EBUSY;
+			dtape_task_retain(_dtapeTask);
+			task.reset(_dtapeTask);
+			if (dtape_task_try_lock_credentials(task.get())) {
+				// Only the existing documented ordinary exec saved-ID effect.
+				// Trusted executable ownership and set-ID activation are separate.
+				dtape_task_credentials_on_exec_locked(task.get());
+				_activeExecAttempt = 0;
+				retiredImage = std::move(_activeExecImage);
+				_execReplacementReady = false;
+				dtape_task_unlock_credentials(task.get());
+				completed = true;
+			}
+		}
+		if (!completed) {
+			dtape_task_wait_for_credentials(task.get());
+			continue;
+		}
+		_notifyListeningKqchannels(NOTE_EXEC, 0);
+		return 0;
+	}
+};
+
+int DarlingServer::Process::noteExecCheckout(ExecAttemptID& attempt, int imageFD) {
+	if (imageFD < -1) return -EINVAL;
+	std::shared_ptr<Filesystem::ReadableObject> image;
+	if (imageFD >= 0) {
+		Filesystem::ReadableObject prepared;
+		int code = Filesystem::ReadableObject::pin(imageFD, prepared);
+		if (code < 0) return code;
+		try {
+			image = std::make_shared<Filesystem::ReadableObject>(std::move(prepared));
+		} catch (const std::bad_alloc&) {
+			return -ENOMEM;
+		}
+	}
+	std::unique_lock lock(_rwlock);
+
+	if (_dead) return -ESRCH;
+	if (_activeExecAttempt != 0) return -EBUSY;
+	// Saturate instead of wrapping and reusing a live or retired callback ID.
+	if (_lastExecAttempt == std::numeric_limits<ExecAttemptID>::max()) return -EOVERFLOW;
+	const auto next = _lastExecAttempt + 1;
+	try {
+		_pendingExecAttempts.emplace(next, image);
+	} catch (const std::bad_alloc&) {
+		return -ENOMEM;
+	}
+
+	_lastExecAttempt = next;
+	attempt = next;
+	return 0;
+};
+
+void DarlingServer::Process::noteExecFailed(ExecAttemptID attempt) {
+	decltype(_pendingExecAttempts)::node_type retired;
+	{
+		std::unique_lock lock(_rwlock);
+		retired = _pendingExecAttempts.extract(attempt);
+	}
+};
+
+int DarlingServer::Process::cancelExecCheckout(uint64_t processIdentity, ExecAttemptID attempt) {
+	decltype(_pendingExecAttempts)::node_type retired;
+	{
+		std::unique_lock lock(_rwlock);
+		if (_dead || !_dtapeTask) return -ESRCH;
+		if (!processIdentity || !attempt) return -EINVAL;
+		if (processIdentity != eternalID()) return -ESRCH;
+		if (attempt > _lastExecAttempt) return -ESTALE;
+		if (_activeExecAttempt == attempt) return -EBUSY;
+		// The listener may already have retired this attempt. Success means
+		// only that this issued ID is absent from the pending set; it makes
+		// no claim that native exec returned or that an older image can resume.
+		retired = _pendingExecAttempts.extract(attempt);
+	}
+	// Object destruction can close descriptors. Keep it outside the native
+	// Process lock and finish it before the caller sends its acknowledgement.
+	return 0;
+};
+
+void DarlingServer::Process::registerKqchan(std::shared_ptr<Kqchan> kqchan) {
+	std::unique_lock lock(_rwlock);
+
+	_kqchannels[kqchan->_idForProcess()] = kqchan;
+};
+
+void DarlingServer::Process::unregisterKqchan(std::shared_ptr<Kqchan> kqchan) {
+	std::unique_lock lock(_rwlock);
+
+	_kqchannels.erase(kqchan->_idForProcess());
+};
+
+bool DarlingServer::Process::waitForChildAfterFork() {
+	// this function is always called within a microthread
+	return dtape_semaphore_down_simple(_dtapeForkWaitSemaphore);
+};
+
+void DarlingServer::Process::registerListeningKqchan(std::shared_ptr<Kqchan::Process> kqchan) {
+	std::unique_lock lock(_rwlock);
+	uintptr_t id = static_cast<std::shared_ptr<Kqchan>>(kqchan)->_idForProcess();
+	_listeningKqchannels[id] = kqchan;
+};
+
+void DarlingServer::Process::unregisterListeningKqchan(uintptr_t kqchanID) {
+	std::unique_lock lock(_rwlock);
+	_listeningKqchannels.erase(kqchanID);
+};
+
+void DarlingServer::Process::_notifyListeningKqchannels(uint32_t event, int64_t data) {
+	decltype(_listeningKqchannels) listeningKqchannels;
+
+	// we do NOT want to be holding our rwlock when we notify the kqchannels; that can lead to deadlocks
+	{
+		std::shared_lock lock(_rwlock);
+		listeningKqchannels = _listeningKqchannels;
+	}
+
+	for (auto& [id, maybeKqchan]: listeningKqchannels) {
+		auto kqchan = maybeKqchan.lock();
+
+		if (!kqchan) {
+			continue;
+		}
+
+		kqchan->_notify(event, data);
+	}
+};
+
+bool DarlingServer::Process::is64Bit() const {
+	return _architecture == Architecture::x86_64 || _architecture == Architecture::ARM64;
+};
+
+DarlingServer::Process::Architecture DarlingServer::Process::architecture() const {
+	return _architecture;
+};
+
+void DarlingServer::Process::logToStream(Log::Stream& stream) const {
+	stream << "[P:" << _pid << "(" << _nspid << ")]";
+};
+
+// the fields of /proc/<pid>/stat and /proc/<pid>/task/<tid>/stat that we use
+struct ProcStat {
+	unsigned long long minorFaults;
+	unsigned long long majorFaults;
+	// in clock ticks
+	unsigned long long userTime;
+	unsigned long long systemTime;
+};
+
+static bool readProcStat(const std::string& path, ProcStat& stat) {
+	std::ifstream file(path);
+	std::string line;
+	if (!std::getline(file, line)) {
+		return false;
+	}
+
+	// the command name is parenthesized and may itself contain spaces and parentheses, so parse after the last ')';
+	// the fields after it start with the state (field 3)
+	auto endOfComm = line.rfind(')');
+	if (endOfComm == std::string::npos) {
+		return false;
+	}
+
+	std::istringstream fields(line.substr(endOfComm + 1));
+	std::string field;
+	stat = {};
+	for (int index = 3; index <= 15; ++index) {
+		if (!(fields >> field)) {
+			return false;
+		}
+		unsigned long long value = std::strtoull(field.c_str(), nullptr, 10);
+		if (index == 10) {
+			stat.minorFaults = value;
+		} else if (index == 12) {
+			stat.majorFaults = value;
+		} else if (index == 14) {
+			stat.userTime = value;
+		} else if (index == 15) {
+			stat.systemTime = value;
+		}
+	}
+	return true;
+};
+
+// calls `callback` with the ID of each thread of the host process; false if the threads can't be listed
+template<class F>
+static bool forEachHostThread(pid_t pid, F callback) {
+	DIR* dir = opendir(("/proc/" + std::to_string(pid) + "/task").c_str());
+	if (!dir) {
+		return false;
+	}
+	while (auto entry = readdir(dir)) {
+		char* end = nullptr;
+		unsigned long tid = std::strtoul(entry->d_name, &end, 10);
+		if (end != entry->d_name && *end == '\0') {
+			callback(static_cast<pid_t>(tid));
+		}
+	}
+	closedir(dir);
+	return true;
+};
+
+// the host process whose /proc entries describe this task: the server itself for the kernel task
+pid_t DarlingServer::Process::statisticsPID() const {
+	return (_pid < 0) ? getpid() : _pid;
+};
+
+bool DarlingServer::Process::cpuTimes(CPUTimes& times) const {
+	if (isDead()) {
+		return false;
+	}
+
+	long ticksPerSecond = sysconf(_SC_CLK_TCK);
+	if (ticksPerSecond <= 0) {
+		ticksPerSecond = 100;
+	}
+	uint64_t nsPerTick = 1000000000ULL / ticksPerSecond;
+
+	// the threads first, so that time they use in between does not count as that of exited threads
+	// (the threads of the kernel task are not threads of Linux: all time of the server is that of the task)
+	unsigned long long liveUser = 0;
+	unsigned long long liveSystem = 0;
+	if (_pid >= 0 && !forEachHostThread(statisticsPID(), [&](pid_t tid) {
+		ProcStat stat;
+		if (readProcStat("/proc/" + std::to_string(statisticsPID()) + "/task/" + std::to_string(tid) + "/stat", stat)) {
+			liveUser += stat.userTime;
+			liveSystem += stat.systemTime;
+		}
+	})) {
+		return false;
+	}
+
+	// the process-wide counters also include the time of the threads that have exited
+	ProcStat total;
+	if (!readProcStat("/proc/" + std::to_string(statisticsPID()) + "/stat", total)) {
+		return false;
+	}
+
+	times.liveUserNs = liveUser * nsPerTick;
+	times.liveSystemNs = liveSystem * nsPerTick;
+	times.terminatedUserNs = (total.userTime > liveUser) ? (total.userTime - liveUser) * nsPerTick : 0;
+	times.terminatedSystemNs = (total.systemTime > liveSystem) ? (total.systemTime - liveSystem) * nsPerTick : 0;
+	return true;
+};
+
+bool DarlingServer::Process::eventCounts(EventCounts& counts) const {
+	if (isDead()) {
+		return false;
+	}
+
+	ProcStat total;
+	if (!readProcStat("/proc/" + std::to_string(statisticsPID()) + "/stat", total)) {
+		return false;
+	}
+
+	counts.faults = total.minorFaults + total.majorFaults;
+	// the faults that had to read from storage
+	counts.pageins = total.majorFaults;
+	counts.contextSwitches = 0;
+
+	forEachHostThread(statisticsPID(), [&](pid_t tid) {
+		std::ifstream status("/proc/" + std::to_string(statisticsPID()) + "/task/" + std::to_string(tid) + "/status");
+		std::string line;
+		while (std::getline(status, line)) {
+			unsigned long long value = 0;
+			if (sscanf(line.c_str(), "voluntary_ctxt_switches: %llu", &value) == 1 || sscanf(line.c_str(), "nonvoluntary_ctxt_switches: %llu", &value) == 1) {
+				counts.contextSwitches += value;
+			}
+		}
+	});
+
+	return true;
+};
+
+DarlingServer::Process::MemoryInfo DarlingServer::Process::memoryInfo() const {
+	if (isDead()) {
+		throw std::system_error(ESRCH, std::generic_category(), "dead process; can't call memoryInfo");
+	}
+
+	MemoryInfo info {};
+	std::ifstream file("/proc/" + std::to_string(statisticsPID()) + "/statm");
+
+	if (!(file >> info.virtualSize >> info.residentSize)) {
+		// the process died after the check above
+		throw std::system_error(ESRCH, std::generic_category(), "dead process; can't call memoryInfo");
+	}
+
+	info.virtualSize *= sysconf(_SC_PAGESIZE);
+	info.residentSize *= sysconf(_SC_PAGESIZE);
+
+	// CHECKME: can different processes have different page sizes on Linux?
+	info.pageSize = sysconf(_SC_PAGESIZE);
+
+	// TODO
+	info.regionCount = 0;
+
+	// the breakdown: Linux has no counterpart of the compressor, so swap is the stand-in
+	// for compressed memory in the footprint, and the rest follows Mach's definitions of
+	// "internal" (anonymous) and "external" (file-backed) pages
+	uint64_t rssAnon = 0, rssFile = 0, rssShmem = 0, vmSwap = 0, vmHwm = 0;
+	bool haveBreakdown = false;
+	{
+		std::ifstream status("/proc/" + std::to_string(statisticsPID()) + "/status");
+		std::string line;
+		while (std::getline(status, line)) {
+			unsigned long long kb = 0;
+			char name[16] = {0};
+			if (sscanf(line.c_str(), "%15[A-Za-z]: %llu kB", name, &kb) != 2) {
+				continue;
+			}
+			if (strcmp(name, "RssAnon") == 0) {
+				rssAnon = kb * 1024;
+				haveBreakdown = true;
+			} else if (strcmp(name, "RssFile") == 0) {
+				rssFile = kb * 1024;
+			} else if (strcmp(name, "RssShmem") == 0) {
+				rssShmem = kb * 1024;
+			} else if (strcmp(name, "VmSwap") == 0) {
+				vmSwap = kb * 1024;
+			} else if (strcmp(name, "VmHWM") == 0) {
+				vmHwm = kb * 1024;
+			}
+		}
+	}
+
+	if (haveBreakdown) {
+		info.internalSize = rssAnon + rssShmem;
+		info.externalSize = rssFile;
+		info.swappedSize = vmSwap;
+	} else {
+		// no per-type counters (kernels before 4.5): count everything resident as anonymous
+		info.internalSize = info.residentSize;
+	}
+	info.physFootprint = info.internalSize + info.swappedSize;
+
+	// The kernel's high-water mark can lag the resident size it has just reported by a
+	// few pages (per-thread counter batching), so both peaks are also kept monotonic
+	// here: a peak never goes down between queries.
+	auto raisePeak = [](std::atomic<uint64_t>& peak, uint64_t value) {
+		uint64_t current = peak.load(std::memory_order_relaxed);
+		while (current < value && !peak.compare_exchange_weak(current, value, std::memory_order_relaxed)) {
+		}
+		return std::max(current, value);
+	};
+	info.residentSizePeak = raisePeak(_residentSizePeak, std::max(vmHwm, info.residentSize));
+	info.physFootprintPeak = raisePeak(_physFootprintPeak, info.physFootprint);
+
+	return info;
+};
+
+// parses the "start-end perms offset" prefix of a `/proc/<pid>/maps` line
+static bool parseMapsLine(const std::string& line, uintptr_t& start, uintptr_t& end, char (&perms)[8], uintptr_t& offset) {
+	unsigned long long startValue = 0;
+	unsigned long long endValue = 0;
+	unsigned long long offsetValue = 0;
+	char permsValue[8] = {0};
+
+	if (sscanf(line.c_str(), "%llx-%llx %7s %llx", &startValue, &endValue, permsValue, &offsetValue) != 4) {
+		return false;
+	}
+
+	start = startValue;
+	end = endValue;
+	offset = offsetValue;
+	memcpy(perms, permsValue, sizeof(perms));
+	return true;
+};
+
+// runs PROCMAP_QUERY on a `/proc/<pid>/maps` descriptor; returns 0 or an errno value
+static int procmapQuery(int mapsFd, uint64_t address, uint64_t flags, struct procmap_query& query) {
+	memset(&query, 0, sizeof(query));
+	query.size = sizeof(query);
+	query.query_flags = flags;
+	query.query_addr = address;
+	return (ioctl(mapsFd, PROCMAP_QUERY, &query) == 0) ? 0 : errno;
+};
+
+static int procmapProtection(uint64_t vmaFlags) {
+	int protection = 0;
+	if (vmaFlags & PROCMAP_QUERY_VMA_READABLE) {
+		protection |= PROT_READ;
+	}
+	if (vmaFlags & PROCMAP_QUERY_VMA_WRITABLE) {
+		protection |= PROT_WRITE;
+	}
+	if (vmaFlags & PROCMAP_QUERY_VMA_EXECUTABLE) {
+		protection |= PROT_EXEC;
+	}
+	return protection;
+};
+
+// set once the running kernel turns out not to support PROCMAP_QUERY
+static std::atomic<bool> procmapQueryUnsupported(false);
+
+void DarlingServer::Process::_closeMapsDescriptor() {
+	std::unique_lock lock(_mapsMutex);
+	if (_mapsFd >= 0) {
+		close(_mapsFd);
+		_mapsFd = -1;
+	}
+};
+
+//
+// Looks up the VMA that covers `address` (or, with `coveringOrNext`, the first one above it) with PROCMAP_QUERY.
+//
+// Returns false if the lookup found nothing or could not be done at all; the caller then parses the text of
+// `/proc/<pid>/maps`, which also lists the gate area ("[vsyscall]") that PROCMAP_QUERY does not report.
+//
+bool DarlingServer::Process::_queryRegion(uintptr_t address, bool coveringOrNext, uintptr_t& start, uintptr_t& end, int& protection, bool& shared, uint64_t& offset, uint64_t* device, uint64_t* inode) const {
+	if (procmapQueryUnsupported.load(std::memory_order_relaxed)) {
+		return false;
+	}
+
+	std::unique_lock lock(_mapsMutex);
+
+	// a cached descriptor can go stale (e.g. its address space is gone after an exec); retry once with a fresh one
+	for (int attempt = 0; attempt < 2; ++attempt) {
+		bool fresh = false;
+
+		if (_mapsFd < 0) {
+			_mapsFd = open(("/proc/" + std::to_string(_pid) + "/maps").c_str(), O_RDONLY | O_CLOEXEC);
+			if (_mapsFd < 0) {
+				return false;
+			}
+			fresh = true;
+		}
+
+		struct procmap_query query;
+		int error = procmapQuery(_mapsFd, address, coveringOrNext ? PROCMAP_QUERY_COVERING_OR_NEXT_VMA : 0, query);
+
+		if (error == 0) {
+			start = query.vma_start;
+			end = query.vma_end;
+			protection = procmapProtection(query.vma_flags);
+			shared = (query.vma_flags & PROCMAP_QUERY_VMA_SHARED) != 0;
+			offset = query.vma_offset;
+			if (device) {
+				*device = ((uint64_t)query.dev_major << 32) | query.dev_minor;
+			}
+			if (inode) {
+				*inode = query.inode;
+			}
+			return true;
+		}
+
+		if (error == ENOENT) {
+			return false;
+		}
+
+		close(_mapsFd);
+		_mapsFd = -1;
+
+		// ENOTTY: the kernel predates PROCMAP_QUERY; EINVAL on a fresh descriptor: it rejects this layout of the query
+		if (error == ENOTTY || (fresh && error == EINVAL)) {
+			procmapQueryUnsupported.store(true, std::memory_order_relaxed);
+			return false;
+		}
+
+		if (fresh) {
+			return false;
+		}
+	}
+
+	return false;
+};
+
+void DarlingServer::Process::_closeSmapsDescriptor() {
+	std::unique_lock lock(_smapsMutex);
+	if (_smaps.fd >= 0) {
+		close(_smaps.fd);
+	}
+	_smaps = SmapsCursor();
+};
+
+//
+// Reads `/proc/<pid>/smaps` forward from the cursor until the counts of the mapping that starts at `startAddress` are
+// parsed. `found` tells whether that mapping was reached; the return value is false only if the file could not be read.
+//
+// The reads are small and the parsing stops at the last count that is needed, so the kernel, which writes the text of
+// one mapping at a time as the file is read, does not produce the text of mappings that were not asked for yet (their
+// counts would be out of date by the time they are asked for).
+//
+bool DarlingServer::Process::_scanSmaps(uintptr_t startAddress, uint64_t& privateKiB, uint64_t& sharedKiB, bool& found) const {
+	found = false;
+
+	for (;;) {
+		if (_smaps.haveRegion) {
+			if (_smaps.regionStart > startAddress) {
+				// the mapping is not there any more (or was never)
+				return true;
+			}
+			if (_smaps.regionStart == startAddress && _smaps.regionComplete) {
+				privateKiB = _smaps.privateKiB;
+				sharedKiB = _smaps.sharedKiB;
+				_smaps.regionServed = true;
+				found = true;
+				return true;
+			}
+		}
+
+		auto lineEnd = _smaps.pending.find('\n');
+		if (lineEnd == std::string::npos) {
+			char chunk[128];
+			ssize_t count;
+			do {
+				count = read(_smaps.fd, chunk, sizeof(chunk));
+			} while (count < 0 && errno == EINTR);
+			if (count <= 0) {
+				// the end of the file (or an error, e.g. the address space is gone): there is no such mapping after the cursor
+				return count == 0;
+			}
+			_smaps.pending.append(chunk, count);
+			continue;
+		}
+
+		std::string line = _smaps.pending.substr(0, lineEnd);
+		_smaps.pending.erase(0, lineEnd + 1);
+
+		// a mapping's header line starts with a (lowercase hexadecimal) address; the field lines, with a capitalized name
+		if (!line.empty() && ((line[0] >= '0' && line[0] <= '9') || (line[0] >= 'a' && line[0] <= 'f'))) {
+			uintptr_t start;
+			uintptr_t end;
+			char perms[8];
+			uintptr_t offset;
+			if (parseMapsLine(line, start, end, perms, offset)) {
+				_smaps.haveRegion = true;
+				_smaps.regionStart = start;
+				_smaps.privateKiB = 0;
+				_smaps.sharedKiB = 0;
+				_smaps.regionComplete = false;
+				_smaps.regionServed = false;
+			}
+			continue;
+		}
+
+		if (!_smaps.haveRegion || _smaps.regionStart != startAddress) {
+			continue;
+		}
+
+		char field[32];
+		unsigned long long kib;
+		if (sscanf(line.c_str(), "%31[^:]: %llu kB", field, &kib) != 2) {
+			continue;
+		}
+		if (strcmp(field, "Private_Clean") == 0 || strcmp(field, "Private_Dirty") == 0) {
+			_smaps.privateKiB += kib;
+			if (field[8] == 'D') {
+				// the last of the counts (Shared_* come before Private_*)
+				_smaps.regionComplete = true;
+			}
+		} else if (strcmp(field, "Shared_Clean") == 0 || strcmp(field, "Shared_Dirty") == 0) {
+			_smaps.sharedKiB += kib;
+		}
+	}
+};
+
+bool DarlingServer::Process::regionResidency(uintptr_t startAddress, uint64_t& privatePages, uint64_t& sharedPages) const {
+	if (isDead()) {
+		return false;
+	}
+
+	uint64_t privateKiB = 0;
+	uint64_t sharedKiB = 0;
+	bool found = false;
+
+	{
+		std::unique_lock lock(_smapsMutex);
+
+		// Reading on from where the previous call stopped serves a walk over the mappings in ascending order.
+		// Anything else (an earlier mapping, the same mapping again, a mapping that was not found) starts reading the
+		// file from its start, which also gives the counts as they are now.
+		bool resumable = _smaps.fd >= 0 && _smaps.haveRegion && (startAddress > _smaps.regionStart || (startAddress == _smaps.regionStart && !_smaps.regionServed));
+
+		auto restart = [&]() {
+			if (_smaps.fd >= 0) {
+				close(_smaps.fd);
+			}
+			_smaps = SmapsCursor();
+			_smaps.fd = open(("/proc/" + std::to_string(_pid) + "/smaps").c_str(), O_RDONLY | O_CLOEXEC);
+			return _smaps.fd >= 0;
+		};
+
+		if (!resumable && !restart()) {
+			return false;
+		}
+
+		bool readable = _scanSmaps(startAddress, privateKiB, sharedKiB, found);
+
+		if (!found && resumable) {
+			if (!restart()) {
+				return false;
+			}
+			readable = _scanSmaps(startAddress, privateKiB, sharedKiB, found);
+		}
+
+		if (!readable) {
+			// the end of the file, or it can't be read: nothing more to resume
+			close(_smaps.fd);
+			_smaps = SmapsCursor();
+		}
+	}
+
+	if (!found) {
+		return false;
+	}
+
+	const uint64_t pageKiB = sysconf(_SC_PAGESIZE) / 1024;
+	privatePages = privateKiB / pageKiB;
+	sharedPages = sharedKiB / pageKiB;
+	return true;
+};
+
+DarlingServer::Process::MemoryRegionInfo DarlingServer::Process::memoryRegionInfo(uintptr_t address) const {
+	if (isDead()) {
+		throw std::system_error(ESRCH, std::generic_category(), "dead process; can't call memoryRegionInfo");
+	}
+
+	MemoryRegionInfo info = {};
+	uintptr_t endAddress;
+
+	if (_queryRegion(address, false, info.startAddress, endAddress, info.protection, info.shared, info.mapOffset, &info.device, &info.inode)) {
+		info.pageCount = (endAddress - info.startAddress) / sysconf(_SC_PAGESIZE);
+		return info;
+	}
+
+	std::ifstream file("/proc/" + std::to_string(_pid) + "/maps");
+	std::string line;
+
+	while (std::getline(file, line)) {
+		char perms[8];
+		uintptr_t mapOffset;
+
+		if (!parseMapsLine(line, info.startAddress, endAddress, perms, mapOffset)) {
+			processLog.warning() << "Encountered malformed `/proc/<pid>/maps` entry? Definitely a bug (on our part)." << processLog.endLog;
+			continue;
+		}
+
+		if (endAddress <= address || info.startAddress > address) {
+			continue;
+		}
+
+		info.pageCount = (endAddress - info.startAddress) / sysconf(_SC_PAGESIZE);
+
+		info.mapOffset = mapOffset;
+
+		info.protection = 0;
+
+		if (strchr(perms, 'r')) {
+			info.protection |= PROT_READ;
+		}
+		if (strchr(perms, 'w')) {
+			info.protection |= PROT_WRITE;
+		}
+		if (strchr(perms, 'x')) {
+			info.protection |= PROT_EXEC;
+		}
+
+		info.shared = strchr(perms, 's') != nullptr;
+
+		// the "major:minor inode" fields that follow the offset
+		unsigned int deviceMajor = 0;
+		unsigned int deviceMinor = 0;
+		unsigned long long inode = 0;
+		if (sscanf(line.c_str(), "%*x-%*x %*s %*x %x:%x %llu", &deviceMajor, &deviceMinor, &inode) == 3) {
+			info.device = ((uint64_t)deviceMajor << 32) | deviceMinor;
+			info.inode = inode;
+		}
+
+		return info;
+	}
+
+	processLog.warning() << *this << ": Address 0x" << std::hex << address << " not found in \"/proc/" << std::dec << _pid << "/maps\"" << processLog.endLog;
+	throw std::system_error(EFAULT, std::generic_category());
+};
+
+#if DSERVER_EXTENDED_DEBUG
+
+void DarlingServer::Process::_registerName(uint32_t name, uintptr_t pointer) {
+	std::unique_lock lock(_rwlock);
+	_registeredNames[name] = pointer;
+};
+
+void DarlingServer::Process::_unregisterName(uint32_t name) {
+	std::unique_lock lock(_rwlock);
+	_registeredNames.erase(name);
+};
+
+void DarlingServer::Process::_addPortSetMember(dtape_port_set_id_t portSetID, dtape_port_id_t portID) {
+	std::unique_lock lock(_rwlock);
+	auto& members = _portSetMembers[portSetID];
+	members.insert(portID);
+};
+
+void DarlingServer::Process::_removePortSetMember(dtape_port_set_id_t portSetID, dtape_port_id_t portID) {
+	std::unique_lock lock(_rwlock);
+	if (_portSetMembers.find(portSetID) != _portSetMembers.end()) {
+		auto& members = _portSetMembers[portSetID];
+		members.erase(portID);
+		if (members.empty()) {
+			_portSetMembers.erase(portSetID);
+		}
+	}
+};
+
+void DarlingServer::Process::_clearPortSet(dtape_port_set_id_t portSetID) {
+	std::unique_lock lock(_rwlock);
+	_portSetMembers.erase(portSetID);
+};
+
+#endif
+
+std::shared_ptr<DarlingServer::Process> DarlingServer::Process::tracerProcess() const {
+	std::shared_lock lock(_rwlock);
+	return _tracerProcess.lock();
+};
+
+bool DarlingServer::Process::setTracerProcess(std::shared_ptr<Process> tracerProcess) {
+	std::unique_lock lock(_rwlock);
+	if (!_tracerProcess.expired()) {
+		return false;
+	}
+	_tracerProcess = tracerProcess;
+	return true;
+};
+
+bool DarlingServer::Process::clearTracerProcess(std::shared_ptr<Process> tracerProcess) {
+	std::unique_lock lock(_rwlock);
+	auto current = _tracerProcess.lock();
+	if (current && current != tracerProcess) {
+		return false;
+	}
+	_tracerProcess.reset();
+	return true;
+};
+
+void DarlingServer::Process::_resetCodeSigningState() {
+	static std::atomic<uint64_t> nextGeneration{1};
+	auto config = SystemConfig::sharedInstance().current();
+
+	memset(&_csState, 0, sizeof(_csState));
+	_csState.version = DSERVER_CS_STATE_VERSION;
+	_csState.size = sizeof(_csState);
+	_csState.status = dserver_cs_status_unregistered;
+	_csState.code_signing_policy = config.code_signing_policy;
+	_csState.csr_active_config = config.csr_active_config;
+	_csState.generation = nextGeneration++;
+	_csImage = nullptr;
+	_csMayRegister = false;
+};
+
+int DarlingServer::Process::guestUID(uint32_t& uid) {
+	dtape_credentials_t result;
+	int code = credentials(dserver_credential_get, 0, 0, result);
+	if (code == 0) uid = result.effective_uid;
+	return code;
+};
+
+int DarlingServer::Process::credentials(uint32_t operation, uint32_t first, uint32_t second, dtape_credentials_t& result, bool* tainted) {
+	for (;;) {
+		// Exec replaces the task under _rwlock. Keep it stable through the
+		// transition, but never suspend a microthread while holding this native
+		// lock. A contended attempt waits outside it, then selects the task again.
+		std::unique_ptr<dtape_task_t, decltype(&dtape_task_release)> task(nullptr, dtape_task_release);
+		dtape_credential_status_t status;
+		bool publish = false;
+		bool applied = false;
+		{
+			std::shared_lock lock(_rwlock);
+			if (_dead || !_dtapeTask) return -ESRCH;
+			if (_activeExecAttempt != 0 && operation != dserver_credential_get) return -EBUSY;
+			dtape_task_retain(_dtapeTask);
+			task.reset(_dtapeTask);
+			if (dtape_task_try_lock_credentials(task.get())) {
+				status = dtape_task_credentials_locked(task.get(), operation, first, second, &result, &publish);
+				if (status == dtape_credential_success && tainted) {
+					*tainted = dtape_task_is_tainted_locked(task.get());
+				}
+				dtape_task_unlock_credentials(task.get());
+				applied = true;
+			}
+		}
+		if (!applied) {
+			dtape_task_wait_for_credentials(task.get());
+			continue;
+		}
+
+		// Notification takes the task lock again; final release may retire the
+		// Process context. Both therefore run after releasing _rwlock.
+		if (publish) dtape_task_publish_credentials(task.get());
+		switch (status) {
+			case dtape_credential_success: return 0;
+			case dtape_credential_invalid: return -EINVAL;
+			case dtape_credential_denied: return -EPERM;
+			case dtape_credential_unsupported: return -EOPNOTSUPP;
+		}
+		return -EINVAL;
+	}
+};
+
+int DarlingServer::Process::credentialSnapshot(dserver_process_info_t& result) {
+	for (;;) {
+		std::unique_ptr<dtape_task_t, decltype(&dtape_task_release)> task(nullptr, dtape_task_release);
+		dserver_process_info_t snapshot = {};
+		bool complete = false;
+		{
+			// This lock fixes task selection and groups. The task-lock attempt
+			// cannot suspend while holding the native Process lock.
+			std::shared_lock lock(_rwlock);
+			if (_dead || !_dtapeTask || !_pidfd) return -ESRCH;
+			// Use the same lifetime source and terminal events as monitorProcess.
+			// It can already signal exit before the event loop marks _dead. The
+			// legacy lifetime pipe is distinct from the exec checkout pipe and
+			// its writer survives managed exec. Never wait or consume its data.
+			auto lifetimeStatus = [this]() {
+				struct pollfd descriptor = { _pidfd->fd(), POLLIN | POLLHUP, 0 };
+				int ready;
+				do {
+					ready = poll(&descriptor, 1, 0);
+				} while (ready < 0 && errno == EINTR);
+				if (ready < 0) return -errno;
+				if (descriptor.revents & (POLLIN | POLLHUP | POLLERR | POLLNVAL)) return -ESRCH;
+				return 0;
+			};
+			if (int status = lifetimeStatus(); status != 0) return status;
+			if (_groups.size() > DSERVER_GROUPS_MAX) return -EOVERFLOW;
+			dtape_task_retain(_dtapeTask);
+			task.reset(_dtapeTask);
+			if (dtape_task_try_lock_credentials(task.get())) {
+				dtape_credentials_t ids;
+				bool publish = false;
+				auto status = dtape_task_credentials_locked(task.get(), dserver_credential_get,
+					0, 0, &ids, &publish);
+				if (status == dtape_credential_success) {
+					snapshot.eternal_id = eternalID();
+					snapshot.real_uid = ids.real_uid;
+					snapshot.effective_uid = ids.effective_uid;
+					snapshot.saved_uid = ids.saved_uid;
+					snapshot.real_gid = ids.real_gid;
+					snapshot.effective_gid = ids.effective_gid;
+					snapshot.saved_gid = ids.saved_gid;
+					snapshot.group_count = _groups.size();
+					snapshot.is_64_bit = is64Bit();
+					std::copy(_groups.begin(), _groups.end(), snapshot.groups);
+					complete = true;
+				}
+				dtape_task_unlock_credentials(task.get());
+				if (!complete) return -EINVAL;
+				if (int status = lifetimeStatus(); status != 0) return status;
+			}
+		}
+		if (complete) {
+			result = snapshot;
+			return 0;
+		}
+		// Waiting on a retained old task is only a readiness hint. A task may
+		// have been replaced or the Process may have died; retry selection.
+		dtape_task_wait_for_credentials(task.get());
+	}
+};
+
+dserver_cs_state_t DarlingServer::Process::codeSigningState() const {
+	std::shared_lock lock(_rwlock);
+	return _csState;
+};
+
+std::shared_ptr<const DarlingServer::CodeSigning::Image> DarlingServer::Process::codeSigningImage() const {
+	std::shared_lock lock(_rwlock);
+	return _csImage;
+};
+
+bool DarlingServer::Process::registerCodeSigningImage(std::shared_ptr<const CodeSigning::Image> image) {
+	std::unique_lock lock(_rwlock);
+
+	// registering once per exec only matters when a code signing policy is in effect
+	if (!image || (!_csMayRegister && _csState.code_signing_policy == dserver_code_signing_policy_enforce)) {
+		return false;
+	}
+	_csMayRegister = false;
+
+	auto policy = _csState.code_signing_policy;
+	auto csr = _csState.csr_active_config;
+	auto generation = _csState.generation;
+	auto kept = CodeSigning::darlingFlagsKeptAcrossExec(_csState.darling_flags);
+
+	_csState = image->state;
+	_csState.code_signing_policy = policy;
+	_csState.csr_active_config = csr;
+	_csState.generation = generation;
+	_csState.darling_flags = (image->state.darling_flags & DSERVER_CS_TRUST_STORE) | kept;
+	_csImage = (image->state.status == dserver_cs_status_valid) ? image : nullptr;
+
+	return true;
+};
+
+uint32_t DarlingServer::Process::updateCodeSigningFlags(uint32_t set, uint32_t clear) {
+	std::unique_lock lock(_rwlock);
+
+	// only a validly signed process has flags to change; clearing CS_VALID is permanent
+	if (_csState.status == dserver_cs_status_valid) {
+		_csState.flags = (_csState.flags | set) & ~clear;
+	}
+
+	return _csState.flags;
+};
+
+void DarlingServer::Process::denyAttach() {
+	std::unique_lock lock(_rwlock);
+	_csState.darling_flags |= DSERVER_CS_DENY_ATTACH;
+};
+
+void DarlingServer::Process::markSandboxed() {
+	std::unique_lock lock(_rwlock);
+	_csState.darling_flags |= DSERVER_CS_SANDBOXED;
+};
+
+std::shared_ptr<DarlingServer::Thread> DarlingServer::Process::_pickS2CThread(void) const {
+	if (isDead()) {
+		return nullptr;
+	}
+
+	// if we're the process for the current thread (i.e. we're the current process), use the current thread
+	if (currentProcess().get() == this) {
+		return Thread::currentThread();
+	}
+
+	// otherwise, pick any thread to perform the call
+
+	std::shared_ptr<Thread> thread = nullptr;
+
+	{
+		std::shared_lock lock(_rwlock);
+		for (auto& [id, weakThread]: _threads) {
+			thread = weakThread.lock();
+			if (thread) {
+				break;
+			}
+		}
+	}
+
+	return thread;
+};
+
+std::string DarlingServer::Process::executablePath() const {
+	std::shared_lock lock(_rwlock);
+	return _executablePath;
+};
+
+void DarlingServer::Process::setExecutablePath(std::string path) {
+	std::unique_lock lock(_rwlock);
+	_executablePath = std::move(path);
+};
+
+std::array<uint8_t, 16> DarlingServer::Process::executableUuid() const {
+	std::shared_lock lock(_rwlock);
+	return _executableUuid;
+};
+
+void DarlingServer::Process::setExecutableUuid(const std::array<uint8_t, 16>& uuid) {
+	std::unique_lock lock(_rwlock);
+	_executableUuid = uuid;
+};
+
+uintptr_t DarlingServer::Process::allocatePages(size_t pageCount, int protection, uintptr_t addressHint, bool fixed, bool overwrite) {
+	auto thread = _pickS2CThread();
+
+	if (!thread) {
+		throw std::system_error(ESRCH, std::generic_category());
+	}
+
+	return thread->allocatePages(pageCount, protection, addressHint, fixed, overwrite);
+};
+
+void DarlingServer::Process::freePages(uintptr_t address, size_t pageCount) {
+	auto thread = _pickS2CThread();
+
+	if (!thread) {
+		throw std::system_error(ESRCH, std::generic_category());
+	}
+
+	return thread->freePages(address, pageCount);
+};
+
+uintptr_t DarlingServer::Process::mapFile(int fd, size_t pageCount, int protection, uintptr_t addressHint, size_t pageOffset, bool fixed, bool overwrite) {
+	auto thread = _pickS2CThread();
+
+	if (!thread) {
+		throw std::system_error(ESRCH, std::generic_category());
+	}
+
+	return thread->mapFile(fd, pageCount, protection, addressHint, pageOffset, fixed, overwrite);
+};
+
+void DarlingServer::Process::changeProtection(uintptr_t address, size_t pageCount, int protection) {
+	auto thread = _pickS2CThread();
+
+	if (!thread) {
+		throw std::system_error(ESRCH, std::generic_category());
+	}
+
+	return thread->changeProtection(address, pageCount, protection);
+};
+
+void DarlingServer::Process::syncMemory(uintptr_t address, size_t size, int sync_flags) {
+	auto thread = _pickS2CThread();
+
+	if (!thread) {
+		throw std::system_error(ESRCH, std::generic_category());
+	}
+
+	return thread->syncMemory(address, size, sync_flags);
+};
+
+uintptr_t DarlingServer::Process::getNextRegion(uintptr_t address) const {
+	if (isDead()) {
+		throw std::system_error(ESRCH, std::generic_category(), "dead process; can't call getNextRegion");
+	}
+
+	if (address != UINTPTR_MAX) {
+		uintptr_t start;
+		uintptr_t end;
+		int protection;
+		bool shared;
+		uint64_t offset;
+
+		// the VMA covering or following `address + 1`; if that one starts at or below `address`, the next region follows it
+		bool found = _queryRegion(address + 1, true, start, end, protection, shared, offset);
+		if (found && start <= address) {
+			found = _queryRegion(end, true, start, end, protection, shared, offset);
+		}
+		if (found) {
+			return start;
+		}
+	}
+
+	std::ifstream file("/proc/" + std::to_string(_pid) + "/maps");
+	std::string line;
+
+	while (std::getline(file, line)) {
+		uintptr_t startAddress;
+		uintptr_t endAddress;
+		uintptr_t mapOffset;
+		char perms[8];
+
+		if (!parseMapsLine(line, startAddress, endAddress, perms, mapOffset)) {
+			processLog.warning() << "Encountered malformed `/proc/<pid>/maps` entry? Definitely a bug (on our part)." << processLog.endLog;
+			continue;
+		}
+
+		if (startAddress <= address) {
+			continue;
+		}
+
+		// /proc/<pid>/maps is sorted in ascending order, so as soon as we find a line with a starting address greater than `address`, that's the next region
+
+		return startAddress;
+	}
+
+	return 0;
+};
+
+void DarlingServer::Process::notifyDead() {
+	auto self = shared_from_this();
+	decltype(_threads) threads;
+	decltype(_kqchannels) retiredChannels;
+	decltype(_pendingExecAttempts) retiredAttempts;
+	std::shared_ptr<Filesystem::ReadableObject> retiredImage;
+	struct ReleaseOnExit {
+		std::unique_ptr<PreparedKernelWork> work;
+		~ReleaseOnExit() { Thread::postKernelCleanup(std::move(work)); }
+	} release;
+	dtape_task_t* native = nullptr;
+	{
+		std::unique_lock lock(_rwlock);
+		if (_dead) {
+			return;
+		}
+
+		try {
+			processLog.info() << *this << ": process dying" << processLog.endLog;
+		} catch (...) {
+		}
+		_selfReference = self;
+		_dead = true;
+		native = _dtapeTask;
+		release.work = std::move(_primaryRelease);
+		_pendingExecAttempts.swap(retiredAttempts);
+		_activeExecAttempt = 0;
+		retiredImage = std::move(_activeExecImage);
+		_execReplacementReady = false;
+		// A dead Process cannot accept a new Thread. Transfer the weak map
+		// without allocating; delayed Thread destructors accept retired slots.
+		_threads.swap(threads);
+		_kqchannels.swap(retiredChannels);
+	}
+
+	std::exception_ptr failure;
+	auto attempt = [&failure](auto&& operation) {
+		try { operation(); }
+		catch (...) { if (!failure) failure = std::current_exception(); }
+	};
+	// Last channel owners are released outside the Process lock, before the
+	// existing NOTE_EXIT -> native dying -> Thread notification sequence.
+	attempt([&] { retiredChannels.clear(); });
+	attempt([&] { IOSurfaceRegistry::sharedInstance().forgetProcess(id()); });
+	attempt([&] { _notifyListeningKqchannels(NOTE_EXIT, 0); });
+	attempt([&] { dtape_task_dying(native); });
+
+	// notify all our threads that we're dead
+	for (auto [id, maybeThread]: threads) {
+		auto thread = maybeThread.lock();
+		if (!thread) {
+			continue;
+		}
+		attempt([&] { thread->notifyDead(); });
+	}
+
+	if (release.work) {
+		Thread::postKernelCleanup(std::move(release.work));
+	} else {
+		// Kernel bootstrap objects retain their historical dispatch path.
+		attempt([&] { Thread::kernelAsync([self] { self->_releasePrimaryResources(); }); });
+	}
+	attempt([&] { processRegistry().unregisterEntry(self); });
+	if (failure) std::rethrow_exception(failure);
+};
+
+void DarlingServer::Process::_dispose(dtape_task_t* task) {
+	std::shared_ptr<Process> retiredReference;
+	std::unique_ptr<PreparedKernelWork> retiredRelease;
+	{
+		std::unique_lock lock(_rwlock);
+		// Exec replaces the task while retaining this Process context. Destroying
+		// its predecessor must not retire the replacement.
+		if (_dtapeTask != task) {
+			return;
+		}
+		_dtapeTask = nullptr;
+		retiredReference = std::move(_selfReference);
+		retiredRelease = std::move(_primaryRelease);
+	}
+};
+
+void DarlingServer::Process::_releasePrimaryResources() {
+	dtape_semaphore_t* semaphore;
+	dtape_task_t* native;
+	{
+		std::unique_lock lock(_rwlock);
+		semaphore = std::exchange(_dtapeForkWaitSemaphore, nullptr);
+		native = _dtapeTask;
+	}
+	if (semaphore) dtape_semaphore_destroy(semaphore);
+	if (native) dtape_task_release(native);
+}
+
+bool DarlingServer::Process::isDead() const {
+	std::shared_lock lock(_rwlock);
+	return _dead;
+};
+
+std::vector<uint32_t> DarlingServer::Process::groups() const {
+	std::shared_lock lock(_rwlock);
+	return _groups;
+};
+
+int DarlingServer::Process::setGroups(std::vector<uint32_t> groups) {
+	if (groups.size() > DSERVER_GROUPS_MAX) return -EINVAL;
+	for (;;) {
+		std::unique_ptr<dtape_task_t, decltype(&dtape_task_release)> task(nullptr, dtape_task_release);
+		int result = -EINVAL;
+		bool completed = false;
+		{
+			// Keep task selection, permission and group publication together.
+			// A failed task-lock attempt waits only after releasing this lock.
+			std::unique_lock lock(_rwlock);
+			if (_dead || !_dtapeTask) return -ESRCH;
+			if (_activeExecAttempt != 0) return -EBUSY;
+			dtape_task_retain(_dtapeTask);
+			task.reset(_dtapeTask);
+			if (dtape_task_try_lock_credentials(task.get())) {
+				dtape_credentials_t credentials;
+				bool publish = false;
+				auto status = dtape_task_credentials_locked(task.get(), dserver_credential_get,
+					0, 0, &credentials, &publish);
+				if (status == dtape_credential_success) {
+					result = credentials.effective_uid == 0 ? 0 : -EPERM;
+					if (result == 0) {
+						// The incoming vector was allocated before either lock. Swap
+						// cannot throw, and old storage is freed after unlocking.
+						_groups.swap(groups);
+					}
+				}
+				dtape_task_unlock_credentials(task.get());
+				completed = true;
+			}
+		}
+		if (completed) return result;
+		dtape_task_wait_for_credentials(task.get());
+	}
+};

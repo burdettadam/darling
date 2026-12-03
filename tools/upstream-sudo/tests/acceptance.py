@@ -151,7 +151,7 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 37)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 43)
         self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_shared_path_operations', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_metadata_mutations', ledger.COMPONENT_HOST_CASES)
@@ -164,6 +164,9 @@ class LedgerControls(unittest.TestCase):
         for name in ('darlingserver_credential_pairs', 'darlingserver_kernel_async', 'darlingserver_stack_pool',
                      'darlingserver_ordinary_lifetime',
                      'darlingserver_ordinary_lifetime_scheduler',
+                     'darlingserver_impersonation_admission', 'darlingserver_machport_admission',
+                     'darlingserver_filesystem_records', 'darlingserver_filesystem_account',
+                     'darlingserver_filesystem_authority', 'darlingserver_filesystem_path_bound',
                      'xnu_vchroot_ancestor_resolution', 'xnu_credential_pairs_client',
                      'package_metadata', 'package_metadata_triggers', 'image_generation_publisher'):
             self.assertIn(name, ledger.COMPONENT_HOST_CASES)
