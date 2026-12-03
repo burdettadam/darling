@@ -76,12 +76,61 @@ ordinary directories, `1777` for the existing shared temporary directories, and
 `0777` for symlinks. The native installation commands and permissions are
 unchanged.
 
-This is partial coverage. Implicit parents such as `System` and `Library`, the
-Android-only dynamically named link, executable and framework payloads, and
-every other unlisted object remain outside the catalog. `file` is supported by
-the reusable API, but this increment does not convert target or framework
-installation helpers. A declared host-export symlink describes only its own
-intended metadata; it grants no metadata or access authority over its target.
+The ordinary [framework helpers](darling_framework.cmake) also declare the
+physical version directory, framework binary, listed resource files and resource
+directory. A current version declares its framework and `Versions` directories,
+`Versions/Current`, main binary alias and resource alias. The iOSSupport alias,
+when requested, carries its exact computed relative link text. Private,
+iOSSupport, custom-root and nested parent/version layouts use the physical
+destination already selected by the installation helper. The guest values are
+authored in the helper: `0:0`, with `0755` for binaries/directories, `0644` for
+resource files and `0777` for symlinks. No native mode supplies these values;
+the separated framework helper still installs its native binary as an ordinary
+`FILES` payload with its existing native mode. Its non-current binary retains
+the actual installed basename `<name>_<version>`; the declaration does not
+invent a `<name>` file or alter the native install rule.
+
+A resource source that is a symlink at configuration time is omitted from this
+partial catalog, because CMake's `install(FILES)` preserves that link and the
+resource list does not provide an explicit guest link declaration. It is never
+declared as a regular file or resolved to label its target. Other listed
+resources declare an intended regular file; a later generated/replaced source
+can still differ, which is one reason runtime binding must validate final types
+and catalog data alone cannot be admitted authority.
+
+The framework catalog uses the same scoped CMake installation component as the
+payload, including CMake's `Unspecified` component when no default is defined.
+`NO_INSTALL` frameworks remain outside the catalog. Their native
+`EXCLUDE_FROM_ALL` behavior is unchanged: an explicit component install may
+include them, but this partial catalog does not claim them. A nested child does
+not declare its parent's shared `Frameworks` link, which can be installed by
+multiple children and can belong to a different `PARENT_COMPONENT`. Duplicate
+payload destinations remain errors; the strict duplicate rule has not been
+weakened to accommodate repeated helper calls.
+
+Explicit declarations beside ordinary executable install rules add these
+payloads:
+
+| Component | Declared payloads |
+| --- | --- |
+| `core` | `sbin/launchd`, `bin/launchctl`, `usr/libexec/launchproxy`, `usr/libexec/shellspawn`, `usr/libexec/darling/vchroot`, and `System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist`. |
+| `core_native` | Both installed names for `mldr`; both names for `mldr32` only when that existing build option is enabled. These are native loader payloads located in the lower image, not guest-compiled executables. |
+| `cli` | The ordinary `sudo` shim only when selected, `sw_vers`, `codesign`, `dsmemberutil`, `darpath`, `softwareupdate`, `spctl`, and `system_profiler`. |
+| `gui` | `usr/bin/open`. |
+
+All these files are explicitly `0:0`, mode `0755`, except the shellspawn plist,
+which is `0644`. The ordinary sudo shim is not declared set-ID. A qualified-stage
+sudo selection still has its existing producer and prerequisite checks; this
+batch supplies no declaration for that distinct payload.
+
+This remains partial coverage. Implicit parents such as `System` and `Library`,
+nested resource directories and symlink resources, a parent framework's shared link, the Android-only
+dynamically named link, unconverted executable/library install calls, and all
+other unlisted objects remain outside the catalog. No generic target scan or
+native filesystem walk fills those gaps. A declared host-export symlink
+describes only its own intended metadata; it grants no metadata or access
+authority over its target. Every native installation command and permission
+remains unchanged.
 
 Each configured component's catalog is written to
 `<build>/guest-metadata/<component>.json` and installed under
@@ -148,16 +197,31 @@ python3 -B tests/guest-metadata-declarations.py
 CMAKE=/absolute/path/to/cmake python3 -B tests/guest-metadata-declarations.py
 ```
 
-The 22 test cases execute the real CMake module in private projects and use real
+The focused cases execute the real CMake module in private projects and use real
 CMake installs. They cover the actual top-level base-image install/declaration
 block, direct and `DESTDIR` staging, component isolation, explicit values that
 differ from native metadata, omitted objects, deterministic output, literal
 CMake/JSON data, both-order ancestor conflicts, duplicates across components,
-required fields, and all API bounds. Missing CMake reports `BLOCKED` with a
+required fields, and all API bounds. The additional framework cases execute both
+real installation helpers with tiny native build artifacts substituted for the
+Mach-O compilation graph. They exercise actual target/file/resource/symlink
+installs, current and non-current versions, nested/custom/private/iOSSupport
+layouts, component selection, excluded payloads and duplicate/invalid paths.
+The non-current separated-framework control executes its actual layout and
+install blocks with an inert artifact substituted for the compilation graph.
+The existing full non-current graph has a duplicate slice-alias declaration;
+this test neither changes that unrelated rule nor claims that build succeeds.
+Program cases use the actual CLI/GUI install code and the selected core/loader
+install blocks with tiny native executables. These verify payload presence,
+native modes, literal target associations, optional `mldr32`, and component
+catalog isolation without a Darling build. They do not qualify framework
+functionality, loader execution or installed-generation admission.
+
+Missing CMake reports `BLOCKED` with a
 nonzero exit. The registered host test is `guest_metadata_declarations`, with a
 60-second timeout and `FAIL|BLOCKED` failure expressions.
 
-Observed locally: **22/22 cases passed in 3.275 seconds**. The exact new root
+The original 28-object increment passed **22/22 cases in 3.275 seconds** locally. The exact new root
 CTest registration, extracted unchanged into a private CMake project, also
 passed **1/1 in 3.37 seconds**, retaining its timeout and failure expressions.
 That checks the registration command; it is not a complete root build.
@@ -178,6 +242,11 @@ The retained Actions log contains only tails of ordinary install output and
 does not expose the installed catalog's path or bytes; it supplies no direct
 installed-catalog readback or admission observation. That reporting limit
 does not establish that installation omitted the file.
+
+The later framework/executable coverage extension passed **33/33 focused cases
+in 8.050 seconds** locally with CMake 4.5.1, including the original 22 cases.
+This source extension was not present in the eighteenth candidate; its local
+result does not amend that historical run or claim a new complete-image build.
 
 The focused declaration controls do not build the entire Darwin image, run a guest, qualify a
 package-manager transaction, authenticate an installed generation, or activate

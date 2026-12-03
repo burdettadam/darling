@@ -68,12 +68,14 @@ objects. The record format, generation and operation mechanics are engineering
 work under that contract. This decision does not itself admit old prefixes,
 classify merged objects or activate set-ID behavior.
 
-The first [ordinary-install declaration producer](../../cmake/guest-metadata.md)
-now supplies explicit values for 28 literal core directories and symlinks.
-Its deterministic, component-specific catalogs are marked partial and
-unadmitted. They do not provide a default for unlisted objects or authenticate
-the listed objects. Executable/framework coverage, installed-generation
-admission and the runtime ownership representation remain separate work.
+The [ordinary-install declaration producer](../../cmake/guest-metadata.md)
+supplies explicit values for 28 literal core directories/symlinks and now
+extends coverage to framework helper payloads and selected executable install
+paths. Its deterministic component catalogs remain partial and unadmitted,
+without defaults for unlisted objects. The server's strict declaration reader
+and held-lower object binder consume these inputs; authentication,
+installed-generation admission and coherent ownership authority remain separate.
+See the [composed local batch](LOCAL-BATCH-2026-12-02.md).
 
 The proposed host-owner projection is caller-independent and alias-independent.
 The architecture proposal maps the invoking native owner to the prefix account
@@ -133,6 +135,12 @@ address space. Preserve real IDs, supplementary groups and the native host
 boundary according to the public contracts. See the
 [lifecycle record](LIFECYCLE-TRANSITIONS-2026-12-02.md) and subsequent
 [direct-source handoff](EXEC-IMAGE-HANDOFF-2026-12-02.md).
+
+The later protocol-3 batch adds exact-attempt cancellation acknowledgement after
+returning failure, with the listener retained as fallback. The caller restores
+its prior native signal mask and preserves borrowed lifetime-descriptor flags.
+These locally tested changes require matched components and restart; they do
+not supply the independent guest transition witness.
 
 The [credential completion suite](credential-completion/README.md) and existing
 group, paired-ID and privilege suites remain independent evidence. Their eighth

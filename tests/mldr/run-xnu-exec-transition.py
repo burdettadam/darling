@@ -50,6 +50,9 @@ def main():
         protocol = 2
     names = ("istext", "env_has_name", "env_value", "env_append",
              "android_ld_library_path", "sys_execve")
+    if "dserver_rpc_exec_cancel(" in text:
+        protocol = 3
+        names = names[:-1] + ("retire_exec_checkout", "sys_execve")
     extracted = extract(text, source, names)
     print(f"SOURCE {source} sha256={hashlib.sha256(data).hexdigest()} protocol_adapter={protocol}", flush=True)
     with tempfile.TemporaryDirectory(prefix="darling-xnu-exec-") as directory:

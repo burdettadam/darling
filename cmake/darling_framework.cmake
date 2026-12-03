@@ -3,6 +3,60 @@ include(darling_lib)
 include(swift_dylib_map)
 include(darling_open_source_sdk)
 include(InstallSymlink)
+include(darling_guest_metadata)
+
+# These are authored installation values, not a translation of the native files.
+# Shared parent framework links and implicit ancestors remain outside this partial
+# catalog: child frameworks cannot declare their parent's objects independently.
+function(_darling_declare_framework_metadata root name version binary component current)
+	set(version_root "${root}/${name}.framework/Versions/${version}")
+	darling_declare_guest_metadata(PATH "${version_root}" TYPE directory
+		UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+	darling_declare_guest_metadata(PATH "${version_root}/${binary}" TYPE file
+		UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+	if(current)
+		foreach(directory IN ITEMS "${root}/${name}.framework" "${root}/${name}.framework/Versions")
+			darling_declare_guest_metadata(PATH "${directory}" TYPE directory
+				UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+		endforeach()
+		darling_declare_guest_metadata(PATH "${root}/${name}.framework/Versions/Current" TYPE symlink
+			UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "${version}")
+		darling_declare_guest_metadata(PATH "${root}/${name}.framework/${name}" TYPE symlink
+			UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "Versions/Current/${name}")
+	endif()
+
+	set(resources "${ARGN}")
+	if(resources)
+		darling_declare_guest_metadata(PATH "${version_root}/Resources" TYPE directory
+			UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+		if(current)
+			darling_declare_guest_metadata(PATH "${root}/${name}.framework/Resources" TYPE symlink
+				UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "Versions/Current/Resources")
+		endif()
+		while(resources)
+			list(GET resources 0 resource_path)
+			list(GET resources 1 resource_source)
+			get_filename_component(resource_source "${resource_source}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+			# install(FILES) preserves a source symlink. It has no authored link
+			# declaration here, so leave that resource out of the partial catalog.
+			# In particular, do not describe the symlink's target as a regular file.
+			if(NOT IS_SYMLINK "${resource_source}")
+				darling_declare_guest_metadata(PATH "${version_root}/Resources/${resource_path}" TYPE file
+					UID 0 GID 0 MODE 0644 COMPONENT "${component}")
+			endif()
+			list(REMOVE_AT resources 0 1)
+		endwhile()
+	endif()
+endfunction()
+
+# Match CMake's install component selection; this supplies no guest ID or mode.
+function(_darling_framework_install_component output)
+	if(DEFINED CMAKE_INSTALL_DEFAULT_COMPONENT_NAME)
+		set(${output} "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}" PARENT_SCOPE)
+	else()
+		set(${output} Unspecified PARENT_SCOPE)
+	endif()
+endfunction()
 
 define_property(TARGET PROPERTY DYLIB_INSTALL_NAME BRIEF_DOCS "Stores the DYLIB_INSTALL_NAME of the framework's main binary"
 	FULL_DOCS "Used to make reexporting child frameworks less painful.")
@@ -112,6 +166,12 @@ function(add_framework name)
 	add_swift_dylib_map(${my_name})
 
 	install(TARGETS ${my_name} DESTINATION "libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/" ${EXCLUDE_FROM_ALL_ARG})
+	if(NOT FRAMEWORK_NO_INSTALL)
+		string(REGEX REPLACE "^/" "" guest_framework_root "${root_dir}")
+		_darling_framework_install_component(guest_framework_component)
+		_darling_declare_framework_metadata("${guest_framework_root}" "${name}" "${FRAMEWORK_VERSION}" "${name}"
+			"${guest_framework_component}" "${FRAMEWORK_CURRENT_VERSION}" ${FRAMEWORK_RESOURCES})
+	endif()
 
 	if (FRAMEWORK_RESOURCES)
 		if (FRAMEWORK_CURRENT_VERSION)
@@ -146,6 +206,10 @@ function(add_framework name)
 			"${alias_dir}"
 			"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework")
 		InstallSymlink("${alias_target}" "${alias_dir}/${name}.framework" ${EXCLUDE_FROM_ALL_ARG})
+		if(NOT FRAMEWORK_NO_INSTALL)
+			darling_declare_guest_metadata(PATH "System/iOSSupport/System/Library/${dir_name}/${name}.framework" TYPE symlink
+				UID 0 GID 0 MODE 0777 COMPONENT "${guest_framework_component}" TARGET "${alias_target}")
+		endif()
 	endif()
 endfunction(add_framework)
 
@@ -228,6 +292,9 @@ function(add_separated_framework name)
 		SLICES ${slice_targets})
 
 	install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${my_name} DESTINATION "libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/")
+	_darling_framework_install_component(guest_framework_component)
+	_darling_declare_framework_metadata("${sys_library_dir}/${dir_name}" "${name}" "${FRAMEWORK_VERSION}" "${my_name}"
+		"${guest_framework_component}" "${FRAMEWORK_CURRENT_VERSION}" ${FRAMEWORK_RESOURCES})
 
 	if (FRAMEWORK_RESOURCES)
 		if (FRAMEWORK_CURRENT_VERSION)

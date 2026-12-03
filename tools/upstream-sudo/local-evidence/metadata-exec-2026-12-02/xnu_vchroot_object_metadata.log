@@ -1,0 +1,336 @@
+PASS owned API transfers admitted native fast-path descriptor
+PASS owned API returns O_PATH and close-on-exec without a read grant
+PASS owned O_PATH reference cannot read file data
+PASS owned API pins final symlink itself
+PASS owned API rejects unknown final policy bits
+PASS contract/fast/stat: regular metadata, flags and existing guest owner conversion
+PASS contract/fast/stat: absolute guest symlink and final-link policy
+PASS contract/fast/stat: walk parent component retains guest root
+PASS contract/fast/stat: case-insensitive directory and final component
+PASS contract/fast/stat: relative directory symlink keeps ancestor traversal
+PASS contract/fast/stat: relative final symlink keeps follow policy
+PASS contract/fast/stat: dangling final symlink distinguishes stat from lstat
+PASS contract/fast/stat: relative directory or per-thread cwd
+PASS contract/fast/stat: native cwd outside prefix
+PASS contract/fast/stat: explicit host export ignores absolute-path dirfd
+PASS compatibility/fast/stat: existing nofollow-prefix expansion versus native final follow
+PASS error/fast/stat: missing object leaves output unchanged
+PASS error/fast/stat: empty and null paths preserve errors
+PASS error/fast/stat: non-directory ancestor and looping final link
+PASS contract/fast/stat64: regular metadata, flags and existing guest owner conversion
+PASS contract/fast/stat64: absolute guest symlink and final-link policy
+PASS contract/fast/stat64: walk parent component retains guest root
+PASS contract/fast/stat64: case-insensitive directory and final component
+PASS contract/fast/stat64: relative directory symlink keeps ancestor traversal
+PASS contract/fast/stat64: relative final symlink keeps follow policy
+PASS contract/fast/stat64: dangling final symlink distinguishes stat from lstat
+PASS contract/fast/stat64: relative directory or per-thread cwd
+PASS contract/fast/stat64: native cwd outside prefix
+PASS contract/fast/stat64: explicit host export ignores absolute-path dirfd
+PASS compatibility/fast/stat64: existing nofollow-prefix expansion versus native final follow
+PASS error/fast/stat64: missing object leaves output unchanged
+PASS error/fast/stat64: empty and null paths preserve errors
+PASS error/fast/stat64: non-directory ancestor and looping final link
+PASS contract/fast/lstat: regular metadata, flags and existing guest owner conversion
+PASS contract/fast/lstat: absolute guest symlink and final-link policy
+PASS contract/fast/lstat: walk parent component retains guest root
+PASS contract/fast/lstat: case-insensitive directory and final component
+PASS contract/fast/lstat: relative directory symlink keeps ancestor traversal
+PASS contract/fast/lstat: relative final symlink keeps follow policy
+PASS contract/fast/lstat: dangling final symlink distinguishes stat from lstat
+PASS contract/fast/lstat: relative directory or per-thread cwd
+PASS contract/fast/lstat: native cwd outside prefix
+PASS contract/fast/lstat: explicit host export ignores absolute-path dirfd
+PASS compatibility/fast/lstat: existing nofollow-prefix expansion versus native final follow
+PASS error/fast/lstat: missing object leaves output unchanged
+PASS error/fast/lstat: empty and null paths preserve errors
+PASS error/fast/lstat: non-directory ancestor and looping final link
+PASS contract/fast/lstat64: regular metadata, flags and existing guest owner conversion
+PASS contract/fast/lstat64: absolute guest symlink and final-link policy
+PASS contract/fast/lstat64: walk parent component retains guest root
+PASS contract/fast/lstat64: case-insensitive directory and final component
+PASS contract/fast/lstat64: relative directory symlink keeps ancestor traversal
+PASS contract/fast/lstat64: relative final symlink keeps follow policy
+PASS contract/fast/lstat64: dangling final symlink distinguishes stat from lstat
+PASS contract/fast/lstat64: relative directory or per-thread cwd
+PASS contract/fast/lstat64: native cwd outside prefix
+PASS contract/fast/lstat64: explicit host export ignores absolute-path dirfd
+PASS compatibility/fast/lstat64: existing nofollow-prefix expansion versus native final follow
+PASS error/fast/lstat64: missing object leaves output unchanged
+PASS error/fast/lstat64: empty and null paths preserve errors
+PASS error/fast/lstat64: non-directory ancestor and looping final link
+PASS contract/fast/fstatat: regular metadata, flags and existing guest owner conversion
+PASS contract/fast/fstatat: absolute guest symlink and final-link policy
+PASS contract/fast/fstatat: walk parent component retains guest root
+PASS contract/fast/fstatat: case-insensitive directory and final component
+PASS contract/fast/fstatat: relative directory symlink keeps ancestor traversal
+PASS contract/fast/fstatat: relative final symlink keeps follow policy
+PASS contract/fast/fstatat: dangling final symlink distinguishes stat from lstat
+PASS contract/fast/fstatat: relative directory or per-thread cwd
+PASS contract/fast/fstatat: native cwd outside prefix
+PASS contract/fast/fstatat: explicit host export ignores absolute-path dirfd
+PASS compatibility/fast/fstatat: existing nofollow-prefix expansion versus native final follow
+PASS error/fast/fstatat: missing object leaves output unchanged
+PASS error/fast/fstatat: empty and null paths preserve errors
+PASS error/fast/fstatat: non-directory ancestor and looping final link
+PASS contract/fast/fstatat64: regular metadata, flags and existing guest owner conversion
+PASS contract/fast/fstatat64: absolute guest symlink and final-link policy
+PASS contract/fast/fstatat64: walk parent component retains guest root
+PASS contract/fast/fstatat64: case-insensitive directory and final component
+PASS contract/fast/fstatat64: relative directory symlink keeps ancestor traversal
+PASS contract/fast/fstatat64: relative final symlink keeps follow policy
+PASS contract/fast/fstatat64: dangling final symlink distinguishes stat from lstat
+PASS contract/fast/fstatat64: relative directory or per-thread cwd
+PASS contract/fast/fstatat64: native cwd outside prefix
+PASS contract/fast/fstatat64: explicit host export ignores absolute-path dirfd
+PASS compatibility/fast/fstatat64: existing nofollow-prefix expansion versus native final follow
+PASS error/fast/fstatat64: missing object leaves output unchanged
+PASS error/fast/fstatat64: empty and null paths preserve errors
+PASS error/fast/fstatat64: non-directory ancestor and looping final link
+PASS flags/fast/fstatat: expansion errors precede invalid flags; absent lookup follows
+PASS flags/fast/fstatat: expansion errors precede invalid flags; absent lookup follows
+PASS flags/fast/fstatat: expansion errors precede invalid flags; absent lookup follows
+PASS flags/fast/fstatat: existing FDONLY and NOFOLLOW_ANY limitations retained
+PASS descriptor/fast/fstatat: relative descriptor validation and absolute override
+PASS descriptor/fast/fstatat: O_PATH directory is accepted without a read-open
+PASS proc/fast/fstatat: native pipe magic-link object without a read-open
+PASS proc/fast/fstatat: native pipe magic-link final nofollow
+PASS flags/fast/fstatat64: expansion errors precede invalid flags; absent lookup follows
+PASS flags/fast/fstatat64: expansion errors precede invalid flags; absent lookup follows
+PASS flags/fast/fstatat64: expansion errors precede invalid flags; absent lookup follows
+PASS flags/fast/fstatat64: existing FDONLY and NOFOLLOW_ANY limitations retained
+PASS descriptor/fast/fstatat64: relative descriptor validation and absolute override
+PASS descriptor/fast/fstatat64: O_PATH directory is accepted without a read-open
+PASS proc/fast/fstatat64: native pipe magic-link object without a read-open
+PASS proc/fast/fstatat64: native pipe magic-link final nofollow
+PASS replacement after binding/fast/stat: renamed original and replacement stay distinct
+PASS ownership/fast/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/stat: unlinked original and replacement stay distinct
+PASS ownership/fast/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/stat: renamed original and replacement stay distinct
+PASS ownership/fast/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/stat: unlinked original and replacement stay distinct
+PASS ownership/fast/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/stat64: renamed original and replacement stay distinct
+PASS ownership/fast/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/stat64: unlinked original and replacement stay distinct
+PASS ownership/fast/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/stat64: renamed original and replacement stay distinct
+PASS ownership/fast/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/stat64: unlinked original and replacement stay distinct
+PASS ownership/fast/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/lstat: renamed original and replacement stay distinct
+PASS ownership/fast/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/lstat: unlinked original and replacement stay distinct
+PASS ownership/fast/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/lstat: renamed original and replacement stay distinct
+PASS ownership/fast/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/lstat: unlinked original and replacement stay distinct
+PASS ownership/fast/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/lstat64: renamed original and replacement stay distinct
+PASS ownership/fast/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/lstat64: unlinked original and replacement stay distinct
+PASS ownership/fast/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/lstat64: renamed original and replacement stay distinct
+PASS ownership/fast/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/lstat64: unlinked original and replacement stay distinct
+PASS ownership/fast/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/fstatat: renamed original and replacement stay distinct
+PASS ownership/fast/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/fstatat: unlinked original and replacement stay distinct
+PASS ownership/fast/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/fstatat: renamed original and replacement stay distinct
+PASS ownership/fast/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/fstatat: unlinked original and replacement stay distinct
+PASS ownership/fast/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/fstatat64: renamed original and replacement stay distinct
+PASS ownership/fast/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/fast/fstatat64: unlinked original and replacement stay distinct
+PASS ownership/fast/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/fstatat64: renamed original and replacement stay distinct
+PASS ownership/fast/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/fast/fstatat64: unlinked original and replacement stay distinct
+PASS ownership/fast/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS failure/fast/stat: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/fast/stat: descriptor reused at release survives later return cleanup
+PASS failure/fast/stat64: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/fast/stat64: descriptor reused at release survives later return cleanup
+PASS failure/fast/lstat: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/fast/lstat: descriptor reused at release survives later return cleanup
+PASS failure/fast/lstat64: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/fast/lstat64: descriptor reused at release survives later return cleanup
+PASS failure/fast/fstatat: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/fast/fstatat: descriptor reused at release survives later return cleanup
+PASS failure/fast/fstatat64: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/fast/fstatat64: descriptor reused at release survives later return cleanup
+PASS fast descriptor exhaustion is explicit without pathname metadata fallback
+PASS fast path owns and releases descriptor zero
+PASS owned API uses complete compatibility walk
+PASS owned API returns O_PATH and close-on-exec without a read grant
+PASS owned O_PATH reference cannot read file data
+PASS owned API pins final symlink itself
+PASS owned API rejects unknown final policy bits
+PASS contract/walk/stat: regular metadata, flags and existing guest owner conversion
+PASS contract/walk/stat: absolute guest symlink and final-link policy
+PASS contract/walk/stat: walk parent component retains guest root
+PASS contract/walk/stat: case-insensitive directory and final component
+PASS contract/walk/stat: relative directory symlink keeps ancestor traversal
+PASS contract/walk/stat: relative final symlink keeps follow policy
+PASS contract/walk/stat: dangling final symlink distinguishes stat from lstat
+PASS contract/walk/stat: relative directory or per-thread cwd
+PASS contract/walk/stat: native cwd outside prefix
+PASS contract/walk/stat: explicit host export ignores absolute-path dirfd
+PASS compatibility/walk/stat: existing nofollow-prefix expansion versus native final follow
+PASS error/walk/stat: missing object leaves output unchanged
+PASS error/walk/stat: empty and null paths preserve errors
+PASS error/walk/stat: non-directory ancestor and looping final link
+PASS contract/walk/stat64: regular metadata, flags and existing guest owner conversion
+PASS contract/walk/stat64: absolute guest symlink and final-link policy
+PASS contract/walk/stat64: walk parent component retains guest root
+PASS contract/walk/stat64: case-insensitive directory and final component
+PASS contract/walk/stat64: relative directory symlink keeps ancestor traversal
+PASS contract/walk/stat64: relative final symlink keeps follow policy
+PASS contract/walk/stat64: dangling final symlink distinguishes stat from lstat
+PASS contract/walk/stat64: relative directory or per-thread cwd
+PASS contract/walk/stat64: native cwd outside prefix
+PASS contract/walk/stat64: explicit host export ignores absolute-path dirfd
+PASS compatibility/walk/stat64: existing nofollow-prefix expansion versus native final follow
+PASS error/walk/stat64: missing object leaves output unchanged
+PASS error/walk/stat64: empty and null paths preserve errors
+PASS error/walk/stat64: non-directory ancestor and looping final link
+PASS contract/walk/lstat: regular metadata, flags and existing guest owner conversion
+PASS contract/walk/lstat: absolute guest symlink and final-link policy
+PASS contract/walk/lstat: walk parent component retains guest root
+PASS contract/walk/lstat: case-insensitive directory and final component
+PASS contract/walk/lstat: relative directory symlink keeps ancestor traversal
+PASS contract/walk/lstat: relative final symlink keeps follow policy
+PASS contract/walk/lstat: dangling final symlink distinguishes stat from lstat
+PASS contract/walk/lstat: relative directory or per-thread cwd
+PASS contract/walk/lstat: native cwd outside prefix
+PASS contract/walk/lstat: explicit host export ignores absolute-path dirfd
+PASS compatibility/walk/lstat: existing nofollow-prefix expansion versus native final follow
+PASS error/walk/lstat: missing object leaves output unchanged
+PASS error/walk/lstat: empty and null paths preserve errors
+PASS error/walk/lstat: non-directory ancestor and looping final link
+PASS contract/walk/lstat64: regular metadata, flags and existing guest owner conversion
+PASS contract/walk/lstat64: absolute guest symlink and final-link policy
+PASS contract/walk/lstat64: walk parent component retains guest root
+PASS contract/walk/lstat64: case-insensitive directory and final component
+PASS contract/walk/lstat64: relative directory symlink keeps ancestor traversal
+PASS contract/walk/lstat64: relative final symlink keeps follow policy
+PASS contract/walk/lstat64: dangling final symlink distinguishes stat from lstat
+PASS contract/walk/lstat64: relative directory or per-thread cwd
+PASS contract/walk/lstat64: native cwd outside prefix
+PASS contract/walk/lstat64: explicit host export ignores absolute-path dirfd
+PASS compatibility/walk/lstat64: existing nofollow-prefix expansion versus native final follow
+PASS error/walk/lstat64: missing object leaves output unchanged
+PASS error/walk/lstat64: empty and null paths preserve errors
+PASS error/walk/lstat64: non-directory ancestor and looping final link
+PASS contract/walk/fstatat: regular metadata, flags and existing guest owner conversion
+PASS contract/walk/fstatat: absolute guest symlink and final-link policy
+PASS contract/walk/fstatat: walk parent component retains guest root
+PASS contract/walk/fstatat: case-insensitive directory and final component
+PASS contract/walk/fstatat: relative directory symlink keeps ancestor traversal
+PASS contract/walk/fstatat: relative final symlink keeps follow policy
+PASS contract/walk/fstatat: dangling final symlink distinguishes stat from lstat
+PASS contract/walk/fstatat: relative directory or per-thread cwd
+PASS contract/walk/fstatat: native cwd outside prefix
+PASS contract/walk/fstatat: explicit host export ignores absolute-path dirfd
+PASS compatibility/walk/fstatat: existing nofollow-prefix expansion versus native final follow
+PASS error/walk/fstatat: missing object leaves output unchanged
+PASS error/walk/fstatat: empty and null paths preserve errors
+PASS error/walk/fstatat: non-directory ancestor and looping final link
+PASS contract/walk/fstatat64: regular metadata, flags and existing guest owner conversion
+PASS contract/walk/fstatat64: absolute guest symlink and final-link policy
+PASS contract/walk/fstatat64: walk parent component retains guest root
+PASS contract/walk/fstatat64: case-insensitive directory and final component
+PASS contract/walk/fstatat64: relative directory symlink keeps ancestor traversal
+PASS contract/walk/fstatat64: relative final symlink keeps follow policy
+PASS contract/walk/fstatat64: dangling final symlink distinguishes stat from lstat
+PASS contract/walk/fstatat64: relative directory or per-thread cwd
+PASS contract/walk/fstatat64: native cwd outside prefix
+PASS contract/walk/fstatat64: explicit host export ignores absolute-path dirfd
+PASS compatibility/walk/fstatat64: existing nofollow-prefix expansion versus native final follow
+PASS error/walk/fstatat64: missing object leaves output unchanged
+PASS error/walk/fstatat64: empty and null paths preserve errors
+PASS error/walk/fstatat64: non-directory ancestor and looping final link
+PASS flags/walk/fstatat: expansion errors precede invalid flags; absent lookup follows
+PASS flags/walk/fstatat: expansion errors precede invalid flags; absent lookup follows
+PASS flags/walk/fstatat: expansion errors precede invalid flags; absent lookup follows
+PASS flags/walk/fstatat: existing FDONLY and NOFOLLOW_ANY limitations retained
+PASS descriptor/walk/fstatat: relative descriptor validation and absolute override
+PASS descriptor/walk/fstatat: O_PATH directory is accepted without a read-open
+PASS proc/walk/fstatat: native pipe magic-link object without a read-open
+PASS proc/walk/fstatat: native pipe magic-link final nofollow
+PASS flags/walk/fstatat64: expansion errors precede invalid flags; absent lookup follows
+PASS flags/walk/fstatat64: expansion errors precede invalid flags; absent lookup follows
+PASS flags/walk/fstatat64: expansion errors precede invalid flags; absent lookup follows
+PASS flags/walk/fstatat64: existing FDONLY and NOFOLLOW_ANY limitations retained
+PASS descriptor/walk/fstatat64: relative descriptor validation and absolute override
+PASS descriptor/walk/fstatat64: O_PATH directory is accepted without a read-open
+PASS proc/walk/fstatat64: native pipe magic-link object without a read-open
+PASS proc/walk/fstatat64: native pipe magic-link final nofollow
+PASS replacement after binding/walk/stat: renamed original and replacement stay distinct
+PASS ownership/walk/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/stat: unlinked original and replacement stay distinct
+PASS ownership/walk/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/stat: renamed original and replacement stay distinct
+PASS ownership/walk/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/stat: unlinked original and replacement stay distinct
+PASS ownership/walk/stat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/stat64: renamed original and replacement stay distinct
+PASS ownership/walk/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/stat64: unlinked original and replacement stay distinct
+PASS ownership/walk/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/stat64: renamed original and replacement stay distinct
+PASS ownership/walk/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/stat64: unlinked original and replacement stay distinct
+PASS ownership/walk/stat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/lstat: renamed original and replacement stay distinct
+PASS ownership/walk/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/lstat: unlinked original and replacement stay distinct
+PASS ownership/walk/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/lstat: renamed original and replacement stay distinct
+PASS ownership/walk/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/lstat: unlinked original and replacement stay distinct
+PASS ownership/walk/lstat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/lstat64: renamed original and replacement stay distinct
+PASS ownership/walk/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/lstat64: unlinked original and replacement stay distinct
+PASS ownership/walk/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/lstat64: renamed original and replacement stay distinct
+PASS ownership/walk/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/lstat64: unlinked original and replacement stay distinct
+PASS ownership/walk/lstat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/fstatat: renamed original and replacement stay distinct
+PASS ownership/walk/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/fstatat: unlinked original and replacement stay distinct
+PASS ownership/walk/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/fstatat: renamed original and replacement stay distinct
+PASS ownership/walk/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/fstatat: unlinked original and replacement stay distinct
+PASS ownership/walk/fstatat: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/fstatat64: renamed original and replacement stay distinct
+PASS ownership/walk/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after binding/walk/fstatat64: unlinked original and replacement stay distinct
+PASS ownership/walk/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/fstatat64: renamed original and replacement stay distinct
+PASS ownership/walk/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS replacement after native stat/walk/fstatat64: unlinked original and replacement stay distinct
+PASS ownership/walk/fstatat64: held O_PATH xattr read followed by one descriptor release
+PASS failure/walk/stat: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/walk/stat: descriptor reused at release survives later return cleanup
+PASS failure/walk/stat64: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/walk/stat64: descriptor reused at release survives later return cleanup
+PASS failure/walk/lstat: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/walk/lstat: descriptor reused at release survives later return cleanup
+PASS failure/walk/lstat64: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/walk/lstat64: descriptor reused at release survives later return cleanup
+PASS failure/walk/fstatat: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/walk/fstatat: descriptor reused at release survives later return cleanup
+PASS failure/walk/fstatat64: metadata error closes once, preserves output and skips BSD flags
+PASS reuse/walk/fstatat64: descriptor reused at release survives later return cleanup
+PASS walk descriptor exhaustion is explicit without pathname metadata fallback
+PASS walk owns and releases descriptor zero
+PASS metadata controls retain no extra native descriptors
+RESULT 335 checks, 0 failures

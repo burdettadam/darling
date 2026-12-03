@@ -56,4 +56,5 @@ add_darling_executable(launchd ${launchd_sources})
 target_link_libraries(launchd bsm.0)
 
 install(TARGETS launchd DESTINATION libexec/darling/sbin)
+darling_declare_guest_metadata(PATH sbin/launchd TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)
 

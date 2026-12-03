@@ -7,6 +7,14 @@ questions and answers; it was not a separate owner of the remaining milestone 1
 code. Milestones 1–6 now continue together with separately reviewable component
 changes and independent acceptance gates.
 
+The subsequent [larger local development batch](LOCAL-BATCH-2026-12-02.md)
+extends framework/executable declarations, connects the server declaration
+reader/object binder, and adds protocol-3 acknowledged exec cancellation with
+native failure rollback. Its nine focused drivers passed in 14.439 seconds;
+the code and local evidence are published separately without a new full CI
+execution. Future full compositions require 147 host names. Candidate 18 below
+remains the latest complete execution; local passes do not change its ledger.
+
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
 eighteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
 compilation and installation succeeded; all 146 required host tests and both
@@ -616,7 +624,12 @@ The new recipe case tests the producer and failure controls; the actual
 privileged namespace execution runs separately before source preparation on
 the same approved public runner. No package acceptance prerequisite is waived.
 
-## Local validation and limits
+## Historical local validation through candidate 18
+
+This table preserves the earlier source increments and their original local
+counts. The later [metadata/exec batch](LOCAL-BATCH-2026-12-02.md) has its own
+33-case producer, 130-check reader, protocol-3 controls and nine-driver report;
+those results do not retroactively alter this history.
 
 | Check | Recorded local result | What it establishes |
 |---|---:|---|
@@ -657,6 +670,11 @@ phases and collected their new matching receipts. Its independently collected
 ledger remains 9/10/5; missing or failed guest prerequisites remain explicit.
 
 ## Next shared filesystem implementation boundary
+
+The progression below records the foundations through candidate 18. The later
+[local batch](LOCAL-BATCH-2026-12-02.md) adds framework/executable declarations
+and the production reader/binder; ownership authentication and coherent
+operation authorization remain outstanding.
 
 The current source has several distinct ownership views. Both stat conversion
 ABIs substitute the querying process's guest IDs, while attribute-list scalar
@@ -726,8 +744,10 @@ control showing that a false selected component otherwise installs all catalogs.
 The 28 initial records cover 14 directories and 14 links; source installation
 commands remain unchanged. Local comparison preserves all 34 lower objects'
 native types, IDs, modes and link targets. A stale catalog is not a generation
-or installation proof. Executable/framework coverage and server admission are
-still needed before shared ownership/access or set-ID activation.
+or installation proof. At candidate 18, executable/framework coverage and the
+server reader/admission were still absent. The subsequent batch extends coverage
+and adds the reader; complete required coverage, authentication and admission
+are still needed before shared ownership/access or set-ID activation.
 
 The eighteenth composition required and passed 146 host cases: the prior 144
 plus the ordinary-install declaration control and the separate native process-event
@@ -741,7 +761,7 @@ supporting evidence:
 
 | Dependency | Required decision or evidence |
 |---|---|
-| Trusted image origin | Installation supplies explicit guest metadata under the user's accepted decision. Implement its producer/admission and generation, record genuine setup-created origins, and distinguish pre-existing prefix objects. `mirrorBelow` currently leaves no origin record for mirrored upper directories. A matching pathname cannot confer root ownership. |
+| Trusted image origin | Installation supplies explicit guest metadata under the user's accepted decision. Complete required producer coverage and implement authentication, admission and generation beyond the new reader/binder; record genuine setup-created origins and distinguish pre-existing prefix objects. `mirrorBelow` currently leaves no origin record for mirrored upper directories. A matching pathname cannot confer root ownership. |
 | Persistent object identity | Select and document a representation that covers hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse, interrupted updates and existing-prefix migration. Current native metadata observations are not durable object keys. |
 | Mounted backend behavior | The separate fixed native experiment completed the existing mount request and measured alias divergence after write/rename, with lower/upper/work sharing one ext4 backing mount. The actual request included `index=off`; mountinfo did not report it. Preserve this scope when selecting persistent object semantics. Any proposed option change needs its own capability evidence and recorded decision. |
 | Native backing access | The fixed lower-map experiment below establishes restrictive owner-bit reads/search/copy-up for one ext4/kernel configuration. General native DAC override and coherent guest authorization remain unresolved. Preserve the invoking user's native credentials and native host restrictions; a logical owner record alone grants no native access. |

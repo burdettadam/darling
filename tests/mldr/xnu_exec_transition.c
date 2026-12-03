@@ -36,7 +36,7 @@
 typedef uint64_t linux_sigset_t;
 struct linux_sockaddr_un { unsigned short sun_family; char sun_path[108]; };
 
-enum descriptor_kind { IMAGE, PIPE_READ, PIPE_WRITE };
+enum descriptor_kind { IMAGE, PIPE_READ, PIPE_WRITE, LIFETIME_HANDOFF };
 struct descriptor { int fd; enum descriptor_kind kind; bool open; };
 static struct descriptor owned[16];
 static unsigned owned_count;
@@ -56,8 +56,15 @@ static struct {
     uint64_t path_length, identity, attempt;
     int path_error, expand_error, expand_error_at, open_error, read_error;
     int pipe_error, checkout_error, exec_error, cancel_error;
+    int cancel_rpc_error;
+    uint64_t cancelled_identity, cancelled_attempt;
+    unsigned cancel_rpc_calls;
+    bool cancel_rpc_after_cleanup, cancel_rpc_without_exec_signal_block;
     int image_getfd_error, image_setfd_error, classified_fd, checkout_image_fd;
+    int signal_block_error, signal_restore_error, lifetime_getfd_error, lifetime_dup_error;
+    int lifetime_duplicate, lifetime_at_exec, lifetime_original_flags_at_exec;
     unsigned image_getfd_calls, image_setfd_calls;
+    unsigned lifetime_getfd_calls, lifetime_dup_calls, signal_restore_calls;
     bool replace_image_after_read, replaced_image, reuse_image_on_close;
     bool image_open_at_exec, image_inheritable_at_exec, image_same_at_exec;
     bool nofile;
@@ -65,8 +72,8 @@ static struct {
     unsigned checkout_calls, exec_calls, cancel_calls, block_calls, unblock_calls;
     unsigned xtrace_calls, conversion_calls, bad_close_calls;
     bool checkout_managed, pipe_cloexec, read_closed_at_exec, writer_cloexec_at_exec;
-    bool lifetime_open_at_exec, lifetime_inheritable_at_exec;
-    uint64_t signal_mask;
+    bool lifetime_open_at_exec, lifetime_inheritable_at_exec, lifetime_same_at_exec;
+    uint64_t signal_mask, initial_signal_mask, signal_mask_at_exec;
     char exec_path[4096];
     char argv[16][512], env[24][512];
     unsigned argc, envc;
@@ -118,6 +125,7 @@ static void reset_image(const void* bytes, size_t length) {
     cleanup_case();
     memset(&observed, 0, sizeof(observed));
     observed.classified_fd = observed.checkout_image_fd = -1;
+    observed.lifetime_duplicate = observed.lifetime_at_exec = -1;
     observed.version = DSERVER_EXEC_PROTOCOL_VERSION;
     observed.path_length = strlen("/runtime/mldr");
     observed.identity = UINT64_C(9385764210123456789);
@@ -277,6 +285,15 @@ static int dserver_rpc_checkout(int read_fd, bool managed
     return observed.checkout_error ? -observed.checkout_error : 0;
 }
 
+static int dserver_rpc_exec_cancel(uint64_t identity, uint64_t attempt) {
+    ++observed.cancel_rpc_calls;
+    observed.cancelled_identity = identity;
+    observed.cancelled_attempt = attempt;
+    observed.cancel_rpc_after_cleanup = active_count() == 0 && observed.cancel_calls == 1;
+    observed.cancel_rpc_without_exec_signal_block = observed.signal_mask == observed.initial_signal_mask;
+    return observed.cancel_rpc_error ? -observed.cancel_rpc_error : 0;
+}
+
 static void _xtrace_execve_inject(const char*** environment) {
     (void)environment;
     ++observed.xtrace_calls;
@@ -305,8 +322,18 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     if (number == __NR_rt_sigprocmask) {
         if (fourth != sizeof(linux_sigset_t)) setup_failure("signal mask width");
         uint64_t mask = *(const uint64_t*)second;
-        if (first == 0) { ++observed.block_calls; observed.signal_mask |= mask; }
+        if (first == 0) {
+            ++observed.block_calls;
+            if (observed.signal_block_error) return -observed.signal_block_error;
+            if (third) *(uint64_t*)third = observed.signal_mask;
+            observed.signal_mask |= mask;
+        }
         else if (first == 1) { ++observed.unblock_calls; observed.signal_mask &= ~mask; }
+        else if (first == 2) {
+            ++observed.signal_restore_calls;
+            if (observed.signal_restore_error) return -observed.signal_restore_error;
+            observed.signal_mask = mask;
+        }
         else setup_failure("unexpected signal mask operation");
         return 0;
     }
@@ -320,7 +347,20 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
                 ++observed.image_setfd_calls;
                 if (observed.image_setfd_error) return -observed.image_setfd_error;
             } else setup_failure("unexpected image descriptor operation");
-        } else if ((int)first != fixture_lifetime[1] || second != F_SETFD) {
+        } else if ((int)first == fixture_lifetime[1]) {
+            if (second == F_GETFD) {
+                ++observed.lifetime_getfd_calls;
+                if (observed.lifetime_getfd_error) return -observed.lifetime_getfd_error;
+            } else if (second == F_DUPFD) {
+                ++observed.lifetime_dup_calls;
+                if (observed.lifetime_dup_error) return -observed.lifetime_dup_error;
+                int result = fcntl((int)first, (int)second, (int)third);
+                if (result < 0) setup_failure("duplicate lifetime writer");
+                observed.lifetime_duplicate = result;
+                track(result, LIFETIME_HANDOFF);
+                return result;
+            } else if (second != F_SETFD) setup_failure("unexpected lifetime descriptor operation");
+        } else {
             setup_failure("unexpected native fcntl");
         }
         int result = fcntl((int)first, (int)second, (int)third);
@@ -329,6 +369,7 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     if (number == __NR_faccessat) return -ENOENT;
     if (number != __NR_execve) setup_failure("unexpected native syscall");
     ++observed.exec_calls;
+    observed.signal_mask_at_exec = observed.signal_mask;
     const char* path = (const char*)first;
     if (strlen(path) >= sizeof(observed.exec_path)) setup_failure("outgoing exec path");
     strcpy(observed.exec_path, path);
@@ -341,8 +382,20 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
         if (owned[i].kind == PIPE_WRITE && owned[i].open)
             observed.writer_cloexec_at_exec = (fcntl(owned[i].fd, F_GETFD) & FD_CLOEXEC) != 0;
     }
-    observed.lifetime_open_at_exec = fixture_lifetime[1] >= 0 && fcntl(fixture_lifetime[1], F_GETFD) >= 0;
-    observed.lifetime_inheritable_at_exec = observed.lifetime_open_at_exec && !(fcntl(fixture_lifetime[1], F_GETFD) & FD_CLOEXEC);
+    observed.lifetime_original_flags_at_exec = fcntl(fixture_lifetime[1], F_GETFD);
+    for (unsigned i = 0; i < observed.envc; ++i) {
+        const char* prefix = "__mldr_lifetime_pipe=";
+        if (strncmp(observed.env[i], prefix, strlen(prefix)) == 0)
+            observed.lifetime_at_exec = (int)strtol(observed.env[i] + strlen(prefix), NULL, 10);
+    }
+    observed.lifetime_open_at_exec = observed.lifetime_at_exec >= 0 && fcntl(observed.lifetime_at_exec, F_GETFD) >= 0;
+    observed.lifetime_inheritable_at_exec = observed.lifetime_open_at_exec && !(fcntl(observed.lifetime_at_exec, F_GETFD) & FD_CLOEXEC);
+    struct stat inherited_lifetime, original_lifetime;
+    observed.lifetime_same_at_exec = observed.lifetime_open_at_exec &&
+        fstat(observed.lifetime_at_exec, &inherited_lifetime) == 0 &&
+        fstat(fixture_lifetime[1], &original_lifetime) == 0 &&
+        inherited_lifetime.st_dev == original_lifetime.st_dev && inherited_lifetime.st_ino == original_lifetime.st_ino &&
+        (fcntl(observed.lifetime_at_exec, F_GETFL) & O_ACCMODE) == O_WRONLY;
     struct descriptor* image = active(observed.classified_fd);
     observed.image_open_at_exec = image && image->kind == IMAGE && fcntl(image->fd, F_GETFD) >= 0;
     observed.image_inheritable_at_exec = observed.image_open_at_exec && !(fcntl(image->fd, F_GETFD) & FD_CLOEXEC);
@@ -392,8 +445,8 @@ static void check_return_cleanup(bool cancellation, const char* description) {
 }
 
 static void version_and_path_rejection(void) {
-    const uint32_t rejected_versions[] = {0, 1, DSERVER_EXEC_PROTOCOL_VERSION + 1};
-    for (unsigned i = 0; i < 3; ++i) {
+    const uint32_t rejected_versions[] = {0, 1, 2, DSERVER_EXEC_PROTOCOL_VERSION + 1};
+    for (unsigned i = 0; i < sizeof(rejected_versions) / sizeof(rejected_versions[0]); ++i) {
         reset_macho(); observed.version = rejected_versions[i];
         long result = sys_execve("/guest/program", arguments, environment);
         CHECK(result == -EPROTONOSUPPORT, "an absent or unsupported protocol version is rejected");
@@ -415,7 +468,11 @@ static void managed_carrier_and_error(void) {
     long result = sys_execve("/guest/program", arguments, environment);
     CHECK(result == -EACCES - 1000 && observed.exec_calls == 1 && observed.checkout_calls == 1 && observed.checkout_managed,
         "a managed invocation reaches native exec only after successful checkout");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=2:9385764210123456789:17293822569102704641"),
+    CHECK(observed.cancel_rpc_calls == 1 && observed.cancelled_identity == observed.identity &&
+        observed.cancelled_attempt == observed.attempt && observed.cancel_rpc_after_cleanup &&
+        observed.cancel_rpc_without_exec_signal_block,
+        "returned managed failure retires the exact tuple after descriptor cleanup and signal unblock");
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=3:9385764210123456789:17293822569102704641"),
         "the outgoing carrier is exactly the returned Process identity and attempt in their defined order");
     CHECK(!env_contains("__mldr_exec=1:17:19") && !env_contains("__mldr_exec=bad") && env_contains("KEEP=one") &&
         env_contains("KEEP=two") && env_contains("__mldr_exec_extra=keep"), "supplied private carriers are removed while ordinary and similarly named entries survive");
@@ -435,14 +492,15 @@ static void managed_carrier_and_error(void) {
         "managed argument routing retains the original guest program arguments");
     CHECK(observed.pipe_cloexec && observed.read_closed_at_exec && observed.writer_cloexec_at_exec,
         "checkout descriptors are close-on-exec and the caller's read end is closed before native exec");
-    CHECK(observed.cancel_calls == 1 && observed.block_calls == 1 && observed.unblock_calls == 1 && observed.signal_mask == 0 && observed.xtrace_calls == 1,
-        "returned native failure cancels once and balances this invocation's signal-mask operations");
+    CHECK(observed.cancel_calls == 1 && observed.block_calls == 1 && observed.signal_restore_calls == 1 &&
+        observed.unblock_calls == 0 && observed.signal_mask == 0 && observed.xtrace_calls == 1,
+        "returned native failure cancels once and restores the captured signal mask");
     check_return_cleanup(true, "returned native failure closes every caller-owned descriptor");
     CHECK(original_image(server_image), "closing the caller image reference preserves the independent retained server reference");
 
     reset_macho(); observed.identity = UINT64_MAX - 1; observed.attempt = UINT64_MAX;
     (void)sys_execve("/guest/program", arguments, NULL);
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=2:18446744073709551614:18446744073709551615"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=3:18446744073709551614:18446744073709551615"),
         "wide identities are formatted completely with a null incoming environment");
     check_return_cleanup(true, "wide identity formatting retains returned-error cleanup");
 }
@@ -453,6 +511,8 @@ static void checkout_and_format_failures(void) {
         "checkout failure returns its converted error without attempting native exec");
     CHECK(observed.cancel_calls == 1 && observed.block_calls == 0 && observed.xtrace_calls == 0,
         "a possibly prepared failed checkout is cancelled before loader handoff");
+    CHECK(observed.cancel_rpc_calls == 0,
+        "a refused or lost checkout reply uses its listener rather than acknowledging an unconfirmed tuple");
     check_return_cleanup(true, "checkout failure closes both local listener endpoints");
     CHECK(original_image(server_image), "a prepared checkout refusal closes the local image without closing its transferred reference");
     for (unsigned field = 0; field < 2; ++field) {
@@ -462,6 +522,8 @@ static void checkout_and_format_failures(void) {
             "an incomplete returned transition tuple is rejected after checkout");
         CHECK(observed.cancel_calls == 1 && observed.block_calls == 0 && observed.xtrace_calls == 0,
             "tuple rejection cancels without entering native exec preparation");
+        CHECK(observed.cancel_rpc_calls == 0,
+            "an incomplete tuple cannot manufacture an exact cancellation request");
         check_return_cleanup(true, "tuple rejection closes all caller-owned descriptors");
     }
 }
@@ -491,11 +553,14 @@ static void script_native_and_borrowed_state(void) {
         strcmp(observed.argv[1], "/mapped/bin/sh") == 0 && strcmp(observed.argv[2], "-f") == 0 && strcmp(observed.argv[3], "/guest/script") == 0 &&
         strcmp(observed.argv[4], "argument") == 0,
         "script routing uses the managed transition and preserves interpreter arguments");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=2:9385764210123456789:17293822569102704641"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=3:9385764210123456789:17293822569102704641"),
         "scripts receive the same exact newly issued carrier contract");
     CHECK(observed.checkout_image_fd == -1 && server_image == -1 && env_count("__mldr_exec_fd=") == 0 &&
         env_contains("__mldr_exec_fd_extra=keep") && !observed.image_open_at_exec,
         "scripts strip supplied image carriers and send no script descriptor in place of the interpreter");
+    CHECK(observed.cancel_rpc_calls == 1 && observed.cancelled_identity == observed.identity &&
+        observed.cancelled_attempt == observed.attempt && observed.cancel_rpc_after_cleanup,
+        "a returning script-loader failure acknowledges its managed attempt without an image descriptor");
     check_return_cleanup(true, "script native-exec failure closes caller-owned descriptors");
     reset_image(script, sizeof(script) - 1); observed.expand_error = ENOENT; observed.expand_error_at = 2;
     CHECK(sys_execve("/guest/script", arguments, environment) == -ENOENT - 1000 && observed.checkout_calls == 0,
@@ -513,16 +578,21 @@ static void script_native_and_borrowed_state(void) {
     CHECK(observed.checkout_image_fd == -1 && server_image == -1 && !observed.image_open_at_exec &&
         observed.image_getfd_calls == 0 && observed.image_setfd_calls == 0,
         "native ELF forwarding has no image descriptor transfer or inheritance-flag changes");
+    CHECK(observed.cancel_rpc_calls == 0,
+        "non-managed exec keeps its existing listener path without a managed cancellation RPC");
     check_return_cleanup(true, "non-managed returned failure retains cancellation and descriptor cleanup");
 
     reset_macho(); observed.nofile = true;
     if (pipe2(fixture_lifetime, O_CLOEXEC) < 0) setup_failure("borrowed lifetime pipe");
     (void)sys_execve("/guest/program", arguments, environment);
     char lifetime[64];
-    snprintf(lifetime, sizeof(lifetime), "__mldr_lifetime_pipe=%d", fixture_lifetime[1]);
-    CHECK(env_contains(lifetime) && env_contains("__mldr_nofile=128,256") && observed.lifetime_open_at_exec && observed.lifetime_inheritable_at_exec,
-        "existing borrowed lifetime and nofile handoff coexist with the new carrier");
-    CHECK(fcntl(fixture_lifetime[1], F_GETFD) >= 0, "returned failure does not close the borrowed lifetime descriptor");
+    snprintf(lifetime, sizeof(lifetime), "__mldr_lifetime_pipe=%d", observed.lifetime_duplicate);
+    CHECK(env_contains(lifetime) && env_contains("__mldr_nofile=128,256") && observed.lifetime_open_at_exec &&
+        observed.lifetime_inheritable_at_exec && observed.lifetime_same_at_exec &&
+        observed.lifetime_original_flags_at_exec == FD_CLOEXEC && observed.lifetime_duplicate != fixture_lifetime[1],
+        "a close-on-exec borrowed lifetime writer hands off an owned inheritable duplicate without changing its flags");
+    CHECK(fcntl(fixture_lifetime[1], F_GETFD) == FD_CLOEXEC && fcntl(observed.lifetime_duplicate, F_GETFD) == -1 && errno == EBADF,
+        "returned failure closes the duplicate while preserving the borrowed lifetime descriptor and flags");
     check_return_cleanup(true, "borrowed handoff still closes all descriptors owned by this exec attempt");
 }
 
@@ -530,11 +600,92 @@ static void cancellation_write_failure(void) {
     reset_macho(); observed.exec_error = ENOEXEC; observed.cancel_error = EPIPE;
     CHECK(sys_execve("/guest/program", arguments, environment) == -ENOEXEC - 1000 && observed.cancel_calls == 1,
         "failure to write cancellation does not overwrite the native exec error");
+    CHECK(observed.cancel_rpc_calls == 1 && observed.cancel_rpc_after_cleanup &&
+        observed.cancel_rpc_without_exec_signal_block,
+        "a failed listener write still attempts acknowledged retirement after local cleanup");
     check_return_cleanup(false, "failed cancellation write still closes the local endpoints");
     unsigned char byte;
     CHECK(server_read >= 0 && read(server_read, &byte, 1) == 0,
         "the write-failure control records EOF rather than claiming delivered cancellation");
     CHECK(original_image(server_image), "failed cancellation still releases the local image while the independent server reference stays valid");
+}
+
+static void cancellation_rpc_errors(void) {
+    const int errors[] = {EIO, EINTR, ESRCH, EBUSY, ESTALE};
+    for (unsigned index = 0; index < sizeof(errors) / sizeof(errors[0]); ++index) {
+        reset_macho();
+        observed.exec_error = E2BIG;
+        observed.cancel_rpc_error = errors[index];
+        CHECK(sys_execve("/guest/program", arguments, environment) == -E2BIG - 1000 &&
+            observed.conversion_calls == 1 && observed.cancel_rpc_calls == 1 &&
+            observed.cancel_rpc_after_cleanup && observed.cancel_rpc_without_exec_signal_block,
+            "a refused, interrupted or lost cancellation reply preserves the original exec error without retry");
+        check_return_cleanup(true,
+            "cancellation RPC failure preserves delivered listener fallback and local descriptor cleanup");
+    }
+    static const unsigned char elf[] = {0x7f, 'E', 'L', 'F', 0, 0, 0, 0};
+    reset_image(elf, sizeof(elf));
+    CHECK(sys_execve("/native/program", arguments, environment) == -EACCES - 1000 &&
+        observed.identity != 0 && observed.attempt != 0 && observed.cancel_rpc_calls == 0,
+        "even an unexpected nonzero tuple cannot make native exec send managed cancellation");
+    check_return_cleanup(true, "native exec keeps only the original listener cancellation path");
+}
+
+static void returned_state_rollback(void) {
+    const uint64_t exec_mask = (UINT64_C(1) << (SIGNAL_SIGEXC_SUSPEND - 1)) |
+        (UINT64_C(1) << (SIGNAL_S2C - 1));
+    const uint64_t prior_masks[] = {0, UINT64_C(1) << (SIGNAL_SIGEXC_SUSPEND - 1),
+        UINT64_C(1) << (SIGNAL_S2C - 1), exec_mask | (UINT64_C(1) << 11)};
+    for (unsigned index = 0; index < sizeof(prior_masks) / sizeof(prior_masks[0]); ++index) {
+        reset_macho();
+        observed.initial_signal_mask = observed.signal_mask = prior_masks[index];
+        observed.exec_error = E2BIG;
+        CHECK(sys_execve("/guest/program", arguments, environment) == -E2BIG - 1000 &&
+            observed.signal_mask_at_exec == (prior_masks[index] | exec_mask) &&
+            observed.signal_mask == prior_masks[index] && observed.signal_restore_calls == 1 &&
+            observed.unblock_calls == 0 && observed.cancel_rpc_calls == 1 &&
+            observed.cancel_rpc_without_exec_signal_block,
+            "native exec gets the temporary block and returned failure restores every pre-existing mask bit before cancellation");
+        check_return_cleanup(true, "mask restoration retains the original error and descriptor cleanup");
+    }
+    for (unsigned stage = 0; stage < 3; ++stage) {
+        reset_macho();
+        observed.initial_signal_mask = observed.signal_mask = UINT64_C(1) << 11;
+        const int error = stage == 2 ? EMFILE : EIO;
+        if (stage == 0) observed.signal_block_error = error;
+        else {
+            if (pipe2(fixture_lifetime, O_CLOEXEC) < 0) setup_failure("borrowed failure-control lifetime pipe");
+            if (stage == 1) observed.lifetime_getfd_error = error;
+            else observed.lifetime_dup_error = error;
+        }
+        CHECK(sys_execve("/guest/program", arguments, environment) == -error - 1000 &&
+            observed.exec_calls == 0 && observed.xtrace_calls == 0 && observed.cancel_rpc_calls == 1 &&
+            observed.cancel_rpc_after_cleanup && observed.signal_mask == observed.initial_signal_mask &&
+            observed.signal_restore_calls == (stage == 0 ? 0u : 1u),
+            "signal preparation and lifetime-query/duplicate failures cancel before exec and preserve the old mask");
+        if (stage != 0) CHECK(fcntl(fixture_lifetime[1], F_GETFD) == FD_CLOEXEC &&
+            observed.lifetime_duplicate == -1,
+            "failed lifetime preparation never changes or closes the borrowed writer");
+        check_return_cleanup(true, "preparation failure closes its local image and checkout pipe endpoints");
+    }
+    reset_macho();
+    observed.exec_error = E2BIG;
+    observed.signal_restore_error = EIO;
+    CHECK(sys_execve("/guest/program", arguments, environment) == -E2BIG - 1000 &&
+        observed.signal_restore_calls == 1 && observed.signal_mask == exec_mask &&
+        observed.cancel_rpc_calls == 0,
+        "a failed mask restoration keeps the original exec error and avoids waiting for cancellation under the temporary block");
+    check_return_cleanup(true, "failed mask restoration retains listener fallback and descriptor cleanup");
+
+    reset_macho();
+    if (pipe2(fixture_lifetime, O_CLOEXEC) < 0 || fcntl(fixture_lifetime[1], F_SETFD, 0) < 0)
+        setup_failure("already inheritable lifetime writer");
+    CHECK(sys_execve("/guest/program", arguments, environment) == -EACCES - 1000 &&
+        observed.lifetime_getfd_calls == 1 && observed.lifetime_dup_calls == 0 &&
+        observed.lifetime_at_exec == fixture_lifetime[1] && observed.lifetime_same_at_exec &&
+        observed.lifetime_inheritable_at_exec && fcntl(fixture_lifetime[1], F_GETFD) == 0,
+        "an already inheritable lifetime writer remains borrowed with no new descriptor or flag mutation");
+    check_return_cleanup(true, "the borrowed lifetime route keeps its writer open after local cleanup");
 }
 
 static void retained_image_and_reuse(void) {
@@ -567,6 +718,10 @@ static void image_flag_errors(void) {
         CHECK(result == -(stage == 0 ? EIO : EINVAL) - 1000 && observed.checkout_calls == 1 &&
             observed.exec_calls == 0 && observed.cancel_calls == 1 && observed.block_calls == 0 && observed.xtrace_calls == 0,
             "image inheritance-flag failure cancels the prepared attempt before native-exec preparation");
+        CHECK(observed.cancel_rpc_calls == 1 && observed.cancelled_identity == observed.identity &&
+            observed.cancelled_attempt == observed.attempt && observed.cancel_rpc_after_cleanup &&
+            observed.cancel_rpc_without_exec_signal_block,
+            "post-checkout descriptor failure retires its exact attempt before returning the original error");
         CHECK(observed.image_getfd_calls == 1 && observed.image_setfd_calls == stage && original_image(server_image) &&
             reused_descriptor == observed.classified_fd && fcntl(reused_descriptor, F_GETFD) >= 0,
             "flag-query/set failures preserve the transferred image and unrelated descriptor reuse");
@@ -614,6 +769,8 @@ int main(int argc, char** argv) {
     early_errors();
     script_native_and_borrowed_state();
     cancellation_write_failure();
+    cancellation_rpc_errors();
+    returned_state_rollback();
     retained_image_and_reuse();
     image_flag_errors();
     short_images_and_descriptor_zero();

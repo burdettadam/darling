@@ -105,6 +105,61 @@ class GuestMetadataDeclarations(unittest.TestCase):
             self.assertFalse(project.prefix.exists(), 'DESTDIR installation wrote to the host prefix')
         return destination
 
+    def build(self, project):
+        result = self.command(CMAKE, '--build', project.build, '--parallel', '2')
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def framework_prelude(self):
+        # Keep the real framework install helper. Substitute only its Mach-O
+        # compilation graph, so the fixture builds tiny native artifacts and
+        # exercises actual CMake target/resource/link installs and catalogs.
+        return ('enable_language(C)\n'
+                'set(CMAKE_MODULE_PATH ' + literal(ROOT / 'cmake') + ')\n'
+                'include(darling_framework)\n'
+                'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/fixture.c" "int fixture(void) { return 1; }\\n")\n'
+                'function(add_darling_library target)\n'
+                'add_library(${target} SHARED "${CMAKE_CURRENT_BINARY_DIR}/fixture.c")\n'
+                'endfunction()\n'
+                'function(add_circular target)\n'
+                'add_darling_library(${target})\n'
+                'endfunction()\n'
+                'function(add_darling_object_library target)\n'
+                'add_library(${target} OBJECT "${CMAKE_CURRENT_BINARY_DIR}/fixture.c")\n'
+                'endfunction()\n'
+                'function(make_fat)\nendfunction()\n'
+                'function(add_swift_dylib_map)\nendfunction()\n'
+                'function(darling_lipo target)\n'
+                'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/${target}" "stand-in universal artifact\\n")\n'
+                'add_library(${target} SHARED IMPORTED)\n'
+                'set_target_properties(${target} PROPERTIES IMPORTED_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/${target}")\n'
+                'endfunction()\n'
+                'set(DARLING_ARCHS x86_64)\n')
+
+    def assert_declared_objects(self, destination, component):
+        entries = self.catalog(destination, component, installed=True)
+        lower = destination / 'libexec/darling'
+        for path, entry in entries.items():
+            with self.subTest(path=path):
+                observed = (lower / path).lstat()
+                self.assertEqual((entry['uid'], entry['gid']), (0, 0))
+                if entry['type'] == 'directory':
+                    self.assertTrue(stat.S_ISDIR(observed.st_mode))
+                    self.assertEqual(entry['mode'], '0755')
+                elif entry['type'] == 'symlink':
+                    self.assertTrue(stat.S_ISLNK(observed.st_mode))
+                    self.assertEqual(entry['mode'], '0777')
+                    self.assertEqual(os.readlink(lower / path), entry['target'])
+                else:
+                    self.assertTrue(stat.S_ISREG(observed.st_mode))
+        return entries
+
+    def program_prelude(self):
+        return ('enable_language(C)\n'
+                'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/program.c" "int main(void) { return 0; }\\n")\n'
+                'function(add_darling_executable target)\n'
+                'add_executable(${target} "${CMAKE_CURRENT_BINARY_DIR}/program.c")\n'
+                'endfunction()\n')
+
     def catalog(self, directory, component='core', *, installed=False):
         path = directory / ('share/darling/guest-metadata' if installed else 'guest-metadata') / (component + '.json')
         result = json.loads(path.read_text(), object_pairs_hook=unique_pairs)
@@ -172,6 +227,230 @@ class GuestMetadataDeclarations(unittest.TestCase):
         self.assertEqual((native.st_uid, native.st_gid), (os.getuid(), os.getgid()))
         self.assertEqual(stat.S_IMODE(native.st_mode), 0o644)
         self.assertNotEqual(entry['mode'], format(stat.S_IMODE(native.st_mode), '04o'))
+
+    def test_framework_helper_installs_declared_binary_resources_and_aliases(self):
+        body = (self.framework_prelude()
+                + 'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/resource with spaces" "resource data\\n")\n'
+                'add_framework(Example CURRENT_VERSION FAT VERSION A IOSSUPPORT_ALIAS\n'
+                'RESOURCES Info.plist "${CMAKE_CURRENT_BINARY_DIR}/resource with spaces"\n'
+                'nested/data.txt "${CMAKE_CURRENT_BINARY_DIR}/resource with spaces")\n')
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project, 'core')
+        entries = self.assert_declared_objects(destination, 'core')
+        root = 'System/Library/Frameworks/Example.framework'
+        self.assertEqual(len(entries), 11)
+        self.assertEqual(entries[root + '/Versions/A/Example']['mode'], '0755')
+        self.assertEqual(entries[root + '/Versions/A/Resources/Info.plist']['mode'], '0644')
+        self.assertEqual(entries[root + '/Versions/A/Resources/nested/data.txt']['mode'], '0644')
+        self.assertEqual(entries[root + '/Versions/Current']['target'], 'A')
+        self.assertEqual(entries[root + '/Resources']['target'], 'Versions/Current/Resources')
+        alias = 'System/iOSSupport/System/Library/Frameworks/Example.framework'
+        self.assertEqual(entries[alias]['target'], '../../../../Library/Frameworks/Example.framework')
+        self.assertNotIn('System/Library/Frameworks', entries)
+        self.assertNotIn(root + '/Versions/A/Resources/nested', entries)
+        self.assertEqual((destination / 'libexec/darling' / root / 'Resources/Info.plist').read_text(), 'resource data\n')
+        self.assertFalse((self.install(project, 'gui') / 'share/darling/guest-metadata').exists())
+
+    def test_framework_components_versions_custom_root_and_excluded_payloads(self):
+        body = (self.framework_prelude()
+                + 'add_framework(Versioned VERSION A)\n'
+                'add_framework(Versioned CURRENT_VERSION VERSION B)\n'
+                'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME gui)\n'
+                'add_framework(Mobile CURRENT_VERSION VERSION A PRIVATE IOSSUPPORT)\n'
+                'add_framework(Custom CURRENT_VERSION VERSION C PARENT_DIR /Library/Developer/PrivateFrameworks)\n'
+                'add_framework(Excluded CURRENT_VERSION VERSION A NO_INSTALL IOSSUPPORT_ALIAS)\n')
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project)
+        core = self.assert_declared_objects(destination, 'core')
+        gui = self.assert_declared_objects(destination, 'gui')
+        self.assertEqual(len(core), 8)
+        self.assertEqual(len(gui), 12)
+        self.assertIn('System/Library/Frameworks/Versioned.framework/Versions/A/Versioned', core)
+        self.assertIn('System/Library/Frameworks/Versioned.framework/Versions/B/Versioned', core)
+        self.assertIn('System/iOSSupport/System/Library/PrivateFrameworks/Mobile.framework/Versions/A/Mobile', gui)
+        self.assertIn('Library/Developer/PrivateFrameworks/Custom.framework/Versions/C/Custom', gui)
+        self.assertFalse(any('Excluded.framework' in path for path in core | gui))
+        self.assertFalse((destination / 'libexec/darling/System/Library/Frameworks/Excluded.framework').exists())
+        # An explicit component install includes CMake's excluded targets, but
+        # those targets remain intentionally outside the partial catalog.
+        selected = self.install(project, 'gui')
+        self.assertTrue((selected / 'libexec/darling/System/Library/Frameworks/Excluded.framework/Excluded').is_file())
+        self.assertFalse((selected / 'share/darling/guest-metadata/core.json').exists())
+        self.assertEqual(self.catalog(selected, 'gui', installed=True), gui)
+
+    def test_nested_framework_declares_physical_version_and_parent_component_is_separate(self):
+        body = (self.framework_prelude()
+                + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME gui)\n'
+                'add_framework(Child CURRENT_VERSION VERSION A PARENT Container PARENT_VERSION C PARENT_COMPONENT core)\n'
+                'add_framework(Sibling CURRENT_VERSION VERSION A PARENT Container PARENT_VERSION C PARENT_COMPONENT core)\n')
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project)
+        entries = self.assert_declared_objects(destination, 'gui')
+        root = 'System/Library/Frameworks/Container.framework'
+        self.assertEqual(len(entries), 12)
+        self.assertIn(root + '/Versions/C/Frameworks/Child.framework/Versions/A/Child', entries)
+        self.assertIn(root + '/Versions/C/Frameworks/Sibling.framework/Versions/A/Sibling', entries)
+        self.assertNotIn(root + '/Frameworks', entries)
+        core_only = self.install(project, 'core')
+        self.assertTrue((core_only / 'libexec/darling' / root / 'Frameworks').is_symlink())
+        self.assertFalse((core_only / 'share/darling/guest-metadata').exists())
+
+    def test_separated_framework_uses_explicit_guest_mode_independent_of_native_file_mode(self):
+        body = (self.framework_prelude()
+                + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli_gui_common)\n'
+                'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/Info.plist" "plist\\n")\n'
+                'add_separated_framework(Split CURRENT_VERSION VERSION A PRIVATE\n'
+                'RESOURCES Info.plist "${CMAKE_CURRENT_BINARY_DIR}/Info.plist")\n')
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project, 'cli_gui_common')
+        entries = self.assert_declared_objects(destination, 'cli_gui_common')
+        binary = 'System/Library/PrivateFrameworks/Split.framework/Versions/A/Split'
+        self.assertEqual(len(entries), 9)
+        self.assertEqual(entries[binary]['mode'], '0755')
+        self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / binary).stat().st_mode), 0o644)
+        self.assertEqual((destination / 'libexec/darling' / binary).read_text(), 'stand-in universal artifact\n')
+
+    def test_separated_noncurrent_install_block_declares_actual_versioned_basename(self):
+        source = (ROOT / 'cmake/darling_framework.cmake').read_text()
+        start = source.index('function(add_separated_framework name)')
+        layout = source[start:source.index('\n\tset(DYLIB_INSTALL_NAME ', start)]
+        start = source.index('\n\tinstall(FILES ${CMAKE_CURRENT_BINARY_DIR}/${my_name}', start)
+        install = source[start:]
+        # Execute actual argument/layout and install blocks. The pre-existing
+        # non-current compilation graph tries to alias an already-created slice
+        # target; this control intentionally substitutes that graph, and does
+        # not claim the complete non-current build works.
+        body = (self.framework_prelude() + layout
+                + '\nfile(WRITE "${CMAKE_CURRENT_BINARY_DIR}/${my_name}" "older-version artifact\\n")\n'
+                + install + '\nadd_separated_framework(Older VERSION B PRIVATE IOSSUPPORT)\n')
+        project = self.configure(body)
+        destination = self.install(project, 'core')
+        entries = self.assert_declared_objects(destination, 'core')
+        root = 'System/iOSSupport/System/Library/PrivateFrameworks/Older.framework'
+        self.assertEqual(set(entries), {root + '/Versions/B', root + '/Versions/B/Older_B'})
+        self.assertEqual(entries[root + '/Versions/B/Older_B']['mode'], '0755')
+        self.assertFalse((destination / 'libexec/darling' / root / 'Versions/B/Older').exists())
+        self.assertFalse((destination / 'libexec/darling' / root / 'Versions/Current').exists())
+
+    def test_framework_source_symlink_resources_remain_outside_partial_catalog(self):
+        body = (self.framework_prelude()
+                + 'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/regular-resource" "resource\\n")\n'
+                'execute_process(COMMAND "${CMAKE_COMMAND}" -E create_symlink "../literal-target"\n'
+                '"${CMAKE_CURRENT_SOURCE_DIR}/source-link" RESULT_VARIABLE link_status)\n'
+                'if(NOT link_status EQUAL 0)\nmessage(FATAL_ERROR "fixture symlink creation failed")\nendif()\n'
+                'add_framework(Linked CURRENT_VERSION VERSION A RESOURCES\n'
+                'regular.txt "${CMAKE_CURRENT_BINARY_DIR}/regular-resource" link.txt source-link)\n'
+                'add_separated_framework(SplitLinked CURRENT_VERSION VERSION A RESOURCES\n'
+                'link.txt "${CMAKE_CURRENT_SOURCE_DIR}/source-link")\n')
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project, 'core')
+        entries = self.assert_declared_objects(destination, 'core')
+        for framework in ('Linked', 'SplitLinked'):
+            path = 'System/Library/Frameworks/' + framework + '.framework/Versions/A/Resources/link.txt'
+            self.assertNotIn(path, entries)
+            self.assertTrue((destination / 'libexec/darling' / path).is_symlink())
+            self.assertEqual(os.readlink(destination / 'libexec/darling' / path), '../literal-target')
+        self.assertEqual(entries['System/Library/Frameworks/Linked.framework/Versions/A/Resources/regular.txt']['mode'], '0644')
+
+    def test_framework_component_without_explicit_cmake_default_matches_native_unspecified(self):
+        body = (self.framework_prelude()
+                + 'unset(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME)\n'
+                'add_framework(UnspecifiedFramework CURRENT_VERSION VERSION A)\n')
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project, 'Unspecified')
+        self.assertEqual(len(self.assert_declared_objects(destination, 'Unspecified')), 6)
+
+    def test_framework_conflicting_destination_and_invalid_resource_path_are_rejected(self):
+        for suffix in (
+                'add_framework(Repeated CURRENT_VERSION VERSION A TARGET_NAME One)\n'
+                'add_framework(Repeated CURRENT_VERSION VERSION A TARGET_NAME Two)\n',
+                'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/resource" "data")\n'
+                'add_framework(Escape CURRENT_VERSION VERSION A RESOURCES ../outside "${CMAKE_CURRENT_BINARY_DIR}/resource")\n'):
+            with self.subTest(suffix=suffix):
+                self.configure(self.framework_prelude() + suffix, expect=False)
+
+    def test_actual_cli_gui_program_install_rules_preserve_components_and_shim_mode(self):
+        body = (self.program_prelude()
+                + 'file(MAKE_DIRECTORY "${CMAKE_SOURCE_DIR}/cmake")\n'
+                'configure_file(' + literal(ROOT / 'cmake/darling_sudo_provider.cmake')
+                + ' "${CMAKE_SOURCE_DIR}/cmake/darling_sudo_provider.cmake" COPYONLY)\n'
+                'function(target_link_libraries)\nendfunction()\n'
+                'set(COMPONENT_cli TRUE)\nset(COMPONENT_gui TRUE)\n'
+                'include(' + literal(ROOT / 'src/tools/CMakeLists.txt') + ')\n')
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project)
+        cli = self.assert_declared_objects(destination, 'cli')
+        gui = self.assert_declared_objects(destination, 'gui')
+        expected_cli = {'usr/bin/' + name for name in ('sudo', 'sw_vers', 'codesign', 'dsmemberutil', 'darpath')}
+        expected_cli |= {'usr/sbin/' + name for name in ('softwareupdate', 'spctl', 'system_profiler')}
+        self.assertEqual(set(cli), expected_cli)
+        self.assertEqual(set(gui), {'usr/bin/open'})
+        for path, entry in (cli | gui).items():
+            self.assertEqual(entry['mode'], '0755')
+            self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / path).stat().st_mode), 0o755)
+        gui_only = self.install(project, 'gui')
+        self.assertTrue((gui_only / 'libexec/darling/usr/bin/open').is_file())
+        self.assertFalse((gui_only / 'libexec/darling/usr/bin/sudo').exists())
+        self.assertFalse((gui_only / 'share/darling/guest-metadata/cli.json').exists())
+
+    def test_actual_core_program_install_blocks_and_shellspawn_resource(self):
+        body = (self.program_prelude()
+                + 'foreach(program IN ITEMS launchd launchctl launchproxy shellspawn vchroot)\n'
+                'add_darling_executable(${program})\nendforeach()\n'
+                'configure_file(' + literal(ROOT / 'src/shellspawn/org.darlinghq.shellspawn.plist')
+                + ' "${CMAKE_CURRENT_SOURCE_DIR}/org.darlinghq.shellspawn.plist" COPYONLY)\n')
+        for source, start in (
+                ('src/launchd/src/CMakeLists.txt', 'install(TARGETS launchd'),
+                ('src/launchd/support/CMakeLists.txt', 'install(TARGETS launchctl'),
+                ('src/shellspawn/CMakeLists.txt', 'install(TARGETS shellspawn'),
+                ('src/vchroot/CMakeLists.txt', 'install(TARGETS vchroot')):
+            text = (ROOT / source).read_text()
+            body += text[text.index(start):] + '\n'
+        project = self.configure(body)
+        self.build(project)
+        destination = self.install(project, 'core')
+        entries = self.assert_declared_objects(destination, 'core')
+        resource = 'System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist'
+        self.assertEqual(set(entries), {'sbin/launchd', 'bin/launchctl', 'usr/libexec/launchproxy',
+                                        'usr/libexec/shellspawn', 'usr/libexec/darling/vchroot', resource})
+        for path, entry in entries.items():
+            self.assertEqual(entry['mode'], '0644' if path == resource else '0755')
+        self.assertEqual((destination / 'libexec/darling' / resource).read_bytes(),
+                         (ROOT / 'src/shellspawn/org.darlinghq.shellspawn.plist').read_bytes())
+        self.assertFalse((self.install(project, 'core_native') / 'share/darling/guest-metadata').exists())
+
+    def test_actual_native_loader_install_blocks_keep_native_component_and_32bit_selection(self):
+        source = (ROOT / 'src/startup/mldr/CMakeLists.txt').read_text()
+        start = source.index('install(TARGETS mldr DESTINATION')
+        native64 = source[start:source.index('\nconfigure_file(', start)]
+        start = source.index('\tinstall(TARGETS mldr32 DESTINATION')
+        native32 = source[start:source.index('\nendif()', start)]
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled):
+                body = (self.program_prelude()
+                        + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME core_native)\n'
+                        'add_darling_executable(mldr)\n' + native64 + '\n'
+                        'set(BUILD_TARGET_32BIT ' + ('TRUE' if enabled else 'FALSE') + ')\n'
+                        'if(BUILD_TARGET_32BIT)\nadd_darling_executable(mldr32)\n' + native32 + '\nendif()\n')
+                project = self.configure(body)
+                self.build(project)
+                destination = self.install(project, 'core_native')
+                entries = self.assert_declared_objects(destination, 'core_native')
+                expected = {'bin/mldr', 'usr/libexec/darling/mldr'}
+                if enabled:
+                    expected |= {'bin/mldr32', 'usr/libexec/darling/mldr32'}
+                self.assertEqual(set(entries), expected)
+                for path, entry in entries.items():
+                    self.assertEqual(entry['mode'], '0755')
+                    self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / path).stat().st_mode), 0o755)
+                self.assertFalse((self.install(project, 'core') / 'share/darling/guest-metadata').exists())
 
     def test_component_selection_and_default_install(self):
         body = (call(record('private', component='core'))
@@ -282,10 +561,18 @@ class GuestMetadataDeclarations(unittest.TestCase):
 
     def test_component_names_cannot_escape_or_select_all_components(self):
         invalid = ('', '..', '../core', 'core/cli', 'core;cli', 'core with spaces', 'x' * 65,
-                   '0', 'OFF', 'NO', 'FALSE', 'N', 'IGNORE', 'NOTFOUND', 'missing-NOTFOUND')
+                   '0', 'OFF', 'NO', 'FALSE', 'false', 'FaLsE', 'N', 'IGNORE', 'NOTFOUND', 'missing-NOTFOUND')
         for component in invalid:
             with self.subTest(component=component):
                 self.configure(call(record(component=component)), expect=False)
+        # CMake's boolean constants ignore case, but its -NOTFOUND suffix does
+        # not. Preserve these valid producer values in readers of this schema.
+        accepted = ('missing-notfound', 'missing-NotFound', '00', 'core')
+        project = self.configure(''.join(call(record(path=component, component=component)) for component in accepted))
+        for component in accepted:
+            destination = self.install(project, component)
+            self.assertEqual(set(self.catalog(destination, component, installed=True)), {component})
+            self.assertEqual({path.name for path in (destination / 'share/darling/guest-metadata').iterdir()}, {component + '.json'})
 
     def test_all_duplicate_paths_are_explicit_errors(self):
         first = record('shared', kind='directory')

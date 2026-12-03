@@ -1,6 +1,6 @@
 # Loader managed-exec transition
 
-The loader connects version 2 of the matched-runtime ordinary-exec protocol
+The loader connects version 3 of the matched-runtime ordinary-exec protocol
 declared in `darlingserver/exec-transition.h`. One private carrier identifies an
 existing Process and pending attempt; a second can identify the inherited
 read-only source descriptor for a direct Mach-O image. These fields supply no
@@ -23,7 +23,7 @@ During setup, `checkin_process` has two routes:
 
 | Route | Required call order |
 |---|---|
-| Initial launch | Existing `checkin`, including the lifetime reader, then the known `mldr_path(NULL, 0, ...)` call to require protocol version 2. |
+| Initial launch | Existing `checkin`, including the lifetime reader, then the known `mldr_path(NULL, 0, ...)` call to require protocol version 3. |
 | Managed replacement | Known `mldr_path` version check, then `exec_checkin` with the exact Process/attempt tuple, current main-stack hint and original source descriptor, or `-1` for the descriptor-free script route. No legacy check-in fallback. |
 
 Initial registration precedes version negotiation because an ordinary RPC must
@@ -140,8 +140,13 @@ re-exec control intercepts its native exec call; it does not execute an i386
 loader. Mapping and image-validation boundaries are controlled, so these tests
 do not establish Mach-O acceptance or code-signing enforcement themselves.
 
-All **88 checks pass** (60 startup/protocol and 28 native image checks), normally
-and with ASan/UBSan on native x86_64 GCC 14.2.0. New controls include canonical
+The descriptor-handoff revision recorded **88 passing checks** (60
+startup/protocol and 28 native image checks), normally and with ASan/UBSan on
+native x86_64 GCC 14.2.0. The protocol-3 continuation passes **89 checks** (61
+startup/protocol and 28 native image checks) in the ordinary local build; its
+additional check explicitly rejects an older version-2 carrier. No loader
+production body changed for this version increment; the shared matched-runtime
+header selects the new version. New controls include canonical
 descriptor bounds, duplicate/unbound carriers, actual source FD zero, closed,
 writable, `O_PATH` and nonregular inputs, descriptor reuse, the distinct dyld
 route, and mutable source versus sealed snapshot observations. Fatal-exit

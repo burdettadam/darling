@@ -150,7 +150,8 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 18)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 19)
+        self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
         required = ledger.REQUIREMENTS[0]
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
         self.write_cases(ledger.REQUIRED_HOST_CASES)

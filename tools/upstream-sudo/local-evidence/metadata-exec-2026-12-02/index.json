@@ -1,0 +1,89 @@
+{
+  "files": {
+    "acceptance.log": {
+      "bytes": 604,
+      "sha256": "70bbb034baff2db44620add6e8a0bc7ff637b0ab7ffed8f6f3640a09eb8de88b"
+    },
+    "additional-test-inputs.json": {
+      "bytes": 768,
+      "sha256": "2df9b037548e2f6214bfce9a8bd4b80379294df96c901e114ffff074b9b8e148"
+    },
+    "darlingserver_exec_attempts.log": {
+      "bytes": 10963,
+      "sha256": "f7116425f83f69703313541901a7ff09d68f700230172ad24aa11e057a7238dc"
+    },
+    "darlingserver_exec_protocol_transport.log": {
+      "bytes": 11955,
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    "darlingserver_filesystem_object.log": {
+      "bytes": 2273,
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    "darlingserver_guest_metadata.log": {
+      "bytes": 5749,
+      "sha256": "8c38ecd84378a0f68b4d01066a74eb97001faa734a875acc527c80d19fd1709a"
+    },
+    "darlingserver_startup_directories.log": {
+      "bytes": 4766,
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    "guest-metadata-registration.log": {
+      "bytes": 670,
+      "sha256": "b2a01c4fe727a00c2db77a6c3f2161d6d73f64e6200291136e518434058b7642"
+    },
+    "guest-metadata-sanitized.log": {
+      "bytes": 5749,
+      "sha256": "8c38ecd84378a0f68b4d01066a74eb97001faa734a875acc527c80d19fd1709a"
+    },
+    "guest_metadata_declarations.log": {
+      "bytes": 132,
+      "sha256": "7bf398a3d87e29224f519873b0be4dd3a91a8dbc975ac59cca89f5f97bdd3584"
+    },
+    "mldr_exec_transition.log": {
+      "bytes": 8838,
+      "sha256": "2eadb5bd5af0ad3908e6a6593208b774e62aff62bc348cf17753c7d1a56ffb51"
+    },
+    "mldr_xnu_exec_transition.log": {
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    "report.json": {
+      "bytes": 7774,
+      "sha256": "3c5b104c2bf5a363d5062c10b176b4a054d5597aff84c4cb07db80914376016d"
+    },
+    "sources-after.json": {
+      "bytes": 170224,
+      "sha256": "7fe8e70c18f6777d4a40293e3ae6e2c4165a9e5b738960f9013282734edf3689"
+    },
+    "sources-before.json": {
+      "bytes": 170224,
+      "sha256": "7fe8e70c18f6777d4a40293e3ae6e2c4165a9e5b738960f9013282734edf3689"
+    },
+    "xnu-caller-before.log": {
+      "bytes": 11736,
+      "sha256": "954324d5e074953480d12ecc3d7b851955eefeabb950fe678a22c17c4affa8ac"
+    },
+    "xnu-caller-sanitized.log": {
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    "xnu_vchroot_object_metadata.log": {
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    }
+  },
+  "full_build_executed": false,
+  "guest_executed": false,
+  "kind": "darling-focused-host-evidence",
+  "notes": [
+    "The composed working bytes were tested before publication; source manifests retain the old HEADs and exact changed bytes.",
+    "Both sanitizer logs use ASAN_OPTIONS=detect_leaks=0.",
+    "The before caller uses the current shared header and fixture; it is not a historical matched runtime.",
+    "The registration log executes the literal new CTest block in a small separate project."
+  ],
+  "published_server": "e33db46bc39b24a2bba6ff68b34412c5b8a2e9ed",
+  "published_xnu": "188465085ecb5ec10b94e9cafe28b8f2baba1006",
+  "runtime_qualified": false,
+  "source_root_parent": "4bd6ba858db0cd83713f825db48cd80a61564edd"
+}

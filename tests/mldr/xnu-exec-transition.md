@@ -2,7 +2,7 @@
 
 ## Direct Mach-O descriptor handoff
 
-The current caller uses matched protocol version 2. A direct Mach-O image keeps
+The current caller uses matched protocol version 3. A direct Mach-O image keeps
 the descriptor opened by `sys_open_nocancel` for classification, passes that
 same descriptor in Checkout, and names it canonically in `__mldr_exec_fd` for
 the loader. Checkout transfers a separate server reference; a successful native
@@ -24,9 +24,46 @@ actual owned image descriptor. Native ELF routing and environment forwarding
 retain their existing behavior. This establishes object continuity, not image
 immutability, executable trust, guest ownership or a new set-ID policy.
 
+## Acknowledged failure and native rollback
+
+After a successful managed Checkout, every returning post-checkout failure
+with a complete tuple notifies and closes its listener, closes owned image and
+handoff references, and sends `exec_cancel` for that exact Process/attempt. The
+server's acknowledgement means this previously issued ID is absent from its
+pending set. An already selected replacement is refused; an older completed ID
+cannot be rolled back. The ordinary RPC envelope selects the caller's Process.
+A zero/partial tuple or failed Checkout reply uses only the listener fallback.
+
+The original negative native error remains the public result even if the
+cancellation RPC is refused, interrupted or loses its reply. No retry converts
+that error into acknowledgement. The native signal block saves the calling
+thread's old mask and returns to it with `SIG_SETMASK`; previously blocked bits
+are preserved. A signal preparation error stops before native exec and cancels
+the prepared attempt. If restoring the mask itself fails, the caller preserves
+the original error and listener fallback while avoiding a synchronous RPC under
+the temporary exec block. This exceptional path does not claim successful mask
+restoration or acknowledged retirement.
+
+A borrowed process-lifetime writer that is already inheritable stays borrowed.
+When it is close-on-exec, `F_DUPFD` creates a separately owned inheritable writer
+and the private lifetime carrier names that duplicate. Native failure closes the
+duplicate and leaves the original writer and flags untouched. Successful native
+exec closes the original close-on-exec descriptor and the loader consumes the
+duplicate using its existing lifetime route. Query/duplication failures stop
+before native exec, preserve their original error and retire the prepared
+checkout. This does not establish whole-process atomicity against arbitrary
+concurrent descriptor closure or flags changes.
+
+The native mechanisms follow the public
+[`rt_sigprocmask` contract](https://man7.org/linux/man-pages/man2/sigprocmask.2.html)
+and [descriptor flags contract](https://man7.org/linux/man-pages/man2/F_GETFD.2const.html).
+The internal cancellation acknowledgement and its scope are specified in
+[server controls](../../src/external/darlingserver/tests/exec-cancellation.md).
+No new guest credential rule or public API is introduced.
+
 ## Running the actual-source controls
 
-`run-xnu-exec-transition.py` compiles the actual `sys_execve` body and its five
+`run-xnu-exec-transition.py` compiles the actual `sys_execve` body and its six
 local helpers from
 `src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c`.
 It reads that source once, prints its SHA-256, and extracts complete definitions
@@ -62,9 +99,9 @@ observes local descriptor ownership and the independent retained reader's byte
 and EOF state before fixture teardown. The failure-byte-write control records
 EOF without claiming that cancellation was delivered.
 
-The 84 assertions cover:
+The current 142 assertions retain the descriptor-handoff controls and cover:
 
-- Absent, version-1 or unsupported protocol versions and an oversized returned loader
+- Absent, version-1, version-2 or unsupported protocol versions and an oversized returned loader
   path rejected before image opening, listener creation or checkout.
 - Exact managed-image carrier formatting from the two values returned by
   checkout, including wide unsigned values, invalid zero components, and a
@@ -97,18 +134,29 @@ The 84 assertions cover:
 
 The errno adapter deliberately returns distinguishable negative values. It
 tests which errors pass through the translation boundary, not Darwin errno
-number mappings. Signal operations are controlled and begin with an empty
-mask; this verifies balanced operations for that case, not restoration of every
-possible pre-existing native mask. The lifetime control does not assert that
-the borrowed descriptor's original close-on-exec flag is restored after a
-returned failure. Android routing, the real RPC transport, successful native
+number mappings. Signal operations are controlled: cases now include pre-existing blocked
+exec-related and unrelated bits, saved-mask restoration, preparation failure and
+restoration failure. This is actual caller logic over a controlled native mask
+boundary, not an executed guest signal-scheduling test. Lifetime writer flags,
+duplication, identity and closure use real native descriptors. The caller keeps
+the borrowed writer's flags unchanged and closes only an owned handoff duplicate
+when native exec returns. Android routing, the real RPC transport, successful native
 exec, loader startup, credential commits and guest runtime behavior are outside
 this fixture. Those remain separate tests and acceptance requirements.
+
+The current caller passes all **142 controls** with the ordinary GCC build.
+The pre-increment caller from XNU
+`539e2b986b55c1e9a6f389de0f0c9252424745a7` executes the same 142 controls with
+**24 failing assertions**, exposing absent acknowledgement, mask rollback and
+borrowed-writer preservation. This is the unchanged historical caller body
+compiled with the current shared header and fixture adapters, not a historical
+matched-runtime execution. Native exec, successful replacement and guest
+credential effects remain outside this control.
 
 ## Historical comparison
 
 The optional `--execve-source` selects an earlier source file. The driver then
-adapts only the fixture's pre-protocol, version-1 or version-2 RPC signatures; selected caller
+adapts only the fixture's pre-protocol, version-1, version-2 or version-3 RPC signatures; selected caller
 and helper bodies are still compiled unchanged. The current shared transport
 header supplies the test's proposed contract, so the historical comparison is
 an old caller evaluated against that contract, not a reconstruction of an old
@@ -123,12 +171,12 @@ python3 -B tests/mldr/run-xnu-exec-transition.py --cc cc --execve-source /tmp/xn
 test "$baseline_status" -ne 0
 ```
 
-The current descriptor-handoff comparison runs all 84 assertions. The previous
+Before protocol 3, the descriptor-handoff comparison ran all 84 assertions. The previous
 version-1 caller at `c9cfaaeb3fc7408eb15134300c428e3e5cbd6439` (SHA-256
 `924af38baa109f563778c2ccb823b146d21002910ee3ae4638bd0c023e57e2d8`)
 fails 14 assertions with exit status 1. Those failures expose the missing image
 handoff, supplied image-carrier handling and checked inheritance setup. Current
-caller bodies pass all 84 normally and with ASan/UBSan. Because the comparison
+caller bodies at that revision passed all 84 normally and with ASan/UBSan. Because the comparison
 uses the current shared header, its unchanged version-1 caller body also sees
 the current version constant and tuple formatter. This is a caller-body
 comparison for the new descriptor contract, not a mixed-version runtime test.

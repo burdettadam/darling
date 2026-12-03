@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Run focused host controls directly, without configuring or building Darling."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import shlex
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SERVER = "src/external/darlingserver"
+XNU = "src/external/xnu"
+PROFILES = ("metadata", "filesystem", "exec")
+
+
+def digest(path):
+    result = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            result.update(block)
+    return result.hexdigest()
+
+
+def git(repository, *arguments):
+    return subprocess.run(["git", "-C", str(repository), *arguments],
+                          check=True, capture_output=True, timeout=15).stdout
+
+
+def source_state(profiles):
+    """Record current scoped bytes, including new files before they are staged."""
+    scopes = {".": ["tools/upstream-sudo/run-local-checks.py"]}
+    if {"metadata", "filesystem"} & set(profiles):
+        scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
+                        "src/launchd/src/CMakeLists.txt", "src/launchd/support/CMakeLists.txt",
+                        "src/shellspawn/CMakeLists.txt", "src/shellspawn/org.darlinghq.shellspawn.plist",
+                        "src/startup/mldr/CMakeLists.txt", "src/tools/CMakeLists.txt",
+                        "src/vchroot/CMakeLists.txt"]
+    if "exec" in profiles:
+        scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in"]
+    if {"filesystem", "exec"} & set(profiles):
+        scopes[SERVER] = ["include", "internal-include", "src", "tests",
+                          "scripts/generate-rpc-wrappers.py", "duct-tape/include",
+                          "duct-tape/src/task-credentials.c"]
+        scopes[XNU] = ["darling/src/libsystem_kernel/emulation/include",
+                       "darling/src/libsystem_kernel/emulation/src/linux_premigration",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/common_at.c",
+                       "darling/src/libsystem_kernel/emulation/src/conversion/errno.c",
+                       "darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
+                       "darling/tests/vchroot-object", "darling/tests/ownership-inputs/include",
+                       "bsd/sys/errno.h"]
+    result = {}
+    for relative, selected in scopes.items():
+        repository = ROOT / relative
+        head = git(repository, "rev-parse", "HEAD").decode().strip()
+        tree = git(repository, "rev-parse", "HEAD^{tree}").decode().strip()
+        # Do not discard ignored source files: new root tests are ignored by
+        # this repository until explicitly staged. Exclude generated Python
+        # bytecode, which is not an input to these isolated Python invocations.
+        names = git(repository, "ls-files", "-z", "--cached", "--others", "--", *selected)
+        files = {}
+        for name in sorted(set(os.fsdecode(item) for item in names.split(b"\0") if item)):
+            if "__pycache__" in Path(name).parts or name.endswith((".pyc", ".pyo")):
+                continue
+            path = repository / name
+            try:
+                observed = path.lstat()
+            except FileNotFoundError:
+                files[name] = {"kind": "missing"}
+                continue
+            mode = stat.S_IMODE(observed.st_mode)
+            if stat.S_ISLNK(observed.st_mode):
+                files[name] = {"kind": "symlink", "mode": mode, "target": os.readlink(path)}
+            elif stat.S_ISREG(observed.st_mode):
+                files[name] = {"kind": "file", "mode": mode, "sha256": digest(path)}
+            else:
+                raise ValueError(f"Unexpected source object: {path}")
+        result[relative] = {"head": head, "tree": tree, "scopes": selected, "files": files}
+    return result
+
+
+def tool(name, requested, *, version=True):
+    executable = shutil.which(requested)
+    if not executable:
+        raise ValueError(f"{name} executable not found: {requested}")
+    path = Path(executable).resolve()
+    output = None
+    if version:
+        output = subprocess.run([str(path), "--version"], check=True, capture_output=True,
+                                text=True, timeout=10).stdout.strip()
+    return {"path": str(path), "sha256": digest(path), "version": output}
+
+
+def cases(profiles, tools, sanitize):
+    python = tools["python"]["path"]
+    shell = tools["sh"]["path"]
+    cc = tools.get("cc", {}).get("path", "cc")
+    cxx = tools.get("cxx", {}).get("path", "c++")
+    selected = []
+
+    def add(name, driver, *arguments):
+        interpreter = python if driver.endswith(".py") else shell
+        command = [interpreter] + (["-I"] if interpreter == python else [])
+        selected.append({"name": name, "driver": driver,
+                         "command": command + [str(ROOT / driver), *arguments]})
+
+    if "metadata" in profiles:
+        add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
+    if "filesystem" in profiles:
+        add("darlingserver_guest_metadata", SERVER + "/tests/run-guest-metadata.sh", cxx)
+        add("darlingserver_startup_directories", SERVER + "/tests/run-startup-directories.sh", cxx)
+        add("darlingserver_filesystem_object", SERVER + "/tests/run-filesystem-object.sh")
+        add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
+            "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+    if "exec" in profiles:
+        add("darlingserver_exec_attempts", SERVER + "/tests/run-exec-attempts.sh", cxx)
+        add("darlingserver_exec_protocol_transport", SERVER + "/tests/run-exec-protocol-transport.sh",
+            cc, str(ROOT / SERVER), cxx)
+        add("mldr_xnu_exec_transition", "tests/mldr/run-xnu-exec-transition.py",
+            "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+        add("mldr_exec_transition", "tests/mldr/run-exec-transition.py",
+            "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+    return selected
+
+
+def run_case(case, environment, output, timeout):
+    started = time.monotonic()
+    result = dict(case, status="not_run", exit_code=None)
+    log = output / (case["name"] + ".log")
+    result["log"] = log.name
+    with log.open("wb") as stream:
+        if not (ROOT / case["driver"]).is_file():
+            stream.write(("Missing test driver: " + case["driver"] + "\n").encode())
+        else:
+            try:
+                process = subprocess.Popen(case["command"], cwd=ROOT, env=environment,
+                                           stdin=subprocess.DEVNULL, stdout=stream,
+                                           stderr=subprocess.STDOUT, start_new_session=True)
+                try:
+                    result["exit_code"] = process.wait(timeout=timeout)
+                    result["status"] = "passed" if result["exit_code"] == 0 else "failed"
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    process.wait()
+                    result.update(status="timed_out", exit_code=process.returncode)
+                    stream.write(b"\nLocal driver exceeded its wall-clock limit.\n")
+            except OSError as error:
+                stream.write(("Cannot start driver: " + str(error) + "\n").encode())
+    result["duration_seconds"] = round(time.monotonic() - started, 3)
+    result["log_sha256"] = digest(log)
+    print(f"{result['status'].upper():9} {case['name']} ({result['duration_seconds']:.3f}s)", flush=True)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", action="append", choices=PROFILES,
+                        help="repeat to combine profiles; default: all three")
+    parser.add_argument("--output", type=Path, help="new directory for report and logs")
+    parser.add_argument("--cc", default=os.environ.get("CC_FOR_BUILD", os.environ.get("CC", "cc")))
+    parser.add_argument("--cxx", default=os.environ.get("CXX_FOR_BUILD", os.environ.get("CXX", "c++")))
+    parser.add_argument("--cmake", default=os.environ.get("CMAKE", "cmake"))
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("--timeout", type=int, default=60, help="maximum seconds per driver (10–120)")
+    parser.add_argument("--sanitize", action="store_true", help="enable the existing native sanitizer modes")
+    args = parser.parse_args()
+    if not 10 <= args.timeout <= 120:
+        parser.error("--timeout must be between 10 and 120 seconds")
+    profiles = [name for name in PROFILES if name in (args.profile or PROFILES)]
+    if args.output:
+        output = args.output.resolve()
+        output.mkdir(parents=True, exist_ok=False)
+    else:
+        output = Path(tempfile.mkdtemp(prefix="darling-local-checks-"))
+    report = {"format": 1, "kind": "darling-focused-host-checks", "profiles": profiles,
+              "started_utc": datetime.now(timezone.utc).isoformat(), "source_root": str(ROOT),
+              "full_build_executed": False, "guest_executed": False,
+              "runtime_qualified": False, "source_stable": False, "sanitizers": args.sanitize,
+              "jobs": args.jobs, "timeout_seconds": args.timeout, "tests": [], "tools": {},
+              "requested_tools": {"cc": args.cc, "cxx": args.cxx, "cmake": args.cmake}}
+    provisional = {"python": {"path": sys.executable}, "sh": {"path": "sh"}}
+    report["tests"] = [dict(case, status="not_run", exit_code=None)
+                       for case in cases(profiles, provisional, args.sanitize)]
+    print(f"Focused host checks; report and logs: {output}", flush=True)
+    try:
+        report["tools"]["python"] = tool("Python", sys.executable)
+        # POSIX sh has no portable version switch; its executable hash and
+        # resolved path identify the interpreter without executing a probe.
+        report["tools"]["sh"] = tool("shell", "sh", version=False)
+        # The metadata fixtures also compile tiny native target stand-ins
+        # through the actual CMake installation graph.
+        report["tools"]["cc"] = tool("C compiler", args.cc)
+        report["tools"]["cxx"] = tool("C++ compiler", args.cxx)
+        if {"metadata", "filesystem"} & set(profiles):
+            report["tools"]["cmake"] = tool("CMake", args.cmake)
+        before = source_state(profiles)
+        (output / "sources-before.json").write_text(json.dumps(before, indent=2, sort_keys=True) + "\n")
+        environment = dict(os.environ)
+        for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
+                     "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE"):
+            environment.pop(name, None)
+        environment["PYTHONDONTWRITEBYTECODE"] = "1"
+        for key, variable in (("cc", "CC"), ("cxx", "CXX"), ("cmake", "CMAKE")):
+            if key in report["tools"]:
+                environment[variable] = report["tools"][key]["path"]
+                if key != "cmake":
+                    environment[variable + "_FOR_BUILD"] = report["tools"][key]["path"]
+        if args.sanitize:
+            for name in ("GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE", "EXEC_PROTOCOL_SANITIZE",
+                         "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE"):
+                environment[name] = "1"
+        selected = cases(profiles, report["tools"], args.sanitize)
+        with ThreadPoolExecutor(max_workers=args.jobs) as executor:
+            futures = [executor.submit(run_case, case, environment, output, args.timeout) for case in selected]
+            report["tests"] = [future.result() for future in futures]
+        after = source_state(profiles)
+        (output / "sources-after.json").write_text(json.dumps(after, indent=2, sort_keys=True) + "\n")
+        report["source_stable"] = before == after
+        for name in ("before", "after"):
+            path = output / ("sources-" + name + ".json")
+            report["sources_" + name] = {"file": path.name, "sha256": digest(path)}
+        if not report["source_stable"]:
+            report["error"] = "Selected source bytes or repository heads changed while checks ran."
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        report["error"] = str(error)
+    report["passed"] = (bool(report["tests"]) and report["source_stable"] and
+                        all(case["status"] == "passed" for case in report["tests"]) and
+                        "error" not in report)
+    report["completed_utc"] = datetime.now(timezone.utc).isoformat()
+    (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    if "error" in report:
+        print("ERROR: " + report["error"], file=sys.stderr)
+    passed = sum(case["status"] == "passed" for case in report["tests"])
+    print(f"LOCAL_CHECKS passed={passed}/{len(report['tests'])} source_stable={report['source_stable']} "
+          "runtime_qualified=false", flush=True)
+    return 0 if report["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

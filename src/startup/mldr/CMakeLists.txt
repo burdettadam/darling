@@ -52,6 +52,8 @@ endif()
 
 install(TARGETS mldr DESTINATION libexec/darling/usr/libexec/darling)
 install(PROGRAMS $<TARGET_FILE:mldr> DESTINATION libexec/darling/bin)
+darling_declare_guest_metadata(PATH usr/libexec/darling/mldr TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
+darling_declare_guest_metadata(PATH bin/mldr TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
 
 configure_file(darling.conf.in darling.conf @ONLY)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/darling.conf" DESTINATION lib/binfmt.d)
@@ -74,6 +76,8 @@ if (BUILD_TARGET_32BIT)
 
 	install(TARGETS mldr32 DESTINATION libexec/darling/usr/libexec/darling)
 	install(PROGRAMS $<TARGET_FILE:mldr32> DESTINATION libexec/darling/bin)
+	darling_declare_guest_metadata(PATH usr/libexec/darling/mldr32 TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
+	darling_declare_guest_metadata(PATH bin/mldr32 TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)
 endif()
 
 add_executable(mldr_socket_bitmap_test ${CMAKE_SOURCE_DIR}/tests/mldr/socket_bitmap.c socket_bitmap.c)

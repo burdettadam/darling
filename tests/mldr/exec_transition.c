@@ -374,7 +374,7 @@ static void registration_controls(void) {
 }
 
 static void startup_controls(void) {
-    const char* token = "__mldr_exec=2:99:7";
+    const char* token = "__mldr_exec=3:99:7";
     reset(NULL, false); invoke();
     CHECK(guest_started && !strcmp(events, "LKVRQISDNUAG") && !complete_calls && arguments_ok,
           "initial launch keeps legacy registration and never completes an exec attempt");
@@ -388,7 +388,7 @@ static void startup_controls(void) {
     reset(token, true); invoke();
     CHECK(guest_started && !guest_carrier && !native_carrier && !original_carrier && ordinary_env_preserved,
           "separate native environ preserves ordinary strings while removing a final carrier");
-    reset("__mldr_exec=2:99:7", true);
+    reset("__mldr_exec=3:99:7", true);
     add_environment("TAIL=preserved");
     memcpy(native_environment, original_environment, sizeof(native_environment));
     invoke();
@@ -422,8 +422,8 @@ static void startup_controls(void) {
     reset(token, false); version_error = -EIO; invoke();
     CHECK(!guest_started && !begin_calls && !legacy_calls && !complete_calls && exited == 1,
           "version-query failure has no managed fallback");
-    const char* bad[] = {"__mldr_exec=", "__mldr_exec=2:0:7", "__mldr_exec=2:99:0", "__mldr_exec=1:99:7",
-                         "__mldr_exec=01:99:7", "__mldr_exec=2:99:7x", "__mldr_exec=2:18446744073709551616:7"};
+    const char* bad[] = {"__mldr_exec=", "__mldr_exec=3:0:7", "__mldr_exec=3:99:0", "__mldr_exec=1:99:7", "__mldr_exec=2:99:7",
+                         "__mldr_exec=01:99:7", "__mldr_exec=3:99:7x", "__mldr_exec=3:18446744073709551616:7"};
     for (size_t i = 0; i < sizeof(bad)/sizeof(bad[0]); ++i) {
         reset(bad[i], false); invoke();
         CHECK(!guest_started && !events[0] && exited == 1,
@@ -431,7 +431,7 @@ static void startup_controls(void) {
     }
     reset(token, false); add_environment(token); environ = original_environment; invoke();
     CHECK(!guest_started && !events[0] && exited == 1, "duplicate original carriers cannot be hidden by getenv");
-    reset("__mldr_exec=2:18446744073709551615:18446744073709551615", false);
+    reset("__mldr_exec=3:18446744073709551615:18446744073709551615", false);
     expected_process = expected_attempt = UINT64_MAX; invoke();
     CHECK(guest_started && arguments_ok && complete_calls == 1, "maximum uint64 identities reach begin and completion unchanged");
     reset("__mldr_exec_extra=ordinary", false); invoke();
@@ -440,13 +440,13 @@ static void startup_controls(void) {
 }
 
 static void retry_controls(void) {
-    reset("__mldr_exec=2:99:7", false);
+    reset("__mldr_exec=3:99:7", false);
     struct load_results lr = {.argv = arguments, .envp = original_environment};
     process_special_env(&lr); mapping_conflict = true;
     ensure_top_range_free(&lr, true, 65536);
     CHECK(retry_calls == 1 && retry_carrier && !legacy_calls && !begin_calls && getenv(DSERVER_EXEC_ENV_NAME),
           "layout retry retains the exact carrier before registration and after returning failure");
-    reset("__mldr_exec=2:99:7", false);
+    reset("__mldr_exec=3:99:7", false);
     lr = (struct load_results){.argv = arguments, .envp = original_environment};
     process_special_env(&lr);
     if (!setjmp(outcome)) reexec32(arguments);
@@ -455,7 +455,7 @@ static void retry_controls(void) {
 }
 
 static void image_carrier_controls(void) {
-    const char* token = "__mldr_exec=2:99:7";
+    const char* token = "__mldr_exec=3:99:7";
     const char* invalid[] = {"", "-1", "+1", "00", "01", "2147483648", "1x", " 1", "1 "};
     char field[80];
     for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); ++i) {
@@ -544,7 +544,7 @@ static void native_retry_control(void) {
     if (child == 0) {
         close(pipefd[0]); char descriptor[32]; snprintf(descriptor, sizeof(descriptor), "%d", pipefd[1]);
         char image_descriptor[32]; snprintf(image_descriptor, sizeof(image_descriptor), "%d", source);
-        if (setenv(DSERVER_EXEC_ENV_NAME, "2:99:7", 1) || setenv(LAYOUT_RETRY_ENV, "7", 1) ||
+        if (setenv(DSERVER_EXEC_ENV_NAME, "3:99:7", 1) || setenv(LAYOUT_RETRY_ENV, "7", 1) ||
             setenv(DSERVER_EXEC_IMAGE_ENV_NAME, image_descriptor, 1)) _exit(6);
         char* args[] = {"/proc/self/exe", "--retry-carrier", descriptor, NULL};
         execv(args[0], args); _exit(7);

@@ -27,4 +27,6 @@ target_link_libraries(launchproxy xpc)
 
 install(TARGETS launchctl DESTINATION libexec/darling/bin)
 install(TARGETS launchproxy DESTINATION libexec/darling/usr/libexec)
+darling_declare_guest_metadata(PATH bin/launchctl TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)
+darling_declare_guest_metadata(PATH usr/libexec/launchproxy TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)
 
