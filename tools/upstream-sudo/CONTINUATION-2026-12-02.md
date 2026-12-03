@@ -8,13 +8,13 @@ code. Milestones 1–6 now continue together with separately reviewable componen
 changes and independent acceptance gates.
 
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
-fifteenth candidate, passed 8 gates, failed 11 and did not run 5. Full source
-compilation and installation succeeded; 141 of 142 required host tests and both
-32-test unchanged-sudo recipe suites passed. The new exec transport control
-passed 67 client/parser assertions, then Clang rejected a linker-only option in
-a compile-only invocation. Its 57 generated-constructor controls did not run on
-that candidate. This host-driver failure is recorded separately from the
-unchanged guest prerequisites. The file-object gate passed again,
+sixteenth candidate, passed 8 gates, failed 11 and did not run 5. Full source
+compilation and installation succeeded; 142 of 143 required host tests and both
+32-test unchanged-sudo recipe suites passed. The corrected exec transport test
+passed. The new resolved-metadata fixture stopped before compilation because
+integrated CMake supplied an empty compiler command; its 335 native controls did
+not execute in this run. This registration failure is recorded separately from
+the unchanged guest prerequisites. The file-object gate passed again,
 including the existing forbidden owner-change assertions. Root prefix lifecycle
 passed all four cases and ordinary accounts passed all eight cases and 189
 checks. The native isolation control also completed with distinct private
@@ -50,8 +50,11 @@ loader's opened source. It preserves the existing ownership and privilege gates;
 its [fifteenth-candidate execution](FIFTEENTH-CANDIDATE-RESULTS.md) records the
 strict-Clang fixture failure and unchanged guest outcomes on that exact source.
 The subsequent descriptor-retaining metadata increment adds one required host
-case, making the next composition's requirement 143. Its full run must establish
-its own result, including the corrected transport driver.
+case, making the sixteenth composition's requirement 143. Its
+[complete execution](SIXTEENTH-CANDIDATE-RESULTS.md) confirms the transport fix
+and records the metadata registration failure. The prepared startup-reference
+increment adds a further named case, making the following requirement 144;
+that composition must establish its own full result.
 
 ## Recovered evidence and source boundary
 
@@ -78,6 +81,8 @@ its own result, including the corrected transport driver.
 | Sixth continuation execution | [46979686115, attempt 1](https://github.com/burdettadam/darling/actions/runs/46979686115), job `143816933516`; 9 passed, 10 failed, 5 not-run gates; 142/142 hosts and actual native isolation passed |
 | Seventh recovered continuation candidate | `769fb7ec53f695f84de32f4bc176f64e457ff788`, tree `90eaf03b259ec4e654b6babc835f201879fe4c08` |
 | Seventh continuation execution | [46986463633, attempt 1](https://github.com/burdettadam/darling/actions/runs/46986463633), job `143841433208`; 8 passed, 11 failed, 5 not-run gates; 141/142 hosts, both 32-case recipes and actual native isolation passed |
+| Eighth recovered continuation candidate | `3aedc87309e25b563370b1513d1cbcccee21e3b4`, tree `b97189ba203a1ad1be718e942f83ee57995b9dc1` |
+| Eighth continuation execution | [46993310878, attempt 1](https://github.com/burdettadam/darling/actions/runs/46993310878), job `143865865571`; 8 passed, 11 failed, 5 not-run gates; 142/143 hosts, both 32-case recipes and actual native isolation passed |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -151,6 +156,22 @@ the failed host gate changed the total to 8/11/5. Its source/runtime receipt is
 `c335fa1ba33e1c8aa7147d867297d9fd584835299244d9b975986cc520584fc7`.
 A later test-driver correction does not turn this historical execution into a
 pass or establish that its unexecuted constructor controls ran.
+
+The [sixteenth-candidate report](SIXTEENTH-CANDIDATE-RESULTS.md) records the
+resolved-object metadata composition. All 142 previous host cases passed,
+including the corrected exec transport driver. The new metadata registration
+passed an empty compiler command and failed before compiling its fixture;
+the local 335-check results do not replace that missing CI execution. Full
+source compilation/installation and both 32-case sudo recipes passed. Guest
+outcomes retained their previous prerequisite failures, preserving the 8/11/5
+ledger. Its source/runtime receipt is
+`42171fe9dfd497300a7bc8ad1078261e0e1247ffb0182ddc2a86c37ea6e48075`.
+The startup-reference revision is not part of that historical composition.
+The subsequent XNU correction `539e2b986b55c1e9a6f389de0f0c9252424745a7`
+omits an unavailable compiler override, preserving the driver's existing
+default and a supplied nonempty override. All three corrected integrated-block
+configurations passed 335 native checks; the unchanged full gate still requires
+the following composed execution.
 
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
@@ -567,6 +588,7 @@ the same approved public runner. No package acceptance prerequisite is waived.
 | Managed-exec attempt cancellation | 27 checks passed | Actual attempt and callback bodies preserve newer checkouts after delayed failure; no winning-attempt protocol or guest credential qualification. |
 | Native monitor registration | 33 checks passed | Real epoll/allocation failure, lock release, retry and deferred/in-flight descriptor lifetime; no full server event-loop execution. |
 | Virtual-root publication | 50 checks passed | Actual Process/RPC/FD/destructor paths preserve complete state and exact ownership across allocation/readlink failure and concurrent observation; no guest transport qualification. |
+| Startup directory references | 78 checks passed with GCC and Clang; CTest 1/1 | Actual Object/FD capture and controlled mount-helper source binding, rollback and native lifetime; historical helper alone fails 11 of 29 checks. Full Root startup remains a composed CI obligation. |
 | XNU process-info/sysctl adapters | 24 checks passed | Selected production adapters consume coherent target credentials and preserve relevant errors in a native fixture. |
 | XNU owner-change rejection | 71 checks passed | Actual adapters reject forbidden ordinary owner changes after target validation; full ownership mutation remains incomplete. |
 | XNU resolved-object metadata | 335 checks passed; standalone CTest 1/1 | Actual resolver/stat/flags paths retain one selected object through replacement and unlink, including descriptor-zero, failure, reuse and exhaustion controls; 327 baseline checks had 126 failures. |
@@ -627,25 +649,38 @@ is object continuity after binding, not complete pathname-race protection or
 guest ownership authority.
 The [resolved metadata record](RESOLVED-METADATA-2026-12-02.md) preserves its
 implementation, native before/after controls and limitations. Its new named
-host case raises the next composed requirement to 143; previous 142-case
+host case raised the sixteenth composed requirement to 143. That run failed
+the new registration before compilation, as recorded above; previous 142-case
 candidate results remain historical records of those exact sources.
+
+The user has now selected **explicit installation-supplied guest UID/GID/mode**
+as the installed metadata authority. Preserve that accepted contract in further
+work; do not reopen it or derive the intended guest IDs from native ownership.
+The producer, admission and generation mechanics remain implementation work.
+This choice alone does not admit pre-existing prefix entries, complete the
+provisional host projection or enable ownership/set-ID behavior.
 
 The [ownership source assessment](OWNERSHIP-SOURCE-ASSESSMENT-2026-12-02.md)
 records why existing object references, code trust and package inventories do
 not yet supply intended guest owner/group/mode or installed-generation authority.
 Pairing an admitted object/root selection with the coherent Process credential
-snapshot remains work for the complete shared operation interface. A
-startup-owned installed-root registration must remain distinct from a
-client-supplied vchroot descriptor and explicit host exports. Retaining a plain
-installed directory also must not falsely classify it as a mount root. These
-foundations alone do not establish trusted lower ownership.
+snapshot remains work for the complete shared operation interface. The subsequent
+[startup reference increment](STARTUP-DIRECTORIES-2026-12-02.md), server
+`835fcaa7e2b5b672a7b31f15151c9819e689e10b`, now retains Root/kernel OverlayFS
+setup's actual lower and assembled-prefix Object references. The parent
+transfers its complete pair into Server after permanent privilege dropping;
+the launchd child releases its copied pair. Other modes/backends and optional
+capture failures remain explicitly unavailable. Client vchroot updates cannot
+replace this pair, and MountDomain is not broadened. Its next composed host
+requirement is 144. These references alone do not establish trusted lower
+ownership or an installation generation.
 
 Before activating a complete ownership view, record these decisions and their
 supporting evidence:
 
 | Dependency | Required decision or evidence |
 |---|---|
-| Trusted image origin | Identify the production installation/image authority and generation, record genuine setup-created origins, and distinguish pre-existing prefix objects. `mirrorBelow` currently leaves no origin record for mirrored upper directories. A matching pathname cannot confer root ownership. |
+| Trusted image origin | Installation supplies explicit guest metadata under the user's accepted decision. Implement its producer/admission and generation, record genuine setup-created origins, and distinguish pre-existing prefix objects. `mirrorBelow` currently leaves no origin record for mirrored upper directories. A matching pathname cannot confer root ownership. |
 | Persistent object identity | Select and document a representation that covers hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse, interrupted updates and existing-prefix migration. Current native metadata observations are not durable object keys. |
 | Mounted backend behavior | The separate fixed native experiment completed the existing mount request and measured alias divergence after write/rename, with lower/upper/work sharing one ext4 backing mount. The actual request included `index=off`; mountinfo did not report it. Preserve this scope when selecting persistent object semantics. Any proposed option change needs its own capability evidence and recorded decision. |
 | Native backing access | Explain how guest-authorized operations on managed objects can execute while preserving the invoking user's native credentials and host restrictions. A logical owner record alone cannot grant access to restrictive backing objects. |
@@ -730,6 +765,15 @@ The observer, reservation and cancellation host controls remain useful
 components, but they cannot supply the actual fork ordering or managed-exec
 transaction gate. Those gates still require new independent runtime evidence
 from the exact composed candidate.
+
+The [ordinary managed-exec witness design](credential-completion/EXEC-WITNESS-DESIGN-2026-12-02.md)
+records concrete native transport checkpoints, public current-Process observers
+and a possible fresh-channel process-event fence. It is planned and unimplemented.
+The fence needs causal validation; an empty poll or a delay cannot prove event
+absence. Equal ordinary real/effective/saved IDs cannot discriminate premature
+saved-ID publication, and a cancellation byte cannot prove completed server
+retirement. The corrected [boundary contract](credential-completion/TRANSITION-BOUNDARIES.md)
+keeps early registration distinct from completion and preserves these limits.
 
 The separate [native fork experiment](credential-completion/FORK-BIRTH-NATIVE-RESULTS-2026-12-02.md)
 completed five cases on the approved public runner at experimental root

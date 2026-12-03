@@ -54,11 +54,17 @@ processing. These public effects justify checking inheritance and successful
 exec results. They do not prescribe Darling's internal RPC or storage design.
 
 The [working architecture](../ARCHITECTURE.md) assigns logical credential
-authority to `Process`, ties fork capture to the actual native fork boundary,
-and commits a managed-image exec only at confirmed replacement main-thread
-check-in. Existing task UID/GID fields and Process group storage may remain in
-place. The requirements below check those chosen boundaries without selecting
-a new message protocol, reservation format, task layout, or daemon.
+authority to `Process` and ties fork capture to the actual native fork boundary.
+For managed exec, the accepted lifecycle separates early replacement main-thread
+registration from successful loader completion. Registration prepares the new
+task while retaining committed credentials. The exact attempt completes after
+image, code-signing and stack preparation, immediately before guest entry; that
+completion applies the documented ordinary-exec saved-ID effect. Existing task
+UID/GID fields and Process group storage may remain in place. The requirements
+below check those chosen boundaries without selecting a new task layout or
+daemon. The historical source audits later in this document predate this
+[connected lifecycle](../LIFECYCLE-TRANSITIONS-2026-12-02.md) and its
+[protocol-2 image handoff](../EXEC-IMAGE-HANDOFF-2026-12-02.md).
 
 ## Fork case: distinguish the boundary from later registration
 
@@ -94,7 +100,7 @@ successful-exec path cannot replace the required failure path, or vice versa.
 
 | Path | Discriminating requirement |
 | --- | --- |
-| Successful managed-image replacement | Establish that preparation leaves the old committed credentials intact, then that the confirmed replacement main-thread check-in commits the candidate state before its first guest-visible operation. The resulting real IDs, effective/saved-ID effects and supplementary groups must satisfy the public exec contract. Completion of native exec or a checkout pipe alone must not stand in for confirmed managed-image check-in. |
+| Successful managed-image replacement | Establish that preparation and early replacement main-thread registration retain the old committed credentials. Then establish that completion of that exact attempt, after image/code-signing/stack preparation and before its first guest-visible operation, commits the documented exec effect. The resulting real IDs, effective/saved-ID effects and supplementary groups must satisfy the public exec contract. Native exec, checkout-pipe closure and registration alone cannot stand in for successful loader completion. |
 | Failure after pending managed-image preparation | Establish that pending replacement state was actually prepared, then force a rejected exec that returns to the original image. The committed credential state and its documented recovery permissions must remain unchanged, and the cancelled candidate must not be applied by a later unrelated operation. Failure before preparation or a non-managed checkout does not reach this requirement. |
 
 The selected source has distinct checkout and replacement paths. A missing file
@@ -116,6 +122,38 @@ oracle. Any controlled ordering must exercise the selected real paths while
 respecting the public restrictions on child operations after a multithreaded
 fork. Choosing that test mechanism remains implementation work, not a decision
 made by this document.
+
+### Ordinary-entry witness scope
+
+An independently controlled ordinary-account execution can advance the runtime
+witness before privileged entry works. It can bind an actual managed checkout,
+native exec success or returning failure, early registration and completion to
+one observed attempt, and correlate those boundaries with public process-state
+queries, process events and the replacement fixture's first observations. Those
+partial results need their own filenames and explicit qualification limits;
+they must not produce the complete two-case gate above.
+
+When real, effective and saved IDs are equal, retaining or prematurely copying
+the effective ID into the saved ID produces the same value. Unchanged ordinary
+credentials therefore cannot discriminate registration-time from completion-time
+credential publication. An observed public `NOTE_EXEC` can test event ordering,
+but cannot substitute for that missing credential-state discriminator or for
+trusted set-ID ownership.
+
+Protocol requests and replies can identify externally controlled checkpoints;
+their success codes alone do not attest the authority's internal state. Public
+state observations must follow the current Process, and an event-absence claim
+needs a completed subscription and a causally ordered drain or fence. An empty
+nonblocking read or a sleep is insufficient when event delivery can be deferred.
+These are requirements for the still-unimplemented independent witness, not a
+test-only production reporting interface. Returned native failure must preserve
+the old image; a loader failure after native replacement must be recorded
+separately because the old image cannot resume.
+
+The [ordinary exec witness design](EXEC-WITNESS-DESIGN-2026-12-02.md) records
+the proposed fixture-only checkpoints, event-fence prerequisite and unresolved
+cancellation-retirement evidence. It is planned work, with no harness or
+qualification result.
 
 ## Why the existing evidence cannot fill this gate
 

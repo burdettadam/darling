@@ -171,6 +171,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_fork_completion",
     "darlingserver_readable_object",
     "darlingserver_exec_protocol_transport",
+    "darlingserver_startup_directories",
     "mldr_exec_transition",
     "mldr_xnu_exec_transition",
     "xnu_vchroot_object_metadata",

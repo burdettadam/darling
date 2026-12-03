@@ -59,6 +59,15 @@ system-looking pathname is not evidence that an existing object belongs to
 guest root. Exported host objects retain native access and ownership constraints;
 guest root obtains no authority over arbitrary host-root objects.
 
+On 2 December the user selected **explicit installation-supplied guest metadata**
+as the source of installed guest UID/GID/mode. Native ownership and modes remain
+backing constraints; they are not automatically interpreted as the intended
+Darwin metadata. The installation producer must declare the guest values, and
+runtime admission must bind them to the actual installation and resolved
+objects. The record format, generation and operation mechanics are engineering
+work under that contract. This decision does not itself admit old prefixes,
+classify merged objects or activate set-ID behavior.
+
 The proposed host-owner projection is caller-independent and alias-independent.
 The architecture proposal maps the invoking native owner to the prefix account
 and other native owners to guest root. Its group projection and unmapped cases

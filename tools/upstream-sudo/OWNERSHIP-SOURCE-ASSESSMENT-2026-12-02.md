@@ -6,6 +6,21 @@ operation establishes the object's guest owner. This assessment identifies the
 existing inputs and the decisions still needed before privileged entry can use
 them. It does not select a persistent format or activate ownership projection.
 
+## Accepted metadata source
+
+The user selected **installation-supplied explicit guest UID/GID/mode** on
+2 December 2026. Native installed IDs and modes are not the guest ownership
+authority. The remaining implementation must identify the installation producer,
+declare its intended guest values and define how the server admits those
+records against the actual installation. Storage encoding is an engineering
+choice within this contract, not an unanswered user preference.
+
+This decision does not convert existing receipts or code-trust records into
+ownership metadata. Existing-prefix admission, installation-generation binding,
+alias/copy-up behavior and shared access/mutation remain necessary. The held
+startup and operation references establish inputs and lifetimes, not those
+remaining authorities by themselves.
+
 ## Existing inputs
 
 | Mechanism | Established input | Missing authority |
@@ -31,26 +46,25 @@ guest path rules. Its result is object continuity after binding, with the
 compatibility walk's intermediate-resolution limitations kept explicit. It does
 not make the existing stat, attribute, access and mutation ownership views agree.
 
-A later startup registration can retain the actual installed-lower directory
-and assembled prefix references separately from client-supplied vchroot roots
-and explicit host exports. [Startup](../../src/external/darlingserver/src/darlingserver.cpp)
-currently closes those references before constructing `Server(prefix)`. The
-registration must bind the actual setup inputs, preserve privilege dropping and
-define unsupported-capability behavior. An installed subdirectory is not
-necessarily a mount root: an Object reference is appropriate unless the kernel
-actually identifies a mount root. Broadening `MountDomain::capture()` would
-erase that distinction.
+The subsequent [startup registration](STARTUP-DIRECTORIES-2026-12-02.md) retains
+the actual installed-lower and assembled-prefix references for Root/kernel
+OverlayFS, separately from client-supplied vchroot roots and host exports.
+It binds the lower descriptor used by the mount helper and transfers the pair
+into Server after the existing permanent privilege drop. Other routes and
+optional binding/capture failures have explicit unavailable states; they gain
+no admission claim. This uses Object references and does not broaden
+`MountDomain::capture()`: an installed subdirectory need not be a mount root.
 
 Those are useful implementation boundaries. Registration alone cannot classify
 an existing merged OverlayFS entry as trusted lower content. In particular,
 [mirrorBelow](../../src/external/darlingserver/src/prefix-setup.cpp) creates upper
 directories without an origin record and leaves pre-existing entries in place.
 
-## Decisions before ownership activation
+## Remaining contracts and implementation before ownership activation
 
-| Decision | Required concrete answer |
+| Requirement | Required concrete implementation or contract |
 |---|---|
-| Installed metadata authority | Do native IDs and modes in an authenticated installed lower represent intended guest metadata, including nonzero owners/groups, or must installation provide separate guest metadata? Identify the producer and the server's admission rule. |
+| Installed metadata producer and admission | The source choice is now settled: installation supplies explicit guest UID/GID/mode, including any nonzero owners/groups. Implement the producer and bind its records to the actual admitted installation; native IDs are not a substitute. |
 | Installation generation | Define what constitutes one installed generation, how updates are admitted and what remains valid for already-open objects. A live directory reference and a code-trust generation are different facts. |
 | Existing prefixes and copy-up | Define admission/migration for pre-existing entries and genuine setup-created upper directories. Bind copied objects to their intended metadata without inferring origin from a pathname or matching content. |
 | Persistent object semantics | Cover hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse and interrupted updates. The measured existing backend can split alias contents after copy-up; an inode number or pathname alone is not the contract. |

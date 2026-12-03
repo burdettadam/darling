@@ -19,8 +19,8 @@ The reviewed XNU component is published at
 [`bcf98d81d4448ff867017d0b255425fbf9101a22`](https://github.com/burdettadam/darling-xnu/commit/bcf98d81d4448ff867017d0b255425fbf9101a22),
 tree `46b0a8ec790c5b053665f03f2c864ed42fa09ffa`, directly on
 `982963053d716597ef27548d7cb6be2c42e36764`. All eleven published paths, contents
-and modes were fetched and compared with the reviewed working files. The next
-root composition pins server `514e05890d8881adbbbdbfc4d29fb07c65b0513d`, whose
+and modes were fetched and compared with the reviewed working files. The
+sixteenth root composition pins server `514e05890d8881adbbbdbfc4d29fb07c65b0513d`, whose
 only change after `890d3afa` is the Clang transport-driver link correction and
 its record, and retains Libinfo `52801f36331f16328d8c532684b207933196ff8a`.
 
@@ -113,6 +113,41 @@ tests**. Both standalone component CTest and the complete matched source build
 use the same driver. A failed or blocked driver remains a failed test. The
 candidate's full CI result must be recorded separately on its exact root tree
 and component gitlinks; local evidence is not that result.
+
+## Sixteenth composed execution
+
+The [sixteenth candidate](SIXTEENTH-CANDIDATE-RESULTS.md), root
+`3aedc87309e25b563370b1513d1cbcccee21e3b4`, built and installed the complete
+matched source. All 142 earlier host cases passed, including the corrected
+exec transport driver. The new metadata registration failed before compilation
+because integrated CMake passed `--cc ""`; the Python driver's empty compiler
+argument list made its first flag, `-D_GNU_SOURCE`, the attempted executable.
+The 335 metadata controls did not execute in this run.
+
+Standalone CMake explicitly discovered `HOST_CC`, while the full integrated
+scope did not supply it. The earlier standalone pass therefore did not cover
+the failing integrated invocation. Its result and the direct GCC/Clang/sanitizer
+passes remain scoped local evidence. The required metadata host gate remains
+failed in candidate 16, whose overall ledger is 8 passed, 11 failed and 5 not
+run. The correction must exercise the integrated block with both unset and
+empty compiler selection and preserve an explicit nonempty selection.
+
+The reviewed two-file correction is published at XNU
+[`539e2b986b55c1e9a6f389de0f0c9252424745a7`](https://github.com/burdettadam/darling-xnu/commit/539e2b986b55c1e9a6f389de0f0c9252424745a7),
+tree `92f748a64243fde6fec6ec12b1c34a35eeae1cde`, directly on `bcf98d81`.
+Integrated CMake now omits the optional `--cc` argument when `HOST_CC` is unset
+or empty, retaining the driver's existing `CC_FOR_BUILD`/`cc` default. A nonempty
+override is passed unchanged. The driver, production code, warnings, 60-second
+timeout and `FAIL|BLOCKED` rule are unchanged.
+
+The actual integrated block was extracted into a minimal CMake project. Its
+historical form reproduced the exact failure for both unset and empty values.
+The corrected form passed all 335 checks and its named CTest in three cases:
+unset selection with default `cc`, explicitly empty selection with a verified
+`CC_FOR_BUILD` wrapper, and a nonempty compiler/options override despite an
+unusable `CC_FOR_BUILD`. The component README provides the commands and exact
+observations. These local results do not amend candidate 16's failure or supply
+the next full composed execution.
 
 ## Deliberate limits and next boundary
 
