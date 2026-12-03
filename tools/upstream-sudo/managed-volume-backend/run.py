@@ -278,21 +278,26 @@ def pair(value):
 
 
 def handle(value):
-    required = {'errno', 'flags', 'type', 'bytes', 'reported_bytes', 'hex', 'mount_id'}
+    required = {'errno', 'flags', 'type', 'bytes', 'reported_bytes', 'hex', 'mount_id',
+                'requested_bytes', 'abi_max_handle_bytes'}
     if (not isinstance(value, dict) or set(value) != required or
             not integer(value['errno'], maximum=4095) or value['flags'] != 4096 or
             type(value['flags']) is not int or type(value['type']) is not int or
             not -(2 ** 31) <= value['type'] < 2 ** 31 or
             not integer(value['bytes'], maximum=256) or
             not integer(value['reported_bytes'], maximum=2 ** 32 - 1) or
+            not integer(value['requested_bytes'], minimum=1, maximum=256) or
+            not integer(value['abi_max_handle_bytes'], minimum=1, maximum=2 ** 32 - 1) or
             not integer(value['mount_id']) or not isinstance(value['hex'], str) or
             not re.fullmatch(r'(?:[0-9a-f]{2}){0,256}', value['hex'])):
         raise ValueError('Malformed or unbounded opaque native handle')
+    if value['requested_bytes'] != min(value['abi_max_handle_bytes'], 256):
+        raise ValueError('The handle observer request differs from its bounded native ABI maximum')
     if value['errno']:
         if value['type'] != 0 or value['bytes'] != 0 or value['hex']:
             raise ValueError('Failed handle capture cannot carry a successful identity')
         return None
-    if (not value['bytes'] or value['bytes'] != value['reported_bytes'] or
+    if (not value['bytes'] or value['bytes'] > value['requested_bytes'] or value['bytes'] != value['reported_bytes'] or
             len(value['hex']) != 2 * value['bytes'] or not value['mount_id']):
         raise ValueError('Successful handle capture lacks complete opaque bytes')
     return (value['type'], value['bytes'], value['hex'])

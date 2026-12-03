@@ -38,7 +38,9 @@
 #define PATH_BYTES 1024
 #define MAGIC UINT32_C(0x4d564c31)
 #define HANDLE_BYTES 256
+#define HANDLE_REQUEST_BYTES ((MAX_HANDLE_SZ < HANDLE_BYTES) ? MAX_HANDLE_SZ : HANDLE_BYTES)
 #define OBSERVATIONS 40
+_Static_assert(MAX_HANDLE_SZ > 0, "The native file-handle ABI must declare a positive bound");
 static const char lower_bytes[] = "Darling managed-volume lower payload.\n";
 static const char changed_bytes[] = "Darling managed-volume changed payload.\n";
 static const char leaf_bytes[] = "Darling managed-volume directory leaf.\n";
@@ -50,7 +52,7 @@ static const char overlay_features[] = ",index=on,nfs_export=on,uuid=on,metacopy
 
 struct opaque_handle {
     int error, type, mount_id;
-    unsigned int bytes, reported_bytes;
+    unsigned int bytes, reported_bytes, requested_bytes, abi_max_handle_bytes;
     unsigned char data[HANDLE_BYTES];
 };
 
@@ -235,20 +237,23 @@ static bool unchanged(struct stat a, struct stat b)
 
 static void capture_handle(int fd, struct opaque_handle *out)
 {
-    /* The same AT_EMPTY_PATH call and bounded buffer are used for every object.
-     * The bytes remain opaque. EOVERFLOW does not select another identity API. */
-    _Alignas(struct file_handle) unsigned char storage[sizeof(struct file_handle) + HANDLE_BYTES];
+    /* The request must fit both the public ABI maximum and our receipt cap.
+     * The same single AT_EMPTY_PATH call is used for every object; EOVERFLOW
+     * does not select another buffer size, flag set, or identity API. */
+    _Alignas(struct file_handle) unsigned char storage[sizeof(struct file_handle) + HANDLE_REQUEST_BYTES];
     memset(storage, 0, sizeof(storage));
     memset(out, 0, sizeof(*out));
     struct file_handle *value = (struct file_handle *)storage;
-    value->handle_bytes = HANDLE_BYTES;
+    value->handle_bytes = HANDLE_REQUEST_BYTES;
+    out->requested_bytes = HANDLE_REQUEST_BYTES;
+    out->abi_max_handle_bytes = MAX_HANDLE_SZ;
     int number = 0;
     int result = name_to_handle_at(fd, "", value, &number, AT_EMPTY_PATH);
     out->error = result == 0 ? 0 : errno;
     out->reported_bytes = value->handle_bytes;
     out->mount_id = number;
     if (result == 0) {
-        if (!value->handle_bytes || value->handle_bytes > HANDLE_BYTES) {
+        if (!value->handle_bytes || value->handle_bytes > HANDLE_REQUEST_BYTES) {
             out->error = EOVERFLOW;
             return;
         }
@@ -400,8 +405,10 @@ static void print_entry(const struct entry *entry)
         if (entry->attempted_handle) {
             const struct opaque_handle *h = &entry->handle;
             printf(",\"before_handle\":"); print_metadata(&entry->before_handle);
-            printf(",\"handle\":{\"errno\":%d,\"flags\":%d,\"type\":%d,\"bytes\":%u,\"reported_bytes\":%u,\"mount_id\":%d,\"hex\":\"",
-                   h->error, AT_EMPTY_PATH, h->type, h->bytes, h->reported_bytes, h->mount_id);
+            printf(",\"handle\":{\"errno\":%d,\"flags\":%d,\"type\":%d,\"bytes\":%u,\"reported_bytes\":%u,"
+                   "\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,\"mount_id\":%d,\"hex\":\"",
+                   h->error, AT_EMPTY_PATH, h->type, h->bytes, h->reported_bytes,
+                   h->requested_bytes, h->abi_max_handle_bytes, h->mount_id);
             for (unsigned i = 0; i < h->bytes; ++i) printf("%02x", h->data[i]);
             printf("\"}");
         }

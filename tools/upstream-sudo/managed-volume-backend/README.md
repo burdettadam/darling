@@ -113,10 +113,15 @@ actual operations and handle observations, not an assumed default.
 The helper never calls `open_by_handle_at`. Every handle is obtained from the
 held object using the same `name_to_handle_at(..., AT_EMPTY_PATH)` interface.
 It records errno, fixed flags, handle type, returned size, reported buffer size,
-exact bytes and mount ID. The buffer is bounded to 256 bytes. An unavailable or
-oversized handle remains unavailable; no pathname, inode, hash, owner or
-different flag set replaces it. Mount IDs are compared only within a retained
-mount lifetime and are never described as persistent identifiers.
+the requested capacity, the native header's `MAX_HANDLE_SZ`, exact bytes and
+mount ID. Both the allocated handle buffer and its request are
+`min(MAX_HANDLE_SZ, 256)` bytes. The 256-byte receipt cap is an independent
+upper bound; it must not override a smaller native ABI maximum. There is one
+call, with no size, flag or API retry. An unavailable or oversized handle
+remains unavailable; no pathname, inode, hash, owner or different flag set
+replaces it. The parser rejects an inconsistent request or a successful result
+larger than the requested capacity. Mount IDs are compared only within a
+retained mount lifetime and are never described as persistent identifiers.
 
 The controller recomputes handle relationships from successful primitive
 records. Two failed or empty captures cannot compare equal. It also retains
@@ -215,6 +220,26 @@ that the actual observation function retains metadata changed during handle
 encoding without rejecting the subsequent stable read. It is not an OverlayFS
 measurement. Missing tools, skipped controls and an empty suite must return
 blocked rather than a green result.
+
+The handle ABI regression also compiles the actual production `capture_handle`
+body with a host-only syscall replacement. That replacement independently
+applies the documented `EINVAL` rule when the request exceeds
+`MAX_HANDLE_SZ`, and records the request, flags and number of calls. This
+exposes the original 256-byte request in source
+`9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`: with the 128-byte native header
+maximum it is rejected before a handle can be returned. The corrected
+production body requests 128 bytes under that header and makes the same single
+`AT_EMPTY_PATH` call. A separate overflow control ensures that an alleged
+successful size beyond the allocated capacity cannot be copied or accepted.
+
+This observer correction does not change the 27 candidate feature requirements
+or rewrite the first hosted receipt. That receipt separately observed a
+symlink's native link count change from 1 to 2 across remount; unchanged
+UID/GID/mode do not erase that failure. A parser regression retains both
+affected metadata failures even when all synthetic handles succeed. The first
+run's retained pre-copy readable FD did expose the changed bytes, which remains
+an actual successful data observation. Neither the ABI seam nor that individual
+data observation establishes all required native backend behavior.
 
 The implementation follows the public [Linux OverlayFS
 contract](https://docs.kernel.org/filesystems/overlayfs.html), the [opaque file

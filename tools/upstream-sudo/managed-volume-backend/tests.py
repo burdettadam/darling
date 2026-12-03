@@ -109,6 +109,7 @@ def synthetic_receipt(root, pin=(55, 900)):
             value['before_handle'] = {field: value[field] for field in
                                       ('kind', 'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'rdev', 'size', 'mtime_ns', 'ctime_ns')}
             value['handle'] = {'errno': 0, 'flags': 4096, 'type': 42, 'bytes': 4, 'reported_bytes': 4,
+                               'requested_bytes': 128, 'abi_max_handle_bytes': 128,
                                'hex': key.to_bytes(4, 'big').hex(), 'mount_id': 31 if phase == 'remounted' else 30}
         return {'event': 'object-observation', 'phase': phase, 'object': name, 'entry': value}
 
@@ -185,7 +186,8 @@ class ProtocolControls(unittest.TestCase):
         for row in self.args[0]:
             if row['event'] == 'object-observation' and 'handle' in row['entry']:
                 row['entry']['handle'] = {'errno': 95, 'flags': 4096, 'type': 0, 'bytes': 0,
-                                         'reported_bytes': 256, 'hex': '', 'mount_id': 0}
+                                         'reported_bytes': 128, 'requested_bytes': 128,
+                                         'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 0}
         value = self.verify()
         self.assertEqual(value['status'], 'blocked')
         self.assertIsNone(value['features']['initial_regular_alias_handles'])
@@ -196,7 +198,8 @@ class ProtocolControls(unittest.TestCase):
     def test_post_unlink_reencoding_is_optional_and_not_a_required_feature(self):
         for phase, name in runner.OPTIONAL_HANDLES:
             self.observation(phase, name)['handle'] = {'errno': 75, 'flags': 4096, 'type': 0, 'bytes': 0,
-                                                      'reported_bytes': 256, 'hex': '', 'mount_id': 30}
+                                                      'reported_bytes': 256, 'requested_bytes': 128,
+                                                      'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 30}
         value = self.verify()
         self.assertEqual(value['status'], 'completed')
         self.assertEqual(value['missing_required_handles'], [])
@@ -218,6 +221,17 @@ class ProtocolControls(unittest.TestCase):
         value = self.verify()
         self.assertEqual(value['status'], 'completed')
         self.assertEqual(value['handle_encoding_metadata_changes'][0]['changed']['ino'], {'before': 1004, 'after': 5004})
+
+    def test_symlink_link_count_change_across_remount_remains_a_required_failure(self):
+        self.observation('remounted', 'symlink')['nlink'] = 2
+        value = self.verify()
+        self.assertEqual(value['status'], 'failed')
+        self.assertFalse(value['support_observed'])
+        self.assertEqual(set(value['failed_features']), {
+            'native_modes_and_owners_preserved_across_remount',
+            'native_object_metadata_matches_fixed_operations'})
+        self.assertTrue(value['features']['pre_copy_read_descriptor_data_coherent'])
+        self.assertTrue(value['features']['required_handles_preserved_across_remount'])
 
     def test_required_keys_ignore_mount_id_only_across_remount(self):
         self.assertNotEqual(self.observation('renamed', 'source')['handle']['mount_id'],
@@ -329,12 +343,30 @@ class ProtocolControls(unittest.TestCase):
                 self.verify()
 
     def test_failed_handles_keep_size_errno_but_cannot_carry_keys(self):
-        value = {'errno': 75, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 512, 'hex': '', 'mount_id': 0}
+        value = {'errno': 75, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 512,
+                 'requested_bytes': 128, 'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 0}
         self.assertIsNone(runner.handle(value))
         for field, bad in (('type', 42), ('bytes', 4), ('hex', '00000001'), ('errno', True), ('reported_bytes', -1)):
             malformed = dict(value, **{field: bad})
             with self.assertRaises(ValueError):
                 runner.handle(malformed)
+
+    def test_handle_requests_obey_both_recorded_abi_limit_and_receipt_cap(self):
+        original = self.observation('initial', 'source')['handle']
+        for limit in (64, 128, 512):
+            value = dict(original, requested_bytes=min(limit, 256), abi_max_handle_bytes=limit)
+            self.assertEqual(runner.handle(value), (42, 4, original['hex']))
+        for requested in (0, 64, 129, 256, 257, True):
+            with self.subTest(requested=requested), self.assertRaises(ValueError):
+                runner.handle(dict(original, requested_bytes=requested))
+        for limit in (0, True, 2 ** 32):
+            with self.subTest(abi_max=limit), self.assertRaises(ValueError):
+                runner.handle(dict(original, abi_max_handle_bytes=limit))
+        with self.assertRaises(ValueError):
+            runner.handle(dict(original, bytes=129, reported_bytes=129, hex='00' * 129))
+        with self.assertRaises(ValueError):
+            runner.handle(dict(original, errno=22, bytes=0, reported_bytes=256, hex='',
+                               requested_bytes=256, mount_id=0, type=0))
 
     def test_native_capability_block_requires_observed_cleanup_and_exact_error(self):
         self.args[1]['status'] = 2
@@ -565,7 +597,8 @@ class ControllerLifecycleControls(unittest.TestCase):
             if self.scenario == 'missing-handle':
                 next(row['entry'] for row in records if row.get('phase') == 'initial' and
                      row.get('object') == 'source')['handle'] = {
-                         'errno': 95, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 256, 'hex': '', 'mount_id': 0}
+                         'errno': 95, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 128,
+                         'requested_bytes': 128, 'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 0}
             status = 0
             if self.scenario in ('capability-blocked', 'unverified-cleanup'):
                 status = 2
@@ -701,11 +734,18 @@ class NativeHelperControls(unittest.TestCase):
 #undef main
 #undef name_to_handle_at
 static int seam_mode = 0;
+static unsigned int seam_calls, seam_requested;
+static int seam_flags;
 int test_name_to_handle_at(int fd, const char *name, struct file_handle *handle, int *mount, int flags)
 {
-    if (name[0] || flags != AT_EMPTY_PATH || handle->handle_bytes != HANDLE_BYTES) { errno = EINVAL; return -1; }
+    ++seam_calls; seam_requested = handle->handle_bytes; seam_flags = flags;
+    /* This is the documented ABI rejection that the original observer missed.
+     * Keep it independent of the production request-size macro. */
+    if (name[0] || flags != AT_EMPTY_PATH || handle->handle_bytes > MAX_HANDLE_SZ) { errno = EINVAL; return -1; }
+    if (handle->handle_bytes < 4) { handle->handle_bytes = 4; errno = EOVERFLOW; return -1; }
     if (seam_mode == 1) { errno = EOPNOTSUPP; return -1; }
     if (seam_mode == 2) { handle->handle_bytes = 512; errno = EOVERFLOW; return -1; }
+    if (seam_mode == 3) { ++handle->handle_bytes; return 0; }
     if (fchmod(fd, 0640)) return -1;
     handle->handle_type = 42; handle->handle_bytes = 4; *mount = 123;
     memcpy(handle->f_handle, "host", 4);
@@ -719,8 +759,20 @@ int main(int argc, char **argv)
     int root = open(argv[2], O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     struct stat root_state;
     if (root < 0 || fstat(root, &root_state) || root_state.st_uid != r) return 3;
-    if (!strcmp(argv[1], "capture") || !strcmp(argv[1], "unsupported") || !strcmp(argv[1], "overflow")) {
-        seam_mode = !strcmp(argv[1], "unsupported") ? 1 : !strcmp(argv[1], "overflow") ? 2 : 0;
+    if (!strcmp(argv[1], "abi-bound")) {
+        int fd = openat(root, "file", O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+        struct opaque_handle value;
+        if (fd < 0) return 4;
+        capture_handle(fd, &value);
+        printf("{\"calls\":%u,\"flags\":%d,\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,"
+               "\"record_cap_bytes\":%u,\"errno\":%d,\"bytes\":%u,\"reported_bytes\":%u}\n",
+               seam_calls, seam_flags, seam_requested, (unsigned int)MAX_HANDLE_SZ,
+               (unsigned int)HANDLE_BYTES, value.error, value.bytes, value.reported_bytes);
+        close(fd);
+    } else if (!strcmp(argv[1], "capture") || !strcmp(argv[1], "unsupported") ||
+               !strcmp(argv[1], "overflow") || !strcmp(argv[1], "oversized-success")) {
+        seam_mode = !strcmp(argv[1], "unsupported") ? 1 : !strcmp(argv[1], "overflow") ? 2 :
+            !strcmp(argv[1], "oversized-success") ? 3 : 0;
         int fd = openat(root, "file", O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
         struct entry value;
         if (fd < 0 || !capture_fd(fd, "file", true, &value)) return 4;
@@ -799,12 +851,25 @@ int main(int argc, char **argv)
         self.assertEqual(value['data_hex'], b'old ordinary host bytes\n'.hex())
         self.assertEqual(runner.handle(value['handle']), (42, 4, b'host'.hex()))
 
+    def test_capture_handle_obeys_native_abi_request_bound_without_retry(self):
+        self.file()
+        value = self.invoke('abi-bound')[0]
+        self.assertEqual(value['calls'], 1, value)
+        self.assertEqual(value['flags'], 4096, value)
+        self.assertEqual(value['errno'], 0, value)
+        self.assertEqual(value['requested_bytes'], min(value['abi_max_handle_bytes'], 256), value)
+        self.assertEqual(value['record_cap_bytes'], 256, value)
+        self.assertEqual(value['bytes'], 4, value)
+        self.assertEqual(value['reported_bytes'], 4, value)
+
     def test_capture_preserves_unsupported_and_oversized_handle_results(self):
         self.file()
-        for case, error, reported in (('unsupported', 95, 256), ('overflow', 75, 512)):
+        for case, error in (('unsupported', 95), ('overflow', 75), ('oversized-success', 75)):
             value = self.invoke(case)[0]
             runner.entry(value, require_handle=True)
             self.assertEqual(value['handle']['errno'], error)
+            requested = min(value['handle']['abi_max_handle_bytes'], 256)
+            reported = requested if case == 'unsupported' else 512 if case == 'overflow' else requested + 1
             self.assertEqual(value['handle']['reported_bytes'], reported)
             self.assertIsNone(runner.handle(value['handle']))
             self.assertEqual(value['before_handle']['mode'], value['mode'])

@@ -1,0 +1,312 @@
+diff --git a/tools/upstream-sudo/managed-volume-backend/README.md b/tools/upstream-sudo/managed-volume-backend/README.md
+index 181ca1ded..8c75a0e6f 100644
+--- a/tools/upstream-sudo/managed-volume-backend/README.md
++++ b/tools/upstream-sudo/managed-volume-backend/README.md
+@@ -113,10 +113,15 @@ actual operations and handle observations, not an assumed default.
+ The helper never calls `open_by_handle_at`. Every handle is obtained from the
+ held object using the same `name_to_handle_at(..., AT_EMPTY_PATH)` interface.
+ It records errno, fixed flags, handle type, returned size, reported buffer size,
+-exact bytes and mount ID. The buffer is bounded to 256 bytes. An unavailable or
+-oversized handle remains unavailable; no pathname, inode, hash, owner or
+-different flag set replaces it. Mount IDs are compared only within a retained
+-mount lifetime and are never described as persistent identifiers.
++the requested capacity, the native header's `MAX_HANDLE_SZ`, exact bytes and
++mount ID. Both the allocated handle buffer and its request are
++`min(MAX_HANDLE_SZ, 256)` bytes. The 256-byte receipt cap is an independent
++upper bound; it must not override a smaller native ABI maximum. There is one
++call, with no size, flag or API retry. An unavailable or oversized handle
++remains unavailable; no pathname, inode, hash, owner or different flag set
++replaces it. The parser rejects an inconsistent request or a successful result
++larger than the requested capacity. Mount IDs are compared only within a
++retained mount lifetime and are never described as persistent identifiers.
+ 
+ The controller recomputes handle relationships from successful primitive
+ records. Two failed or empty captures cannot compare equal. It also retains
+@@ -216,6 +221,26 @@ encoding without rejecting the subsequent stable read. It is not an OverlayFS
+ measurement. Missing tools, skipped controls and an empty suite must return
+ blocked rather than a green result.
+ 
++The handle ABI regression also compiles the actual production `capture_handle`
++body with a host-only syscall replacement. That replacement independently
++applies the documented `EINVAL` rule when the request exceeds
++`MAX_HANDLE_SZ`, and records the request, flags and number of calls. This
++exposes the original 256-byte request in source
++`9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`: with the 128-byte native header
++maximum it is rejected before a handle can be returned. The corrected
++production body requests 128 bytes under that header and makes the same single
++`AT_EMPTY_PATH` call. A separate overflow control ensures that an alleged
++successful size beyond the allocated capacity cannot be copied or accepted.
++
++This observer correction does not change the 27 candidate feature requirements
++or rewrite the first hosted receipt. That receipt separately observed a
++symlink's native link count change from 1 to 2 across remount; unchanged
++UID/GID/mode do not erase that failure. A parser regression retains both
++affected metadata failures even when all synthetic handles succeed. The first
++run's retained pre-copy readable FD did expose the changed bytes, which remains
++an actual successful data observation. Neither the ABI seam nor that individual
++data observation establishes all required native backend behavior.
++
+ The implementation follows the public [Linux OverlayFS
+ contract](https://docs.kernel.org/filesystems/overlayfs.html), the [opaque file
+ handle API](https://man7.org/linux/man-pages/man2/open_by_handle_at.2.html), and
+diff --git a/tools/upstream-sudo/managed-volume-backend/probe.c b/tools/upstream-sudo/managed-volume-backend/probe.c
+index bf291d2d5..afe0bdf48 100644
+--- a/tools/upstream-sudo/managed-volume-backend/probe.c
++++ b/tools/upstream-sudo/managed-volume-backend/probe.c
+@@ -38,7 +38,9 @@
+ #define PATH_BYTES 1024
+ #define MAGIC UINT32_C(0x4d564c31)
+ #define HANDLE_BYTES 256
++#define HANDLE_REQUEST_BYTES ((MAX_HANDLE_SZ < HANDLE_BYTES) ? MAX_HANDLE_SZ : HANDLE_BYTES)
+ #define OBSERVATIONS 40
++_Static_assert(MAX_HANDLE_SZ > 0, "The native file-handle ABI must declare a positive bound");
+ static const char lower_bytes[] = "Darling managed-volume lower payload.\n";
+ static const char changed_bytes[] = "Darling managed-volume changed payload.\n";
+ static const char leaf_bytes[] = "Darling managed-volume directory leaf.\n";
+@@ -50,7 +52,7 @@ static const char overlay_features[] = ",index=on,nfs_export=on,uuid=on,metacopy
+ 
+ struct opaque_handle {
+     int error, type, mount_id;
+-    unsigned int bytes, reported_bytes;
++    unsigned int bytes, reported_bytes, requested_bytes, abi_max_handle_bytes;
+     unsigned char data[HANDLE_BYTES];
+ };
+ 
+@@ -235,20 +237,23 @@ static bool unchanged(struct stat a, struct stat b)
+ 
+ static void capture_handle(int fd, struct opaque_handle *out)
+ {
+-    /* The same AT_EMPTY_PATH call and bounded buffer are used for every object.
+-     * The bytes remain opaque. EOVERFLOW does not select another identity API. */
+-    _Alignas(struct file_handle) unsigned char storage[sizeof(struct file_handle) + HANDLE_BYTES];
++    /* The request must fit both the public ABI maximum and our receipt cap.
++     * The same single AT_EMPTY_PATH call is used for every object; EOVERFLOW
++     * does not select another buffer size, flag set, or identity API. */
++    _Alignas(struct file_handle) unsigned char storage[sizeof(struct file_handle) + HANDLE_REQUEST_BYTES];
+     memset(storage, 0, sizeof(storage));
+     memset(out, 0, sizeof(*out));
+     struct file_handle *value = (struct file_handle *)storage;
+-    value->handle_bytes = HANDLE_BYTES;
++    value->handle_bytes = HANDLE_REQUEST_BYTES;
++    out->requested_bytes = HANDLE_REQUEST_BYTES;
++    out->abi_max_handle_bytes = MAX_HANDLE_SZ;
+     int number = 0;
+     int result = name_to_handle_at(fd, "", value, &number, AT_EMPTY_PATH);
+     out->error = result == 0 ? 0 : errno;
+     out->reported_bytes = value->handle_bytes;
+     out->mount_id = number;
+     if (result == 0) {
+-        if (!value->handle_bytes || value->handle_bytes > HANDLE_BYTES) {
++        if (!value->handle_bytes || value->handle_bytes > HANDLE_REQUEST_BYTES) {
+             out->error = EOVERFLOW;
+             return;
+         }
+@@ -400,8 +405,10 @@ static void print_entry(const struct entry *entry)
+         if (entry->attempted_handle) {
+             const struct opaque_handle *h = &entry->handle;
+             printf(",\"before_handle\":"); print_metadata(&entry->before_handle);
+-            printf(",\"handle\":{\"errno\":%d,\"flags\":%d,\"type\":%d,\"bytes\":%u,\"reported_bytes\":%u,\"mount_id\":%d,\"hex\":\"",
+-                   h->error, AT_EMPTY_PATH, h->type, h->bytes, h->reported_bytes, h->mount_id);
++            printf(",\"handle\":{\"errno\":%d,\"flags\":%d,\"type\":%d,\"bytes\":%u,\"reported_bytes\":%u,"
++                   "\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,\"mount_id\":%d,\"hex\":\"",
++                   h->error, AT_EMPTY_PATH, h->type, h->bytes, h->reported_bytes,
++                   h->requested_bytes, h->abi_max_handle_bytes, h->mount_id);
+             for (unsigned i = 0; i < h->bytes; ++i) printf("%02x", h->data[i]);
+             printf("\"}");
+         }
+diff --git a/tools/upstream-sudo/managed-volume-backend/run.py b/tools/upstream-sudo/managed-volume-backend/run.py
+index 82ae18891..4f9dd864e 100644
+--- a/tools/upstream-sudo/managed-volume-backend/run.py
++++ b/tools/upstream-sudo/managed-volume-backend/run.py
+@@ -278,21 +278,26 @@ def pair(value):
+ 
+ 
+ def handle(value):
+-    required = {'errno', 'flags', 'type', 'bytes', 'reported_bytes', 'hex', 'mount_id'}
++    required = {'errno', 'flags', 'type', 'bytes', 'reported_bytes', 'hex', 'mount_id',
++                'requested_bytes', 'abi_max_handle_bytes'}
+     if (not isinstance(value, dict) or set(value) != required or
+             not integer(value['errno'], maximum=4095) or value['flags'] != 4096 or
+             type(value['flags']) is not int or type(value['type']) is not int or
+             not -(2 ** 31) <= value['type'] < 2 ** 31 or
+             not integer(value['bytes'], maximum=256) or
+             not integer(value['reported_bytes'], maximum=2 ** 32 - 1) or
++            not integer(value['requested_bytes'], minimum=1, maximum=256) or
++            not integer(value['abi_max_handle_bytes'], minimum=1, maximum=2 ** 32 - 1) or
+             not integer(value['mount_id']) or not isinstance(value['hex'], str) or
+             not re.fullmatch(r'(?:[0-9a-f]{2}){0,256}', value['hex'])):
+         raise ValueError('Malformed or unbounded opaque native handle')
++    if value['requested_bytes'] != min(value['abi_max_handle_bytes'], 256):
++        raise ValueError('The handle observer request differs from its bounded native ABI maximum')
+     if value['errno']:
+         if value['type'] != 0 or value['bytes'] != 0 or value['hex']:
+             raise ValueError('Failed handle capture cannot carry a successful identity')
+         return None
+-    if (not value['bytes'] or value['bytes'] != value['reported_bytes'] or
++    if (not value['bytes'] or value['bytes'] > value['requested_bytes'] or value['bytes'] != value['reported_bytes'] or
+             len(value['hex']) != 2 * value['bytes'] or not value['mount_id']):
+         raise ValueError('Successful handle capture lacks complete opaque bytes')
+     return (value['type'], value['bytes'], value['hex'])
+diff --git a/tools/upstream-sudo/managed-volume-backend/tests.py b/tools/upstream-sudo/managed-volume-backend/tests.py
+index adcf8e0b5..c16c2713a 100644
+--- a/tools/upstream-sudo/managed-volume-backend/tests.py
++++ b/tools/upstream-sudo/managed-volume-backend/tests.py
+@@ -109,6 +109,7 @@ def synthetic_receipt(root, pin=(55, 900)):
+             value['before_handle'] = {field: value[field] for field in
+                                       ('kind', 'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'rdev', 'size', 'mtime_ns', 'ctime_ns')}
+             value['handle'] = {'errno': 0, 'flags': 4096, 'type': 42, 'bytes': 4, 'reported_bytes': 4,
++                               'requested_bytes': 128, 'abi_max_handle_bytes': 128,
+                                'hex': key.to_bytes(4, 'big').hex(), 'mount_id': 31 if phase == 'remounted' else 30}
+         return {'event': 'object-observation', 'phase': phase, 'object': name, 'entry': value}
+ 
+@@ -185,7 +186,8 @@ class ProtocolControls(unittest.TestCase):
+         for row in self.args[0]:
+             if row['event'] == 'object-observation' and 'handle' in row['entry']:
+                 row['entry']['handle'] = {'errno': 95, 'flags': 4096, 'type': 0, 'bytes': 0,
+-                                         'reported_bytes': 256, 'hex': '', 'mount_id': 0}
++                                         'reported_bytes': 128, 'requested_bytes': 128,
++                                         'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 0}
+         value = self.verify()
+         self.assertEqual(value['status'], 'blocked')
+         self.assertIsNone(value['features']['initial_regular_alias_handles'])
+@@ -196,7 +198,8 @@ class ProtocolControls(unittest.TestCase):
+     def test_post_unlink_reencoding_is_optional_and_not_a_required_feature(self):
+         for phase, name in runner.OPTIONAL_HANDLES:
+             self.observation(phase, name)['handle'] = {'errno': 75, 'flags': 4096, 'type': 0, 'bytes': 0,
+-                                                      'reported_bytes': 256, 'hex': '', 'mount_id': 30}
++                                                      'reported_bytes': 256, 'requested_bytes': 128,
++                                                      'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 30}
+         value = self.verify()
+         self.assertEqual(value['status'], 'completed')
+         self.assertEqual(value['missing_required_handles'], [])
+@@ -219,6 +222,17 @@ class ProtocolControls(unittest.TestCase):
+         self.assertEqual(value['status'], 'completed')
+         self.assertEqual(value['handle_encoding_metadata_changes'][0]['changed']['ino'], {'before': 1004, 'after': 5004})
+ 
++    def test_symlink_link_count_change_across_remount_remains_a_required_failure(self):
++        self.observation('remounted', 'symlink')['nlink'] = 2
++        value = self.verify()
++        self.assertEqual(value['status'], 'failed')
++        self.assertFalse(value['support_observed'])
++        self.assertEqual(set(value['failed_features']), {
++            'native_modes_and_owners_preserved_across_remount',
++            'native_object_metadata_matches_fixed_operations'})
++        self.assertTrue(value['features']['pre_copy_read_descriptor_data_coherent'])
++        self.assertTrue(value['features']['required_handles_preserved_across_remount'])
++
+     def test_required_keys_ignore_mount_id_only_across_remount(self):
+         self.assertNotEqual(self.observation('renamed', 'source')['handle']['mount_id'],
+                             self.observation('remounted', 'source')['handle']['mount_id'])
+@@ -329,13 +343,31 @@ class ProtocolControls(unittest.TestCase):
+                 self.verify()
+ 
+     def test_failed_handles_keep_size_errno_but_cannot_carry_keys(self):
+-        value = {'errno': 75, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 512, 'hex': '', 'mount_id': 0}
++        value = {'errno': 75, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 512,
++                 'requested_bytes': 128, 'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 0}
+         self.assertIsNone(runner.handle(value))
+         for field, bad in (('type', 42), ('bytes', 4), ('hex', '00000001'), ('errno', True), ('reported_bytes', -1)):
+             malformed = dict(value, **{field: bad})
+             with self.assertRaises(ValueError):
+                 runner.handle(malformed)
+ 
++    def test_handle_requests_obey_both_recorded_abi_limit_and_receipt_cap(self):
++        original = self.observation('initial', 'source')['handle']
++        for limit in (64, 128, 512):
++            value = dict(original, requested_bytes=min(limit, 256), abi_max_handle_bytes=limit)
++            self.assertEqual(runner.handle(value), (42, 4, original['hex']))
++        for requested in (0, 64, 129, 256, 257, True):
++            with self.subTest(requested=requested), self.assertRaises(ValueError):
++                runner.handle(dict(original, requested_bytes=requested))
++        for limit in (0, True, 2 ** 32):
++            with self.subTest(abi_max=limit), self.assertRaises(ValueError):
++                runner.handle(dict(original, abi_max_handle_bytes=limit))
++        with self.assertRaises(ValueError):
++            runner.handle(dict(original, bytes=129, reported_bytes=129, hex='00' * 129))
++        with self.assertRaises(ValueError):
++            runner.handle(dict(original, errno=22, bytes=0, reported_bytes=256, hex='',
++                               requested_bytes=256, mount_id=0, type=0))
++
+     def test_native_capability_block_requires_observed_cleanup_and_exact_error(self):
+         self.args[1]['status'] = 2
+         supervisor = self.args[0][-1]
+@@ -565,7 +597,8 @@ class ControllerLifecycleControls(unittest.TestCase):
+             if self.scenario == 'missing-handle':
+                 next(row['entry'] for row in records if row.get('phase') == 'initial' and
+                      row.get('object') == 'source')['handle'] = {
+-                         'errno': 95, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 256, 'hex': '', 'mount_id': 0}
++                         'errno': 95, 'flags': 4096, 'type': 0, 'bytes': 0, 'reported_bytes': 128,
++                         'requested_bytes': 128, 'abi_max_handle_bytes': 128, 'hex': '', 'mount_id': 0}
+             status = 0
+             if self.scenario in ('capability-blocked', 'unverified-cleanup'):
+                 status = 2
+@@ -701,11 +734,18 @@ class NativeHelperControls(unittest.TestCase):
+ #undef main
+ #undef name_to_handle_at
+ static int seam_mode = 0;
++static unsigned int seam_calls, seam_requested;
++static int seam_flags;
+ int test_name_to_handle_at(int fd, const char *name, struct file_handle *handle, int *mount, int flags)
+ {
+-    if (name[0] || flags != AT_EMPTY_PATH || handle->handle_bytes != HANDLE_BYTES) { errno = EINVAL; return -1; }
++    ++seam_calls; seam_requested = handle->handle_bytes; seam_flags = flags;
++    /* This is the documented ABI rejection that the original observer missed.
++     * Keep it independent of the production request-size macro. */
++    if (name[0] || flags != AT_EMPTY_PATH || handle->handle_bytes > MAX_HANDLE_SZ) { errno = EINVAL; return -1; }
++    if (handle->handle_bytes < 4) { handle->handle_bytes = 4; errno = EOVERFLOW; return -1; }
+     if (seam_mode == 1) { errno = EOPNOTSUPP; return -1; }
+     if (seam_mode == 2) { handle->handle_bytes = 512; errno = EOVERFLOW; return -1; }
++    if (seam_mode == 3) { ++handle->handle_bytes; return 0; }
+     if (fchmod(fd, 0640)) return -1;
+     handle->handle_type = 42; handle->handle_bytes = 4; *mount = 123;
+     memcpy(handle->f_handle, "host", 4);
+@@ -719,8 +759,20 @@ int main(int argc, char **argv)
+     int root = open(argv[2], O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
+     struct stat root_state;
+     if (root < 0 || fstat(root, &root_state) || root_state.st_uid != r) return 3;
+-    if (!strcmp(argv[1], "capture") || !strcmp(argv[1], "unsupported") || !strcmp(argv[1], "overflow")) {
+-        seam_mode = !strcmp(argv[1], "unsupported") ? 1 : !strcmp(argv[1], "overflow") ? 2 : 0;
++    if (!strcmp(argv[1], "abi-bound")) {
++        int fd = openat(root, "file", O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
++        struct opaque_handle value;
++        if (fd < 0) return 4;
++        capture_handle(fd, &value);
++        printf("{\"calls\":%u,\"flags\":%d,\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,"
++               "\"record_cap_bytes\":%u,\"errno\":%d,\"bytes\":%u,\"reported_bytes\":%u}\n",
++               seam_calls, seam_flags, seam_requested, (unsigned int)MAX_HANDLE_SZ,
++               (unsigned int)HANDLE_BYTES, value.error, value.bytes, value.reported_bytes);
++        close(fd);
++    } else if (!strcmp(argv[1], "capture") || !strcmp(argv[1], "unsupported") ||
++               !strcmp(argv[1], "overflow") || !strcmp(argv[1], "oversized-success")) {
++        seam_mode = !strcmp(argv[1], "unsupported") ? 1 : !strcmp(argv[1], "overflow") ? 2 :
++            !strcmp(argv[1], "oversized-success") ? 3 : 0;
+         int fd = openat(root, "file", O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+         struct entry value;
+         if (fd < 0 || !capture_fd(fd, "file", true, &value)) return 4;
+@@ -799,12 +851,25 @@ int main(int argc, char **argv)
+         self.assertEqual(value['data_hex'], b'old ordinary host bytes\n'.hex())
+         self.assertEqual(runner.handle(value['handle']), (42, 4, b'host'.hex()))
+ 
++    def test_capture_handle_obeys_native_abi_request_bound_without_retry(self):
++        self.file()
++        value = self.invoke('abi-bound')[0]
++        self.assertEqual(value['calls'], 1, value)
++        self.assertEqual(value['flags'], 4096, value)
++        self.assertEqual(value['errno'], 0, value)
++        self.assertEqual(value['requested_bytes'], min(value['abi_max_handle_bytes'], 256), value)
++        self.assertEqual(value['record_cap_bytes'], 256, value)
++        self.assertEqual(value['bytes'], 4, value)
++        self.assertEqual(value['reported_bytes'], 4, value)
++
+     def test_capture_preserves_unsupported_and_oversized_handle_results(self):
+         self.file()
+-        for case, error, reported in (('unsupported', 95, 256), ('overflow', 75, 512)):
++        for case, error in (('unsupported', 95), ('overflow', 75), ('oversized-success', 75)):
+             value = self.invoke(case)[0]
+             runner.entry(value, require_handle=True)
+             self.assertEqual(value['handle']['errno'], error)
++            requested = min(value['handle']['abi_max_handle_bytes'], 256)
++            reported = requested if case == 'unsupported' else 512 if case == 'overflow' else requested + 1
+             self.assertEqual(value['handle']['reported_bytes'], reported)
+             self.assertIsNone(runner.handle(value['handle']))
+             self.assertEqual(value['before_handle']['mode'], value['mode'])

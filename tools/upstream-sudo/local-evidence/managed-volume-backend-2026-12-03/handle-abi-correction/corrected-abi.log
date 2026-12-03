@@ -1,0 +1,6 @@
+test_capture_handle_obeys_native_abi_request_bound_without_retry (abi_replay_corrected.NativeHelperControls.test_capture_handle_obeys_native_abi_request_bound_without_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.469s
+
+OK

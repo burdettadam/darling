@@ -1,0 +1,64 @@
+{
+  "abi_discriminator": {
+    "baseline_expected_failures": 1,
+    "baseline_request": 256,
+    "calls_each": 1,
+    "corrected_failures": 0,
+    "corrected_request": 128,
+    "driver_sha256": "d0dc03ae65ca2282352f172de60284556bfb8fd1b8808dd1090176996183cb0d",
+    "header_MAX_HANDLE_SZ": 128,
+    "receipt_sha256": "e1a9705645498ea25c589de8993ee966427bbc3a7751cc29e67e7266bb08a34f",
+    "unchanged_call_flags": 4096
+  },
+  "baseline_commit": "9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be",
+  "feature_predicates_ast_sha256": "a403fc600be5fe735184eb8e02578ecbb5d875c80bed0ecad58f9253eb911408",
+  "feature_predicates_unchanged": true,
+  "files": {
+    ".github/workflows/managed-volume-backend.yaml": {
+      "bytes": 2593,
+      "sha256": "a59ab171729e61b2edd6856f0f1133448b150b07700fc41f6035971b02f0160e"
+    },
+    ".gitmodules": {
+      "bytes": 15574,
+      "sha256": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c"
+    },
+    "tools/upstream-sudo/managed-volume-backend/README.md": {
+      "bytes": 14359,
+      "sha256": "0a23fb945b640945a02a3acc633f7ef02b6fb0e579246ada3abda3f296bb8086"
+    },
+    "tools/upstream-sudo/managed-volume-backend/probe.c": {
+      "bytes": 62378,
+      "sha256": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b"
+    },
+    "tools/upstream-sudo/managed-volume-backend/run.py": {
+      "bytes": 55603,
+      "sha256": "141760a8148d11bc6dde0c125584ee56ce2d4f1c72cbae6da5ed358a484f9f80"
+    },
+    "tools/upstream-sudo/managed-volume-backend/tests.py": {
+      "bytes": 53268,
+      "sha256": "9af6adc7c1441f43c0405d1555665f298d9ab56e37fbd3512e9d5ee2a0104beb"
+    }
+  },
+  "first_hosted_files_unchanged": true,
+  "first_hosted_preservation_sha256": "4affb90e2cd87421e133d9ea275738700fe0648af93effee963cc8daa3330793",
+  "first_hosted_run_preserved": "47091463147:1",
+  "format": 1,
+  "guest_or_package_qualification_claimed": false,
+  "host_controls": {
+    "errors": 0,
+    "failures": 0,
+    "log_sha256": "025b2f44e6191aa31cb198694eecc0b6184f7d27a20ac8cbb63fc49d3aa34d3f",
+    "receipt_sha256": "3c8c1be5ae957f6122958ee849efb1f6a023bcc2b61fea1f31b685aaa6ffc9f7",
+    "skips": 0,
+    "status": 0,
+    "tests": 52
+  },
+  "kind": "managed-volume-handle-abi-correction-freeze",
+  "native_backend_support_claimed": false,
+  "native_execution_performed_by_this_fix": false,
+  "patch_sha256": "5f9ec63cf20d56c7c4ae610d9de0528d650bb9bcef308395e60414395d0f358e",
+  "primary_api_documentation": "https://man7.org/linux/man-pages/man2/open_by_handle_at.2.html",
+  "publication_performed": false,
+  "repository": "/workspace/scratch/8c7f57c41726/darling",
+  "workflow_dispatch_performed": false
+}

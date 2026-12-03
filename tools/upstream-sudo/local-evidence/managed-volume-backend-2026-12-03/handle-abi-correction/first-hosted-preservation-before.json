@@ -1,0 +1,52 @@
+{
+  "all_handle_errors": 22,
+  "all_reported_sizes": 256,
+  "directory": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/local-evidence/managed-volume-backend-2026-12-03/hosted-first",
+  "failed_features": [
+    "native_modes_and_owners_preserved_across_remount",
+    "native_object_metadata_matches_fixed_operations"
+  ],
+  "files": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "index.json": "2ac7b4e6d3a0f10a2f700f062e1323cb901e23f25b7df6e88000c479c5628cc2",
+    "job.log": "25884c035beaaa93de9da85636069ed752d2e0e95a1d333d5be1928e344072a8",
+    "jobs-response.json": "2706e0b929ff975c97311d58f2bdde56af9eaefbd4d320739f6d8d342245a181",
+    "loader.log": "82a535c3812e975e85973a62739b4369eade63c9821f666ef60680b0b2bd73cb",
+    "native.jsonl": "b5d413d1bb5d8a5adb6da35be09b832f6e015078a74a8255d2935ec2f656cf34",
+    "native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outer-mounts-after.txt": "e95cd68f0c8ca80c7b5cffb871a60c03ddea3e8a34f7fcf3c3d7c7db42167bf5",
+    "outer-mounts-before.txt": "e95cd68f0c8ca80c7b5cffb871a60c03ddea3e8a34f7fcf3c3d7c7db42167bf5",
+    "report.json": "594244379cea99893dd2289d74fdf5b8f25bc5b6a3eb5c7318f5d88f32a64ade",
+    "source-inventory.json": "8a891f223b3785f5e54dbec670324b3c60d13251232e9ca7af59bb2a9ade883f",
+    "tool-inventory.json": "44f98b630ecfb4d432b8fba850094e0e396601aa879777e4388dabc89504e5c2"
+  },
+  "handle_attempts": 31,
+  "kind": "untouched-first-hosted-observation",
+  "pre_copy_read_descriptor_data_coherent": true,
+  "protocol_records": 61,
+  "run_id": "47091463147:1",
+  "source_sha": "9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be",
+  "symlink_observations": [
+    {
+      "gid": 0,
+      "mode": 511,
+      "nlink": 1,
+      "phase": "initial",
+      "uid": 0
+    },
+    {
+      "gid": 0,
+      "mode": 511,
+      "nlink": 1,
+      "phase": "symlink-renamed",
+      "uid": 0
+    },
+    {
+      "gid": 0,
+      "mode": 511,
+      "nlink": 2,
+      "phase": "remounted",
+      "uid": 0
+    }
+  ]
+}
