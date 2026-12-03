@@ -1,0 +1,225 @@
+{
+  "baseline_server": "c3de65d0e30487cfefd2e8cd335cd21734134348",
+  "files": {
+    "async-current-first.log": {
+      "bytes": 4636,
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1"
+    },
+    "baseline-final.log": {
+      "bytes": 1344,
+      "sha256": "86682407b5637835902c30a8c916f26736d993e41d68e0457756ed3f53336bf1"
+    },
+    "baseline-first.log": {
+      "bytes": 1595,
+      "sha256": "4085436fc978fa182053d609a96783b3af79c07070114dc126780ac8a4498ba8"
+    },
+    "baseline-reviewed.log": {
+      "bytes": 1344,
+      "sha256": "86682407b5637835902c30a8c916f26736d993e41d68e0457756ed3f53336bf1"
+    },
+    "baseline-second.log": {
+      "bytes": 1195,
+      "sha256": "4f9812dee34af85dbeeca089c7b0135040d4269d215f90ffeab54dae4a27828c"
+    },
+    "cmake-build-reviewed.log": {
+      "bytes": 8797,
+      "sha256": "78c4bed0e95b73c6157f1ae9ee159eac5727918dad632962a92d58332046cf6a"
+    },
+    "cmake-build.log": {
+      "bytes": 5297,
+      "sha256": "2f89adc6df4205c59be1a9dd11dc98d428b152362004e63990fe6ad9e82b1ddc"
+    },
+    "cmake-configure-reviewed.log": {
+      "bytes": 147,
+      "sha256": "a561bbe1b5b4a3fcc592d0a794d55262fac85dc5c85b00433df97b372264cbbc"
+    },
+    "cmake-configure.log": {
+      "bytes": 147,
+      "sha256": "c88018c5379d890e517e16de9252816d3dc14f3a087be7461cdc5273b8d5798a"
+    },
+    "ctest-darlingserver_exec_attempts.log": {
+      "bytes": 12813,
+      "sha256": "cf8b2db04a793a5cdcaa67e35b7c4bf5874abab166475ac09d32a68d96d247af"
+    },
+    "ctest-darlingserver_kernel_async.log": {
+      "bytes": 2178,
+      "sha256": "c266d806c38a44a2e1f931aaa81eaa1aaca5e3673299c05227ee5833b79605b8"
+    },
+    "ctest-darlingserver_kernel_cleanup.log": {
+      "bytes": 1344,
+      "sha256": "c32b125baad8d7d7f71067f6b215e2fb52027e935ef17c3d2ca0064e1435bde0"
+    },
+    "ctest-darlingserver_microthread_migration.log": {
+      "bytes": 973,
+      "sha256": "24cb2c2827812e129f10def0c8ed028bc7ca4eedf3b8a29f570ea74f7bf39dac"
+    },
+    "ctest-darlingserver_ordinary_lifetime.log": {
+      "bytes": 1716,
+      "sha256": "120a0f767f8565c325bdc9d18082b1baee6803312e6e5fb9272eeca9626ac68a"
+    },
+    "ctest-darlingserver_ordinary_lifetime_scheduler.log": {
+      "bytes": 1440,
+      "sha256": "63bd657cd505c3c84eff0c98c396b0ae0382716f424f0479e36ba153cd0ea733"
+    },
+    "ctest-darlingserver_process_fork_architecture.log": {
+      "bytes": 3798,
+      "sha256": "2693c99d81da3b5c9ba701ffe1045592d0fd6435fe2291492ba46ba37afcceac"
+    },
+    "ctest-darlingserver_thread_registration.log": {
+      "bytes": 3560,
+      "sha256": "d3074e2a804f4274dc2d774d255ea67e98fb77ed089c14b49c40a21a6bbe6497"
+    },
+    "ctest-detail-reviewed.log": {
+      "bytes": 28025,
+      "sha256": "f7be16e6131e482b8af14000b8a2a547378ce29aee87faeaec38e8bf0c1a5dfb"
+    },
+    "ctest-detail.log": {
+      "bytes": 26571,
+      "sha256": "56f7c3d3015774b02281b61b25f8353d808fc4ab194374273ca86dcedc8ba68a"
+    },
+    "ctest-reviewed.log": {
+      "bytes": 1163,
+      "sha256": "85d47917df287e924ec424b66231eb299548d0625ae7347f4f1b12078548dc85"
+    },
+    "ctest.log": {
+      "bytes": 1012,
+      "sha256": "bab33fdb5ff5e6f216033c0ac0abeafe080401b0105864a1e8ff9aae78c0e2fd"
+    },
+    "current-final.log": {
+      "bytes": 1027,
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956"
+    },
+    "current-first.log": {
+      "bytes": 1593,
+      "sha256": "c3d2df3397f5252353f235758d6a8ee114caf94280bf67bf5cea7a51bfe41e6c"
+    },
+    "current-reviewed.log": {
+      "bytes": 1027,
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956"
+    },
+    "current-second.log": {
+      "bytes": 911,
+      "sha256": "8e0b4dcd32d03d554cdc53eafc8b25f6a7480b9ed1b8ba3117b2ed1060928795"
+    },
+    "exec-baseline-adapted.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "exec-baseline-first.log": {
+      "bytes": 953,
+      "sha256": "b6acb46297a5487f64c73d40da2fc2a95e806f451c3b9ce508a90623e1614f95"
+    },
+    "exec-current-first.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "final-receipt.json": {
+      "bytes": 150926,
+      "sha256": "8052683c967beccfc31b8d7da3701e9653c95b38ba1f808be4d04435ec4a704b"
+    },
+    "frozen-files-before-pass-separator-fix.json": {
+      "bytes": 2683,
+      "sha256": "67611fb4fb812c6bf66f961493d25381ad78b30dd81355ac15b9f4851f06f27c"
+    },
+    "frozen-files-before-review-coordination.json": {
+      "bytes": 2683,
+      "sha256": "05f30b32c82a4112dec0e395031b41bd98657fc3314e57fe712a00309f402b9f"
+    },
+    "frozen-files.json": {
+      "bytes": 2927,
+      "sha256": "81e15684aeddcc77bdab61d73a1b0409d3c6004b4033183dcc5cd3bd6563532e"
+    },
+    "pre-review/internal-include/darlingserver/process.hpp": {
+      "bytes": 18725,
+      "sha256": "ca00c9465e0fc60aa367385a804f9ef4fa55d86c961083717e6099eb3d815f23"
+    },
+    "pre-review/internal-include/darlingserver/thread.hpp": {
+      "bytes": 16145,
+      "sha256": "c08c7e485b8a4a2328ffb0176ae2de3cf795c30382d17f19931fb323155db101"
+    },
+    "pre-review/src/process.cpp": {
+      "bytes": 63958,
+      "sha256": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb"
+    },
+    "pre-review/src/thread.cpp": {
+      "bytes": 83285,
+      "sha256": "5ac38002b111c0076f62e32ef065ec65394d17991e7d03cb78101bcdc51394d2"
+    },
+    "preserved-baseline-checks.json": {
+      "bytes": 470,
+      "sha256": "38dce8ac850dd922abd7d870ca2ca6f05b7282c4c1637e3cbb9185e57273fddd"
+    },
+    "process-current-first.log": {
+      "bytes": 3061,
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    "process_fork_architecture-baseline.log": {
+      "bytes": 3061,
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    "receipt-before-pass-separator-fix.json": {
+      "bytes": 46408,
+      "sha256": "db46aa91385cdc4af56db8798cb5000fbbcf684816596610c42562d8e3647561"
+    },
+    "receipt-before-review-coordination.json": {
+      "bytes": 90372,
+      "sha256": "18c5189b361cd97e3348147ce9d99fd451b9b4f37e55716d0c653537685ad7e0"
+    },
+    "scheduler-baseline-first.log": {
+      "bytes": 3823,
+      "sha256": "f0a19690886718c69370e208785bffb79168cafad5894e4f4df06391fc23630b"
+    },
+    "scheduler-current-first.log": {
+      "bytes": 3823,
+      "sha256": "86c9c840535c99a98e38890c34b81810225c7f0139d9d02ee4521c73b0fbb75a"
+    },
+    "scheduler-pre-review-first.log": {
+      "bytes": 3823,
+      "sha256": "f0a19690886718c69370e208785bffb79168cafad5894e4f4df06391fc23630b"
+    },
+    "syntax-final.json": {
+      "bytes": 3466,
+      "sha256": "2b36d4cd855c4f80b0dbcf57607fceebedc8d9a8aa5748007bb32911faddb0fc"
+    },
+    "syntax-final.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syntax-first.json": {
+      "bytes": 3237,
+      "sha256": "8a34c3fc15a425e807af0ec2246c95dc3676acaf6d016dc7de9037214aa7ddd9"
+    },
+    "syntax-first.log": {
+      "bytes": 240,
+      "sha256": "3977a3c9440ec3aa6788bdaf5eb3d9ec086c1f9a8d4a96622a91120333b8853c"
+    },
+    "syntax-process-second.json": {
+      "bytes": 1168,
+      "sha256": "700320848ff51bc7bcb669ec4ca028d2175e978da9110aa789f4d6523ff181aa"
+    },
+    "syntax-process-second.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syntax-reviewed.json": {
+      "bytes": 3466,
+      "sha256": "c60e83446016cb6145bfef323143ede204408201d2fb8d9118043f446c83777b"
+    },
+    "syntax-reviewed.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "thread-current-first.log": {
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    "thread_registration-baseline.log": {
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    }
+  },
+  "kind": "ordinary-primary-release-host-evidence",
+  "pre_review_reconstruction": "Use exact c3de baseline and replace only the four saved pre-review production files; verify the retained manifest before comparison.",
+  "published_server": "24af312792548551006c1666fb56f2e4a1174b6a",
+  "scope": "Production-body ownership and scheduler controls with named native/dispatch seams. No complete server, guest or package result."
+}

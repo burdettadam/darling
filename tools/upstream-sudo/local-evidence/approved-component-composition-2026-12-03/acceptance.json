@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/tests/acceptance.py"
+  ],
+  "elapsed_seconds": 3.847799693001434,
+  "exit_code": 0,
+  "log_sha256": "921ba3b4c0c9f1b0b7060582512e435f4ff37070d97957b6982457b5ab9255f4",
+  "source_after": {
+    "tools/upstream-sudo/acceptance.py": "ea909287116fb40e5c4e69f25ca26afeb6ed20687f68cb85a0c407e514012e9b",
+    "tools/upstream-sudo/tests/acceptance.py": "59a2ccbe792159897734c38b9fccf0aadc4c76ef826e6b7228fd34112cda66e6"
+  },
+  "source_before": {
+    "tools/upstream-sudo/acceptance.py": "ea909287116fb40e5c4e69f25ca26afeb6ed20687f68cb85a0c407e514012e9b",
+    "tools/upstream-sudo/tests/acceptance.py": "59a2ccbe792159897734c38b9fccf0aadc4c76ef826e6b7228fd34112cda66e6"
+  },
+  "source_stable": true
+}

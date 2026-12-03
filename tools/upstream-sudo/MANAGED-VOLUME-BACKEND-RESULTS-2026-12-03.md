@@ -1,6 +1,8 @@
 # Managed-volume backend observations — 3 December 2026
 
-**The candidate is not admitted and replacement remains NOT_QUALIFIED.** This
+**The candidate is not admitted and replacement remains NOT_QUALIFIED.** The
+corrected observer completed all measurements: **25 of 27 requirements passed**,
+and both original symlink link-count metadata failures remain. This
 report records a separate fixed native indexed-OverlayFS experiment. It does
 not replace the earlier index-disabled alias-divergence result, the latest full
 guest ledger, or any guest ownership, permission, package or set-ID gate.
@@ -79,17 +81,60 @@ seam follows the public ABI and is not a mounted-backend observation.
 The [correction evidence](local-evidence/managed-volume-backend-2026-12-03/handle-abi-correction/index.json)
 also verifies AST equality of the complete feature evaluator. No candidate
 feature, actor, mount recipe, identity comparison, symlink link-count requirement
-or cleanup requirement changed. The corrected observer still needs its own
-exact-source hosted result.
+or cleanup requirement changed.
+
+## Corrected hosted execution
+
+| Input or observation | Exact result |
+| --- | --- |
+| Root source | `9729c2a19a191e4065b97828339d4b5dbf9f03db` |
+| Source tree | `929f25cb8b9084699b6afddebe2c2bb129d5d056` |
+| Run / attempt / job | [47093639026:1](https://github.com/burdettadam/darling/actions/runs/47093639026) / `144208765685` |
+| Native runner and request | Same Ubuntu/kernel/backing scope and exact mount feature request as the first run |
+| Host controls in that job | 52 passed, zero failures/errors/skips, 2.768 seconds |
+| Native protocol and measurement | All 61 records; measurement completed with no unavailable required handles |
+| Fixed candidate features | 25 true, two false, zero unavailable |
+| Controller / workflow outcome | Failed, exit 1 / failure |
+| Cleanup and input binding | Exact native teardown, fixture removal and all original lower/source/tool/outer checks passed |
+
+All 31 handle captures succeeded with request capacity 128 and recorded native
+header maximum 128. Their returned handles were type 248 and 32 bytes; these
+numbers are opaque observations, not a format to interpret. The 29 required
+captures established all specified equality and distinctness relationships,
+including hard-link aliases, writable copy-up, rename, directory creation and
+rename, symlink rename, replacement-name distinction and normal remount. Both
+optional post-unlink re-encodings also matched the retained pre-unlink key.
+No regular data object was copied up merely by the initial handle observations.
+
+The descriptor opened before copy-up again read the changed bytes. All retained
+data, upper snapshots and lower-immutability requirements passed. The symlink
+again reported link count 1 before remount and 2 afterward, while retaining the
+same full opaque handle, UID/GID, mode and target text. The two original metadata
+requirements therefore failed under the unchanged evaluator. There is no
+overall support success and no third retry to turn that result green.
+
+The [corrected hosted evidence index](local-evidence/managed-volume-backend-2026-12-03/hosted-corrected/index.json)
+binds the complete job log and all original workflow outputs. Every reconstructed
+command output matches the receipt's hash. This evidence supplies a measured
+opaque-identity and data basis for component development on the observed
+configuration; it does not approve a production filesystem authority.
 
 ## Architecture and qualification boundary
 
 The [filesystem authority assessment](FILESYSTEM-AUTHORITY-ASSESSMENT-2026-12-03.md)
-still describes development work. A persistent object-record format cannot be
-approved from unavailable handle measurements. Likewise, the native link-count
-discrepancy prevents adopting all native metadata as a coherent guest view.
-Any later managed namespace accounting must be an explicit implementation
-with its own complete operation and persistence evidence.
+still describes development work. The corrected observations permit developing
+records keyed by the complete opaque handle together with an admitted volume
+and immutable-generation identity. They do not authorize parsing those bytes,
+using native inode numbers as a replacement key, or assuming support on another
+mounted configuration.
+
+The native link-count discrepancy prevents adopting all native metadata as a
+coherent guest view. Managed namespace link accounting must be an explicit
+implementation with complete creation/link/rename/unlink and restart evidence.
+Installed guest UID/GID/mode must still come from explicit declarations or
+documented guest creation. Full trusted-generation admission, native backing
+access and the joined query/authorization/mutation adapters remain prerequisites
+for production activation. No partial stat remapping is enabled.
 
 All nine wider qualification fields remain false: guest execution, guest-root
 authority, ownership projection, filesystem replacement, persistent ownership

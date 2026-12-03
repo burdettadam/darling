@@ -1,0 +1,3046 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "/home/runner/work/darling/darling/tools/upstream-sudo/managed-volume-backend/probe.c",
+        "-o",
+        "/home/runner/work/_temp/managed-volume-backend-47093639026-1/managed-volume-probe"
+      ],
+      "log": "build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "timeout_seconds": 30
+    },
+    {
+      "command": [
+        "/usr/bin/ldd",
+        "/home/runner/work/_temp/managed-volume-backend-47093639026-1/managed-volume-probe"
+      ],
+      "log": "loader.log",
+      "log_sha256": "032afe2da407ce0b3824a6d8a531b62e214328f310a4748bce456d1d150e2100",
+      "status": 0,
+      "timeout_seconds": 10
+    },
+    {
+      "command": [
+        "/usr/bin/sudo",
+        "-n",
+        "--",
+        "/usr/bin/timeout",
+        "-s",
+        "KILL",
+        "80",
+        "/home/runner/work/_temp/managed-volume-backend-47093639026-1/managed-volume-probe",
+        "/home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture",
+        "1001",
+        "1001"
+      ],
+      "log": "native.jsonl",
+      "log_sha256": "0a0d9f3071e8e04b12ee551e9f74e226643a7a50e4607f4bbe9eb9ebac81559e",
+      "status": 0,
+      "stderr": "native.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 90
+    }
+  ],
+  "context": {
+    "checkout": "/home/runner/work/darling/darling",
+    "event_name": "push",
+    "event_sha256": "ef9e14a7230229e2569ce88871859adc1ee1571e77186683ef134da5d98a9ed4",
+    "native_gid": 1001,
+    "native_uid": 1001,
+    "ref": "refs/heads/test/sudo-managed-volume-backend",
+    "repository": "burdettadam/darling",
+    "run_id": "47093639026:1",
+    "runner_os": "ubuntu-26.04",
+    "source_identity": {
+      "commit": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+      "files": {
+        ".github/workflows/managed-volume-backend.yaml": "a59ab171729e61b2edd6856f0f1133448b150b07700fc41f6035971b02f0160e",
+        ".gitmodules": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+        "tools/upstream-sudo/managed-volume-backend/README.md": "0a23fb945b640945a02a3acc633f7ef02b6fb0e579246ada3abda3f296bb8086",
+        "tools/upstream-sudo/managed-volume-backend/probe.c": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b",
+        "tools/upstream-sudo/managed-volume-backend/run.py": "141760a8148d11bc6dde0c125584ee56ce2d4f1c72cbae6da5ed358a484f9f80",
+        "tools/upstream-sudo/managed-volume-backend/tests.py": "9af6adc7c1441f43c0405d1555665f298d9ab56e37fbd3512e9d5ee2a0104beb"
+      },
+      "recipe": "The fixed configuration in this exact native probe; not the production launcher recipe"
+    },
+    "source_sha": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+    "workflow": "Native managed volume identity"
+  },
+  "failed_features": [
+    "native_modes_and_owners_preserved_across_remount",
+    "native_object_metadata_matches_fixed_operations"
+  ],
+  "features": {
+    "all_created_objects_have_distinct_handles": true,
+    "contents_preserved_across_remount": true,
+    "created_handle_survives_directory_rename": true,
+    "directory_contents_preserved": true,
+    "directory_handle_survives_copy_up_and_rename": true,
+    "held_unlinked_object_preserved": true,
+    "initial_distinct_object_handles": true,
+    "initial_regular_alias_handles": true,
+    "lower_leaf_handle_survives_directory_rename": true,
+    "native_modes_and_owners_preserved_across_remount": false,
+    "native_object_metadata_matches_fixed_operations": false,
+    "no_regular_copy_up_during_initial_handle_capture": true,
+    "orphan_data_after_copy_up": true,
+    "orphan_handle_survives_copy_up": true,
+    "pre_copy_read_descriptor_data_coherent": true,
+    "regular_alias_data_after_copy_up": true,
+    "regular_handles_survive_copy_up": true,
+    "renamed_regular_alias_data": true,
+    "renamed_regular_alias_handles": true,
+    "replacement_name_and_old_descriptor_data_distinct": true,
+    "replacement_name_has_distinct_handle": true,
+    "required_handles_preserved_across_remount": true,
+    "stopped_upper_contents_preserved_across_remount": true,
+    "stopped_upper_copy_up_objects_distinct_from_lower": true,
+    "stopped_upper_regular_aliases_coherent": true,
+    "symlink_handle_survives_rename": true,
+    "symlink_target_preserved": true
+  },
+  "filesystem_replacement_qualified": false,
+  "fixture_root": {
+    "gid": 1001,
+    "identity": [
+      66305,
+      8062980
+    ],
+    "mode": 448,
+    "path": "/home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture",
+    "uid": 1001
+  },
+  "format": 1,
+  "general_security_sandbox_qualified": false,
+  "guest_execution_qualified": false,
+  "guest_root_authority_qualified": false,
+  "handle_encoding_metadata_changes": [],
+  "inode_number_reuse_tested": false,
+  "installed_generation_qualified": false,
+  "kernel": {
+    "machine": "x86_64",
+    "node": "runnervm3lb7s",
+    "processor": "",
+    "release": "7.0.0-1020-azure",
+    "system": "Linux",
+    "version": "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026"
+  },
+  "kind": "native-managed-volume-identity-discriminator",
+  "lower_snapshot_sha256": {
+    "lower-after-remount": "cf0f578d02b8f609620407f4d6693b1cd16ca93618659c133e4a1a9421fd5068",
+    "lower-after-write": "cf0f578d02b8f609620407f4d6693b1cd16ca93618659c133e4a1a9421fd5068",
+    "lower-before": "cf0f578d02b8f609620407f4d6693b1cd16ca93618659c133e4a1a9421fd5068"
+  },
+  "lower_unchanged": true,
+  "measurement_completed": true,
+  "missing_required_handles": [],
+  "mounts": {
+    "lower": {
+      "device": "259:1",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "filesystem_type": "ext4",
+      "mount_id": 188,
+      "mount_options": "rw,relatime",
+      "mount_point": "/",
+      "mount_source": "/dev/root",
+      "object": [
+        66305,
+        8062986
+      ],
+      "observed_options": {
+        "index": null,
+        "metacopy": null,
+        "nfs_export": null,
+        "redirect_dir": null,
+        "uuid": null,
+        "xino": null
+      },
+      "optional_fields": [],
+      "parent_mount_id": "187",
+      "root": "/",
+      "super_options": "rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+    },
+    "lower-readonly": {
+      "device": "259:1",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "filesystem_type": "ext4",
+      "mount_id": 248,
+      "mount_options": "ro,relatime",
+      "mount_point": "/home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/lower-ro",
+      "mount_source": "/dev/root",
+      "object": [
+        66305,
+        8062986
+      ],
+      "observed_options": {
+        "index": null,
+        "metacopy": null,
+        "nfs_export": null,
+        "redirect_dir": null,
+        "uuid": null,
+        "xino": null
+      },
+      "optional_fields": [],
+      "parent_mount_id": "188",
+      "root": "/home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/lower",
+      "super_options": "rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+    },
+    "merged": {
+      "device": "259:1",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "filesystem_type": "ext4",
+      "mount_id": 188,
+      "mount_options": "rw,relatime",
+      "mount_point": "/",
+      "mount_source": "/dev/root",
+      "object": [
+        66305,
+        8062990
+      ],
+      "observed_options": {
+        "index": null,
+        "metacopy": null,
+        "nfs_export": null,
+        "redirect_dir": null,
+        "uuid": null,
+        "xino": null
+      },
+      "optional_fields": [],
+      "parent_mount_id": "187",
+      "root": "/",
+      "super_options": "rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+    },
+    "overlay-1": {
+      "device": "0:56",
+      "filesystem_id": [
+        -945477161,
+        -1406992066
+      ],
+      "filesystem_magic": 2035054128,
+      "filesystem_type": "overlay",
+      "mount_id": 251,
+      "mount_options": "rw,relatime",
+      "mount_point": "/home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/merged",
+      "mount_source": "overlay",
+      "object": [
+        56,
+        8062988
+      ],
+      "observed_options": {
+        "index": "on",
+        "metacopy": null,
+        "nfs_export": "on",
+        "redirect_dir": null,
+        "uuid": "on",
+        "xino": null
+      },
+      "optional_fields": [],
+      "parent_mount_id": "188",
+      "root": "/",
+      "super_options": "rw,lowerdir=/proc/self/fd/10,upperdir=/proc/self/fd/7,workdir=/proc/self/fd/8,index=on,uuid=on,nfs_export=on,nouserxattr"
+    },
+    "overlay-2": {
+      "device": "0:56",
+      "filesystem_id": [
+        -945477161,
+        -1406992066
+      ],
+      "filesystem_magic": 2035054128,
+      "filesystem_type": "overlay",
+      "mount_id": 251,
+      "mount_options": "rw,relatime",
+      "mount_point": "/home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/merged",
+      "mount_source": "overlay",
+      "object": [
+        56,
+        8062988
+      ],
+      "observed_options": {
+        "index": "on",
+        "metacopy": null,
+        "nfs_export": "on",
+        "redirect_dir": null,
+        "uuid": "on",
+        "xino": null
+      },
+      "optional_fields": [],
+      "parent_mount_id": "188",
+      "root": "/",
+      "super_options": "rw,lowerdir=/proc/self/fd/10,upperdir=/proc/self/fd/7,workdir=/proc/self/fd/8,index=on,uuid=on,nfs_export=on,nouserxattr"
+    },
+    "upper": {
+      "device": "259:1",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "filesystem_type": "ext4",
+      "mount_id": 188,
+      "mount_options": "rw,relatime",
+      "mount_point": "/",
+      "mount_source": "/dev/root",
+      "object": [
+        66305,
+        8062988
+      ],
+      "observed_options": {
+        "index": null,
+        "metacopy": null,
+        "nfs_export": null,
+        "redirect_dir": null,
+        "uuid": null,
+        "xino": null
+      },
+      "optional_fields": [],
+      "parent_mount_id": "187",
+      "root": "/",
+      "super_options": "rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+    },
+    "work": {
+      "device": "259:1",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "filesystem_type": "ext4",
+      "mount_id": 188,
+      "mount_options": "rw,relatime",
+      "mount_point": "/",
+      "mount_source": "/dev/root",
+      "object": [
+        66305,
+        8062989
+      ],
+      "observed_options": {
+        "index": null,
+        "metacopy": null,
+        "nfs_export": null,
+        "redirect_dir": null,
+        "uuid": null,
+        "xino": null
+      },
+      "optional_fields": [],
+      "parent_mount_id": "187",
+      "root": "/",
+      "super_options": "rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+    }
+  },
+  "name_reuse_scope": "Replacement was created while the old object was held; native inode-number reuse is not claimed.",
+  "native_backing_authority_qualified": false,
+  "native_cleanup_verified": true,
+  "native_observations": [
+    {
+      "event": "mount-observation",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "label": "lower",
+      "mount_id": 188,
+      "mountinfo": "188 187 259:1 / / rw,relatime - ext4 /dev/root rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback\n",
+      "object": [
+        66305,
+        8062986
+      ]
+    },
+    {
+      "event": "mount-observation",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "label": "upper",
+      "mount_id": 188,
+      "mountinfo": "188 187 259:1 / / rw,relatime - ext4 /dev/root rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback\n",
+      "object": [
+        66305,
+        8062988
+      ]
+    },
+    {
+      "event": "mount-observation",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "label": "work",
+      "mount_id": 188,
+      "mountinfo": "188 187 259:1 / / rw,relatime - ext4 /dev/root rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback\n",
+      "object": [
+        66305,
+        8062989
+      ]
+    },
+    {
+      "event": "mount-observation",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "label": "merged",
+      "mount_id": 188,
+      "mountinfo": "188 187 259:1 / / rw,relatime - ext4 /dev/root rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback\n",
+      "object": [
+        66305,
+        8062990
+      ]
+    },
+    {
+      "entries": [
+        {
+          "ctime_ns": 1796296354092192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062986,
+          "kind": "directory",
+          "mode": 448,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 3,
+          "path": "",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062991,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 3,
+          "path": "links",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "links/alias",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062994,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 2,
+          "path": "links/directory",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206469726563746f7279206c6561662e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062996,
+          "kind": "regular",
+          "mode": 292,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/directory/leaf",
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206265666f72652e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/orphan",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "736f75726365",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062995,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/symlink",
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "links/source",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        }
+      ],
+      "event": "backing-snapshot",
+      "mount_id": 188,
+      "phase": "lower-before"
+    },
+    {
+      "entries": [
+        {
+          "ctime_ns": 1796296354092192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8062988,
+          "kind": "directory",
+          "mode": 448,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 1001
+        }
+      ],
+      "event": "backing-snapshot",
+      "mount_id": 188,
+      "phase": "upper-before"
+    },
+    {
+      "bind_errno": 0,
+      "bind_flags": 4096,
+      "event": "lower-bind",
+      "remount_errno": 0,
+      "remount_flags": 4129,
+      "retained_lower_identity": [
+        66305,
+        8062986
+      ],
+      "source": "/proc/self/fd/4",
+      "target": "/proc/self/fd/10"
+    },
+    {
+      "event": "mount-observation",
+      "filesystem_id": [
+        -20255109,
+        -337764872
+      ],
+      "filesystem_magic": 61267,
+      "label": "lower-readonly",
+      "mount_id": 248,
+      "mountinfo": "248 188 259:1 /home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/lower /home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/lower-ro ro,relatime - ext4 /dev/root rw,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback\n",
+      "object": [
+        66305,
+        8062986
+      ]
+    },
+    {
+      "attempts": [
+        {
+          "errno": 0,
+          "options": "lowerdir=/proc/self/fd/10,upperdir=/proc/self/fd/7,workdir=/proc/self/fd/8,index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on"
+        }
+      ],
+      "cycle": 1,
+      "event": "mount-attempt",
+      "flags": 0,
+      "lower_object": [
+        66305,
+        8062986
+      ],
+      "source": "overlay",
+      "target": "/proc/self/fd/9",
+      "target_object": [
+        66305,
+        8062990
+      ],
+      "type": "overlay",
+      "upper_object": [
+        66305,
+        8062988
+      ],
+      "work_object": [
+        66305,
+        8062989
+      ]
+    },
+    {
+      "event": "mount-observation",
+      "filesystem_id": [
+        -945477161,
+        -1406992066
+      ],
+      "filesystem_magic": 2035054128,
+      "label": "overlay-1",
+      "mount_id": 251,
+      "mountinfo": "251 188 0:56 / /home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/merged rw,relatime - overlay overlay rw,lowerdir=/proc/self/fd/10,upperdir=/proc/self/fd/7,workdir=/proc/self/fd/8,index=on,uuid=on,nfs_export=on,nouserxattr\n",
+      "object": [
+        56,
+        8062988
+      ]
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354092192767,
+        "nlink": 2,
+        "path": "source",
+        "rdev": 0,
+        "size": 38,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "source",
+      "phase": "initial"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354092192767,
+        "nlink": 2,
+        "path": "alias",
+        "rdev": 0,
+        "size": 38,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "alias",
+      "phase": "initial"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062994,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb12087b0086c69ca2",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062994,
+        "kind": "directory",
+        "mode": 511,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 2,
+        "path": "directory",
+        "rdev": 0,
+        "size": 4096,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "directory",
+      "phase": "initial"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062996,
+          "kind": "regular",
+          "mode": 292,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206469726563746f7279206c6561662e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb14087b00643bdcb7",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062996,
+        "kind": "regular",
+        "mode": 292,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 1,
+        "path": "leaf",
+        "rdev": 0,
+        "size": 39,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "leaf",
+      "phase": "initial"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062995,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "736f75726365",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb13087b0070bdf263",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062995,
+        "kind": "symlink",
+        "mode": 511,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 1,
+        "path": "symlink",
+        "rdev": 0,
+        "size": 6,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "symlink",
+      "phase": "initial"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206265666f72652e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb11087b00cc07121f",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062993,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 1,
+        "path": "orphan",
+        "rdev": 0,
+        "size": 38,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "orphan",
+      "phase": "initial"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354092192767,
+        "nlink": 2,
+        "path": "held-before-copy",
+        "rdev": 0,
+        "size": 38,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "held-before-copy",
+      "phase": "initial"
+    },
+    {
+      "entries": [
+        {
+          "ctime_ns": 1796296354096192766,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8062988,
+          "kind": "directory",
+          "mode": 448,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 1001
+        }
+      ],
+      "event": "backing-snapshot",
+      "mount_id": 188,
+      "phase": "upper-after-handles"
+    },
+    {
+      "capabilities_zero": true,
+      "cycle": 1,
+      "death_signal": 9,
+      "directory_completed": true,
+      "drop_observed_before_open": true,
+      "errno": 0,
+      "event": "actor",
+      "gids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ],
+      "groups": 0,
+      "host_pid": 2393,
+      "initial_handshake_observed": true,
+      "inner_pid": 2,
+      "no_new_privs": 1,
+      "observation_count": 28,
+      "parent_host_pid": 2392,
+      "protocol_errno": 0,
+      "raw_lower_errno": 13,
+      "readonly_lower_errno": 13,
+      "reaped": true,
+      "remount_observed": false,
+      "rename_completed": true,
+      "symlink_completed": true,
+      "terminal_observed": true,
+      "uids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ],
+      "unlink_reuse_completed": true,
+      "upper_observed_before_write": true,
+      "wait_status": 0,
+      "write_completed": true
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100325065,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100325065,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "source",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "source",
+      "phase": "copied"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100325065,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100325065,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "alias",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "alias",
+      "phase": "copied"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100325065,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100325065,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "held-before-copy",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "held-before-copy",
+      "phase": "copied"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100325065,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100325065,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "held-after-copy",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "held-after-copy",
+      "phase": "copied"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100765799,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100765799,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "source",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "source",
+      "phase": "renamed"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100765799,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100765799,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "renamed",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "renamed",
+      "phase": "renamed"
+    },
+    {
+      "entry": {
+        "errno": 2,
+        "path": "old-alias"
+      },
+      "event": "object-observation",
+      "object": "old-alias",
+      "phase": "renamed"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100910814,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062994,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100910814,
+        "data_hex": "",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb12087b0086c69ca2",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062994,
+        "kind": "directory",
+        "mode": 511,
+        "mtime_ns": 1796296354100910814,
+        "nlink": 1,
+        "path": "directory",
+        "rdev": 0,
+        "size": 4096,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "directory",
+      "phase": "directory-copied"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100910814,
+          "dev": 56,
+          "gid": 1001,
+          "ino": 8063005,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 37,
+          "uid": 1001
+        },
+        "ctime_ns": 1796296354100910814,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520637265617465642066696c652e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 1001,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0401e35d8284eb054a0098b3487a131894eb1d087b0001c0bf14",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8063005,
+        "kind": "regular",
+        "mode": 384,
+        "mtime_ns": 1796296354100910814,
+        "nlink": 1,
+        "path": "created",
+        "rdev": 0,
+        "size": 37,
+        "uid": 1001
+      },
+      "event": "object-observation",
+      "object": "created",
+      "phase": "directory-copied"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354101418107,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062994,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354101418107,
+        "data_hex": "",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb12087b0086c69ca2",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062994,
+        "kind": "directory",
+        "mode": 511,
+        "mtime_ns": 1796296354100910814,
+        "nlink": 1,
+        "path": "directory",
+        "rdev": 0,
+        "size": 4096,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "directory",
+      "phase": "directory-renamed"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062996,
+          "kind": "regular",
+          "mode": 292,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206469726563746f7279206c6561662e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb14087b00643bdcb7",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062996,
+        "kind": "regular",
+        "mode": 292,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 1,
+        "path": "leaf",
+        "rdev": 0,
+        "size": 39,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "leaf",
+      "phase": "directory-renamed"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100910814,
+          "dev": 56,
+          "gid": 1001,
+          "ino": 8063005,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 37,
+          "uid": 1001
+        },
+        "ctime_ns": 1796296354100910814,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520637265617465642066696c652e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 1001,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0401e35d8284eb054a0098b3487a131894eb1d087b0001c0bf14",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8063005,
+        "kind": "regular",
+        "mode": 384,
+        "mtime_ns": 1796296354100910814,
+        "nlink": 1,
+        "path": "created",
+        "rdev": 0,
+        "size": 37,
+        "uid": 1001
+      },
+      "event": "object-observation",
+      "object": "created",
+      "phase": "directory-renamed"
+    },
+    {
+      "entry": {
+        "errno": 2,
+        "path": "old-directory"
+      },
+      "event": "object-observation",
+      "object": "old-directory",
+      "phase": "directory-renamed"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354101525907,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062995,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354101525907,
+        "data_hex": "736f75726365",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb13087b0070bdf263",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062995,
+        "kind": "symlink",
+        "mode": 511,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 1,
+        "path": "symlink",
+        "rdev": 0,
+        "size": 6,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "symlink",
+      "phase": "symlink-renamed"
+    },
+    {
+      "entry": {
+        "errno": 2,
+        "path": "old-symlink"
+      },
+      "event": "object-observation",
+      "object": "old-symlink",
+      "phase": "symlink-renamed"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354102019659,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354102019659,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354102019659,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206368616e6765642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb11087b00cc07121f",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062993,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354102019659,
+        "nlink": 1,
+        "path": "orphan",
+        "rdev": 0,
+        "size": 39,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "orphan",
+      "phase": "orphan-copied"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354102019659,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354102019659,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354102019659,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206368616e6765642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb11087b00cc07121f",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062993,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354102019659,
+        "nlink": 1,
+        "path": "held",
+        "rdev": 0,
+        "size": 39,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "held",
+      "phase": "orphan-copied"
+    },
+    {
+      "entry": {
+        "errno": 2,
+        "path": "name"
+      },
+      "event": "object-observation",
+      "object": "name",
+      "phase": "orphan-unlinked"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354102390169,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354102019659,
+          "nlink": 0,
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354102390169,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206368616e6765642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb11087b00cc07121f",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062993,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354102019659,
+        "nlink": 0,
+        "path": "held",
+        "rdev": 0,
+        "size": 39,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "held",
+      "phase": "orphan-unlinked"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354102390169,
+          "dev": 56,
+          "gid": 1001,
+          "ino": 8063011,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354102390169,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 36,
+          "uid": 1001
+        },
+        "ctime_ns": 1796296354102390169,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520726575736564206e616d652e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 1001,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0401e35d8284eb054a0098b3487a131894eb23087b00e45d7526",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8063011,
+        "kind": "regular",
+        "mode": 384,
+        "mtime_ns": 1796296354102390169,
+        "nlink": 1,
+        "path": "name",
+        "rdev": 0,
+        "size": 36,
+        "uid": 1001
+      },
+      "event": "object-observation",
+      "object": "name",
+      "phase": "name-reused"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354102390169,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354102019659,
+          "nlink": 0,
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354102390169,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206368616e6765642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb11087b00cc07121f",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062993,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354102019659,
+        "nlink": 0,
+        "path": "held-old",
+        "rdev": 0,
+        "size": 39,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "held-old",
+      "phase": "name-reused"
+    },
+    {
+      "cycle": 1,
+      "errno": 0,
+      "event": "unmount",
+      "flags": 8
+    },
+    {
+      "entries": [
+        {
+          "ctime_ns": 1796296354092192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062986,
+          "kind": "directory",
+          "mode": 448,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 3,
+          "path": "",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062991,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 3,
+          "path": "links",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "links/alias",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062994,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 2,
+          "path": "links/directory",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206469726563746f7279206c6561662e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062996,
+          "kind": "regular",
+          "mode": 292,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/directory/leaf",
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206265666f72652e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/orphan",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "736f75726365",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062995,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/symlink",
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "links/source",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        }
+      ],
+      "event": "backing-snapshot",
+      "mount_id": 188,
+      "phase": "lower-after-write"
+    },
+    {
+      "entries": [
+        {
+          "ctime_ns": 1796296354099192765,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8062988,
+          "kind": "directory",
+          "mode": 448,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 3,
+          "path": "",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 1001
+        },
+        {
+          "ctime_ns": 1796296354102390169,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062998,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354102390169,
+          "nlink": 3,
+          "path": "links",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100765799,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063002,
+          "kind": "character",
+          "mode": 0,
+          "mtime_ns": 1796296354100765799,
+          "nlink": 1,
+          "path": "links/alias",
+          "rdev": 0,
+          "size": 0,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354101418107,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063003,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 2,
+          "path": "links/directory-renamed",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100910814,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520637265617465642066696c652e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8063005,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "path": "links/directory-renamed/created",
+          "rdev": 0,
+          "size": 37,
+          "uid": 1001
+        },
+        {
+          "ctime_ns": 1796296354101525907,
+          "data_hex": "736f75726365",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063007,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 2,
+          "path": "links/symlink-renamed",
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100765799,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063001,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 3,
+          "path": "links/renamed",
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354101418107,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063006,
+          "kind": "character",
+          "mode": 0,
+          "mtime_ns": 1796296354101418107,
+          "nlink": 1,
+          "path": "links/directory",
+          "rdev": 0,
+          "size": 0,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354102390169,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520726575736564206e616d652e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8063011,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354102390169,
+          "nlink": 1,
+          "path": "links/orphan",
+          "rdev": 0,
+          "size": 36,
+          "uid": 1001
+        },
+        {
+          "ctime_ns": 1796296354101525907,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063008,
+          "kind": "character",
+          "mode": 0,
+          "mtime_ns": 1796296354101525907,
+          "nlink": 1,
+          "path": "links/symlink",
+          "rdev": 0,
+          "size": 0,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100765799,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063001,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 3,
+          "path": "links/source",
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        }
+      ],
+      "event": "backing-snapshot",
+      "mount_id": 188,
+      "phase": "upper-after-write"
+    },
+    {
+      "attempts": [
+        {
+          "errno": 0,
+          "options": "lowerdir=/proc/self/fd/10,upperdir=/proc/self/fd/7,workdir=/proc/self/fd/8,index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on"
+        }
+      ],
+      "cycle": 2,
+      "event": "mount-attempt",
+      "flags": 0,
+      "lower_object": [
+        66305,
+        8062986
+      ],
+      "source": "overlay",
+      "target": "/proc/self/fd/9",
+      "target_object": [
+        66305,
+        8062990
+      ],
+      "type": "overlay",
+      "upper_object": [
+        66305,
+        8062988
+      ],
+      "work_object": [
+        66305,
+        8062989
+      ]
+    },
+    {
+      "event": "mount-observation",
+      "filesystem_id": [
+        -945477161,
+        -1406992066
+      ],
+      "filesystem_magic": 2035054128,
+      "label": "overlay-2",
+      "mount_id": 251,
+      "mountinfo": "251 188 0:56 / /home/runner/work/_temp/managed-volume-backend-47093639026-1/fixture/merged rw,relatime - overlay overlay rw,lowerdir=/proc/self/fd/10,upperdir=/proc/self/fd/7,workdir=/proc/self/fd/8,index=on,uuid=on,nfs_export=on,nouserxattr\n",
+      "object": [
+        56,
+        8062988
+      ]
+    },
+    {
+      "capabilities_zero": true,
+      "cycle": 2,
+      "death_signal": 9,
+      "directory_completed": false,
+      "drop_observed_before_open": true,
+      "errno": 0,
+      "event": "actor",
+      "gids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ],
+      "groups": 0,
+      "host_pid": 2402,
+      "initial_handshake_observed": false,
+      "inner_pid": 3,
+      "no_new_privs": 1,
+      "observation_count": 10,
+      "parent_host_pid": 2392,
+      "protocol_errno": 0,
+      "raw_lower_errno": 13,
+      "readonly_lower_errno": 13,
+      "reaped": true,
+      "remount_observed": true,
+      "rename_completed": false,
+      "symlink_completed": false,
+      "terminal_observed": true,
+      "uids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ],
+      "unlink_reuse_completed": false,
+      "upper_observed_before_write": false,
+      "wait_status": 0,
+      "write_completed": false
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100765799,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100765799,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "source",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "source",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100765799,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354100765799,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb10087b00fee9b945",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062992,
+        "kind": "regular",
+        "mode": 438,
+        "mtime_ns": 1796296354100325065,
+        "nlink": 2,
+        "path": "renamed",
+        "rdev": 0,
+        "size": 40,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "renamed",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "errno": 2,
+        "path": "old-alias"
+      },
+      "event": "object-observation",
+      "object": "old-alias",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354101418107,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062994,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354101418107,
+        "data_hex": "",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb12087b0086c69ca2",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062994,
+        "kind": "directory",
+        "mode": 511,
+        "mtime_ns": 1796296354100910814,
+        "nlink": 1,
+        "path": "directory",
+        "rdev": 0,
+        "size": 4096,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "directory",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354093192767,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062996,
+          "kind": "regular",
+          "mode": 292,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354093192767,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206469726563746f7279206c6561662e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb14087b00643bdcb7",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062996,
+        "kind": "regular",
+        "mode": 292,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 1,
+        "path": "leaf",
+        "rdev": 0,
+        "size": 39,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "leaf",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354100910814,
+          "dev": 56,
+          "gid": 1001,
+          "ino": 8063005,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 37,
+          "uid": 1001
+        },
+        "ctime_ns": 1796296354100910814,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520637265617465642066696c652e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 1001,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0401e35d8284eb054a0098b3487a131894eb1d087b0001c0bf14",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8063005,
+        "kind": "regular",
+        "mode": 384,
+        "mtime_ns": 1796296354100910814,
+        "nlink": 1,
+        "path": "created",
+        "rdev": 0,
+        "size": 37,
+        "uid": 1001
+      },
+      "event": "object-observation",
+      "object": "created",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "errno": 2,
+        "path": "old-directory"
+      },
+      "event": "object-observation",
+      "object": "old-directory",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354101525907,
+          "dev": 56,
+          "gid": 0,
+          "ino": 8062995,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 2,
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        "ctime_ns": 1796296354101525907,
+        "data_hex": "736f75726365",
+        "dev": 56,
+        "errno": 0,
+        "gid": 0,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb13087b0070bdf263",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8062995,
+        "kind": "symlink",
+        "mode": 511,
+        "mtime_ns": 1796296354093192767,
+        "nlink": 2,
+        "path": "symlink",
+        "rdev": 0,
+        "size": 6,
+        "uid": 0
+      },
+      "event": "object-observation",
+      "object": "symlink",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "errno": 2,
+        "path": "old-symlink"
+      },
+      "event": "object-observation",
+      "object": "old-symlink",
+      "phase": "remounted"
+    },
+    {
+      "entry": {
+        "before_handle": {
+          "ctime_ns": 1796296354102390169,
+          "dev": 56,
+          "gid": 1001,
+          "ino": 8063011,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354102390169,
+          "nlink": 1,
+          "rdev": 0,
+          "size": 36,
+          "uid": 1001
+        },
+        "ctime_ns": 1796296354102390169,
+        "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520726575736564206e616d652e0a",
+        "dev": 56,
+        "errno": 0,
+        "gid": 1001,
+        "handle": {
+          "abi_max_handle_bytes": 128,
+          "bytes": 32,
+          "errno": 0,
+          "flags": 4096,
+          "hex": "00000000fb1d0401e35d8284eb054a0098b3487a131894eb23087b00e45d7526",
+          "mount_id": 251,
+          "reported_bytes": 32,
+          "requested_bytes": 128,
+          "type": 248
+        },
+        "ino": 8063011,
+        "kind": "regular",
+        "mode": 384,
+        "mtime_ns": 1796296354102390169,
+        "nlink": 1,
+        "path": "orphan",
+        "rdev": 0,
+        "size": 36,
+        "uid": 1001
+      },
+      "event": "object-observation",
+      "object": "orphan",
+      "phase": "remounted"
+    },
+    {
+      "cycle": 2,
+      "errno": 0,
+      "event": "unmount",
+      "flags": 8
+    },
+    {
+      "entries": [
+        {
+          "ctime_ns": 1796296354092192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062986,
+          "kind": "directory",
+          "mode": 448,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 3,
+          "path": "",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062991,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 3,
+          "path": "links",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "links/alias",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062994,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 2,
+          "path": "links/directory",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206469726563746f7279206c6561662e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062996,
+          "kind": "regular",
+          "mode": 292,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/directory/leaf",
+          "rdev": 0,
+          "size": 39,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206f727068616e206265666f72652e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062993,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/orphan",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "736f75726365",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062995,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 1,
+          "path": "links/symlink",
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354093192767,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206c6f776572207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062992,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 2,
+          "path": "links/source",
+          "rdev": 0,
+          "size": 38,
+          "uid": 0
+        }
+      ],
+      "event": "backing-snapshot",
+      "mount_id": 188,
+      "phase": "lower-after-remount"
+    },
+    {
+      "entries": [
+        {
+          "ctime_ns": 1796296354099192765,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8062988,
+          "kind": "directory",
+          "mode": 448,
+          "mtime_ns": 1796296354092192767,
+          "nlink": 3,
+          "path": "",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 1001
+        },
+        {
+          "ctime_ns": 1796296354102390169,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8062998,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354102390169,
+          "nlink": 3,
+          "path": "links",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100765799,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063002,
+          "kind": "character",
+          "mode": 0,
+          "mtime_ns": 1796296354100765799,
+          "nlink": 1,
+          "path": "links/alias",
+          "rdev": 0,
+          "size": 0,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354101418107,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063003,
+          "kind": "directory",
+          "mode": 511,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 2,
+          "path": "links/directory-renamed",
+          "rdev": 0,
+          "size": 4096,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100910814,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520637265617465642066696c652e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8063005,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354100910814,
+          "nlink": 1,
+          "path": "links/directory-renamed/created",
+          "rdev": 0,
+          "size": 37,
+          "uid": 1001
+        },
+        {
+          "ctime_ns": 1796296354101525907,
+          "data_hex": "736f75726365",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063007,
+          "kind": "symlink",
+          "mode": 511,
+          "mtime_ns": 1796296354093192767,
+          "nlink": 2,
+          "path": "links/symlink-renamed",
+          "rdev": 0,
+          "size": 6,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100765799,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063001,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 3,
+          "path": "links/renamed",
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354101418107,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063006,
+          "kind": "character",
+          "mode": 0,
+          "mtime_ns": 1796296354101418107,
+          "nlink": 1,
+          "path": "links/directory",
+          "rdev": 0,
+          "size": 0,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354102390169,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d6520726575736564206e616d652e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 1001,
+          "ino": 8063011,
+          "kind": "regular",
+          "mode": 384,
+          "mtime_ns": 1796296354102390169,
+          "nlink": 1,
+          "path": "links/orphan",
+          "rdev": 0,
+          "size": 36,
+          "uid": 1001
+        },
+        {
+          "ctime_ns": 1796296354101525907,
+          "data_hex": "",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063008,
+          "kind": "character",
+          "mode": 0,
+          "mtime_ns": 1796296354101525907,
+          "nlink": 1,
+          "path": "links/symlink",
+          "rdev": 0,
+          "size": 0,
+          "uid": 0
+        },
+        {
+          "ctime_ns": 1796296354100765799,
+          "data_hex": "4461726c696e67206d616e616765642d766f6c756d65206368616e676564207061796c6f61642e0a",
+          "dev": 66305,
+          "errno": 0,
+          "gid": 0,
+          "ino": 8063001,
+          "kind": "regular",
+          "mode": 438,
+          "mtime_ns": 1796296354100325065,
+          "nlink": 3,
+          "path": "links/source",
+          "rdev": 0,
+          "size": 40,
+          "uid": 0
+        }
+      ],
+      "event": "backing-snapshot",
+      "mount_id": 188,
+      "phase": "upper-after-remount"
+    },
+    {
+      "errno": 0,
+      "event": "lower-unmount",
+      "flags": 8
+    },
+    {
+      "child_errno": 0,
+      "child_stage": 11,
+      "child_started": true,
+      "cleanup_observed": true,
+      "event": "supervisor",
+      "init_alive_before_teardown": true,
+      "init_host_pid": 2392,
+      "init_inner_pid": 1,
+      "init_killed_by_sigkill": true,
+      "init_reaped": true,
+      "init_terminal_observed": true,
+      "init_wait_status": 9,
+      "mount_namespace": [
+        5,
+        4026532309
+      ],
+      "namespace_boundaries_observed": true,
+      "no_children": true,
+      "outer_mounts_unchanged": true,
+      "pid_namespace": [
+        5,
+        4026532310
+      ],
+      "removed_objects": 29,
+      "root": [
+        66305,
+        8062980
+      ],
+      "stage": "native-measurement",
+      "status": "completed",
+      "teardown_signal": 9,
+      "user_namespace": [
+        5,
+        4026531837
+      ]
+    }
+  ],
+  "native_protocol_complete": true,
+  "outer_after": {
+    "etc": [
+      66305,
+      44
+    ],
+    "mount_namespace": [
+      5,
+      4026531832
+    ],
+    "mounts_sha256": "bb432cca75e8b64f5f01eac68e604cc6151b0773b33c39c92863f94c106395c0",
+    "package_database": [
+      66305,
+      97999
+    ],
+    "package_status_sha256": "28949e7efaafa17d200b26c8e9a2986b76cbc455f742d901e44e42578485fbc7",
+    "pid_namespace": [
+      5,
+      4026531836
+    ],
+    "user_namespace": [
+      5,
+      4026531837
+    ],
+    "usr": [
+      66305,
+      1707
+    ]
+  },
+  "outer_before": {
+    "etc": [
+      66305,
+      44
+    ],
+    "mount_namespace": [
+      5,
+      4026531832
+    ],
+    "mounts_sha256": "bb432cca75e8b64f5f01eac68e604cc6151b0773b33c39c92863f94c106395c0",
+    "package_database": [
+      66305,
+      97999
+    ],
+    "package_status_sha256": "28949e7efaafa17d200b26c8e9a2986b76cbc455f742d901e44e42578485fbc7",
+    "pid_namespace": [
+      5,
+      4026531836
+    ],
+    "user_namespace": [
+      5,
+      4026531837
+    ],
+    "usr": [
+      66305,
+      1707
+    ]
+  },
+  "outer_inputs_unchanged": true,
+  "ownership_projection_qualified": false,
+  "package_lifecycle_qualified": false,
+  "persistent_ownership_policy_qualified": false,
+  "post_unlink_reencoding": [
+    {
+      "handle": {
+        "abi_max_handle_bytes": 128,
+        "bytes": 32,
+        "errno": 0,
+        "flags": 4096,
+        "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb11087b00cc07121f",
+        "mount_id": 251,
+        "reported_bytes": 32,
+        "requested_bytes": 128,
+        "type": 248
+      },
+      "matches_pre_unlink_key": true,
+      "object": "held-old",
+      "phase": "name-reused",
+      "required": false
+    },
+    {
+      "handle": {
+        "abi_max_handle_bytes": 128,
+        "bytes": 32,
+        "errno": 0,
+        "flags": 4096,
+        "hex": "00000000fb1d0001e35d8284eb054a0098b3487a131894eb11087b00cc07121f",
+        "mount_id": 251,
+        "reported_bytes": 32,
+        "requested_bytes": 128,
+        "type": 248
+      },
+      "matches_pre_unlink_key": true,
+      "object": "held",
+      "phase": "orphan-unlinked",
+      "required": false
+    }
+  ],
+  "private_root_removed": true,
+  "probe_sha256": "d1eafd01a83ae6590af77c45419d45c97a9096bf8e2f253b2606625d4f834570",
+  "problems": [],
+  "read_atime_excluded": "Read-atime alone is excluded from the compared native object inventories.",
+  "scope": "Fixed test-owned native objects; measured indexed OverlayFS identity and data behavior only",
+  "status": "failed",
+  "support_observed": false
+}

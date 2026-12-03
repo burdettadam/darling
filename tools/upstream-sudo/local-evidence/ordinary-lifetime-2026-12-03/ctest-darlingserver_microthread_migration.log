@@ -1,0 +1,25 @@
+darlingserver_microthread_migration
+51/68 Test: darlingserver_microthread_migration
+Command: "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_microthread_migration_test"
+Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+"darlingserver_microthread_migration" start time: Dec 03 04:14 MST
+Output:
+----------------------------------------------------------
+PASS migration scenario 0
+PASS migration scenario 1
+PASS migration scenario 2
+PASS migration scenario 3
+PASS migration scenario 4
+PASS migration scenario 5
+PASS migration scenario 6
+PASS suspension lock survives host handoff
+PASS stale continuation is dropped
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_microthread_migration" end time: Dec 03 04:14 MST
+"darlingserver_microthread_migration" time elapsed: 00:00:00
+----------------------------------------------------------
+
+

@@ -1,0 +1,194 @@
+{
+  "files": {
+    "acceptance.json": {
+      "bytes": 768,
+      "sha256": "1a287845cfb679030df087373bdbd47f2f69dd45bfd905506e96ed019553df16"
+    },
+    "acceptance.log": {
+      "bytes": 608,
+      "sha256": "921ba3b4c0c9f1b0b7060582512e435f4ff37070d97957b6982457b5ab9255f4"
+    },
+    "focused/darlingserver_call_fork_checkin.log": {
+      "bytes": 1377,
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e"
+    },
+    "focused/darlingserver_call_thread_owner.log": {
+      "bytes": 1058,
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b"
+    },
+    "focused/darlingserver_credential_pairs.log": {
+      "bytes": 2618,
+      "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01"
+    },
+    "focused/darlingserver_exec_attempts.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "focused/darlingserver_exec_protocol_transport.log": {
+      "bytes": 11955,
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    "focused/darlingserver_filesystem_object.log": {
+      "bytes": 2273,
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    "focused/darlingserver_fork_completion.log": {
+      "bytes": 4454,
+      "sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60"
+    },
+    "focused/darlingserver_fork_reservation.log": {
+      "bytes": 3512,
+      "sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689"
+    },
+    "focused/darlingserver_fork_snapshot.log": {
+      "bytes": 4342,
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97"
+    },
+    "focused/darlingserver_guest_metadata.log": {
+      "bytes": 14829,
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+    },
+    "focused/darlingserver_kernel_async.log": {
+      "bytes": 4636,
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1"
+    },
+    "focused/darlingserver_kernel_cleanup.log": {
+      "bytes": 3792,
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461"
+    },
+    "focused/darlingserver_logging.log": {
+      "bytes": 721,
+      "sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096"
+    },
+    "focused/darlingserver_ordinary_lifetime.log": {
+      "bytes": 1027,
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956"
+    },
+    "focused/darlingserver_ordinary_lifetime_scheduler.log": {
+      "bytes": 3823,
+      "sha256": "86c9c840535c99a98e38890c34b81810225c7f0139d9d02ee4521c73b0fbb75a"
+    },
+    "focused/darlingserver_process_fork_architecture.log": {
+      "bytes": 3061,
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    "focused/darlingserver_registry.log": {
+      "bytes": 6249,
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39"
+    },
+    "focused/darlingserver_stack_pool.log": {
+      "bytes": 632,
+      "sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26"
+    },
+    "focused/darlingserver_startup_directories.log": {
+      "bytes": 4766,
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    "focused/darlingserver_thread_registration.log": {
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    "focused/darlingserver_workqueue_prepared.log": {
+      "bytes": 739,
+      "sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c"
+    },
+    "focused/direct_uninstall.log": {
+      "bytes": 132,
+      "sha256": "c06b9cf38d1fa1a9f60d6d508f4961c98a673e9b59f1883260c230e7999d5afb"
+    },
+    "focused/guest_metadata_declarations.log": {
+      "bytes": 140,
+      "sha256": "4a9c6da0cbca8946152b745674d57dae256a6c526ec34d23961195a4f4f00543"
+    },
+    "focused/guest_metadata_payloads.log": {
+      "bytes": 131,
+      "sha256": "4ac31a0b54a9c6056dcfbc03e59b1aadd746b0777f1d0194e110e3d14bd802bb"
+    },
+    "focused/managed_volume_backend_host_controls.log": {
+      "bytes": 9086,
+      "sha256": "8919d17222600870dd0926855225a31a327db8e0f80f68389b1e88f0266439a9"
+    },
+    "focused/mldr_exec_transition.log": {
+      "bytes": 8838,
+      "sha256": "4f316f82b39ca42aa2f8578f98333ce878fd5c2bf57baa574017d3d7e1c85a80"
+    },
+    "focused/mldr_xnu_exec_transition.log": {
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    "focused/package_metadata.log": {
+      "bytes": 124,
+      "sha256": "1e57313063c24684df3d3fa9edb298450b4d34b1bf8e486c948c7ff8e2eec816"
+    },
+    "focused/package_metadata_triggers.log": {
+      "bytes": 948,
+      "sha256": "9b09a1a5eb8093fd43ee337ab9da038b11fadf048609e33ae7a23c3c29fa39cc"
+    },
+    "focused/report.json": {
+      "bytes": 26292,
+      "sha256": "1b3c45b73322cd67ad892d4e136dfbbb3c3215d9a16c8445a3e2e31643ccf9d4"
+    },
+    "focused/sources-after.json": {
+      "bytes": 226392,
+      "sha256": "e265f2e2bde7c387b3d3391fb3160dfb830f0705caff6ca16dd24611b469479f"
+    },
+    "focused/sources-before.json": {
+      "bytes": 226392,
+      "sha256": "e265f2e2bde7c387b3d3391fb3160dfb830f0705caff6ca16dd24611b469479f"
+    },
+    "focused/upstream_sudo_package_lifecycle.log": {
+      "bytes": 119,
+      "sha256": "d57200fc9a9f0ccaf85995c17deb52110d4d6a7b7a951186002f92f6abd26eb0"
+    },
+    "focused/upstream_sudo_saved_id_decision.log": {
+      "bytes": 114,
+      "sha256": "07d09055c56cba6c80b662fa02c6878a49c22d374d51018490eeaf9744a73bcc"
+    },
+    "focused/upstream_sudo_saved_id_fixture.log": {
+      "bytes": 3308,
+      "sha256": "bf77c11e0dc95916018cf4a9b2c5f5f36a4a58d1bb746d82d7daff927bc69da6"
+    },
+    "focused/xnu_credential_pairs_client.log": {
+      "bytes": 4463,
+      "sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d"
+    },
+    "focused/xnu_getattrlist_basic_metadata.log": {
+      "bytes": 188,
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    "focused/xnu_metadata_mutations.log": {
+      "bytes": 43,
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    "focused/xnu_shared_path_operations.log": {
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    "focused/xnu_vchroot_ancestor_resolution.log": {
+      "bytes": 2929,
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5"
+    },
+    "focused/xnu_vchroot_object_metadata.log": {
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    }
+  },
+  "focused_drivers_passed": 38,
+  "full_build_executed": false,
+  "guest_executed": false,
+  "kind": "approved-component-composition-focused-evidence",
+  "required_full_host_names": 164,
+  "required_sudo_recipe_names_per_layout": 35,
+  "root_working_tree_inputs": "Exact tested bytes are in the before/after manifests; the composing root commit is later publication, not the tested HEAD.",
+  "runtime_qualified": false,
+  "source_file_counts": {
+    ".": 215,
+    "src/external/darlingserver": 280,
+    "src/external/xnu": 558
+  },
+  "source_stable": true,
+  "standalone_recipe_names": 33,
+  "tested_root_head": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+  "tested_server_head": "24af312792548551006c1666fb56f2e4a1174b6a",
+  "tested_xnu_head": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb"
+}

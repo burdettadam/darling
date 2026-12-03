@@ -1,0 +1,14 @@
+{
+  "decision_exit_code": 0,
+  "files": {
+    "af466d6-decision.json": {
+      "sha256": "fa4911a5dd0ea3e40ff8dc6878087c4340be1b1738d5e1ed05c7119043c974de",
+      "size": 4239
+    }
+  },
+  "format": 1,
+  "native_target_qualified": false,
+  "runtime_qualified": false,
+  "scope": "Read-only actual decision producer against the published root and matching component HEADs. Later source commits require their own decision receipt.",
+  "source_commit": "af466d6467f551fd0074f92577d1b589128c550d"
+}

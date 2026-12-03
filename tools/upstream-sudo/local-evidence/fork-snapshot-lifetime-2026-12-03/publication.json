@@ -1,0 +1,8 @@
+{
+  "base": "b8384ae6cbc60706966b5862264fa66e253b8901",
+  "expected_tree": "0e6238d57aae99ec2e34bf428431f50944af216a",
+  "files": 9,
+  "payload_size": 95362,
+  "published_commit": "c3de65d0e30487cfefd2e8cd335cd21734134348",
+  "local_head_synchronized": true
+}

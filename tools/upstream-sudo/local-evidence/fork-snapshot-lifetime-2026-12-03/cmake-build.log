@@ -1,0 +1,74 @@
+-- Configuring done (0.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_fork_snapshot_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-fork.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_fork_snapshot_test.dir/host/fork_snapshot_test.cpp.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork-stubs/darlingserver/process.hpp:2,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-fork.cpp:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork-stubs/darlingserver/process.hpp:2,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork_snapshot_test.cpp:3:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+[ 66%] Building C object server-tests/CMakeFiles/dserver_fork_snapshot_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-fork-credentials.c.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-fork-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+[100%] Building C object server-tests/CMakeFiles/dserver_fork_snapshot_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+[100%] Linking CXX executable dserver_fork_snapshot_test
+[100%] Built target dserver_fork_snapshot_test
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_fork_reservation_test.dir/host/fork_reservation_test.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_fork_reservation_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/fork-reservation.cpp.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/fork-reservation.cpp:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork_reservation_test.cpp:3:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_fork_reservation_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_fork_reservation_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/message.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_fork_reservation_test.dir/host/log_stub.cpp.o
+[100%] Linking CXX executable dserver_fork_reservation_test
+[100%] Built target dserver_fork_reservation_test
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_fork_completion_test.dir/host/fork_completion_test.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_fork_completion_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/fork-reservation.cpp.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/fork-reservation.cpp:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork_completion_test.cpp:4:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+[100%] Building CXX object server-tests/CMakeFiles/dserver_fork_completion_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[100%] Linking CXX executable dserver_fork_completion_test
+[100%] Built target dserver_fork_completion_test

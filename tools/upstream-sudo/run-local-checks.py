@@ -56,6 +56,9 @@ def source_state(profiles):
                         "tools/darwin-credential-contracts", "tools/upstream-sudo/darling-clang",
                         "tools/upstream-sudo/run-privilege-contracts.sh",
                         "tools/upstream-sudo/contracts/run-contract.sh"]
+    if "filesystem" in profiles:
+        scopes["."] += ["tools/upstream-sudo/managed-volume-backend",
+                        ".github/workflows/managed-volume-backend.yaml", ".gitmodules"]
     if "packages" in profiles:
         scopes["."] += ["tools/upstream-sudo/" + name for name in (
             "CMakeLists.txt", "package_lifecycle.py", "prepare-package-lifecycle.py",
@@ -160,6 +163,7 @@ def cases(profiles, tools, sanitize):
         add("package_metadata", "tests/package-metadata.py")
         add("package_metadata_triggers", "tests/package-metadata-triggers.py")
     if "filesystem" in profiles:
+        add("managed_volume_backend_host_controls", "tools/upstream-sudo/managed-volume-backend/tests.py")
         add("darlingserver_guest_metadata", SERVER + "/tests/run-guest-metadata.sh", cxx)
         add("darlingserver_startup_directories", SERVER + "/tests/run-startup-directories.sh", cxx)
         add("darlingserver_filesystem_object", SERVER + "/tests/run-filesystem-object.sh")
@@ -180,6 +184,10 @@ def cases(profiles, tools, sanitize):
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_kernel_async", SERVER + "/tests/run-host.sh", "kernel_async",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_ordinary_lifetime", SERVER + "/tests/run-host.sh", "ordinary_lifetime",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_ordinary_lifetime_scheduler", SERVER + "/tests/run-host.sh", "ordinary_lifetime_scheduler",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_stack_pool", SERVER + "/tests/run-host.sh", "stack_pool",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_logging", SERVER + "/tests/run-host.sh", "logging",
@@ -194,6 +202,12 @@ def cases(profiles, tools, sanitize):
             tools.get("cmake", {}).get("path", "cmake"),
             str(Path(tools.get("cmake", {}).get("path", "cmake")).with_name("ctest")))
         add("darlingserver_process_fork_architecture", SERVER + "/tests/run-host.sh", "process_fork_architecture",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_fork_snapshot", SERVER + "/tests/run-host.sh", "fork_snapshot",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_fork_reservation", SERVER + "/tests/run-host.sh", "fork_reservation",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_fork_completion", SERVER + "/tests/run-host.sh", "fork_completion",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_registry", SERVER + "/tests/run-host.sh", "registry",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})

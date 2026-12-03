@@ -1,0 +1,34 @@
+darlingserver_kernel_async
+53/68 Test: darlingserver_kernel_async
+Command: "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_kernel_async_test"
+Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+"darlingserver_kernel_async" start time: Dec 03 04:14 MST
+Output:
+----------------------------------------------------------
+PASS submission before cleanup readiness rejects without native context acquisition
+admission allocation refusals exercised: 17
+PASS every admission allocation refusal releases owners and locks, accepts no job, and permits retry
+PASS NULL native creation leaves no accepted job or resource and later submission recovers
+PASS native acquisition, accepted startup and idle reuse need no further C++ allocation
+PASS submission and dispatch move a callback whose copy constructor would throw
+PASS last callback-capture destruction can submit new work outside the admission lock
+PASS a suspended general job can depend on another general job without blocking the cleanup lane
+PASS concurrent native submitters execute each accepted callback exactly once
+PASS temporary workers retire without allocation or self-cycles and extra native retention delays exact final disposal
+PASS diagnostic stream-construction failures cannot prevent admission rollback or temporary retirement
+PASS diagnostic formatting failures cannot prevent admission rollback or temporary retirement
+PASS kernelSync finishes notification before the native caller can destroy its completion state
+PASS kernelSync signals completion, rethrows the original callback exception, and permits subsequent work
+PASS kernelSync refuses a microthread caller before a native blocking wait
+PASS an unhandled async callback exception reaches the explicit fatal boundary
+PASS empty async callbacks are rejected before admission
+KERNEL_ASYNC_RESULT checks=16 failures=0
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_kernel_async" end time: Dec 03 04:14 MST
+"darlingserver_kernel_async" time elapsed: 00:00:00
+----------------------------------------------------------
+
+

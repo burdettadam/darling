@@ -1,0 +1,17 @@
+ordinary lifetime child outcome: 1
+FAIL prepared ordinary death preserves ordering, retires outside locks, and releases each primary reference once under allocation and logging failure
+ordinary lifetime child outcome: 1
+FAIL a NOTE_EXIT delivery exception is preserved after native death and primary cleanup are attempted
+ordinary lifetime child outcome: 1
+FAIL an active-call wake failure retains native ownership until modeled call completion posts the prepared release
+ordinary lifetime child outcome: -1
+FAIL Process rollback after published death cannot post a second primary release
+ordinary lifetime child outcome: -1
+FAIL Thread rollback after published death preserves the extra retain and does not release twice
+ordinary lifetime child outcome: 73
+FAIL Process death after publication and before commit permits commit after semaphore retirement and preserves an extra native retain
+ordinary lifetime child outcome: 73
+FAIL Thread death after publication and before commit permits commit after exact native disposal
+ordinary lifetime child outcome: 1
+FAIL death during Thread initialization prevents reinsertion into the retired Process map
+ORDINARY_LIFETIME_RESULT checks=8 failures=8

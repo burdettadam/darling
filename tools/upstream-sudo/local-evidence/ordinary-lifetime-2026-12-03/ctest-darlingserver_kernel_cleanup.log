@@ -1,0 +1,24 @@
+darlingserver_kernel_cleanup
+52/68 Test: darlingserver_kernel_cleanup
+Command: "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_kernel_cleanup_test"
+Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+"darlingserver_kernel_cleanup" start time: Dec 03 04:14 MST
+Output:
+----------------------------------------------------------
+PASS cleanup preparation refuses before the permanent worker is ready
+PASS every injected startup allocation fails before dtape acquisition and releases its ordinary stack/owner state
+PASS successful startup creates an owned dtape context and parks with all later C++ allocations denied
+PASS a NULL bootstrap thread leaves no raw context or prepared stack behind
+PASS bootstrap failure reaches startup while its existing raw context remains owned and registration stays unavailable
+startup allocation refusals exercised: 14
+PASS prepared posts, queued owner lifetime, lock suspension, resume wake and later reuse survive complete C++ allocation denial
+6 checks, 0 failures
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_kernel_cleanup" end time: Dec 03 04:14 MST
+"darlingserver_kernel_cleanup" time elapsed: 00:00:00
+----------------------------------------------------------
+
+

@@ -1,0 +1,11 @@
+{
+  "internal-include/darlingserver/fork-reservation.hpp": "e888a9160305c49a06aa067099448d0bc6ba2cf4064608f1e683df22d7ae9a2a",
+  "src/process-fork.cpp": "d8caf17338ae60a8277c2f5aec2d1600cfb999d185d7988ae1a6068c58770cf6",
+  "tests/fork-reservation.md": "cb0097a4875984ff79dccb6a649425172b7c3d10fbdbeb55e323470669ab1bfc",
+  "tests/fork-snapshot-lifetime-baseline.json": "3a5e6e779ff63d8f082b27df86ae7d432c32df79b8e877116a6ae07ae5229e06",
+  "tests/fork-snapshot-lifetime.md": "260a45de5cd55b0cc60a20fbd78a71729ec1aa4452e74b3ef21b73c2f7244238",
+  "tests/host/fork-stubs/darlingserver/thread.hpp": "e5240035173e7db7f91931784d69c4317f88c733688786a631653ebd37adf2bb",
+  "tests/host/fork_snapshot_test.cpp": "a040b623cac2f1584044ae2b06784fe26d9f5d5dba022ad25c476336c1c33a52",
+  "tests/kernel-async-ownership.md": "f2628069a03f308da3d973dee34d38f69f88df50183136b57a9f609e3a3785a9",
+  "tests/process-lifetime-ownership.md": "ff236c04849e3f9d99e3ced33e7a43e181f9e98e6a0b5f8ce52e52d7933c1ab8"
+}

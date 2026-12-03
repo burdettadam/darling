@@ -1,0 +1,54 @@
+[ 50%] Generating generated/ordinary_lifetime.inc
+[100%] Building CXX object server-tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/host/ordinary_lifetime_test.cpp.o
+[100%] Linking CXX executable dserver_ordinary_lifetime_test
+[100%] Built target dserver_ordinary_lifetime_test
+[  0%] Generating generated/thread_registration.inc
+[100%] Building CXX object server-tests/CMakeFiles/dserver_thread_registration_test.dir/host/thread_registration_test.cpp.o
+[100%] Linking CXX executable dserver_thread_registration_test
+[100%] Built target dserver_thread_registration_test
+[  0%] Generating generated/process_ctor.inc
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_process_fork_architecture_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp.o
+[100%] Building CXX object server-tests/CMakeFiles/dserver_process_fork_architecture_test.dir/host/process_fork_architecture_test.cpp.o
+[100%] Linking CXX executable dserver_process_fork_architecture_test
+[100%] Built target dserver_process_fork_architecture_test
+[ 33%] Generating generated/kernel_async.inc, generated/kernel_async.inc.sync
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_sync_lifetime_control.cpp.o
+[ 66%] Building CXX object server-tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_async_test.cpp.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/microthread_stubs.hpp:26,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/kernel_async_test.cpp:10:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+[100%] Linking CXX executable dserver_kernel_async_test
+[100%] Built target dserver_kernel_async_test
+[  0%] Generating generated/kernel_cleanup.inc
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_kernel_cleanup_test.dir/host/kernel_cleanup_test.cpp.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/microthread_stubs.hpp:26,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/kernel_cleanup_test.cpp:10:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+[ 50%] Linking CXX executable dserver_kernel_cleanup_test
+[100%] Built target dserver_kernel_cleanup_test
+[  0%] Generating generated/microthread.inc
+[100%] Building CXX object server-tests/CMakeFiles/dserver_microthread_migration_test.dir/host/microthread_migration_test.cpp.o
+[100%] Linking CXX executable dserver_microthread_migration_test
+[100%] Built target dserver_microthread_migration_test

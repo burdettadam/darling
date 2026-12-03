@@ -1,0 +1,11 @@
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+    Start 15: darlingserver_fork_reservation
+1/3 Test #15: darlingserver_fork_reservation ...   Passed    0.00 sec
+    Start 16: darlingserver_fork_completion
+2/3 Test #16: darlingserver_fork_completion ....   Passed    0.00 sec
+    Start 17: darlingserver_fork_snapshot
+3/3 Test #17: darlingserver_fork_snapshot ......   Passed    0.01 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   0.02 sec

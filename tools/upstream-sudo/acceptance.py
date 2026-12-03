@@ -189,6 +189,8 @@ COMPONENT_HOST_CASES = (
     "darlingserver_credential_pairs",
     "darlingserver_kernel_async",
     "darlingserver_stack_pool",
+    "darlingserver_ordinary_lifetime",
+    "darlingserver_ordinary_lifetime_scheduler",
     "xnu_vchroot_ancestor_resolution",
     "xnu_credential_pairs_client",
     "package_metadata",

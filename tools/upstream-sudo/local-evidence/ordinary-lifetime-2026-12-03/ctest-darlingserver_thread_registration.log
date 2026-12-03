@@ -1,0 +1,52 @@
+darlingserver_thread_registration
+48/68 Test: darlingserver_thread_registration
+Command: "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_thread_registration_test"
+Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+"darlingserver_thread_registration" start time: Dec 03 04:14 MST
+Output:
+----------------------------------------------------------
+PASS unavailable cleanup preparation acquires no native thread or semaphore
+PASS NULL native thread creation refuses registration before Process publication
+PASS NULL native thread creation leaves no semaphore resources
+PASS each partial semaphore acquisition refuses both public registries
+PASS partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+PASS each partial semaphore acquisition refuses both public registries
+PASS partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+PASS each partial semaphore acquisition refuses both public registries
+PASS partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+PASS each partial semaphore acquisition refuses both public registries
+PASS partial initialization preserves its raw context until queued cleanup executes
+PASS cleanup releases only acquired semaphores before final native thread disposal
+PASS a late initialization exception leaves no published owner
+PASS a late initialization exception retires its entire native resource set
+PASS each registry index allocation fails before native acquisition and permits retry
+PASS each registry index allocation fails before native acquisition and permits retry
+PASS each registry index allocation fails before native acquisition and permits retry
+PASS Process-list allocation failure keeps the unpublished native owner on prepared cleanup
+PASS same native thread retries with a distinct reserved identity while failed cleanup is outstanding
+PASS first cleanup release keeps an extra-retained context alive and leaves its successor registered
+PASS final failed-context disposal cannot remove the retry's Process slot
+PASS retry and failed predecessor both release all of their resources
+PASS pending move assignment posts previous cleanup without allocating
+PASS pending move leaves one new owner and retires the old native context
+PASS native procfs identity is preserved and the callback context is owned before creation
+PASS all four ordinary semaphores retain their established initial counts
+PASS scheduled release retains its context while an independent native reference remains
+PASS actual final disposal releases the scheduled owner's self reference
+PASS stale native disposal cannot clear a replacement pointer or its owning context
+PASS a retired predecessor cannot erase its still-registered successor's Process membership
+PASS a predecessor retiring after its successor accepts an absent slot without a second death notification
+PASS the parent fixture ends without native resources or registry entries
+35 checks, 0 failures
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_thread_registration" end time: Dec 03 04:14 MST
+"darlingserver_thread_registration" time elapsed: 00:00:00
+----------------------------------------------------------
+
+

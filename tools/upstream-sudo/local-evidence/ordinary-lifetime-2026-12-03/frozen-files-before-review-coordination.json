@@ -1,0 +1,30 @@
+{
+  "baseline_revision": "c3de65d0e30487cfefd2e8cd335cd21734134348",
+  "source_tree": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "files": {
+    "internal-include/darlingserver/process.hpp": "ca00c9465e0fc60aa367385a804f9ef4fa55d86c961083717e6099eb3d815f23",
+    "internal-include/darlingserver/thread.hpp": "c08c7e485b8a4a2328ffb0176ae2de3cf795c30382d17f19931fb323155db101",
+    "src/process.cpp": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb",
+    "src/thread.cpp": "5ac38002b111c0076f62e32ef065ec65394d17991e7d03cb78101bcdc51394d2",
+    "tests/CMakeLists.txt": "1b850cd736ab6c63be1a865abefc9cee1235d941ccc29236890635c68196896c",
+    "tests/fork-snapshot-lifetime.md": "ac5fb37bd8488302548dad04a1126d5fdbc5fe61cbc94cb4abd9a2adc16a1e51",
+    "tests/host/exec_attempts_test.cpp": "ecc47d771c5ac3356ba1b078d895d72ee14f72ea5cf8a7bae24ee3e4c9016239",
+    "tests/host/kernel-async-inc.sh": "f54f7e543fbb766978c63acb24f2eeb9be83d0734dd3acd6d083217974bfddec",
+    "tests/host/microthread_stubs.hpp": "6301d6081771a2c762a2332eca1fa8da4168d2ed527d70ce31ee22db5e20bf3c",
+    "tests/host/ordinary-lifetime-inc.sh": "a9814c0eeb11e76830100ff462f84d015a8c14a279140369f67ca5f37aea9791",
+    "tests/host/ordinary_lifetime_test.cpp": "c71a710eb1e69a55527c234aedf5391a78c3e7b458783a5d160f6d8f3981b47c",
+    "tests/host/process-ctor-inc.sh": "803efd3a3ffec871db554185d615a29887e398d39a427e9f7c9a7b0400de1806",
+    "tests/host/process_fork_architecture_test.cpp": "885eb244412a6a391f528e676f93c52d591ed24a90e816baa3cb3613f786eaa1",
+    "tests/host/thread-registration-inc.sh": "eec7da9e5cf81cc9f5cde6018848072a4d1416581ad40fccfee28fd3db471ff1",
+    "tests/host/thread_registration_test.cpp": "4404eb586748a7cea73639f203db677da70ab06bda444867c618c66179628b80",
+    "tests/kernel-async-ownership.md": "ba6d4174ad5a1332eb64cb99d3caf9e2c5e31f97fc72dc688df82ca0d031b811",
+    "tests/ordinary-lifetime-baseline.json": "18c5189b361cd97e3348147ce9d99fd451b9b4f37e55716d0c653537685ad7e0",
+    "tests/ordinary-lifetime-ownership.md": "80e1763a41689e8a9516bcead9bbb8dd096a895f9629c214742555795776c930",
+    "tests/process-lifetime-ownership.md": "89f66d386e77f067d93aaa235e1a12c29f4e074ac3a29c9a190a9e1ae2084982",
+    "tests/run-exec-attempts.sh": "e0217c226e77ae06fe8c51f0eec70be924cbde9f21508f9943b35f880ef0fe4e",
+    "tests/run-host.sh": "154d361144fbe570e059da9a5f01c7d6eb6ae5f9ffb50dcc077aaf59d4cc6b75",
+    "tests/thread-lifetime-ownership.md": "3888c3fec04996b4390d25a6ac2b40cf903b9dbd114b297d4979aaba71493c61"
+  },
+  "receipt": "tests/ordinary-lifetime-baseline.json",
+  "evidence_directory": "/workspace/scratch/4f20db6481f9/ordinary-lifetime-evidence"
+}

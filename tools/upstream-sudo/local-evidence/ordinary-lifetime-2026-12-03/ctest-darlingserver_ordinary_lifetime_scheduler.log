@@ -1,0 +1,23 @@
+darlingserver_ordinary_lifetime_scheduler
+50/68 Test: darlingserver_ordinary_lifetime_scheduler
+Command: "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_ordinary_lifetime_scheduler_test"
+Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+"darlingserver_ordinary_lifetime_scheduler" start time: Dec 03 04:14 MST
+Output:
+----------------------------------------------------------
+PASS call completion cannot release the native pointer while the dying callback still uses it (child=0)
+PASS a deactivated call's running scheduler retains native state through native exit and then releases once (child=0)
+PASS scheduler exit posts the deferred primary release with every C++ allocation denied (child=0)
+PASS an impersonation already in progress at death retains native state until target exit (child=0)
+PASS impersonation exit preserves a wake error after posting its now-safe deferred primary release (child=0)
+PASS bootstrap fallback refusal preserves ownership and a retried release is submitted only once (child=0)
+ORDINARY_LIFETIME_SCHEDULER_RESULT checks=6 failures=0
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_ordinary_lifetime_scheduler" end time: Dec 03 04:14 MST
+"darlingserver_ordinary_lifetime_scheduler" time elapsed: 00:00:00
+----------------------------------------------------------
+
+

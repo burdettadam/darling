@@ -185,10 +185,13 @@ not supply the independent guest transition witness.
 The [credential completion suite](credential-completion/README.md) and existing
 group, paired-ID and privilege suites remain independent evidence. Their eighth
 candidate entry failures did not execute the transition bodies or distinguish
-between alternative lifecycle implementations. The general paired-ID saved-ID
-rule remains a separate unresolved milestone 2 decision; neither this design nor
-bounded native observations invent that rule. See
-[credential-pairs/SAVED-ID-REVIEW.md](credential-pairs/SAVED-ID-REVIEW.md).
+between alternative lifecycle implementations. On 3 December the user explicitly
+approved saved-ID development and delegated architecture choice. The
+[approved development rule](SAVED-ID-DEVELOPMENT-RESULTS-2026-12-03.md) now binds
+the paired-ID server operation, public adapters and independent guest fixture.
+The [historical native review](credential-pairs/SAVED-ID-REVIEW.md) remains
+unchanged as evidence of its measured scope and uncertainties. The new decision
+authorizes development; it supplies no missing guest observation.
 
 The current child-independence test changes the parent only after `fork()` has
 returned, which the selected path defers until child check-in. The malformed

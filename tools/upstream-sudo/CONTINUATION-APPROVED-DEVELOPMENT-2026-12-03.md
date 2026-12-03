@@ -19,14 +19,18 @@ It is not a passing runtime observation.
 | Public paired-ID adapters | XNU `59c72a5cbc6a9e666aa321ad0177ed15878c06eb` | 51 new client checks, 47 existing credential checks, 25 group checks, and three CTests passed |
 | Normal package metadata finalization | Root `4f0074c4e1dd1c509c03082c7512d609f0c4ab3d` | 25 finalizer checks, five real temporary-root dpkg trigger controls, and 31 payload regressions passed |
 | General kernel work ownership and retirement | Server `b8384ae6cbc60706966b5862264fa66e253b8901` | 16/16 controls in each worker mode; exact baseline has 12 failures; seven focused CTests passed |
-| Source-bound development decision and independent guest fixture | Root checkpoint containing this document | 15 decision/input tests, 26 host fixture tests and 75 acceptance tests passed; no guest result supplied |
+| Prepared fork-snapshot release | Server `c3de65d0e30487cfefd2e8cd335cd21734134348` | 17/17 controls; exact baseline preserves the original twelve and fails five additions; three CTests passed |
+| Ordinary Process/Thread primary release | Server `24af312792548551006c1666fb56f2e4a1174b6a` | Nine primary-ownership and six scheduler controls passed; both exact baseline comparisons fail every new control; eight focused CTests passed |
+| Source-bound development decision and independent guest fixture | Root `af466d6467f551fd0074f92577d1b589128c550d` | 15 decision/input tests, 26 host fixture tests and 75 acceptance tests passed; actual published development decision validated; no guest result supplied |
+| Native managed-volume discriminator and API correction | Root `9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`, then `9729c2a19a191e4065b97828339d4b5dbf9f03db` | Corrected native execution measured all 27 requirements: 25 passed, two metadata requirements failed; all qualification fields remain false |
 
 The matching component branches are `work/sudo-runtime-foundations` in
 `burdettadam/darlingserver` and `work/sudo-owner-denial` in
 `burdettadam/darling-xnu`. Root composition remains on
 `burdettadam/darling:work/sudo-metadata-exec-batch`. All publication remains on
-the user's forks. No upstream communication or new full CI run was performed
-for these units.
+the user's forks. No upstream communication or new full Darling CI run was
+performed for these units. Two bounded native managed-volume jobs used the
+existing approved public runner workflow; their failures remain recorded.
 
 ## Saved-ID rule and runtime evidence
 
@@ -85,15 +89,53 @@ StackPool, logging and queue controls supplement the async fixture's explicit
 stand-ins. Historical failures and the first incomplete CMake attempt remain
 in the [evidence index](local-evidence/kernel-async-2026-12-03/index.json).
 
-At this checkpoint the next source units are prepared fork-snapshot release
-and ordinary Thread/Process primary-resource release. Native StackPool failure
-cleanup was subsequently stopped by automatic review as recorded below. Those
-are not claimed by the published async result. Kernel bootstrap and broader
-channel-notification teardown also remain separate.
+The subsequent [fork-snapshot unit](https://github.com/burdettadam/darlingserver/blob/c3de65d0e30487cfefd2e8cd335cd21734134348/tests/fork-snapshot-lifetime.md)
+prepares the exact selected task's release node before taking its native
+reference. Shared-control-block failure, later snapshot allocation failure,
+and final destruction all post that same node without allocating. The selected
+parent context remains retained through release. The original credential-copy
+epoch and twelve existing controls remain intact. Its
+[evidence](local-evidence/fork-snapshot-lifetime-2026-12-03/index.json) preserves
+five historical failures, including three bounded terminate-handler exits.
+
+The [ordinary primary-release unit](https://github.com/burdettadam/darlingserver/blob/24af312792548551006c1666fb56f2e4a1174b6a/tests/ordinary-lifetime-ownership.md)
+keeps a weak-capturing release job on each ordinary Process/Thread before native
+acquisition and through publication. Death or rollback establishes the strong
+owner and transfers one primary release. Commit tolerates death after Registry
+publication, and a dead Process refuses new Thread-map insertion. Owners retire
+outside object locks. Independent review then found native-dying and scheduler
+exit races in the first candidate; the corrected unit defers release until those
+current native uses finish. Six deterministic scheduler controls fail both the
+published predecessor and that exact earlier candidate. The complete
+[evidence](local-evidence/ordinary-lifetime-2026-12-03/index.json) preserves those
+failures and the earlier fixture/include-path failures separately.
+
+These controls use actual production bodies with explicit native-resource and
+dispatch seams. They do not establish a linked server or guest result. An
+ordinary active-call wake can still allocate; fresh impersonation admission
+after death, native Thread-birth task selection and broader channel teardown
+remain separate. Native StackPool failure cleanup was stopped by automatic
+review as recorded below.
+
+## Combined local checkpoint
+
+The [combined focused evidence](local-evidence/approved-component-composition-2026-12-03/index.json)
+records **38/38 drivers passed in 72.618 seconds**, with all **1,053 scoped
+source files** unchanged. The expanded acceptance controls passed **75/75**.
+This composition includes package finalization, retained filesystem operations,
+both paired-ID sides, the independent saved-ID fixture's host controls, the
+fork snapshots, async/ordinary lifetime work and existing loader transport.
+
+The run used root HEAD `9729c2a19a191e4065b97828339d4b5dbf9f03db` with the
+manifested root edits, server `24af312792548551006c1666fb56f2e4a1174b6a`, and
+XNU `59c72a5cbc6a9e666aa321ad0177ed15878c06eb`. Later root publication composes
+those tested bytes and gitlinks; it is not a claim that the later ref was the
+HEAD during execution. This was a focused host run, not a new full build or
+guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **162 unique host test names** and
+Future complete compositions require **164 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.
@@ -107,6 +149,19 @@ The complete filesystem authority still needs one coherent implementation
 across explicit installed ownership, ancestor search, query, access/open,
 mutations, namespace/creation, alias identity, ordinary copy-up and restart.
 Native ownership or a stat-only remapping cannot supply that contract.
+The [source-backed filesystem assessment](FILESYSTEM-AUTHORITY-ASSESSMENT-2026-12-03.md)
+selects a fresh managed-volume engine for development and identifies a
+candidate indexed OverlayFS configuration with an immutable lower generation.
+The [native discriminator results](MANAGED-VOLUME-BACKEND-RESULTS-2026-12-03.md)
+now establish the specified opaque-handle and data relationships on the observed
+configuration. The first run's invalid 256-byte API request remains preserved;
+the corrected run made all required handles available and passed 25 requirements.
+Both original metadata requirements still fail because a symlink's native link
+count changes from one to two across remount. The next internal operation/record
+component must own logical namespace accounting along with explicit guest
+metadata. It cannot adopt native metadata wholesale or activate a partial stat
+view. The current production backend and its older alias-divergence result are
+unchanged.
 Actual fork-boundary activation, independent exec completion, unchanged sudo,
 policy/PAM, command/terminal controls, normal-path delivery, and real package
 fresh install/upgrade/removal/rollback still require their own observations.

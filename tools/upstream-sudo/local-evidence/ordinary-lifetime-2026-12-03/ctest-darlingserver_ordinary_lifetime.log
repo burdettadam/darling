@@ -1,0 +1,26 @@
+darlingserver_ordinary_lifetime
+49/68 Test: darlingserver_ordinary_lifetime
+Command: "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_ordinary_lifetime_test"
+Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+"darlingserver_ordinary_lifetime" start time: Dec 03 04:14 MST
+Output:
+----------------------------------------------------------
+PASS prepared ordinary death preserves ordering, retires outside locks, and releases each primary reference once under allocation and logging failure
+PASS a NOTE_EXIT delivery exception is preserved after native death and primary cleanup are attempted
+PASS an active-call wake failure retains native ownership until modeled call completion posts the prepared release
+PASS rollback after published death leaves an active call's prepared primary release owned until modeled completion
+PASS Process rollback after published death cannot post a second primary release
+PASS Thread rollback after published death preserves the extra retain and does not release twice
+PASS Process death after publication and before commit permits commit after semaphore retirement and preserves an extra native retain
+PASS Thread death after publication and before commit permits commit after exact native disposal
+PASS death during Thread initialization prevents reinsertion into the retired Process map
+ORDINARY_LIFETIME_RESULT checks=9 failures=0
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_ordinary_lifetime" end time: Dec 03 04:14 MST
+"darlingserver_ordinary_lifetime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+
