@@ -1,34 +1,139 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Prepare resumable text-only Git tree payloads without repeating blob contents.
+"""Prepare and verify resumable text-only Git tree payloads; never publish them.
 
-This command does not publish anything. Apply numbered payloads sequentially,
-starting at base_tree; persist the returned tree and next number after each
-success. Large individual payloads still need bounded transport reads. Verify
-expected_tree before creating a commit and updating a leased branch ref.
+Read payloads in bounded base64 slices without printing them into conversation.
+After a successful remote tree creation, advance only with its verified tree.
+Version 1 plans remain usable by their original manual workflow, unchanged.
 """
 import argparse
+import base64
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("repository", type=Path)
-    parser.add_argument("commit")
-    parser.add_argument("parent")
-    parser.add_argument("output", type=Path)
-    parser.add_argument("--batch-bytes", type=int, default=400000,
-                        help="Soft payload target; a single Git blob stays whole")
-    args = parser.parse_args()
+MAX_READ_BYTES = 65536
+
+
+def encoded(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False,
+                      separators=(",", ":")).encode("utf-8")
+
+
+def fingerprint(plan):
+    return hashlib.sha256(encoded({k: v for k, v in plan.items()
+                                  if k != "plan_sha256"})).hexdigest()
+
+
+def atomic_json(path, value):
+    descriptor, temporary = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(encoded(value) + b"\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def load_plan(directory):
+    plan = json.loads((directory / "prepared.json").read_bytes())
+    if not isinstance(plan, dict) or plan.get("version") != 2:
+        raise ValueError("Version 1 or unsupported plan: preserve it and use its original manual workflow")
+    if plan.get("plan_sha256") != fingerprint(plan):
+        raise ValueError("Prepared plan fingerprint mismatch")
+    if plan["chunks"] != len(plan["payloads"]):
+        raise ValueError("Prepared plan payload count mismatch")
+    tree = plan["base_tree"]
+    for number, payload in enumerate(plan["payloads"]):
+        if payload["file"] != "tree-" + str(number) + ".json" or payload["base_tree"] != tree:
+            raise ValueError("Prepared plan payload sequence mismatch")
+        tree = payload["expected_tree"]
+    if tree != plan["expected_tree"]:
+        raise ValueError("Prepared plan final tree mismatch")
+    journal = json.loads((directory / "tree-progress.json").read_bytes())
+    if not isinstance(journal, dict) or set(journal) != {"version", "plan_sha256", "next", "tree"}:
+        raise ValueError("Unexpected journal fields")
+    if journal["version"] != 2 or journal["plan_sha256"] != plan["plan_sha256"]:
+        raise ValueError("Journal belongs to a different plan")
+    number = journal["next"]
+    if type(number) is not int or not 0 <= number <= plan["chunks"]:
+        raise ValueError("Journal batch number is invalid")
+    tree = plan["base_tree"] if number == 0 else plan["payloads"][number - 1]["expected_tree"]
+    if journal["tree"] != tree:
+        raise ValueError("Journal intermediate tree mismatch")
+    return plan, journal
+
+
+def current_payload(directory, plan, journal, number):
+    if number != journal["next"] or not 0 <= number < plan["chunks"]:
+        raise ValueError("Requested batch does not match the next journal batch")
+    metadata = plan["payloads"][number]
+    raw = (directory / metadata["file"]).read_bytes()
+    if len(raw) != metadata["bytes"] or hashlib.sha256(raw).hexdigest() != metadata["sha256"]:
+        raise ValueError("Payload length or SHA-256 mismatch")
+    return metadata, raw
+
+
+def read_payload(args):
+    if not 1 <= args.length <= MAX_READ_BYTES or args.offset < 0:
+        raise ValueError("Read length must be 1..65536 bytes and offset nonnegative")
+    plan, journal = load_plan(args.directory)
+    metadata, raw = current_payload(args.directory, plan, journal, args.batch)
+    if args.offset >= len(raw):
+        raise ValueError("Read offset is outside the payload")
+    part = raw[args.offset:args.offset + args.length]
+    return {"plan_sha256": plan["plan_sha256"], "batch": args.batch,
+            "offset": args.offset, "bytes": len(part), "next_offset": args.offset + len(part),
+            "payload_bytes": len(raw), "payload_sha256": metadata["sha256"],
+            "base_tree": metadata["base_tree"], "expected_tree": metadata["expected_tree"],
+            "base64": base64.b64encode(part).decode("ascii")}
+
+
+def advance(args):
+    # Refuse legacy or invalid plans before adding even a lock file to them.
+    load_plan(args.directory)
+    # Serialize validation and replacement so concurrent stale acknowledgments
+    # cannot overwrite a later successful journal position.
+    with (args.directory / "tree-progress.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        plan, journal = load_plan(args.directory)
+        metadata, _ = current_payload(args.directory, plan, journal, args.batch)
+        if args.plan_sha256 != plan["plan_sha256"]:
+            raise ValueError("Acknowledgment belongs to a different plan")
+        if args.tree != metadata["expected_tree"]:
+            raise ValueError("Returned remote tree does not match the planned tree")
+        journal = dict(journal, next=args.batch + 1, tree=args.tree)
+        atomic_json(args.directory / "tree-progress.json", journal)
+        return journal
+
+
+def status(args):
+    plan, journal = load_plan(args.directory)
+    result = dict(journal, chunks=plan["chunks"], parent=plan["parent"],
+                  local_commit=plan["local_commit"], expected_tree=plan["expected_tree"])
+    if journal["next"] < plan["chunks"]:
+        metadata, _ = current_payload(args.directory, plan, journal, journal["next"])
+        result["next_payload"] = metadata
+    return result
+
+
+def prepare(args):
     if args.output.exists():
-        parser.error("Output already exists; preserve its publication journal")
+        raise ValueError("Output already exists; preserve its publication journal")
     if not 16384 <= args.batch_bytes <= 1000000:
-        parser.error("Batch target must be between 16384 and 1000000 bytes")
+        raise ValueError("Batch target must be between 16384 and 1000000 bytes")
+    if args.max_payload_bytes is not None and args.max_payload_bytes < 1:
+        raise ValueError("Hard payload cap must be positive")
 
     def git(*argv, data=None, environment=None):
         return subprocess.check_output(["git", "-C", str(args.repository), *argv],
@@ -37,29 +142,26 @@ def main():
     commit = git("rev-parse", args.commit + "^{commit}").decode().strip()
     parent = git("rev-parse", args.parent + "^{commit}").decode().strip()
     if git("show", "-s", "--format=%P", commit).decode().split() != [parent]:
-        parser.error("Candidate must have exactly the supplied parent")
+        raise ValueError("Candidate must have exactly the supplied parent")
     base_tree = git("rev-parse", parent + "^{tree}").decode().strip()
     expected_tree = git("rev-parse", commit + "^{tree}").decode().strip()
 
     def entries(revision):
         result = {}
         for row in git("ls-tree", "-r", "-z", "--long", revision).split(b"\0"):
-            if not row:
-                continue
-            header, path = row.split(b"\t", 1)
-            mode, kind, oid, size = header.decode().split()
-            result[path.decode("utf-8")] = (mode, kind, oid, int(size) if size != "-" else 0)
+            if row:
+                header, path = row.split(b"\t", 1)
+                mode, kind, oid, size = header.decode().split()
+                result[path.decode("utf-8")] = (mode, kind, oid, int(size) if size != "-" else 0)
         return result
 
-    base = entries(parent)
-    target = entries(commit)
+    base, target = entries(parent), entries(commit)
     known = {entry[2] for entry in base.values() if entry[1] == "blob"}
     changed = [name.decode("utf-8") for name in
                git("diff-tree", "--no-renames", "--no-commit-id", "--name-only", "-r", "-z", parent, commit).split(b"\0") if name]
     deletions, content_entries, reference_entries = [], [], []
     new_blobs = set()
-    repeated_content_bytes = 0
-    transmitted_content_bytes = 0
+    repeated_content_bytes = transmitted_content_bytes = 0
     for path in changed:
         if path not in target:
             deletions.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
@@ -70,7 +172,7 @@ def main():
             reference_entries.append(dict(entry, sha=oid))
             continue
         if kind != "blob":
-            parser.error("Unsupported changed Git object kind: " + kind)
+            raise ValueError("Unsupported changed Git object kind: " + kind)
         repeated_content_bytes += size
         if oid in known or oid in new_blobs:
             reference_entries.append(dict(entry, sha=oid))
@@ -84,31 +186,35 @@ def main():
         new_blobs.add(oid)
         transmitted_content_bytes += len(blob)
 
-    # Finish creating unique new blobs before sending references to them. This
-    # makes every numbered payload independently resumable from the prior tree.
     chunks = []
-    # Clear obsolete paths first so file/directory transitions cannot conflict
-    # with the base tree while new contents are being introduced.
+    target_bytes = min(args.batch_bytes, args.max_payload_bytes or args.batch_bytes)
+    # Delete first for file/directory transitions, then create unique blobs
+    # before references to those blobs. A Git blob cannot be split across calls.
     for phase in (deletions, content_entries, reference_entries):
         chunk = []
         size = 2
         for entry in phase:
-            length = len(json.dumps(entry, separators=(",", ":")).encode()) + 1
-            if chunk and size + length > args.batch_bytes:
+            length = len(encoded(entry))
+            if args.max_payload_bytes is not None and length + 2 > args.max_payload_bytes:
+                raise ValueError("Entry exceeds hard payload cap: " + entry["path"] +
+                                 " (" + str(length + 2) + " bytes)")
+            addition = length + (1 if chunk else 0)
+            if chunk and size + addition > target_bytes:
                 chunks.append(chunk)
                 chunk, size = [], 2
+                addition = length
             chunk.append(entry)
-            size += length
+            size += addition
         if chunk:
             chunks.append(chunk)
 
-    # Replay the plan into a private index. No working tree, branch or normal
-    # index is modified. Its result must equal the immutable candidate tree.
+    payloads = []
     with tempfile.TemporaryDirectory(prefix="darling-publication-index-") as scratch:
         environment = dict(os.environ, GIT_INDEX_FILE=str(Path(scratch) / "index"))
         git("read-tree", base_tree, environment=environment)
         available = set(known)
-        for chunk in chunks:
+        previous = base_tree
+        for number, chunk in enumerate(chunks):
             records = []
             for entry in chunk:
                 path = entry["path"]
@@ -119,33 +225,87 @@ def main():
                     oid = entry["sha"]
                     if oid is not None and entry["type"] == "blob" and oid not in available:
                         raise ValueError("Blob reference precedes its publication: " + path)
-                if oid is None:
-                    records.append(("0 " + "0" * 40 + "\t" + path + "\0").encode())
-                else:
-                    records.append((entry["mode"] + " " + entry["type"] + " " + oid + "\t" + path + "\0").encode())
+                record = ("0 " + "0" * 40 if oid is None else
+                          entry["mode"] + " " + entry["type"] + " " + oid)
+                records.append((record + "\t" + path + "\0").encode())
             git("update-index", "-z", "--index-info", data=b"".join(records), environment=environment)
-        if git("write-tree", environment=environment).decode().strip() != expected_tree:
+            tree = git("write-tree", environment=environment).decode().strip()
+            raw = encoded(chunk)
+            payloads.append({"file": "tree-" + str(number) + ".json", "bytes": len(raw),
+                             "sha256": hashlib.sha256(raw).hexdigest(),
+                             "base_tree": previous, "expected_tree": tree})
+            previous = tree
+        if previous != expected_tree:
             raise ValueError("Prepared payloads do not reconstruct the candidate tree")
 
-    args.output.mkdir(parents=True, exist_ok=False)
-    payload_bytes = 0
-    for number, chunk in enumerate(chunks):
-        payload = json.dumps(chunk, separators=(",", ":")).encode()
-        (args.output / ("tree-" + str(number) + ".json")).write_bytes(payload)
-        payload_bytes += len(payload)
     summary = {
-        "local_commit": commit, "parent": parent, "base_tree": base_tree,
+        "version": 2, "local_commit": commit, "parent": parent, "base_tree": base_tree,
         "expected_tree": expected_tree, "files": len(changed), "chunks": len(chunks),
         "message": git("show", "-s", "--format=%B", commit).decode().strip(),
-        "payload_bytes": payload_bytes, "unique_new_blobs": len(new_blobs),
-        "reference_entries": len(reference_entries),
+        "payload_bytes": sum(item["bytes"] for item in payloads),
+        "largest_payload_bytes": max((item["bytes"] for item in payloads), default=0),
+        "batch_bytes": args.batch_bytes, "max_payload_bytes": args.max_payload_bytes,
+        "unique_new_blobs": len(new_blobs), "reference_entries": len(reference_entries),
         "content_bytes_without_reuse": repeated_content_bytes,
         "content_bytes_transmitted": transmitted_content_bytes,
-        "local_tree_replay_verified": True,
+        "local_tree_replay_verified": True, "payloads": payloads,
     }
-    (args.output / "prepared.json").write_text(json.dumps(summary, indent=2) + "\n")
-    (args.output / "tree-progress.json").write_text(json.dumps({"next": 0, "tree": base_tree}) + "\n")
-    print(json.dumps({key: value for key, value in summary.items() if key != "message"}))
+    summary["plan_sha256"] = fingerprint(summary)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = Path(tempfile.mkdtemp(prefix=args.output.name + ".prepare-", dir=args.output.parent))
+    try:
+        for metadata, chunk in zip(payloads, chunks):
+            (temporary / metadata["file"]).write_bytes(encoded(chunk))
+        atomic_json(temporary / "prepared.json", summary)
+        atomic_json(temporary / "tree-progress.json", {
+            "version": 2, "plan_sha256": summary["plan_sha256"], "next": 0, "tree": base_tree})
+        if args.output.exists():
+            raise ValueError("Output appeared during preparation; preserve its journal")
+        os.rename(temporary, args.output)
+    finally:
+        if temporary.exists():
+            shutil.rmtree(temporary)
+    return {key: value for key, value in summary.items() if key not in ("message", "payloads")}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    preparation = commands.add_parser("prepare", help="Freeze payloads and their expected trees")
+    preparation.add_argument("repository", type=Path)
+    preparation.add_argument("commit")
+    preparation.add_argument("parent")
+    preparation.add_argument("output", type=Path)
+    preparation.add_argument("--batch-bytes", type=int, default=65536,
+                             help="Soft target; an individual Git blob stays whole")
+    preparation.add_argument("--max-payload-bytes", type=int,
+                             help="Optional hard JSON payload cap; reject an oversized blob")
+    preparation.set_defaults(action=prepare)
+    reader = commands.add_parser("read", help="Read a verified bounded base64 slice of the next payload")
+    reader.add_argument("directory", type=Path)
+    reader.add_argument("--batch", type=int, required=True)
+    reader.add_argument("--offset", type=int, required=True)
+    reader.add_argument("--length", type=int, default=8192)
+    reader.set_defaults(action=read_payload)
+    acknowledgment = commands.add_parser("advance", help="Record a matching returned tree atomically")
+    acknowledgment.add_argument("directory", type=Path)
+    acknowledgment.add_argument("--batch", type=int, required=True)
+    acknowledgment.add_argument("--plan-sha256", required=True)
+    acknowledgment.add_argument("--tree", required=True)
+    acknowledgment.set_defaults(action=advance)
+    inspection = commands.add_parser("status", help="Verify and summarize the resume position")
+    inspection.add_argument("directory", type=Path)
+    inspection.set_defaults(action=status)
+    arguments = sys.argv[1:]
+    # Preserve the old positional preparation command; existing v1 directories
+    # are never converted or overwritten by any operation.
+    if arguments and arguments[0] not in {"prepare", "read", "advance", "status", "-h", "--help"}:
+        arguments = ["prepare", *arguments]
+    args = parser.parse_args(arguments)
+    try:
+        print(json.dumps(args.action(args), separators=(",", ":")))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        parser.exit(1, "publication: " + str(error) + "\n")
 
 
 if __name__ == "__main__":
