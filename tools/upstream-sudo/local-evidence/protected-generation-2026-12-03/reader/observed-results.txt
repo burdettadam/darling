@@ -1,0 +1,26 @@
+Observed completed tool outputs; assembled afterward without rerunning tests.
+This is a compact evidence summary, not a claim of an original captured logfile.
+
+Reader source syntax: normal Clang19, -Wall -Wextra -Werror, exit0.
+Focused protected-type/private-reader controls: 20 PASS lines, exit0.
+Existing actual development publisher/reader/authority suite: exit0.
+Reported unittest summary: Ran 57 tests in 7.430s; OK.
+
+Protected controls covered empty capsule/output preservation; canonical selected
+ID/nonzero digest; real ordinary refusal before source access; no promotion from
+actual development publication; empty real-header startup handoff/no dumpability
+change; inactive production activation; actual ordinary identity/capability/
+namespace/dumpability observations; exact selected ID and manifest bytes; actual
+bounded payload/alias/partial/EOF reads; count/offset/path/kind rejection; named-
+open denial with held-only access; separate full pathname-revalidation refusal;
+and real payload mutation rejection without output publication.
+
+The existing suite continued covering complete metadata/graph/payload/alias
+binding, production-marker exclusion, construction/resume identity/lifecycle,
+allocation/publication boundaries, actual descriptor-budget controls, and
+unchanged development revalidation behavior.
+
+No populated native-root ProtectedGeneration was qualified here. No real
+root-to-ordinary continuity proof, guest execution, broad guest ledger or log
+validation run was performed. Current dumpability observations do not prove
+uninterrupted protection across future credential transitions.

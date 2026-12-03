@@ -1,0 +1,24 @@
+test_system_resources_preserve_native_outputs_and_restrictive_template_policy (__main__.ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy) ... 
+  test_system_resources_preserve_native_outputs_and_restrictive_template_policy (__main__.ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy) (no_executables=False) ... FAIL
+  test_system_resources_preserve_native_outputs_and_restrictive_template_policy (__main__.ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy) (no_executables=True) ... FAIL
+
+======================================================================
+FAIL: test_system_resources_preserve_native_outputs_and_restrictive_template_policy (__main__.ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy) (no_executables=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/system-resource-metadata/tests/guest-resource-metadata.py", line 403, in test_system_resources_preserve_native_outputs_and_restrictive_template_policy
+    self.assertEqual(len(missing), 0, 'missing %d authored system resource paths' % len(missing))
+AssertionError: 305 != 0 : missing 305 authored system resource paths
+
+======================================================================
+FAIL: test_system_resources_preserve_native_outputs_and_restrictive_template_policy (__main__.ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy) (no_executables=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/system-resource-metadata/tests/guest-resource-metadata.py", line 403, in test_system_resources_preserve_native_outputs_and_restrictive_template_policy
+    self.assertEqual(len(missing), 0, 'missing %d authored system resource paths' % len(missing))
+AssertionError: 305 != 0 : missing 305 authored system resource paths
+
+----------------------------------------------------------------------
+Ran 1 test in 0.310s
+
+FAILED (failures=2)

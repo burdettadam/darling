@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Private installs of pinned resource producers and their authored guest policy.
 
-The actual resource DIRECTORY/FILES and literal-link install clauses run. Only
-unrelated target construction and compiler detection are suppressed. No staged
-program is executed and no host installation or guest qualification is implied.
+The actual selected resource DIRECTORY/FILES and literal-link clauses run.
+Unrelated target construction, compiler detection and unselected producer
+clauses are suppressed. No staged program is executed and no host installation
+or guest qualification is implied.
 """
 import copy
 import hashlib
@@ -32,8 +33,9 @@ FAMILIES = {
     'groff-static': ('groff', 'groff', 'cli', 405),
     'file-magic': ('file', 'file/file', 'cli', 325),
     'pcre-manuals': ('pcre', 'pcre', 'cli', 51),
+    'system-resources': ('files', 'files', 'system', 305),
 }
-PARENTS = ('Library', 'usr', 'usr/bin', 'usr/lib', 'usr/share')
+PARENTS = ('Library', 'System', 'System/Library', 'usr', 'usr/bin', 'usr/lib', 'usr/share')
 SHARED_DIRECTORIES = ('usr/share/man', 'usr/share/man/man1', 'usr/share/man/man3',
                       'usr/share/man/man5', 'usr/share/man/man7', 'usr/share/man/man8',
                       'Library/LaunchDaemons', 'Library/LaunchAgents')
@@ -177,6 +179,9 @@ class ResourceMetadata(unittest.TestCase):
                  'if(ARGV0 STREQUAL "TARGETS")\nreturn()\nendif()\n'
                  'if(CMAKE_CURRENT_SOURCE_DIR STREQUAL "${CMAKE_SOURCE_DIR}/src/external/zsh" AND ARGV0 STREQUAL "FILES")\nreturn()\nendif()\n'
                  'if(CMAKE_CURRENT_SOURCE_DIR STREQUAL "${CMAKE_SOURCE_DIR}/src/external/curl" AND ARGV0 STREQUAL "CODE")\nreturn()\nendif()\n'
+                 # Private account/service files have a separate ownership
+                 # contract. The three selected DIRECTORY clauses run intact.
+                 'if(CMAKE_CURRENT_SOURCE_DIR STREQUAL "${CMAKE_SOURCE_DIR}/src/external/files" AND ARGV0 STREQUAL "DIRECTORY" AND ARGV1 STREQUAL "private")\nreturn()\nendif()\n'
                  '_install(${ARGV})\nendfunction()\n')
         # PCRE's library aliases belong to the suppressed native targets,
         # independently of its unchanged, explicitly listed manual installs.
@@ -240,7 +245,7 @@ class ResourceMetadata(unittest.TestCase):
         (directory / 'metadata').chmod(0o700)
         return directory
 
-    def test_actual_producers_keep_native_outputs_and_complete_6250_entries(self):
+    def test_actual_producers_keep_native_outputs_and_complete_6557_entries(self):
         self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
         baseline = self.configure(policy=False)
         previous = self.fixture.install(baseline)
@@ -251,7 +256,7 @@ class ResourceMetadata(unittest.TestCase):
             self.assertEqual(len(inventory['outputs']), FAMILIES[family][3])
             expected.update((entry['path'], entry) for entry in inventory['outputs'])
             components.update((entry['path'], FAMILIES[family][2]) for entry in inventory['outputs'])
-        self.assertEqual(len(expected), 6250)
+        self.assertEqual(len(expected), 6557)
         self.assertEqual(set(native), set(expected), 'the unchanged producer namespace differs from the authored family')
         project = self.configure(complete=True)
         for component in (None, 'core', 'system', 'cli_python_common', 'cli', 'unrelated'):
@@ -268,6 +273,7 @@ class ResourceMetadata(unittest.TestCase):
                     self.assertEqual((entry['uid'], entry['gid']), (0, 0))
                     self.assertEqual(entry['type'], planned['type'])
                     mode = '0777' if entry['type'] == 'symlink' else '0755' if entry['type'] == 'directory' or name in EXECUTABLES else '0644'
+                    mode = planned.get('mode', mode)
                     self.assertEqual(entry['mode'], mode, name)
                     self.assertEqual((item.lstat().st_uid, item.lstat().st_gid), (os.getuid(), os.getgid()))
                     if entry['type'] == 'symlink':
@@ -277,7 +283,7 @@ class ResourceMetadata(unittest.TestCase):
                     plan = project.build / 'guest-image/declarations.json'
                     completed = self.stage(destination, 'completed')
                     receipt = envelope.complete(completed, plan, 'a' * 32)
-                    self.assertEqual(receipt['entry_count'], 6250)
+                    self.assertEqual(receipt['entry_count'], 6557)
                     for flag in envelope.contract.FALSE_QUALIFICATIONS:
                         self.assertIs(receipt[flag], False)
                     for kind in ('extra', 'bytes', 'link'):
@@ -374,6 +380,107 @@ class ResourceMetadata(unittest.TestCase):
                 if manual.is_symlink() or manual.exists():
                     manual.unlink()
                 manual.write_bytes(original)
+
+    def test_system_resources_preserve_native_outputs_and_restrictive_template_policy(self):
+        self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
+        inventory = INVENTORIES['system-resources']
+        expected = {entry['path'] for entry in inventory['outputs']}
+        self.assertEqual(len(expected), 305)
+        baseline = self.configure(families=('system-resources',), policy=False)
+        native = native_snapshot(self.fixture.install(baseline) / 'libexec/darling')
+        self.assertEqual(set(native), expected | set(ALL_PARENTS))
+        defaults = 'System/Library/DirectoryServices/DefaultLocalDB/Default'
+        for no_executables in (False, True):
+            with self.subTest(no_executables=no_executables):
+                project = self.configure(families=('system-resources',), no_executables=no_executables)
+                # Native mode observations cannot grant guest permissions.
+                source = project.source / 'src/external/files'
+                (source / defaults).chmod(0o777)
+                (source / defaults / 'users/root.plist').chmod(0o755)
+                full = self.fixture.install(project)
+                records = self.records(full)
+                missing = expected - set(records)
+                self.assertEqual(len(missing), 0, 'missing %d authored system resource paths' % len(missing))
+                self.assertEqual(set(records), expected | set(ALL_PARENTS))
+                self.assertEqual(native_snapshot(full / 'libexec/darling'), native)
+                selected = self.fixture.install(project, 'system')
+                records = self.records(selected)
+                self.assertEqual(set(records), expected)
+                self.assertEqual(sum(entry['type'] == 'file' for entry in records.values()), 292)
+                self.assertEqual(sum(entry['type'] == 'directory' for entry in records.values()), 13)
+                modes = {mode: sum(entry['mode'] == mode for entry in records.values())
+                         for mode in ('0600', '0700', '0644', '0755')}
+                self.assertEqual(modes, {'0600': 258, '0700': 6, '0644': 34, '0755': 7})
+                self.assertEqual(records[defaults]['mode'], '0700')
+                self.assertEqual(records[defaults + '/users/root.plist']['mode'], '0600')
+                for name, entry in records.items():
+                    self.assertEqual((entry['uid'], entry['gid']), (0, 0))
+                    item = selected / 'libexec/darling' / name
+                    self.assertEqual((item.stat().st_uid, item.stat().st_gid), (os.getuid(), os.getgid()))
+                self.assertFalse((selected / 'libexec/darling/private').exists())
+                for name in inventory['excluded_sources']:
+                    self.assertFalse((selected / 'libexec/darling' / name).exists())
+                core = self.fixture.install(project, 'core')
+                self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+                self.assertFalse((core / 'libexec/darling' / defaults).exists())
+
+    def test_system_resource_changes_refuse_before_selected_copy(self):
+        project = self.configure(families=('system-resources',))
+        source = project.source / 'src/external/files'
+        selected = source / 'System/Library/DirectoryServices/DefaultLocalDB/Default/users/root.plist'
+        for kind in ('bytes', 'missing', 'symlink', 'new-name', 'policy-input'):
+            with self.subTest(kind=kind):
+                item = source / 'hierarchy.osx' if kind == 'policy-input' else selected
+                original = item.read_bytes()
+                extra = selected.with_name('new-unlisted.plist')
+                try:
+                    if kind in ('bytes', 'policy-input'):
+                        item.write_bytes(original + b'changed after configuration')
+                    elif kind in ('missing', 'symlink'):
+                        item.unlink()
+                        if kind == 'symlink':
+                            item.symlink_to('nobody.plist')
+                    else:
+                        extra.write_bytes(b'not authored')
+                    destination = self.fixture.root / ('system-refused-' + kind)
+                    result = self.fixture.command(declarations.CMAKE, '-DCOMPONENT=system', '-P',
+                                                  project.build / 'cmake_install.cmake',
+                                                  env={'DESTDIR': str(destination)})
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('Resource source inventory:', result.stdout)
+                    self.assertFalse((destination / project.prefix.relative_to('/') / 'libexec/darling/Library').exists())
+                    core = self.fixture.install(project, 'core')
+                    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+                finally:
+                    if item.exists() or item.is_symlink():
+                        item.unlink()
+                    item.write_bytes(original)
+                    if extra.exists():
+                        extra.unlink()
+
+    def test_system_resource_mode_and_copy_policy_cannot_broaden(self):
+        path = self.fixture.root / 'system-policy.json'
+        defaults = 'System/Library/DirectoryServices/DefaultLocalDB/Default'
+        for name, mode in ((defaults, None), (defaults, '0755'),
+                           (defaults + '/users/root.plist', None),
+                           (defaults + '/users/root.plist', '0644'),
+                           ('usr/share/dict/web2', '0600')):
+            with self.subTest(path=name, mode=mode):
+                inventory = copy.deepcopy(INVENTORIES['system-resources'])
+                entry = next(item for item in inventory['outputs'] if item['path'] == name)
+                if mode is None:
+                    entry.pop('mode')
+                else:
+                    entry['mode'] = mode
+                path.write_text(json.dumps(inventory))
+                with self.assertRaisesRegex(verifier.InvalidSource, 'mode policy'):
+                    verifier.load_inventory(path, 'system-resources')
+        inventory = copy.deepcopy(INVENTORIES['system-resources'])
+        entry = next(item for item in inventory['outputs'] if item['path'] == 'usr/share/dict/web2')
+        entry['path'] = 'usr/share/dict/unlisted'
+        path.write_text(json.dumps(inventory))
+        with self.assertRaisesRegex(verifier.InvalidSource, 'copy mapping'):
+            verifier.load_inventory(path, 'system-resources')
 
     def test_install_rechecks_selected_source_before_copy_and_ignores_unselected_family(self):
         project = self.configure(families=('vim', 'libc-locales'))
@@ -510,7 +617,7 @@ class ResourceMetadata(unittest.TestCase):
             else:
                 script['mode'] = mode
             path.write_text(json.dumps(value))
-            with self.assertRaisesRegex(verifier.InvalidSource, 'executable policy'):
+            with self.assertRaisesRegex(verifier.InvalidSource, 'mode policy'):
                 verifier.load_inventory(path, 'groff-static')
 
     def test_duplicate_hooks_and_invalid_components_refuse(self):

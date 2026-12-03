@@ -1,0 +1,13 @@
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/host/protected_generation_test.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/guest-metadata.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/startup-directories.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/protected-installation.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-object.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/readable-object.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-authority.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-records.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-path-context.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/filesystem-path-resolver.cpp.o
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_protected_generation_test.dir/__/src/utility.cpp.o
+Linking CXX executable dserver_protected_generation_test
+Built target dserver_protected_generation_test

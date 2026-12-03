@@ -1,7 +1,9 @@
 # Bounded checkpoint publication
 
-Keep each reviewed component in a small Git commit. Preserve source and evidence
-in files; print only progress counts and hashes during transfer. This helper
+Keep related implementation, focused tests and compact evidence in one coherent
+Git commit. Prefer somewhat larger reviewed components to a chain of tiny source,
+test and report commits; keep independent repositories separately reviewable.
+Preserve source and evidence in files; print only progress counts and hashes during transfer. This helper
 prepares and verifies payloads. It does not contact GitHub, create a remote
 commit, or move a branch.
 
@@ -24,6 +26,13 @@ payload cap: an oversized entry refuses before a plan is written. GitHub's tree
 and blob APIs cannot append fragments to a blob; a hard cap may therefore need
 an authenticated native Git transfer. The limit covers the tree-entry JSON,
 not the connector's surrounding request fields.
+
+A larger component need not become one large transfer. For the current work,
+use a 131,072-byte soft batch target and a 262,144-byte hard payload cap when
+each indivisible blob fits. This accommodates the source-bound system-resource
+inventory without printing it into conversation. Keep the same 8,192-byte local
+reads and per-transfer resume journal. If preparation refuses an oversized blob,
+inspect its size and choose a bounded transfer deliberately; do not truncate it.
 
 ## Transfer and resume
 
@@ -87,7 +96,7 @@ The saved commit receipt must name the same repository and branch. Older manual
 receipts without a repository field are not silently adopted by this factory;
 inspect their recorded commit and branch readback through the original workflow.
 
-The factory is intended for small component plans. Each Git tree/blob remains
+The factory is intended for bounded component plans. Each Git tree/blob remains
 whole; the Python helper's explicit hard-cap option still applies. Tool names
 must be available in the current session. Direct authenticated Git remains an
 alternative when the API transfer is unsuitable.
@@ -110,3 +119,10 @@ The tests reconstruct actual Git trees in a second repository, exercise bounded
 UTF-8 transport and resume, preserve failed acknowledgments, reject altered
 plans/payloads/journals, and distinguish oversized single blobs from hard caps.
 No remote service or guest runtime is required.
+
+During implementation, run focused local behavioral tests for the changed code.
+Do not replay historical logs or the broad acceptance ledger as a routine gate.
+A changed native server component should also compile through its actual local
+build target. Record the command, source scope and outcome compactly, and keep
+any failure relevant to the correction. A local test result does not replace
+the eventual same-candidate guest qualification.

@@ -17,9 +17,10 @@ or derive guest ownership and permissions from native filesystem observations.
 | groff static content and manual aliases | 369 | 33 | 3 | 405 | `cli` |
 | file magic data and manuals | 323 | 2 | 0 | 325 | `cli` |
 | PCRE explicitly selected manuals | 51 | 0 | 0 | 51 | `cli` |
-| **Family declarations** | **4,834** | **559** | **844** | **6,237** | |
+| darling-files static Library, System and usr resources | 292 | 13 | 0 | 305 | `system` |
+| **Family declarations** | **5,126** | **572** | **844** | **6,542** | |
 
-All declarations explicitly select guest UID/GID `0:0`. Directories use `0755`,
+All declarations explicitly select guest UID/GID `0:0`. Ordinary directories use `0755`,
 ordinary resource files use `0644`, and symbolic links use `0777` with their
 exact literal target text. Eleven named groff scripts use explicit `0755`:
 
@@ -34,12 +35,24 @@ For example, zsh functions remain guest data even when their committed blobs
 carry an executable mode. groff's unchanged `USE_SOURCE_PERMISSIONS` rule still
 controls the ordinary native install, independently of its guest declarations.
 
+The `system-resources` family has a second narrow, explicit mode policy.
+`System/Library/DirectoryServices/DefaultLocalDB/Default` and its five
+`aliases`, `computers`, `groups`, `networks` and `users` directories use `0700`.
+Their 258 plist templates use `0600`. The pinned public `hierarchy.osx` and
+`Default/Makefile` specify those root:wheel policies. Each inventory output
+records its override, and the verifier requires the exact permitted mode and
+kind. It rejects omitted overrides, broader modes and overrides on other data.
+The unchanged native DIRECTORY installation still uses its ordinary CMake
+permissions; source chmod operations do not change the authored guest policy.
+
 The families reuse shared ancestors owned by core. This change also extends
 the existing owner in `src/launchd/CMakeLists.txt` to author and install
 `usr/share/man/man3`, `man5` and `man7` with guest `0:0` and `0755`; those three
 parents were previously missing. They bring this unit to **6,189 new
 declarations** for the original six-family unit. PCRE adds 51 regular-file
-declarations while reusing the same manual parents. The root's fourteen-directory policy is unchanged. The families
+declarations while reusing the same manual parents. The static system resources
+add 305 declarations and reuse nine existing core ancestors, including `Library`,
+`System` and `System/Library`. The root's fourteen-directory policy is unchanged. The families
 do not redeclare their parents. Vim's manual is copied to two separate regular
 paths by the existing producer; equal bytes do not imply a hard-link group.
 
@@ -48,10 +61,10 @@ paths by the existing producer; equal bytes do not imply a hard-link group.
 Root calls follow the existing Mach-O and component selection. Vim's runtime
 and vimrc inherit the enclosing component independently of its executable
 child. The wrapper captures that component; it does not hardcode `cli`.
-The zsh call stays inside the existing `COMPONENT_system` branch, and curl,
+The zsh and system-resource calls stay inside the existing `COMPONENT_system` branch, and curl,
 groff and file calls stay inside `COMPONENT_cli`. Locale and file-magic
 declarations also follow their producers' `DARLING_NO_EXECUTABLES` conditions.
-Curl and PCRE manuals and groff static content retain their existing independent
+Curl and PCRE manuals, groff static content and the static system resources retain their existing independent
 installation behavior when executable construction is disabled.
 
 Arguments are strict `FAMILY` and `COMPONENT` pairs. Unsupported families,
@@ -79,6 +92,18 @@ Its inventory binds those 51 file objects, its unchanged `CMakeLists.txt`, and
 `pcre/LICENCE` as individual inputs; no complete documentation tree is selected.
 An adjacent file outside that fixed list remains uninstalled and unauthored.
 The original library targets and aliases are outside this manual-only policy.
+
+The darling-files inventory binds the complete selected `Library`, `System`
+and `usr` trees, their unchanged CMake producer, public license/provenance
+inputs, and `hierarchy.osx`. It reproduces the producer's exact exclusions:
+`Makefile` leaves, Python files under `System`, and `firmlinks` under `usr`.
+The verifier requires the same source and destination names for all selected
+copies and directories. Its bound `Default/Makefile` supplies the restrictive
+template policy described above; that source file is excluded from installation.
+The separate `private` DIRECTORY clause remains unchanged and outside this
+inventory. Its account, service and home-directory ownership needs a separate
+authored policy. No installed account bytes, native permissions or certificate
+trust contents change in this unit.
 
 The zsh help aliases match the exact rows in its bound `help.txt`. groff's
 three aliases are explicitly listed and bound to the unchanged CMake producer.
@@ -118,12 +143,13 @@ python3 -I -B tests/guest-resource-metadata.py -v
 ```
 
 The driver reuses the ordinary declaration and complete-envelope APIs. It
-includes each unchanged selected producer, suppresses only unrelated target
-construction and compiler detection, and installs privately through `DESTDIR`
+includes each unchanged selected producer, suppresses unrelated target
+construction, compiler detection and the unselected darling-files `private`
+clause, and installs privately through `DESTDIR`
 with a prefix containing spaces. Nothing installed is executed.
 
-The all-family fixture has 6,250 non-root entries: 6,237 family declarations
-plus thirteen shared directories. It consumes the actual core directory-owner
+The all-family fixture has 6,557 non-root entries: 6,542 family declarations
+plus fifteen shared directories. It consumes the actual core directory-owner
 block, including the three newly authored manual parents, instead of creating
 synthetic manual-parent declarations. It compares native bytes, kinds, modes and literal
 links with an unchanged-producer baseline and checks full and component-only
@@ -152,6 +178,16 @@ Core-only installation ignores a damaged unselected PCRE manual. The fixture
 suppresses the library-target aliases together with unrelated compilation;
 all actual PCRE manual install clauses remain unchanged.
 
+The focused system-resource controls compare the three selected native
+DIRECTORY outputs with their unchanged-producer baseline, exercise ordinary
+and no-executable selection under the inherited `system` component, and verify
+all 305 guest declarations and restrictive template modes. They also reject
+changed, missing, symlink-replaced and newly added selected source entries,
+changed policy inputs, broadened mode overrides and remapped copy names.
+Core-only installation ignores damaged unselected system resources. The native
+copy comparison covers bytes, names, kinds and permissions; it does not execute
+the installed templates or establish whole-image or runtime qualification.
+
 ## Provenance
 
 The mappings follow these public, unchanged Darling producer commits and their
@@ -165,3 +201,4 @@ native owner/mode inference is used:
 - [groff](https://github.com/darlinghq/darling-groff/tree/10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714): root producer, `gen/usr`, `groff/COPYING` and `groff/LICENSE`.
 - [file](https://github.com/darlinghq/darling-file/tree/c6ee65265d253d24b1a496f8ca54b5e449fe108c): selected producer, magic source tree, committed database/manuals and `file/COPYING`.
 - [PCRE](https://github.com/darlinghq/darling-pcre/tree/6f67e33869a2b08da9465034c41e64e16fc7faf9): root producer, its 51 explicitly listed manuals and `pcre/LICENCE`. The BSD license applies to the documentation; no manual text is copied into this root repository.
+- [darling-files](https://github.com/darlinghq/darling-files/tree/1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263): root producer, selected `Library`, `System` and `usr` trees, `hierarchy.osx`, `README.md` and `APPLE_LICENSE` (APSL 2.0). The root inventory records names and object hashes; no template or manual contents are copied into this repository.

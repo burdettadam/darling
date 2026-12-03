@@ -1,0 +1,25 @@
+Updating 784117e..9b4815e
+Fast-forward
+ .../darlingserver/image-generation.hpp             |  58 ++++
+ internal-include/darlingserver/server.hpp          |   6 +-
+ .../darlingserver/startup-protected-generation.hpp |  81 +++++
+ src/darlingserver.cpp                              |  20 +-
+ src/image-generation.cpp                           | 328 ++++++++++++++++++++-
+ src/server.cpp                                     |  10 +-
+ tests/CMakeLists.txt                               |  22 ++
+ tests/host/protected_generation_test.cpp           | 161 ++++++++++
+ tests/host/startup_protected_generation_test.cpp   | 205 +++++++++++++
+ tests/protected-generation.md                      | 100 +++++++
+ tests/protected-generation.py                      |  49 +++
+ tests/run-protected-generation.sh                  |   6 +
+ tests/run-startup-protected-generation.sh          |  11 +
+ tests/startup-protected-generation.md              |  51 ++++
+ 14 files changed, 1091 insertions(+), 17 deletions(-)
+ create mode 100644 internal-include/darlingserver/startup-protected-generation.hpp
+ create mode 100644 tests/host/protected_generation_test.cpp
+ create mode 100644 tests/host/startup_protected_generation_test.cpp
+ create mode 100644 tests/protected-generation.md
+ create mode 100755 tests/protected-generation.py
+ create mode 100755 tests/run-protected-generation.sh
+ create mode 100644 tests/run-startup-protected-generation.sh
+ create mode 100644 tests/startup-protected-generation.md

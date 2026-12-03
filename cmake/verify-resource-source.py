@@ -46,6 +46,8 @@ FAMILIES = {
     # The producer lists each manual explicitly; unrelated documentation is
     # not a selected tree and does not become installed guest metadata.
     'pcre-manuals': ('https://github.com/darlinghq/darling-pcre.git', ()),
+    'system-resources': ('https://github.com/darlinghq/darling-files.git',
+                         ('Library', 'System', 'usr')),
 }
 # This is explicit guest executable policy for the pinned static-content
 # producer. Git and native mode bits never select guest permissions.
@@ -64,6 +66,28 @@ GROFF_ALIASES = [
 ]
 BASE_ANCESTORS = ['usr', 'usr/share', 'usr/share/man', 'usr/share/man/man1']
 MANUAL_ANCESTORS = BASE_ANCESTORS + ['usr/share/man/man3', 'usr/share/man/man5', 'usr/share/man/man7']
+SYSTEM_ANCESTORS = ['Library', 'System', 'System/Library', 'usr', 'usr/share',
+                    'usr/share/man', 'usr/share/man/man5', 'usr/share/man/man7', 'usr/share/man/man8']
+# The bound public hierarchy.osx and Default/Makefile author these restrictive
+# template modes. Neither Git modes nor the producer's native copy modes select
+# this policy. The private/etc and private/var producer remains outside it.
+SYSTEM_DEFAULT_ROOT = 'System/Library/DirectoryServices/DefaultLocalDB/Default'
+SYSTEM_DEFAULT_CHILDREN = {SYSTEM_DEFAULT_ROOT + '/' + name
+                           for name in ('aliases', 'computers', 'groups', 'networks', 'users')}
+
+
+def authored_mode(family, name, kind):
+    if family == 'groff-static' and name in GROFF_EXECUTABLES:
+        require(kind == 'file', 'invalid explicit executable policy')
+        return '0755'
+    if family == 'system-resources':
+        if name == SYSTEM_DEFAULT_ROOT or name in SYSTEM_DEFAULT_CHILDREN:
+            require(kind == 'directory', 'invalid explicit directory mode policy')
+            return '0700'
+        if name.rpartition('/')[0] in SYSTEM_DEFAULT_CHILDREN and name.endswith('.plist'):
+            require(kind == 'file', 'invalid explicit template mode policy')
+            return '0600'
+    return None
 
 
 class InvalidSource(ValueError):
@@ -218,11 +242,18 @@ def load_inventory(filename, family):
         expected_exclusions = sorted(name for name in selected if not (
             sources[name]['type'] == 'file' and name.endswith('.3')
             and name.rpartition('/')[0] in ('curl/docs/libcurl', 'curl/docs/libcurl/opts')))
+    if family == 'system-resources':
+        expected_exclusions = sorted(name for name in selected if
+            name.rpartition('/')[2] == 'Makefile' or
+            (name.startswith('System/') and name.endswith('.py')) or
+            (name.startswith('usr/') and name.rpartition('/')[2] == 'firmlinks'))
     require(exclusions == expected_exclusions and all(name in selected for name in exclusions), 'invalid explicit exclusions')
     ancestors = value['existing_ancestors']
     expected_ancestors = MANUAL_ANCESTORS if family in ('curl-manuals', 'groff-static', 'file-magic', 'pcre-manuals') else BASE_ANCESTORS
     if family == 'groff-static':
         expected_ancestors = expected_ancestors + ['usr/bin', 'usr/lib']
+    if family == 'system-resources':
+        expected_ancestors = SYSTEM_ANCESTORS
     require(ancestors == expected_ancestors, 'unknown shared ancestor policy')
     alias_rule = value['alias_rule']
     expected_alias = {'source': 'zsh/Doc/help.txt', 'destination': 'usr/share/zsh/5.7.1/help'} if family == 'zsh-shared' else None
@@ -246,9 +277,9 @@ def load_inventory(filename, family):
             fields.add('mode')
         require(set(entry) == fields and path(entry['path']) and entry['path'] not in names
                 and entry['path'] not in ancestors, 'invalid or duplicate output path')
-        executable = family == 'groff-static' and entry['path'] in GROFF_EXECUTABLES
-        require(('mode' in entry) == executable and (not executable or
-                (kind == 'file' and entry['mode'] == '0755')), 'invalid explicit executable policy')
+        override = authored_mode(family, entry['path'], kind)
+        require(('mode' in entry) == (override is not None) and
+                (override is None or entry['mode'] == override), 'invalid explicit mode policy')
         names[entry['path']] = entry
         if kind != 'directory':
             require(entry['source'] in sources, 'output lacks a bound source')
@@ -262,6 +293,16 @@ def load_inventory(filename, family):
                 if kind == 'symlink':
                     require(entry['target'] == source['target'], 'literal link mapping differs')
                 used.add(entry['source'])
+    if family == 'system-resources':
+        # DIRECTORY copies retain the selected source names exactly. Bind all
+        # copied directories too, while reusing already-authored core parents.
+        copied = {name: source for name, source in sources.items()
+                  if any(name == root or name.startswith(root + '/') for root in roots)
+                  and name not in ancestors and name not in exclusions}
+        require(set(names) == set(copied) and all(
+                entry['type'] == copied[name]['type'] and
+                (entry['type'] == 'directory' or entry['source'] == name)
+                for name, entry in names.items()), 'system resource copy mapping differs')
     if family == 'groff-static':
         require(GROFF_EXECUTABLES <= set(names), 'missing explicit executable output')
         actual_aliases = {entry['path']: entry['target'] for entry in outputs if entry.get('alias')}
