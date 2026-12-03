@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
 
@@ -116,10 +117,24 @@ def hosted_context(work):
             'kernel': platform.release(), 'runner': 'ubuntu-26.04'}
 
 
+def discover_cmake(original_path):
+    found = shutil.which('cmake', path=original_path)
+    if not found or not Path(found).is_absolute():
+        raise ValueError('The hosted PATH must provide an absolute CMake executable')
+    candidate = Path(found).resolve(strict=True)
+    if not candidate.is_file() or not os.access(candidate, os.X_OK):
+        raise ValueError('The hosted CMake must resolve to a regular executable')
+    # The caller inventories this exact resolved path before any build. Do not
+    # search again using the deliberately minimal subprocess environment.
+    return str(candidate)
+
+
 def tool_inventory(cmake):
     tools = {}
     for path in ('/usr/bin/c++', cmake, '/usr/bin/sudo', '/usr/bin/timeout', '/usr/bin/git', '/usr/bin/ldd', sys.executable):
         tools[path] = native_file(path)
+        if not os.access(path, os.X_OK):
+            raise ValueError('Native tool is not executable: ' + path)
         argument = '-V' if path == '/usr/bin/sudo' else '--version'
         output = subprocess.check_output([path, argument], env=ENV, stderr=subprocess.STDOUT, timeout=5)
         if len(output) > 65536:
@@ -220,7 +235,9 @@ def main():
     work = arguments.work
     context = hosted_context(work)
     before = source_inventory()
-    tools = tool_inventory('/usr/bin/cmake')
+    cmake = discover_cmake(os.environ.get('PATH', ''))
+    tools = tool_inventory(cmake)
+    context['cmake_executable'] = cmake
     context['kernel_observation'] = {key: getattr(platform.uname(), key)
                                      for key in ('system', 'release', 'version', 'machine')}
     command = ['/usr/bin/sudo', '-n', '--', '/usr/bin/timeout', '-s', 'KILL', '70',
@@ -230,7 +247,7 @@ def main():
     errors, observations = [], []
     status, native_started = None, False
     try:
-        build_result = build(work)
+        build_result = build(work, cmake=cmake)
         stage = 'native-dependencies'
         libraries = native_libraries(work / 'probe')
         stage = 'native-execution'
@@ -244,7 +261,7 @@ def main():
                 raise
         stage = 'post-execution-inventory'
         after = source_inventory()
-        if (tools != tool_inventory('/usr/bin/cmake') or before != after or
+        if (tools != tool_inventory(cmake) or before != after or
                 libraries != {path: native_file(path) for path in libraries} or
                 digest(work / 'probe') != build_result['binary_sha256']):
             raise ValueError('Execution inputs changed')

@@ -31,6 +31,12 @@ runtime libraries are recorded too. Kernel identity and actual lower filesystem
 type, block size, device and native owner are captured. These are execution-input
 observations, not a reproducible-toolchain attestation.
 
+CMake is discovered once from the original hosted `PATH`, resolved to an
+absolute regular executable, and subjected to the same native ownership/mode
+inventory before use. Its resolved path, version and hash are recorded, and that
+same path is used for every producer build and subsequent inventory. No package
+installation or fallback to an unverified tool is performed.
+
 The ordinary build runs the actual CMake declaration producer for three fixed
 catalog variants. Exact catalog and manifest bytes are embedded in the probe.
 The complete production `procFdPath`, `makeSetupDir`, `optionPathsArePlain`,

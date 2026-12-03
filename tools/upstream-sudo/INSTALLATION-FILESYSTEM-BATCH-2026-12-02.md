@@ -205,6 +205,22 @@ fixed-name cleanup. Its hosted outcome must be recorded separately against
 the exact published candidate. Merely compiling or adding it is not a positive
 native or guest result.
 
+The first bounded hosted attempt, [run 47044381461, attempt 1](https://github.com/burdettadam/darling/actions/runs/47044381461),
+used source `22e354ef2d5fc3c941ce6c200439eaf19838367f`. Checkout and the pinned
+server fetch passed, but the controller stopped before building or creating a
+native fixture because `/usr/bin/cmake` was absent. No protected-installation
+measurement ran. Its [metadata](native-installation-evidence/attempt-1.json)
+and [log](native-installation-evidence/attempt-1.log) are retained.
+
+The follow-up discovers the existing CMake once from the original hosted PATH,
+records its resolved absolute path/version/hash under the same native-file
+protection checks, and uses that exact executable for build and both inventories.
+Seven focused discovery controls, strict actual-source compilation, seven
+ordinary probe refusals and the nonhost controller refusal passed locally.
+The [local record](native-installation-evidence/cmake-discovery-local.json)
+preserves their source hashes and commands. No privileged operation ran locally;
+the new hosted result must be recorded against its own source commit.
+
 ## Remaining work and qualification
 
 No full Darling build or guest CI was launched for this local increment.
