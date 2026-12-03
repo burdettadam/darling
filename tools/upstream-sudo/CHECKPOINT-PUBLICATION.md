@@ -67,6 +67,31 @@ the branch still has the planned parent. At completion, require the expected
 final tree, create the commit, update the branch with an expected-parent lease,
 and read the branch back. None of these remote steps is performed by this helper.
 
+## Reuse the committed orchestrator
+
+`publish-checkpoint.js` contains the orchestration factory used for these fork
+checkpoints. Load its source into a code-mode variable without printing it,
+then instantiate it with `new Function("tools", "store", "notify", source)`.
+The returned async function accepts `repository`, `branch`, `directory` and
+`helper`; the last two are absolute paths to a prepared v2 plan and this Python
+helper. Supply the exact authorized fork and branch.
+
+The function uses the connected GitHub tools, retains verified payloads outside
+conversation output, saves each completed tree position, and records the remote
+commit SHA before attempting its ref update. A subsequent invocation verifies
+that receipt and can finish an interrupted publication. It does not reupload
+completed journal batches. Treat an error as a request to inspect the preserved
+state; do not force a branch past a changed expected parent.
+
+The saved commit receipt must name the same repository and branch. Older manual
+receipts without a repository field are not silently adopted by this factory;
+inspect their recorded commit and branch readback through the original workflow.
+
+The factory is intended for small component plans. Each Git tree/blob remains
+whole; the Python helper's explicit hard-cap option still applies. Tool names
+must be available in the current session. Direct authenticated Git remains an
+alternative when the API transfer is unsuitable.
+
 ## Existing version 1 plans
 
 Do not rewrite a partially uploaded v1 plan. Its original manual workflow still
