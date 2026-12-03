@@ -23,6 +23,7 @@ It is not a passing runtime observation.
 | Ordinary Process/Thread primary release | Server `24af312792548551006c1666fb56f2e4a1174b6a` | Nine primary-ownership and six scheduler controls passed; both exact baseline comparisons fail every new control; eight focused CTests passed |
 | Source-bound development decision and independent guest fixture | Root `af466d6467f551fd0074f92577d1b589128c550d` | 15 decision/input tests, 26 host fixture tests and 75 acceptance tests passed; actual published development decision validated; no guest result supplied |
 | Native managed-volume discriminator and API correction | Root `9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`, then `9729c2a19a191e4065b97828339d4b5dbf9f03db` | Corrected native execution measured all 27 requirements: 25 passed, two metadata requirements failed; all qualification fields remain false |
+| Independent installation-generation publisher | Current root composition; [frozen source and results](IMAGE-GENERATION-RESULTS-2026-12-03.md) | 38 ordinary controls, exact root CTest registration and 75 acceptance controls passed; actual native-root publication and runtime admission remain unqualified |
 
 The matching component branches are `work/sudo-runtime-foundations` in
 `burdettadam/darlingserver` and `work/sudo-owner-denial` in
@@ -71,6 +72,17 @@ locally. The real dpkg controls use temporary roots/databases and the actual
 hooks with a shutdown stand-in. They do not establish target dependency
 installation, guest startup, native protection, or full package migration and
 rollback. The lifecycle plan remains `NOT_EXECUTED` with qualification false.
+
+The [standalone generation publisher](IMAGE-GENERATION-RESULTS-2026-12-03.md)
+now supplies a separate append-only copy/publication component. It requires an
+explicit root declaration, complete namespace and ancestor coverage, exact
+manifest inputs and declared aliases. It creates independent inodes, keeps
+guest metadata separate from its private native backing projection, retains
+earlier generations and performs no selection or migration. Review corrections
+retain live nonwritable object pins through cleanup and bind the named staging
+tree to its held descriptor. Existing partial catalogs cannot supply the whole
+image input. Its ordinary test publications remain explicitly untrusted, and
+the real production CLI refuses that ordinary context.
 
 ## Reviewed concurrency corrections
 
@@ -135,7 +147,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **164 unique host test names** and
+Future complete compositions require **165 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.

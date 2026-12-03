@@ -1,0 +1,57 @@
+{
+  "after_source_sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff",
+  "before_source_sha256": "92636f1e7ec8783de8dd15b8a31a77addb6e6e75f73afc4ef43a4d9ddf229c8c",
+  "driver_sha256": "56e52fe6edfd9e561a471380288eee66ae4edc206792ca4f4f8e68c9009c293b",
+  "native_root_publication_executed": false,
+  "publication_performed": false,
+  "results": [
+    {
+      "command": [
+        "/usr/bin/timeout",
+        "-s",
+        "KILL",
+        "30",
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4f20db6481f9/image-generation-evidence/replay-review-controls.py",
+        "before"
+      ],
+      "elapsed_seconds": 0.316,
+      "errors": 0,
+      "failures": 4,
+      "label": "before",
+      "log_sha256": "5ec84b4486ca999b7aedfb3d39836a89e438a6670c41a093d49f70112e669afb",
+      "scope": "ordinary exact unpublished/current production-body replay; no root trust success",
+      "skips": 0,
+      "source": "/workspace/scratch/4f20db6481f9/image-generation-evidence/pre-pinned-cleanup-source/tools/install/publish-image-generation.py",
+      "status": 0,
+      "tests": 4
+    },
+    {
+      "command": [
+        "/usr/bin/timeout",
+        "-s",
+        "KILL",
+        "30",
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4f20db6481f9/image-generation-evidence/replay-review-controls.py",
+        "after"
+      ],
+      "elapsed_seconds": 0.165,
+      "errors": 0,
+      "failures": 0,
+      "label": "after",
+      "log_sha256": "5c755a8e04c5991a4b341734cfb40a224e5845178e66fe3e33e2e2441bcceb1a",
+      "scope": "ordinary exact unpublished/current production-body replay; no root trust success",
+      "skips": 0,
+      "source": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+      "status": 0,
+      "tests": 4
+    }
+  ],
+  "scope": "four ordinary root-review regression controls; unpublished candidate only",
+  "test_source_sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+}

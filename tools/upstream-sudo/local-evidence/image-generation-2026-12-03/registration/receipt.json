@@ -1,0 +1,41 @@
+{
+  "kind": "exact-root-image-generation-registration",
+  "registration_sha256": "0d034ab3c6e01012f7338b8964e5f83ed5ba7807eb551079f9036fe1ff97faa2",
+  "root_cmake_sha256": "02d7333d5156dcefa9cf13f5aca37f4a8067f009e8d986c1783116c9ddc4c01b",
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/4f20db6481f9/image-generation-registration/source",
+        "-B",
+        "/workspace/scratch/4f20db6481f9/image-generation-registration/build"
+      ],
+      "elapsed_seconds": 1.3728821930017148,
+      "log_sha256": "9c5feb4a35c86fcb51d77e735aa7b6457b97374c9aa2795051558f7a480e3fef",
+      "name": "configure",
+      "status": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/4f20db6481f9/image-generation-registration/build",
+        "-V",
+        "--output-on-failure",
+        "-R",
+        "^image_generation_publisher$"
+      ],
+      "elapsed_seconds": 0.6913089279987616,
+      "log_sha256": "cd07a0666a3ddd593c487898b02b87130abc0ce38a95c150fccfd0b5e971ac32",
+      "name": "ctest",
+      "status": 0
+    }
+  ],
+  "runtime_qualified": false,
+  "scope": "Exact actual root add_test/set_tests_properties block configured and executed in an isolated project with the real test script; not a complete Darling configure or build.",
+  "test_source_sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4",
+  "tests": [
+    "image_generation_publisher"
+  ]
+}

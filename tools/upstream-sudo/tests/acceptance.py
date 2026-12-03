@@ -151,7 +151,7 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 36)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 37)
         self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_shared_path_operations', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_metadata_mutations', ledger.COMPONENT_HOST_CASES)
@@ -165,7 +165,7 @@ class LedgerControls(unittest.TestCase):
                      'darlingserver_ordinary_lifetime',
                      'darlingserver_ordinary_lifetime_scheduler',
                      'xnu_vchroot_ancestor_resolution', 'xnu_credential_pairs_client',
-                     'package_metadata', 'package_metadata_triggers'):
+                     'package_metadata', 'package_metadata_triggers', 'image_generation_publisher'):
             self.assertIn(name, ledger.COMPONENT_HOST_CASES)
         required = ledger.REQUIREMENTS[0]
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])

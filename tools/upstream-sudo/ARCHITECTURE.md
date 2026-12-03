@@ -18,9 +18,11 @@ its required effective-root entry; the argument-limit exec body was not reached.
 Those results are preserved in
 [EIGHTH-CANDIDATE-RESULTS.md](EIGHTH-CANDIDATE-RESULTS.md).
 The combined continuation has since executed changed component pins and a real
-milestone 1 lifecycle producer. Consult
-[CONTINUATION-2026-12-02.md](CONTINUATION-2026-12-02.md) for the current candidate,
-execution results and remaining work; this design does not substitute for that
+milestone 1 lifecycle producer. Consult the
+[approved development continuation](CONTINUATION-APPROVED-DEVELOPMENT-2026-12-03.md)
+for the current component composition, execution results and remaining work.
+The last complete guest execution remains candidate 18, with nine passed,
+ten failed and five not-run gates. This design does not substitute for that
 source-bound evidence.
 
 ## Scope and evidence
@@ -93,9 +95,12 @@ matches a pinned descriptor to an eager snapshot's retained members and exact
 process-local snapshot token. Matching declaration digests do not identify the
 same capture. This membership is independent of the caller's access route and
 remains separate from current permission authority. Supported chmod, flags and
-attribute mutations now retain one native target through the operation; their
-native checks remain in force, and the compatibility ancestor walk is still
-pathname-based.
+attribute mutations retain one native target through the operation; their
+native checks remain in force. The subsequent reviewed XNU ancestor-resolution
+unit retains each searched ancestor, symlink and final object, including a
+duplicated cwd/dirfd input. It transfers the final object without reopening its
+path. That change establishes retained-object traversal, not a complete guest
+filesystem authority or an atomic snapshot of a changing namespace.
 
 The [payload and lifecycle batch](PAYLOAD-LIFECYCLE-BATCH-2026-12-03.md) adds an
 optional full-install content record tied to the declaration generation. A
@@ -107,11 +112,14 @@ persistent prefix origin or set-ID eligibility. The install graph now explicitly
 orders shutdown, base aliases, component files, catalogs and payload recording
 under CMake 3.14's `CMP0082 NEW` policy.
 
-The proposed host-owner projection is caller-independent and alias-independent.
-The architecture proposal maps the invoking native owner to the prefix account
-and other native owners to guest root. Its group projection and unmapped cases
-remain provisional. This document does not activate that policy or infer it from
-the trusted-image ownership tests.
+Native backing ownership is separate from guest ownership. The earlier proposed
+projection from host owners to guest owners is not the selected source for
+managed-image metadata: the user's explicit installation-declaration choice
+requires authored guest UID/GID/mode values and coherent guest creation records.
+A native owner mapping may instead be a backing-access mechanism, provided its
+actual scope is measured and it grants no authority over arbitrary host exports.
+Neither a native mapping nor matching file contents can create a guest ownership
+record or admit an existing prefix.
 
 Reuse the existing storage path while measuring its limitations. In the sixth
 candidate, ordinary persistence passed 27 preparation and 16 post-restart
@@ -141,6 +149,27 @@ unchanged; mode-zero, unmapped-owner and private host controls stayed denied.
 This is a bounded native capability result, not a production mount selection,
 guest metadata source or general native DAC override. Coherent guest operation
 authorization and the remaining object/generation contracts precede activation.
+
+The 3 December [filesystem assessment](FILESYSTEM-AUTHORITY-ASSESSMENT-2026-12-03.md)
+selects a fresh indexed managed-volume engine for development. Its
+[corrected native discriminator](MANAGED-VOLUME-BACKEND-RESULTS-2026-12-03.md)
+measured all 27 fixed requirements: 25 passed and two metadata requirements
+failed. Full opaque handles and the specified alias/data relationships survived
+copy-up, rename and remount, but a symlink's native link count changed from one
+to two. The original requirements and failed result remain intact. Guest logical
+link counts therefore need explicit namespace accounting alongside the authored
+UID/GID/mode records; native metadata cannot be adopted as the complete guest
+view. The existing production backend remains unchanged and unqualified.
+
+Installation generations must also be independent of the mutable installed
+tree. The selected publication design requires an explicit root declaration,
+complete namespace and ancestor coverage, declared alias groups, fresh copied
+payload inodes and append-only generation publication. Old generations remain
+available to their existing volumes. Publishing a new generation cannot replace
+the lower image beneath an existing indexed upper. A fixed native backing policy
+is separate from the guest metadata, and its runtime access arrangement still
+requires its own native evidence. Current partial catalogs cannot satisfy this
+complete-generation input contract.
 
 ## Server credential authority and existing lifecycle boundaries
 

@@ -1,6 +1,14 @@
 {
   "decision_exit_code": 0,
   "files": {
+    "6518e00-decision.json": {
+      "sha256": "dff52b70ecc90c7e11a818d0cbd07e4ee17391e25bcfabf5ae3862be6cdea2d8",
+      "size": 4239
+    },
+    "6518e00-publication.json": {
+      "sha256": "396bc36ac313ef1daf64ae87daa3f7b9094084786e5496c47465dc1f1d25c7f9",
+      "size": 494
+    },
     "af466d6-decision.json": {
       "sha256": "fa4911a5dd0ea3e40ff8dc6878087c4340be1b1738d5e1ed05c7119043c974de",
       "size": 4239
@@ -10,5 +18,8 @@
   "native_target_qualified": false,
   "runtime_qualified": false,
   "scope": "Read-only actual decision producer against the published root and matching component HEADs. Later source commits require their own decision receipt.",
-  "source_commit": "af466d6467f551fd0074f92577d1b589128c550d"
+  "source_commits": [
+    "af466d6467f551fd0074f92577d1b589128c550d",
+    "6518e0099983ef3edb39cb655c3bc3a805f14d5d"
+  ]
 }

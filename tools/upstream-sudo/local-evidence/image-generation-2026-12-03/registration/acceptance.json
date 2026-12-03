@@ -1,0 +1,21 @@
+{
+  "after": {
+    "tools/upstream-sudo/acceptance.py": "faddc7f5cf7a6fe92755210427608c60bce13397d0f852f5483d19dc4b7e6bcd",
+    "tools/upstream-sudo/tests/acceptance.py": "077a97bf645f47d1191910a2c6034f6358a490bfbef65c89c6a6366bfc2ebabc"
+  },
+  "before": {
+    "tools/upstream-sudo/acceptance.py": "faddc7f5cf7a6fe92755210427608c60bce13397d0f852f5483d19dc4b7e6bcd",
+    "tools/upstream-sudo/tests/acceptance.py": "077a97bf645f47d1191910a2c6034f6358a490bfbef65c89c6a6366bfc2ebabc"
+  },
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/tests/acceptance.py"
+  ],
+  "elapsed_seconds": 3.802396046001377,
+  "log_sha256": "19a18036196453744602cf6c2a84ad40494db38fb6b11abaa625712437fba2dc",
+  "returncode": 0,
+  "runtime_qualified": false,
+  "source_stable": true
+}

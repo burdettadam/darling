@@ -1,0 +1,15 @@
+{"source_label": "intermediate", "source_sha256": "63b8eb1ac4e9c7e514c9f315126414054d8bd0843cc1a4cd4532be46f7700279", "tests": 1, "failures": 1, "errors": 0, "skips": 0, "native_root_qualified": false}
+test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor (constructor_review_tests.ImageGeneration.test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor) ... FAIL
+
+======================================================================
+FAIL: test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor (constructor_review_tests.ImageGeneration.test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 484, in test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor
+    self.assertEqual(len(os.listdir('/proc/self/fd')), count)
+AssertionError: 6 != 5
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

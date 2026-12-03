@@ -1,0 +1,31 @@
+{
+  "driver_sha256": "9967d8783a639efe7c099b71a7109bfd46095d3ca3336c8e7ebc5a4644641804",
+  "kind": "independent-unpublished-constructor-ownership-discriminator",
+  "results": [
+    {
+      "errors": 0,
+      "failures": 1,
+      "log_sha256": "1a306b1dc8dc371f8b5add2184c23ea869e372b6157bd0adf0eadce1c4b51148",
+      "native_root_qualified": false,
+      "replay_exit_code": 0,
+      "skips": 0,
+      "source_label": "intermediate",
+      "source_sha256": "63b8eb1ac4e9c7e514c9f315126414054d8bd0843cc1a4cd4532be46f7700279",
+      "tests": 1
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "log_sha256": "dc607d40f8f49eb1599be6f9168a1f584097aa9fbd5778b1020f361f670c0c36",
+      "native_root_qualified": false,
+      "replay_exit_code": 0,
+      "skips": 0,
+      "source_label": "corrected",
+      "source_sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff",
+      "tests": 1
+    }
+  ],
+  "runtime_qualified": false,
+  "scope": "One unchanged actual-FD-count control across the exact intermediate implementation that duplicates then leaks its root FD on mount observation failure and the corrected guard. Not a published Git baseline and not native-root evidence.",
+  "test_source_sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+}

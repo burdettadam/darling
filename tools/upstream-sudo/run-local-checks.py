@@ -43,6 +43,7 @@ def source_state(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
                         "tests/package-metadata.py", "tests/package-metadata-triggers.py",
+                        "tests/image-generation.py", "tools/install",
                         "tools/debian", "debian",
                         "tests/shutdown-user-bounded.py", "tools/uninstall", "tools/shutdown-user.sh",
                         "src/launchd/src/CMakeLists.txt", "src/launchd/support/CMakeLists.txt",
@@ -151,7 +152,7 @@ def cases(profiles, tools, sanitize):
 
     def add(name, driver, *arguments, environment=None):
         interpreter = python if driver.endswith(".py") else shell
-        command = [interpreter] + (["-I"] if interpreter == python else [])
+        command = [interpreter] + (["-I", "-B"] if interpreter == python else [])
         selected.append({"name": name, "driver": driver,
                          "command": command + [str(ROOT / driver), *arguments],
                          "environment": environment or {}})
@@ -162,6 +163,7 @@ def cases(profiles, tools, sanitize):
         add("direct_uninstall", "tests/direct-uninstall.py")
         add("package_metadata", "tests/package-metadata.py")
         add("package_metadata_triggers", "tests/package-metadata-triggers.py")
+        add("image_generation_publisher", "tests/image-generation.py")
     if "filesystem" in profiles:
         add("managed_volume_backend_host_controls", "tools/upstream-sudo/managed-volume-backend/tests.py")
         add("darlingserver_guest_metadata", SERVER + "/tests/run-guest-metadata.sh", cxx)

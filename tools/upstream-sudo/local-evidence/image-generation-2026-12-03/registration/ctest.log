@@ -1,0 +1,66 @@
+UpdateCTestConfiguration  from :/workspace/scratch/4f20db6481f9/image-generation-registration/build/DartConfiguration.tcl
+Test project /workspace/scratch/4f20db6481f9/image-generation-registration/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: image_generation_publisher
+
+1: Test command: /usr/bin/python3.13 "-I" "-B" "/workspace/scratch/4f20db6481f9/image-generation-registration/source/tests/image-generation.py"
+1: Working Directory: /workspace/scratch/4f20db6481f9/image-generation-registration/build
+1: Test timeout computed to be: 60
+1: test_actual_no_replace_primitive_preserves_an_existing_generation (__main__.ImageGeneration.test_actual_no_replace_primitive_preserves_an_existing_generation) ... ok
+1: test_ambiguous_error_after_actual_rename_retains_unselected_output (__main__.ImageGeneration.test_ambiguous_error_after_actual_rename_retains_unselected_output) ... ok
+1: test_complete_independent_copy_preserves_explicit_guest_values_and_private_native_projection (__main__.ImageGeneration.test_complete_independent_copy_preserves_explicit_guest_values_and_private_native_projection) ... ok
+1: test_conflicting_alias_guest_metadata_is_refused (__main__.ImageGeneration.test_conflicting_alias_guest_metadata_is_refused) ... ok
+1: test_copied_input_bytes_are_read_back_before_publication (__main__.ImageGeneration.test_copied_input_bytes_are_read_back_before_publication) ... ok
+1: test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close (__main__.ImageGeneration.test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close) ... ok
+1: test_declared_aliases_must_refer_to_one_actual_source_object (__main__.ImageGeneration.test_declared_aliases_must_refer_to_one_actual_source_object) ... ok
+1: test_declared_aliases_share_only_the_new_destination_inode (__main__.ImageGeneration.test_declared_aliases_share_only_the_new_destination_inode) ... ok
+1: test_deep_valid_image_and_extra_output_container_do_not_reduce_input_depth_limit (__main__.ImageGeneration.test_deep_valid_image_and_extra_output_container_do_not_reduce_input_depth_limit) ... ok
+1: test_entry_and_metadata_bounds_refuse_without_partial_generation (__main__.ImageGeneration.test_entry_and_metadata_bounds_refuse_without_partial_generation) ... ok
+1: test_exact_byte_bound_and_empty_regular_file_are_supported (__main__.ImageGeneration.test_exact_byte_bound_and_empty_regular_file_are_supported) ... ok
+1: test_excessive_depth_is_explicitly_refused (__main__.ImageGeneration.test_excessive_depth_is_explicitly_refused) ... ok
+1: test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor (__main__.ImageGeneration.test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor) ... ok
+1: test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers (__main__.ImageGeneration.test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers) ... ok
+1: test_file_and_aggregate_byte_bounds_fail_before_publication (__main__.ImageGeneration.test_file_and_aggregate_byte_bounds_fail_before_publication) ... ok
+1: test_implicit_ancestor_does_not_receive_inferred_guest_metadata (__main__.ImageGeneration.test_implicit_ancestor_does_not_receive_inferred_guest_metadata) ... ok
+1: test_input_envelope_substitution_is_detected (__main__.ImageGeneration.test_input_envelope_substitution_is_detected) ... ok
+1: test_missing_physical_entry_refuses_publication (__main__.ImageGeneration.test_missing_physical_entry_refuses_publication) ... ok
+1: test_missing_root_or_complete_coverage_marker_cannot_be_inferred (__main__.ImageGeneration.test_missing_root_or_complete_coverage_marker_cannot_be_inferred) ... ok
+1: test_mutating_or_removing_source_does_not_change_published_payloads (__main__.ImageGeneration.test_mutating_or_removing_source_does_not_change_published_payloads) ... ok
+1: test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree (__main__.ImageGeneration.test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree) ... ok
+1: test_nonregular_and_redirected_file_inputs_are_refused_without_following (__main__.ImageGeneration.test_nonregular_and_redirected_file_inputs_are_refused_without_following) ... ok
+1: test_output_substitution_refuses_deletion_of_unknown_entries (__main__.ImageGeneration.test_output_substitution_refuses_deletion_of_unknown_entries) ... ok
+1: test_partial_write_failure_cleans_owned_inodes (__main__.ImageGeneration.test_partial_write_failure_cleans_owned_inodes) ... ok
+1: test_post_publication_sync_failure_retains_new_and_previous_generations (__main__.ImageGeneration.test_post_publication_sync_failure_retains_new_and_previous_generations) ... ok
+1: test_private_roots_and_cooperating_serialization_are_required (__main__.ImageGeneration.test_private_roots_and_cooperating_serialization_are_required) ... ok
+1: test_production_cli_refuses_actual_ordinary_ids_before_selected_path_access (__main__.ImageGeneration.test_production_cli_refuses_actual_ordinary_ids_before_selected_path_access) ... ok
+1: test_public_native_abi_headers_match_observer_layout_without_privileged_execution (__main__.ImageGeneration.test_public_native_abi_headers_match_observer_layout_without_privileged_execution) ... ok
+1: test_repeated_publication_retains_previous_generation_without_selector_or_cross_generation_links (__main__.ImageGeneration.test_repeated_publication_retains_previous_generation_without_selector_or_cross_generation_links) ... ok
+1: test_source_and_store_alias_paths_or_containment_are_refused (__main__.ImageGeneration.test_source_and_store_alias_paths_or_containment_are_refused) ... ok
+1: test_source_change_during_copy_refuses_and_cleans_only_owned_pending_tree (__main__.ImageGeneration.test_source_change_during_copy_refuses_and_cleans_only_owned_pending_tree) ... ok
+1: test_store_path_substitution_after_publication_retains_original_output_and_new_path (__main__.ImageGeneration.test_store_path_substitution_after_publication_retains_original_output_and_new_path) ... ok
+1: test_symlink_target_is_literal_and_exact (__main__.ImageGeneration.test_symlink_target_is_literal_and_exact) ... ok
+1: test_undeclared_native_aliases_and_external_links_are_refused (__main__.ImageGeneration.test_undeclared_native_aliases_and_external_links_are_refused) ... ok
+1: test_unknown_catalog_and_duplicate_or_wrong_payload_bindings_are_refused (__main__.ImageGeneration.test_unknown_catalog_and_duplicate_or_wrong_payload_bindings_are_refused) ... ok
+1: test_unknown_physical_entry_refuses_partial_namespace_copy (__main__.ImageGeneration.test_unknown_physical_entry_refuses_partial_namespace_copy) ... ok
+1: test_unknown_store_entry_is_preserved_and_refuses_publication (__main__.ImageGeneration.test_unknown_store_entry_is_preserved_and_refuses_publication) ... ok
+1: test_unsupported_no_replace_never_falls_back_to_replacement (__main__.ImageGeneration.test_unsupported_no_replace_never_falls_back_to_replacement) ... ok
+1: 
+1: ----------------------------------------------------------------------
+1: Ran 38 tests in 0.469s
+1: 
+1: OK
+1: {"status": "passed", "tests": 38, "failures": 0, "errors": 0, "scope": "actual ordinary file operations; development-untrusted publications; production refusal only", "native_root_publication_executed": false, "guest_execution_qualified": false, "package_lifecycle_qualified": false}
+1/1 Test #1: image_generation_publisher .......   Passed    0.66 sec
+
+The following tests passed:
+	image_generation_publisher
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.66 sec

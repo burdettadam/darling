@@ -1,0 +1,14 @@
+{
+  "branch": "work/sudo-metadata-exec-batch",
+  "commit": "6518e0099983ef3edb39cb655c3bc3a805f14d5d",
+  "files": 133,
+  "gitlinks": {
+    "src/external/darlingserver": "24af312792548551006c1666fb56f2e4a1174b6a"
+  },
+  "local_synced_preserving_worktree": true,
+  "old_head": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+  "remote_updated": true,
+  "repository": "burdettadam/darling",
+  "timestamp_utc": "2026-12-03T11:43:18.714360+00:00",
+  "tree": "23abddd23959e97d8dc55fff599d0a8ec18f586d"
+}

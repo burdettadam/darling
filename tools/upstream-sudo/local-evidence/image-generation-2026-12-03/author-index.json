@@ -1,0 +1,58 @@
+{
+  "files": {
+    "frozen-files.json": {
+      "bytes": 3478,
+      "sha256": "e38703b703df1326cc380adb9f82f67dd667e5e271170588034525cd20f021dd"
+    },
+    "initial-host-controls-receipt.json": {
+      "bytes": 856,
+      "sha256": "20aec4604b1fcda1101e2b7c5f6693e61e352b54f9f5a21c32e60333200a3ba6"
+    },
+    "initial-host-controls.log": {
+      "bytes": 5733,
+      "sha256": "11c838906e01a3e0883ee5576bd731eb78ddea1b3b83551da231420ff979d175"
+    },
+    "pre-pinned-cleanup-source/manifest.json": {
+      "bytes": 907,
+      "sha256": "4a094f51ef1c3621ef7f2aa9e871f4bc3612f3c51f241a585340b86e9bed2ecb"
+    },
+    "pre-pinned-cleanup-source/tests/image-generation.py": {
+      "bytes": 27121,
+      "sha256": "49a2e21717b750cecb4fe006a01197b8f3cb3605c8e6cf89ed6ed4be2b8cd0cc"
+    },
+    "pre-pinned-cleanup-source/tools/install/image-generation.md": {
+      "bytes": 14723,
+      "sha256": "4196a22031cf3cd432a75b941212c0712665b60466d76b19e93847f9fb9bf0fc"
+    },
+    "pre-pinned-cleanup-source/tools/install/publish-image-generation.py": {
+      "bytes": 46853,
+      "sha256": "92636f1e7ec8783de8dd15b8a31a77addb6e6e75f73afc4ef43a4d9ddf229c8c"
+    },
+    "replay-review-controls.py": {
+      "bytes": 1914,
+      "sha256": "56e52fe6edfd9e561a471380288eee66ae4edc206792ca4f4f8e68c9009c293b"
+    },
+    "review-corrected-host-controls-receipt.json": {
+      "bytes": 1290,
+      "sha256": "707d76938b99e5dd3d6f0b75c516f098700a4c782f6d0a3c96dcc0d7ab804179"
+    },
+    "review-corrected-host-controls.log": {
+      "bytes": 6723,
+      "sha256": "a48a0898986e0157c68adaa82671d52c16d3b82e387625741e6dc5f12c27aa1d"
+    },
+    "review-regressions-after.log": {
+      "bytes": 1177,
+      "sha256": "5c755a8e04c5991a4b341734cfb40a224e5845178e66fe3e33e2e2441bcceb1a"
+    },
+    "review-regressions-before.log": {
+      "bytes": 6459,
+      "sha256": "5ec84b4486ca999b7aedfb3d39836a89e438a6670c41a093d49f70112e669afb"
+    },
+    "review-regressions-receipt.json": {
+      "bytes": 2018,
+      "sha256": "797b3f6b03e90db486979a58f01d68087435bd0f184d66128e3af2db0c5323ef"
+    }
+  },
+  "format": 1,
+  "kind": "image-generation-development-evidence"
+}

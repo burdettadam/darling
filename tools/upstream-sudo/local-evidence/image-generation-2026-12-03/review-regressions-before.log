@@ -1,0 +1,87 @@
+test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree (review_controls.ImageGeneration.test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree) ... FAIL
+test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close (review_controls.ImageGeneration.test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close) ... FAIL
+test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers (review_controls.ImageGeneration.test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers) ... FAIL
+test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor (review_controls.ImageGeneration.test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor) ... FAIL
+
+======================================================================
+FAIL: test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree (review_controls.ImageGeneration.test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 428, in test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree
+    result = self.rejected('held input or its named leaf changed')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 133, in rejected
+    with self.assertRaises(publisher.PublicationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PublicationError not raised
+
+======================================================================
+FAIL: test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close (review_controls.ImageGeneration.test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4f20db6481f9/image-generation-evidence/pre-pinned-cleanup-source/tools/install/publish-image-generation.py", line 764, in _publish
+    builder.synchronize()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+OSError: [Errno 5] fail before rename
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 451, in test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close
+    result = self.rejected('fail before rename')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 134, in rejected
+    publisher.publish_development_component(self.stage, self.store)
+  File "/workspace/scratch/4f20db6481f9/image-generation-evidence/pre-pinned-cleanup-source/tools/install/publish-image-generation.py", line 833, in publish_development_component
+    return _publish(stage, store, {'kind': 'development-untrusted', 'uid': uids[0], 'gid': gids[0]})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4f20db6481f9/image-generation-evidence/pre-pinned-cleanup-source/tools/install/publish-image-generation.py", line 807, in _publish
+    builder.cleanup()
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 441, in inspect_then_clean
+    self.assertEqual(set(pins), set(builder.owned), 'every created object requires a retained live pin')
+AssertionError: Items in the second set but not the first:
+''
+'tree/private/config'
+'metadata/payloads.manifest'
+'metadata/generation.manifest'
+'tree/bin/tool-alias'
+'tree/private/cache'
+'tree/private'
+'tree/link'
+'input.json'
+'tree'
+'metadata'
+'metadata/cli.json'
+'generation.json'
+'metadata/core.json'
+'tree/bin'
+'tree/bin/tool' : every created object requires a retained live pin
+
+======================================================================
+FAIL: test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers (review_controls.ImageGeneration.test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 468, in test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers
+    self.assertIn('lifetime pins are incomplete', result['cleanup_problem'])
+AssertionError: 'lifetime pins are incomplete' not found in '[Errno 24] injected created-object pin exhaustion'
+
+======================================================================
+FAIL: test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor (review_controls.ImageGeneration.test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py", line 485, in test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor
+    self.assertEqual(len(duplicates), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.019s
+
+FAILED (failures=4)
+{"label": "before", "tests": 4, "failures": 4, "errors": 0, "skips": 0, "source": "/workspace/scratch/4f20db6481f9/image-generation-evidence/pre-pinned-cleanup-source/tools/install/publish-image-generation.py", "scope": "ordinary exact unpublished/current production-body replay; no root trust success"}

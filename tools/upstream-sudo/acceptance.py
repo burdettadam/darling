@@ -195,6 +195,7 @@ COMPONENT_HOST_CASES = (
     "xnu_credential_pairs_client",
     "package_metadata",
     "package_metadata_triggers",
+    "image_generation_publisher",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 
