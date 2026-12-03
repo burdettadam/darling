@@ -1,0 +1,167 @@
+{
+  "ci_executed": false,
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/source",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/build"
+      ],
+      "label": "configure",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "-- Configuring done (1.1s)\n-- Generating done (0.0s)\n-- Build files have been written to: /workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/build\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/build",
+        "--show-only=json-v1"
+      ],
+      "label": "ctest-show-only",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"backtraceGraph\" : \n  {\n    \"commands\" : \n    [\n      \"add_test\"\n    ],\n    \"files\" : \n    [\n      \"/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/source/CMakeLists.txt\"\n    ],\n    \"nodes\" : \n    [\n      {\n        \"file\" : 0\n      },\n      {\n        \"command\" : 0,\n        \"file\" : 0,\n        \"line\" : 6,\n        \"parent\" : 0\n      },\n      {\n        \"file\" : 0\n      },\n      {\n        \"command\" : 0,\n        \"file\" : 0,\n        \"line\" : 10,\n        \"parent\" : 2\n      }\n    ]\n  },\n  \"kind\" : \"ctestInfo\",\n  \"tests\" : \n  [\n    {\n      \"backtrace\" : 1,\n      \"command\" : \n      [\n        \"/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake\",\n        \"-E\",\n        \"env\",\n        \"CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake\",\n        \"/usr/bin/python3.13\",\n        \"-I\",\n        \"/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-payloads.py\"\n      ],\n      \"name\" : \"guest_metadata_payloads\",\n      \"properties\" : \n      [\n        {\n          \"name\" : \"FAIL_REGULAR_EXPRESSION\",\n          \"value\" : \n          [\n            \"FAIL|BLOCKED\"\n          ]\n        },\n        {\n          \"name\" : \"TIMEOUT\",\n          \"value\" : 60.0\n        },\n        {\n          \"name\" : \"WORKING_DIRECTORY\",\n          \"value\" : \"/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/build\"\n        }\n      ]\n    },\n    {\n      \"backtrace\" : 3,\n      \"command\" : \n      [\n        \"/usr/bin/python3.13\",\n        \"-I\",\n        \"/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py\"\n      ],\n      \"name\" : \"direct_uninstall\",\n      \"properties\" : \n      [\n        {\n          \"name\" : \"FAIL_REGULAR_EXPRESSION\",\n          \"value\" : \n          [\n            \"FAIL|BLOCKED\"\n          ]\n        },\n        {\n          \"name\" : \"TIMEOUT\",\n          \"value\" : 60.0\n        },\n        {\n          \"name\" : \"WORKING_DIRECTORY\",\n          \"value\" : \"/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/build\"\n        }\n      ]\n    }\n  ],\n  \"version\" : \n  {\n    \"major\" : 1,\n    \"minor\" : 0\n  }\n}"
+    }
+  ],
+  "core_layout_assertion_review": {
+    "all_historical_validation_and_subtests_preserved": true,
+    "baseline": "c13414070aa8af61c5fabbfd737981760544fd98",
+    "baseline_root": {
+      "bytes": 23076,
+      "git_blob": "97c8abf6a10743c87364b87dd62a69c53c302fb0",
+      "sha256": "01477450d9173358a38674848182960d113844d5f0a2d0da8758cd82a89f501e"
+    },
+    "baseline_test": {
+      "bytes": 46855,
+      "git_blob": "f869f7ea1dc3ddc3c8cf704a68a0ee83991bbd9c",
+      "sha256": "809780f7cd2b15765a5c783c3229ea7439f582b159711ed1f966a591a17e3212"
+    },
+    "layout_and_declaration_cmake_unchanged_except_blank_lines": true,
+    "method": "test_actual_core_layout_installs_28_partial_declarations",
+    "new_alias_fixture_source_review": "uses actual root layout before child install; installs through etc and var aliases; checks symlink text, samefile identity, physical file bytes, and physical-path payload digests",
+    "preserved_directory_count": 14,
+    "preserved_record_count": 28,
+    "preserved_symlink_count": 14,
+    "validation_ast_unchanged_from_project_configuration_onward": true
+  },
+  "directory": "/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7",
+  "drivers_executed": false,
+  "extracted_root_registration": {
+    "bytes": 503,
+    "git_blob": "75b6afc60e254069d7f1f0e984c54db905ff462e",
+    "sha256": "c1164d22fe08238bb9171e7d8dcf3f99576f5c2b632bf36e19cdfe8d5806940d"
+  },
+  "fixture_source": {
+    "bytes": 727,
+    "git_blob": "f96863ff5f7d456ce76f18a38b6b18c265a7b25c",
+    "sha256": "7be9d12f3a642143b09f01600927203da950ddde3fb04cfd678543fefabcb9b6"
+  },
+  "full_darling_configure_or_build": false,
+  "real_uninstall_or_shutdown": false,
+  "registered_tests": [
+    {
+      "backtrace": 1,
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/usr/bin/python3.13",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-payloads.py"
+      ],
+      "name": "guest_metadata_payloads",
+      "properties": [
+        {
+          "name": "FAIL_REGULAR_EXPRESSION",
+          "value": [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 60.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/build"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "command": [
+        "/usr/bin/python3.13",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py"
+      ],
+      "name": "direct_uninstall",
+      "properties": [
+        {
+          "name": "FAIL_REGULAR_EXPRESSION",
+          "value": [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 60.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/workspace/scratch/8c7f57c41726/root-ctest-registration-ckjfxmd7/build"
+        }
+      ]
+    }
+  ],
+  "registration_transformation": "Only ${CMAKE_SOURCE_DIR} is replaced by the actual repository path in the two extracted registrations; actual root minimum and Python interpreter guard are used.",
+  "repository": "/workspace/scratch/8c7f57c41726/darling",
+  "result": "PASS",
+  "scope": "private CMake configure and CTest show-only registration; read-only source comparison",
+  "sources": {
+    "CMakeLists.txt": {
+      "bytes": 24019,
+      "git_blob": "a46ddf1226bcff33a66d6527b5e7ba580900e429",
+      "sha256": "e5af5030865f446eab2ddb01bebe7073bafe971e46098f5c6db8326db696a8ec"
+    },
+    "cmake/InstallSymlink.cmake": {
+      "bytes": 2509,
+      "git_blob": "11ac49df8005eba1b83a03a6e165b59723661f01",
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    "cmake/darling_guest_metadata.cmake": {
+      "bytes": 18619,
+      "git_blob": "58a62cac98a3fa0f5dcfb5bac2853052ee7f0cc0",
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    "cmake/guest-metadata-payloads.py": {
+      "bytes": 14180,
+      "git_blob": "210ced6cd097ca85c2f5f56452764866dcaa0fdf",
+      "sha256": "7c7844ce176721358ace8ffd8c1f0767524d589e91f0c04e651fa0ddaa8e47e4"
+    },
+    "tests/direct-uninstall.py": {
+      "bytes": 23147,
+      "git_blob": "3ef7213615ae397b9b28188c03d30c5d9d88b732",
+      "sha256": "d1e62d367002dc122b1d36ec48a96955108c25d71bb22bddc757014ba6025aea"
+    },
+    "tests/guest-metadata-declarations.py": {
+      "bytes": 46922,
+      "git_blob": "027d4f2af34d9293de064279951a869463bd6dec",
+      "sha256": "e101b08cd32ea8cb280860eb05fd8b3090c56a7e94d6f8092db00a9f5b9170d2"
+    },
+    "tests/guest-metadata-payloads.py": {
+      "bytes": 27790,
+      "git_blob": "dc2c64212cfc6a9ff14b22070a831c10bf6d8fd6",
+      "sha256": "1e0b034c69347e9109af81e594f2430028f8ed1591420b1ad90cb37dab751759"
+    },
+    "tools/uninstall": {
+      "bytes": 8093,
+      "git_blob": "f604ff10bb24f58f1afc9cca1b32799ed21abc5f",
+      "sha256": "e98b962ddbb5a48c8db030f2efd0bcf1c2ad2d91b334cf6b4482a36f7c7f99c2"
+    }
+  }
+}

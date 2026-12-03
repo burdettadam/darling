@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-I",
+    "tools/upstream-sudo/tests/acceptance.py"
+  ],
+  "execution": "direct local invocation",
+  "exit_code": 0,
+  "full_host_suite_executed": false,
+  "guest_executed": false,
+  "kind": "acceptance-contract-local-tests",
+  "observation": "The tool completion reported Ran 71 tests in 3.260s and OK. Its earlier output chunk was not retained as a combined raw log.",
+  "reported_seconds": 3.26,
+  "required_future_host_names": 154,
+  "source_hashes_recorded_after": {
+    "tools/upstream-sudo/acceptance.py": "c1b4fb0e1a070025aa03627ba38bc00f37f79fc8d1cecf64b01071df02c67b09",
+    "tools/upstream-sudo/tests/acceptance.py": "b2c81ed0d99aa453023beeb51a37668f9b73f9191173ed09c3cfda09aab03389"
+  },
+  "tests": 71
+}

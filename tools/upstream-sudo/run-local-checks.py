@@ -41,16 +41,19 @@ def source_state(profiles):
     scopes = {".": ["tools/upstream-sudo/run-local-checks.py"]}
     if {"metadata", "filesystem"} & set(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
+                        "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
+                        "tests/shutdown-user-bounded.py", "tools/uninstall", "tools/shutdown-user.sh",
                         "src/launchd/src/CMakeLists.txt", "src/launchd/support/CMakeLists.txt",
                         "src/shellspawn/CMakeLists.txt", "src/shellspawn/org.darlinghq.shellspawn.plist",
                         "src/startup/mldr/CMakeLists.txt", "src/tools/CMakeLists.txt",
                         "src/vchroot/CMakeLists.txt"]
     if "exec" in profiles:
-        scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in"]
+        scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
+                        "src/libsimple/include", "src/libsimple/src/lock.c"]
     if {"filesystem", "exec"} & set(profiles):
         scopes[SERVER] = ["CMakeLists.txt", "include", "internal-include", "src", "tests",
                           "scripts/generate-rpc-wrappers.py", "duct-tape/include",
-                          "duct-tape/src/task-credentials.c"]
+                          "duct-tape/src/task-credentials.c", "duct-tape/src/task-fork-credentials.c"]
         scopes[XNU] = ["darling/src/libsystem_kernel/emulation/CMakeLists.txt",
                        "darling/src/libsystem_kernel/emulation/include",
                        "darling/src/libsystem_kernel/emulation/src/linux_premigration",
@@ -134,6 +137,8 @@ def cases(profiles, tools, sanitize):
 
     if "metadata" in profiles:
         add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
+        add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
+        add("direct_uninstall", "tests/direct-uninstall.py")
     if "filesystem" in profiles:
         add("darlingserver_guest_metadata", SERVER + "/tests/run-guest-metadata.sh", cxx)
         add("darlingserver_startup_directories", SERVER + "/tests/run-startup-directories.sh", cxx)
@@ -147,6 +152,10 @@ def cases(profiles, tools, sanitize):
             "--server", str(ROOT / SERVER), "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
     if "exec" in profiles:
         add("darlingserver_exec_attempts", SERVER + "/tests/run-exec-attempts.sh", cxx)
+        add("darlingserver_workqueue_prepared", SERVER + "/tests/run-host.sh", "workqueue_prepared",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_kernel_cleanup", SERVER + "/tests/run-host.sh", "kernel_cleanup",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_process_fork_architecture", SERVER + "/tests/run-host.sh", "process_fork_architecture",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_registry", SERVER + "/tests/run-host.sh", "registry",

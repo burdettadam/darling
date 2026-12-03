@@ -3,6 +3,7 @@
 # the generation manifest binds their bytes, not installed payload contents.
 # Runtime admission additionally requires protected, descriptor-bound inputs.
 include_guard(GLOBAL)
+set_property(GLOBAL PROPERTY _DARLING_GUEST_METADATA_MODULE_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}")
 
 function(_darling_guest_metadata_text value label limit)
     string(LENGTH "${value}" length)
@@ -44,6 +45,18 @@ function(_darling_guest_metadata_install_file source component full_only)
 if(@full_only@ AND CMAKE_INSTALL_COMPONENT)
     return()
 endif()
+# A selected component or failed catalog update cannot retain an earlier
+# payload completion record. This runs in the declaration phase, not before
+# every payload install, and is not an installation-wide transaction fence.
+set(_darling_payload_manifest "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata/payloads.manifest")
+if(IS_SYMLINK "${_darling_payload_manifest}" OR IS_DIRECTORY "${_darling_payload_manifest}")
+    message(FATAL_ERROR "Guest metadata declarations: previous payload manifest is a directory or a symlink")
+endif()
+file(REMOVE "${_darling_payload_manifest}")
+if(EXISTS "${_darling_payload_manifest}" OR IS_SYMLINK "${_darling_payload_manifest}")
+    message(FATAL_ERROR "Guest metadata declarations: previous payload manifest could not be removed")
+endif()
+unset(_darling_payload_manifest)
 if(IS_SYMLINK "@source_literal@" OR IS_DIRECTORY "@source_literal@" OR NOT EXISTS "@source_literal@")
     message(FATAL_ERROR "Guest metadata declarations: generated @filename@ is absent, a directory or a symlink")
 endif()
@@ -280,6 +293,8 @@ function(darling_install_guest_metadata_declarations)
         endforeach()
         set(manifest "${CMAKE_BINARY_DIR}/guest-metadata/generation.manifest")
         file(WRITE "${manifest}" "${manifest_content}")
+        string(SHA256 manifest_digest "${manifest_content}")
+        set_property(GLOBAL PROPERTY _DARLING_GUEST_METADATA_GENERATION "${manifest_digest}")
 
         # A selected-component install cannot republish a complete generation.
         # In particular, selecting the default component must also skip this.
@@ -287,4 +302,55 @@ function(darling_install_guest_metadata_declarations)
         # not an atomic transaction over installed payloads.
         _darling_guest_metadata_install_file("${manifest}" "" TRUE)
     endif()
+endfunction()
+
+# Called after the ordinary payload/declaration install rules. Keeping this
+# separate preserves the declaration-only API: syntax fixtures and component
+# catalogs cannot accidentally stand in for installed-payload observations.
+function(darling_install_guest_metadata_payloads)
+    get_property(finalized GLOBAL PROPERTY _DARLING_GUEST_METADATA_FINALIZED)
+    get_property(payloads_finalized GLOBAL PROPERTY _DARLING_GUEST_METADATA_PAYLOADS_FINALIZED)
+    get_property(generation GLOBAL PROPERTY _DARLING_GUEST_METADATA_GENERATION)
+    get_property(parallel GLOBAL PROPERTY INSTALL_PARALLEL)
+    if(NOT POLICY CMP0082)
+        message(FATAL_ERROR "Guest metadata payloads: CMake 3.14 and CMP0082 NEW are required")
+    endif()
+    cmake_policy(GET CMP0082 install_order)
+    if(NOT "${install_order}" STREQUAL "NEW")
+        message(FATAL_ERROR "Guest metadata payloads: CMP0082 NEW must be set before including this module")
+    endif()
+    if(NOT ARGC EQUAL 0 OR NOT finalized OR payloads_finalized OR "${generation}" STREQUAL "")
+        message(FATAL_ERROR "Guest metadata payloads: finalize once, after nonempty declaration catalogs")
+    endif()
+    if(parallel)
+        message(FATAL_ERROR "Guest metadata payloads: parallel installation cannot provide ordered payload completion")
+    endif()
+    find_package(Python3 3.7 REQUIRED COMPONENTS Interpreter)
+    set_property(GLOBAL PROPERTY _DARLING_GUEST_METADATA_PAYLOADS_FINALIZED TRUE)
+    get_property(module_directory GLOBAL PROPERTY _DARLING_GUEST_METADATA_MODULE_DIRECTORY)
+    set(producer "${module_directory}/guest-metadata-payloads.py")
+    foreach(name producer Python3_EXECUTABLE)
+        string(REPLACE "\\" "\\\\" ${name}_literal "${${name}}")
+        string(REPLACE "\"" "\\\"" ${name}_literal "${${name}_literal}")
+        string(REPLACE "$" "\\$" ${name}_literal "${${name}_literal}")
+    endforeach()
+    set(script [=[
+if(CMAKE_INSTALL_COMPONENT)
+    return()
+endif()
+execute_process(COMMAND "@Python3_EXECUTABLE_literal@" -I "@producer_literal@"
+    --lower "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/libexec/darling"
+    --catalog-directory "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata"
+    --declarations "@generation@"
+    RESULT_VARIABLE _darling_payload_result)
+if(NOT "${_darling_payload_result}" STREQUAL "0")
+    message(FATAL_ERROR "Guest metadata payloads: installed payload recording failed (${_darling_payload_result})")
+endif()
+list(APPEND CMAKE_INSTALL_MANIFEST_FILES "${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata/payloads.manifest")
+unset(_darling_payload_result)
+]=])
+    string(CONFIGURE "${script}" script @ONLY)
+    set(script_path "${CMAKE_BINARY_DIR}/CMakeFiles/guest-metadata/install-payloads.cmake")
+    file(WRITE "${script_path}" "${script}")
+    install(SCRIPT "${script_path}")
 endfunction()

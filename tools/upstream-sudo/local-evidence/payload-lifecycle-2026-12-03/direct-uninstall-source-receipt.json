@@ -1,0 +1,78 @@
+{
+  "baseline_root": "c13414070aa8af61c5fabbfd737981760544fd98",
+  "execution": {
+    "ci": false,
+    "private_fixtures_only": true,
+    "privilege_change": false,
+    "real_module_cleanup": false,
+    "real_shutdown": false,
+    "real_uninstall": false
+  },
+  "format": 1,
+  "kind": "direct-uninstall-local-controls",
+  "logs": {
+    "direct-uninstall-baseline.log": {
+      "path": "/workspace/scratch/8c7f57c41726/direct-uninstall-baseline.log",
+      "sha256": "bc7e29083d815d9ec5861ff758fd03c48d515c99cd172f15fb42948d5e98e2ce"
+    },
+    "direct-uninstall-existing-fixed.log": {
+      "path": "/workspace/scratch/8c7f57c41726/direct-uninstall-existing-fixed.log",
+      "sha256": "7f392fa905f981a6dc8785d001810f13f20469457fa3e2e78499660d523361d2"
+    },
+    "direct-uninstall-existing.log": {
+      "path": "/workspace/scratch/8c7f57c41726/direct-uninstall-existing.log",
+      "sha256": "0fde3602ddbca9d6b34692e420d2789798771775abc86c62265416f395de37be"
+    },
+    "direct-uninstall.log": {
+      "path": "/workspace/scratch/8c7f57c41726/direct-uninstall.log",
+      "sha256": "2ed7411b8be715004b05fbeb68b36510d94196c6415ecf2debfa1f167e69020c"
+    }
+  },
+  "results": {
+    "current": {
+      "exit": 0,
+      "failures": 0,
+      "seconds": 25.902,
+      "tests": 32
+    },
+    "git_diff_check": "passed",
+    "historical_script": {
+      "assertion_failures": 8,
+      "exit": 1,
+      "test_methods": 4
+    },
+    "legacy_before": {
+      "exit": 1,
+      "fixture_blob": "cd28302be26a96f5919e3a1e47c58e5673b4630a",
+      "scenario_failures": 9
+    },
+    "legacy_repaired": {
+      "exit": 0,
+      "failures": 0,
+      "scenarios": 14
+    },
+    "shell_syntax": "passed"
+  },
+  "sources": {
+    "tests/direct-uninstall.md": {
+      "git_blob": "0dde52c634c601c6b1ddd39ca7fb2cac51efe7c5",
+      "sha256": "ba32f2a0972847fa6a937de139ad1af9daade727e6d7e9c2b1226c017709ac47"
+    },
+    "tests/direct-uninstall.py": {
+      "git_blob": "3ef7213615ae397b9b28188c03d30c5d9d88b732",
+      "sha256": "d1e62d367002dc122b1d36ec48a96955108c25d71bb22bddc757014ba6025aea"
+    },
+    "tests/shutdown-user-bounded.py": {
+      "git_blob": "ffe696146853275a002f34c334de0bd14eefc73a",
+      "sha256": "06a9526eeda13daa4e062359e8187701c7ff32b393cf3b2303fac34b82995af0"
+    },
+    "tools/shutdown-user.sh": {
+      "git_blob": "5ace584d4db9bcfe8ecdf3122690ac6e149d48a0",
+      "sha256": "e5780ec14b79414798808791844c336959bfe5f6bf7aa3937b52c295fe031a3b"
+    },
+    "tools/uninstall": {
+      "git_blob": "f604ff10bb24f58f1afc9cca1b32799ed21abc5f",
+      "sha256": "e98b962ddbb5a48c8db030f2efd0bcf1c2ad2d91b334cf6b4482a36f7c7f99c2"
+    }
+  }
+}

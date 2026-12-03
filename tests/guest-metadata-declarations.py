@@ -182,9 +182,10 @@ class GuestMetadataDeclarations(unittest.TestCase):
     def test_actual_core_layout_installs_28_partial_declarations(self):
         source = (ROOT / 'CMakeLists.txt').read_text()
         start = source.index('install(DIRECTORY DESTINATION libexec/darling/private)\n')
-        end = source.index('\nif(NOT DEBIAN_PACKAGING)', start)
+        end = source.index('\nadd_subdirectory(src)', start)
         body = ('include(' + literal(ROOT / 'cmake/InstallSymlink.cmake') + ')\n'
-                'set(DARLING_ANDROID_HOST FALSE)\n' + source[start:end])
+                'set(DARLING_ANDROID_HOST FALSE)\n' + source[start:end]
+                + '\ndarling_install_guest_metadata_declarations()\n')
         project = self.configure(body, finalize=False)
         destination = self.install(project, 'core')
         entries = self.catalog(destination, installed=True)

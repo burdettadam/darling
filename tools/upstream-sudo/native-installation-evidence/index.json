@@ -80,6 +80,42 @@
       "bytes": 47491,
       "sha256": "5325a1acc8b7da712029b1898e9a1639dc4ed6df889725cc55901757e1ee84da"
     },
+    "attempt-5-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt-5-native.jsonl": {
+      "bytes": 1287,
+      "sha256": "272c650af3a075beaeedb336dfd9c9652ffe6ce54c0c251f2960e68989519b70"
+    },
+    "attempt-5-native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt-5-producer.log": {
+      "bytes": 511,
+      "sha256": "4b6b7f9907d02808f44661752841e7d8f2b34dbd644392f8534bc2da041602f0"
+    },
+    "attempt-5-report.json": {
+      "bytes": 5275,
+      "sha256": "5b857a83fe514a7c0314c8685e02db4335e71c54e1dce6e0523fb11c1b88ec8d"
+    },
+    "attempt-5-source-inventory.json": {
+      "bytes": 5980,
+      "sha256": "f477df3c3b9ce56315a020480add83ecabed4641476dae8ec1e6f709203bb329"
+    },
+    "attempt-5-tool-inventory.json": {
+      "bytes": 4044,
+      "sha256": "0e253f84587ace1642a8be91f3ffb917ea0aa31869388739210cf9e3cb832466"
+    },
+    "attempt-5.json": {
+      "bytes": 800,
+      "sha256": "ac6ee051fdff650bdd0e81c7cde0f6705f71cea19e0138154f7ad124a4aa0734"
+    },
+    "attempt-5.log": {
+      "bytes": 52058,
+      "sha256": "d20324c92dcba7120263c637f76546603e0c8cc723273ae93b48be74f1ef6cba"
+    },
     "cmake-discovery-build.log": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -123,5 +159,15 @@
   },
   "format": 1,
   "guest_qualification": false,
+  "latest_native_result": {
+    "attempt": 1,
+    "guest_qualification": false,
+    "job_id": 144058025486,
+    "report": "attempt-5-report.json",
+    "result": "PASS",
+    "root_commit": "11c9d069a30a6fcc364b5cbef4974bfd1331ff64",
+    "run_id": 47049643523,
+    "server_commit": "50b8925be31f7dd2c296d901dec188fa9a2a3028"
+  },
   "scope": "Bounded native installation attempts and local harness controls; each attempt retains its own outcome"
 }

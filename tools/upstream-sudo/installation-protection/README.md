@@ -1,7 +1,8 @@
 # Native installation protection control
 
-This fixed native control executes the completed production declaration reader
-on an actual root-installed fixture. It is separate from full Darling guest CI.
+This fixed native control executes the production declaration reader and
+installer-matching payload capture on an actual root-installed fixture. It is
+separate from full Darling guest CI.
 Success establishes only the reported native protection observations; guest
 ownership/access activation, set-ID execution, credential transitions, fork
 qualification, persistent prefix migration, payload immutability and installation
@@ -41,9 +42,14 @@ meet those native protection checks. There is no fallback to an unverified tool
 and no change to the protection criteria. This prerequisite installation does
 not build or install Darling or run a guest.
 
-The ordinary strict build enables `_FORTIFY_SOURCE=3` and runs the actual CMake
-declaration producer for three fixed
-catalog variants. Exact catalog and manifest bytes are embedded in the probe.
+The ordinary strict build enables `_FORTIFY_SOURCE=3` and runs actual CMake
+3.14-or-newer full installs for three fixed catalog variants. The existing Python
+payload finalizer observes their installed regular-file bytes; its interpreter
+is the controller's inventoried Python executable. Exact installed catalog,
+declaration-manifest, payload-manifest and file bytes are embedded in the probe.
+Their individual hashes are retained in the build receipt. This ordinary
+preparation installs only a private fixture; the root probe subsequently creates
+its fixed protected tree from those recorded bytes.
 The complete production `procFdPath`, `makeSetupDir`, `optionPathsArePlain`,
 `moveOntoPrefix` and `mountOverlayfs` helpers are extracted verbatim and linked
 with actual PrefixSetup, Object/FD, StartupDirectories, ProtectedInstallation
@@ -73,6 +79,10 @@ Only the captured path-only lower/merged references, an optional path-only
 idmapped reference, and standard I/O survive descriptor cleanup. Privileged
 read-open or writable setup references are closed before reader execution.
 Descriptor enumeration or closure failures refuse the child before admission.
+For payload capture, the ordinary child then obtains its own read-only source
+description through the retained lower reference. Production capture must match
+that description to its protected snapshot. No root-opened readable source is
+passed to the child.
 
 ## Fixed observations
 
@@ -85,6 +95,12 @@ Descriptor enumeration or closure failures refuse the child before admission.
 | Writable intermediate, lower root or catalog directory | Production load rejects with `EPERM`. |
 | Explicit declaration below the writable directory | Production traversal rejects with `EPERM`. |
 | Conflicting hard-link declarations | Production load rejects with `EINVAL`. |
+| Protected matching payload record | Ordinary production capture returns the exact installed bytes, a retained protected source binding and a distinct read-only sealed copy. |
+| Sealed-copy mutation attempts | A separate writable description of that same new copy cannot write bytes, grow or shrink it; all four required seals are present and contents remain unchanged. The copy stays readable after its declaration snapshot is released. |
+| Ordinary-owned or writable payload record | Production load rejects with `EPERM`, just as it does for the existing protected metadata inputs. |
+| Malformed payload record or mismatched declaration generation | Production load rejects with `EINVAL` or `ESTALE`, respectively. |
+| Root-changed native payload bytes | The fixed supervisor changes one byte of its held source without changing object identity or length. A later ordinary reader observes that change and production capture returns `ESTALE`; it publishes no copy. |
+| Restored native payload bytes | Restoring the original source byte permits a fresh protected capture and the same sealed-copy checks again. |
 | Overlay-backed object | The real merged mount is refused as a protected input. |
 | ID-mapped ext clone | When native namespace/mount APIs permit creation, an ordinary reader's exact held-mount query rejects it. Unsupported setup is explicitly `NOT_RUN`. |
 | FUSE-specific mount | `NOT_RUN`; this small control does not install or implement a FUSE daemon. |
@@ -93,6 +109,12 @@ Directory/owner changes and catalog variants are performed by the fixed root
 supervisor between reader lifetimes. Root keeps descriptor-bound setup handles;
 it does not reopen mutable catalog names for writes. These sequential cases do
 not claim installation-update atomicity or malicious administrator isolation.
+The copied memfd's enforced immutability and the root-owned source's demonstrated
+mutability are separate observations. Copy checks never reopen the installation
+source with greater access: the writable-description control refers only to the
+ordinary caller's new sealed copy. These controls neither admit a guest access
+route nor activate ownership, set-ID or executable delivery. All existing false
+qualification fields remain false.
 The optional ID-mapped detector control is a direct held-mount test; it does not
 invent an overlay/capture relationship for that separate mount.
 

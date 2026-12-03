@@ -1,0 +1,337 @@
+{
+  "current_composed_run": {
+    "completed_utc": "2026-12-03T08:09:05.054876+00:00",
+    "current_source_bytes_modes_and_links_match_inventory": true,
+    "driver": "tools/upstream-sudo/run-local-checks.py",
+    "elapsed_seconds": 39.983305,
+    "failed_drivers": 0,
+    "jobs": 2,
+    "original_output_directory": "/workspace/scratch/4f20db6481f9/recovered-payload-lifecycle-checks",
+    "passed_drivers": 19,
+    "profiles": [
+      "metadata",
+      "filesystem",
+      "exec"
+    ],
+    "recorded_base_refs": {
+      ".": {
+        "head": "c13414070aa8af61c5fabbfd737981760544fd98",
+        "tree": "690ce2284b49e8e3ed31a4411cec1f6aa3f86a51"
+      },
+      "src/external/darlingserver": {
+        "head": "50b8925be31f7dd2c296d901dec188fa9a2a3028",
+        "tree": "264e2dbafa601bdba092017c788656dc7e1201e7"
+      },
+      "src/external/xnu": {
+        "head": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+        "tree": "d3e7c089cea9a3527ff3b920c4f9874b5c46a5e1"
+      }
+    },
+    "report": "report.json",
+    "report_inventory_and_log_hashes_verified": true,
+    "sanitizer_scope": "The composed runner was invoked without its all-driver sanitizer option. Per-driver environments in report.json retain undefined sanitizer settings for five server controls. Earlier reader/capture address-sanitizer evidence is preserved separately.",
+    "source_counts": {
+      ".": 131,
+      "src/external/darlingserver": 260,
+      "src/external/xnu": 474
+    },
+    "source_identity_note": "Recorded HEAD/tree values identify the committed bases at execution. Per-object inventories identify the exercised working-tree bytes, including new ignored files; later publication commits are separate.",
+    "source_inventories": [
+      "sources-before.json",
+      "sources-after.json"
+    ],
+    "source_objects_verified": 865,
+    "source_stable": true,
+    "started_utc": "2026-12-03T08:08:25.071571+00:00",
+    "timeout_seconds_per_driver": 60
+  },
+  "evidence_policy": [
+    "All report, source-inventory and log bytes for the current run were copied exactly.",
+    "Earlier receipts and failures were retained unchanged and keep their own source cohorts and scope.",
+    "Local fixtures execute documented production boundaries with controlled endpoints, not a complete Darling guest or complete server.",
+    "This index lists all evidence files except itself to avoid a self-referential digest."
+  ],
+  "files": {
+    "acceptance-local.json": {
+      "description": "Acceptance ledger controls: 71 tests; preserved original textual completion observation, not a complete raw log.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "68b155be9aff488ee80323f561cfc88234a4cfc484200fee361c808f89b6d14c",
+      "size_bytes": 752
+    },
+    "acceptance-recovery.json": {
+      "description": "Separate recovery acceptance contract result and post-run source hashes; requires 154 future host names, without executing that full suite.",
+      "scope": "recovery-acceptance-contract-run",
+      "sha256": "bf4f827ee91ab7741760da7749faed26f2b71bacac23c68131b11e6310f5c961",
+      "size_bytes": 1132
+    },
+    "acceptance-recovery.log": {
+      "description": "Raw output of the separate 71-test acceptance ledger rerun during recovery.",
+      "scope": "recovery-acceptance-contract-run",
+      "sha256": "ba3e3ef27bed72c96fa9a6c4e072d847930c9417addc8e412119b903b4476902",
+      "size_bytes": 604
+    },
+    "darlingserver_call_fork_checkin.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e",
+      "size_bytes": 1377
+    },
+    "darlingserver_exec_attempts.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d",
+      "size_bytes": 12092
+    },
+    "darlingserver_exec_protocol_transport.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea",
+      "size_bytes": 11955
+    },
+    "darlingserver_filesystem_object.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f",
+      "size_bytes": 2273
+    },
+    "darlingserver_guest_metadata.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909",
+      "size_bytes": 14829
+    },
+    "darlingserver_kernel_cleanup.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "size_bytes": 3792
+    },
+    "darlingserver_process_fork_architecture.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e",
+      "size_bytes": 3061
+    },
+    "darlingserver_registry.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39",
+      "size_bytes": 6249
+    },
+    "darlingserver_startup_directories.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad",
+      "size_bytes": 4766
+    },
+    "darlingserver_workqueue_prepared.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "f23bfed1d78648d6980d22161b2386b4d72ea3fb47dd475042faabece41fe578",
+      "size_bytes": 609
+    },
+    "direct-uninstall-baseline.log": {
+      "description": "Preserved expected failures of the original uninstaller under selected guarded fixtures.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "bc7e29083d815d9ec5861ff758fd03c48d515c99cd172f15fb42948d5e98e2ce",
+      "size_bytes": 5534
+    },
+    "direct-uninstall-existing-fixed.log": {
+      "description": "Repaired legacy fixture: all 14 original scenarios passed.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "7f392fa905f981a6dc8785d001810f13f20469457fa3e2e78499660d523361d2",
+      "size_bytes": 784
+    },
+    "direct-uninstall-existing.log": {
+      "description": "Preserved legacy fixture failures before its installation attribution repair.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "0fde3602ddbca9d6b34692e420d2789798771775abc86c62265416f395de37be",
+      "size_bytes": 1458
+    },
+    "direct-uninstall-source-receipt.json": {
+      "description": "Earlier bounded uninstall controls and hashes, including original failures and all 14 repaired legacy scenarios.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "def6aa062f2c21b6f0c21f0255aa708ab28bb7d331ecf4e04523c5ef62e95f48",
+      "size_bytes": 2635
+    },
+    "direct-uninstall.log": {
+      "description": "Earlier 32-case direct-uninstall run; distinct from the current direct_uninstall.log.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "2ed7411b8be715004b05fbeb68b36510d94196c6415ecf2debfa1f167e69020c",
+      "size_bytes": 132
+    },
+    "direct_uninstall.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "34ab93adaa56e13199036b581b4bb177b19d8979db249641ac522fd034c2c20c",
+      "size_bytes": 132
+    },
+    "guest-metadata-payloads-final-asan.json": {
+      "description": "Earlier address/undefined sanitizer reader/capture receipt; prior CMake module and shell-driver inputs.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "c2fad83235ec082ac9db44a885682b0e7f5a06b346cecedda566142708edbe14",
+      "size_bytes": 2811
+    },
+    "guest-metadata-payloads-final-asan.log": {
+      "description": "Raw output for the earlier sanitizer reader/capture receipt.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909",
+      "size_bytes": 14829
+    },
+    "guest-metadata-payloads-final.json": {
+      "description": "Earlier ordinary reader/capture receipt before the later installation-order adjustment.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "350cfceac59ffa6151b2b340509aec968f17e1d8202a69c82b51f615fed43d87",
+      "size_bytes": 2769
+    },
+    "guest-metadata-payloads-final.log": {
+      "description": "Raw output for the earlier ordinary reader/capture receipt.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909",
+      "size_bytes": 14829
+    },
+    "guest-metadata-payloads-install-order-final.json": {
+      "description": "Passing installation-order-adjusted reader/capture receipt; records unchanged C++ inputs from the earlier sanitizer run.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "960e191961abd08af77b49553447be2e09f10a7adec0f9be3bb92484200b4dd6",
+      "size_bytes": 3214
+    },
+    "guest-metadata-payloads-install-order-final.log": {
+      "description": "Raw output for the installation-order-adjusted reader/capture receipt.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909",
+      "size_bytes": 14829
+    },
+    "guest_metadata_declarations.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "a2fc00a0d0b5d66b678fc35c51ad1aef4f24f86c03864e26a9d864fd95bf1a30",
+      "size_bytes": 140
+    },
+    "guest_metadata_payloads.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "e23c83b0cb91162b326851139d02570332137dab096cf797924225bd751f3a82",
+      "size_bytes": 131
+    },
+    "lifecycle-production-review-inputs.json": {
+      "description": "Source inventory for the preceding lifecycle review; no runtime result.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "2732b189ece0d3165f160ef31fa6bb6d69cbf3d2e1d806d0df73f3c80559c86e",
+      "size_bytes": 1062
+    },
+    "mldr_exec_transition.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "32af0bf834f73111f82984facb00d29b603d5db1ce4690d70071973c1d1a1b91",
+      "size_bytes": 8838
+    },
+    "mldr_xnu_exec_transition.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e",
+      "size_bytes": 11810
+    },
+    "payload-native-link-local-2.json": {
+      "description": "Corrected native harness linkage and ordinary refusal controls; no privileged positive or mount run.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "96feb9cb22b0aaf277673e01446de386951889d11078553793daecf9ab91f2e8",
+      "size_bytes": 6827
+    },
+    "payload-native-link-local.json": {
+      "description": "Preserved failed native harness linkage attempt; no privileged execution.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "f739cab636df0309ae77e25013b862ae749b7bdcf4db5b2ec23eafffb3d23dac",
+      "size_bytes": 3897
+    },
+    "payload-order-old-policy-refusal.json": {
+      "description": "Expected configuration refusal for CMP0082 OLD.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "22eff95f2ae2c6253fdb99238b693012b38d7b90d948ad0b4b316cb99ad90bc1",
+      "size_bytes": 789
+    },
+    "payload-order-original-failure.json": {
+      "description": "Preserved original CMake subdirectory installation-order reproduction.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "7e5ce1e9d591b0ae41718926e8c38987aab09390d8ccccfda383d6180dc9481e",
+      "size_bytes": 1324
+    },
+    "report.json": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "9903ebf47ace960ca66fe2d29a678c19963ba0595ef3fc4d81d67dd33a8b52c2",
+      "size_bytes": 14065
+    },
+    "root-ctest-registration.json": {
+      "description": "Extracted root CMake registration and preserved core-layout assertion comparison; no full build.",
+      "scope": "preserved-prior-evidence",
+      "sha256": "9ab392806d3cc5a3386b1711b1e13c898a41cbc16e33242fd3b1a12878823bd3",
+      "size_bytes": 8444
+    },
+    "sources-after.json": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "31fc7be54f12b1c435c561835b366b0dae2f9c5f484e09715eb7fadb4667e883",
+      "size_bytes": 186120
+    },
+    "sources-before.json": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "31fc7be54f12b1c435c561835b366b0dae2f9c5f484e09715eb7fadb4667e883",
+      "size_bytes": 186120
+    },
+    "xnu_getattrlist_basic_metadata.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f",
+      "size_bytes": 188
+    },
+    "xnu_metadata_mutations.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938",
+      "size_bytes": 43
+    },
+    "xnu_shared_path_operations.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f",
+      "size_bytes": 85
+    },
+    "xnu_vchroot_object_metadata.log": {
+      "description": "Exact copied report, source inventory or driver output from the recovered composed run.",
+      "scope": "current-composed-local-run",
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2",
+      "size_bytes": 26383
+    }
+  },
+  "format": 1,
+  "kind": "darling-payload-lifecycle-evidence-index",
+  "qualification": {
+    "ci_executed": false,
+    "full_build_executed": false,
+    "full_host_suite_executed": false,
+    "guest_executed": false,
+    "latest_complete_guest_candidate": 18,
+    "latest_complete_guest_gates": {
+      "failed": 10,
+      "not_run": 5,
+      "passed": 9,
+      "status": "NOT_QUALIFIED"
+    },
+    "mount_experiment_executed": false,
+    "privileged_native_installation_positive_executed": false,
+    "required_future_unique_host_cases": 154,
+    "runtime_qualified": false
+  },
+  "supplemental_acceptance_run": {
+    "full_host_suite_executed": false,
+    "guest_executed": false,
+    "log": "acceptance-recovery.log",
+    "receipt": "acceptance-recovery.json",
+    "reported_seconds": 3.172,
+    "required_future_host_names": 154,
+    "runtime_qualified": false,
+    "tests": 71
+  }
+}

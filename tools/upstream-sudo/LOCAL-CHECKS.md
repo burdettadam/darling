@@ -15,9 +15,9 @@ mount, remote service, workflow or full Darling build is started.
 
 | Profile | Existing actual-implementation controls |
 | --- | --- |
-| `metadata` | CMake declarations, exact catalog/manifest generations, staged installation and component/full updates |
-| `filesystem` | Server declaration snapshots and held membership, protected-input rejection, startup references, filesystem descriptors, XNU shared pathname/access adapters and retained-object metadata queries/mutations |
-| `exec` | Process attempt/check-in lifecycle, constructor/Call lifetime ownership, registry publication and factory unwinding, generated RPC transport, XNU exec caller, loader registration/completion |
+| `metadata` | CMake declarations, exact catalog/manifest generations, installed payload hashes, staged installation and component/full updates, bounded direct uninstall |
+| `filesystem` | Server declaration snapshots and held membership, installer-bound sealed payload copies, protected-input rejection, startup references, filesystem descriptors, XNU shared pathname/access adapters and retained-object metadata queries/mutations |
+| `exec` | Process attempt/check-in lifecycle, shared-owner-first initialization and rollback, prepared queue/cleanup scheduling, constructor/Call lifetime ownership, registry publication and factory unwinding, generated RPC transport, XNU exec caller, loader registration/completion |
 
 Use repeated `--profile` options to select a smaller affected batch:
 

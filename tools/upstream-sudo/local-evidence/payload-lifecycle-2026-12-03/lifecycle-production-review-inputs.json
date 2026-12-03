@@ -1,0 +1,12 @@
+{
+  "internal-include/darlingserver/process.hpp": "193eb3e71f44d8c543990d7e1ce94f1b38871513bc1fa3a76c55581fac72ccf5",
+  "internal-include/darlingserver/thread.hpp": "9e4970e1adf539f9df5be4806448e783bc7f5a9612f5baa0780c347da02a3b27",
+  "internal-include/darlingserver/server.hpp": "aa246675ab0702ed42e55207338d7d33db89acffbb850f94c9fba46d9b35d963",
+  "internal-include/darlingserver/workers.hpp": "0144774e93566645d93645a0777f128be2457987afaf0fa99de1a2c96b2961cb",
+  "internal-include/darlingserver/registry.hpp": "56a2354ba8e7cbb55eda585846fd272d44841f545d8e7ad73e04ecaceffd9549",
+  "internal-include/darlingserver/prepared-kernel-work.hpp": "341b3b5161efb2ba8d4aaef6de69dd274b9c0bdb8afebf1db9fcff294dde81da",
+  "src/process.cpp": "94c0503b2454ae9d7a035365466270b34831a5612cfb3ff5a1a2b08a26386468",
+  "src/thread.cpp": "213c4871d20901bd6413f7958f541287f8dd77e89b57e0924b4e14d61c2fb2cb",
+  "src/server.cpp": "246476221d612ff0fcdc31c8e8697774f145fd510ed2c41288c6ed5e259ba4f7",
+  "src/call.cpp": "e5dbb24578207ef3bf8ce420d3bd1a31dfd4a3dc8ca3354d80032991366eee1a"
+}

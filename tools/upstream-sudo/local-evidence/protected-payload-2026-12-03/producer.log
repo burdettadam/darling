@@ -1,0 +1,33 @@
+-- Found Python3: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 (found suitable version "3.12.16", minimum required is "3.7") found components: Interpreter
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-fixture
+-- Install configuration: ""
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-fixture/installed/libexec/darling/private/file
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-fixture/installed/libexec/darling/alias
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-fixture/installed/libexec/darling/private/tmp/child
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-fixture/installed/share/darling/guest-metadata/core.json
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-fixture/installed/share/darling/guest-metadata/generation.manifest
+Guest metadata payloads: recorded 2 regular files; SHA256 7cca9e1a619f9d1a97433cb551f1d552f70d8405b49f9dbac500963204fb5af1
+-- Found Python3: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 (found suitable version "3.12.16", minimum required is "3.7") found components: Interpreter
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-descendant
+-- Install configuration: ""
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-descendant/installed/libexec/darling/private/file
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-descendant/installed/libexec/darling/alias
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-descendant/installed/libexec/darling/private/tmp/child
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-descendant/installed/share/darling/guest-metadata/core.json
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-descendant/installed/share/darling/guest-metadata/generation.manifest
+Guest metadata payloads: recorded 3 regular files; SHA256 ffd72c295020d45d16bb3e049e44468423ee726d428c50413a0a9fd42f5bfa3c
+-- Found Python3: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 (found suitable version "3.12.16", minimum required is "3.7") found components: Interpreter
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-conflict
+-- Install configuration: ""
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-conflict/installed/libexec/darling/private/file
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-conflict/installed/libexec/darling/alias
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-conflict/installed/libexec/darling/private/tmp/child
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-conflict/installed/share/darling/guest-metadata/core.json
+-- Installing: /workspace/scratch/4f20db6481f9/native-protected-payload-local-1/producer-conflict/installed/share/darling/guest-metadata/generation.manifest
+Guest metadata payloads: recorded 2 regular files; SHA256 4325987bced3e151e552278deea43adbf225b2cc943617676c801c9cec4f8b1a

@@ -193,6 +193,18 @@ identifiers and are not emitted in the catalog. `format: 1` versions this build
 declaration artifact; it does not choose the later runtime ownership persistence
 format.
 
+## Installed regular-file payload record
+
+The ordinary full install now runs the separate
+`darling_install_guest_metadata_payloads()` finalizer after payload and catalog
+installation. It writes `payloads.manifest`, identifying the exact declaration
+generation and the size/SHA-256 of every declared regular file. Catalog-only
+installs retain the existing declaration API. Component catalog updates
+withdraw a previous payload record; they do not publish a new complete one.
+See [installed payload observations](guest-metadata-payloads.md) for the strict
+format, native descriptor reads, bounds, immutable server capture and the
+remaining transaction/authority limits.
+
 ## Admission, updates, and cleanup remain separate
 
 A successful configure/install operation and a well-formed catalog do not
@@ -219,9 +231,10 @@ pathname cannot identify the origin of a pre-existing prefix or mirrored upper
 object. Holding a declared inode does not make its payload bytes immutable.
 
 Installation update/removal is not an atomic generation protocol here. A stale
-catalog can remain after a component stops declaring objects or after direct
-uninstall: the current `tools/uninstall` does not remove this new share
-directory. Catalog presence therefore cannot establish installation presence,
+catalog can remain after a component stops declaring objects. Direct uninstall
+now uses a validated generation's explicit catalog inventory and conservatively
+recognizes a matching payload manifest; unlisted or unvalidated metadata is
+retained and reported. Catalog presence cannot establish installation presence,
 current component selection, completeness, freshness, or authority. A new full
 manifest does not silently remove retired component catalogs. The protected
 snapshot reader rejects any extra catalog, so the installation owner must

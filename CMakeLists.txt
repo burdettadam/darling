@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 3.14)
 
 SET(CMAKE_SYSTEM_NAME Linux)
 
@@ -295,6 +295,13 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/guest-metadata-declarations.py)
 	set_tests_properties(guest_metadata_declarations PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_metadata_payloads
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/guest-metadata-payloads.py)
+	set_tests_properties(guest_metadata_payloads PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME direct_uninstall
+		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/direct-uninstall.py)
+	set_tests_properties(direct_uninstall PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME android_layout
 		COMMAND ${CMAKE_COMMAND} -P ${CMAKE_SOURCE_DIR}/tests/android-layout.cmake)
 	add_test(NAME architecture
@@ -379,10 +386,21 @@ include(darling_swift)
 # Whether this is an Android build; the subdirectories use the result
 darling_host_is_android(DARLING_ANDROID_HOST)
 
-add_subdirectory(src)
+if(NOT DEBIAN_PACKAGING)
+	# For a full direct install, run before payload rules, including src. CMP0082 NEW
+	# (CMake 3.14) preserves this declaration order through subdirectory installs.
+	# Staged (DESTDIR) installs must not touch running instances.
+	install(CODE "if (\"\$ENV{DESTDIR}\" STREQUAL \"\")
+		execute_process(COMMAND bash \"${DARLING_TOP_DIRECTORY}/tools/shutdown-user.sh\" \"\${CMAKE_INSTALL_PREFIX}\"
+			RESULT_VARIABLE DARLING_SHUTDOWN_RESULT)
+		if (NOT DARLING_SHUTDOWN_RESULT STREQUAL \"0\")
+			message(FATAL_ERROR \"Running Darling containers could not be shut down; installation stopped\")
+		endif()
+	endif()")
+endif(NOT DEBIAN_PACKAGING)
 
-verify_sdk_header_include()
-
+# Create the base directories and aliases before component installs use them.
+# CMP0082 NEW preserves this order instead of moving all root rules before src.
 install(DIRECTORY DESTINATION libexec/darling/private)
 install(DIRECTORY DESTINATION libexec/darling/private/etc)
 install(DIRECTORY DESTINATION libexec/darling/private/var)
@@ -483,20 +501,17 @@ darling_declare_guest_metadata(PATH private/etc/mtab TYPE symlink UID 0 GID 0 MO
 darling_declare_guest_metadata(PATH private/etc/localtime TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/localtime)
 darling_declare_guest_metadata(PATH usr/share/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/usr/share/zoneinfo)
 darling_declare_guest_metadata(PATH private/var/db/timezone/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /usr/share/zoneinfo)
+
+add_subdirectory(src)
+
+verify_sdk_header_include()
+
 darling_install_guest_metadata_declarations()
 
-if(NOT DEBIAN_PACKAGING)
-	# only for direct installs; staged (DESTDIR) installs are packaging and must not touch running instances
-	# a container left running would keep using the files being replaced
-	install(CODE "if (\"\$ENV{DESTDIR}\" STREQUAL \"\")
-		execute_process(COMMAND bash \"${DARLING_TOP_DIRECTORY}/tools/shutdown-user.sh\" \"${CMAKE_INSTALL_PREFIX}\"
-			RESULT_VARIABLE DARLING_SHUTDOWN_RESULT)
-		if (NOT DARLING_SHUTDOWN_RESULT STREQUAL \"0\")
-			message(FATAL_ERROR \"Running Darling containers could not be shut down; installation stopped\")
-		endif()
-	endif()")
-endif(NOT DEBIAN_PACKAGING)
+# Capture regular-file bytes only after the full ordinary install has completed.
+# Component installs leave a partial declaration set without a payload receipt.
+darling_install_guest_metadata_payloads()
 
 add_custom_target(uninstall
-	COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/uninstall
+	COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/uninstall "${CMAKE_INSTALL_PREFIX}"
 	COMMENT "Uninstall Darling and kernel module")

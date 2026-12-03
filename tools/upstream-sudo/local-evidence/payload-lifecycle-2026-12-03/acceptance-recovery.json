@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python3",
+    "-I",
+    "tools/upstream-sudo/tests/acceptance.py"
+  ],
+  "execution": "direct local invocation during recovery",
+  "exit_code": 0,
+  "format": 1,
+  "full_host_suite_executed": false,
+  "guest_executed": false,
+  "kind": "acceptance-contract-local-tests",
+  "log": {
+    "file": "acceptance-recovery.log",
+    "sha256": "ba3e3ef27bed72c96fa9a6c4e072d847930c9417addc8e412119b903b4476902",
+    "size_bytes": 604
+  },
+  "reported_seconds": 3.172,
+  "required_future_host_names": 154,
+  "runtime_qualified": false,
+  "scope": "Local acceptance ledger contract only; requires every expected name and preserves missing/failed evidence as failure.",
+  "source_hashes_recorded_after": {
+    "tools/upstream-sudo/acceptance.py": "c1b4fb0e1a070025aa03627ba38bc00f37f79fc8d1cecf64b01071df02c67b09",
+    "tools/upstream-sudo/tests/acceptance.py": "b2c81ed0d99aa453023beeb51a37668f9b73f9191173ed09c3cfda09aab03389"
+  },
+  "source_inventory_scope": "Source hashes were recorded after the completed invocation; no before/after source-stability observation is claimed for this separate rerun.",
+  "tests": 71
+}

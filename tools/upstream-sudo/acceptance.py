@@ -181,6 +181,10 @@ COMPONENT_HOST_CASES = (
     "xnu_shared_path_operations",
     "xnu_metadata_mutations",
     "darlingserver_registry",
+    "guest_metadata_payloads",
+    "direct_uninstall",
+    "darlingserver_workqueue_prepared",
+    "darlingserver_kernel_cleanup",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 
