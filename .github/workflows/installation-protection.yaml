@@ -30,10 +30,18 @@ jobs:
           test "$(git config -f .gitmodules --get submodule.src/external/darlingserver.url)" = "https://github.com/burdettadam/darlingserver.git"
           timeout -s KILL 90 git -c protocol.file.allow=never submodule update --init --depth=1 -- src/external/darlingserver
 
+      - name: Install the distribution CMake under native system protection
+        run: |
+          set -euo pipefail
+          sudo -n /usr/bin/timeout -s KILL 60 /usr/bin/apt-get update
+          sudo -n /usr/bin/env DEBIAN_FRONTEND=noninteractive /usr/bin/timeout -s KILL 90 \
+            /usr/bin/apt-get install -y --no-install-recommends cmake
+
       - name: Observe protected installation snapshots with ordinary native children
         id: measure
         run: |
           set -euo pipefail
+          export PATH=/usr/bin:/bin
           timeout -s KILL 180 python3 -B tools/upstream-sudo/installation-protection/run.py \
             --work "$RUNNER_TEMP/installation-protection-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
 

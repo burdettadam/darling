@@ -34,8 +34,12 @@ observations, not a reproducible-toolchain attestation.
 CMake is discovered once from the original hosted `PATH`, resolved to an
 absolute regular executable, and subjected to the same native ownership/mode
 inventory before use. Its resolved path, version and hash are recorded, and that
-same path is used for every producer build and subsequent inventory. No package
-installation or fallback to an unverified tool is performed.
+same path is used for every producer build and subsequent inventory. The hosted
+workflow installs Ubuntu's ordinary CMake package with bounded apt commands and
+uses `/usr/bin:/bin` for this step: the image's `/usr/local/bin/cmake` did not
+meet those native protection checks. There is no fallback to an unverified tool
+and no change to the protection criteria. This prerequisite installation does
+not build or install Darling or run a guest.
 
 The ordinary build runs the actual CMake declaration producer for three fixed
 catalog variants. Exact catalog and manifest bytes are embedded in the probe.

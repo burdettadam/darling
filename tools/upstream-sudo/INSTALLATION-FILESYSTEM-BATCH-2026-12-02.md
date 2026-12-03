@@ -221,6 +221,16 @@ The [local record](native-installation-evidence/cmake-discovery-local.json)
 preserves their source hashes and commands. No privileged operation ran locally;
 the new hosted result must be recorded against its own source commit.
 
+The second bounded attempt, [run 47045438751, attempt 1](https://github.com/burdettadam/darling/actions/runs/47045438751),
+used source `b4b633a10aeef6716cd9da4d4e4845dad0b79254`. It correctly found
+`/usr/local/bin/cmake`, but that file failed the existing native dependency
+protection check before the build or fixture began. Its
+[metadata](native-installation-evidence/attempt-2.json) and
+[log](native-installation-evidence/attempt-2.log) remain separate. The next setup
+uses Ubuntu's ordinary CMake package under `/usr/bin`, installed with bounded
+apt commands on the same disposable runner. The controller's protection and
+qualification requirements are unchanged.
+
 ## Remaining work and qualification
 
 No full Darling build or guest CI was launched for this local increment.

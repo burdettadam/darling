@@ -1,0 +1,18 @@
+{
+  "id": 47045438751,
+  "run_attempt": 1,
+  "head_sha": "b4b633a10aeef6716cd9da4d4e4845dad0b79254",
+  "head_branch": "test/sudo-installation-protection",
+  "html_url": "https://github.com/burdettadam/darling/actions/runs/47045438751",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-03T05:49:51Z",
+  "run_started_at": "2026-12-03T05:49:51Z",
+  "updated_at": "2026-12-03T05:50:04Z",
+  "job_id": 144043944990,
+  "native_execution": "not_run",
+  "production_protected_snapshot_observed": false,
+  "failure": "Prerequisite tool protection: discovered /usr/local/bin/cmake fails the existing native dependency root-owner/mode/file checks; controller stopped before building or creating a native fixture."
+}
+
