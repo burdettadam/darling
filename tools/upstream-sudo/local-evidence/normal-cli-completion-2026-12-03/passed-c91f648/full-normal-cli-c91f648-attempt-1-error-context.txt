@@ -1,0 +1,60 @@
+[ 97%] Linking C shared library Kerberos
+ld: warning: pointer not aligned at address 0x13744 (_krb5_gss_oid_array + 52 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x1372C (_krb5_gss_oid_array + 28 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13714 (_krb5_gss_oid_array + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AB4 (_gss_c_nt_user_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13ACC (_gss_c_nt_machine_uid_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AE4 (_gss_c_nt_string_uid_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AFC (_gss_c_nt_hostbased_service_x_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B14 (_gss_c_nt_hostbased_service_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B3C (_gss_c_nt_anonymous_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B54 (_gss_c_nt_export_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B74 (_gss_krb5_nt_principal_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B94 (_gss_krb5_nt_principal_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13BDC (_gss_krb5_mechanism_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13BFC (_gss_krb5_mechanism_old_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+[ 97%] Built target Kerberos
+[ 97%] Linking C shared library libgssapiv2.2.0.18.so
+[ 97%] Built target sasl_gssapi
+[ 97%] Linking C executable telnet
+[ 97%] Built target telnetexe
+[ 97%] Linking C executable dig
+[ 97%] Linking C shared library libcurl.4.dylib
+[ 98%] Built target curl
+[ 98%] Linking C executable host
+[ 98%] Built target dig
+[ 98%] Linking C executable nslookup
+[ 98%] Built target host
+[ 98%] Linking C executable nsupdate
+[ 98%] Built target nslookup
+[ 98%] Linking C executable delv
+[ 98%] Built target nsupdate
+[ 98%] Linking C executable ddns-confgen
+[ 98%] Built target delv
+[ 98%] Built target ddns-confgen
+[ 98%] Linking C executable ssh
+[ 98%] Built target ssh
+[ 98%] Linking C executable scp
+[ 98%] Linking C executable sshd
+[ 98%] Built target sshd
+[ 98%] Built target scp
+[ 98%] Linking C executable ssh-add
+[ 98%] Linking C executable ssh-agent
+[ 98%] Built target ssh-add
+[ 98%] Linking C executable ssh-keygen
+[ 98%] Built target ssh-agent
+[ 98%] Linking C executable ssh-keysign
+[ 99%] Built target ssh-keygen
+[ 99%] Linking C executable ssh-pkcs11-helper
+[ 99%] Built target ssh-keysign
+[ 99%] Linking C executable ssh-keyscan
+[ 99%] Built target ssh-pkcs11-helper
+[ 99%] Built target ssh-keyscan
+[ 99%] Linking C executable sftp-server
+[ 99%] Linking C executable sftp
+[ 99%] Built target sftp-server
+[ 99%] Linking C executable sshd-keygen-wrapper
+[ 99%] Built target sftp
+[ 99%] Built target sshd-keygen-wrapper
+[ 99%] Linking C executable curl
+[100%] Built target curlexe

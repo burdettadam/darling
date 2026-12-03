@@ -1,0 +1,3 @@
+[ 50%] Building C object CMakeFiles/mldr.dir/program.c.o
+[100%] Linking C executable mldr
+[100%] Built target mldr

@@ -1,0 +1,23 @@
+{
+  "root_head": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "server_head": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "full_build_passed": false,
+  "full_build_seconds": 12.837,
+  "full_build_exit_code": 2,
+  "full_build_source_unchanged": true,
+  "failure": "Inherited ordinary generated RPC include precedes the target SYSTEM generated include; unused dserver_callnum_to_string fails -Werror,-Wunused-function.",
+  "fix": "Mark parent generated RPC directory SYSTEM only for dserver_process_filesystem_test and only when the parent generator target exists.",
+  "patched_actual_target_build_passed": true,
+  "patched_actual_target_build_seconds": 12.035,
+  "patched_actual_ctest_passed": true,
+  "patched_actual_ctest_controls": 146,
+  "generated_rpc_bytes_unchanged": true,
+  "warning_flags_unchanged": true,
+  "patch_sha256": "a43878c9c87d55842173aa4ebfcc924b4728b85c63a8fa05f55172bfd82d7d58",
+  "full_patched_build_performed": false,
+  "staged_installation": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "configured_catalogs_unchanged_from": "57d514c4b8660942d93336773a4255031c12db11",
+  "next": "Root adopts the minimal patch and supplies committed tuple; repeat clean full build before fresh private staging."
+}

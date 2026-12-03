@@ -1,0 +1,14 @@
+{
+  "time_utc": "2026-12-03T18:46:56.494575+00:00",
+  "tool": "GNU find, default no-follow traversal",
+  "type_counts": {
+    "l": 1276,
+    "d": 993,
+    "f": 9578
+  },
+  "native_owner_counts": {
+    "1000:1000": 11847
+  },
+  "matches_python_census": true,
+  "native_metadata_is_not_guest_policy": true
+}

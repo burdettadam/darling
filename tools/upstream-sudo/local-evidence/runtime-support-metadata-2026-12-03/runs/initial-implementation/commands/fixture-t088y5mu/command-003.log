@@ -1,0 +1,8 @@
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:222 (message):
+  Guest metadata declarations: PATH traverses a declared non-directory
+  ancestor
+Call Stack (most recent call first):
+  CMakeLists.txt:124 (darling_declare_guest_metadata)
+
+
+-- Configuring incomplete, errors occurred!

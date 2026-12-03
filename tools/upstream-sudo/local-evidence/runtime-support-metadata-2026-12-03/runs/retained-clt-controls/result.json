@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "seconds": 3.139231014996767,
+  "inputs": 2707,
+  "source_unchanged": true,
+  "log_sha256": "16c5077a6cae139a5ece8057e5ea675f54a06addda8a07a97a9f9fccf44a4c6a",
+  "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/retained-clt-controls/request.json"
+}

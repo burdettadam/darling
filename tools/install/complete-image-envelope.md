@@ -171,11 +171,11 @@ external hard links and symlink hard links are refused. These checks preserve
 the existing publisher contract and do not reinterpret the separate indexed
 OverlayFS observations or their still-failing symlink-link-count requirements.
 
-Inherited limits are 128 catalogs, 4,096 nonroot entries, 64 path components,
+Inherited limits are 128 catalogs, 16,384 nonroot entries, 64 path components,
 4,095 printable-ASCII relative-path characters, 1 GiB per regular file, 16 GiB
 of declared regular bytes, and the publisher's aggregate metadata limit. The
-CMake alias declarations additionally cap the total membership at 4,096 and
-the number of groups at 2,048. Source contents are reread around publication;
+CMake alias declarations additionally cap the total membership at 16,384 and
+the number of groups at 8,192. Source contents are reread around publication;
 the implementation favors a bounded explicit check over an incremental cache.
 
 ## Publication and failure semantics

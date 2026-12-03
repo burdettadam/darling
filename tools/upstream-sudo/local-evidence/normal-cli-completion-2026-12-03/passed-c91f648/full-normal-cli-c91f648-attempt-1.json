@@ -1,0 +1,92 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--parallel",
+    "2"
+  ],
+  "expected_root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "expected_server": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "configure_receipt": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/configure-1.json",
+  "configure_receipt_sha256": "37b4f97634018961302e6a88105076f467847a00fe372b95a923261ab815eed7",
+  "max_seconds": 1200,
+  "reserve_bytes": 3221225472,
+  "jobs": 2,
+  "source_before": {
+    "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "server_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+    "root_status": "",
+    "server_status": ""
+  },
+  "system_installation": false,
+  "guest_execution": false,
+  "executed": true,
+  "status": "passed",
+  "exit_code": 0,
+  "seconds": 79.283,
+  "source_after": {
+    "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "server_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_unchanged": true,
+  "tools": [
+    {
+      "path": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "resolved": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "sha256": "57452fa01ed0f69552c06d3e25edd0d9375347b982dfb709393526cb45396d6b"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "resolved": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "resolved": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+    }
+  ],
+  "samples": [
+    {
+      "time_utc": "2026-12-03T19:08:47.354980+00:00",
+      "elapsed_seconds": 0.0,
+      "available_disk_bytes": 9746665472,
+      "available_memory_bytes": 8861659136
+    },
+    {
+      "time_utc": "2026-12-03T19:08:47.410164+00:00",
+      "elapsed_seconds": 0.055,
+      "available_disk_bytes": 9746661376,
+      "available_memory_bytes": 8861339648
+    },
+    {
+      "time_utc": "2026-12-03T19:09:17.429825+00:00",
+      "elapsed_seconds": 30.075,
+      "available_disk_bytes": 9217261568,
+      "available_memory_bytes": 8591966208
+    },
+    {
+      "time_utc": "2026-12-03T19:09:47.448723+00:00",
+      "elapsed_seconds": 60.094,
+      "available_disk_bytes": 9030922240,
+      "available_memory_bytes": 8554590208
+    },
+    {
+      "time_utc": "2026-12-03T19:10:05.457820+00:00",
+      "elapsed_seconds": 78.103,
+      "available_disk_bytes": 8607674368,
+      "available_memory_bytes": 8454467584
+    }
+  ],
+  "log": "full-normal-cli-c91f648-attempt-1.log",
+  "log_sha256": "5d41cf6eb5282f0075b430358778577eef3a12aca787c7509798c76553ff76df",
+  "log_bytes": 106925,
+  "progress": "full-normal-cli-c91f648-attempt-1-progress.jsonl",
+  "first_error_line": null,
+  "error_context": "full-normal-cli-c91f648-attempt-1-error-context.txt",
+  "monitor_error": null,
+  "automatic_retry": false
+}

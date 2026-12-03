@@ -1,0 +1,4652 @@
+{
+  ".": {
+    "files": {
+      ".github/workflows/managed-volume-backend.yaml": {
+        "bytes": 2593,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a59ab171729e61b2edd6856f0f1133448b150b07700fc41f6035971b02f0160e",
+        "source": "git"
+      },
+      ".github/workflows/native-generation-fid.yaml": {
+        "bytes": 4311,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "edd033e401df8d6ee12dced46b4b8736faa2040038d3dfcadc832dde6aebed4e",
+        "source": "git"
+      },
+      ".gitmodules": {
+        "bytes": 15574,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+        "source": "git"
+      },
+      "CMakeLists.txt": {
+        "bytes": 28064,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "94a309ca4c744dccb67d0b58398e210a7bc730797b12f22711df7f45ab2c7f09",
+        "source": "source-overlays/94a309ca4c744dccb67d0b58398e210a7bc730797b12f22711df7f45ab2c7f09.txt"
+      },
+      "cmake/FindFFmpeg.cmake": {
+        "bytes": 2501,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "55b4dfd2c108711be143c77d7196b1ffc383f139bcacd285a4cded73ccb912da",
+        "source": "git"
+      },
+      "cmake/FindPulseAudio.cmake": {
+        "bytes": 460,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2a6f839aa5eada78f870ffebf491ed75143fb7577939d9f213408cdf0d575b4b",
+        "source": "git"
+      },
+      "cmake/FindSetcap.cmake": {
+        "bytes": 235,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "72b83d0daed3a940eb3cf58e50a43a9cedaab21f6b0e0fc42c1893d983eb012b",
+        "source": "git"
+      },
+      "cmake/InstallSymlink.cmake": {
+        "bytes": 2509,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5",
+        "source": "git"
+      },
+      "cmake/MacroEnsureOutOfSourceBuild.cmake": {
+        "bytes": 539,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "127a9c177f1b592ed7678c829b8d726dba88e1c6c5f677021fe8ffe90ee45386",
+        "source": "git"
+      },
+      "cmake/PipeWire.cmake": {
+        "bytes": 2588,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d3b98d13b008dac331ef41824d0e4fc78c4acace77c2441d593f56d80e1e4361",
+        "source": "git"
+      },
+      "cmake/architecture.cmake": {
+        "bytes": 12669,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2abe005fa61013eeeeb01d1abf7eb98be86b82e38fe5935df16a5b69eaa06973",
+        "source": "git"
+      },
+      "cmake/clang_version_check.cmake": {
+        "bytes": 1945,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "abfd9d28ee7ffa760e96dca923eeceb2f5ff7f94a9397a9f9a32d5db3721d30a",
+        "source": "git"
+      },
+      "cmake/compiler_include.cmake": {
+        "bytes": 1115,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "961a05e8f24df02b386204d4d7a7334e667ba3d591eac3a55286da6665312303",
+        "source": "git"
+      },
+      "cmake/create_symlink.cmake": {
+        "bytes": 370,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a6d4b43b0a28257aa56dfc75cf0be16cfc47660d7f8812dd14b8f3c67fd3cd52",
+        "source": "git"
+      },
+      "cmake/darling_android.cmake": {
+        "bytes": 1716,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "34955b61a65eee884f5868e5ef7b5d7e43887e89b1fcaa4e284fe44abc38e8b7",
+        "source": "git"
+      },
+      "cmake/darling_bundle.cmake": {
+        "bytes": 326,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5a57e8eacd7d42e8f77f28e080ac153ce3379ddb671aab8f84882dcdcf5a552e",
+        "source": "git"
+      },
+      "cmake/darling_cctools_metadata.cmake": {
+        "bytes": 2210,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bc1242a9618b658cffc36329e6441ef5f667a5c7f0fed65697ee4e64280de430",
+        "source": "git"
+      },
+      "cmake/darling_clt_directories.cmake": {
+        "bytes": 1097,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a13c416fcc2c44eba8c5880bc4b7062e9b0b40fe272753d44293d7a8cb31ea85",
+        "source": "git"
+      },
+      "cmake/darling_complete_image.cmake": {
+        "bytes": 11152,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+        "source": "source-overlays/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+      },
+      "cmake/darling_exe.cmake": {
+        "bytes": 1695,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "39162f311ba7f569531981470eae7bf5291e8eda7dc39fec0bbc7e411e144adb",
+        "source": "git"
+      },
+      "cmake/darling_framework.cmake": {
+        "bytes": 16689,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6cbda92b799795f3e68439360fa4f06e9729736871412b74c5b9be193fd9af21",
+        "source": "git"
+      },
+      "cmake/darling_framework_ownership.cmake": {
+        "bytes": 3482,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5fd0d7978b3115b6eaedaaa3b5dae1e375a7dca85bcd5e8c4d3dfaae3a266b38",
+        "source": "git"
+      },
+      "cmake/darling_guest_metadata.cmake": {
+        "bytes": 18867,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+        "source": "source-overlays/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+      },
+      "cmake/darling_install_library.cmake": {
+        "bytes": 7702,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "280850c607ad2378162768a83b24e176a5ce83dd451da391354bcd3512cda82f",
+        "source": "git"
+      },
+      "cmake/darling_lib.cmake": {
+        "bytes": 9634,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752",
+        "source": "git"
+      },
+      "cmake/darling_library_directories.cmake": {
+        "bytes": 1724,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "22f42e1bc5aa1220fff8ea9ddda8cdf09386bd75b109727a5188515bb4c5457c",
+        "source": "git"
+      },
+      "cmake/darling_mig_metadata.cmake": {
+        "bytes": 4934,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7",
+        "source": "source-overlays/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+      },
+      "cmake/darling_open_source_sdk.cmake": {
+        "bytes": 8968,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7da0f2ac71d6fa5292a6354457d89fa86ff2f4603b13fa95c01095936ebaff65",
+        "source": "git"
+      },
+      "cmake/darling_parse_components.cmake": {
+        "bytes": 4031,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8",
+        "source": "git"
+      },
+      "cmake/darling_prefpane.cmake": {
+        "bytes": 3220,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bccad57ceaae964dd8a432995956cc2415edb2a50c77a3262fad01587fa417b4",
+        "source": "git"
+      },
+      "cmake/darling_static_lib.cmake": {
+        "bytes": 2548,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "08bb09ccaa3afebf92b6d381b6b3003bb08b8a8e0a8596162cbc3ad8f3b707cf",
+        "source": "git"
+      },
+      "cmake/darling_sudo_provider.cmake": {
+        "bytes": 2594,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e",
+        "source": "git"
+      },
+      "cmake/darling_swift.cmake": {
+        "bytes": 18068,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "aa40217a4988fb84cc4c1202ec90de6751b96b9a5ca820ad3399eb893fc283b2",
+        "source": "git"
+      },
+      "cmake/darling_terminfo_metadata.cmake": {
+        "bytes": 3257,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e",
+        "source": "source-overlays/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+      },
+      "cmake/dsym.cmake": {
+        "bytes": 2337,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "18aa087de570a60b2ec683dda4f36f3295c01c5e38e90867bd81ae036ff9c040",
+        "source": "git"
+      },
+      "cmake/guest-metadata-payloads.md": {
+        "bytes": 9181,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ac36a236267a7bc68a8a16095faa7a237c235cf3c8b6089202776344503a0382",
+        "source": "source-overlays/ac36a236267a7bc68a8a16095faa7a237c235cf3c8b6089202776344503a0382.txt"
+      },
+      "cmake/guest-metadata-payloads.py": {
+        "bytes": 15161,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+        "source": "source-overlays/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+      },
+      "cmake/guest-metadata.md": {
+        "bytes": 18710,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2d46a49d367fba9dae2234a171554a1aa1ae42106d7371f06416bf6abb308a09",
+        "source": "git"
+      },
+      "cmake/mig.cmake": {
+        "bytes": 5306,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e",
+        "source": "source-overlays/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+      },
+      "cmake/pyc.cmake": {
+        "bytes": 1083,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0e2d4eb170efb533d82450a3b5c02b1d60be5433917531e56a2d92889b678fd5",
+        "source": "git"
+      },
+      "cmake/setcap.cmake": {
+        "bytes": 1099,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fd52f7ad0079865f4f1af4c09771862d2f267a9417bb1f93b8cb4db28f3b5a03",
+        "source": "git"
+      },
+      "cmake/swift_dylib_map.cmake": {
+        "bytes": 6300,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bcb024e4572d39384ea982d1478cae46a277900182bedbfadfe9d738009bbd4a",
+        "source": "git"
+      },
+      "cmake/swift_toolchain.cmake": {
+        "bytes": 5869,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cc0ef789bcdb37101705943ff4e588f84c3411f8fd87c08c9acc93415619c635",
+        "source": "git"
+      },
+      "cmake/terminfo-source-inventory.json": {
+        "bytes": 565281,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b",
+        "source": "source-overlays/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+      },
+      "cmake/use_ld64.cmake": {
+        "bytes": 23526,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "84e4f48125df773500ae81efccf9b96114ed1f9117bd175102f6c8f479ac99d7",
+        "source": "git"
+      },
+      "cmake/verify-terminfo-source.py": {
+        "bytes": 9900,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6",
+        "source": "source-overlays/58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6.txt"
+      },
+      "cmake/versioner.cmake": {
+        "bytes": 744,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "26c21e43f37bb39a4a928965af17bd7b2042339029b1e861277bc5aa986e83ae",
+        "source": "git"
+      },
+      "cmake/wrap_elf.cmake": {
+        "bytes": 2210,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "beba6147fe375c9e4a29467be7ce17eb60481c0cac443f5b05933b8d63bcb71a",
+        "source": "git"
+      },
+      "cmake/xcproj.cmake": {
+        "bytes": 1434,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cfa5250d2e426fd69ab08f575592b2acad4f28440760663c24fcd7191eb84af6",
+        "source": "git"
+      },
+      "debian/compat": {
+        "bytes": 3,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469",
+        "source": "git"
+      },
+      "debian/control": {
+        "bytes": 6567,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eefa02954a3281c04f86df8e4e9fc520a20428bd9a2573633a6a610065f5536f",
+        "source": "git"
+      },
+      "debian/copyright": {
+        "bytes": 670,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f67955decd343f3b86815f547d54f984de188dc60924e7604183a597d89be9a9",
+        "source": "git"
+      },
+      "debian/darling-cli-devenv-gui-common.install": {
+        "bytes": 28,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7d608f5ecd4fb46a2154e89ce42f059a667bb01d56ff9150b312ec614dd1645f",
+        "source": "git"
+      },
+      "debian/darling-cli-devenv-gui-stubs-common.install": {
+        "bytes": 34,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da3d4480503d85e1483f520d3f728cfc5e087fa5bb9bd51f3590f7e18488b2d6",
+        "source": "git"
+      },
+      "debian/darling-cli-devenv.install": {
+        "bytes": 17,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "96bb7912daf3c8f6360fade70b084c2e6d4bc3154fd1da8a43cbe1d8f59e2132",
+        "source": "git"
+      },
+      "debian/darling-cli-extra.install": {
+        "bytes": 16,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "404faae99364c5bf34c0abaf453d32eadb36c75d905605ae56e6b1d13d729c50",
+        "source": "git"
+      },
+      "debian/darling-cli-gui-common.install": {
+        "bytes": 21,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7d0296430c3d33d85f4822dce7b665659fcf85fba51c7ddcfd3397c6a4dcc284",
+        "source": "git"
+      },
+      "debian/darling-cli-python2-common.install": {
+        "bytes": 25,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c7eb1987a1303491fe88b24d9b515734e2c43793fdb82565db3f2c1f8fcbc75b",
+        "source": "git"
+      },
+      "debian/darling-cli.install": {
+        "bytes": 10,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "33992d385983f10dfae94b5f641bf069391774afbd9009ff87628eda90ac419c",
+        "source": "git"
+      },
+      "debian/darling-core-native.install": {
+        "bytes": 18,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cc08ceab90bcf9bb07ca90268c7acb2163faeaddde2951b5c54d8a75ead86c32",
+        "source": "git"
+      },
+      "debian/darling-core.install": {
+        "bytes": 155,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "58f00b2eca009cda207a4bcc3e7366667821a49e5f87075de544afa901d24e7b",
+        "source": "git"
+      },
+      "debian/darling-core.postinst": {
+        "bytes": 386,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+        "source": "git"
+      },
+      "debian/darling-core.postrm": {
+        "bytes": 2262,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+        "source": "git"
+      },
+      "debian/darling-core.prerm": {
+        "bytes": 201,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+        "source": "git"
+      },
+      "debian/darling-core.triggers": {
+        "bytes": 228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622",
+        "source": "git"
+      },
+      "debian/darling-ffi.install": {
+        "bytes": 10,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "02b5a604aae5efab663123baf44cf71a56546192d7b56790e635a397be8ee59a",
+        "source": "git"
+      },
+      "debian/darling-gui-stubs.install": {
+        "bytes": 16,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0ff2aacb753f3dfd47c82f7908d17132c24b33969dcdd75f26ce01bacf165625",
+        "source": "git"
+      },
+      "debian/darling-gui.install": {
+        "bytes": 10,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c1a189749ab902d845ec826076005ebde517e32a83e281191acb4726427a942b",
+        "source": "git"
+      },
+      "debian/darling-iokitd-cli-devenv-gui-common.install": {
+        "bytes": 35,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "117db3ec55fa0e5ced99cd0069874559f57d956f9bfa4bdedc8d5c2b78fc5e41",
+        "source": "git"
+      },
+      "debian/darling-iokitd.install": {
+        "bytes": 13,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dd3ac4b85027b37e986316e6d5eab8ab8b2f994bf160dfd713eb30acbd096914",
+        "source": "git"
+      },
+      "debian/darling-iosurface.install": {
+        "bytes": 16,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bbb783c5a2f202c3ec3135c56a05dee1a06e77427c87b925963686d2a2c58a1a",
+        "source": "git"
+      },
+      "debian/darling-jsc.install": {
+        "bytes": 10,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6ab456bd7b1a5255a657898b3153468ffed63c2371bf7a91461336479b49481e",
+        "source": "git"
+      },
+      "debian/darling-perl.install": {
+        "bytes": 11,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f5a4630f83f323fdabc4f0de4467f3496f1559fb158ad39766d36f52e13bd195",
+        "source": "git"
+      },
+      "debian/darling-pyobjc.install": {
+        "bytes": 13,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7119f09b75a09604e03cf7986ee77d9d3a952ed4e9f6c8d0568c3349a8f728a1",
+        "source": "git"
+      },
+      "debian/darling-python2.install": {
+        "bytes": 14,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2aa2ebc60d4798b6870a8f8a56213b978ab1ac59085e4f3f35498b6663a9f8ab",
+        "source": "git"
+      },
+      "debian/darling-ruby.install": {
+        "bytes": 11,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1e19780113db047edabb98fb77ed9afad930d0d5a028418f8e196a69b3aae8ac",
+        "source": "git"
+      },
+      "debian/darling-system.install": {
+        "bytes": 13,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cf88ecb547ab56dcd20d6427dde83a28a90a9bf7029663910b265475770aa44f",
+        "source": "git"
+      },
+      "debian/darling.lintian-overrides": {
+        "bytes": 718,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dea235769ea2d5f8f715c6c6649f07b34f30898f0c1eeb5cc61327c117be68e0",
+        "source": "git"
+      },
+      "debian/rules": {
+        "bytes": 5343,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "cdb3dc296dd5a4b12eefd4072c67368284f9161a5d98c18469a1f792dcdc93e9",
+        "source": "git"
+      },
+      "debian/source/format": {
+        "bytes": 12,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a",
+        "source": "git"
+      },
+      "src/CMakeLists.txt": {
+        "bytes": 26384,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9",
+        "source": "source-overlays/63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9.txt"
+      },
+      "src/PlistBuddy/CMakeLists.txt": {
+        "bytes": 517,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478",
+        "source": "git"
+      },
+      "src/PlistBuddy/PlistBuddy.8": {
+        "bytes": 3780,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5dbb9c74dcac4992a6773f5fdb0e007845207718d85e059791041775352500e1",
+        "source": "git"
+      },
+      "src/bsdln/CMakeLists.txt": {
+        "bytes": 289,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c42e088d556ece7cfae12947db91f5fd6279b8a6c8ee11735f8240a52aed610b",
+        "source": "git"
+      },
+      "src/bsdln/ln.c": {
+        "bytes": 6608,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0daffc12a64246d73bd49e1c969d314ba4925db72b96f1c84c1e7ab465640f00",
+        "source": "git"
+      },
+      "src/clt/CMakeLists.txt": {
+        "bytes": 570,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8bae15421eb4689224aa7f1c0ea0ef948403b59340cda66cb37a75b3b4c8e969",
+        "source": "git"
+      },
+      "src/diskutil/CMakeLists.txt": {
+        "bytes": 304,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "95e29692f808af2a44b1d46113e131ee3f251422d8b3316d2568df84c6164969",
+        "source": "git"
+      },
+      "src/diskutil/diskutil": {
+        "bytes": 2106,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "209644cf35c25fd53246ab077b7c12e7751e301c08864b66ef64e87eaa80bed8",
+        "source": "git"
+      },
+      "src/ditto/CMakeLists.txt": {
+        "bytes": 474,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4b61eff1f92af22a6381165a5802b437b1efc9d174e5e422a98b59932f9abadd",
+        "source": "git"
+      },
+      "src/duct/src/CMakeLists.txt": {
+        "bytes": 841,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0f65085cc488a8e718107a5ca9c3c5532ae632a0127aa938bb45c507f6244025",
+        "source": "git"
+      },
+      "src/eventmonitor/CMakeLists.txt": {
+        "bytes": 700,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7",
+        "source": "git"
+      },
+      "src/eventmonitor/org.darlinghq.eventmonitor.plist": {
+        "bytes": 618,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a51178c35695cf9f16fa5e9797bea180bbfb9d926b6110efdbcb9dca188e1b85",
+        "source": "git"
+      },
+      "src/frameworks/CMakeLists.txt": {
+        "bytes": 7850,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "194c331dd6872db01b1c05fc3bad1f0f58a11380a5504047cb1bfd2c0404e4ef",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/CMakeLists.txt": {
+        "bytes": 4865,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d8e870d050e357cdc2f9c2f5a027da0e04b52a4d5ca6566dfe3e84b07a541104",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/Info.plist": {
+        "bytes": 273747,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f74d1cc4e3a26be9c53bd58440c67391aba0739c74a8aa8b05d17928bf23d82",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/SystemVersion.plist.in": {
+        "bytes": 620,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bb372ed8eb6896f867d623d1d0e723ba9c45595f366567511e124eb6984d56c2",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/SystemVersionCompat.plist.in": {
+        "bytes": 577,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "83cb20e4cb9b4886464ff549b071ac89962a8f9cd8cb0caac0e814b575bc2ae2",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/AE/CMakeLists.txt": {
+        "bytes": 461,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "59ecb520aa3afef6340f891e735131e7740988cbe08f7880704528c713da051f",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt": {
+        "bytes": 1095,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb81cfc3e37f370a06cf7e1417ffb6ade427118a56068a41626d5707c67f66e2",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/CarbonCore/Info.plist": {
+        "bytes": 522,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cf4826caf361026f0371f9463a7e621b2daf33bc9ee4b207c7f50961c7176f91",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt": {
+        "bytes": 480,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5004feb4bbc63861bad5154a5847b1c201762c541128a3b29f5d82d607367ce1",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/DictionaryServices/Info.plist": {
+        "bytes": 531,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8a35c9616ee0188d9d3745f471c2925c8b23af1c7d1da30a63d708aba70e639d",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt": {
+        "bytes": 743,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8bba713860e34fb5edbac74b0252a1763902ddc505c5f4e7906939c28aa2dc58",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt": {
+        "bytes": 976,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cadf652df29110e8d99fbd3347c519ae556001ee8ee366e3cf41bf94dbe67b56",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt": {
+        "bytes": 433,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2a6cf1d2a6c7e3d06fc7b9c88f727ad6103bd7be8bfa58a394630b42cb5efcc7",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/Metadata/Info.plist": {
+        "bytes": 510,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9f51632d5035de12dfc2b7d56fca5595cf861056ebfc10109ad876dba3600841",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt": {
+        "bytes": 390,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d4b1009f0791eca3bc52f9001569ba1a7428b688716afa385362bb9642690167",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt": {
+        "bytes": 453,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d31fafaaf4e17bae78074b4e9a91b36ded1e70773de0d9b2f76e48c677237226",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/SearchKit/Info.plist": {
+        "bytes": 506,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "531cd5c1d2e59cbb84a2b0f2c4e45aa4b1982cca914e7632708fe47f93ab2dee",
+        "source": "git"
+      },
+      "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt": {
+        "bytes": 425,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "11470d58741ca95bfeeedc08cd55c1e31a1360daa84d7212230a095b9a95cfe2",
+        "source": "git"
+      },
+      "src/frameworks/System/CMakeLists.txt": {
+        "bytes": 2283,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5d452b8f961492cb19c556656c24fedb68cd16831c9c0275b0f356dfe163fd89",
+        "source": "git"
+      },
+      "src/frameworks/System/Info.plist": {
+        "bytes": 594,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb6a4f756d9e2f4e5b7b2c2f0fea7ca24c91f5c178e7034bc5a27f40d98f7dbf",
+        "source": "git"
+      },
+      "src/include/darling-config.h.in": {
+        "bytes": 1029,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "473a25474d50020a79fecd8a01a4bf2a1f5a36aecfd0699aa55236baa0f65a6c",
+        "source": "git"
+      },
+      "src/launchd/CMakeLists.txt": {
+        "bytes": 1180,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc",
+        "source": "git"
+      },
+      "src/launchd/liblaunch/CMakeLists.txt": {
+        "bytes": 1003,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "14061367a1d446c294ebe4fbcfcc1704f8e679e2c40a082b2062499b8d562378",
+        "source": "git"
+      },
+      "src/launchd/man/launchctl.1": {
+        "bytes": 9716,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2672d49176e670443dc390cad563b1cb56b30f8a02469fac6c52dff2d313d8eb",
+        "source": "git"
+      },
+      "src/launchd/man/launchd.8": {
+        "bytes": 2426,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2074a878e3c59cc05c2bf34be2d365adf6e10f8b49adc68ea23d68eb62c630e3",
+        "source": "git"
+      },
+      "src/launchd/src/CMakeLists.txt": {
+        "bytes": 1529,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9f199f9be51af8d8f3d833fe01b21d6799ed3387caa819f2754424d4156911ea",
+        "source": "git"
+      },
+      "src/launchd/support/CMakeLists.txt": {
+        "bytes": 1095,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d106d3ee738f88aa7f650a3021b1d902ecc5f81430645056ef9c1b3eb01ffff",
+        "source": "git"
+      },
+      "src/lib/libdiskunlock/CMakeLists.txt": {
+        "bytes": 890,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4e0d181d263d191eaa8af83f8086069766b4eac99befb3e4059801a8845b9582",
+        "source": "git"
+      },
+      "src/lib/system/dnssd/CMakeLists.txt": {
+        "bytes": 517,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2324e8e49da866e27998cf24db9af0e2ab272a3b1bd86cc88bdb471bd599807b",
+        "source": "git"
+      },
+      "src/libDiagnosticMessagesClient/CMakeLists.txt": {
+        "bytes": 442,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "00999e0a3809eaf7d7fae7e036757b9b5b23608915af2db4bfd5cd2cab1be3cd",
+        "source": "git"
+      },
+      "src/libIOReport/CMakeLists.txt": {
+        "bytes": 520,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f05bc77dce3362353a17724ad3ef8aaac3ad44d3eac3c093788f351c31e1b81d",
+        "source": "git"
+      },
+      "src/libLaunchServicesSupport/CMakeLists.txt": {
+        "bytes": 650,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9e8520e301cf9c3d166c44d6a6ef3a89314018e05e5ad5d68b37ee1d14af6d25",
+        "source": "git"
+      },
+      "src/libMobileGestalt/CMakeLists.txt": {
+        "bytes": 454,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4cbac049dcaeb05cf3045a08a824370953857963aac71dd777861521bd333f1a",
+        "source": "git"
+      },
+      "src/libScreenReader/CMakeLists.txt": {
+        "bytes": 430,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f628f642b0ac0d1bb0b4b9e1255820bacdfdc4373d9a83a346ab0465e6542108",
+        "source": "git"
+      },
+      "src/libcache/CMakeLists.txt": {
+        "bytes": 511,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6305eb53951fc830542565e4a7cc4240791472ff6b37ef3a0c7903718201206c",
+        "source": "git"
+      },
+      "src/libcompression/CMakeLists.txt": {
+        "bytes": 1618,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eea39cee03e0788de063291cb64867a6fb6f8bb5488998128b86f3ec3ec9cbd7",
+        "source": "git"
+      },
+      "src/libgcc/CMakeLists.txt": {
+        "bytes": 1090,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cac3de2c12a939a1a92fba95004baa1a9b24fa060af444e7c4184a29abdc8567",
+        "source": "git"
+      },
+      "src/libm/CMakeLists.txt": {
+        "bytes": 14135,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c13e892cdc08b33b010970830546a8f95cea6700a3c142622937ae280f0d923a",
+        "source": "git"
+      },
+      "src/libpmenergy/CMakeLists.txt": {
+        "bytes": 875,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "99dea82c0f3529f26bc8c0bda2214e905cc89de8626b40117eb1c274214b593a",
+        "source": "git"
+      },
+      "src/libquit/CMakeLists.txt": {
+        "bytes": 424,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "c03325e6cc6d90bc4c231a4988dd5d3b1206a90676e16d98500d38f471c486e8",
+        "source": "git"
+      },
+      "src/libsandbox/CMakeLists.txt": {
+        "bytes": 859,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3bab156a902e3e731855e51c30cf3b26d3981d34d39b0c592725028cc3efa18c",
+        "source": "git"
+      },
+      "src/libsimple/include/libsimple/base.h": {
+        "bytes": 330,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1363f24a46fc1efee0f4c8291d4a658f203f87fdf992dfdc8c7b72e805d6a791",
+        "source": "git"
+      },
+      "src/libsimple/include/libsimple/lock.h": {
+        "bytes": 2301,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5128674d118ced78b8a04a538272d6bd54722d3f74eb07ff71e0e12d9b3594e3",
+        "source": "git"
+      },
+      "src/libsimple/src/lock.c": {
+        "bytes": 17704,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d78d10efc25541449500ee51aca6076a9f44b71f3ae09b4107481f3222c54ac4",
+        "source": "git"
+      },
+      "src/libsysmon/CMakeLists.txt": {
+        "bytes": 439,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3c04304a00741496a9d298f54c3b966b411135b552e1b030b4904a7ceeb5892b",
+        "source": "git"
+      },
+      "src/libsystem_coreservices/CMakeLists.txt": {
+        "bytes": 629,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0b52a15e1812ac760b2561738d1481a497e1885d00982299a7e990e32e74ffef",
+        "source": "git"
+      },
+      "src/libsystem_featureflags/CMakeLists.txt": {
+        "bytes": 490,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8a6d5038f9a584968bdf80771b787b5af007de5e09f0a72ce017c46724b4be36",
+        "source": "git"
+      },
+      "src/libsystemstats/CMakeLists.txt": {
+        "bytes": 537,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0ef87b27ee16b242b7dc82f51f7544d5507b9bfc80197ffe25fcc92ca60dd946",
+        "source": "git"
+      },
+      "src/mediaremoted/CMakeLists.txt": {
+        "bytes": 1098,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fdc4cbc35aeead2df2d7daa35a3122eb9d374c9e33d8e8072b697c1067bfe66f",
+        "source": "git"
+      },
+      "src/mediaremoted/com.apple.mediaremoted.plist": {
+        "bytes": 540,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "018fe53881b6e96022494e84db9ed9a75f29d29094b9b20c54aff668572391cd",
+        "source": "git"
+      },
+      "src/native/CMakeLists.txt": {
+        "bytes": 2646,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5d24ce8df2c0851ca9379d8167cca3dcf2b7f1a3651d1cd27f0483d98aaff9cb",
+        "source": "git"
+      },
+      "src/networkextension/CMakeLists.txt": {
+        "bytes": 618,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a5356ae908907b471bd0891bdfbb615f8434a605a97e1a90f6f92ddcc8a13dc9",
+        "source": "git"
+      },
+      "src/prefsd/CMakeLists.txt": {
+        "bytes": 1508,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e062492daae20eb0ce36a3658af47c1289d7f70d4657140b254946bb7b2c3660",
+        "source": "git"
+      },
+      "src/prefsd/org.darlinghq.prefsd.plist": {
+        "bytes": 733,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f831b005e456cd97cda73bb103d7a2155c1f6055572355c9a45e0fd351c0d8e4",
+        "source": "git"
+      },
+      "src/quarantine/CMakeLists.txt": {
+        "bytes": 712,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "661b03608ee82a45a6910342a7f471f82b72da42a3d302a4a031e6e2baecf60d",
+        "source": "git"
+      },
+      "src/runningboardd/CMakeLists.txt": {
+        "bytes": 814,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fe881e77730ea1fac57ec623282c9270fc6265636f0ed2bf4c371cc258017eb9",
+        "source": "git"
+      },
+      "src/runningboardd/com.apple.runningboard.plist": {
+        "bytes": 400,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7cd4890d5b2e7234c21519d956e1597071fe62f32efe854d37d723ebc58c5145",
+        "source": "git"
+      },
+      "src/sandbox/CMakeLists.txt": {
+        "bytes": 395,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2b451c19bc63ca087f57345b23a90199fed22282d360fc5cf79af81472b3de7d",
+        "source": "git"
+      },
+      "src/shellspawn/CMakeLists.txt": {
+        "bytes": 717,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "14ed7eef185e1d0a03a22689229e322e6cff0752731db2b6dc2b9a4adffd6e31",
+        "source": "git"
+      },
+      "src/shellspawn/org.darlinghq.shellspawn.plist": {
+        "bytes": 578,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f7936f3f5363ae308412b868353ccd053d5abfdd0ad4a9d91de2486b94fad8f6",
+        "source": "git"
+      },
+      "src/startup/CMakeLists.txt": {
+        "bytes": 13584,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de",
+        "source": "git"
+      },
+      "src/startup/binfmt/darling-host.conf.in": {
+        "bytes": 1474,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "432c235f2d2bd7b2e051c6c0e331cd51ea5b7f9a9621adf48ebfb6448cfeece6",
+        "source": "git"
+      },
+      "src/startup/mldr/CMakeLists.txt": {
+        "bytes": 9811,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b",
+        "source": "git"
+      },
+      "src/startup/mldr/commpage.c": {
+        "bytes": 4826,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "81d5650627fcfceb896d01aeff671bb3839188661dcde98f26d24b1e47689195",
+        "source": "git"
+      },
+      "src/startup/mldr/commpage.h": {
+        "bytes": 283,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b89c1beb5406b700fcb486d14137cef22899003be4db24d1f6e41361370b20e8",
+        "source": "git"
+      },
+      "src/startup/mldr/cpu_caps_x86.c": {
+        "bytes": 4859,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dceff77b5df5843f6406a5e43f394ad9ff05f579b64ea8647c36c9423760c82e",
+        "source": "git"
+      },
+      "src/startup/mldr/cpu_caps_x86.h": {
+        "bytes": 1394,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6c67f56d2097051fc67aba82f15f9a51a1ed484151db20df1c6c54008c049352",
+        "source": "git"
+      },
+      "src/startup/mldr/darling.conf.in": {
+        "bytes": 257,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3396796f45e31c2491d86847f550b92346cb1508804b6ee1bb2be9a9e1e527a1",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/dthreads.h": {
+        "bytes": 3596,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4ee725df2acee28d7e1ec6857d2ba09c5ec1588b615d31cbd842d5222d6d408b",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/elfcalls.c": {
+        "bytes": 3833,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "422f9910df504cc8b11ea41d164164f06c5b5aa0529f91521da830d114c408e8",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/elfcalls.h": {
+        "bytes": 2887,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a2f21bc63fb5c2826e0ab790226c573d9b470c3425b781c75e0e44cc0518db3e",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/native_fork.c": {
+        "bytes": 1515,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "07672dab0715bbb915d175d991341ae448debf5f34da24d2d66fa4cebbf7185e",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/native_fork.h": {
+        "bytes": 1295,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0ab026cc1ca2cb75973cbb67f031ae77da2186a014bc0886a3a238b070b2dc8a",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/thread_stack.c": {
+        "bytes": 4109,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1617faacd07beb18c686f7ca29637f9189f3e3b0b69d83178319baaf7f4a7c9c",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/thread_stack.h": {
+        "bytes": 1330,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dd77e2cbcdc41b488ab1862bcd253dd7049c792574ae4b25401c2e656bcf862f",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/threads.c": {
+        "bytes": 15517,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "714a97f6b325ef2842c5df5091033d82d786176727dd6649554bdb77b38372bf",
+        "source": "git"
+      },
+      "src/startup/mldr/elfcalls/threads.h": {
+        "bytes": 1336,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "24204615706327f3e74afa643b4416fbf88d33fd5746914f080ea2a0cf4acc97",
+        "source": "git"
+      },
+      "src/startup/mldr/exec_policy.c": {
+        "bytes": 2965,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ce885fb15b2734582213046b0d6741c7bfd27a80267d309431e960066c79b171",
+        "source": "git"
+      },
+      "src/startup/mldr/exec_policy.h": {
+        "bytes": 2058,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f2ea3de62066a1e0a2e05920c8528e2bd6a1710e575761500bdc9540a04ea1de",
+        "source": "git"
+      },
+      "src/startup/mldr/fat_slice.c": {
+        "bytes": 3926,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "71871f9d131adb0310280a412b17409b54eef0fca9ebd8215674945de30707df",
+        "source": "git"
+      },
+      "src/startup/mldr/fat_slice.h": {
+        "bytes": 2557,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "25d65fcfb2cf6772dc3e0e15d12eae9cf919b509cbd9ca46e38a7a021755cd1a",
+        "source": "git"
+      },
+      "src/startup/mldr/image_protection.c": {
+        "bytes": 3644,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "83ad60bc62b8e03a93a2bd23c425424c7c4e1187542e45d16874097e9497563d",
+        "source": "git"
+      },
+      "src/startup/mldr/image_protection.h": {
+        "bytes": 2745,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "38ddcb515d965d3ec06546ce779fabf3ec38574d5781c01fc433606b45d46762",
+        "source": "git"
+      },
+      "src/startup/mldr/include/architecture/byte_order.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/architecture/byte_order.h"
+      },
+      "src/startup/mldr/include/arm/_types.h": {
+        "bytes": 190,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7e6873010b9bb3aa77dcbe5e311fd25f1c76a6ab0c68a5aea1d9e5563b3687f2",
+        "source": "git"
+      },
+      "src/startup/mldr/include/arm/cpu_capabilities.h": {
+        "bytes": 7087,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8d7f4207cbd8160c363397488f9ad3aed2ef13535abf1dcd7af251c1fa809fe3",
+        "source": "git"
+      },
+      "src/startup/mldr/include/i386/_types.h": {
+        "bytes": 147,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "07ce3f85713d9ba4aa1cc5144882039ea405a55dc5b39cf71fedf86acb8308cb",
+        "source": "git"
+      },
+      "src/startup/mldr/include/i386/cpu_capabilities.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/cpu_capabilities.h"
+      },
+      "src/startup/mldr/include/kern/cs_blobs.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/kern/cs_blobs.h"
+      },
+      "src/startup/mldr/include/libkern/OSByteOrder.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/OSByteOrder.h"
+      },
+      "src/startup/mldr/include/libkern/_OSByteOrder.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/_OSByteOrder.h"
+      },
+      "src/startup/mldr/include/libkern/arm/OSByteOrder.h": {
+        "bytes": 1501,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bbb833f72ed97d89d097c4409cc5a4570948a6db919d7162a82a4dd3cc37b4f8",
+        "source": "git"
+      },
+      "src/startup/mldr/include/libkern/arm/_OSByteOrder.h": {
+        "bytes": 808,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "16d21291366ab9565181db757a8426ba80ae91778a341d9a8dc7cb8c002530a6",
+        "source": "git"
+      },
+      "src/startup/mldr/include/libkern/i386/OSByteOrder.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/i386/OSByteOrder.h"
+      },
+      "src/startup/mldr/include/libkern/i386/_OSByteOrder.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/i386/_OSByteOrder.h"
+      },
+      "src/startup/mldr/include/libkern/machine/OSByteOrder.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/machine/OSByteOrder.h"
+      },
+      "src/startup/mldr/include/mach-o": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach-o"
+      },
+      "src/startup/mldr/include/mach/arm/boolean.h": {
+        "bytes": 130,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bb675805e888a662669bbfe745a16fecc6a1086f2a10e91b6c94d2c5d07f5557",
+        "source": "git"
+      },
+      "src/startup/mldr/include/mach/boolean.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/boolean.h"
+      },
+      "src/startup/mldr/include/mach/i386/boolean.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/i386/boolean.h"
+      },
+      "src/startup/mldr/include/mach/i386/vm_param.h": {
+        "bytes": 128,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "77543c9fbbfbcd8d39f07a2be1f639478ddb3dade7b358209c80c21583915594",
+        "source": "git"
+      },
+      "src/startup/mldr/include/mach/i386/vm_types.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/i386/vm_types.h"
+      },
+      "src/startup/mldr/include/mach/machine.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/machine.h"
+      },
+      "src/startup/mldr/include/mach/machine/boolean.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/machine/boolean.h"
+      },
+      "src/startup/mldr/include/mach/machine/thread_status.h": {
+        "bytes": 152,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "72e93ce5891474c0646cda74f73caaba2fc45839a7328f7768fe3e7894340e5c",
+        "source": "git"
+      },
+      "src/startup/mldr/include/mach/machine/vm_types.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/i386/vm_types.h"
+      },
+      "src/startup/mldr/include/mach/vm_prot.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/vm_prot.h"
+      },
+      "src/startup/mldr/include/sys/_types.h": {
+        "bytes": 104,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ca764f56151283db624b475bb6c6779cd8297e82f92beee7946b095e8ff81a2d",
+        "source": "git"
+      },
+      "src/startup/mldr/include/sys/_types/_os_inline.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_os_inline.h"
+      },
+      "src/startup/mldr/include/sys/commpage.h": {
+        "kind": "symlink",
+        "mode": 511,
+        "source": "git",
+        "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/commpage.h"
+      },
+      "src/startup/mldr/interpreter_path.c": {
+        "bytes": 1654,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3ea43311328de66935d1a7358cbb94f8e5069ddaa8a434ca8ba5c07271c4d645",
+        "source": "git"
+      },
+      "src/startup/mldr/interpreter_path.h": {
+        "bytes": 1210,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "705239d2a5123145d3db535fb4debaeba88ddb7a46efe4c7a58766ab119c30f2",
+        "source": "git"
+      },
+      "src/startup/mldr/loader.c": {
+        "bytes": 22505,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "92514b063bd0244c3e0e8d9caa422ea9aa9fc6ddae8707de442d1f769be1d887",
+        "source": "git"
+      },
+      "src/startup/mldr/loader.h": {
+        "bytes": 1224,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "83ea38d0cc33cdbfa4de6348f6b4911ad0c32ef03f7dea403680ed0c8cf58b28",
+        "source": "git"
+      },
+      "src/startup/mldr/mldr.c": {
+        "bytes": 41815,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0d5ca0930f6e5a1140d5446f2f170e4edcb8153d47ade77756f6f075cfd1f687",
+        "source": "git"
+      },
+      "src/startup/mldr/resources/dserver-rpc-defs.h": {
+        "bytes": 3500,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a282a9c72758c534b429b4fa5a185e53aa045e67110325bf7fa781e15bcbd847",
+        "source": "git"
+      },
+      "src/startup/mldr/socket_bitmap.c": {
+        "bytes": 5675,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c14fa4ceedc5e141c9fb5002ecd827843c6c722f08d7f48a49c06d7d0e584f8b",
+        "source": "git"
+      },
+      "src/startup/mldr/socket_bitmap.h": {
+        "bytes": 2047,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b8bf439376150b4ff90684ef047ef69ba630e958ea6492972eac24e33975ac4",
+        "source": "git"
+      },
+      "src/startup/mldr/stack.c": {
+        "bytes": 9196,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "014e06d30303eb254319959fef00f385bed60ae670ffa5a010a4a1d0685a8c71",
+        "source": "git"
+      },
+      "src/startup/mldr/tsd_rewrite.h": {
+        "bytes": 8760,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6eea1a3bc308fb887177e869e3f832617ccbe6f9ab58675789780de598e1928d",
+        "source": "git"
+      },
+      "src/tools/CMakeLists.txt": {
+        "bytes": 1721,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd",
+        "source": "git"
+      },
+      "src/unxip/CMakeLists.txt": {
+        "bytes": 737,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8f15b50e28b7594e4eb082d0ba53a395b6ac1ba2a7b57f14419a5306ff016be0",
+        "source": "git"
+      },
+      "src/unxip/unxip": {
+        "bytes": 159,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "3658816e17cc15c3d204311060d90758ecd0bb4a6a255943193c5845a86ae199",
+        "source": "git"
+      },
+      "src/usernoted/CMakeLists.txt": {
+        "bytes": 1071,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "66b0ab2893184b639e7349a2b5c972ab2ca109978f54cf2a432e6b6f8ace42df",
+        "source": "git"
+      },
+      "src/usernoted/com.apple.usernoted.plist": {
+        "bytes": 481,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "77ed4b1e27a581f184eff5c5625627c1204bd896b5ba89a3e561b928a7435351",
+        "source": "git"
+      },
+      "src/vchroot/CMakeLists.txt": {
+        "bytes": 333,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1dd1f79d58bf1426ff0496ef1452d9107f1a7026cf3fdd3f628dc180a88a8b2d",
+        "source": "git"
+      },
+      "src/xcselect/CMakeLists.txt": {
+        "bytes": 3475,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bccd9e91e23a762c3c95f19607b70a97b1db384855ed4adcc13d4a9570e59d16",
+        "source": "git"
+      },
+      "src/xcselect/clt_install.py": {
+        "bytes": 4656,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f8efedfed8c7b87101b2607c5ba6cf4783049d457b14aef06f39dc8bac48dfb1",
+        "source": "git"
+      },
+      "src/xtrace/CMakeLists.txt": {
+        "bytes": 1284,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "84561bda198141305765afabcc903d23245f8167df34845712cd9a1f94f7b6d7",
+        "source": "git"
+      },
+      "src/xtrace/xtrace": {
+        "bytes": 2153,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "fbcfc4cc7131a34f7b22e781d9bb08011ce819fe834423a56b81e609034ec6d3",
+        "source": "git"
+      },
+      "tests/complete-image-envelope.py": {
+        "bytes": 24171,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b7e504717757be98ecaf8e387f3f6f2c605a56f28eebee4847544154ac515796",
+        "source": "git"
+      },
+      "tests/direct-uninstall.py": {
+        "bytes": 23147,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1e62d367002dc122b1d36ec48a96955108c25d71bb22bddc757014ba6025aea",
+        "source": "git"
+      },
+      "tests/framework-install-ownership.py": {
+        "bytes": 23845,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f4a86bc1813b4fbb684b8c207184ed14fd2dd84d3aa241e4b36488c6cb24c9ec",
+        "source": "git"
+      },
+      "tests/framework-resource-metadata.py": {
+        "bytes": 20505,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2298b28d49e9e0f065d5f05e5ed773941a27f7551efe03a490682439f6c4ce37",
+        "source": "git"
+      },
+      "tests/guest-cctools-metadata.py": {
+        "bytes": 12617,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "891160d5bc02a2f3c0b5c6cc4789258822ed699b5b06886d946d28d52f29573e",
+        "source": "git"
+      },
+      "tests/guest-metadata-declarations.py": {
+        "bytes": 114344,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31",
+        "source": "source-overlays/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+      },
+      "tests/guest-metadata-payloads.py": {
+        "bytes": 27790,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1e0b034c69347e9109af81e594f2430028f8ed1591420b1ad90cb37dab751759",
+        "source": "git"
+      },
+      "tests/guest-runtime-support-metadata.py": {
+        "bytes": 23258,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb",
+        "source": "source-overlays/7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb.txt"
+      },
+      "tests/image-generation-authority.py": {
+        "bytes": 18493,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5",
+        "source": "source-overlays/4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5.txt"
+      },
+      "tests/image-generation.py": {
+        "bytes": 31343,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4",
+        "source": "git"
+      },
+      "tests/installed-library-metadata.py": {
+        "bytes": 34763,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5ae445c69285a1b0c71e913d010bd2efe75790bc539cb4eeaae8d40cde9eb4b7",
+        "source": "git"
+      },
+      "tests/mldr/commpage.c": {
+        "bytes": 4112,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4901bfb1aea0bb16c3136cf2e957c4780a205c9681c88c9aa4c21d15225b3e51",
+        "source": "git"
+      },
+      "tests/mldr/cpu_caps_x86.c": {
+        "bytes": 3631,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b9726e45d28affc683860cc5c38d48e5447e74c0f33fe8ce6e672a202686f815",
+        "source": "git"
+      },
+      "tests/mldr/exec-transition.md": {
+        "bytes": 13762,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9aa0e8c8ffbba1e633df7f24bc65f5ee1290df65dca518959608e8fa38165630",
+        "source": "git"
+      },
+      "tests/mldr/exec_image.c": {
+        "bytes": 17133,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a916b1753a1de312ff269b363bc49da497180af031a473cc65a0fe9c45dd4aa6",
+        "source": "git"
+      },
+      "tests/mldr/exec_policy.c": {
+        "bytes": 2167,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3ae39a7ed59b6f89cc31a6521c31b8d0795c1e84859c0dd5845d8f7797a8c7f9",
+        "source": "git"
+      },
+      "tests/mldr/exec_transition.c": {
+        "bytes": 30171,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c23272477735cc8f72c9001199d7896c86df8d321ca14a12d9d7d50394fc955c",
+        "source": "git"
+      },
+      "tests/mldr/fat_slice.c": {
+        "bytes": 6481,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "92dd999cd4324f65bd468b87e394e05c4d87dfa623bf9bbe456a1c8280565736",
+        "source": "git"
+      },
+      "tests/mldr/image_protection.c": {
+        "bytes": 8222,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1bdc9b6fbbda7a582be2684e495803e30b8397c322709edc2a42a767d3b6e2c8",
+        "source": "git"
+      },
+      "tests/mldr/interpreter_path.c": {
+        "bytes": 3385,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ff144f7947fc86ba3c5f7ad70a05c7480d4f8713457fea666f35eb177f1237ef",
+        "source": "git"
+      },
+      "tests/mldr/layout_retry.c": {
+        "bytes": 8753,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "81b56e41eef377458f22a2acbd2b8a104eb7fed6ea05a364e464596bfa858ac9",
+        "source": "git"
+      },
+      "tests/mldr/layout_retry.md": {
+        "bytes": 1569,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "251536854192d1ecb16e1c690b568dc9eff3c4c24ec24873a9c30cb6be3dac6c",
+        "source": "git"
+      },
+      "tests/mldr/native_fork.c": {
+        "bytes": 7195,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dd0f1c14d1af251aefe385489beece8d38519a0cfcb518984dfa9b0c08f9fa0c",
+        "source": "git"
+      },
+      "tests/mldr/run-exec-transition.py": {
+        "bytes": 5129,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1a86a3bb2ebacdde6f2864ad17b87d8693e88f9f37de4a2feb2e3ae187466de4",
+        "source": "git"
+      },
+      "tests/mldr/run-xnu-exec-transition.py": {
+        "bytes": 3463,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b8cdb159e8817d5a6163a97927c62b711d21c97a20dd0be458dfe6c24beb9b6e",
+        "source": "git"
+      },
+      "tests/mldr/segment_mapping.c": {
+        "bytes": 17557,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d4f15dd9c7fef5487f1a2f862634cfcdc92d86afd5715eb4d4f0702b55569044",
+        "source": "git"
+      },
+      "tests/mldr/socket_bitmap.c": {
+        "bytes": 6310,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "14d1d19cb95724583dec6fba74cc13868a7736564f15ee1607815d1f113aa511",
+        "source": "git"
+      },
+      "tests/mldr/thread_stack.c": {
+        "bytes": 2656,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b566cd6e57dc7c332428d534dd9b873300913dcc445a19817fb7c259929fe822",
+        "source": "git"
+      },
+      "tests/mldr/tsd_rewrite.c": {
+        "bytes": 20103,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8322f98c02e8a43ebacba0ef48658055a1d2c059ea52cebd9cf5ef34c87ca46d",
+        "source": "git"
+      },
+      "tests/mldr/xnu-exec-transition.md": {
+        "bytes": 11976,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "251388bf4ff83f64dbe7d1c6b47c8e159446d8657c8c50bc6db185983345b0ad",
+        "source": "git"
+      },
+      "tests/mldr/xnu_exec_transition.c": {
+        "bytes": 44073,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "00e5024f407c2bdbad5d4d132ee4200d9821a45839ca4637e3baab3500870b1d",
+        "source": "git"
+      },
+      "tests/package-metadata-triggers.py": {
+        "bytes": 17974,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "698f11138a6b987ee250d5378fe6b57798ec4a35a1b728d453e4a4068a8965b2",
+        "source": "git"
+      },
+      "tests/package-metadata.py": {
+        "bytes": 20580,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "182cd7f3e599c1ffdcdc3e64f692565d590eef7df8a2729651626fbdcecf0189",
+        "source": "git"
+      },
+      "tests/setcap-install.py": {
+        "bytes": 12231,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "68ffefbcf8166b6f4caef1a08ca8daff72cd7b9cb6092a3702422d4b8614727a",
+        "source": "git"
+      },
+      "tests/shutdown-user-bounded.py": {
+        "bytes": 17661,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "06a9526eeda13daa4e062359e8187701c7ff32b393cf3b2303fac34b82995af0",
+        "source": "git"
+      },
+      "tools/darwin-credential-contracts/CMakeLists.txt": {
+        "bytes": 1314,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "31dfde668ef7008cfa318939d4e75bf789886d3328dca8d178fc6e74e3b81613",
+        "source": "git"
+      },
+      "tools/darwin-credential-contracts/OBSERVATIONS.md": {
+        "bytes": 7869,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "735f5209df236411f3a6f14f2a4c2cd32205142cc1080a302238cba9629abafc",
+        "source": "git"
+      },
+      "tools/darwin-credential-contracts/README.md": {
+        "bytes": 7602,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "34fd197a95ecd828273701163fce18b4d4b0fabdf1f825307809f3ebf1285566",
+        "source": "git"
+      },
+      "tools/darwin-credential-contracts/credential-pairs.c": {
+        "bytes": 10517,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "733213c407ce00977133c594af726e4263ca5c024a037963f348772d5fe8b65a",
+        "source": "git"
+      },
+      "tools/debian/finalize-guest-metadata.py": {
+        "bytes": 7192,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7ec37fdbca9a03e1b0041b89eb60b5e610495d6e96f6a867a68db5534b2f4bb9",
+        "source": "git"
+      },
+      "tools/debian/guest-metadata.md": {
+        "bytes": 5543,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7f0ca656d6a9faf4c9226d5fd46f3462236acdb78a4e96656576a67c9d63a033",
+        "source": "git"
+      },
+      "tools/debian/make-deb": {
+        "bytes": 1172,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "4d6157c7c61f4758a825123687108c3b23d89ccb8dc598c93c843208b6b95c80",
+        "source": "git"
+      },
+      "tools/debian/make-shlibdeps": {
+        "bytes": 508,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "568acba2de297783ab4400136927814d7d79212e61cf0c132930afe78c172179",
+        "source": "git"
+      },
+      "tools/debian/make-shlibdeps-file": {
+        "bytes": 186,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "7f4f1f89c0826d9f5979e53fe9fd416913d320cfcfd9ffbb557fa2e8cefe798a",
+        "source": "git"
+      },
+      "tools/debian/ppa-build-source": {
+        "bytes": 633,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "7db80c14d9c639480fee4ccc4f1b965f9694dfdbb4602bc55d914ded9f217b00",
+        "source": "git"
+      },
+      "tools/install/cctools-metadata.md": {
+        "bytes": 3007,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "843a6732552ec3a126ab7b9dc41241bc0f7b2f84cd4cf9fb556ee4a102d259e6",
+        "source": "git"
+      },
+      "tools/install/cli-tool-metadata.md": {
+        "bytes": 2283,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "14438f8a98579a05afcabd9d04f6ab9d78951a3c4fba08f00e68bd83b927f75f",
+        "source": "git"
+      },
+      "tools/install/clt-tool-metadata.md": {
+        "bytes": 4931,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e5b087541b6d78d1cf893161a6530b49a9fe82ce9921aa103b91da6e2e872f50",
+        "source": "git"
+      },
+      "tools/install/complete-image-coverage-2026-12-03.json": {
+        "bytes": 164851,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "165951bf54a872aa18b0cd6fe48d5edaba86a7d55a5f925b3ceb758cadee4be8",
+        "source": "git"
+      },
+      "tools/install/complete-image-coverage-2026-12-03.md": {
+        "bytes": 19230,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bc31e10d206e6b27075b05bab9c12c06d0e60381f5b635bcbc35545482f06c9c",
+        "source": "git"
+      },
+      "tools/install/complete-image-envelope.md": {
+        "bytes": 11802,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "94e25056e63e3140220b7b9f1ad65af5d51d76d659014dd8df2de73f784b1797",
+        "source": "source-overlays/94e25056e63e3140220b7b9f1ad65af5d51d76d659014dd8df2de73f784b1797.txt"
+      },
+      "tools/install/complete-image-envelope.py": {
+        "bytes": 18161,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+        "source": "git"
+      },
+      "tools/install/daemon-resource-metadata.md": {
+        "bytes": 2359,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "10fccf29706759e147794fe99b0f968ca67c7c52d908b8ada51db18b2af16a0b",
+        "source": "git"
+      },
+      "tools/install/direct-tool-metadata-policy.md": {
+        "bytes": 6693,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3c378e85086ea08f8f1599734620c9ee4d5e440b156d503e6f9ba62b485f7d7e",
+        "source": "git"
+      },
+      "tools/install/framework-install-ownership.md": {
+        "bytes": 7783,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "52a42e12706bff95c3358affcdd0054ffa00f83a29941cda04779181d46d76aa",
+        "source": "git"
+      },
+      "tools/install/framework-resource-metadata.md": {
+        "bytes": 6355,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d90791b57284a25a9383527f231b3b468adadfb30221fea6b8c0937236e93a17",
+        "source": "git"
+      },
+      "tools/install/image-generation.md": {
+        "bytes": 15938,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "191e06ac050e6dde02f1ff89044c390438167345649c5b32a7f5618f82d4be5d",
+        "source": "source-overlays/191e06ac050e6dde02f1ff89044c390438167345649c5b32a7f5618f82d4be5d.txt"
+      },
+      "tools/install/installed-library-metadata.md": {
+        "bytes": 6365,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "aaad8b296fd752ba1318f6a7d2a17b52e3780fe7909ccc7bd74490aa5380959b",
+        "source": "git"
+      },
+      "tools/install/normal-image-ancestor-policy.md": {
+        "bytes": 8267,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b09cbd524b0d3559f374c2b3eec020ccbf379828fb3c86a61ed3b4965ec4b702",
+        "source": "git"
+      },
+      "tools/install/publish-image-generation.py": {
+        "bytes": 49228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+        "source": "source-overlays/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+      },
+      "tools/install/runtime-support-metadata.md": {
+        "bytes": 6738,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265",
+        "source": "source-overlays/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+      },
+      "tools/install/xcselect-tool-metadata.md": {
+        "bytes": 2437,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9687cd59d4bdb5f47d8424ecf71bfbfa1972be539090b3ab886c440e0947d728",
+        "source": "git"
+      },
+      "tools/shutdown-user.sh": {
+        "bytes": 5131,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "e5780ec14b79414798808791844c336959bfe5f6bf7aa3937b52c295fe031a3b",
+        "source": "git"
+      },
+      "tools/uninstall": {
+        "bytes": 8093,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "e98b962ddbb5a48c8db030f2efd0bcf1c2ad2d91b334cf6b4482a36f7c7f99c2",
+        "source": "git"
+      },
+      "tools/upstream-sudo/CMakeLists.txt": {
+        "bytes": 7480,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "753d4ed546f3ba049bd82e74695fc1ba29e30252c1b24adaad280cf62336134b",
+        "source": "git"
+      },
+      "tools/upstream-sudo/acceptance.py": {
+        "bytes": 57254,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1ae10b3cfd9b86c1f6daa0189b8969bae4ba68ca3a5c5a1188284b965cc8e418",
+        "source": "source-overlays/1ae10b3cfd9b86c1f6daa0189b8969bae4ba68ca3a5c5a1188284b965cc8e418.txt"
+      },
+      "tools/upstream-sudo/contracts/run-contract.sh": {
+        "bytes": 1631,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "1c79744e8608f2523ab2c09c72b4fb1937700be010ba4c3cb02f30e68200c1da",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-pairs/CMakeLists.txt": {
+        "bytes": 1497,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4c3b651e3f235a466d4dc830606c52998079f3408f25a73ec7b74a7742d31c60",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-pairs/README.md": {
+        "bytes": 1582,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4cfdb70943c2998cb5c54bc1ea129a76759a04d7213d6df1e559baae90f7ae0e",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-pairs/SAVED-ID-REVIEW.md": {
+        "bytes": 13733,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "68171e19f8fad7a966bf9cf62a903ac2d88787d3536e78443bc577a44a7b4676",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-pairs/review.py": {
+        "bytes": 6120,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "24aff12ccca39e123d8e6bdd05ba5377114d4a38f7d4abf2f1e06af0f0947aff",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-pairs/saved-id-review.json": {
+        "bytes": 13731,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8f24db0907b49066790ff8f0eb589a544a7f1eb93d89f74efdd4c0c84672a341",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-pairs/test-review.py": {
+        "bytes": 6485,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5217a7a0c9cc821e9ff7bf28960c952dad4c3598c565ad1ea41af17ce5287e2e",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": {
+        "bytes": 5292,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1f288dbe7d4264b4b01cf38fcb1fd9c932c339b9026b0446a61cb0b46d39a6c7",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": {
+        "bytes": 1628,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/README.md": {
+        "bytes": 11706,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": {
+        "bytes": 18404,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/decision.py": {
+        "bytes": 8174,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a5f441caa73f556a6de7764ccaa50b26283894154dc1ad862d4d9aacf912e2ab",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/development-decision.json": {
+        "bytes": 4925,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e2ed79c504a4d5df8d0b6a2e8d255883ce02e821da5c8a36a7658a8c2c9a792a",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/inputs.py": {
+        "bytes": 5191,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a8e0a46ec916633727f4abc54f866d7bb3fd2951d49d403d5ef0e3698d7628e8",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/test-decision.py": {
+        "bytes": 11571,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "377cdc24bbb43c88adeebee084e4e81fbf24738d7159532602f8264fd5bb17cd",
+        "source": "git"
+      },
+      "tools/upstream-sudo/credential-saved-ids/tests.py": {
+        "bytes": 18530,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5fb6ff89dd996ed513ae56b5dbaeaee0309bf18b674bc01fe93bb48f4fc089af",
+        "source": "git"
+      },
+      "tools/upstream-sudo/darling-clang": {
+        "bytes": 451,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "fc2b1dfa598a763c58351bf42c034fc0deb989a1348a5d33144ea92c09a0a22b",
+        "source": "git"
+      },
+      "tools/upstream-sudo/delivery-transaction.py": {
+        "bytes": 24735,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c8885139dcd0410ae1e58b314b6991d32d2d6a9587f0a8cf1cfd13b7689a81f4",
+        "source": "git"
+      },
+      "tools/upstream-sudo/delivery.py": {
+        "bytes": 19446,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1a619df42c8aaea773c460e239dfebf98d2e1dafd339d1966bcc1123bd0626f0",
+        "source": "git"
+      },
+      "tools/upstream-sudo/image-generation-native/README.md": {
+        "bytes": 4728,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ad8f5da7bf0c5b989d3b329689d0517255ee7c36b75698f904270d59e5e035aa",
+        "source": "git"
+      },
+      "tools/upstream-sudo/image-generation-native/native.py": {
+        "bytes": 26796,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10",
+        "source": "git"
+      },
+      "tools/upstream-sudo/image-generation-native/run.py": {
+        "bytes": 7694,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac",
+        "source": "git"
+      },
+      "tools/upstream-sudo/image-generation-native/spec.py": {
+        "bytes": 3965,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892",
+        "source": "git"
+      },
+      "tools/upstream-sudo/image-generation-native/tests.py": {
+        "bytes": 11442,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2819994b0287a1dfcaa35b1a03ebfbe05f6422aa8026bb1ac353e7c3dd38441b",
+        "source": "git"
+      },
+      "tools/upstream-sudo/managed-volume-backend/README.md": {
+        "bytes": 18608,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2cebf7a36e83cb2229117798047895d29cadec0b0a2495dae306def4fe73908a",
+        "source": "git"
+      },
+      "tools/upstream-sudo/managed-volume-backend/probe.c": {
+        "bytes": 63335,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "45103167af082f2c6e725d48e9bba7028a8181d79c10124135f41bae969f4937",
+        "source": "git"
+      },
+      "tools/upstream-sudo/managed-volume-backend/run.py": {
+        "bytes": 57532,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "531060f8de7d0033407f7f90c804e4e48c3747f4d5c57c64d631d9fdbbcd6ce2",
+        "source": "git"
+      },
+      "tools/upstream-sudo/managed-volume-backend/tests.py": {
+        "bytes": 66689,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f679636d16dffdab58bd850a56e51caf73f468259cbe64f5f5f57a85894ba53",
+        "source": "git"
+      },
+      "tools/upstream-sudo/manifest.py": {
+        "bytes": 5519,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "29054f8cb79a69f76324727eefea7034702f454a09c72940f97faba32bed7c26",
+        "source": "git"
+      },
+      "tools/upstream-sudo/package-baseline/official-20260608.json": {
+        "bytes": 16863,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3e261e63ac3c1e39018ffcb173f2232f0be6889d207f14d0a2ff45d7576d352f",
+        "source": "git"
+      },
+      "tools/upstream-sudo/package_artifacts.py": {
+        "bytes": 18702,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "338bbc652bbb844450ba5375b419d334773b09d24e7d7c7c522f260362e034a7",
+        "source": "git"
+      },
+      "tools/upstream-sudo/package_baseline.py": {
+        "bytes": 15569,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "791cd0009f494dc3fdead5a5ebb82bbe3fc05aacb9acb2a10a82312444a7391a",
+        "source": "git"
+      },
+      "tools/upstream-sudo/package_candidate.py": {
+        "bytes": 16104,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0e8b0e88a9366a92224033d995accb313fed369735ae0d506fe2416213bd3273",
+        "source": "git"
+      },
+      "tools/upstream-sudo/package_lifecycle.py": {
+        "bytes": 17933,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d6b7ad3b83340d01709173c1dd4284d13b8ce521e0cb186e0bd877bc6c024833",
+        "source": "git"
+      },
+      "tools/upstream-sudo/package_producer.py": {
+        "bytes": 14555,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "20add7afe8defd9e9ddf0656840fe58dd84086505e778da895a7d0ee77192e22",
+        "source": "git"
+      },
+      "tools/upstream-sudo/pam_policy.py": {
+        "bytes": 4935,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1cd9236c4bee322c1fda875bbc878a4f3171739e3fe75779074cd49cd97c2090",
+        "source": "git"
+      },
+      "tools/upstream-sudo/prepare-package-lifecycle.py": {
+        "bytes": 3229,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3b62274c9f6637a35e296cebfa70b4d3e74bfff262a1c4517353600bdad3e378",
+        "source": "git"
+      },
+      "tools/upstream-sudo/run-local-checks.py": {
+        "bytes": 29964,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "64b6b93c1f12048cd2e8fa2c3100afabe12a235ab2f6559e5b63cb3597a010dc",
+        "source": "source-overlays/64b6b93c1f12048cd2e8fa2c3100afabe12a235ab2f6559e5b63cb3597a010dc.txt"
+      },
+      "tools/upstream-sudo/run-package-artifacts.py": {
+        "bytes": 17450,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3d2d4ca1b8eca4328041902d8c696e02ac3c7e0c809a275c70193e933df12eb3",
+        "source": "git"
+      },
+      "tools/upstream-sudo/run-privilege-contracts.sh": {
+        "bytes": 44456,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "2595f23e27d62ceda891a5d5208ad4b371b1c77360ed7de295e26aaba6a556c6",
+        "source": "git"
+      },
+      "tools/upstream-sudo/tests/package-artifacts.py": {
+        "bytes": 55500,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4bd87c68e4f64e04c6e21023fb9d7ac0843ec4afd7f29acf6e1a08fbfaf6020c",
+        "source": "git"
+      },
+      "tools/upstream-sudo/tests/package-baseline.py": {
+        "bytes": 18799,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bec73a9be45990476081afef39e6fb45e328b99bb568852546c9e341c21f84b8",
+        "source": "git"
+      },
+      "tools/upstream-sudo/tests/package-lifecycle.py": {
+        "bytes": 20029,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c0cd423d08b0b0dcdb397af2ed02cb784927154515064acad943d72e79194b24",
+        "source": "git"
+      }
+    },
+    "git_base": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "scopes": [
+      "tools/upstream-sudo/run-local-checks.py",
+      "CMakeLists.txt",
+      "cmake",
+      "tests/guest-metadata-declarations.py",
+      "tests/framework-resource-metadata.py",
+      "tests/installed-library-metadata.py",
+      "tests/guest-cctools-metadata.py",
+      "tests/guest-runtime-support-metadata.py",
+      "src/clt/CMakeLists.txt",
+      "tests/framework-install-ownership.py",
+      "tests/image-generation-authority.py",
+      "tests/setcap-install.py",
+      "src/bsdln/CMakeLists.txt",
+      "src/bsdln/ln.c",
+      "tests/guest-metadata-payloads.py",
+      "tests/direct-uninstall.py",
+      "tests/package-metadata.py",
+      "tests/package-metadata-triggers.py",
+      "tests/image-generation.py",
+      "tests/complete-image-envelope.py",
+      "tools/install",
+      "tools/upstream-sudo/image-generation-native",
+      ".github/workflows/native-generation-fid.yaml",
+      "tools/debian",
+      "debian",
+      "tests/shutdown-user-bounded.py",
+      "tools/uninstall",
+      "tools/shutdown-user.sh",
+      "src/launchd/CMakeLists.txt",
+      "src/launchd/man/launchctl.1",
+      "src/launchd/man/launchd.8",
+      "src/launchd/src/CMakeLists.txt",
+      "src/launchd/support/CMakeLists.txt",
+      "src/PlistBuddy/CMakeLists.txt",
+      "src/PlistBuddy/PlistBuddy.8",
+      "src/eventmonitor/CMakeLists.txt",
+      "src/eventmonitor/org.darlinghq.eventmonitor.plist",
+      "src/prefsd/CMakeLists.txt",
+      "src/prefsd/org.darlinghq.prefsd.plist",
+      "src/runningboardd/CMakeLists.txt",
+      "src/runningboardd/com.apple.runningboard.plist",
+      "src/usernoted/CMakeLists.txt",
+      "src/usernoted/com.apple.usernoted.plist",
+      "src/mediaremoted/CMakeLists.txt",
+      "src/mediaremoted/com.apple.mediaremoted.plist",
+      "src/diskutil/CMakeLists.txt",
+      "src/diskutil/diskutil",
+      "src/ditto/CMakeLists.txt",
+      "src/unxip/CMakeLists.txt",
+      "src/unxip/unxip",
+      "src/xtrace/xtrace",
+      "src/xcselect/clt_install.py",
+      "src/startup/CMakeLists.txt",
+      "src/startup/binfmt/darling-host.conf.in",
+      "src/shellspawn/CMakeLists.txt",
+      "src/shellspawn/org.darlinghq.shellspawn.plist",
+      "src/startup/mldr/CMakeLists.txt",
+      "src/tools/CMakeLists.txt",
+      "src/vchroot/CMakeLists.txt",
+      "src/CMakeLists.txt",
+      "src/native/CMakeLists.txt",
+      "src/duct/src/CMakeLists.txt",
+      "src/launchd/liblaunch/CMakeLists.txt",
+      "src/lib/libdiskunlock/CMakeLists.txt",
+      "src/lib/system/dnssd/CMakeLists.txt",
+      "src/libcache/CMakeLists.txt",
+      "src/libgcc/CMakeLists.txt",
+      "src/libm/CMakeLists.txt",
+      "src/libsystem_coreservices/CMakeLists.txt",
+      "src/libsystem_featureflags/CMakeLists.txt",
+      "src/networkextension/CMakeLists.txt",
+      "src/quarantine/CMakeLists.txt",
+      "src/sandbox/CMakeLists.txt",
+      "src/libScreenReader/CMakeLists.txt",
+      "src/libquit/CMakeLists.txt",
+      "src/libsysmon/CMakeLists.txt",
+      "src/xcselect/CMakeLists.txt",
+      "src/xtrace/CMakeLists.txt",
+      "src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "src/libIOReport/CMakeLists.txt",
+      "src/libLaunchServicesSupport/CMakeLists.txt",
+      "src/libMobileGestalt/CMakeLists.txt",
+      "src/libcompression/CMakeLists.txt",
+      "src/libpmenergy/CMakeLists.txt",
+      "src/libsandbox/CMakeLists.txt",
+      "src/libsystemstats/CMakeLists.txt",
+      "src/frameworks/CMakeLists.txt",
+      "src/frameworks/System/CMakeLists.txt",
+      "src/frameworks/System/Info.plist",
+      "src/frameworks/CoreServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/Info.plist",
+      "src/frameworks/CoreServices/SystemVersion.plist.in",
+      "src/frameworks/CoreServices/SystemVersionCompat.plist.in",
+      "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/CarbonCore/Info.plist",
+      "src/frameworks/CoreServices/src/DictionaryServices/Info.plist",
+      "src/frameworks/CoreServices/src/Metadata/Info.plist",
+      "src/frameworks/CoreServices/src/SearchKit/Info.plist",
+      "tests/mldr",
+      "src/startup/mldr",
+      "src/include/darling-config.h.in",
+      "src/libsimple/include",
+      "src/libsimple/src/lock.c",
+      "tools/upstream-sudo/credential-saved-ids",
+      "tools/upstream-sudo/credential-pairs",
+      "tools/darwin-credential-contracts",
+      "tools/upstream-sudo/darling-clang",
+      "tools/upstream-sudo/run-privilege-contracts.sh",
+      "tools/upstream-sudo/contracts/run-contract.sh",
+      "tools/upstream-sudo/managed-volume-backend",
+      ".github/workflows/managed-volume-backend.yaml",
+      ".github/workflows/native-generation-fid.yaml",
+      ".gitmodules",
+      "tools/upstream-sudo/CMakeLists.txt",
+      "tools/upstream-sudo/package_lifecycle.py",
+      "tools/upstream-sudo/prepare-package-lifecycle.py",
+      "tools/upstream-sudo/tests/package-lifecycle.py",
+      "tools/upstream-sudo/tests/package-artifacts.py",
+      "tools/upstream-sudo/tests/package-baseline.py",
+      "tools/upstream-sudo/run-package-artifacts.py",
+      "tools/upstream-sudo/package_artifacts.py",
+      "tools/upstream-sudo/package_baseline.py",
+      "tools/upstream-sudo/package_candidate.py",
+      "tools/upstream-sudo/package_producer.py",
+      "tools/upstream-sudo/acceptance.py",
+      "tools/upstream-sudo/manifest.py",
+      "tools/upstream-sudo/delivery.py",
+      "tools/upstream-sudo/delivery-transaction.py",
+      "tools/upstream-sudo/pam_policy.py",
+      "tools/upstream-sudo/package-baseline/official-20260608.json"
+    ],
+    "tree": "e1e256b3775ff7188119e16e2c82093a1ad9ea9e"
+  },
+  "src/external/cctools": {
+    "files": {
+      "CMakeLists.txt": {
+        "bytes": 326,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "aa4e6af4e12f820abad3c3eb5821201b881a2431f0e0c69beb12363371efd03e",
+        "source": "git"
+      },
+      "libmacho/CMakeLists.txt": {
+        "bytes": 799,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "98cdc0232eed153cb34b9be4ddf437a7a1fd5f672b2aab678649de03c6eef652",
+        "source": "git"
+      },
+      "man/CMakeLists.txt": {
+        "bytes": 1313,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1dc9798aa1dd82349a1347bf6be5bbefede31297935b2f9a5a5dba3c8fefbae",
+        "source": "git"
+      },
+      "man/Mach-O.5": {
+        "bytes": 2448,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "137a470b42f1211bfddefcf79734d71fc2ca413f4cfb5b14c87645ccd5273d94",
+        "source": "git"
+      },
+      "man/Makefile": {
+        "bytes": 2423,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "48fe8228d3516cb3ce3da320a2b83a116ca99381ebdfb0ca45bf9d8527e8ad8c",
+        "source": "git"
+      },
+      "man/NSModule.3": {
+        "bytes": 21850,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e2f2addecf5d0e44d6a0aaaa7cdafcff0ea45ced4e96385fd555e626ccf8984d",
+        "source": "git"
+      },
+      "man/NSObjectFileImage.3": {
+        "bytes": 5380,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3472cf054bde99f58d64178851d09561ef5f5144e9d1d99337a269455048d640",
+        "source": "git"
+      },
+      "man/NSObjectFileImage_priv.3": {
+        "bytes": 1510,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3f8bc4632ab26ab9f2b4397c02743350091fb8f5cff44d3594c1e3bb4e1c4a91",
+        "source": "git"
+      },
+      "man/a.out.5": {
+        "bytes": 18,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "29fc701d514c80afd4a1ec0b6eb6e1b5d5eee7c89f7af449d28eed4eba95dd7e",
+        "source": "git"
+      },
+      "man/arch.3": {
+        "bytes": 8369,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fd25e93498f1a19cb73dadb5c2548f550c3c259325282e9acfcc5ddebca7e74d",
+        "source": "git"
+      },
+      "man/as.1": {
+        "bytes": 6915,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da8927667248668e1cb5e938502639a33e879a7e62b2d3ea3a25dda7c9ad894b",
+        "source": "git"
+      },
+      "man/bitcode_strip.1": {
+        "bytes": 1038,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bff40d3c537bb18f0e6ad342e8e91cbc0d771809466e76532929bed18f048679",
+        "source": "git"
+      },
+      "man/check_dylib.1": {
+        "bytes": 1540,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1f2e630737bbad6f31e9c5e617adfd872c561d964b52ea1db5cba2b32c7d952",
+        "source": "git"
+      },
+      "man/checksyms.1": {
+        "bytes": 3902,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7a5771f4753aad13e3185f2730b36e9624f3ded1a2ef968b9e723fcba5cf8e03",
+        "source": "git"
+      },
+      "man/cmpdylib.1": {
+        "bytes": 2052,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3d73e40260baa0add96d5543e476eacd3ed553af2bf22c10a0c090a0327575cd",
+        "source": "git"
+      },
+      "man/codesign_allocate.1": {
+        "bytes": 1460,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "47aed1e92f3fb848d329a581eae73b757771ae2450a704ff71e0251023eeb3b8",
+        "source": "git"
+      },
+      "man/ctf_insert.1": {
+        "bytes": 847,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "00df62dbcfd7b40654355223eb3bc5ef367b026efe6a32f1f27f8f2ce25886d2",
+        "source": "git"
+      },
+      "man/dyld.1": {
+        "bytes": 8679,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fbf8a6f31c8e4e9911abd9190e79aa4c1d134874012a0d993e917c874df7c664",
+        "source": "git"
+      },
+      "man/dyld.3": {
+        "bytes": 6267,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3f08ffcca0fb3f04a66de6ce9e0b554d1a52dafdbfc329f81daae39e2b9f0655",
+        "source": "git"
+      },
+      "man/dyld_debug.3": {
+        "bytes": 12160,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "af34f84aa46bd8e08f07ef27291e1433a71f5e6351602fbd0c6e8a686af7684e",
+        "source": "git"
+      },
+      "man/end.3": {
+        "bytes": 19,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7201fad3c6e9e530dd62b103d5346c3659f10c6f5b51309b787b7a2f4379f714",
+        "source": "git"
+      },
+      "man/get_end.3": {
+        "bytes": 2153,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f0845cb48b05c4e1c8fddfab63675fa9d1c0769f4caad98cf808e7153f021fd",
+        "source": "git"
+      },
+      "man/getsectbyname.3": {
+        "bytes": 2520,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9b80cb5eaeeea9e300f8dd80971a266c54a2af268ccd137cd8769f3f59fc65cc",
+        "source": "git"
+      },
+      "man/getsectbynamefromheader.3": {
+        "bytes": 25,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c3e5368681599a86bd8f65e0b05b35b56b62730c875ee7f4a6e6c698e8b8252a",
+        "source": "git"
+      },
+      "man/getsectdata.3": {
+        "bytes": 25,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c3e5368681599a86bd8f65e0b05b35b56b62730c875ee7f4a6e6c698e8b8252a",
+        "source": "git"
+      },
+      "man/getsectdatafromheader.3": {
+        "bytes": 25,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c3e5368681599a86bd8f65e0b05b35b56b62730c875ee7f4a6e6c698e8b8252a",
+        "source": "git"
+      },
+      "man/getsegbyname.3": {
+        "bytes": 940,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f26ccb63bc086647156308acc91774a1b7f79747c1c6c46088434163c35e92d",
+        "source": "git"
+      },
+      "man/gprof.1": {
+        "bytes": 8956,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fa69c859130384a4c213ddfbcedb3c029859d7cf2e8cd99c29e69aff48363053",
+        "source": "git"
+      },
+      "man/indr.1": {
+        "bytes": 1833,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c5d0adb3dbd4831c85f70a5678ac219a6f05adcae2eac6c752f000d1736e205c",
+        "source": "git"
+      },
+      "man/install_name_tool.1": {
+        "bytes": 1887,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "673d42aa752b7142632c0ebd251d0f533eeceb33892ebf1d1ad05e0116d0fe8b",
+        "source": "git"
+      },
+      "man/kld.3": {
+        "bytes": 10203,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bcd59fc0c10b4875b5637d2a358f8408e9b2b7090233e936eed46576ac70f4cb",
+        "source": "git"
+      },
+      "man/ld_classic.1": {
+        "bytes": 65907,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bbeb4ce4abb0cb901f4ca93cac4222781b125d41aa0b1f998469e9026b8c470c",
+        "source": "git"
+      },
+      "man/libsyminfo.3": {
+        "bytes": 7113,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "be95a11d954b9faf251a34de18424d675dda6ced6e821b54edc9d3eb57023bfd",
+        "source": "git"
+      },
+      "man/libtool.1": {
+        "bytes": 12592,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "793dd7d7f749f5f2297ad2fd46341b8ececd4366a85af626b377fdc5eda935ef",
+        "source": "git"
+      },
+      "man/lipo.1": {
+        "bytes": 5612,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "70e8d36566eed21e120cc1c74bedd4fb59b0584b26707375ed5dc165085bdc99",
+        "source": "git"
+      },
+      "man/llvm-otool.1": {
+        "bytes": 9004,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c682d43878004679a1617f8edc4db41eac62ec3b7c26874afae65b94e3017845",
+        "source": "git"
+      },
+      "man/mtoc.1": {
+        "bytes": 1300,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eb32edb310a501332a5150bd1f6cb2870ce8a3b7e78ef36a7467c224b5650945",
+        "source": "git"
+      },
+      "man/mtor.1": {
+        "bytes": 4088,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "34e30d5e1d5ef0dcb8199448b7dbe03422cfc278d9d3a09fafa2ede117a2a6d5",
+        "source": "git"
+      },
+      "man/nm-classic.1": {
+        "bytes": 14,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9b2920213b6708fa60149893e368ea4253383f1a58428f53f8e9264ebb6a50a4",
+        "source": "git"
+      },
+      "man/nm.1": {
+        "bytes": 6085,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f50506f37bd6edb6b2aed08e496bb391daf16a2574cf9bada1d27ac00276c47b",
+        "source": "git"
+      },
+      "man/nmedit.1": {
+        "bytes": 4295,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d52a7cb7724d3789299bdcf31a4d9d13cd5613092b9e1f27d5b97beb07fb7fcb",
+        "source": "git"
+      },
+      "man/otool-classic.1": {
+        "bytes": 5312,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e92189508acf7b7d3a6b9ed5427f93d9886b8eee1b3b7caf35f1ae79cb19a320",
+        "source": "git"
+      },
+      "man/otool.1": {
+        "bytes": 22,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d14938ea071dadf03463a80b6e82bcb8ec5bf7eea70834305b8f1c36fbab859a",
+        "source": "git"
+      },
+      "man/pagestuff.1": {
+        "bytes": 1142,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "170c467efef274578b997b3e94d624ed3ae0874f9d99c3fa1c41fdf3e3e14d30",
+        "source": "git"
+      },
+      "man/ranlib.1": {
+        "bytes": 19,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9e5f2f8c55ef24dec5ef5ed53ac50e7ac6a18350de3432454f812462ab9cbea0",
+        "source": "git"
+      },
+      "man/ranlib.5": {
+        "bytes": 3350,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "21a1d59cc5920141c44f64a9cb3d1ef841f9c90ec41ebb84f492d4edc1ec39d8",
+        "source": "git"
+      },
+      "man/redo_prebinding.1": {
+        "bytes": 3878,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0d4b0a4eec44cb694c5dfe3914b69fbf8891db26c2b4f9b8e8db096ba01f3ece",
+        "source": "git"
+      },
+      "man/redo_prebinding.3": {
+        "bytes": 10607,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e598f7627050209c60a88fefc00e245bc441b366504300353ce2ad7f58db1ea2",
+        "source": "git"
+      },
+      "man/rld.3": {
+        "bytes": 11453,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "85a533a00363a029020174f9e9935a37f6dc493efb0499a6b0d826f6d4ba2b39",
+        "source": "git"
+      },
+      "man/seg_addr_table.1": {
+        "bytes": 6353,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9610feebc44d37d4681aa8f5a55ddec6967ba06cea3b4dc1d607ec1ddb95e295",
+        "source": "git"
+      },
+      "man/segedit.1": {
+        "bytes": 2393,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4c51e2a8364359466ed1660abd0d6e27a53c781b6ae262eb8c9763058476ced8",
+        "source": "git"
+      },
+      "man/size-classic.1": {
+        "bytes": 16,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "03dfbe0e559122eb82284f7571ea901d5f70b644134fcba7d22b53ddb6c52b21",
+        "source": "git"
+      },
+      "man/size.1": {
+        "bytes": 1580,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d142b8637b10e2cf345df0e9364fa8390f22ccb1ae9570af7a2588df63bc02d1",
+        "source": "git"
+      },
+      "man/stab.5": {
+        "bytes": 7306,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1eb7ea18d6e2fa05c395b2829008099360f8537034ed3e6151ac723b30a0f5d2",
+        "source": "git"
+      },
+      "man/strings.1": {
+        "bytes": 4440,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "528d4d0c44bff6cda27b95e6d13c6529c114387c300e1615b1cd524ac445609c",
+        "source": "git"
+      },
+      "man/strip.1": {
+        "bytes": 8783,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7caf00b115895aed917e7a5ae52be004171e56749378ea3c6b1135aafb02c353",
+        "source": "git"
+      },
+      "man/vtool.1": {
+        "bytes": 9218,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9dd0b6c8d58836b7bc97eb10853e1344d9d975f5e07b6b5c4e1edff0a2852252",
+        "source": "git"
+      },
+      "misc/CMakeLists.txt": {
+        "bytes": 1228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "db9bb72d0c49d22e0dcdadeefbbbdf69b5d5f9cabadad675c32ccca25e863793",
+        "source": "git"
+      },
+      "otool/CMakeLists.txt": {
+        "bytes": 454,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ed7263545437065a9aece3c84de147adecb40495483e63d946e752725bef1ab6",
+        "source": "git"
+      }
+    },
+    "git_base": "8777b6dc7c4de87087c028e17db075795b3684d3",
+    "scopes": [
+      "CMakeLists.txt",
+      "misc/CMakeLists.txt",
+      "otool/CMakeLists.txt",
+      "libmacho/CMakeLists.txt",
+      "man"
+    ],
+    "tree": "9019c8dc8257e1696f856a256562b878a4347dcc"
+  },
+  "src/external/darlingserver": {
+    "files": {
+      "CMakeLists.txt": {
+        "bytes": 7624,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a651cb969863e738c2f3b6f7ae9ffe613d9f751fea54a3ca7570ebb5a77b0a12",
+        "source": "source-overlays/a651cb969863e738c2f3b6f7ae9ffe613d9f751fea54a3ca7570ebb5a77b0a12.txt"
+      },
+      "duct-tape/include/darlingserver/duct-tape.h": {
+        "bytes": 8442,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "db5cb79bd5975f612ba9d66a17a2fda3fc60436e858ab7d21e07210bd35ad268",
+        "source": "git"
+      },
+      "duct-tape/include/darlingserver/duct-tape/credentials.h": {
+        "bytes": 3595,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4a7243989c8e07b75450ff05f71dfa921e96c7387294f5b6b1520812af29a852",
+        "source": "git"
+      },
+      "duct-tape/include/darlingserver/duct-tape/csr.h": {
+        "bytes": 1471,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f153198f6960108f944e27da6e99c210194f1cef1ff2d42f2ebe534e134b5a6d",
+        "source": "git"
+      },
+      "duct-tape/include/darlingserver/duct-tape/fork-credentials.h": {
+        "bytes": 802,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a65d5334ad47b192ad592e4002ef74c3d75fd12c9952c3b0713d4a6525dcd54a",
+        "source": "git"
+      },
+      "duct-tape/include/darlingserver/duct-tape/hooks.h": {
+        "bytes": 10695,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8d757991df3dfb0b9926b0d83ef12160771fffd2a3289839c8a166e3fb02f5f7",
+        "source": "git"
+      },
+      "duct-tape/include/darlingserver/duct-tape/types.h": {
+        "bytes": 3887,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4fce051b4819b6573f2db0f25e7b776c05df7b92d31b40caca29cde518d0a3fd",
+        "source": "git"
+      },
+      "duct-tape/src/task-credentials.c": {
+        "bytes": 10541,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e2f65233cac578776f077c492d94feae42926ca119576ff62150141b309727ae",
+        "source": "git"
+      },
+      "duct-tape/src/task-fork-credentials.c": {
+        "bytes": 706,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "37d69e7d2d0a896e0c576d1e3423dd39e6ba62f01eb18ae8242d6f9a6a8059f5",
+        "source": "git"
+      },
+      "include/darlingserver/dc_codesign.h": {
+        "bytes": 9110,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "62ae5f05523f4a68bea2872807e014a40621b60a2f31cb4e1c7824356fcc0313",
+        "source": "git"
+      },
+      "include/darlingserver/dc_entitlements.h": {
+        "bytes": 2269,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6919af8bf96c82fe04f9be95321151ad5ae7a93fe9e3304afe1d80529bc948b8",
+        "source": "git"
+      },
+      "include/darlingserver/exec-transition.h": {
+        "bytes": 6446,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5ebf11d73aa0bbdbf8342bb7a2fbc6b725b921cd6bad52134e53d673edfee060",
+        "source": "git"
+      },
+      "include/darlingserver/mach-sq.h": {
+        "bytes": 20458,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5acd5307662d2047503406b47970c25c3b28642a8589700f0aabb24a41e2ee1d",
+        "source": "git"
+      },
+      "include/darlingserver/rpc-supplement.h": {
+        "bytes": 30192,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "104dfde44002132616ac2bfe4b78afaa0f91d6ffe9dd4f389d4aaeecc6c297b5",
+        "source": "git"
+      },
+      "internal-include/darlingserver/async-writer.hpp": {
+        "bytes": 1669,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "399e7bb7a3c7c5871847f456aa9df8e0d78d34b91e18fb309f82934010241ef9",
+        "source": "git"
+      },
+      "internal-include/darlingserver/call.hpp": {
+        "bytes": 2951,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "39a8671eeeaa967ceb5318b8016341bc9ae8af3e261cbddd6a2803bd1fb648d5",
+        "source": "git"
+      },
+      "internal-include/darlingserver/code-signing.hpp": {
+        "bytes": 8084,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f9ea4eb6fb1ed8204382ec114a0c40545391dcb93d4604fe0497212eb4a85a66",
+        "source": "git"
+      },
+      "internal-include/darlingserver/config.hpp": {
+        "bytes": 1083,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1161a4d36e1db821411037e10f719c1bb15843f6e4ec6146ac1fe327633bf0fc",
+        "source": "git"
+      },
+      "internal-include/darlingserver/filesystem-authority.hpp": {
+        "bytes": 11939,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4895cee7db4c7174576ba1543db03ab1d7cd52399a48a2cba71594f639dc94be",
+        "source": "source-overlays/4895cee7db4c7174576ba1543db03ab1d7cd52399a48a2cba71594f639dc94be.txt"
+      },
+      "internal-include/darlingserver/filesystem-object.hpp": {
+        "bytes": 2957,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+        "source": "git"
+      },
+      "internal-include/darlingserver/filesystem-open-description.hpp": {
+        "bytes": 2166,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2310df6663ca61944d669a99fd98307435737fa5b4bae03518d091dbe9c99b6c",
+        "source": "source-overlays/2310df6663ca61944d669a99fd98307435737fa5b4bae03518d091dbe9c99b6c.txt"
+      },
+      "internal-include/darlingserver/filesystem-path-context.hpp": {
+        "bytes": 1013,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f842160f9cc289dfe35f02afaef5f5b52e2ef5306b5efe75258edd378951eefe",
+        "source": "git"
+      },
+      "internal-include/darlingserver/filesystem-path-resolver.hpp": {
+        "bytes": 4788,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc",
+        "source": "git"
+      },
+      "internal-include/darlingserver/filesystem-process-state.hpp": {
+        "bytes": 2083,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "44f123ef6cbb26e78f3d51317f5e1561fc2cdd20db4d7fc61cc143c424755c7f",
+        "source": "source-overlays/44f123ef6cbb26e78f3d51317f5e1561fc2cdd20db4d7fc61cc143c424755c7f.txt"
+      },
+      "internal-include/darlingserver/filesystem-records.hpp": {
+        "bytes": 4594,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b",
+        "source": "source-overlays/c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b.txt"
+      },
+      "internal-include/darlingserver/fork-reservation.hpp": {
+        "bytes": 5207,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e888a9160305c49a06aa067099448d0bc6ba2cf4064608f1e683df22d7ae9a2a",
+        "source": "git"
+      },
+      "internal-include/darlingserver/guest-metadata.hpp": {
+        "bytes": 10221,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37",
+        "source": "source-overlays/c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37.txt"
+      },
+      "internal-include/darlingserver/image-generation.hpp": {
+        "bytes": 1708,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631",
+        "source": "git"
+      },
+      "internal-include/darlingserver/iosurface.hpp": {
+        "bytes": 3553,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9fa9d0ba41fd41e845ea8a578425aff063292b9d0207b4a7d2641562791ed73b",
+        "source": "git"
+      },
+      "internal-include/darlingserver/kqchan.hpp": {
+        "bytes": 5240,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "99fb70362114410a01f93893ab9a76f7fceaddd7bb53b1eb017aff85352b576e",
+        "source": "git"
+      },
+      "internal-include/darlingserver/logging.hpp": {
+        "bytes": 2533,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "46e1f28b994d66225ecd085a1f64c9a99581178c7aad4eefc4bd3399fdb8787e",
+        "source": "git"
+      },
+      "internal-include/darlingserver/message.hpp": {
+        "bytes": 7014,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2f1fdec749c314e63871eaba1bfd8b2a63419ede25ecceb8407719d4886383d3",
+        "source": "git"
+      },
+      "internal-include/darlingserver/metadata-parser.hpp": {
+        "bytes": 6073,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb",
+        "source": "git"
+      },
+      "internal-include/darlingserver/monitor.hpp": {
+        "bytes": 1774,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5e8183acda3f453be6329605ee0663331c9669283550286597d1829213181934",
+        "source": "git"
+      },
+      "internal-include/darlingserver/platform-identity.hpp": {
+        "bytes": 3611,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6ad8ac3ba6cf7b65fb4010ccfb8ea5f718059fc4e3b78c2d0618eeba7e749aa5",
+        "source": "git"
+      },
+      "internal-include/darlingserver/prefix-setup.hpp": {
+        "bytes": 5748,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292",
+        "source": "git"
+      },
+      "internal-include/darlingserver/prepared-kernel-work.hpp": {
+        "bytes": 841,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "341b3b5161efb2ba8d4aaef6de69dd274b9c0bdb8afebf1db9fcff294dde81da",
+        "source": "git"
+      },
+      "internal-include/darlingserver/process.hpp": {
+        "bytes": 23774,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "352cec7cbff247ebec5b830620a2bc6d7564cf357dd7e38dbacdf91e042fab53",
+        "source": "source-overlays/352cec7cbff247ebec5b830620a2bc6d7564cf357dd7e38dbacdf91e042fab53.txt"
+      },
+      "internal-include/darlingserver/protected-installation.hpp": {
+        "bytes": 2715,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+        "source": "git"
+      },
+      "internal-include/darlingserver/readable-object.hpp": {
+        "bytes": 2220,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc",
+        "source": "git"
+      },
+      "internal-include/darlingserver/registry.hpp": {
+        "bytes": 10550,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "56a2354ba8e7cbb55eda585846fd272d44841f545d8e7ad73e04ecaceffd9549",
+        "source": "git"
+      },
+      "internal-include/darlingserver/run-mode.hpp": {
+        "bytes": 4718,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+        "source": "git"
+      },
+      "internal-include/darlingserver/server.hpp": {
+        "bytes": 3154,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d3c72edaaf8bc34cf7c6adfd3483d96e13d1f4b896c4cd89e2b2bbb2cb0fd84",
+        "source": "git"
+      },
+      "internal-include/darlingserver/stack-pool.hpp": {
+        "bytes": 1757,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8d27361e83249b10069ca05c7a8f54aefd85fe5bf9287660dbb8870b4881e09f",
+        "source": "git"
+      },
+      "internal-include/darlingserver/startup-directories.hpp": {
+        "bytes": 1956,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+        "source": "git"
+      },
+      "internal-include/darlingserver/system-config.hpp": {
+        "bytes": 2244,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "356a19771297ac8ea752070a28ef247c1ee44b8559426eaf02a654e31b639c65",
+        "source": "git"
+      },
+      "internal-include/darlingserver/thread.hpp": {
+        "bytes": 17007,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c2d14f1029af4fb77b7488d16a8c391e004516ee26e71c6ffac31f6e35066fc2",
+        "source": "git"
+      },
+      "internal-include/darlingserver/trust-store.hpp": {
+        "bytes": 4212,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fa0a00c4c899da906c7ee801f2afb4fd9e0409b165aca1f57c270be6caadbfae",
+        "source": "git"
+      },
+      "internal-include/darlingserver/utility.hpp": {
+        "bytes": 452,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+        "source": "git"
+      },
+      "internal-include/darlingserver/workers.hpp": {
+        "bytes": 9316,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a871ec5e9554863cafd44203a86d8b849fd9cf854896ed651f4b2596ef115bec",
+        "source": "git"
+      },
+      "scripts/generate-rpc-wrappers.py": {
+        "bytes": 72948,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da",
+        "source": "git"
+      },
+      "src/async-writer.cpp": {
+        "bytes": 2929,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4e71f05691a83e352f16037deb34b3d486af57786b067468320e34d2ee08379c",
+        "source": "git"
+      },
+      "src/call.cpp": {
+        "bytes": 72339,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ad34c1e71ada3e26c5b9b0b9332fc9949866839483fe57bcd28884a3382b5478",
+        "source": "git"
+      },
+      "src/code-signing.cpp": {
+        "bytes": 24126,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9c09ee0c069a205904ad6daf6094b37a6bb77a4d8d873f8695f16191666c0eab",
+        "source": "git"
+      },
+      "src/codesign/dc_codesign.c": {
+        "bytes": 28018,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d6eda166668fd2a225b2900c850b6f1f8601a51a58ae5cd43304c9f3896e463f",
+        "source": "git"
+      },
+      "src/codesign/dc_entitlements.c": {
+        "bytes": 5729,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b5fec2ce6dc46e5bee5acd9a3a03c4807c36a445172d3c9f8765504720282271",
+        "source": "git"
+      },
+      "src/codesign/macho-format.h": {
+        "bytes": 2069,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1a724de60ff033533166fe797acf26b015eb5937085bb0f771abbbd60f25e2e4",
+        "source": "git"
+      },
+      "src/darlingserver.cpp": {
+        "bytes": 49762,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640",
+        "source": "git"
+      },
+      "src/filesystem-authority.cpp": {
+        "bytes": 59162,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1bcae8e34b0e3db6ea2db81095eaa2e4307af19b2b9a13742181e454c826d03f",
+        "source": "source-overlays/1bcae8e34b0e3db6ea2db81095eaa2e4307af19b2b9a13742181e454c826d03f.txt"
+      },
+      "src/filesystem-object.cpp": {
+        "bytes": 4615,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+        "source": "git"
+      },
+      "src/filesystem-open-description.cpp": {
+        "bytes": 3560,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1dc0e5edfebd8a6169066519380f98209fb78e43693cbe26599389d5d6f509c6",
+        "source": "source-overlays/1dc0e5edfebd8a6169066519380f98209fb78e43693cbe26599389d5d6f509c6.txt"
+      },
+      "src/filesystem-path-context.cpp": {
+        "bytes": 825,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158",
+        "source": "git"
+      },
+      "src/filesystem-path-resolver.cpp": {
+        "bytes": 14893,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535",
+        "source": "git"
+      },
+      "src/filesystem-process-state.cpp": {
+        "bytes": 1084,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6834357b08de50fc3d8b1c1b9501c72b5d9bdbbf0396f881f5817246bb707228",
+        "source": "git"
+      },
+      "src/filesystem-records.cpp": {
+        "bytes": 20771,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "08a44971f622908a0ab7748d5c45f56f97cae18246401ddb7e133c56bd607457",
+        "source": "git"
+      },
+      "src/fork-reservation.cpp": {
+        "bytes": 6532,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "70cac76506a3391fad1a110eb64ef3c4eae4e743998b521c50f4c9bce39236cd",
+        "source": "git"
+      },
+      "src/guest-metadata.cpp": {
+        "bytes": 30051,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2",
+        "source": "git"
+      },
+      "src/image-generation.cpp": {
+        "bytes": 28742,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2",
+        "source": "source-overlays/6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2.txt"
+      },
+      "src/iosurface.cpp": {
+        "bytes": 9107,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "daa9d704634b62d7bbca6798a949917226e5e8b0469732be8905e8f2e04a4d40",
+        "source": "git"
+      },
+      "src/kqchan.cpp": {
+        "bytes": 33855,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6551641dbb2ccc1b8c558e9791fb6c8ae58414f882510317e709466783aacbf7",
+        "source": "git"
+      },
+      "src/logging.cpp": {
+        "bytes": 5087,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c56a4e4f0445f2f8b7304fbf5d71b87452b05e4f6023500f9192f83b706404e4",
+        "source": "git"
+      },
+      "src/message.cpp": {
+        "bytes": 19982,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4c186d9630408f4d8be1c800cd762f0c787500446aa4c83088d0608d41fa444d",
+        "source": "git"
+      },
+      "src/platform-identity.cpp": {
+        "bytes": 11815,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b0a0d501cea7d78979939a277b9d7ebc0a30eb29ec618794cb5c87bae5696a0c",
+        "source": "git"
+      },
+      "src/prefix-setup.cpp": {
+        "bytes": 19105,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547",
+        "source": "git"
+      },
+      "src/process-filesystem.cpp": {
+        "bytes": 21862,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5fc123d77204b275c6caa7db604b3254b06df73c1335688a2e1be7653f0df8bd",
+        "source": "source-overlays/5fc123d77204b275c6caa7db604b3254b06df73c1335688a2e1be7653f0df8bd.txt"
+      },
+      "src/process-fork.cpp": {
+        "bytes": 1612,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d8caf17338ae60a8277c2f5aec2d1600cfb999d185d7988ae1a6068c58770cf6",
+        "source": "git"
+      },
+      "src/process.cpp": {
+        "bytes": 63958,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb",
+        "source": "git"
+      },
+      "src/procmap-query.h": {
+        "bytes": 1863,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "96f826767162992de58289b5887dc1fd265a5a5572167b467f867f28c72d1041",
+        "source": "git"
+      },
+      "src/protected-installation.cpp": {
+        "bytes": 11197,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+        "source": "git"
+      },
+      "src/readable-object.cpp": {
+        "bytes": 2083,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950",
+        "source": "git"
+      },
+      "src/registry.cpp": {
+        "bytes": 1039,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7b18a519b168a23ecccc7d90696e30f7f936e14caf56fd9ca6c4ee2c191c1604",
+        "source": "git"
+      },
+      "src/run-mode.cpp": {
+        "bytes": 6321,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dd4777b342213f0487512185aa18bbff9b7c47821c36fab63332f9d4b3486e57",
+        "source": "git"
+      },
+      "src/server.cpp": {
+        "bytes": 39645,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d56383989e6cb70747eb106d74965e29da2c11aaa705a3dc7ecf66a1580d9a76",
+        "source": "git"
+      },
+      "src/stack-pool.cpp": {
+        "bytes": 3815,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fbdce6c4f00ba3eb9fe62a0b54674fd813d708489d1bf890fc90df1d71a2ca26",
+        "source": "git"
+      },
+      "src/startup-directories.cpp": {
+        "bytes": 3308,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+        "source": "git"
+      },
+      "src/system-config.cpp": {
+        "bytes": 5584,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "88b3cc632db231afed77e9c7ee1a23a0ee3a736efffc120543e9ca5b8728ee74",
+        "source": "git"
+      },
+      "src/thread.cpp": {
+        "bytes": 88446,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "91835d4918850485180cc5a241d2a67d8a404d3391d0c9a4aec2800b3d08d00e",
+        "source": "git"
+      },
+      "src/trust-store.cpp": {
+        "bytes": 9431,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ecb008ba4f6491b8f576520177086eefd4347ea9771508dce8ef1509a8066593",
+        "source": "git"
+      },
+      "src/utility.cpp": {
+        "bytes": 625,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+        "source": "git"
+      },
+      "tests/CMakeLists.txt": {
+        "bytes": 43851,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3ffb2d1f56d06c7b7e98d5454ac7d03aa64210661ad5b1fb6802211922211818",
+        "source": "source-overlays/3ffb2d1f56d06c7b7e98d5454ac7d03aa64210661ad5b1fb6802211922211818.txt"
+      },
+      "tests/arg-parse.md": {
+        "bytes": 628,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8e6d5cda660e545102fb4efb7a915c4ca46008adfd4955b92831ab2e3290b806",
+        "source": "git"
+      },
+      "tests/call-body-validation.md": {
+        "bytes": 3525,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e76069ebb4f955b13f5361c5469e9f8e72a5f4c8fcf976bd70c4d8712cc8fc93",
+        "source": "git"
+      },
+      "tests/code-signing.md": {
+        "bytes": 3527,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f2bcf76f96637daf1209192a545e8d84e14f725996cb7d7725dc08a5732aff97",
+        "source": "git"
+      },
+      "tests/codesign.md": {
+        "bytes": 3082,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8263b7b3587b9e57cc748df7066b38b9b092ebbb08b1f11bd49ea59c0d897376",
+        "source": "git"
+      },
+      "tests/condvar-unsignaled-wakeup.md": {
+        "bytes": 1214,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d0efec713f6d6ddd1326be1b7f52ee139bb56b936a1a3e7994971632f5e8ea0f",
+        "source": "git"
+      },
+      "tests/condvar-unsignaled-wakeup.sh": {
+        "bytes": 4303,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "25e218f1a62f716fa45d97e6941a52e21c7baf0748540d4a6d72f45705a986b2",
+        "source": "git"
+      },
+      "tests/credential-identity-readers.md": {
+        "bytes": 6228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7a46be316e0e82f3ada9a413c709b29f56e168a5d4f90c92f1055b6124abd5e8",
+        "source": "git"
+      },
+      "tests/credential-ipc-fallback.md": {
+        "bytes": 6655,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8d64967ac1116f382536efe9505c2b80caf6f81af4b2e935931f534b5ddc37e4",
+        "source": "git"
+      },
+      "tests/credential-operations.md": {
+        "bytes": 9956,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bbc3bb418c2d987c91332d165ebd8f806d0ff1bb9e65e6a5d3f904a850e0ab77",
+        "source": "git"
+      },
+      "tests/credential-pairs-baseline.json": {
+        "bytes": 7614,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1be453c0d788dc662db0b3b9b94cfc955e8bc9382fae7b286ff791aed72a27d5",
+        "source": "git"
+      },
+      "tests/credential-pairs.md": {
+        "bytes": 11609,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dc8758fc2cccf9e0268a62fba3dfd26203e2e057ca40d44cebbc48ee0eb9f3d2",
+        "source": "git"
+      },
+      "tests/credential-taint-query.md": {
+        "bytes": 6160,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e265a5d5c6c28beb5dcba4a3e068a74e762c382f069e89b45cf9d7aba3ca7090",
+        "source": "git"
+      },
+      "tests/credential-taint.md": {
+        "bytes": 3624,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e67aa41e8c072746e6cd681df59996b02e897f2741419c255e9e165d1bbe8f5d",
+        "source": "git"
+      },
+      "tests/credential-token-coherence.md": {
+        "bytes": 8282,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "301fde44a9f254d4c7894e5454941c2eb3ace39119b807fafb474957a4ea603c",
+        "source": "git"
+      },
+      "tests/credential-token-readers.md": {
+        "bytes": 8337,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4b9e0e2250783b2e93d574089000023323257fb597cafc5704927357a51aaa16",
+        "source": "git"
+      },
+      "tests/empty-ool-region.md": {
+        "bytes": 980,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fb423c87f1049c65d6b5d28e889121b7666145bb2f302df2f625aef5708eed9f",
+        "source": "git"
+      },
+      "tests/empty-ool-region.sh": {
+        "bytes": 3819,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "85eddfb7b8858cd0b7b899868d0453dd96a608cb1636ddd4a65568f25269a6e9",
+        "source": "git"
+      },
+      "tests/exception-codes.md": {
+        "bytes": 2027,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1153ab3ca9c2b46fa43c29fbabcef48414de1f13ace9ae064a92a3217f52e62e",
+        "source": "git"
+      },
+      "tests/exec-attempts.md": {
+        "bytes": 8670,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb0f973ce2c1905387dff9dcc9c70f814af523deab928d77248dc67ce3719110",
+        "source": "git"
+      },
+      "tests/exec-cancellation.md": {
+        "bytes": 7287,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d762b212ed238cb1fe5fa545d1948976ca9073b4fec7a62ceb73a214f9d922e4",
+        "source": "git"
+      },
+      "tests/exec-protocol.md": {
+        "bytes": 16955,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e1f83bd2d18eeb0b761cf0053198cda9180935c47836188177710a3e436d68ed",
+        "source": "git"
+      },
+      "tests/filesystem-authority-results.json": {
+        "bytes": 10591,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "93e778fea6c2ce9db54632034d7022311aaa128bad88ac13e8059c7582583416",
+        "source": "git"
+      },
+      "tests/filesystem-authority.md": {
+        "bytes": 17485,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ea025a00207a19b8c7e6f82718410433a7d3151b664e49324f4a237f37dc2c45",
+        "source": "source-overlays/ea025a00207a19b8c7e6f82718410433a7d3151b664e49324f4a237f37dc2c45.txt"
+      },
+      "tests/filesystem-identity-profile-results.json": {
+        "bytes": 16084,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f8cc3e50a5ebd662acec1898c20cad1ddce4b4726203657504e7df59eb4e316",
+        "source": "git"
+      },
+      "tests/filesystem-identity-profile.md": {
+        "bytes": 12850,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c9169b775bfd443dbff0db88bb949082e9296fcb6b87857c07e11c294bca7fc1",
+        "source": "git"
+      },
+      "tests/filesystem-object.md": {
+        "bytes": 7380,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "67cd0f47343f8a08fe27c5a5f5e3697449bbf995a9251496de83df03b4f40730",
+        "source": "git"
+      },
+      "tests/filesystem-path-enum-results.json": {
+        "bytes": 5432,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8aac9f88e355ff0ed45df2b84fdb6a0bf4a7b91004bdf191e85055ab96034538",
+        "source": "git"
+      },
+      "tests/filesystem-path-enum.md": {
+        "bytes": 2288,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "27682e270d5f02035a3c859681c54c249cbf2ec5f1f097cabcc5d9d0951498d7",
+        "source": "git"
+      },
+      "tests/filesystem-path-mutations.md": {
+        "bytes": 8952,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "012ae4cf975ff52ac7195588c8ce85947d676fd1f7b7e5a3c4370a8a738a6c88",
+        "source": "git"
+      },
+      "tests/filesystem-path-results.json": {
+        "bytes": 10094,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "db6dbf13cf8821f7f45003bf792a5fd39e88eb2db488d665d6f7993b6d9c91c1",
+        "source": "git"
+      },
+      "tests/filesystem-path.md": {
+        "bytes": 14419,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b71f5cfc7e8268787010e11d6e3cf8a18ff5ad173348316eec6e226326b2b744",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/README.md": {
+        "bytes": 1423,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9695aef3ec98d08295f39c806390ee2261bf14436f45566897fd5498e9952b1a",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/adhoc": {
+        "bytes": 16880,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "ade4816bd5d3db667f19949ba91ff1ecaa545e53a450f368efdf0db1d72c4bbc",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/adhoc-runtime-ent": {
+        "bytes": 17888,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "2437adec4c3493f2bad86561877eafec1de5564c8cfe8b9b7e3bfa14e98a2c11",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/cms-dual": {
+        "bytes": 35984,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "31d451812d12a4f473e8e250900563599df20687e4b2bcc0dd2a6eca0beaabe6",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/cms-signed": {
+        "bytes": 34944,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "985c601c89ba168daeb672fe3eea14c51c9dab10b3ad5d1a344fd0b70132679e",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/codesign-dvvv.txt": {
+        "bytes": 8993,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "63734fce6d0df2ce8128ffb2a299f0b5584452b3546a1cfc114c620c41220a57",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/ent.plist": {
+        "bytes": 376,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dbacf8756288960769a11f5441778bb1edd3cb53d9e2a00d1ce7f78bf57beeeb",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/fat-adhoc": {
+        "bytes": 49632,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "14271f7bbc7aa5990c4d14ac980d55a22d06bbde71ab0fe7f260f89b92f49fd7",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/fat-runtime": {
+        "bytes": 49648,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "4d31b461112ee31c6a5a5150021a536c0d501df094955b6d927f53b6d8de77a0",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/hello.c": {
+        "bytes": 29,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/linker-signed": {
+        "bytes": 16848,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "b5b3e683c447191389594c4f4f57e91446e8cafb1aba59f1452e2fc09fb7894d",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/make-fixtures.sh": {
+        "bytes": 3010,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "d71140d524932fea7aaec4ea06b2aaeac401e3e9d96dfe8b22c426c19748fead",
+        "source": "git"
+      },
+      "tests/fixtures/codesign/unsigned": {
+        "bytes": 16560,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "22f5fd2f951ff8e2a98948a09df50b2fa6bc95006683547d6aba402ee58048cc",
+        "source": "git"
+      },
+      "tests/fork-checkin-lifecycle.md": {
+        "bytes": 5581,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da1709179249a98a69f8336eed111a0e22df6f84d7845b477d430b90b3cc9179",
+        "source": "git"
+      },
+      "tests/fork-reservation.md": {
+        "bytes": 20944,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb0097a4875984ff79dccb6a649425172b7c3d10fbdbeb55e323470669ab1bfc",
+        "source": "git"
+      },
+      "tests/fork-snapshot-lifetime-baseline.json": {
+        "bytes": 19722,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3a5e6e779ff63d8f082b27df86ae7d432c32df79b8e877116a6ae07ae5229e06",
+        "source": "git"
+      },
+      "tests/fork-snapshot-lifetime.md": {
+        "bytes": 6147,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ac5fb37bd8488302548dad04a1126d5fdbc5fe61cbc94cb4abd9a2adc16a1e51",
+        "source": "git"
+      },
+      "tests/fuzz/codesign_fuzz.c": {
+        "bytes": 4609,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4f11f40def371a53e012c749268640a01124ac91aff93b598ca58461649ff7fa",
+        "source": "git"
+      },
+      "tests/fuzz/entitlements_fuzz.c": {
+        "bytes": 1278,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2f0faf65c6d0e8896d8df17c14991a359523fe8912c121b907c52791aed152dd",
+        "source": "git"
+      },
+      "tests/guest-core-limit.md": {
+        "bytes": 1698,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e36522d9c067719b5ad3a1bc13d1aeafdd7c1a733e7ac17db20b0d45c24329e2",
+        "source": "git"
+      },
+      "tests/guest-metadata.md": {
+        "bytes": 23515,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2",
+        "source": "source-overlays/d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2.txt"
+      },
+      "tests/host/arg_parse_test.cpp": {
+        "bytes": 4310,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a97824386e3c544284f130d8183d7839740a270a76e0f8ac5223741a8c57ed53",
+        "source": "git"
+      },
+      "tests/host/call_body_validation_test.cpp": {
+        "bytes": 4830,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "949c312e7be95c40e059cfa413853df9482d981e89f676fb6f8011bc88eb8b9b",
+        "source": "git"
+      },
+      "tests/host/call_fork_checkin_test.cpp": {
+        "bytes": 7133,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5c6a0215d8e7efb73567acdebe34a129b26a944c95ac760455ccc5e33cc68670",
+        "source": "git"
+      },
+      "tests/host/call_peer_uid_test.cpp": {
+        "bytes": 1944,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5a4120b0a33aabfce1cb35784b2b2b3f8c80ec8ff0cc5ec3568115427b745903",
+        "source": "git"
+      },
+      "tests/host/call_pid_order_test.cpp": {
+        "bytes": 2291,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f99800d7e3a441ea5ebe389a64ed287ca7acff10c7b3a75d418a2be048fb9bee",
+        "source": "git"
+      },
+      "tests/host/call_push_reply_pipe_test.cpp": {
+        "bytes": 3687,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f0ded197e8bf930ffb27ed6e7c7581c4bf3b658832588c3991f12b98659606ca",
+        "source": "git"
+      },
+      "tests/host/call_refused_pending_test.cpp": {
+        "bytes": 2221,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f9f65307180cf8e0d55e141f03bcad13b3bb6ea748db60f3d9899fbac25cfc69",
+        "source": "git"
+      },
+      "tests/host/call_sigprocess_legacy_test.cpp": {
+        "bytes": 2853,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0b3c284548ef543cf5e8355857325927a97232c6b3dbc41bd6fd71d60a76a4a8",
+        "source": "git"
+      },
+      "tests/host/call_stubs.hpp": {
+        "bytes": 12178,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "94646de81d7ab284c5f771b6b44cc2217352245ba37d008b6bfad75e98f8feb3",
+        "source": "git"
+      },
+      "tests/host/call_thread_owner_test.cpp": {
+        "bytes": 5372,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f5c7b6c3b72b1414cd0aa28b9373a9101b3dfb2014ef37b647ee8c777b568829",
+        "source": "git"
+      },
+      "tests/host/code_signing_test.cpp": {
+        "bytes": 39498,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e8ca231aea462ba1e9a7d6c1365387ec3b79a942e213c1da9d2d746ec4b9dc47",
+        "source": "git"
+      },
+      "tests/host/codesign_test.c": {
+        "bytes": 27982,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ef9389cad85e04141062fd2f636672db56e3b407a0d54b1a176b0e08714843fb",
+        "source": "git"
+      },
+      "tests/host/credential_pairs_test.c": {
+        "bytes": 14737,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "623b442ec6e3a8ca6f151549898f818473f11dabfa5301c7a9dc95094840ed98",
+        "source": "git"
+      },
+      "tests/host/credentials-stubs/darlingserver/duct-tape/mach_sq.h": {
+        "bytes": 111,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6dc1ad69ed11f860175065f1136f3daceb0ea3b2dcadcc2b079f17b6aae7dff6",
+        "source": "git"
+      },
+      "tests/host/credentials-stubs/darlingserver/duct-tape/task.h": {
+        "bytes": 1897,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "57f1525d347f6351c8610cbb81cb64e8165453dfd059d685339e8cd794184896",
+        "source": "git"
+      },
+      "tests/host/exception-codes-inc.sh": {
+        "bytes": 1790,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "a5f653ecee6b897f5c9b835998b17f7c859e52f425525cacb9e26245921885e0",
+        "source": "git"
+      },
+      "tests/host/exception_codes_test.c": {
+        "bytes": 4612,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3e5155407ac9c23f436b09d6c2ffb2ff9a2860c87b74028911e6f95c56c83588",
+        "source": "git"
+      },
+      "tests/host/exec_attempts_test.cpp": {
+        "bytes": 71215,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fb9d9910123550e5249833d27b8ad938a97317d9912709ea0d1a1e069e0559f2",
+        "source": "git"
+      },
+      "tests/host/exec_protocol_transport_test.c": {
+        "bytes": 24649,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0d2afdd4a1d5bea69b495a8e2c325cee481b89bd8bf38badc7745b539b418076",
+        "source": "git"
+      },
+      "tests/host/exec_request_constructor_test.cpp": {
+        "bytes": 8616,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b490e887aa1c0280c5fa9fd5cd81f166c955b6ab38d1a84ab2196edf7882cd8a",
+        "source": "git"
+      },
+      "tests/host/extract-function.py": {
+        "bytes": 643,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "993a6c6db277a93dab7750a9d1e112b73534e370286e29cf4e9a33d591c0283f",
+        "source": "git"
+      },
+      "tests/host/extract-static.sh": {
+        "bytes": 435,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16",
+        "source": "git"
+      },
+      "tests/host/filesystem_account_test.cpp": {
+        "bytes": 1858,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "afe698e30ccb335e4dde35861633b5f223b54a9f412cfcf7793111ffa5dad8df",
+        "source": "git"
+      },
+      "tests/host/filesystem_authority_support.hpp": {
+        "bytes": 6049,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578",
+        "source": "git"
+      },
+      "tests/host/filesystem_authority_test.cpp": {
+        "bytes": 32792,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b614a1a99a5112cf0653da89c7655434289c39df6a55f3540cb0442315e6f299",
+        "source": "git"
+      },
+      "tests/host/filesystem_identity_profile_test.cpp": {
+        "bytes": 26705,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d210c8d6e41f6f24fcbd4b234619a63d17fa5cef81a9a577bc19add532bc219c",
+        "source": "git"
+      },
+      "tests/host/filesystem_object_capabilities_test.cpp": {
+        "bytes": 1500,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "22fce99fda0c2bdc5df27b78a8848a4d333c9010dce0beca7e7d1e5b89805b40",
+        "source": "git"
+      },
+      "tests/host/filesystem_object_test.cpp": {
+        "bytes": 13237,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e4e17d550b202c711ed7c85a41237e41b5359722195b9db42af2719fbd75aea2",
+        "source": "git"
+      },
+      "tests/host/filesystem_path_bound_test.cpp": {
+        "bytes": 13932,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f75701f4ba9e3fb38a699c1771666aec46aba7d076b7263d2f57284d66015c45",
+        "source": "git"
+      },
+      "tests/host/filesystem_path_context_test.cpp": {
+        "bytes": 11788,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a560a6122bf8974a422868348d7b49b6903e0cbd05dc3627996f067d52046b64",
+        "source": "git"
+      },
+      "tests/host/filesystem_path_mutation_test.cpp": {
+        "bytes": 23724,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "df94ee17944308f31b2f40478b8eae85b254ae3653f302e906f7b2224702b23f",
+        "source": "git"
+      },
+      "tests/host/filesystem_path_resolver_test.cpp": {
+        "bytes": 22355,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fbf06ece31d3cfeea111eda94b29a9bd60ae88249bc2f8e7e3b4b2399ad79fb4",
+        "source": "git"
+      },
+      "tests/host/filesystem_path_support.hpp": {
+        "bytes": 983,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd",
+        "source": "git"
+      },
+      "tests/host/filesystem_records_test.cpp": {
+        "bytes": 16875,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974",
+        "source": "source-overlays/ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974.txt"
+      },
+      "tests/host/fork-stubs/darlingserver/process.hpp": {
+        "bytes": 546,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fcb59dd2950e089fd0d7c49e417e9aec059c6f543ec24d74381a5ce0c3fdfcc7",
+        "source": "git"
+      },
+      "tests/host/fork-stubs/darlingserver/thread.hpp": {
+        "bytes": 456,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e5240035173e7db7f91931784d69c4317f88c733688786a631653ebd37adf2bb",
+        "source": "git"
+      },
+      "tests/host/fork_completion_test.cpp": {
+        "bytes": 17341,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ce2561fa81d0caad83e89d0f057acb73a6cd8fa304a1d59cdaf515f8ba0b0f89",
+        "source": "git"
+      },
+      "tests/host/fork_reservation_test.cpp": {
+        "bytes": 11264,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "123927a8f4969fa891960e30ae28772d3144796f124ea3a21dba1650e61d338d",
+        "source": "git"
+      },
+      "tests/host/fork_snapshot_test.cpp": {
+        "bytes": 13660,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a040b623cac2f1584044ae2b06784fe26d9f5d5dba022ad25c476336c1c33a52",
+        "source": "git"
+      },
+      "tests/host/guest_core_limit_test.cpp": {
+        "bytes": 3299,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "22fd5468e79b0d7eb153b39f97ede2b8b6dfe2d05047df2c2d5564cd5470670a",
+        "source": "git"
+      },
+      "tests/host/guest_metadata_test.cpp": {
+        "bytes": 64072,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "22d9dc5bdb7f649cbe429b3ee3d96b337cd18c13285eea7decdaac052a7b3750",
+        "source": "git"
+      },
+      "tests/host/identity-readers-inc.sh": {
+        "bytes": 868,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b800d699a4c6d78c70eb85d3c207156c7a887f46d2f74f409a43e5d5db0edfd8",
+        "source": "git"
+      },
+      "tests/host/identity_readers_test.cpp": {
+        "bytes": 9238,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a91df2f610563cbf94f7174b11d255b5b1bf0c38494acac3bb80899b59e2608a",
+        "source": "git"
+      },
+      "tests/host/image_generation_authority_test.cpp": {
+        "bytes": 42032,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409",
+        "source": "source-overlays/ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409.txt"
+      },
+      "tests/host/impersonation-admission-inc.sh": {
+        "bytes": 824,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "57d8bd2aa063937b254606ddf3555a583dfb8b29d64231ed2dfc48c2279fb166",
+        "source": "git"
+      },
+      "tests/host/impersonation_admission_test.cpp": {
+        "bytes": 22585,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e6d08c571506a5a1053c49313916cc4b92d97e055ad7acfdeca84c445737f9f5",
+        "source": "git"
+      },
+      "tests/host/iosurface_registry_test.cpp": {
+        "bytes": 8992,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb45ba3a5c01d3180bcca868faeb12d671b31dd6586554bcad4bdc2ad6cdbe94",
+        "source": "git"
+      },
+      "tests/host/kernel-async-inc.sh": {
+        "bytes": 1241,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f54f7e543fbb766978c63acb24f2eeb9be83d0734dd3acd6d083217974bfddec",
+        "source": "git"
+      },
+      "tests/host/kernel-cleanup-inc.sh": {
+        "bytes": 912,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a001bf12a7fd7a8f2919fba6db5ecaa6f40a5e57ac2ba6f3a51d15b3a8b49466",
+        "source": "git"
+      },
+      "tests/host/kernel_async_test.cpp": {
+        "bytes": 16477,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b45fc3e0742ad79435819d62d0515767eeb761bf0e03805f76f7e636f3d68551",
+        "source": "git"
+      },
+      "tests/host/kernel_cleanup_test.cpp": {
+        "bytes": 8420,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "aca60f639d7d388371d6308fe8f2fa210a11aca2ef7b5d2999485cf866b0df51",
+        "source": "git"
+      },
+      "tests/host/kernel_sync_lifetime_control.cpp": {
+        "bytes": 2405,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3e10a483ec69df3ff85c2971671fba1afb77f5da97c203814590ca67eed54f33",
+        "source": "git"
+      },
+      "tests/host/kqchan_ordering_test.cpp": {
+        "bytes": 14333,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4298b6ec283a00e11ea8465b65209705a657f25376896bd21ca74b6e86caec66",
+        "source": "git"
+      },
+      "tests/host/launchd_handshake_test.cpp": {
+        "bytes": 2381,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f03460768da4a2ad8cb92c59251ad673fde261cc8559f7e8caa77337b7ba8246",
+        "source": "git"
+      },
+      "tests/host/log_stub.cpp": {
+        "bytes": 1142,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8ce6603a90a0752618eda7e0935c86dfc2f8fa251330098a1f7736300b3e2f45",
+        "source": "git"
+      },
+      "tests/host/logging-stubs/darlingserver/process.hpp": {
+        "bytes": 350,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8d34d7534aaff67ee220dca47f55e568060f848670188c6347d284e3c84b8f88",
+        "source": "git"
+      },
+      "tests/host/logging-stubs/darlingserver/server.hpp": {
+        "bytes": 251,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0b6ba0c596deeb559ffa13ec09c3d3831cc1dcdb4fbd5edad82a37fdece8858d",
+        "source": "git"
+      },
+      "tests/host/logging-stubs/darlingserver/thread.hpp": {
+        "bytes": 346,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b1c977bf9aedbdfca24bb5b57aad5769de0659843a32855c2e2bcf759094575",
+        "source": "git"
+      },
+      "tests/host/logging_test.cpp": {
+        "bytes": 4347,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9091ef46312ba6515a37e3cdd1ae92cbfc673c8452c7d2c63688fb69d8847f9d",
+        "source": "git"
+      },
+      "tests/host/mach_sq_attach_test.cpp": {
+        "bytes": 2590,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c2f2153ee853e5b7d729712d0a0011761ec8ed71a98f0e454b73c81706c2c503",
+        "source": "git"
+      },
+      "tests/host/machport-admission-inc.sh": {
+        "bytes": 911,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "845d2ae8d52195104dbdd87b869a9d88d9a310a70f291fbd8f51e5c293732c22",
+        "source": "git"
+      },
+      "tests/host/machport_admission_test.cpp": {
+        "bytes": 16706,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "328eeb1ffebace3019fe5c1131d23b0392a93f3e7c30e8b530dcef72ea77bd5f",
+        "source": "git"
+      },
+      "tests/host/message_credentials_test.cpp": {
+        "bytes": 3395,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "afa03c5a4c8104b98f9b37ba1de0d19126fb57ab1a4929edcda29f0f86c443db",
+        "source": "git"
+      },
+      "tests/host/message_direct_send_test.cpp": {
+        "bytes": 9807,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bb7c6cea9289e855987aa11467a0ea4fec3a602c749ddd5fd8ea621fcf37994c",
+        "source": "git"
+      },
+      "tests/host/message_recv_reuse_test.cpp": {
+        "bytes": 8407,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3a953104352490a615be226189416c0fab5c25e25fc7579a9c01280b79a2b001",
+        "source": "git"
+      },
+      "tests/host/message_recv_test.cpp": {
+        "bytes": 5378,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5e49c4f97c9a73a9b739bc63dedff720c358dea12541f279ec6012305fbe77c7",
+        "source": "git"
+      },
+      "tests/host/message_send_test.cpp": {
+        "bytes": 5352,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a09e68e1b3d099487a1aaf46288568f4cbfae36b7d8e3d49f72a990dc189dda5",
+        "source": "git"
+      },
+      "tests/host/microthread-inc.sh": {
+        "bytes": 794,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "4b62997a912efd935a97d04cc2c98e93c1f85d7e442a43217b835f831d2d3443",
+        "source": "git"
+      },
+      "tests/host/microthread_migration_test.cpp": {
+        "bytes": 6572,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e9e170d2a9552f5e43087841a6de38d30512075813ccd4f378e1cc14b51d6ce6",
+        "source": "git"
+      },
+      "tests/host/microthread_stubs.hpp": {
+        "bytes": 11067,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "144c2cc679237af929d0ab512933dcda7404a210f93b8efed9e1142127f69107",
+        "source": "git"
+      },
+      "tests/host/monitor_registration_test.cpp": {
+        "bytes": 15962,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "15c361d64762b06ef531c8b1b3a792048ac5610028d79222acb80b3323073cac",
+        "source": "git"
+      },
+      "tests/host/open_file_description_test.cpp": {
+        "bytes": 53422,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6966423c8eaa74adb22936c56924237b09fe916a81ad250f81d5d585fa87ec12",
+        "source": "source-overlays/6966423c8eaa74adb22936c56924237b09fe916a81ad250f81d5d585fa87ec12.txt"
+      },
+      "tests/host/ordinary-lifetime-inc.sh": {
+        "bytes": 1484,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a9814c0eeb11e76830100ff462f84d015a8c14a279140369f67ca5f37aea9791",
+        "source": "git"
+      },
+      "tests/host/ordinary-lifetime-scheduler-inc.sh": {
+        "bytes": 1501,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4b7eb169ba988c778821c1e7f8368092e6d5926859051b57f6ebbac40c849afa",
+        "source": "git"
+      },
+      "tests/host/ordinary_lifetime_scheduler_test.cpp": {
+        "bytes": 10226,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3ad137d2cb3c950a13a58fc2e8e93216b0f552c4b69cb72b48cf4c6a6524c47e",
+        "source": "git"
+      },
+      "tests/host/ordinary_lifetime_test.cpp": {
+        "bytes": 21036,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "27e0bcbd76c07890fa050ea68303c3b8be0bac9bfd2c605cb90901a03788141e",
+        "source": "git"
+      },
+      "tests/host/platform_identity_test.cpp": {
+        "bytes": 14096,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "660d5ce53521f430a6198ea049e527992cb3ccf5a0e684844117eeaeb5b7f021",
+        "source": "git"
+      },
+      "tests/host/prefix_preinit_test.cpp": {
+        "bytes": 3330,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7c59834b18a64536d85a8649b5bb79dfcba98e99f5e0fd0a4958c44ee505d8f5",
+        "source": "git"
+      },
+      "tests/host/prefix_setup_test.cpp": {
+        "bytes": 20857,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "254290d2fb1a644230238b7f15fab1239840b7bc98fe64f6c0e5e57574152456",
+        "source": "git"
+      },
+      "tests/host/process-ctor-inc.sh": {
+        "bytes": 1086,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "803efd3a3ffec871db554185d615a29887e398d39a427e9f7c9a7b0400de1806",
+        "source": "git"
+      },
+      "tests/host/process-filesystem-declarations.py": {
+        "bytes": 598,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f5924895b20abc4dfdf57cd3061867f648ee2c5aab96c9dfe304a0e504706665",
+        "source": "git"
+      },
+      "tests/host/process-filesystem-stubs/darlingserver/observed-lock.hpp": {
+        "bytes": 753,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "810e1e931831f91f685c87947ab445a79ffcd3454d4b9c31b89a1a3ff183a2c1",
+        "source": "git"
+      },
+      "tests/host/process-filesystem-stubs/darlingserver/process.hpp": {
+        "bytes": 3259,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a953f851b51e4bf0c34f9fd19148b9597f3f133a20a069f8a6bfa00d8a35a072",
+        "source": "git"
+      },
+      "tests/host/process-filesystem-stubs/darlingserver/thread.hpp": {
+        "bytes": 393,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2a06fbe3f5f2560683f2dbff2620e318c1abab0c1e435909c27ff186b83b6ce9",
+        "source": "git"
+      },
+      "tests/host/process_credentials_test.cpp": {
+        "bytes": 32023,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6e70b6132a0761a252a82648e6ceaf6420a38a095a4962de4b4ae8bdef1333f6",
+        "source": "git"
+      },
+      "tests/host/process_filesystem_test.cpp": {
+        "bytes": 30979,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ea385494068c5463ee32ad1df9e39daf0b5fbe19cc476445d326bd84fb45b7f0",
+        "source": "source-overlays/ea385494068c5463ee32ad1df9e39daf0b5fbe19cc476445d326bd84fb45b7f0.txt"
+      },
+      "tests/host/process_fork_architecture_test.cpp": {
+        "bytes": 23506,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "885eb244412a6a391f528e676f93c52d591ed24a90e816baa3cb3613f786eaa1",
+        "source": "git"
+      },
+      "tests/host/process_info_test.cpp": {
+        "bytes": 19083,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f21e92d97f8a0f1da0fa7f30e6dcb11aacfee21ab97f22ec100f795409275696",
+        "source": "git"
+      },
+      "tests/host/process_maps_test.cpp": {
+        "bytes": 8483,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5753b9afbe365c206d6955ffec76c9b744432b18ecf3b0bebc4c9088375cd80b",
+        "source": "git"
+      },
+      "tests/host/process_memory_test.cpp": {
+        "bytes": 4825,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d5c42f5c9ba6293b43d22671245b21dfcd7636c547b45c6ab8aaf672da4a30a0",
+        "source": "git"
+      },
+      "tests/host/process_state_test.cpp": {
+        "bytes": 3109,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "548d579fa02ca82a1a8b7b7b8e9cc4f910d7536f4eccc55339f00f0da1ec742c",
+        "source": "git"
+      },
+      "tests/host/pthread-cancel-inc.sh": {
+        "bytes": 2940,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "6309f290be6cc36fa3c752d704046270b3a8492a9bea307a47bec09ec785a733",
+        "source": "git"
+      },
+      "tests/host/pthread_cancel_test.c": {
+        "bytes": 12471,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f609b7ef12d626b119666b10bfa9c83bce925ffca9d7c2165ee1fa86874f1e2a",
+        "source": "git"
+      },
+      "tests/host/readable_object_test.cpp": {
+        "bytes": 16510,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3b03377de336215e24c8fb085dec850b2437aad6f780817cc67a41a4ff07c3a9",
+        "source": "git"
+      },
+      "tests/host/registry-stubs/darlingserver/process.hpp": {
+        "bytes": 136,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f37b12aeeadbc17167643d9ad29607b05ead4b2f58b2f63f6af6e1a7fe2aa57",
+        "source": "git"
+      },
+      "tests/host/registry-stubs/darlingserver/thread.hpp": {
+        "bytes": 55,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d85f433bb7db99b369bcab6624cee45c583fd2185f8da0881db7b824ec8c3a5",
+        "source": "git"
+      },
+      "tests/host/registry_test.cpp": {
+        "bytes": 12141,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "15d9dd925c21b212d838a74240a59ffbe2e3e91b733c6b3e88b691c24d515a9b",
+        "source": "git"
+      },
+      "tests/host/rpc_hooks.h": {
+        "bytes": 3422,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a85f2ad19926e7134fbd71a76204cf78ce5f725e70fbda8a93fb5a4b17bddc17",
+        "source": "git"
+      },
+      "tests/host/rpc_reply_fd_test.c": {
+        "bytes": 24072,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "35603da2ffedc8536bc68844a0abdef63ae7078d9c75cf19cfc9f9eea5f84ea3",
+        "source": "git"
+      },
+      "tests/host/run_mode_test.cpp": {
+        "bytes": 11876,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9a4ad2e375151a9c9eccdb9362b10f4f68e777ae9d14721bac6389589b988751",
+        "source": "git"
+      },
+      "tests/host/stack_pool_test.cpp": {
+        "bytes": 2736,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "95e829d3d8eda22f4606dfbabed68bdaf48639ba642c1820a0d84452004a6325",
+        "source": "git"
+      },
+      "tests/host/startup_directories_test.cpp": {
+        "bytes": 27043,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "015d98689d495aff21e84be928b494f36c96332196e7953fb7c8e91b49dcd946",
+        "source": "git"
+      },
+      "tests/host/system_config_test.cpp": {
+        "bytes": 9200,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a43e0fb73d3fe990db0b186ecd33c0ef597e272af35cf175d1c6b74b58924b1c",
+        "source": "git"
+      },
+      "tests/host/task-construction-inc.sh": {
+        "bytes": 739,
+        "kind": "file",
+        "mode": 493,
+        "sha256": "383bf1cc31af6476b3dd0e83ffb53f50e2554f06975642a06894f0ee2ddd20e3",
+        "source": "git"
+      },
+      "tests/host/task-construction-stubs/darlingserver/duct-tape/task.h": {
+        "bytes": 2457,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "410654fd484437c0bea528f9112c6f04d196825c90cb3dd55b2aee6de754f019",
+        "source": "git"
+      },
+      "tests/host/task_construction_test.c": {
+        "bytes": 14240,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "37f4a949ddde8f38ed40a33fcc4d94998f676efb34b2fe0f560718a2114f5453",
+        "source": "git"
+      },
+      "tests/host/task_credential_tokens_test.c": {
+        "bytes": 1637,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f68582c3f148aafc162c8dc99bf25d7acfe461197176dceaf6406bc89973eb18",
+        "source": "git"
+      },
+      "tests/host/task_credentials_test.c": {
+        "bytes": 34973,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ccd6b3a473e9356e470626c7bb9b99274e70efdc4cac195e55a734b6ab0aa525",
+        "source": "git"
+      },
+      "tests/host/thread-registration-inc.sh": {
+        "bytes": 933,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eec7da9e5cf81cc9f5cde6018848072a4d1416581ad40fccfee28fd3db471ff1",
+        "source": "git"
+      },
+      "tests/host/thread_discovery_test.cpp": {
+        "bytes": 6930,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "debb3fefac0e4a785dd84b9e3f51f77095c236d158911ff3b705a6459849710c",
+        "source": "git"
+      },
+      "tests/host/thread_registration_test.cpp": {
+        "bytes": 20402,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "303ac628d54aaf4917d9ee0bc6cc0927b19b9cd67cc476c6666529f0d1764252",
+        "source": "git"
+      },
+      "tests/host/vchroot_publication_test.cpp": {
+        "bytes": 18509,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "24e69a2c892af3437f39552fd5908ca5c7a91323b502e058be132c2286b45e35",
+        "source": "git"
+      },

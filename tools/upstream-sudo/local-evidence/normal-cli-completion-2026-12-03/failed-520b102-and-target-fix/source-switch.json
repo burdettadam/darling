@@ -1,0 +1,25 @@
+{
+  "before": {
+    "root": "57d514c4b8660942d93336773a4255031c12db11",
+    "server": "be08b1183f8d173bf75aeb7fee93ed572f11f8c1"
+  },
+  "after": {
+    "root": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+    "server": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+    "root_status": "",
+    "server_status": ""
+  },
+  "server_fetch_argv": [
+    "git",
+    "-C",
+    "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+    "fetch",
+    "--no-tags",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+    "7bdf81a3d0cbd0938647a30b3c190e592275ce30"
+  ],
+  "working_tree_files_copied": false,
+  "old_stages_and_failure_retained": true,
+  "root_commit_tree": "ddbcd7e07918f20bb51d554baa91aaaaba9e05f0",
+  "server_commit_tree": "49112cd9bead122102bc1e89e78854a69f343565"
+}

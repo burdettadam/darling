@@ -1,0 +1,5020 @@
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/resources/dserver-rpc-defs.c.o",
+          "exists": true,
+          "bytes": 15280
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/signal/sig_restorer.S.o",
+          "exists": true,
+          "bytes": 352
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/signal/sigexc.c.o",
+          "exists": true,
+          "bytes": 54112
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/elfcalls_wrapper.c.o",
+          "exists": true,
+          "bytes": 13112
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/linux-syscall.S.o",
+          "exists": true,
+          "bytes": 360
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/name_equivalence.c.o",
+          "exists": true,
+          "bytes": 45152
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/vchroot_userspace.c.o",
+          "exists": true,
+          "bytes": 38712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/other/mach/lkm.c.o",
+          "exists": true,
+          "bytes": 10344
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/other/signal/mach_excUser.c.o",
+          "exists": true,
+          "bytes": 15968
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/xtrace-hooks.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/bsd_syscall_table.c.o",
+          "exists": true,
+          "bytes": 18712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/bsd_syscall.S.o",
+          "exists": true,
+          "bytes": 872
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/bpf/bpf_device.c.o",
+          "exists": true,
+          "bytes": 3896
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/bpf/bpf_program.c.o",
+          "exists": true,
+          "bytes": 9448
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/stat/guest_mount.c.o",
+          "exists": true,
+          "bytes": 24696
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/stat/mount_options.c.o",
+          "exists": true,
+          "bytes": 3264
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/termios.c.o",
+          "exists": true,
+          "bytes": 25288
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/filio.c.o",
+          "exists": true,
+          "bytes": 6576
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/socket.c.o",
+          "exists": true,
+          "bytes": 19088
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/common_at.c.o",
+          "exists": true,
+          "bytes": 3328
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/readline.c.o",
+          "exists": true,
+          "bytes": 3960
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/fdpath.c.o",
+          "exists": true,
+          "bytes": 2736
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/fstore_passthrough.c.o",
+          "exists": true,
+          "bytes": 9768
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/nofile_limit.c.o",
+          "exists": true,
+          "bytes": 14368
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/ownership.c.o",
+          "exists": true,
+          "bytes": 3464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/file_metadata.c.o",
+          "exists": true,
+          "bytes": 11704
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/posix_ipc_name.c.o",
+          "exists": true,
+          "bytes": 3320
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/host_platform.c.o",
+          "exists": true,
+          "bytes": 6776
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/platform_identity.c.o",
+          "exists": true,
+          "bytes": 4656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_hw.c.o",
+          "exists": true,
+          "bytes": 68912
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o",
+          "exists": true,
+          "bytes": 38664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_machdep.c.o",
+          "exists": true,
+          "bytes": 19328
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_net.c.o",
+          "exists": true,
+          "bytes": 44536
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_proc.c.o",
+          "exists": true,
+          "bytes": 42376
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_sysctl.c.o",
+          "exists": true,
+          "bytes": 4544
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_unspec.c.o",
+          "exists": true,
+          "bytes": 9088
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c.o",
+          "exists": true,
+          "bytes": 22984
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/duct.c.o",
+          "exists": true,
+          "bytes": 9184
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/nosigpipe.c.o",
+          "exists": true,
+          "bytes": 4384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/sockopt_extra.c.o",
+          "exists": true,
+          "bytes": 15104
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_addr.c.o",
+          "exists": true,
+          "bytes": 8176
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/auditon.c.o",
+          "exists": true,
+          "bytes": 6568
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit.c.o",
+          "exists": true,
+          "bytes": 5448
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_join.c.o",
+          "exists": true,
+          "bytes": 2144
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_port.c.o",
+          "exists": true,
+          "bytes": 2544
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_self.c.o",
+          "exists": true,
+          "bytes": 2088
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_create.c.o",
+          "exists": true,
+          "bytes": 3832
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_ctl.c.o",
+          "exists": true,
+          "bytes": 1736
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_register.c.o",
+          "exists": true,
+          "bytes": 9880
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_terminate.c.o",
+          "exists": true,
+          "bytes": 1808
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/disable_threadsignal.c.o",
+          "exists": true,
+          "bytes": 3064
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_canceled.c.o",
+          "exists": true,
+          "bytes": 10232
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_chdir.c.o",
+          "exists": true,
+          "bytes": 4320
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_fchdir.c.o",
+          "exists": true,
+          "bytes": 4512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_kill.c.o",
+          "exists": true,
+          "bytes": 3152
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_markcancel.c.o",
+          "exists": true,
+          "bytes": 2704
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c.o",
+          "exists": true,
+          "bytes": 3608
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_open.c.o",
+          "exists": true,
+          "bytes": 1632
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/conf/fpathconf.c.o",
+          "exists": true,
+          "bytes": 9344
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/conf/pathconf.c.o",
+          "exists": true,
+          "bytes": 5352
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/dirent/getdirentries.c.o",
+          "exists": true,
+          "bytes": 10288
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/fcntl.c.o",
+          "exists": true,
+          "bytes": 24560
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/open.c.o",
+          "exists": true,
+          "bytes": 4656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/openat.c.o",
+          "exists": true,
+          "bytes": 12832
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/change_fdguard_np.c.o",
+          "exists": true,
+          "bytes": 3504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_close_np.c.o",
+          "exists": true,
+          "bytes": 2232
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_kqueue_np.c.o",
+          "exists": true,
+          "bytes": 4536
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_open_np.c.o",
+          "exists": true,
+          "bytes": 5056
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/hfs/stub.c.o",
+          "exists": true,
+          "bytes": 3968
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/ioctl/ioctl.c.o",
+          "exists": true,
+          "bytes": 4224
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent.c.o",
+          "exists": true,
+          "bytes": 2960
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent64.c.o",
+          "exists": true,
+          "bytes": 3016
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent_qos.c.o",
+          "exists": true,
+          "bytes": 11608
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kqueue.c.o",
+          "exists": true,
+          "bytes": 3456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/abort_with_payload.c.o",
+          "exists": true,
+          "bytes": 4712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/mremap_encrypted.c.o",
+          "exists": true,
+          "bytes": 2744
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/clonefile.c.o",
+          "exists": true,
+          "bytes": 13424
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/csops.c.o",
+          "exists": true,
+          "bytes": 18216
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/csrctl.c.o",
+          "exists": true,
+          "bytes": 5648
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fileport_makefd.c.o",
+          "exists": true,
+          "bytes": 3064
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fileport_makeport.c.o",
+          "exists": true,
+          "bytes": 3264
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fsctl.c.o",
+          "exists": true,
+          "bytes": 15904
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fsgetpath.c.o",
+          "exists": true,
+          "bytes": 1792
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getentropy.c.o",
+          "exists": true,
+          "bytes": 2656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/gethostuuid.c.o",
+          "exists": true,
+          "bytes": 4424
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getlogin.c.o",
+          "exists": true,
+          "bytes": 2648
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getrlimit.c.o",
+          "exists": true,
+          "bytes": 5728
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getrusage.c.o",
+          "exists": true,
+          "bytes": 2616
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/iopolicysys.c.o",
+          "exists": true,
+          "bytes": 10432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/kdebug_trace.c.o",
+          "exists": true,
+          "bytes": 2344
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/mac_syscall.c.o",
+          "exists": true,
+          "bytes": 4968
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/proc_info.c.o",
+          "exists": true,
+          "bytes": 106696
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/ptrace.c.o",
+          "exists": true,
+          "bytes": 32832
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/reboot.c.o",
+          "exists": true,
+          "bytes": 2752
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/setlogin.c.o",
+          "exists": true,
+          "bytes": 1680
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/setrlimit.c.o",
+          "exists": true,
+          "bytes": 4432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/shared_region_check_np.c.o",
+          "exists": true,
+          "bytes": 1712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/syscall.c.o",
+          "exists": true,
+          "bytes": 3000
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/sysctl.c.o",
+          "exists": true,
+          "bytes": 9224
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/thread_selfid.c.o",
+          "exists": true,
+          "bytes": 2456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/thread_selfusage.c.o",
+          "exists": true,
+          "bytes": 2184
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/madvise.c.o",
+          "exists": true,
+          "bytes": 9216
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/mman.c.o",
+          "exists": true,
+          "bytes": 9456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/msync.c.o",
+          "exists": true,
+          "bytes": 4752
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mount/unmount.c.o",
+          "exists": true,
+          "bytes": 6504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/accept.c.o",
+          "exists": true,
+          "bytes": 8472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/bind.c.o",
+          "exists": true,
+          "bytes": 4048
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/connect.c.o",
+          "exists": true,
+          "bytes": 12376
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getpeername.c.o",
+          "exists": true,
+          "bytes": 3640
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getsockname.c.o",
+          "exists": true,
+          "bytes": 3640
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getsockopt.c.o",
+          "exists": true,
+          "bytes": 7960
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/listen.c.o",
+          "exists": true,
+          "bytes": 2928
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/recvfrom.c.o",
+          "exists": true,
+          "bytes": 7576
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/recvmsg.c.o",
+          "exists": true,
+          "bytes": 10712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendmsg.c.o",
+          "exists": true,
+          "bytes": 9688
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendfile.c.o",
+          "exists": true,
+          "bytes": 10896
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/msg_x.c.o",
+          "exists": true,
+          "bytes": 6336
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendto.c.o",
+          "exists": true,
+          "bytes": 8024
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/setsockopt.c.o",
+          "exists": true,
+          "bytes": 11272
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/shutdown.c.o",
+          "exists": true,
+          "bytes": 2608
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/socket.c.o",
+          "exists": true,
+          "bytes": 4888
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/socketpair.c.o",
+          "exists": true,
+          "bytes": 4320
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/execve.c.o",
+          "exists": true,
+          "bytes": 38472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/fork.c.o",
+          "exists": true,
+          "bytes": 10120
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/getpriority.c.o",
+          "exists": true,
+          "bytes": 2680
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/posix_spawn.c.o",
+          "exists": true,
+          "bytes": 19432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/process_policy.c.o",
+          "exists": true,
+          "bytes": 5152
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/setpriority.c.o",
+          "exists": true,
+          "bytes": 2320
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/task_inspect_for_pid.c.o",
+          "exists": true,
+          "bytes": 3424
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/task_read_for_pid.c.o",
+          "exists": true,
+          "bytes": 3400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/vfork.c.o",
+          "exists": true,
+          "bytes": 1864
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/wait4.c.o",
+          "exists": true,
+          "bytes": 7432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/waitid.c.o",
+          "exists": true,
+          "bytes": 8896
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvbroad.c.o",
+          "exists": true,
+          "bytes": 4752
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvclrprepost.c.o",
+          "exists": true,
+          "bytes": 4720
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvsignal.c.o",
+          "exists": true,
+          "bytes": 4872
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvwait.c.o",
+          "exists": true,
+          "bytes": 4904
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_inproc.c.o",
+          "exists": true,
+          "bytes": 25912
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/kern_synch.c.o",
+          "exists": true,
+          "bytes": 108752
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_kern.c.o",
+          "exists": true,
+          "bytes": 49504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_jmp.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexdrop.c.o",
+          "exists": true,
+          "bytes": 4608
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexwait.c.o",
+          "exists": true,
+          "bytes": 4568
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_rdlock.c.o",
+          "exists": true,
+          "bytes": 4712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_unlock.c.o",
+          "exists": true,
+          "bytes": 4744
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_wrlock.c.o",
+          "exists": true,
+          "bytes": 4712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wait.c.o",
+          "exists": true,
+          "bytes": 7648
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wake.c.o",
+          "exists": true,
+          "bytes": 3728
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/poll.c.o",
+          "exists": true,
+          "bytes": 4952
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/pselect.c.o",
+          "exists": true,
+          "bytes": 16808
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/select.c.o",
+          "exists": true,
+          "bytes": 24912
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/kill.c.o",
+          "exists": true,
+          "bytes": 3080
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigaction.c.o",
+          "exists": true,
+          "bytes": 10664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigaltstack.c.o",
+          "exists": true,
+          "bytes": 4064
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigpending.c.o",
+          "exists": true,
+          "bytes": 3504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigprocmask.c.o",
+          "exists": true,
+          "bytes": 4112
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigreturn.c.o",
+          "exists": true,
+          "bytes": 1608
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigsuspend.c.o",
+          "exists": true,
+          "bytes": 4376
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigwait.c.o",
+          "exists": true,
+          "bytes": 6576
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstat.c.o",
+          "exists": true,
+          "bytes": 8808
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstat64_extended.c.o",
+          "exists": true,
+          "bytes": 2296
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstatat.c.o",
+          "exists": true,
+          "bytes": 9856
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstatfs.c.o",
+          "exists": true,
+          "bytes": 6400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/getfsstat.c.o",
+          "exists": true,
+          "bytes": 3496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/lstat.c.o",
+          "exists": true,
+          "bytes": 4088
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/lstat64_extended.c.o",
+          "exists": true,
+          "bytes": 2312
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkdir.c.o",
+          "exists": true,
+          "bytes": 3304
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkdirat.c.o",
+          "exists": true,
+          "bytes": 3912
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkfifo.c.o",
+          "exists": true,
+          "bytes": 2256
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkfifoat.c.o",
+          "exists": true,
+          "bytes": 3936
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mount_table.c.o",
+          "exists": true,
+          "bytes": 19624
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/rmdir.c.o",
+          "exists": true,
+          "bytes": 4560
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/stat.c.o",
+          "exists": true,
+          "bytes": 4080
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/stat64_extended.c.o",
+          "exists": true,
+          "bytes": 2304
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/statfs.c.o",
+          "exists": true,
+          "bytes": 7520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/synch/semwait_signal.c.o",
+          "exists": true,
+          "bytes": 6672
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semctl.c.o",
+          "exists": true,
+          "bytes": 4664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semget.c.o",
+          "exists": true,
+          "bytes": 2816
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semop.c.o",
+          "exists": true,
+          "bytes": 2680
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/futimes.c.o",
+          "exists": true,
+          "bytes": 4448
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/getitimer.c.o",
+          "exists": true,
+          "bytes": 3568
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/gettimeofday.c.o",
+          "exists": true,
+          "bytes": 4552
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/ntp_adjtime.c.o",
+          "exists": true,
+          "bytes": 4616
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/ntp_gettime.c.o",
+          "exists": true,
+          "bytes": 4288
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/setitimer.c.o",
+          "exists": true,
+          "bytes": 3800
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/utimes.c.o",
+          "exists": true,
+          "bytes": 6240
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/access.c.o",
+          "exists": true,
+          "bytes": 3320
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chdir.c.o",
+          "exists": true,
+          "bytes": 4488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chflags.c.o",
+          "exists": true,
+          "bytes": 4840
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chmod.c.o",
+          "exists": true,
+          "bytes": 3312
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chmod_extended.c.o",
+          "exists": true,
+          "bytes": 5208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chown.c.o",
+          "exists": true,
+          "bytes": 3400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chroot.c.o",
+          "exists": true,
+          "bytes": 2560
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/close.c.o",
+          "exists": true,
+          "bytes": 6984
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/dup.c.o",
+          "exists": true,
+          "bytes": 3736
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/dup2.c.o",
+          "exists": true,
+          "bytes": 4928
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/exit.c.o",
+          "exists": true,
+          "bytes": 2792
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/faccessat.c.o",
+          "exists": true,
+          "bytes": 4744
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchdir.c.o",
+          "exists": true,
+          "bytes": 2512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchflags.c.o",
+          "exists": true,
+          "bytes": 2992
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmod.c.o",
+          "exists": true,
+          "bytes": 2592
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmodat.c.o",
+          "exists": true,
+          "bytes": 4160
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmod_extended.c.o",
+          "exists": true,
+          "bytes": 3704
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchown.c.o",
+          "exists": true,
+          "bytes": 5552
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchownat.c.o",
+          "exists": true,
+          "bytes": 5928
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fdatasync.c.o",
+          "exists": true,
+          "bytes": 2536
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/flock.c.o",
+          "exists": true,
+          "bytes": 2584
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fsync.c.o",
+          "exists": true,
+          "bytes": 3288
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/ftruncate.c.o",
+          "exists": true,
+          "bytes": 2632
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getdtablesize.c.o",
+          "exists": true,
+          "bytes": 2880
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getegid.c.o",
+          "exists": true,
+          "bytes": 2296
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/geteuid.c.o",
+          "exists": true,
+          "bytes": 2296
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getgid.c.o",
+          "exists": true,
+          "bytes": 2304
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getgroups.c.o",
+          "exists": true,
+          "bytes": 4920
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpgid.c.o",
+          "exists": true,
+          "bytes": 2528
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpgrp.c.o",
+          "exists": true,
+          "bytes": 2440
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpid.c.o",
+          "exists": true,
+          "bytes": 2432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getppid.c.o",
+          "exists": true,
+          "bytes": 2416
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getsid.c.o",
+          "exists": true,
+          "bytes": 2520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/gettid.c.o",
+          "exists": true,
+          "bytes": 2344
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getuid.c.o",
+          "exists": true,
+          "bytes": 6960
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/initgroups.c.o",
+          "exists": true,
+          "bytes": 2048
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/issetugid.c.o",
+          "exists": true,
+          "bytes": 2432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/lchown.c.o",
+          "exists": true,
+          "bytes": 3400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/link.c.o",
+          "exists": true,
+          "bytes": 3376
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/linkat.c.o",
+          "exists": true,
+          "bytes": 8320
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/lseek.c.o",
+          "exists": true,
+          "bytes": 2680
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/mknod.c.o",
+          "exists": true,
+          "bytes": 2328
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/mknodat.c.o",
+          "exists": true,
+          "bytes": 4600
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pipe.c.o",
+          "exists": true,
+          "bytes": 3160
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/aio/aio.c.o",
+          "exists": true,
+          "bytes": 31232
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pread.c.o",
+          "exists": true,
+          "bytes": 5296
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/preadv.c.o",
+          "exists": true,
+          "bytes": 5296
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pwrite.c.o",
+          "exists": true,
+          "bytes": 5320
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pwritev.c.o",
+          "exists": true,
+          "bytes": 5304
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mach/mach_eventlink.c.o",
+          "exists": true,
+          "bytes": 6232
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/read.c.o",
+          "exists": true,
+          "bytes": 7208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/readlink.c.o",
+          "exists": true,
+          "bytes": 3400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/readlinkat.c.o",
+          "exists": true,
+          "bytes": 3968
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/readv.c.o",
+          "exists": true,
+          "bytes": 5032
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/rename.c.o",
+          "exists": true,
+          "bytes": 3384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/renameat.c.o",
+          "exists": true,
+          "bytes": 4176
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/renameatx_np.c.o",
+          "exists": true,
+          "bytes": 4688
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setegid.c.o",
+          "exists": true,
+          "bytes": 2664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/seteuid.c.o",
+          "exists": true,
+          "bytes": 2664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setgid.c.o",
+          "exists": true,
+          "bytes": 2656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setgroups.c.o",
+          "exists": true,
+          "bytes": 2040
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setpgid.c.o",
+          "exists": true,
+          "bytes": 2600
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setreuid.c.o",
+          "exists": true,
+          "bytes": 2760
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setregid.c.o",
+          "exists": true,
+          "bytes": 2760
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setsid.c.o",
+          "exists": true,
+          "bytes": 2432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/settid.c.o",
+          "exists": true,
+          "bytes": 2184
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/setuid.c.o",
+          "exists": true,
+          "bytes": 2656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/symlink.c.o",
+          "exists": true,
+          "bytes": 3264
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/symlinkat.c.o",
+          "exists": true,
+          "bytes": 3904
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/sync.c.o",
+          "exists": true,
+          "bytes": 2424
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/truncate.c.o",
+          "exists": true,
+          "bytes": 4640
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/umask.c.o",
+          "exists": true,
+          "bytes": 2544
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/unlink.c.o",
+          "exists": true,
+          "bytes": 3224
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/unlinkat.c.o",
+          "exists": true,
+          "bytes": 4168
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/write.c.o",
+          "exists": true,
+          "bytes": 7344
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/writev.c.o",
+          "exists": true,
+          "bytes": 6664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_close.c.o",
+          "exists": true,
+          "bytes": 1672
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_open.c.o",
+          "exists": true,
+          "bytes": 1760
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_post.c.o",
+          "exists": true,
+          "bytes": 1680
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_trywait.c.o",
+          "exists": true,
+          "bytes": 1696
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_unlink.c.o",
+          "exists": true,
+          "bytes": 1704
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/sem_wait.c.o",
+          "exists": true,
+          "bytes": 2392
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/shm_open.c.o",
+          "exists": true,
+          "bytes": 1744
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/wrapped/shm_unlink.c.o",
+          "exists": true,
+          "bytes": 1704
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fgetattrlist.c.o",
+          "exists": true,
+          "bytes": 59152
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fgetxattr.c.o",
+          "exists": true,
+          "bytes": 5208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/flistxattr.c.o",
+          "exists": true,
+          "bytes": 10184
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fremovexattr.c.o",
+          "exists": true,
+          "bytes": 4376
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fsetattrlist.c.o",
+          "exists": true,
+          "bytes": 12656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/fsetxattr.c.o",
+          "exists": true,
+          "bytes": 5592
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getattrlist.c.o",
+          "exists": true,
+          "bytes": 4312
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getattrlistat.c.o",
+          "exists": true,
+          "bytes": 67416
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getattrlistbulk.c.o",
+          "exists": true,
+          "bytes": 10288
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/getxattr.c.o",
+          "exists": true,
+          "bytes": 7104
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/listxattr.c.o",
+          "exists": true,
+          "bytes": 10576
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/removexattr.c.o",
+          "exists": true,
+          "bytes": 6728
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/setattrlist.c.o",
+          "exists": true,
+          "bytes": 4312
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/setattrlistat.c.o",
+          "exists": true,
+          "bytes": 14040
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/xattr/setxattr.c.o",
+          "exists": true,
+          "bytes": 7504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/mach_syscall_table.c.o",
+          "exists": true,
+          "bytes": 6352
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/mach_syscall.S.o",
+          "exists": true,
+          "bytes": 800
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/impl/mach_time.c.o",
+          "exists": true,
+          "bytes": 3824
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/impl/mach_traps.c.o",
+          "exists": true,
+          "bytes": 55552
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/mach/impl/mach_sq.c.o",
+          "exists": true,
+          "bytes": 4688
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/__/__/__/__/__/darlingserver/sq/mach-sq.c.o",
+          "exists": true,
+          "bytes": 46560
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/machdep/machdep_syscall_table.c.o",
+          "exists": true,
+          "bytes": 1560
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/machdep/machdep_syscall.S.o",
+          "exists": true,
+          "bytes": 552
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/machdep/impl/tls.c.o",
+          "exists": true,
+          "bytes": 2280
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/__/__/__/__/__/darlingserver/src/rpc.c.o",
+          "exists": true,
+          "bytes": 912336
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "energytrace",
+      "id": "energytrace::@a96f4334122731b9207c",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/energytrace",
+      "build_directory": "src/external/energytrace",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/energytrace/libenergytrace.dylib",
+          "exists": true,
+          "bytes": 9168
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "env",
+      "id": "env::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/env",
+          "exists": true,
+          "bytes": 19536
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "eqn",
+      "id": "eqn::@779d4b6de96a3934515f",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/preproc/eqn",
+      "build_directory": "src/external/groff/groff/src/preproc/eqn",
+      "default_all": true,
+      "compile_entries": 15,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/preproc/eqn/eqn",
+          "exists": true,
+          "bytes": 180128
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "eventmonitor",
+      "id": "eventmonitor::@990773a02c2b018d7701",
+      "type": "EXECUTABLE",
+      "source_directory": "src/eventmonitor",
+      "build_directory": "src/eventmonitor",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/eventmonitor/eventmonitor",
+          "exists": true,
+          "bytes": 26848
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "exc_xtrace_mig",
+      "id": "exc_xtrace_mig::@bd458d8cd64a02f59cc6",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/emulation",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/emulation",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/libexc_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9584
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "expand",
+      "id": "expand::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/expand",
+          "exists": true,
+          "bytes": 13808
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "expat",
+      "id": "expat::@52a22d710ded51a64506",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/expat",
+      "build_directory": "src/external/expat",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/expat/libexpat.1.dylib",
+          "exists": true,
+          "bytes": 156656
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "expr",
+      "id": "expr::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/expr",
+          "exists": true,
+          "bytes": 27136
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "exslt",
+      "id": "exslt::@f3d9f2350dccb5c38b27",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/libxslt/libexslt.0.dylib",
+          "exists": true,
+          "bytes": 77696
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "false",
+      "id": "false::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/false",
+          "exists": true,
+          "bytes": 13280
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "file",
+      "id": "file::@fd86a855282ab519ea9a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file/file/file",
+          "exists": true,
+          "bytes": 169296
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "filecoordinationd",
+      "id": "filecoordinationd::@8bc013b673db68e7d25a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/foundation/services/filecoordinationd",
+      "build_directory": "src/external/foundation/services/filecoordinationd",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/foundation/services/filecoordinationd/filecoordinationd",
+          "exists": true,
+          "bytes": 84304
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "find",
+      "id": "find::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/find",
+          "exists": true,
+          "bytes": 70240
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "finger",
+      "id": "finger::@c8ec12be58958d53f831",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/adv_cmds",
+      "build_directory": "src/external/adv_cmds",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/adv_cmds/finger",
+          "exists": true,
+          "bytes": 38944
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "firehose_reply_xtrace_mig",
+      "id": "firehose_reply_xtrace_mig::@c12cf6a366a45f43bb63",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libdispatch",
+      "build_directory": "src/external/libdispatch",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libdispatch/libfirehose_reply_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9376
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "firehose_xtrace_mig",
+      "id": "firehose_xtrace_mig::@c12cf6a366a45f43bb63",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libdispatch",
+      "build_directory": "src/external/libdispatch",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libdispatch/libfirehose_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 10272
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "flex++_shim",
+      "id": "flex++_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/flex++",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "flex_shim",
+      "id": "flex_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/flex",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "fmt",
+      "id": "fmt::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/fmt",
+          "exists": true,
+          "bytes": 19056
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "fold",
+      "id": "fold::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/fold",
+          "exists": true,
+          "bytes": 14112
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "form",
+      "id": "form::@eb63458dfb4d3ab4e7f6",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/ncurses/ncurses/form",
+      "build_directory": "src/external/ncurses/ncurses/form",
+      "default_all": true,
+      "compile_entries": 40,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/ncurses/form/libform.5.4.dylib",
+          "exists": true,
+          "bytes": 66944
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "fseventsd",
+      "id": "fseventsd::@fb1f31809beac2e49d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/FSEvents/fseventsd",
+          "exists": true,
+          "bytes": 19472
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "funzip",
+      "id": "funzip::@f61e02d15cc1e7d50057",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/zip/unzip/unzip60",
+      "build_directory": "src/external/zip/unzip/unzip60",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/zip/unzip/unzip60/funzip",
+          "exists": true,
+          "bytes": 34560
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "fuse",
+      "id": "fuse::@6a93cc4014171fd8d6e9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/darling-dmg/libfuse.dylib",
+          "exists": true,
+          "bytes": 108304
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/lib/native"
+          },
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/lib/native"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "g++_shim",
+      "id": "g++_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/g++",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gatherheaderdoc_shim",
+      "id": "gatherheaderdoc_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/gatherheaderdoc",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gcc_s",
+      "id": "gcc_s::@3dfa01e07301ff064846",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libgcc",
+      "build_directory": "src/libgcc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libgcc/libgcc_s.1.dylib",
+          "exists": true,
+          "bytes": 4496
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gcc_shim",
+      "id": "gcc_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/gcc",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gcore",
+      "id": "gcore::@c30a4dc879bcd4569493",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/gcore.tproj",
+      "build_directory": "src/external/system_cmds/gcore.tproj",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/gcore.tproj/gcore",
+          "exists": true,
+          "bytes": 90944
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gcov_shim",
+      "id": "gcov_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/gcov",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gencat",
+      "id": "gencat::@c8ec12be58958d53f831",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/adv_cmds",
+      "build_directory": "src/external/adv_cmds",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/adv_cmds/gencat",
+          "exists": true,
+          "bytes": 30976
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "generate-security-exp",
+      "id": "generate-security-exp::@e4fd664c792ea6e0f601",
+      "type": "UTILITY",
+      "source_directory": "src/external/security/OSX",
+      "build_directory": "src/external/security/OSX",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "generate_dserver_rpc_wrappers",
+      "id": "generate_dserver_rpc_wrappers::@9874583f87ad1e931745",
+      "type": "UTILITY",
+      "source_directory": "src/external/darlingserver",
+      "build_directory": "src/external/darlingserver",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "genstrings_shim",
+      "id": "genstrings_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/genstrings",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "getconf",
+      "id": "getconf::@58106e16e87c121a81aa",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/getconf.tproj",
+      "build_directory": "src/external/system_cmds/getconf.tproj",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/getconf.tproj/getconf",
+          "exists": true,
+          "bytes": 26624
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "getopt",
+      "id": "getopt::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/getopt",
+          "exists": true,
+          "bytes": 13552
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "getty",
+      "id": "getty::@572151b7ccf011678ce9",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/getty.tproj",
+      "build_directory": "src/external/system_cmds/getty.tproj",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/getty.tproj/getty",
+          "exists": true,
+          "bytes": 35088
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "getuuid",
+      "id": "getuuid::@d5762954529de993ada3",
+      "type": "EXECUTABLE",
+      "source_directory": "src/buildtools",
+      "build_directory": "src/buildtools",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/buildtools/getuuid",
+          "exists": true,
+          "bytes": 16928
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "git-cvsserver_shim",
+      "id": "git-cvsserver_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/git-cvsserver",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "git-receive-pack_shim",
+      "id": "git-receive-pack_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/git-receive-pack",
+          "exists": true,
+          "bytes": 13040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "git-shell_shim",
+      "id": "git-shell_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/git-shell",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "git-upload-archive_shim",
+      "id": "git-upload-archive_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/git-upload-archive",
+          "exists": true,
+          "bytes": 13040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "git-upload-pack_shim",
+      "id": "git-upload-pack_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/git-upload-pack",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "git_shim",
+      "id": "git_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/git",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gm4_shim",
+      "id": "gm4_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/gm4",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gnumake_shim",
+      "id": "gnumake_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/gnumake",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gperf_shim",
+      "id": "gperf_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/gperf",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "grep",
+      "id": "grep::@c40f51d26ad3f0cb833a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/grep",
+      "build_directory": "src/external/grep",
+      "default_all": true,
+      "compile_entries": 29,
+      "artifacts": [
+        {
+          "path": "src/external/grep/grep",
+          "exists": true,
+          "bytes": 181072
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "grn",
+      "id": "grn::@9a84c290833a945f0ed1",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/preproc/grn",
+      "build_directory": "src/external/groff/groff/src/preproc/grn",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/preproc/grn/grn",
+          "exists": true,
+          "bytes": 86336
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "grodvi",
+      "id": "grodvi::@6fef3f6800d13decd725",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/devices/grodvi",
+      "build_directory": "src/external/groff/groff/src/devices/grodvi",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/devices/grodvi/grodvi",
+          "exists": true,
+          "bytes": 119328
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "groff",
+      "id": "groff::@6ce206bc9470d1e44292",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/roff/groff",
+      "build_directory": "src/external/groff/groff/src/roff/groff",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/roff/groff/groff",
+          "exists": true,
+          "bytes": 90912
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "groff_bib",
+      "id": "groff_bib::@db828be3063d69871af8",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/groff/groff/src/libs/libbib",
+      "build_directory": "src/external/groff/groff/src/libs/libbib",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/libs/libbib/libbib.a",
+          "exists": true,
+          "bytes": 50808
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "groff_driver",
+      "id": "groff_driver::@bf553f2c01f92c51bd55",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/groff/groff/src/libs/libdriver",
+      "build_directory": "src/external/groff/groff/src/libs/libdriver",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/libs/libdriver/libdriver.a",
+          "exists": true,
+          "bytes": 44368
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "grolbp",
+      "id": "grolbp::@12eddec09be817e7fd4d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/devices/grolbp",
+      "build_directory": "src/external/groff/groff/src/devices/grolbp",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/devices/grolbp/grolbp",
+          "exists": true,
+          "bytes": 118320
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "grolj4",
+      "id": "grolj4::@a334ab1e83d75cd63dd8",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/devices/grolj4",
+      "build_directory": "src/external/groff/groff/src/devices/grolj4",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/devices/grolj4/grolj4",
+          "exists": true,
+          "bytes": 113536
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "grops",
+      "id": "grops::@e7b44f40c8eb34294710",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/devices/grops",
+      "build_directory": "src/external/groff/groff/src/devices/grops",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/devices/grops/grops",
+          "exists": true,
+          "bytes": 172704
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "grotty",
+      "id": "grotty::@6b0e0bb03235e592f243",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/devices/grotty",
+      "build_directory": "src/external/groff/groff/src/devices/grotty",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/devices/grotty/grotty",
+          "exists": true,
+          "bytes": 114752
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "gss-digest",
+      "id": "gss-digest::@b4fbcf6bc056facbc4a7",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "default_all": true,
+      "compile_entries": 26,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/lib/gssapi/libgss-digest.a",
+          "exists": true,
+          "bytes": 31464
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "gss-krb5",
+      "id": "gss-krb5::@b4fbcf6bc056facbc4a7",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "default_all": true,
+      "compile_entries": 53,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/lib/gssapi/libgss-krb5.a",
+          "exists": true,
+          "bytes": 223864
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "gss-mechglue",
+      "id": "gss-mechglue::@b4fbcf6bc056facbc4a7",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "default_all": true,
+      "compile_entries": 77,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/lib/gssapi/libgss-mechglue.a",
+          "exists": true,
+          "bytes": 172560
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "gss-netlogon",
+      "id": "gss-netlogon::@b4fbcf6bc056facbc4a7",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "default_all": true,
+      "compile_entries": 27,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/lib/gssapi/libgss-netlogon.a",
+          "exists": true,
+          "bytes": 37088
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "gss-ntlm",
+      "id": "gss-ntlm::@b4fbcf6bc056facbc4a7",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "default_all": true,
+      "compile_entries": 28,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/lib/gssapi/libgss-ntlm.a",
+          "exists": true,
+          "bytes": 66888
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "gss-spnego",
+      "id": "gss-spnego::@b4fbcf6bc056facbc4a7",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/lib/gssapi/libgss-spnego.a",
+          "exists": true,
+          "bytes": 36904
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "gzip",
+      "id": "gzip::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/gzip",
+          "exists": true,
+          "bytes": 51776
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "hdiutil",
+      "id": "hdiutil::@6a93cc4014171fd8d6e9",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/darling-dmg/hdiutil",
+          "exists": true,
+          "bytes": 43664
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "hdxml2manxml_shim",
+      "id": "hdxml2manxml_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/hdxml2manxml",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "head",
+      "id": "head::@87d37b759c0a68dde879",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/text_cmds",
+      "build_directory": "src/external/text_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/text_cmds/head",
+          "exists": true,
+          "bytes": 14016
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "headerdoc2html_shim",
+      "id": "headerdoc2html_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/headerdoc2html",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "heim_asn1-defs",
+      "id": "heim_asn1-defs::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_asn1-defs.a",
+          "exists": true,
+          "bytes": 282368
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_asn1-digest",
+      "id": "heim_asn1-digest::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_asn1-digest.a",
+          "exists": true,
+          "bytes": 7408
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_asn1-hx509",
+      "id": "heim_asn1-hx509::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_asn1-hx509.a",
+          "exists": true,
+          "bytes": 188168
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_com_err",
+      "id": "heim_com_err::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_com_err.a",
+          "exists": true,
+          "bytes": 6032
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_error-tables",
+      "id": "heim_error-tables::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 11,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_error-tables.a",
+          "exists": true,
+          "bytes": 43032
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_hcrypto",
+      "id": "heim_hcrypto::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 16,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_hcrypto.a",
+          "exists": true,
+          "bytes": 92936
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_heimbase",
+      "id": "heim_heimbase::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_heimbase.a",
+          "exists": true,
+          "bytes": 29136
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_heimcred",
+      "id": "heim_heimcred::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_heimcred.a",
+          "exists": true,
+          "bytes": 42600
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_hx509",
+      "id": "heim_hx509::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 23,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_hx509.a",
+          "exists": true,
+          "bytes": 299080
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_ipc-client",
+      "id": "heim_ipc-client::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_ipc-client.a",
+          "exists": true,
+          "bytes": 19888
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_ipc_async_xtrace_mig",
+      "id": "heim_ipc_async_xtrace_mig::@3c1b2875063b495d1727",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_ipc_async_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8720
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "heim_ipc_xtrace_mig",
+      "id": "heim_ipc_xtrace_mig::@3c1b2875063b495d1727",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_ipc_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8752
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "heim_krb5",
+      "id": "heim_krb5::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 122,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_krb5.a",
+          "exists": true,
+          "bytes": 803888
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_roken",
+      "id": "heim_roken::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 35,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_roken.a",
+          "exists": true,
+          "bytes": 76696
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_roken-application",
+      "id": "heim_roken-application::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 18,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_roken-application.a",
+          "exists": true,
+          "bytes": 36760
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_vers",
+      "id": "heim_vers::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_vers.a",
+          "exists": true,
+          "bytes": 1328
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heim_wind",
+      "id": "heim_wind::@3c1b2875063b495d1727",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheim_wind.a",
+          "exists": true,
+          "bytes": 7512
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "heimdal-asn1",
+      "id": "heimdal-asn1::@3c1b2875063b495d1727",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 14,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/libheimdal-asn1.dylib",
+          "exists": true,
+          "bytes": 43472
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "helper_xtrace_mig",
+      "id": "helper_xtrace_mig::@49cb566b1e84f4519976",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/liblaunch",
+      "build_directory": "src/launchd/liblaunch",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/liblaunch/libhelper_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 9120
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "hexdump",
+      "id": "hexdump::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/hexdump",
+          "exists": true,
+          "bytes": 37168
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "host",
+      "id": "host::@787e927de6991a1902cc",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/bind9/bind9/bin/dig",
+      "build_directory": "src/external/bind9/bind9/bin/dig",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/bind9/bind9/bin/dig/host",
+          "exists": true,
+          "bytes": 2805872
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "host_priv_xtrace_mig",
+      "id": "host_priv_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libhost_priv_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 18240
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "host_security_xtrace_mig",
+      "id": "host_security_xtrace_mig::@a37e3d24b50535f0bdfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/libhost_security_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8800
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "hostinfo",
+      "id": "hostinfo::@9c57203165e264229fce",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/system_cmds/hostinfo.tproj",
+      "build_directory": "src/external/system_cmds/hostinfo.tproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/system_cmds/hostinfo.tproj/hostinfo",
+          "exists": true,
+          "bytes": 13872
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "hostname",
+      "id": "hostname::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/hostname",
+          "exists": true,
+          "bytes": 13904
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "hpftodit",
+      "id": "hpftodit::@dea1cf4acd9900353305",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/utils/hpftodit",
+      "build_directory": "src/external/groff/groff/src/utils/hpftodit",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/utils/hpftodit/hpftodit",
+          "exists": true,
+          "bytes": 136032
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ibtool_shim",
+      "id": "ibtool_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/ibtool",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "iconset2icns",
+      "id": "iconset2icns::@d5762954529de993ada3",
+      "type": "EXECUTABLE",
+      "source_directory": "src/buildtools",
+      "build_directory": "src/buildtools",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/buildtools/iconset2icns",
+          "exists": true,
+          "bytes": 16760
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "iconv",
+      "id": "iconv::@ff1ffa8c3ed74966f825",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libiconv",
+      "build_directory": "src/external/libiconv",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/libiconv/libiconv.2.dylib",
+          "exists": true,
+          "bytes": 1112048
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ictool_shim",
+      "id": "ictool_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/ictool",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "icu_data",
+      "id": "icu_data::@041cdc31672aa17b1dfc",
+      "type": "UTILITY",
+      "source_directory": "src/external/icu/darling",
+      "build_directory": "src/external/icu/darling",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "icucore",
+      "id": "icucore::@041cdc31672aa17b1dfc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/icu/darling",
+      "build_directory": "src/external/icu/darling",
+      "default_all": true,
+      "compile_entries": 488,
+      "artifacts": [
+        {
+          "path": "src/external/icu/darling/libicucore.A.dylib",
+          "exists": true,
+          "bytes": 5334128
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "id",
+      "id": "id::@b5d9f24f0007ac58cd17",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/shell_cmds/id",
+          "exists": true,
+          "bytes": 19728
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ifconfig",
+      "id": "ifconfig::@31d1b9c5ade3a43e749d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/network_cmds/ifconfig.tproj",
+      "build_directory": "src/external/network_cmds/ifconfig.tproj",
+      "default_all": true,
+      "compile_entries": 12,
+      "artifacts": [
+        {
+          "path": "src/external/network_cmds/ifconfig.tproj/ifconfig",
+          "exists": true,
+          "bytes": 116336
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "indent_shim",
+      "id": "indent_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/indent",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "indr_cctools_misc",
+      "id": "indr_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/misc",
+      "build_directory": "src/external/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/misc/indr",
+          "exists": true,
+          "bytes": 167504
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "indxbib",
+      "id": "indxbib::@b52e0e4e6047ba497330",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/groff/groff/src/utils/indxbib",
+      "build_directory": "src/external/groff/groff/src/utils/indxbib",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/utils/indxbib/indxbib",
+          "exists": true,
+          "bytes": 48960
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "info-dns",
+      "id": "info-dns::@3f58f092767a5c0a8d72",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/Libinfo/dns.subproj",
+      "build_directory": "src/external/Libinfo/dns.subproj",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/herror.c.o",
+          "exists": true,
+          "bytes": 5088
+        },
+        {
+          "path": "src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/res_comp.c.o",
+          "exists": true,
+          "bytes": 6040
+        },
+        {
+          "path": "src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/res_query.c.o",
+          "exists": true,
+          "bytes": 12856
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "info-gen",
+      "id": "info-gen::@efd6d76e749049c246ac",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/Libinfo/gen.subproj",
+      "build_directory": "src/external/Libinfo/gen.subproj",
+      "default_all": true,
+      "compile_entries": 11,
+      "artifacts": [
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/configuration_profile.c.o",
+          "exists": true,
+          "bytes": 7904
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/ether_addr.c.o",
+          "exists": true,
+          "bytes": 5848
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/getifaddrs.c.o",
+          "exists": true,
+          "bytes": 16600
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/getifmaddrs.c.o",
+          "exists": true,
+          "bytes": 10256
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/if_indextoname.c.o",
+          "exists": true,
+          "bytes": 4312
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/if_nameindex.c.o",
+          "exists": true,
+          "bytes": 6064
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/if_nametoindex.c.o",
+          "exists": true,
+          "bytes": 4448
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/ip6opt.c.o",
+          "exists": true,
+          "bytes": 16040
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/map_v4v6.c.o",
+          "exists": true,
+          "bytes": 3832
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/rthdr.c.o",
+          "exists": true,
+          "bytes": 10496
+        },
+        {
+          "path": "src/external/Libinfo/gen.subproj/CMakeFiles/info-gen.dir/vars.c.o",
+          "exists": true,
+          "bytes": 2400
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "info-lookup",
+      "id": "info-lookup::@8aa2315d85b1069d4612",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/Libinfo/lookup.subproj",
+      "build_directory": "src/external/Libinfo/lookup.subproj",
+      "default_all": true,
+      "compile_entries": 15,
+      "artifacts": [
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/cache_module.c.o",
+          "exists": true,
+          "bytes": 35624
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/ds_module.c.o",
+          "exists": true,
+          "bytes": 176192
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/file_module.c.o",
+          "exists": true,
+          "bytes": 118984
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/getnameinfo_link.c.o",
+          "exists": true,
+          "bytes": 6328
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/ils.c.o",
+          "exists": true,
+          "bytes": 22832
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/kvbuf.c.o",
+          "exists": true,
+          "bytes": 33600
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/libinfo.c.o",
+          "exists": true,
+          "bytes": 139968
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/mdns_module.c.o",
+          "exists": true,
+          "bytes": 99224
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/muser_module.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/search_module.c.o",
+          "exists": true,
+          "bytes": 103600
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_compare.c.o",
+          "exists": true,
+          "bytes": 85704
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_data.c.o",
+          "exists": true,
+          "bytes": 10840
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_getaddrinfo.c.o",
+          "exists": true,
+          "bytes": 94144
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_module.c.o",
+          "exists": true,
+          "bytes": 58616
+        },
+        {
+          "path": "src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/thread_data.c.o",
+          "exists": true,
+          "bytes": 10352
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "info-membership",
+      "id": "info-membership::@a1d246fdfa7e91350fad",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/Libinfo/membership.subproj",
+      "build_directory": "src/external/Libinfo/membership.subproj",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/Libinfo/membership.subproj/CMakeFiles/info-membership.dir/membership.c.o",
+          "exists": true,
+          "bytes": 44400
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "info-nis",
+      "id": "info-nis::@cfce227a74a9e494d4b8",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/Libinfo/nis.subproj",
+      "build_directory": "src/external/Libinfo/nis.subproj",
+      "default_all": true,
+      "compile_entries": 33,
+      "artifacts": [
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/getdomainname.c.o",
+          "exists": true,
+          "bytes": 2872
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/innetgr.c.o",
+          "exists": true,
+          "bytes": 15984
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/setdomainname.c.o",
+          "exists": true,
+          "bytes": 2848
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_domainname.c.o",
+          "exists": true,
+          "bytes": 2928
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_keydat.c.o",
+          "exists": true,
+          "bytes": 3272
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_mapname.c.o",
+          "exists": true,
+          "bytes": 2912
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_peername.c.o",
+          "exists": true,
+          "bytes": 2920
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_valdat.c.o",
+          "exists": true,
+          "bytes": 3272
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_binding.c.o",
+          "exists": true,
+          "bytes": 3536
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_resp.c.o",
+          "exists": true,
+          "bytes": 4232
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_resptype.c.o",
+          "exists": true,
+          "bytes": 2984
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_setdom.c.o",
+          "exists": true,
+          "bytes": 4048
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypmaplist.c.o",
+          "exists": true,
+          "bytes": 3704
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypreq_key.c.o",
+          "exists": true,
+          "bytes": 3832
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypreq_nokey.c.o",
+          "exists": true,
+          "bytes": 3472
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_all.c.o",
+          "exists": true,
+          "bytes": 4080
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_key_val.c.o",
+          "exists": true,
+          "bytes": 4072
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_maplist.c.o",
+          "exists": true,
+          "bytes": 4056
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_master.c.o",
+          "exists": true,
+          "bytes": 3656
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_order.c.o",
+          "exists": true,
+          "bytes": 3800
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_val.c.o",
+          "exists": true,
+          "bytes": 3832
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypstat.c.o",
+          "exists": true,
+          "bytes": 3064
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_all.c.o",
+          "exists": true,
+          "bytes": 13024
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_bind.c.o",
+          "exists": true,
+          "bytes": 19424
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_first.c.o",
+          "exists": true,
+          "bytes": 11376
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_get_default_domain.c.o",
+          "exists": true,
+          "bytes": 2192
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_maplist.c.o",
+          "exists": true,
+          "bytes": 9488
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_master.c.o",
+          "exists": true,
+          "bytes": 10304
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_order.c.o",
+          "exists": true,
+          "bytes": 10216
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yperr_string.c.o",
+          "exists": true,
+          "bytes": 3736
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/ypmatch_cache.c.o",
+          "exists": true,
+          "bytes": 14720
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yppasswdd_xdr.c.o",
+          "exists": true,
+          "bytes": 4544
+        },
+        {
+          "path": "src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/ypprot_err.c.o",
+          "exists": true,
+          "bytes": 2208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "info-rpc",
+      "id": "info-rpc::@a143df27387c1a562c54",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/Libinfo/rpc.subproj",
+      "build_directory": "src/external/Libinfo/rpc.subproj",
+      "default_all": true,
+      "compile_entries": 40,
+      "artifacts": [
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_none.c.o",
+          "exists": true,
+          "bytes": 6800
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_unix.c.o",
+          "exists": true,
+          "bytes": 16576
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/authunix_prot.c.o",
+          "exists": true,
+          "bytes": 4104
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/bindresvport.c.o",
+          "exists": true,
+          "bytes": 7800
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_generic.c.o",
+          "exists": true,
+          "bytes": 8832
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_perror.c.o",
+          "exists": true,
+          "bytes": 15008
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_raw.c.o",
+          "exists": true,
+          "bytes": 13496
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_simple.c.o",
+          "exists": true,
+          "bytes": 10520
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_tcp.c.o",
+          "exists": true,
+          "bytes": 26640
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_udp.c.o",
+          "exists": true,
+          "bytes": 24904
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/get_myaddress.c.o",
+          "exists": true,
+          "bytes": 6088
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcent.c.o",
+          "exists": true,
+          "bytes": 14544
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcport.c.o",
+          "exists": true,
+          "bytes": 4368
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_clnt.c.o",
+          "exists": true,
+          "bytes": 10424
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getmaps.c.o",
+          "exists": true,
+          "bytes": 7816
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getport.c.o",
+          "exists": true,
+          "bytes": 9392
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot.c.o",
+          "exists": true,
+          "bytes": 3512
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot2.c.o",
+          "exists": true,
+          "bytes": 4496
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_rmt.c.o",
+          "exists": true,
+          "bytes": 26560
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_wakeup.c.o",
+          "exists": true,
+          "bytes": 4328
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_callmsg.c.o",
+          "exists": true,
+          "bytes": 9360
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_commondata.c.o",
+          "exists": true,
+          "bytes": 3336
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_dtablesize.c.o",
+          "exists": true,
+          "bytes": 1968
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_prot.c.o",
+          "exists": true,
+          "bytes": 11752
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc.c.o",
+          "exists": true,
+          "bytes": 20232
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_auth.c.o",
+          "exists": true,
+          "bytes": 6768
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_auth_unix.c.o",
+          "exists": true,
+          "bytes": 10872
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_raw.c.o",
+          "exists": true,
+          "bytes": 8624
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_run.c.o",
+          "exists": true,
+          "bytes": 3616
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_simple.c.o",
+          "exists": true,
+          "bytes": 11968
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_tcp.c.o",
+          "exists": true,
+          "bytes": 22216
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_udp.c.o",
+          "exists": true,
+          "bytes": 21984
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr.c.o",
+          "exists": true,
+          "bytes": 29016
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_array.c.o",
+          "exists": true,
+          "bytes": 6880
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_float.c.o",
+          "exists": true,
+          "bytes": 4736
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_mem.c.o",
+          "exists": true,
+          "bytes": 8160
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_rec.c.o",
+          "exists": true,
+          "bytes": 23880
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_reference.c.o",
+          "exists": true,
+          "bytes": 7368
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_sizeof.c.o",
+          "exists": true,
+          "bytes": 6472
+        },
+        {
+          "path": "src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_stdio.c.o",
+          "exists": true,
+          "bytes": 8992
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "info-util",
+      "id": "info-util::@828a63744f4d497feceb",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/Libinfo/util.subproj",
+      "build_directory": "src/external/Libinfo/util.subproj",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/Libinfo/util.subproj/CMakeFiles/info-util.dir/hton.c.o",
+          "exists": true,
+          "bytes": 2736
+        },
+        {
+          "path": "src/external/Libinfo/util.subproj/CMakeFiles/info-util.dir/rcmd.c.o",
+          "exists": true,
+          "bytes": 43536
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "infocmp",
+      "id": "infocmp::@5492da12eb6185307e61",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/ncurses",
+      "build_directory": "src/external/ncurses",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/ncurses/infocmp",
+          "exists": true,
+          "bytes": 65440
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "install-bin",
+      "id": "install-bin::@a6681abb4fb417e1c5d6",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/file_cmds/install-bin",
+          "exists": true,
+          "bytes": 26208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "install_name_tool_cctools_misc",
+      "id": "install_name_tool_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/misc",
+      "build_directory": "src/external/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/misc/install_name_tool",
+          "exists": true,
+          "bytes": 145280
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "install_name_tool_host",
+      "id": "install_name_tool_host::@2ed526b91a410f1c995d",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools-port/cctools/misc",
+      "build_directory": "src/external/cctools-port/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools-port/cctools/misc/x86_64-apple-darwin20-install_name_tool",
+          "exists": true,
+          "bytes": 193560
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "install_name_tool_shim",
+      "id": "install_name_tool_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/install_name_tool",
+          "exists": true,
+          "bytes": 13040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "installer",
+      "id": "installer::@8d6c20a9c45f6018a33f",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/installer",
+      "build_directory": "src/external/installer",
+      "default_all": true,
+      "compile_entries": 24,
+      "artifacts": [
+        {
+          "path": "src/external/installer/installer",
+          "exists": true,
+          "bytes": 388064
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "instruments_shim",
+      "id": "instruments_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/instruments",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "internal_xtrace_mig",
+      "id": "internal_xtrace_mig::@8a5502eb521851ead8f3",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/launchd/src",
+      "build_directory": "src/launchd/src",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/launchd/src/libinternal_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 8704
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ioalloccount",
+      "id": "ioalloccount::@9e73189cb5b9395a4453",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/IOKitTools",
+      "build_directory": "src/external/IOKitTools",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitTools/ioalloccount",
+          "exists": true,
+          "bytes": 14512
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ioclasscount",
+      "id": "ioclasscount::@9e73189cb5b9395a4453",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/IOKitTools",
+      "build_directory": "src/external/IOKitTools",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitTools/ioclasscount",
+          "exists": true,
+          "bytes": 31728
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "iokit_generate_mig",
+      "id": "iokit_generate_mig::@8a1aaa866c7974acbdca",
+      "type": "UTILITY",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "iokitmig_xtrace_mig",
+      "id": "iokitmig_xtrace_mig::@8a1aaa866c7974acbdca",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitUser/libiokitmig_xtrace_mig.dylib",
+          "exists": true,
+          "bytes": 34336
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/darling/xtrace-mig"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ioreg",
+      "id": "ioreg::@9e73189cb5b9395a4453",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/IOKitTools",
+      "build_directory": "src/external/IOKitTools",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitTools/ioreg",
+          "exists": true,
+          "bytes": 45776
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/sbin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "iosim",

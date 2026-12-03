@@ -1,0 +1,1494 @@
+1 warning generated.
+[ 85%] Linking CXX shared library IOHIDLib
+[ 85%] Built target IOHIDLib
+[ 85%] Building C object src/runningboardd/CMakeFiles/runningboardd.dir/runningboardd.c.o
+[ 85%] Building C object src/runningboardd/CMakeFiles/runningboardd.dir/handshake.c.o
+[ 85%] Building C object src/runningboardd/CMakeFiles/runningboardd.dir/acquire.c.o
+[ 85%] Building C object src/runningboardd/CMakeFiles/runningboardd.dir/archive.m.o
+[ 85%] Linking C executable runningboardd
+[ 85%] Built target runningboardd
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/main-installer.cpp.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/main-uninstaller.cpp.o
+[ 85%] Building C object src/external/fmdb/CMakeFiles/FMDB.dir/src/fmdb/FMDatabaseAdditions.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/main-pkgutil.cpp.o
+[ 85%] Building C object src/external/fmdb/CMakeFiles/FMDB.dir/src/fmdb/FMDatabase.m.o
+[ 85%] Building C object src/external/fmdb/CMakeFiles/FMDB.dir/src/fmdb/FMDatabasePool.m.o
+[ 85%] Building C object src/external/fmdb/CMakeFiles/FMDB.dir/src/fmdb/FMDatabaseQueue.m.o
+[ 85%] Building C object src/external/fmdb/CMakeFiles/FMDB.dir/src/fmdb/FMResultSet.m.o
+[ 85%] Linking C shared library FMDB
+[ 85%] Built target FMDB
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Aliases.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/CoreEndian.cpp.o
+[ 85%] Linking CXX executable installer
+[ 85%] Built target installer
+[ 85%] Building C object src/frameworks/CoreServices/src/FSEvents/CMakeFiles/FSEvents.dir/FSEvents.m.o
+[ 85%] Building C object src/frameworks/CoreServices/src/FSEvents/CMakeFiles/FSEvents.dir/FSEventsImpl.m.o
+[ 85%] Linking C shared library FSEvents
+[ 85%] Built target FSEvents
+[ 85%] Building C object src/usernoted/CMakeFiles/usernoted.dir/usernoted.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Multiprocessing.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/TextUtils.cpp.o
+[ 85%] Building C object src/usernoted/CMakeFiles/usernoted.dir/usernoted_dbus.c.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/MacMemory.cpp.o
+[ 85%] Linking C executable usernoted
+[ 85%] Built target usernoted
+[ 85%] Building C object src/mediaremoted/CMakeFiles/mediaremoted.dir/mediaremoted.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/MacMemory.cpp:212:3: warning: ignoring return value of function declared with 'warn_unused_result' attribute [-Wunused-result]
+  212 |                 realloc(ptr, newSize); // Let's hope this never changes the ptr, but the whole SetPtrSize() call is idiotic
+      |                 ^~~~~~~ ~~~~~~~~~~~~
+[ 85%] Building C object src/mediaremoted/CMakeFiles/mediaremoted.dir/mediaremoted_dbus.c.o
+1 warning generated.
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/MacLocales.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/MacLocales.cpp:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/locid.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:132:2: warning: Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools. [-W#warnings]
+  132 | #warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:133:2: warning: ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates. [-W#warnings]
+  133 | #warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
+      |  ^
+[ 85%] Linking C executable mediaremoted
+[ 85%] Built target mediaremoted
+[ 85%] Building C object src/frameworks/dev-stubs/CoreData/CMakeFiles/CoreData.dir/src/classes.m.o
+[ 85%] Building C object src/frameworks/dev-stubs/CoreData/CMakeFiles/CoreData.dir/src/main.m.o
+[ 85%] Linking C shared library CoreData
+ld: warning: static initializer found in 'CMakeFiles/CoreData.dir/src/main.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target CoreData
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/UnicodeUtilities.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/UnicodeUtilities.cpp:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/coll.h:55:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:132:2: warning: Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools. [-W#warnings]
+  132 | #warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:133:2: warning: ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates. [-W#warnings]
+  133 | #warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
+      |  ^
+2 warnings generated.
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/Accounts.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/Accounts/src/Accounts.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Accounts/Accounts.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Accounts/NSXPCProxyCreating.h:22:11: warning: duplicate protocol definition of 'NSXPCProxyCreating' is ignored [-Wduplicate-protocol]
+   22 | @protocol NSXPCProxyCreating
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSXPCProxyCreating.h:22:11: note: previous definition is here
+   22 | @protocol NSXPCProxyCreating
+      |           ^
+1 warning generated.
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDManagedAccount.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDPropertyEncryption.m.o
+2 warnings generated.
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Script.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACManagedDefaults.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufVariableValue.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDManagedAccountType.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACAccountStore.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/UnicodeConverter.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Gestalt.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACAccount.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/FileManager.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACAccountType.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACPersonaManager.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACOAuthSigner.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufVariableKeyValuePair.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACAccountCredential.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufDataclassAction.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACRemoteAccountStoreSession.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACAccountStoreClientSideListener.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/DateTimeUtils.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/DateTimeUtils.cpp:89:12: warning: implicit conversion from 'long long' to 'CFAbsoluteTime' (aka 'double') changes value from 9223372036854775807 to 9223372036854775808 [-Wimplicit-const-int-float-conversion]
+   89 |         if (in <= LLONG_MAX)
+      |                ~~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:89:25: note: expanded from macro 'LLONG_MAX'
+   89 | #define LLONG_MAX       0x7fffffffffffffffLL    /* max signed long long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/FixMath.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACSimpleRateLimiter.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/ToolUtils.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Math64.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/DriverSynchronization.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/DriverServices.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACRateLimiter.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Components.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDManagedAuthorization.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDManagedAccessOptionsKey.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufVariableValueList.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/Components.cpp:55:28: warning: ISO C++ requires field designators to be specified in declaration order; field 'componentFlagsMask' will be initialized after field 'componentManufacturer' [-Wreorder-init-list]
+   55 |                 .componentManufacturer = 0,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/Components.cpp:54:25: note: previous initialization for field 'componentFlagsMask' is here
+   54 |                 .componentFlagsMask = 0,
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/Components.cpp:56:20: warning: ISO C++ requires field designators to be specified in declaration order; field 'componentManufacturer' will be initialized after field 'componentType' [-Wreorder-init-list]
+   56 |                 .componentType = componentType,
+      |                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/Components.cpp:55:28: note: previous initialization for field 'componentManufacturer' is here
+   55 |                 .componentManufacturer = 0,
+      |                                          ^
+2 warnings generated.
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/OpenTransport.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufAccount.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Timer.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/TextCommon.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/TextEncodingConverter.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/CarbonCore/TextEncodingConverter.cpp:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/ucnv.h:51:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/ucnv_err.h:88:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:132:2: warning: Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools. [-W#warnings]
+  132 | #warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:133:2: warning: ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates. [-W#warnings]
+  133 | #warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
+      |  ^
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACSystemConfigManager.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACNotificationRebroadcaster.m.o
+2 warnings generated.
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/ComponentManager.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDManagedDataclass.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufCredentialItem.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACRemoteAccountStoreInterface.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufKeyValuePair.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDataclassAction.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Files.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDManagedCredentialItem.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Resources.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufVariableValueDictionary.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufAccountType.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufDate.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufURL.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDManagedAccountProperty.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufAccountCredential.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACCredentialItem.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/ResourcesImpl.cpp.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACDispatchCerberus.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACTrackedSet.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACMutableTrackedSet.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACZeroingString.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACAccountMigrationLock.m.o
+[ 85%] Building C object src/frameworks/Accounts/CMakeFiles/Accounts.dir/src/ACProtobufUUID.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/MacErrors.cpp.o
+[ 85%] Linking C shared library Accounts
+ld: warning: static initializer found in 'CMakeFiles/Accounts.dir/src/Accounts.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target Accounts
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CoreLocation.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/_CLLocationManagerRoutineProxy.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLLocationManagerRoutine.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/UserBreak.cpp.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/Debugging.cpp.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLEmergencyEnablementAssertion.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLLocationManagerStateTracker.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLLocationManagerInternal.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLLocationManager.m.o
+[ 85%] Building CXX object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/CoreServicesPriv.cpp.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLHeadingInternal.m.o
+[ 85%] Building C object src/frameworks/CoreServices/src/CarbonCore/CMakeFiles/CarbonCore.dir/BackupCore.c.o
+[ 85%] Linking CXX shared library CarbonCore
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/CoreEndian.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Multiprocessing.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/MacMemory.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/MacLocales.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Script.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/FileManager.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Components.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/CarbonCore.dir/Resources.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target CarbonCore
+[ 85%] Building C object src/frameworks/JavaVM/CMakeFiles/JavaVM.dir/src/JavaVM.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLHeading.m.o
+[ 85%] Building C object src/frameworks/JavaVM/CMakeFiles/JavaVM.dir/src/NSJavaVirtualMachine.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLRegionInternal.m.o
+[ 85%] Building C object src/frameworks/JavaVM/CMakeFiles/JavaVM.dir/src/NSJavaConfiguration.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLRegion.m.o
+[ 85%] Linking C shared library JavaVM
+ld: warning: static initializer found in 'CMakeFiles/JavaVM.dir/src/JavaVM.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target JavaVM
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JavaRuntimeSupport.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLCircularRegion.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSDrag.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLBeaconRegion.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSAppKitAWT.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLBeaconInternal.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSMenu.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLBeacon.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/_JRSUIRenderer.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLSimulationManager.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSInputMethodController.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLGeocoderInternal.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/MIGThread.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLGeocoder.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSRenderServer.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLLocationInternalClient.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSSymbolicator.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLPlacemarkInternal.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSSymbolicatorImpl.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLPlacemark.m.o
+[ 85%] Building C object src/frameworks/JavaRuntimeSupport/CMakeFiles/JavaRuntimeSupport.dir/src/JRSSecurity.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLHarvester.m.o
+[ 85%] Linking C shared library JavaRuntimeSupport
+ld: warning: static initializer found in 'CMakeFiles/JavaRuntimeSupport.dir/src/JavaRuntimeSupport.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target JavaRuntimeSupport
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantCreateRequest.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLStateTracker.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAQuotaDepletionAlert.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLLocationInternal.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginAccountResponse.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLLocation.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBInheritanceSetupCompleteModel.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLAssertion.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADeviceList.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLTilesManagerClientInternal.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/CLTilesManagerClient.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBInheritanceContactPickerModel.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/_CLRangingPeerInternal.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBAddTrustedContactsModel.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/_CLRangingPeerDistanceInternal.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AARequester.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/_CLRangingPeer.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AARegionInfo.m.o
+[ 85%] Building C object src/frameworks/CoreLocation/CMakeFiles/CoreLocation.dir/src/_CLRangingPeerDistance.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianSetupRequestContext.m.o
+[ 85%] Linking C shared library CoreLocation
+ld: warning: static initializer found in 'CMakeFiles/CoreLocation.dir/src/CoreLocation.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactDetailsViewModel.m.o
+[ 85%] Built target CoreLocation
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/functions.c.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAbsintheSigner.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInheritanceInvitation.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAccountManager.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAbsintheSignerContextCache.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AuthKit/src/AKAccountManager.m:28:17: warning: method definition for 'altDSIDForAccount:' not found [-Wincomplete-implementation]
+   28 | @implementation AKAccountManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AuthKit/AKAccountManager.h:30:1: note: method 'altDSIDForAccount:' declared here
+   30 | - (NSString*)altDSIDForAccount: (ACAccount*)account;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AuthKit/src/AKAccountManager.m:28:17: warning: method definition for 'authKitAccountWithAltDSID:' not found [-Wincomplete-implementation]
+   28 | @implementation AKAccountManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AuthKit/AKAccountManager.h:31:1: note: method 'authKitAccountWithAltDSID:' declared here
+   31 | - (ACAccount*)authKitAccountWithAltDSID: (NSString*)altDSID;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AuthKit/src/AKAccountManager.m:28:17: warning: method definition for 'securityLevelForAccount:' not found [-Wincomplete-implementation]
+   28 | @implementation AKAccountManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AuthKit/AKAccountManager.h:32:1: note: method 'securityLevelForAccount:' declared here
+   32 | - (AKAppleIDSecurityLevel)securityLevelForAccount: (ACAccount*)account;
+      | ^
+3 warnings generated.
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAnisetteData.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AARecoveryFactorController.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAnisetteProvisioningController.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AuthKit/src/AKAnisetteProvisioningController.m:23:17: warning: method definition for 'anisetteDataWithError:' not found [-Wincomplete-implementation]
+   23 | @implementation AKAnisetteProvisioningController
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AuthKit/AKAnisetteProvisioningController.h:26:1: note: method 'anisetteDataWithError:' declared here
+   26 | - (AKAnisetteData*)anisetteDataWithError: (NSError**)error;
+      | ^
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAContactsProvider.m.o
+1 warning generated.
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAnisetteProvisioningDaemonInterface.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAppleIDAuthenticationClientInterface.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACloudKitDevicesListResponse.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADaemonController.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAppleIDAuthenticationContext.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedDeviceListRequest.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAppleIDAuthenticationController.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/_AABasicGetRequest.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AuthKit/src/AKAppleIDAuthenticationController.m:23:17: warning: method definition for 'fetchDeviceListWithContext:completion:' not found [-Wincomplete-implementation]
+   23 | @implementation AKAppleIDAuthenticationController
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AuthKit/AKAppleIDAuthenticationController.h:27:1: note: method 'fetchDeviceListWithContext:completion:' declared here
+   27 | - (void)fetchDeviceListWithContext: (AKDeviceListRequestContext*)context completion: (void(^)(NSArray<AKRemoteDevice*>*, NSError*))handler;
+      | ^
+1 warning generated.
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAppleIDAuthenticationDaemonInterface.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAiCloudTermsAgreeRequest.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAppleIDServerResourceLoadDelegate.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFMIPAuthenticateResponse.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKAppleIDSession.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASecondaryAuthenticationRequest.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKCDPFactory.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInitiateEmailVettingRequest.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKCertificatePinning.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBModelHelper.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKCircleRequestContext.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACloudKitMigrationStateResponse.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKCircleRequestPayload.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountRecoveryManagementViewModel.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKConfiguration.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAURLConfigurationRequest.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKDevice.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMobileMeOfferResponse.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKDeviceListRequestContext.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantConfigResponse.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKFollowUpFactoryImpl.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASignInOperationHelper.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKFollowUpProviderImpl.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPaymentSummaryResponse.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKFollowUpTearDownContext.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAVersionUpdater.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKMasterToken.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAttestationSigner.m.o
+[ 85%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKToken.m.o
+[ 85%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFlowPresenterHostInterface.m.o
+[ 86%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKURLBag.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountBeneficiaryManagementViewModel.m.o
+[ 86%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKURLDataTask.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAStorableLoginContext.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFamilyDetailsRequest.m.o
+[ 86%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/AKURLSession.m.o
+[ 86%] Building C object src/private-frameworks/AuthKit/CMakeFiles/AuthKit.dir/src/_AKAppleIDAuthenticationContextManager.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBInheritanceInvitationModel.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactNotificationPublisher.m.o
+[ 86%] Linking C shared library AuthKit
+ld: warning: static initializer found in 'CMakeFiles/AuthKit.dir/src/functions.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target AuthKit
+[ 86%] Building C object src/private-frameworks/CPAnalytics/CMakeFiles/CPAnalytics.dir/src/CPAnalytics.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianController.m.o
+[ 86%] Linking C shared library CPAnalytics
+[ 86%] Built target CPAnalytics
+[ 86%] Building C object src/private-frameworks/CrashReporterSupport/CMakeFiles/CrashReporterSupport.dir/src/functions.c.o
+[ 86%] Building C object src/private-frameworks/CrashReporterSupport/CMakeFiles/CrashReporterSupport.dir/src/OSALogWriter.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessagingContext.m.o
+[ 86%] Linking C shared library CrashReporterSupport
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactStringProvider.m.o
+ld: warning: static initializer found in 'CMakeFiles/CrashReporterSupport.dir/src/functions.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target CrashReporterSupport
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MobileAsset.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAiCloudTermsStringRequest.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/MobileAsset/src/MobileAsset.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MobileAsset.h:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MAAsset.h:57:1: warning: no 'assign', 'retain', or 'copy' attribute is specified - 'assign' is assumed [-Wobjc-property-no-attribute]
+   57 | @property () NSDictionary* attributes;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MAAsset.h:57:1: warning: default property attribute 'assign' not appropriate for object [-Wobjc-property-no-attribute]
+2 warnings generated.
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAProgressHandler.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAddEmailUIRequest.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAAsset.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/MobileAsset/src/MAAsset.m:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MAAsset.h:57:1: warning: no 'assign', 'retain', or 'copy' attribute is specified - 'assign' is assumed [-Wobjc-property-no-attribute]
+   57 | @property () NSDictionary* attributes;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MAAsset.h:57:1: warning: default property attribute 'assign' not appropriate for object [-Wobjc-property-no-attribute]
+2 warnings generated.
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAAssetQuery.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInheritanceContactController.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/MobileAsset/src/MAAssetQuery.m:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MAAssetQuery.h:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MAAsset.h:57:1: warning: no 'assign', 'retain', or 'copy' attribute is specified - 'assign' is assumed [-Wobjc-property-no-attribute]
+   57 | @property () NSDictionary* attributes;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/MobileAsset/MAAsset.h:57:1: warning: default property attribute 'assign' not appropriate for object [-Wobjc-property-no-attribute]
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAvailabilityResponse.m.o
+2 warnings generated.
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/ASAsset.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASigningSessionRequest.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/ASAssetQuery.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginAccountRequest.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAXpcManager.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPhotoResponse.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAAbsoluteAssetId.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianDaemonConnection.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MADownloadOptions.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAQuotaInfoResponse.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAMsuDownloadOptions.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AARequest.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MADownloadConfig.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginResponseDataclasses.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAProgressNotification.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountManager.m.o
+[ 86%] Building C object src/private-frameworks/MobileAsset/CMakeFiles/MobileAsset.dir/src/MAXpcConnection.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantService.m.o
+[ 86%] Linking C shared library MobileAsset
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBCustodianInvitationModel.m.o
+ld: warning: static initializer found in 'CMakeFiles/MobileAsset.dir/src/MobileAsset.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target MobileAsset
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/ProtocolBuffer.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAUpdateAccountUIRequest.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBDataReader.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFamilyEligibilityResponse.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBTextWriter.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBCustodianHelpNowModel.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBMutableData.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACloudKitStartMigrationResponse.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBDataWriter.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginOrCreateDelegatesRequest.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAResponse.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBTextReader.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACloudKitStartMigrationRequest.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBCodable.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADevice.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBRequest.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AARemoteServer.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBStreamWriter.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianPasswordResetInformation.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBMessageStreamReader.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALocalContactInfo.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBMessageStreamWriter.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAutoAccountVerifier.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBStreamReader.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianInvitationResponseContext.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/_PBProperty.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFamilyDetailsResponse.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBUnknownFields.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAGenericTermsUIResponse.m.o
+[ 86%] Building C object src/private-frameworks/ProtocolBuffer/CMakeFiles/ProtocolBuffer.dir/src/PBSessionRequester.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactsInheritanceSplashScreenModel.m.o
+[ 86%] Linking C shared library ProtocolBuffer
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPaymentUIRequest.m.o
+ld: warning: static initializer found in 'CMakeFiles/ProtocolBuffer.dir/src/ProtocolBuffer.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 86%] Built target ProtocolBuffer
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALocalization.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountManagementUIResponse.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TrustedPeers.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBInheritanceShareAccessKeyOptionsModel.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPCategoryRule.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBInheritanceInviteMessageModel.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPeerDynamicInfo.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantUpdateRequest.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPolicy.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/TrustedPeers/src/TPPolicy.m:23:17: warning: method definition for 'syncingPolicyForModel:syncUserControllableViews:error:' not found [-Wincomplete-implementation]
+   23 | @implementation TPPolicy
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/TrustedPeers/TPPolicy.h:28:1: note: method 'syncingPolicyForModel:syncUserControllableViews:error:' declared here
+   28 | - (TPSyncingPolicy*)syncingPolicyForModel: (NSString*)model syncUserControllableViews: (TPPBPeerStableInfo*)stableInfo error: (NSError**)error;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/TrustedPeers/src/TPPolicy.m:47:17: warning: method definition for 'mapDictionaryToView:' not found [-Wincomplete-implementation]
+   47 | @implementation TPSyncingPolicy
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/TrustedPeers/TPPolicy.h:34:1: note: method 'mapDictionaryToView:' declared here
+   34 | - (NSString*)mapDictionaryToView: (NSDictionary*)dictionary;
+      | ^
+2 warnings generated.
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBDictionaryMatchingRuleFieldExists.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAWalrusRecoveryContactRemovalAlertModel.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPModel.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPreferences.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPolicyDocument.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPendingIDSMessage.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/TrustedPeers/src/TPPolicyDocument.m:23:17: warning: method definition for 'policyWithSecrets:decrypter:error:' not found [-Wincomplete-implementation]
+   23 | @implementation TPPolicyDocument
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/TrustedPeers/TPPolicyDocument.h:28:1: note: method 'policyWithSecrets:decrypter:error:' declared here
+   28 | - (TPPolicy*)policyWithSecrets: (NSDictionary*)secrets decrypter: (id)decrypter error: (NSError**)error;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/TrustedPeers/src/TPPolicyDocument.m:23:17: warning: method definition for 'policyDocWithHash:data:' not found [-Wincomplete-implementation]
+   23 | @implementation TPPolicyDocument
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/TrustedPeers/TPPolicyDocument.h:26:1: note: method 'policyDocWithHash:data:' declared here
+   26 | + (instancetype)policyDocWithHash: (NSString*)hash data: (NSData*)data;
+      | ^
+2 warnings generated.
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPMachineID.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFamilyEligibilityRequest.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianRecoveryRequestContext.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPMachineIDList.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AABenefactorInfo.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPHashBuilder.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATermsReportUserActionRequest.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBDictionaryMatchingRuleFieldRegexMatch.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASigningSessionResponse.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBDictionaryMatchingRule.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAbsintheContext.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPeerStableInfo.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginDelegatesResponse.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPECPublicKeyFactory.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AABeneficiaryInfo.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPeerPermanentInfo.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/_AAURLSessionOperation.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicyKeyViewMapping.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantConfigRequest.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPRecoveryKeyPair.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPCachedViableBottles.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBInvitationSentModel.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPolicyVersion.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFamilyMember.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPeer.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADeviceInfo.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBDispositionDuplicateMachineID.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAUpdateNameRequest.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPVoucher.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAppleTVRequest.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBDispositionEntry.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInheritance.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBDispositionDisallowedMachineID.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAURLSessionContext.m.o
+[ 86%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBAncientEpoch.m.o
+[ 86%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAUpgradeiOSTermsResponse.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicyProhibits.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AARegisterRequest.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBUnknownMachineID.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessage.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBDisposition.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantAuthenticateRequest.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPeerPermanentInfo.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginResponseAppleAccountInfo.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPDictionaryMatchingRule.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFollowUpUtilities.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPeerDynamicInfo.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantTermsFetchRequest.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicySecret.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASignInFlowController.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPeerStableInfo.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedDeviceListResponse.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBVoucher.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicyDocument.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/_AAURLSessionDelegate.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATermsUserActionReporter.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicyCategoriesByView.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginDelegatesRequest.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicyIntroducersByCategory.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccount.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPStringTable.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactFlowPresenter.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicyModelToCategory.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAcceptedTermsController.m.o
+[ 87%] Building C object src/private-frameworks/TrustedPeers/CMakeFiles/TrustedPeers.dir/src/TPPBPolicyRedaction.m.o
+[ 87%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianDataRecoveryKeys.m.o
+[ 87%] Linking C shared library TrustedPeers
+ld: warning: static initializer found in 'CMakeFiles/TrustedPeers.dir/src/TrustedPeers.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 87%] Built target TrustedPeers
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAEmailVettingRequest.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAWalrusRecoveryKeyRemovalViewModel.m.o
+[ 88%] Building C object src/private-frameworks/MonitorPanel/CMakeFiles/MonitorPanel.dir/src/MPDisplay.m.o
+[ 88%] Linking C shared library MonitorPanel
+[ 88%] Built target MonitorPanel
+[ 88%] Building C object src/private-frameworks/OSD/CMakeFiles/OSD.dir/src/OSD.m.o
+[ 88%] Linking C shared library OSD
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAiCloudTermsAgreeResponse.m.o
+[ 88%] Built target OSD
+[ 88%] Building C object src/libMobileGestalt/CMakeFiles/MobileGestalt.dir/src/MobileGestalt.m.o
+[ 88%] Linking C shared library libMobileGestalt.dylib
+ld: warning: static initializer found in 'CMakeFiles/MobileGestalt.dir/src/MobileGestalt.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 88%] Built target MobileGestalt
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountUserNotificationDaemonInterface.m.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/ctkclient.c.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/ctkatr.c.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/ctkclient_test.c.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/ctkcodec.c.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/ctkloginhelper.c.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/TKSmartCardATR.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFMIPAuthenticateRequest.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianRecoveryConfiguration.m.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/TKTLVRecord.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ATVHighSecurityAccountSendCodeResponse.m.o
+[ 88%] Building C object src/frameworks/CryptoTokenKit/CMakeFiles/CryptoTokenKit.dir/src/TKTokenWatcher.m.o
+[ 88%] Linking C shared library CryptoTokenKit
+ld: warning: static initializer found in 'CMakeFiles/CryptoTokenKit.dir/src/ctkclient.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 88%] Built target CryptoTokenKit
+[ 88%] Building C object src/frameworks/LocalAuthentication/CMakeFiles/LocalAuthentication.dir/src/LACFSupport.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianDaemonInterface.m.o
+[ 88%] Building C object src/frameworks/LocalAuthentication/CMakeFiles/LocalAuthentication.dir/src/LAContext.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADeviceProvisioningRequest.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/LocalAuthentication/src/LAContext.m:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:74:1: warning: no 'assign', 'retain', or 'copy' attribute is specified - 'assign' is assumed [-Wobjc-property-no-attribute]
+   74 | @property (nonatomic, nullable) NSNumber *maxBiometryFailures NS_DEPRECATED_IOS(8_3, 9_0) __WATCHOS_UNAVAILABLE __TVOS_UNAVAILABLE;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:74:1: warning: default property attribute 'assign' not appropriate for object [-Wobjc-property-no-attribute]
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/LocalAuthentication/src/LAContext.m:26:17: warning: method definition for 'canEvaluatePolicy:error:' not found [-Wincomplete-implementation]
+   26 | @implementation LAContext
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:19:1: note: method 'canEvaluatePolicy:error:' declared here
+   19 | - (BOOL)canEvaluatePolicy:(LAPolicy)policy error:(NSError * __autoreleasing *)error __attribute__((swift_error(none)));
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/LocalAuthentication/src/LAContext.m:26:17: warning: method definition for 'evaluatePolicy:localizedReason:reply:' not found [-Wincomplete-implementation]
+   26 | @implementation LAContext
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:21:1: note: method 'evaluatePolicy:localizedReason:reply:' declared here
+   21 | - (void)evaluatePolicy:(LAPolicy)policy
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/LocalAuthentication/src/LAContext.m:26:17: warning: method definition for 'invalidate' not found [-Wincomplete-implementation]
+   26 | @implementation LAContext
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:25:1: note: method 'invalidate' declared here
+   25 | - (void)invalidate NS_AVAILABLE(10_11, 9_0);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/LocalAuthentication/src/LAContext.m:26:17: warning: method definition for 'setCredential:type:' not found [-Wincomplete-implementation]
+   26 | @implementation LAContext
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:33:1: note: method 'setCredential:type:' declared here
+   33 | - (BOOL)setCredential:(nullable NSData *)credential
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/LocalAuthentication/src/LAContext.m:26:17: warning: method definition for 'isCredentialSet:' not found [-Wincomplete-implementation]
+   26 | @implementation LAContext
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:37:1: note: method 'isCredentialSet:' declared here
+   37 | - (BOOL)isCredentialSet:(LACredentialType)type NS_AVAILABLE(10_11, 9_0) __WATCHOS_AVAILABLE(3.0) __TVOS_UNAVAILABLE;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/LocalAuthentication/src/LAContext.m:26:17: warning: method definition for 'evaluateAccessControl:operation:localizedReason:reply:' not found [-Wincomplete-implementation]
+   26 | @implementation LAContext
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/LocalAuthentication/LAContext.h:61:1: note: method 'evaluateAccessControl:operation:localizedReason:reply:' declared here
+   61 | - (void)evaluateAccessControl:(SecAccessControlRef)accessControl
+      | ^
+8 warnings generated.
+[ 88%] Building C object src/frameworks/LocalAuthentication/CMakeFiles/LocalAuthentication.dir/src/stubs.c.o
+[ 88%] Linking C shared library LocalAuthentication
+[ 88%] Built target LocalAuthentication
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/HashTable.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBCustodianContactSelectorModel.m.o
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/Listener.c.o
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/main.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/main.c:82:29: warning: format specifies type 'double' but the argument has type 'int' [-Wformat]
+   82 |     fprintf (fp, _szpUsage, BUILD_VERSION, argv0);
+      |                  ~~~~~~~~~  ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/c.h:2:23: note: expanded from macro 'BUILD_VERSION'
+    2 | #define BUILD_VERSION 1
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/main.c:67:12: note: format string is defined here
+   67 |                 "Version %2.1f\n"
+      |                          ^~~~~
+      |                          %2.1d
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/main.c:360:31: warning: format specifies type 'double' but the argument has type 'int' [-Wformat]
+  360 |                                 printf("Version %2.1f\n", BUILD_VERSION);
+      |                                                 ~~~~~     ^~~~~~~~~~~~~
+      |                                                 %2.1d
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/c.h:2:23: note: expanded from macro 'BUILD_VERSION'
+    2 | #define BUILD_VERSION 1
+      |                       ^
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInheritanceContactsViewModel.m.o
+2 warnings generated.
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/MembershipResolver.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginResponseiCloudTokens.m.o
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/UDaemonHelpers.c.o
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/UserGroup.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:161:30: warning: cast to smaller integer type 'tContextData' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+  161 |         tContextData localContext = (tContextData)NULL;
+      |                                     ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:279:46: warning: cast to smaller integer type 'unsigned int' from 'UserGroup *' (aka 'struct UserGroup *') [-Wpointer-to-int-cast]
+  279 |                         sprintf(cur, " '%s' - 0x%X", item->fName, (unsigned int) item );
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_stdio.h:48:56: note: expanded from macro 'sprintf'
+   48 |   __builtin___sprintf_chk (str, 0, __darwin_obsz(str), __VA_ARGS__)
+      |                                                        ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:468:57: warning: cast to smaller integer type 'unsigned int' from 'UserGroup *' (aka 'struct UserGroup *') [-Wpointer-to-int-cast]
+  468 |                                         fprintf(dumpFile, "0x%X: %s %s (doesn't exist)\n", (unsigned int)temp, type, temp->fName);
+      |                                                                                            ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:476:74: warning: cast to smaller integer type 'unsigned int' from 'UserGroup *' (aka 'struct UserGroup *') [-Wpointer-to-int-cast]
+  476 |                         fprintf(dumpFile, "0x%X: %s %s id: %d uuid: %s sid: %s (ref = %d)\n", (unsigned int)temp, type, name, temp->fID, guidString, sidString, temp->fRefCount);
+      |                                                                                               ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:487:42: warning: cast to smaller integer type 'unsigned int' from 'UserGroup *' (aka 'struct UserGroup *') [-Wpointer-to-int-cast]
+  487 |                                         fprintf(dumpFile, "%s(0x%X)", name, (unsigned int)groups[i]);
+      |                                                                             ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:1210:30: warning: cast to smaller integer type 'tContextData' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+ 1210 |         tContextData localContext = (tContextData)NULL;
+      |                                     ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:1261:70: warning: comparison between pointer and integer ('tContextData' (aka 'unsigned int') and 'void *') [-Wpointer-integer-compare]
+ 1261 |                 } while (((status == eDSNoErr) && (recCount == 0) && (localContext != NULL)) || 
+      |                                                                       ~~~~~~~~~~~~ ^  ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:1268:19: warning: cast to smaller integer type 'tContextData' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+ 1268 |                         localContext = (tContextData)NULL;
+      |                                        ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:1417:23: warning: comparison between pointer and integer ('tContextData' (aka 'unsigned int') and 'void *') [-Wpointer-integer-compare]
+ 1417 |                                         if (localContext != NULL)
+      |                                             ~~~~~~~~~~~~ ^  ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:1419:21: warning: cast to smaller integer type 'tContextData' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+ 1419 |                                         localContext = (tContextData)NULL;
+      |                                                        ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/memberd-21.1/UserGroup.c:1427:25: warning: comparison between pointer and integer ('tContextData' (aka 'unsigned int') and 'void *') [-Wpointer-integer-compare]
+ 1427 |         } while ( localContext != NULL );
+      |                   ~~~~~~~~~~~~ ^  ~~~~
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFamilyRequest.m.o
+11 warnings generated.
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/memberdServer.c.o
+[ 88%] Building C object src/external/OpenDirectory/memberd-21.1/CMakeFiles/memberd.dir/memberdUser.c.o
+[ 88%] Linking C executable memberd
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATermsReportUserActionResponse.m.o
+[ 88%] Built target memberd
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/chpass.c.o
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/edit.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessagingAccount.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/chpass.tproj/edit.c:194:15: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  194 |                         ep->display(attrs, *ep->attrName, ep->prompt, fp);
+      |                                    ^
+1 warning generated.
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/field.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACompleteEmailVettingRequest.m.o
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/open_directory.c.o
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/pw_copy.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ATVHighSecurityAccountVerifyCode.m.o
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/table.c.o
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/util.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPersonalInfoUIRequest.m.o
+[ 88%] Building C object src/external/system_cmds/chpass.tproj/CMakeFiles/chpass.dir/__/vipw.tproj/pw_util.c.o
+[ 88%] Linking C executable chpass
+[ 88%] Built target chpass
+[ 88%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_mount.dir/modules/pam_mount/pam_mount.c.o
+[ 88%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_mount.dir/common/Common.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ATVHighSecurityAccountDeviceListResponse.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/common/Common.c:654:83: warning: implicit conversion from enumeration type 'enum CFComparisonResult' to different enumeration type 'CFStringCompareFlags' (aka 'enum CFStringCompareFlags') [-Wenum-conversion]
+  654 |                     (CFStringCompare(CFArrayGetValueAtIndex(authparts, 1), CFSTR("Kerberosv5"), kCFCompareEqualTo)) ||
+      |                      ~~~~~~~~~~~~~~~                                                            ^~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 88%] Linking C shared library pam_mount.so.2
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginContextTransientStorage.m.o
+[ 88%] Built target pam_mount
+[ 88%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_opendirectory.dir/modules/pam_opendirectory/pam_opendirectory.m.o
+[ 88%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_opendirectory.dir/common/Common.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAuthenticateRequest.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/common/Common.c:654:83: warning: implicit conversion from enumeration type 'enum CFComparisonResult' to different enumeration type 'CFStringCompareFlags' (aka 'enum CFStringCompareFlags') [-Wenum-conversion]
+  654 |                     (CFStringCompare(CFArrayGetValueAtIndex(authparts, 1), CFSTR("Kerberosv5"), kCFCompareEqualTo)) ||
+      |                      ~~~~~~~~~~~~~~~                                                            ^~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 88%] Linking C shared library pam_opendirectory.so.2
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessagingService.m.o
+[ 88%] Built target pam_opendirectory
+[ 88%] Building C object src/frameworks/CoreServices/src/AE/CMakeFiles/AE.dir/empty.c.o
+[ 88%] Building C object src/frameworks/CoreServices/src/AE/CMakeFiles/AE.dir/AEBuild.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAuthenticationResponse.m.o
+[ 88%] Building C object src/frameworks/CoreServices/src/AE/CMakeFiles/AE.dir/AEDescriptors.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/AE/AEDescriptors.c:211:4: warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+  211 |                         double rounded = nearbyint(number->d);
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/AE/AEDescriptors.c:235:4: warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+  235 |                         double rounded = nearbyint(number->d);
+      |                         ^
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAvailabilityRequest.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAppleIDSettingsRequest.m.o
+2 warnings generated.
+[ 88%] Building C object src/frameworks/CoreServices/src/AE/CMakeFiles/AE.dir/AEEvents.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAURLSession.m.o
+[ 88%] Building C object src/frameworks/CoreServices/src/AE/CMakeFiles/AE.dir/AEStream.c.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPrimaryAccountUpdater.m.o
+[ 88%] Linking C shared library AE
+[ 88%] Built target AE
+[ 88%] Building C object src/frameworks/CoreServices/src/FSEvents/CMakeFiles/fseventsd.dir/fseventsd.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/FSEvents/fseventsd.m:168:33: warning: format specifies type 'unsigned int' but the argument has type '__aligned_u64' (aka 'unsigned long long') [-Wformat]
+  168 |                         printf("Event mask: 0x%x\n", metadata->mask);
+      |                                               ~~     ^~~~~~~~~~~~~~
+      |                                               %llx
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AABeneficiary.m.o
+1 warning generated.
+[ 88%] Linking C executable fseventsd
+[ 88%] Built target fseventsd
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CloudKit.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPersonaUtility.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ATVHighSecurityAccountDeviceList.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKErrorConstants.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFlowControl.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAUserNotification.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordZoneID.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAURLConfiguration.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantUpgradeStatusResponse.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AABeneficiaryClaimUIRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRepairAssetsOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantSetupDelegatesRequest.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AARemoteServerConfigurationCache.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRepairAssetsOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantUpgradeStatusRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPRecordFieldValueEncryptedValue.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessagingCapability.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUserNotificationUtilities.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAURLProtocol.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestPersistentStore.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ATVHighSecurityAccountSendCode.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKMarkAssetBrokenOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACloudKitMigrationStateRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKMarkAssetBrokenOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPaymentSummaryRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKLogFacilityWrapper.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAProvisioningResponse.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginPluginManager.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAWalrusPCSAuthRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyRecordZonesOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADeviceListResponse.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyRecordZonesOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAbsintheSigner.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDiscoverAllContactsOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAGenericTermsUIRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKContainerSetupInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInviteCompletionInfo.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKContainerOptions.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAContactsManager.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASigningSession.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAccountInfo.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKContainerXPCProxy.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASuspensionInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADeviceListRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKContainer.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASecondaryAuthenticationResponse.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncEngineBatch.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountContactPromptModel.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKArchiveRecordsOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAiCloudLoginAccountRequester.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKArchiveRecordsOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAWalrusStringProvider.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKQuery.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKNotificationListener.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADataclassManager.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSubscriptionInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountUserNotificationDaemonConnection.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRepairZonePCSOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACloudKitDevicesListRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRepairZonePCSOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBTrustedContactInviteMessageModel.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPRecordReference.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessagingDestination.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKException.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AALoginContextManager.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSQLitePool.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAKeychainManager.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAutoBugCaptureMetadata.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDCancelToken.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianshipInfo.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordZonesOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFlowPresenter.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordZonesOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBCustodiansListViewModel.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKScheduler.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBInheritanceShareDataModel.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDiscoverAllUserIdentitiesOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessagingDevice.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAWalrusRecoveryContactRemovedScreenModel.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKZonePCSDiagnosticInformation.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPCSDiagnosticInformation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAQuotaInfoRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchShareMetadataOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAUpdateProvisioningRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchShareMetadataOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantSetupDelegatesResponse.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncingClientInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInheritanceMessageInviteContext.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountUserNotificationContext.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncRequestOperation.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyWebSharingOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACertificatePinner.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASignOutFlowController.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyWebSharingOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAiCloudTermsStringResponse.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKContainerID.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactsCustodianSplashScreenModel.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKLegacyPredicateValidator.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFamilyInvite.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSQLite.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/_AAURLSessionConfigurationTask.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSQLiteError.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ATVHighSecurityAccountVerifyCodeResponse.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAccountOverrideInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACompleteEmailVettingResponse.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUserIdentity.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactHealthInfo.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncEngine.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAInheritanceController.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchDatabaseChangesOperation.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAGrandSlamSigner.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchDatabaseChangesOperationInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedDevice.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchDatabaseChangesOperationResult.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAPasswordSecurityUIRequest.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationFlowControlInfo.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContactDetailsViewModelFactory.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationFlowControlManager.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAAccountUserNotificationPublisher.m.o
+[ 88%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPackageDB.m.o
+[ 88%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AATrustedContact.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPackageSection.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMessagesInviteContext.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPRecordZoneIdentifier.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianChooseContactViewModel.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKApplicationPermissionGroup.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAUniversalLinkHelper.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestManager.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADependentAuthenticationUIRequest.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestManagerInternals.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AASetupAssistantCreateResponse.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestManagerResponseActionThrottlerMetadata.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AACustodianMessageInviteContext.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestManagerResponseActionThrottler.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAOBBulletPointModel.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKMarkNotificationsReadOperation.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADeviceProvisioningSession.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKMarkNotificationsReadOperationInfo.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchArchivedRecordsOperation.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAMyPhotoRequest.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchArchivedRecordsOptions.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AADeviceProvisioningResponse.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchArchivedRecordsOperationInfo.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AAFollowUpController.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPStreamingAssetFooter.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSMutableDictionary+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordValueStore.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSURL+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedRecordValueStore.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSOperationQueue+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecord.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSData+AppleAccount.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSArray+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKContactsSupport.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ACAccountStore+AppleID.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFileOpenInfo.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AppleAccount/src/ACAccountStore+AppleID.m:22:17: warning: property 'aa_primaryAppleAccount' requires method 'aa_primaryAppleAccount' to be defined - use @dynamic or provide a method implementation in this category [-Wobjc-property-implementation]
+   22 | @implementation ACAccountStore (AppleID)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/ACAccountStore+AppleID.h:27:32: note: property declared here
+   27 | @property(readonly) ACAccount* aa_primaryAppleAccount;
+      |                                ^
+1 warning generated.
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSDictionary+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFileOpenResult.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSSet+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFileMetadata.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSURLResponse+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetTransferOptions.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSURLRequest+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetReuploadExpectedProperties.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ACDataclassAction+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetCopyInfo.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSMutableArray+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetRereferenceInfo.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSError+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetReference.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSMutableURLRequest+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAsset.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSHTTPCookieStorage+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSchedulerActivity.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSString+AAMessage.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDiscretionaryOptions.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/ACAccount+AppleID.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPRecordIdentifier.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AppleAccount/src/ACAccount+AppleID.m:22:17: warning: property 'aa_altDSID' requires method 'aa_altDSID' to be defined - use @dynamic or provide a method implementation in this category [-Wobjc-property-implementation]
+   22 | @implementation ACAccount (AppleID)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/ACAccount+AppleID.h:26:31: note: property declared here
+   26 | @property(readonly) NSString* aa_altDSID;
+      |                               ^
+1 warning generated.
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/NSURLSessionConfiguration+AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUserIdentityLookupInfo.m.o
+[ 89%] Building C object src/private-frameworks/AppleAccount/CMakeFiles/AppleAccount.dir/src/AppleAccount.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDeviceToDeviceShareInvitationToken.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AppleAccount/src/AppleAccount.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/AppleAccount.h:278:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/NSURLConnectionDelegate.h:22:11: warning: duplicate protocol definition of 'NSURLConnectionDelegate' is ignored [-Wduplicate-protocol]
+   22 | @protocol NSURLConnectionDelegate
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSURLConnection.h:30:11: note: previous definition is here
+   30 | @protocol NSURLConnectionDelegate <NSObject>
+      |           ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AppleAccount/src/AppleAccount.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/AppleAccount.h:283:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/NSURLSessionDataDelegate.h:22:11: warning: duplicate protocol definition of 'NSURLSessionDataDelegate' is ignored [-Wduplicate-protocol]
+   22 | @protocol NSURLSessionDataDelegate
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSURLSession.h:60:11: note: previous definition is here
+   60 | @protocol NSURLSessionDataDelegate <NSURLSessionTaskDelegate>
+      |           ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AppleAccount/src/AppleAccount.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/AppleAccount.h:284:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/NSURLSessionDelegate.h:22:11: warning: duplicate protocol definition of 'NSURLSessionDelegate' is ignored [-Wduplicate-protocol]
+   22 | @protocol NSURLSessionDelegate
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSURLSession.h:39:11: note: previous definition is here
+   39 | @protocol NSURLSessionDelegate <NSObject>
+      |           ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AppleAccount/src/AppleAccount.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/AppleAccount.h:285:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/NSURLSessionTaskDelegate.h:22:11: warning: duplicate protocol definition of 'NSURLSessionTaskDelegate' is ignored [-Wduplicate-protocol]
+   22 | @protocol NSURLSessionTaskDelegate
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSURLSession.h:48:11: note: previous definition is here
+   48 | @protocol NSURLSessionTaskDelegate <NSURLSessionDelegate>
+      |           ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/AppleAccount/src/AppleAccount.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/AppleAccount.h:286:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/AppleAccount/NSXPCListenerDelegate.h:22:11: warning: duplicate protocol definition of 'NSXPCListenerDelegate' is ignored [-Wduplicate-protocol]
+   22 | @protocol NSXPCListenerDelegate
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSXPCConnection.h:97:11: note: previous definition is here
+   97 | @protocol NSXPCListenerDelegate <NSObject>
+      |           ^
+5 warnings generated.
+[ 89%] Linking C shared library AppleAccount
+ld: warning: static initializer found in 'CMakeFiles/AppleAccount.dir/src/AppleAccount.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 89%] Built target AppleAccount
+[ 89%] Linking CXX shared library Security_x86_64
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKShare.m.o
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementLexer.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementParser.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(Token.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(BaseAST.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 89%] Built target Security_x86_64
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/IconsCore.c.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKBehaviorOptions.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LaunchServices.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/LaunchServices/LaunchServices.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPlaceholderOperation.m.o
+1 warning generated.
+[ 89%] Building CXX object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LaunchServices.cpp.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperation.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationConfiguration.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationInfo.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/LaunchServices/LaunchServices.cpp:15:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/unistr.h:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:132:2: warning: Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools. [-W#warnings]
+  132 | #warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:133:2: warning: ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates. [-W#warnings]
+  133 | #warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
+      |  ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/LaunchServices/LaunchServices.cpp:18:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationResult.m.o
+3 warnings generated.
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSApplicationProxy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationMMCSRequestOptions.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSBundleProxy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDatabaseOperation.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSApplicationWorkspace.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDatabaseOperationInfo.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSRunning.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKObjCClass.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/constants.c.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSHostOpen.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/src/LaunchServices/LSHostOpen.c:38:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSHostOpenURL.c.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetRepairScheduler.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSHostOpenBus.c.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSInfo.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRequestAssetOperation.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKQueryOperation.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/LSOpen.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKQueryOperationInfo.m.o
+[ 89%] Building C object src/frameworks/CoreServices/src/LaunchServices/CMakeFiles/LaunchServices.dir/UTType.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKQueryOperationResult.m.o
+[ 89%] Linking CXX shared library LaunchServices
+ld: warning: static initializer found in 'CMakeFiles/LaunchServices.dir/LaunchServices.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/LaunchServices.dir/UTType.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 89%] Built target LaunchServices
+[ 89%] Running lipo to create Security
+[ 89%] Built target Security_lipo
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKQueryCursor.m.o
+[ 89%] Building C object src/frameworks/CoreServices/CMakeFiles/CoreServices.dir/constants.m.o
+[ 89%] Linking C shared library CoreServices
+ld: warning: missing line-end at end of file "/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/CoreServices/reexport.exp"
+ld: warning: symbol '__kCFStreamPropertySocketSecurityAuthenticatesServerCertificate' re-exported from CFNetwork and CoreFoundation
+ld: warning: symbol '_kCFStreamPropertySocketSSLContext' re-exported from CFNetwork and CoreFoundation
+ld: warning: symbol '_kCFStreamPropertyShouldCloseNativeSocket' re-exported from CFNetwork and CoreFoundation
+[ 89%] Built target CoreServices
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SecurityFoundation.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestManagerStateMachine.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFAuthorization.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKShareParticipant.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSyncManager_ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDiscoveredUserInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSyncManager.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordGraphNode.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCredentialSearchFilter_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordGraph.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFCredential.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchNotificationChangesOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFPasswordCredential.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchNotificationChangesOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCredentialSearchFilter.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CAAdditionalCertInfo.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchNotificationChangesOperationResult.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRevocationPolicy_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchWebAuthTokenOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFTrustEvaluator_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchWebAuthTokenOperationResult.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchWebAuthTokenOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSSLClientTrustPolicy_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordVersionsOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSSLServerTrustPolicy_Ivars.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRevocationPolicy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordVersionsOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFTrustEvaluator.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKInitiateParticipantVettingOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFTrustPolicy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKInitiateParticipantVettingOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFX509TrustPolicy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKStreamingAssetAppendContext.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSSLClientTrustPolicy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPDate.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSSLServerTrustPolicy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAggregateZonePCSOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIdentity_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAggregateZonePCSOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertificate_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKMetric.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIdentityAttributes_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationMetrics.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIdentitySearchFilter_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPackageItem.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFIdentity.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordChangesOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFCertificate.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordChangesOperationResult.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIdentityAttributes.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKNotificationID.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIdentitySearchFilter.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKNotification.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CABasicConstraintsExtension.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKQueryNotification.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCodingOptions_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordZoneNotification.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCoder_Ivars.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFDecoder_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDatabaseNotification.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCodingOptions.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDatabase.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCoder.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAcceptSharesOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFDecoder.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAcceptSharesOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CACertInfo.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKReference.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CAExtendedKeyUsageExtension.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchShareParticipantKeyOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CAIdentityName.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchShareParticipantKeyOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CAKeyPairAttributes.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAPSMachServiceConnectionKey.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychainFetchResult_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAPSMachServiceConnectionDelegate.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychainManager_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationGroup.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychainDataAttributes_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationGroupSystemImposedInfoConfiguration.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychainData_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationGroupSystemImposedInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFKeychainFetchResult.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPublicKey.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFKeychainIdentityFetchResult.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPLocationCoordinate.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFKeychainKeyFetchResult.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDPIdentifier.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychainDataFetchResult.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncEngineFetchChangesOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFKeychainManager.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedData.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychainDataAttributes.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedString.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychainData.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedLongLong.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CAKeyUsageExtension.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedDouble.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFPBKDF2Operation_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedDate.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFECDHKeySource_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedReference.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFECDHOperation_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedLocation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFX963KeyDerivationOperation_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedStringArray.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFPBKDF2Operation.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedDoubleArray.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFECDHKeySource.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedLongLongArray.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFECDHOperation.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedDateArray.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFX963KeyDerivationOperation.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedLocationArray.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertAuthorityInvitation.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEncryptedEmptyArray.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertAuthorityInvitationSigner.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSQLiteStatementEnumerator.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFAccessControlEntry_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncEngineModifyRecordBatchesOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFAccessControlEntry.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKObjCProperty.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFAccessPolicy.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKQuerySubscription.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertificateAuthority_ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordZoneSubscription.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertificateAuthority.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDatabaseSubscription.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertificateAuthorityClient.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSubscription.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCSR.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKNotificationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFAESKeySpecifier_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifySubscriptionsOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSAKeySpecifier_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifySubscriptionsOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFECKeySpecifier_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordZoneChangesOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSymmetricKeyAttributes_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordZoneChangesOptions.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeySearchFilter_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordZoneChangesConfiguration.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKey_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordZoneChangesOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSymmetricKey_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyRecordsOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeyPair_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyRecordsOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFPublicKey_Ivars.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetDownloadPreauthorization.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFKeySpecifier.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSignatureGenerator.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSymmetricKeySpecifier.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFTripleDESKeySpecifier.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSQLiteStatement.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFAESKeySpecifier.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetRepairOperationUtilities.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFAsymmetricKeySpecifier.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestConfiguration.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFRSAKeySpecifier.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFECKeySpecifier.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPublishAssetsOperation.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/SecurityFoundation/src/_SFECKeySpecifier.m:23:17: warning: method definition for 'initWithCurve:' not found [-Wincomplete-implementation]
+   23 | @implementation _SFECKeySpecifier
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SecurityFoundation/_SFECKeySpecifier.h:30:1: note: method 'initWithCurve:' declared here
+   30 | - (instancetype)initWithCurve:(SFEllipticCurve)curve;
+      | ^
+1 warning generated.
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSymmetricKeyAttributes.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPublishAssetsOperationInfo.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFAsymmetricKeyAttributes.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKCompleteParticipantVettingOperation.m.o
+[ 89%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeySearchFilter.m.o
+[ 89%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKCompleteParticipantVettingOperationInfo.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFKey.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchSubscriptionsOperation.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSymmetricKey.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchSubscriptionsOperationInfo.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFTripleDESKey.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKLocationSortDescriptor.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFAESKey.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordsAssetInfo.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFPublicKey.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordsOperation.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFKeyPair.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchRecordsOperationInfo.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSAPublicKey.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPredicateValidatorInstance.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSAKeyPair.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecursivePredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFECPublicKey.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAnyPredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFECKeyPair.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAllPredicateValidator.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/SecurityFoundation/src/_SFECKeyPair.m:23:17: warning: method definition for 'initWithData:specifier:error:' not found [-Wincomplete-implementation]
+   23 | @implementation _SFECKeyPair
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SecurityFoundation/_SFECKeyPair.h:30:1: note: method 'initWithData:specifier:error:' declared here
+   30 | - (instancetype)initWithData:(NSData*)data specifier:(SFECKeySpecifier*)keySpecifier error:(NSError**)error;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/SecurityFoundation/src/_SFECKeyPair.m:23:17: warning: method definition for 'initRandomKeyPairWithSpecifier:' not found [-Wincomplete-implementation]
+   23 | @implementation _SFECKeyPair
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SecurityFoundation/_SFECKeyPair.h:31:1: note: method 'initRandomKeyPairWithSpecifier:' declared here
+   31 | - (instancetype)initRandomKeyPairWithSpecifier:(SFECKeySpecifier*)specifier;
+      | ^
+2 warnings generated.
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFServiceIdentifier_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKCompoundTypePredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFCredentialStore.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKTruePredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFServiceIdentifier.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKCompoundSubpredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFMachPort.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFlipFlopPredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/CASubjectAltNameExtension.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKComparisonPredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSHA1DigestOperation_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKComparisonOperatorValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSHA224DigestOperation_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKComparisonModifierValidator.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKComparisonOptionsValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSHA256DigestOperation_Ivars.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSHA384DigestOperation_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKConstantValueExpressionValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSHA512DigestOperation_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKKeyPathExpressionValidator.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAggregateExpressionValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFMD5DigestOperation_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFunctionExpressionValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFMaskGenerationFunction1_Ivars.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFHMACPseudoRandomFunction_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEvaluatedObjectExpressionValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSHA1DigestOperation.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKKindOfClassValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSHA224DigestOperation.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKKindOfCollectionClassValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSHA256DigestOperation.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKStringValueValidator.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKCustomBlockValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSHA384DigestOperation.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSHA512DigestOperation.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKTrueValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFMD5DigestOperation.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKNilValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFMaskGenerationFunction1.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDeclarativePredicateValidator.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFHMACPseudoRandomFunction.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRequestInfo.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCiphertext_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKBlockingAsyncQueue.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFAuthenticatedCiphertext_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKCodeFunctionInvokeOperation.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFWrappedKeyCiphertext_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKCodeFunctionInvokeOperationInfo.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIESCiphertext_Ivars.m.o
+[ 90%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyRecordAccessOperation.m.o
+[ 90%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSymmetricEncryptionOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyRecordAccessOperationInfo.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFAuthenticatedEncryptionOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKShareMetadata.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSAEncryptionOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDiscoverUserInfosOperation.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSA_OAEPEncryptionOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPackageDBDelegate.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSA_WrappedKeyEncryptionOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPackage.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIESOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKArchivedAnchoredPackage.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFCiphertext.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKObjCType.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFAuthenticatedCiphertext.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyBadgeOperation.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFWrappedKeyCiphertext.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKModifyBadgeOperationInfo.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFIESCiphertext.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKUploadRequestMetadata.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSymmetricEncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKAssetUploadRequestMetadata.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFTripleDESEncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPackageUploadRequestMetadata.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFAESEncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPredicateValidator.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFAuthenticatedEncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKPrettyError.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSAEncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKInternalError.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSA_PKCS1EncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncEngineMetadata.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSA_OAEPEncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKSyncEngineRecordModification.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSA_WrappedKeyEncryptionOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordID.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFIESOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKRecordZone.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIncrementingIVGenerator_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKStreamingAsset.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFIncrementingIVGenerator.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchShareParticipantsOperation.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/OIDStringCache.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchShareParticipantsOperationInfo.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFOidParser.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchUserQuotaOperation.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFSignedData_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchUserQuotaOperationResult.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSASigningOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchWhitelistedBundleIDsOperation.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSA_PSSSigningOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKFetchWhitelistedBundleIDsOperationResult.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFEC_X962SigningOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKServerChangeToken.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCMACOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEventMetric.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFHMACOperation_Ivars.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEventOperationInfo.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEventOperationGroupInfo.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFSignedData.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKEventMetricInfo.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSASigningOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKOperationCallbackManager.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFRSA_PSSSigningOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKObject.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/_SFEC_X962SigningOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDiscoverUserIdentitiesOperation.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/SecurityFoundation/src/_SFEC_X962SigningOperation.m:23:17: warning: method definition for 'initWithKeySpecifier:' not found [-Wincomplete-implementation]
+   23 | @implementation _SFEC_X962SigningOperation
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SecurityFoundation/_SFEC_X962SigningOperation.h:31:1: note: method 'initWithKeySpecifier:' declared here
+   31 | - (instancetype)initWithKeySpecifier:(SFECKeySpecifier*)keySpecifier;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/SecurityFoundation/src/_SFEC_X962SigningOperation.m:23:17: warning: method definition for 'sign:withKey:error:' not found [-Wincomplete-implementation]
+   23 | @implementation _SFEC_X962SigningOperation
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SecurityFoundation/_SFEC_X962SigningOperation.h:33:1: note: method 'sign:withKey:error:' declared here
+   33 | - (SFSignedData*)sign:(NSData*)data withKey:(SFECKeyPair*)key error:(NSError**)error;
+      | ^
+2 warnings generated.
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFMessageAuthenticationCodeOperation.m.o
+[ 91%] Building C object src/frameworks/CloudKit/CMakeFiles/CloudKit.dir/src/CKDiscoverUserIdentitiesOperationInfo.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCMACOperation.m.o
+[ 91%] Linking C shared library CloudKit
+ld: warning: static initializer found in 'CMakeFiles/CloudKit.dir/src/CloudKit.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 91%] Built target CloudKit
+[ 91%] Building CXX object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/readerstate.cpp.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFHMACOperation.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertificateData_ivars.m.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFCertificateData.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/SecurityFoundation/src/SFCertificateData.m:23:17: warning: method definition for 'initWithCertificate:' not found [-Wincomplete-implementation]
+   23 | @implementation SFCertificateData
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SecurityFoundation/SFCertificateData.h:25:1: note: method 'initWithCertificate:' declared here
+   25 | - (instancetype)initWithCertificate:(SecCertificateRef)certificate;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/SecurityFoundation/src/SFCertificateData.m:23:17: warning: method definition for 'tabDelimitedTextData' not found [-Wincomplete-implementation]
+   23 | @implementation SFCertificateData
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SecurityFoundation/SFCertificateData.h:27:1: note: method 'tabDelimitedTextData' declared here
+   27 | - (NSData*)tabDelimitedTextData;
+      | ^
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/thread_macosx.c.o
+2 warnings generated.
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SecFoundationModVector.m.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/musclecard.c.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/dyn_macosx.c.o
+[ 91%] Building C object src/frameworks/SecurityFoundation/CMakeFiles/SecurityFoundation.dir/src/SFKeychain.m.o
+[ 91%] Building CXX object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/winscard_msg.cpp.o
+[ 91%] Linking C shared library SecurityFoundation
+ld: warning: static initializer found in 'CMakeFiles/SecurityFoundation.dir/src/SecurityFoundation.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 91%] Built target SecurityFoundation
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/tokenfactory.c.o
+[ 91%] Building C object src/external/security/trust/trustd/CMakeFiles/trustdFileHelper.dir/trustdFileHelper/main.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/SmartCardServices/src/PCSC/tokenfactory.c:321:9: warning: comparison of array 'fullLibPath' equal to a null pointer is always false [-Wtautological-pointer-compare]
+  321 |                                 if (fullLibPath == NULL)
+      |                                     ^~~~~~~~~~~    ~~~~
+1 warning generated.
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/sys_unix.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/SmartCardServices/src/PCSC/sys_unix.c:371:41: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
+  371 |         iRandNum = 1 + (int) (fEnd * rand() / (RAND_MAX + fStart));
+      |                                                ^~~~~~~~ ~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdlib.h:109:18: note: expanded from macro 'RAND_MAX'
+  109 | #define RAND_MAX        0x7fffffff
+      |                         ^~~~~~~~~~
+1 warning generated.
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/tokenparser.c.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/winscard_clnt.c.o
+[ 91%] Building C object src/external/security/trust/trustd/CMakeFiles/trustdFileHelper.dir/trustdFileHelper/trustdFileHelper.m.o
+[ 91%] Linking C executable trustdFileHelper
+[ 91%] Built target trustdFileHelper
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/debug.c.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/PolicyReporter.m.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/error.c.o
+[ 91%] Building CXX object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/pcscd_reader.cpp.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/spi.c.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/__/__/OSX/sec/ipc/SecdWatchdog.m.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/__/__/OSX/sec/ipc/server.c.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/readerfactory.c.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/__/__/securityd/src/util.m.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/__/__/OSX/sec/ipc/server_entitlement_helpers.c.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/atrhandler.c.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/__/__/OSX/sec/ipc/server_security_helpers.m.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/configfile.c.o
+[ 91%] Building CXX object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/eventhandler.cpp.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/__/__/OSX/sec/ipc/server_xpc.m.o
+[ 91%] Building C object src/external/security/keychain/securityd/CMakeFiles/secd.dir/__/__/OSX/sec/ipc/server_endpoint.m.o
+[ 91%] Linking CXX executable secd
+[ 91%] Built target secd
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/agent.c.o
+[ 91%] Building C object src/external/SmartCardServices/CMakeFiles/PCSC.dir/src/PCSC/ifdwrapper.c.o
+[ 91%] Linking CXX shared library PCSC
+ld: warning: static initializer found in 'CMakeFiles/PCSC.dir/src/PCSC/winscard_clnt.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 91%] Built target PCSC
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/authdb.c.o
+[ 91%] Building CXX object src/external/SecurityTokend/CMakeFiles/SecurityTokend.dir/lib/SecTokend.cpp.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/authitems.c.o

@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build
+Test project /workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build
+    Start 72: darlingserver_process_filesystem
+1/2 Test #72: darlingserver_process_filesystem ......   Passed    0.18 sec
+    Start 73: darlingserver_open_file_description
+2/2 Test #73: darlingserver_open_file_description ...   Passed    0.29 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.47 sec

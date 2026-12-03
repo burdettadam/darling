@@ -1,0 +1,1599 @@
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:147:43: note: previously declared as 'char[97]' here
+  147 | char *isc_sha384_end (isc_sha384_t *, char[ISC_SHA384_DIGESTSTRINGLENGTH]);
+      |                                           ^
+8 warnings generated.
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/sockaddr.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/ds.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/stats.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dst_api.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/string.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/strtoul.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/symtab.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dst_lib.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dst_parse.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/task.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dst_result.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/ecdb.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/taskpool.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/forward.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/timer.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/gssapi_link.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/gssapictx.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/tm.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/hmac_link.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/version.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/app.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/iptable.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/dir.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/journal.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/entropy.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/errno.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/errno2result.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/file.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/key.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/fsaccess.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/keydata.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/interfaceiter.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/keytable.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/keyboard.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/net.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/os.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/lib.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/resource.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/log.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/socket.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/lookup.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/master.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/stdio.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/stdtime.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/strerror.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/syslog.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/masterdump.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/unix/time.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/pthreads/condition.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/pthreads/mutex.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/pthreads/thread.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/nls/msgcat.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/message.c.o
+[ 31%] Linking C static library libbind9_isc.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libbind9_isc.a(aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libbind9_isc.a(aes.c.o) has no symbols
+[ 31%] Built target bind9_isc
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/compat.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/context.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/gai_strerror.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/getaddrinfo.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/gethost.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/getipnode.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/getipnode.c:466:6: warning: variable 'names' set but not used [-Wunused-but-set-variable]
+  466 |         int names = 1;
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/getipnode.c:467:6: warning: variable 'addresses' set but not used [-Wunused-but-set-variable]
+  467 |         int addresses = 1;
+      |             ^
+2 warnings generated.
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/getnameinfo.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/name.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/getrrset.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/herror.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwbuffer.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwconfig.c.o
+[ 32%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwinetaton.c.o
+[ 32%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/ncache.c.o
+[ 32%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwinetntop.c.o
+[ 32%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwinetpton.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/nsec.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwpacket.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwres_gabn.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/nsec3.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwres_gnba.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwres_grbn.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwres_noop.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/order.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/lwresutil.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/print.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/peer.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/print.c:259:6: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  258 |                                 sprintf(buf, "%" LWRES_PRINT_QUADFORMAT "u",
+      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                               %llu
+  259 |                                         tmpui);
+      |                                         ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/print.c:274:6: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  272 |                                         alt ? "%#" LWRES_PRINT_QUADFORMAT "o"
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                %#llo
+  273 |                                             : "%" LWRES_PRINT_QUADFORMAT "o",
+  274 |                                         tmpui);
+      |                                         ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/print.c:274:6: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  273 |                                             : "%" LWRES_PRINT_QUADFORMAT "o",
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                %llo
+  274 |                                         tmpui);
+      |                                         ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/print.c:287:6: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  286 |                                 sprintf(buf, "%" LWRES_PRINT_QUADFORMAT "u",
+      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                               %llu
+  287 |                                         tmpui);
+      |                                         ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/print.c:305:6: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  304 |                                 sprintf(buf, "%" LWRES_PRINT_QUADFORMAT "x",
+      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                               %llx
+  305 |                                         tmpui);
+      |                                         ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/lwres/print.c:323:6: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  322 |                                 sprintf(buf, "%" LWRES_PRINT_QUADFORMAT "X",
+      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                               %llX
+  323 |                                         tmpui);
+      |                                         ^~~~~
+6 warnings generated.
+[ 33%] Building C object src/external/bind9/bind9/lib/lwres/CMakeFiles/bind9_lwres.dir/version.c.o
+[ 33%] Linking C static library libbind9_lwres.a
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/portlist.c.o
+[ 33%] Built target bind9_lwres
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/alist.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/base64.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/private.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/cc.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rbt.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/ccmsg.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/lib.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/result.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/sexpr.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/symtab.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rbtdb.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/isccc/CMakeFiles/bind9_isccc.dir/version.c.o
+[ 33%] Linking C static library libbind9_isccc.a
+[ 33%] Built target bind9_isccc
+[ 33%] Building C object src/external/bind9/bind9/lib/irs/CMakeFiles/bind9_irs.dir/context.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/irs/CMakeFiles/bind9_irs.dir/dnsconf.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/irs/CMakeFiles/bind9_irs.dir/gai_strerror.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/irs/CMakeFiles/bind9_irs.dir/getaddrinfo.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/irs/CMakeFiles/bind9_irs.dir/getnameinfo.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/irs/CMakeFiles/bind9_irs.dir/resconf.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/irs/CMakeFiles/bind9_irs.dir/version.c.o
+[ 33%] Linking C static library libbind9_irs.a
+[ 33%] Built target bind9_irs
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rbtdb64.c.o
+[ 33%] Building C object src/external/bind9/bind9/bin/dig/CMakeFiles/dighost.dir/dighost.c.o
+[ 33%] Built target dighost
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rcode.c.o
+[ 33%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rdata.c.o
+[ 33%] Building C object src/external/bind9/bind9/bin/confgen/CMakeFiles/confgen_base.dir/keygen.c.o
+[ 33%] Building C object src/external/bind9/bind9/bin/confgen/CMakeFiles/confgen_base.dir/util.c.o
+[ 33%] Building C object src/external/bind9/bind9/bin/confgen/CMakeFiles/confgen_base.dir/unix/os.c.o
+[ 33%] Built target confgen_base
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/basename.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/cmpbuf.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/c-stack.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/error.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/exclude.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/exitfail.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/fnmatch.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/freesoft.c.o
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/getopt1.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt1.c:66:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   66 | getopt_long (argc, argv, options, long_options, opt_index)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt1.c:82:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   82 | getopt_long_only (argc, argv, options, long_options, opt_index)
+      | ^
+2 warnings generated.
+[ 33%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/getopt.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.c:215:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  215 | my_index (str, chr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.c:311:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  311 | exchange (argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.c:396:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  396 | _getopt_initialize (argc, argv, optstring)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.c:409:28: warning: passing arguments to 'getenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  409 |   posixly_correct = getenv ("POSIXLY_CORRECT");
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.c:518:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  518 | _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.c:984:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  984 | getopt (argc, argv, optstring)
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.c:104:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/getopt.h:146:12: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  146 | extern int getopt ();
+      |            ^
+7 warnings generated.
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/hard-locale.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/imaxtostr.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/offtostr.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/posixver.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/prepargs.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/quotesys.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/quotesys.c:33:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   33 | quote_system_arg (quoted, arg)
+      | ^
+1 warning generated.
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/regex.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:2356:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2356 | PREFIX(regex_compile) (ARG_PREFIX(pattern), ARG_PREFIX(size), syntax, bufp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:83:1: note: expanded from here
+   83 | byte_regex_compile
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4300:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4300 | PREFIX(store_op1) (op, loc, arg)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:99:1: note: expanded from here
+   99 | byte_store_op1
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4314:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4314 | PREFIX(store_op2) (op, loc, arg1, arg2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:100:1: note: expanded from here
+  100 | byte_store_op2
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4330:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4330 | PREFIX(insert_op1) (op, loc, arg, end)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:101:1: note: expanded from here
+  101 | byte_insert_op1
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4350:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4350 | PREFIX(insert_op2) (op, loc, arg1, arg2, end)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:103:1: note: expanded from here
+  103 | byte_insert_op2
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4371:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4371 | PREFIX(at_begline_loc_p) (pattern, p, syntax)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:105:1: note: expanded from here
+  105 | byte_at_begline_loc_p
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4390:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4390 | PREFIX(at_endline_loc_p) (p, pend, syntax)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:106:1: note: expanded from here
+  106 | byte_at_endline_loc_p
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4537:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4537 | byte_compile_range (range_start_char, p_ptr, pend, translate, syntax, b)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4636:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4636 | PREFIX(re_compile_fastmap) (bufp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:107:1: note: expanded from here
+  107 | byte_re_compile_fastmap
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:5114:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5114 | PREFIX(re_search_2) (bufp, string1, size1, string2, size2, startpos, range,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:113:1: note: expanded from here
+  113 | byte_re_search_2
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:5668:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5668 | byte_re_match_2_internal (bufp, string1, size1,string2, size2, pos,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:7704:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 7704 | PREFIX(group_match_null_string_p) (p, end, reg_info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:23:1: note: expanded from here
+   23 | byte_group_match_null_string_p
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:7816:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 7816 | PREFIX(alt_match_null_string_p) (p, end, reg_info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:28:1: note: expanded from here
+   28 | byte_alt_match_null_string_p
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:7853:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 7853 | PREFIX(common_op_match_null_string_p) (p, end, reg_info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:31:1: note: expanded from here
+   31 | byte_common_op_match_null_string_p
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:640:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:7941:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 7941 | PREFIX(bcmp_translate) (s1, s2, len, translate)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:615:23: note: expanded from macro 'PREFIX'
+  615 | # define PREFIX(name) byte_##name
+      |                       ^
+<scratch space>:34:1: note: expanded from here
+   34 | byte_bcmp_translate
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:1341:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1341 | re_set_syntax (syntax)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4413:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4413 | group_in_compile_stack (compile_stack, regnum)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4956:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4956 | re_compile_fastmap (bufp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:4985:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4985 | re_set_registers (bufp, regs, num_regs, starts, ends)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:5015:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5015 | re_search (bufp, string, size, startpos, range, regs)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:5051:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5051 | re_search_2 (bufp, string1, size1, string2, size2, startpos, range, regs, stop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:5505:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5505 | re_match (bufp, string, size, pos, regs)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:5563:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5563 | re_match_2 (bufp, string1, size1, string2, size2, pos, regs, stop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:7977:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 7977 | re_compile_pattern (pattern, length, bufp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:8127:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 8127 | regcomp (preg, pattern, cflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:8223:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 8223 | regexec (preg, string, nmatch, pmatch, eflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:8290:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 8290 | regerror (errcode, preg, errbuf, errbuf_size)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/regex.c:8337:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 8337 | regfree (preg)
+      | ^
+28 warnings generated.
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/setmode.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/strftime.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/strftime.c:329:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  329 | memcpy_lowcase (dest, src, len)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/strftime.c:343:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  343 | memcpy_uppcase (dest, src, len)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/strftime.c:397:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  397 | iso_week_days (yday, wday)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/lib/strftime.c:480:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  480 | my_strftime (s, maxsize, format, tp extra_args)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/gnudiff/diffutils/config.h:497:21: note: expanded from macro 'my_strftime'
+  497 | #define my_strftime nstrftime
+      |                     ^
+4 warnings generated.
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/umaxtostr.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/xmalloc.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/lib/xstrtoumax.c.o
+[ 34%] Building C object src/external/gnudiff/CMakeFiles/diffutils.dir/diffutils/src/version.c.o
+[ 34%] Built target diffutils
+[ 34%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rdatalist.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/addrmatch.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/atomicio.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/authfd.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/authfile.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/bitmap.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/canohost.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/chacha.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/channels.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/cipher-aes.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/cipher-chachapoly.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/cipher-ctr.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/cipher.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/cleanup.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/compat.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/dh.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/digest-openssl.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/dispatch.c.o
+[ 34%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rdataset.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/dns.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ed25519.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/entropy.c.o
+[ 34%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rdatasetiter.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/fatal.c.o
+[ 34%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rdataslab.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/fe25519.c.o
+[ 34%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/request.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ge25519.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/gss-genr.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/hash.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/hmac.c.o
+[ 34%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/resolver.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/hostfile.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/resolver.c:9460:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 9450 |                               "%" ISC_PRINT_QUADFORMAT "u."
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                %llu
+ 9451 |                               "%06" ISC_PRINT_QUADFORMAT "u: %s/%s "
+ 9452 |                               "[domain:%s,referral:%u,restart:%u,qrysent:%u,"
+ 9453 |                               "timeout:%u,lame:%u,"
+ 9454 | #ifdef ENABLE_FETCHLIMIT
+ 9455 |                               "quota:%u,"
+ 9456 | #endif /* ENABLE_FETCHLIMIT */
+ 9457 |                               "neterr:%u,"
+ 9458 |                               "badresp:%u,adberr:%u,findfail:%u,valfail:%u]",
+ 9459 |                               __FILE__, fctx->exitline, fctx->info,
+ 9460 |                               fctx->duration / US_PER_SEC,
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/resolver.c:9461:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 9451 |                               "%06" ISC_PRINT_QUADFORMAT "u: %s/%s "
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                %06llu
+ 9452 |                               "[domain:%s,referral:%u,restart:%u,qrysent:%u,"
+ 9453 |                               "timeout:%u,lame:%u,"
+ 9454 | #ifdef ENABLE_FETCHLIMIT
+ 9455 |                               "quota:%u,"
+ 9456 | #endif /* ENABLE_FETCHLIMIT */
+ 9457 |                               "neterr:%u,"
+ 9458 |                               "badresp:%u,adberr:%u,findfail:%u,valfail:%u]",
+ 9459 |                               __FILE__, fctx->exitline, fctx->info,
+ 9460 |                               fctx->duration / US_PER_SEC,
+ 9461 |                               fctx->duration % US_PER_SEC,
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/resolver.c:9891:23: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 9890 |                                 "%" ISC_PLATFORM_QUADFORMAT "u]\n",
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                  %llu
+ 9891 |                                 namebuf, typebuf, t);
+      |                                                   ^
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kex.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexc25519.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexdh.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexecdh.c.o
+[ 34%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexgen.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexgex.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexgexc.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexgexs.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/kexsntrup4591761x25519.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/krl.c.o
+3 warnings generated.
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/result.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rootns.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/log.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rpz.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/mac.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/match.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/misc.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rriterator.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/rrl.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/moduli.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/monitor_fdpass.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/sdb.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/msg.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/nchan.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/packet.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/sdlz.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/poly1305.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/readpass.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssh/openssh/readpass.c:171:56: warning: comparison between pointer and integer ('int' and 'void *') [-Wpointer-integer-compare]
+  171 |         if (readpassphrase(prompt, buf, sizeof buf, rppflags) == NULL) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~
+1 warning generated.
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/rijndael.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sc25519.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/smult_curve25519_ref.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/soa.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/spnego.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sntrup4591761.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/ssu_external.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/ssu.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/stats.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssh_api.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/tcpmsg.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/time.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssh-dss.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/timer.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssh-ecdsa.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/tkey.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssh-ed25519.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssh-pkcs11.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/tsec.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/tsig.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssh-rsa.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssh-xmss.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/ttl.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sshbuf-getput-basic.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/update.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sshbuf-getput-crypto.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sshbuf-misc.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sshbuf.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/validator.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ssherr.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sshkey-xmss.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/sshkey.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/version.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/view.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/ttymodes.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/uidswap.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/xfrin.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/umac.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/xfrin.c:1501:28: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1499 |                   "%" ISC_PRINT_QUADFORMAT "u bytes, "
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                    %llu
+ 1500 |                   "%u.%03u secs (%u bytes/sec)",
+ 1501 |                   xfr->nmsg, xfr->nrecs, xfr->nbytes,
+      |                                          ^~~~~~~~~~~
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/umac128.c.o
+1 warning generated.
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/zone.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/verify.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/xmalloc.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/xmss_commons.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/xmss_fast.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/xmss_hash_address.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/xmss_hash.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/xmss_wots.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/libssh.dir/openssh/utf8.c.o
+[ 35%] Linking C static library libssh.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(ssh-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(sshkey-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_commons.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_fast.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash_address.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_wots.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(ssh-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(sshkey-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_commons.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_fast.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash_address.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_wots.c.o) has no symbols
+[ 35%] Built target libssh
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/authfd.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/authfile.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/canohost.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/channels.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/cipher-aes.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/cipher-ctr.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/cipher.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/compat.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/fatal.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/hostfile.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/match.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/moduli.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/sftp-realpath.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/arc4random.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/base64.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/basename.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bcrypt_pbkdf.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssh/openssh/openbsd-compat/bcrypt_pbkdf.c:94:40: warning: expression does not compute the number of elements in this array; element type is 'uint32_t' (aka 'unsigned int'), not 'uint64_t' (aka 'unsigned long long') [-Wsizeof-array-div]
+   94 |                 blf_enc(&state, cdata, sizeof(cdata) / sizeof(uint64_t));
+      |                                               ~~~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssh/openssh/openbsd-compat/bcrypt_pbkdf.c:75:11: note: array 'cdata' declared here
+   75 |         uint32_t cdata[BCRYPT_WORDS];
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssh/openssh/openbsd-compat/bcrypt_pbkdf.c:94:40: note: place parentheses around the 'sizeof(uint64_t)' expression to silence this warning
+   94 |                 blf_enc(&state, cdata, sizeof(cdata) / sizeof(uint64_t));
+      |                                                      ^
+1 warning generated.
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bindresvport.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/blowfish.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/zonekey.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-asprintf.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-closefrom.c.o
+[ 35%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/zt.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-cygwin_util.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-getpeereid.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-misc.c.o
+[ 35%] Linking C static library libbind9_dns.a
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-nextstep.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-openpty.c.o
+[ 35%] Built target bind9_dns
+[ 35%] Building C object src/external/top/CMakeFiles/top-static.dir/libtop.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-poll.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-setres_id.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-signal.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-snprintf.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-statvfs.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/bsd-waitpid.c.o
+[ 35%] Built target top-static
+[ 35%] Building C object src/external/libressl-2.2.9/CMakeFiles/libressl_2_2_9_libcompat.dir/crypto/compat/reallocarray.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/daemon.c.o
+[ 35%] Building C object src/external/libressl-2.2.9/CMakeFiles/libressl_2_2_9_libcompat.dir/crypto/compat/explicit_bzero.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/dirname.c.o
+[ 35%] Building C object src/external/libressl-2.2.9/CMakeFiles/libressl_2_2_9_libcompat.dir/crypto/compat/timingsafe_memcmp.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/explicit_bzero.c.o
+[ 35%] Linking C static library liblibressl_2_2_9_libcompat.a
+[ 35%] Built target libressl_2_2_9_libcompat
+[ 35%] Building C object src/external/libressl-2.5.5/CMakeFiles/libressl_2_5_5_libcompat.dir/crypto/compat/reallocarray.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/fake-rfc2553.c.o
+[ 35%] Building C object src/external/libressl-2.5.5/CMakeFiles/libressl_2_5_5_libcompat.dir/crypto/compat/recallocarray.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/fmt_scaled.c.o
+[ 35%] Building C object src/external/libressl-2.5.5/CMakeFiles/libressl_2_5_5_libcompat.dir/crypto/compat/explicit_bzero.c.o
+[ 35%] Building C object src/external/libressl-2.5.5/CMakeFiles/libressl_2_5_5_libcompat.dir/crypto/compat/timingsafe_memcmp.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/getcwd.c.o
+[ 35%] Linking C static library liblibressl_2_5_5_libcompat.a
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/getgrouplist.c.o
+[ 35%] Built target libressl_2_5_5_libcompat
+[ 35%] Building C object src/external/libressl-2.6.5/CMakeFiles/libressl_2_6_5_libcompat.dir/crypto/compat/freezero.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/getopt_long.c.o
+[ 35%] Building C object src/external/libressl-2.6.5/CMakeFiles/libressl_2_6_5_libcompat.dir/crypto/compat/reallocarray.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/getrrsetbyname-ldns.c.o
+[ 35%] Building C object src/external/libressl-2.6.5/CMakeFiles/libressl_2_6_5_libcompat.dir/crypto/compat/recallocarray.c.o
+[ 35%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/getrrsetbyname.c.o
+[ 35%] Building C object src/external/libressl-2.6.5/CMakeFiles/libressl_2_6_5_libcompat.dir/crypto/compat/explicit_bzero.c.o
+[ 35%] Building C object src/external/libressl-2.6.5/CMakeFiles/libressl_2_6_5_libcompat.dir/crypto/compat/timingsafe_memcmp.c.o
+[ 35%] Linking C static library liblibressl_2_6_5_libcompat.a
+[ 35%] Built target libressl_2_6_5_libcompat
+[ 36%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42_64.dir/crypto/asn1/a_time_tm.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/glob.c.o
+[ 36%] Built target crypto42_64
+[ 36%] Building C object src/external/IOKitUser/CMakeFiles/iokitmig_xtrace_mig.dir/iokitmigXtraceMig64.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/inet_aton.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/inet_ntoa.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/inet_ntop.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/kludge-fd_set.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/libressl-api-compat.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/memmem.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/md5.c.o
+[ 36%] Linking C shared library libiokitmig_xtrace_mig.dylib
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/mktemp.c.o
+[ 36%] Built target iokitmig_xtrace_mig
+[ 36%] Generating kext.subproj/kextmanager_migUser.c, kext.subproj/kextmanager_mig.h, kext.subproj/kextmanager_migServer.c, kext.subproj/kextmanager_migServer.h, kext.subproj/kextmanager_migXtraceMig.c
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/openssl-compat.c.o
+[ 36%] Building C object src/external/IOKitUser/CMakeFiles/kextmanager_mig_xtrace_mig.dir/kext.subproj/kextmanager_migXtraceMig.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/port-aix.c.o
+[ 36%] Linking C shared library libkextmanager_mig_xtrace_mig.dylib
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/port-irix.c.o
+[ 36%] Built target kextmanager_mig_xtrace_mig
+[ 36%] Generating pwr_mgt.subproj/powermanagementUser.c, pwr_mgt.subproj/powermanagement.h, pwr_mgt.subproj/powermanagementServer.c, pwr_mgt.subproj/powermanagementServer.h, pwr_mgt.subproj/powermanagementXtraceMig.c
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/port-linux.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/port-net.c.o
+[ 36%] Building C object src/external/IOKitUser/CMakeFiles/powermanagement_xtrace_mig.dir/pwr_mgt.subproj/powermanagementXtraceMig.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/port-solaris.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/port-uw.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/readpassphrase.c.o
+[ 36%] Linking C shared library libpowermanagement_xtrace_mig.dylib
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/reallocarray.c.o
+[ 36%] Built target powermanagement_xtrace_mig
+[ 36%] Building C object src/external/Heimdal/CMakeFiles/heim_ipc_xtrace_mig.dir/lib/ipc/heim_ipcXtraceMig.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/rmd160.c.o
+[ 36%] Linking C shared library libheim_ipc_xtrace_mig.dylib
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/rresvport.c.o
+[ 36%] Built target heim_ipc_xtrace_mig
+[ 36%] Building C object src/external/Heimdal/CMakeFiles/heim_ipc_async_xtrace_mig.dir/lib/ipc/heim_ipc_asyncXtraceMig.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/setenv.c.o
+[ 36%] Linking C shared library libheim_ipc_async_xtrace_mig.dylib
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/setproctitle.c.o
+[ 36%] Built target heim_ipc_async_xtrace_mig
+[ 36%] Building C object src/opendirectory_internal/CMakeFiles/opendirectory_internal.dir/src/odutils.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/sha1.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/opendirectory_internal/src/odutils.c:3:2: warning: "TODO: Figure out real values" [-W#warnings]
+    3 | #warning "TODO: Figure out real values"
+      |  ^
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/sha2.c.o
+1 warning generated.
+[ 36%] Building C object src/opendirectory_internal/CMakeFiles/opendirectory_internal.dir/src/odconstants.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/opendirectory_internal/src/odconstants.c:3:2: warning: "TODO: These are good guesses, but figure out the real values" [-W#warnings]
+    3 | #warning "TODO: These are good guesses, but figure out the real values"
+      |  ^
+1 warning generated.
+[ 36%] Linking C static library libopendirectory_internal.a
+[ 36%] Built target opendirectory_internal
+[ 36%] Building C object src/MobileKeyBag/CMakeFiles/MobileKeyBag.dir/src/MobileKeyBag.c.o
+[ 36%] Linking C static library libMobileKeyBag.a
+[ 36%] Built target MobileKeyBag
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/sigact.c.o
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_compact.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:75:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   75 | __bam_compact(dbp, ip, txn, start, stop, c_data, flags, end)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:299:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  299 | __bam_csearch(dbc, start, sflag, level)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:387:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  387 | __bam_compact_int(dbc, start, stop, factor, spanp, c_data, donep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:959:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  959 | __bam_merge(dbc, ndbc, factor, stop, c_data, donep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:1011:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1011 | __bam_merge_records(dbc, ndbc, factor, c_data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:1310:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1310 | __bam_merge_pages(dbc, ndbc, c_data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:1441:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1441 | __bam_merge_internal(dbc, ndbc, level, c_data, merged)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:1743:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1743 | __bam_compact_dups(dbc, ppg, factor, have_lock, c_data, donep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:1861:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1861 | __bam_truncate_page(dbc, pgp, update_parent)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2021:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2021 | __bam_truncate_overflow(dbc, pgno, pg_lock, c_data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2074:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2074 | __bam_truncate_root_page(dbc, pg, indx, c_data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2162:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2162 | __bam_truncate_internal_overflow(dbc, page, c_data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2196:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2196 | __bam_compact_isdone(dbc, stop, pg, isdone)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2235:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2235 | __bam_savekey(dbc, next, start)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2334:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2334 | __bam_truncate_internal(dbp, ip, txn, c_data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2450:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2450 | __bam_setup_freelist(dbp, list, nelems)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compact.c:2471:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2471 | __bam_free_freelist(dbp, ip, txn)
+      | ^
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strlcat.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strlcpy.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strmode.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strnlen.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strptime.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strsep.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strtoll.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strtonum.c.o
+17 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_compare.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strtoul.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compare.c:59:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   59 | __bam_cmp(dbp, ip, txn, dbt, h, indx, func, cmpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compare.c:154:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  154 | __bam_defcmp(dbp, a, b)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_compare.c:189:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  189 | __bam_defpfx(dbp, a, b)
+      | ^
+3 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_conv.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/strtoull.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/timingsafe_bcmp.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_conv.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | __bam_pgin(dbp, pg, pp, cookie)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_conv.c:50:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   50 | __bam_pgout(dbp, pg, pp, cookie)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_conv.c:75:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   75 | __bam_mswap(env, pg)
+      | ^
+3 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_curadj.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/vis.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:37:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   37 | __bam_ca_delete(dbp, pgno, indx, delete, countp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:108:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  108 | __ram_ca_delete(dbp, root_pgno, foundp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:150:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  150 | __bam_ca_di(my_dbc, pgno, indx, adjust)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:212:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  212 | __bam_opd_cursor(dbp, dbc, first, tpgno, ti)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:275:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  275 | __bam_ca_dup(my_dbc, first, fpgno, fi, tpgno, ti)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:353:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  353 | __bam_ca_undodup(dbp, first, fpgno, fi, ti)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:417:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  417 | __bam_ca_rsplit(my_dbc, fpgno, tpgno)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:475:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  475 | __bam_ca_split(my_dbc, ppgno, lpgno, rpgno, split_indx, cleft)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_curadj.c:555:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  555 | __bam_ca_undosplit(dbp, frompgno, topgno, lpgno, split_indx)
+      | ^
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/xcrypt.c.o
+9 warnings generated.
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/freezero.c.o
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_cursor.c.o
+[ 36%] Building C object src/external/openssh/CMakeFiles/openbsd_compat.dir/openssh/openbsd-compat/recallocarray.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:150:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  150 | __bamc_init(dbc, dbtype)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:200:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  200 | __bamc_refresh(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:266:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  266 | __bamc_close(dbc, root_pgno, rmroot)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:572:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  572 | __bamc_destroy(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:596:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  596 | __bamc_count(dbc, recnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:683:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  683 | __bamc_del(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:778:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  778 | __bamc_dup(orig_dbc, new_dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:798:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  798 | __bamc_get(dbc, key, data, flags, pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:1015:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1015 | __bam_get_prev(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:1042:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1042 | __bam_bulk(dbc, data, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:1394:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1394 | __bam_bulk_overflow(dbc, len, pgno, dp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:1420:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1420 | __bam_bulk_duplicates(dbc, pgno, dbuf, keyoff, offpp, dpp, spacep, no_dup)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:1604:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1604 | __bam_getbothc(dbc, data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:1678:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1678 | __bam_getboth_finddatum(dbc, data, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:1781:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1781 | __bamc_put(dbc, key, data, flags, pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2078:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2078 | __bamc_rget(dbc, data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2130:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2130 | __bamc_writelock(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2156:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2156 | __bamc_next(dbc, initial_move, deleted_okay)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2225:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2225 | __bamc_prev(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2288:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2288 | __bamc_search(dbc, root_pgno, key, flags, exactp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2533:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2533 | __bamc_physdel(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2653:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2653 | __bamc_getstack(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2701:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2701 | __bam_isopd(dbc, pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_cursor.c:2725:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2725 | __bam_opd_exists(dbc, pgno)
+      | ^
+[ 36%] Linking C static library libopenbsd_compat.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(arc4random.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(basename.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bindresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-asprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-cygwin_util.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-getpeereid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-nextstep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-openpty.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-poll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-snprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-statvfs.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-waitpid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(daemon.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(dirname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(fake-rfc2553.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getcwd.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getgrouplist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getopt_long.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getrrsetbyname-ldns.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_aton.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntoa.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntop.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(kludge-fd_set.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(memmem.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(md5.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(mktemp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-aix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-irix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-linux.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-solaris.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-uw.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(readpassphrase.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rmd160.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(setenv.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sha1.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sigact.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcat.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcpy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strmode.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strnlen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strptime.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strsep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoul.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoull.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(timingsafe_bcmp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(arc4random.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(basename.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bindresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-asprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-cygwin_util.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-getpeereid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-nextstep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-openpty.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-poll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-snprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-statvfs.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-waitpid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(daemon.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(dirname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(fake-rfc2553.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getcwd.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getgrouplist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getopt_long.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getrrsetbyname-ldns.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_aton.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntoa.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntop.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(kludge-fd_set.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(memmem.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(md5.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(mktemp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-aix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-irix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-linux.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-solaris.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-uw.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(readpassphrase.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rmd160.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(setenv.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sha1.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sigact.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcat.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcpy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strmode.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strnlen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strptime.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strsep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoul.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoull.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(timingsafe_bcmp.c.o) has no symbols
+[ 36%] Built target openbsd_compat
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db_util.dir/db/common/util_cache.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/util_cache.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __db_util_cache(dbp, cachep, resizep)
+      | ^
+1 warning generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db_util.dir/db/common/util_log.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/util_log.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __db_util_logset(progname, fname)
+      | ^
+1 warning generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db_util.dir/db/common/util_sig.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/util_sig.c:22:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   22 | signal_handler(signo)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/util_sig.c:38:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   38 | set_signal(s, is_dflt)
+      | ^
+2 warnings generated.
+[ 36%] Linking C static library libberkeley_db_util.a
+[ 36%] Built target berkeley_db_util
+[ 36%] Building C object src/external/libdispatch/CMakeFiles/protocol_xtrace_mig.dir/src/protocolXtraceMig.c.o
+24 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_delete.c.o
+[ 36%] Linking C shared library libprotocol_xtrace_mig.dylib
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_delete.c:59:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   59 | __bam_ditem(dbc, h, indx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_delete.c:167:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  167 | __bam_adjindx(dbc, h, indx, indx_copy, is_insert)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_delete.c:213:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  213 | __bam_dpages(dbc, use_top, update)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_delete.c:500:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  500 | __bam_relink(dbc, pagep, new_pgno)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_delete.c:605:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  605 | __bam_pupdate(dbc, lpg)
+      | ^
+[ 36%] Built target protocol_xtrace_mig
+[ 36%] Generating src/firehose/firehoseUser.c, src/firehose/firehose.h, src/firehose/firehoseServer.c, src/firehose/firehoseServer.h, src/firehose/firehoseXtraceMig.c
+5 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_method.c.o
+[ 36%] Building C object src/external/libdispatch/CMakeFiles/firehose_xtrace_mig.dir/src/firehose/firehoseXtraceMig.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:33:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   33 | __bam_db_create(dbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:76:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   76 | __bam_db_close(dbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:105:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  105 | __bam_map_flags(dbp, inflagsp, outflagsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:136:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  136 | __bam_set_flags(dbp, flagsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:182:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  182 | __bam_set_bt_compare(dbp, func)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:211:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  211 | __bam_get_bt_minkey(dbp, bt_minkeyp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:229:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  229 | __bam_set_bt_minkey(dbp, bt_minkey)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:254:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  254 | __bam_set_bt_prefix(dbp, func)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:276:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  276 | __ram_map_flags(dbp, inflagsp, outflagsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:299:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  299 | __ram_set_flags(dbp, flagsp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:320:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  320 | __ram_get_re_delim(dbp, re_delimp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:337:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  337 | __ram_set_re_delim(dbp, re_delim)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:361:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  361 | __ram_get_re_len(dbp, re_lenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:393:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  393 | __ram_set_re_len(dbp, re_len)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:421:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  421 | __ram_get_re_pad(dbp, re_padp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:453:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  453 | __ram_set_re_pad(dbp, re_pad)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:479:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  479 | __ram_get_re_source(dbp, re_sourcep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_method.c:497:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  497 | __ram_set_re_source(dbp, re_source)
+      | ^
+18 warnings generated.
+[ 36%] Linking C shared library libfirehose_xtrace_mig.dylib
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_open.c.o
+[ 36%] Built target firehose_xtrace_mig
+[ 36%] Generating src/firehose/firehose_replyUser.c, src/firehose/firehose_reply.h, src/firehose/firehose_replyServer.c, src/firehose/firehose_replyServer.h, src/firehose/firehose_replyXtraceMig.c
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_open.c:66:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   66 | __bam_open(dbp, ip, txn, name, base_pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_open.c:112:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  112 | __bam_metachk(dbp, name, btm)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_open.c:269:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  269 | __bam_read_root(dbp, ip, txn, base_pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_open.c:354:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  354 | __bam_init_meta(dbp, meta, pgno, lsnp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_open.c:417:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  417 | __bam_new_file(dbp, ip, txn, fhp, name)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_open.c:540:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  540 | __bam_new_subdb(mdbp, dbp, ip, txn)
+      | ^
+6 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_put.c.o
+[ 36%] Building C object src/external/libdispatch/CMakeFiles/firehose_reply_xtrace_mig.dir/src/firehose/firehose_replyXtraceMig.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_put.c:68:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   68 | __bam_iitem(dbc, key, data, op, flags)
+      | ^
+[ 36%] Linking C shared library libfirehose_reply_xtrace_mig.dylib
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_put.c:430:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  430 | __bam_partsize(dbp, op, data, h, indx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_put.c:462:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  462 | __bam_build(dbc, op, dbt, h, indx, nbytes)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_put.c:596:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  596 | __bam_ritem(dbc, h, indx, data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_put.c:701:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  701 | __bam_dup_check(dbc, op, h, indx, sz, cntp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_put.c:774:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  774 | __bam_dup_convert(dbc, h, indx, cnt)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_put.c:882:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  882 | __bam_ovput(dbc, type, pgno, h, indx, item)
+      | ^
+[ 36%] Built target firehose_reply_xtrace_mig
+[ 36%] Linking CXX static library liblibdispatch_static.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(resolver.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_epoll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_windows.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(workqueue.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(introspection.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(shims.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(resolver.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_epoll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(event_windows.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(workqueue.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(introspection.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibdispatch_static.a(shims.c.o) has no symbols
+[ 36%] Built target libdispatch_static
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/allocate.c.o
+7 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_rec.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:30:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   30 | __bam_split_recover(env, dbtp, lsnp, op, info)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/apple_version.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:331:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  331 | __bam_rsplit_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:442:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  442 | __bam_adj_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:512:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  512 | __bam_cadjust_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:596:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  596 | __bam_cdel_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:668:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  668 | __bam_repl_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:777:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  777 | __bam_root_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:841:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  841 | __bam_curadj_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:903:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  903 | __bam_rcuradj_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:988:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  988 | __bam_relink_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:1093:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1093 | __bam_merge_44_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:1271:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1271 | __bam_merge_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:1447:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1447 | __bam_pgno_recover(env, dbtp, lsnp, op, info)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rec.c:1538:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1538 | __bam_relink_43_recover(env, dbtp, lsnp, op, info)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/arch.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/arch_usage.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/args.c.o
+14 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_reclaim.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_reclaim.c:23:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   23 | __bam_reclaim(dbp, ip, txn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_reclaim.c:65:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   65 | __bam_truncate(dbc, countp)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/best_arch.c.o
+2 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_recno.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:102:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  102 | __ram_open(dbp, ip, txn, name, base_pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:158:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  158 | __ram_append(dbc, key, data)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:191:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  191 | __ramc_del(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:324:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  324 | __ramc_get(dbc, key, data, flags, pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:570:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  570 | __ramc_put(dbc, key, data, flags, pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:739:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  739 | __ram_ca(dbc_arg, op, foundp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:883:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  883 | __ram_getno(dbc, key, rep, can_create)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:921:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  921 | __ram_update(dbc, recno, can_create)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:978:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  978 | __ram_source(dbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:1019:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1019 | __ram_writeback(dbp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:1175:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1175 | __ram_sread(dbc, top)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_recno.c:1276:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1276 | __ram_add(dbc, recnop, data, flags, bi_flags)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/breakout.c.o
+12 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_rsearch.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/bytesex.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rsearch.c:56:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   56 | __bam_rsearch(dbc, recnop, flags, stop, exactp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rsearch.c:302:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  302 | __bam_adjust(dbc, adjust)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rsearch.c:358:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  358 | __bam_nrecs(dbc, rep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_rsearch.c:395:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  395 | __bam_total(dbp, h)
+      | ^
+4 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_search.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_search.c:60:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 | __bam_get_root(dbc, pg, slevel, flags, stack)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_search.c:159:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  159 | __bam_search(dbc, root_pgno, key, flags, slevel, recnop, exactp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_search.c:629:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  629 | __bam_stkrel(dbc, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_search.c:696:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  696 | __bam_stkgrow(env, cp)
+      | ^
+4 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_split.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/checkout.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:62:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   62 | __bam_split(dbc, arg, root_pgnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:167:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  167 | __bam_root(dbc, cp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:259:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  259 | __bam_page(dbc, pp, cp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:516:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  516 | __bam_broot(dbc, rootp, split, lp, rp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:656:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  656 | __ram_root(dbc, rootp, lp, rp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:698:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  698 | __bam_pinsert(dbc, parent, split, lchild, rchild, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:962:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  962 | __bam_psplit(dbc, cp, lp, rp, splitret)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_split.c:1164:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1164 | __bam_copy(dbp, pp, cp, nxt, stop)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/coff_bytesex.c.o
+8 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_stat.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_stat.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | __bam_stat(dbc, spp, flags)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/crc32.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_stat.c:208:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  208 | __bam_stat_print(dbc, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_stat.c:317:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  317 | __bam_stat_callback(dbc, h, cookie, putp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_stat.c:427:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  427 | __bam_print_cursor(dbc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_stat.c:483:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  483 | __bam_key_range(dbc, dbt, kp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_stat.c:556:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  556 | __bam_traverse(dbc, mode, root_pgno, callback, cookie)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/dylib_roots.c.o
+6 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_upgrade.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/dylib_table.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_upgrade.c:23:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   23 | __bam_30_btreemeta(dbp, real_name, buf)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_upgrade.c:70:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   70 | __bam_31_btreemeta(dbp, real_name, flags, fhp, h, dirtyp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_upgrade.c:124:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  124 | __bam_31_lbtree(dbp, real_name, flags, fhp, h, dirtyp)
+      | ^
+3 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/bt_verify.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:35:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   35 | __bam_vrfy_meta(dbp, vdp, meta, pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:188:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  188 | __ram_vrfy_leaf(dbp, vdp, h, pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:293:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  293 | __bam_vrfy(dbp, vdp, h, pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:384:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  384 | __ram_vrfy_inp(dbp, vdp, h, pgno, nentriesp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:501:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  501 | __bam_vrfy_inp(dbp, vdp, h, pgno, nentriesp, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:848:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  848 | __bam_vrfy_itemorder(dbp, vdp, ip, h, pgno, nentries, ovflok, hasdups, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:1150:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1150 | __bam_vrfy_structure(dbp, vdp, meta_pgno, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:1268:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1268 | __bam_vrfy_subtree(dbp, vdp, pgno, l, r, flags, levelp, nrecsp, relenp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:1905:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1905 | __bam_vrfy_treeorder(dbp, ip, h, lp, rp, func, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:2035:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2035 | __bam_salvage(dbp, vdp, pgno, pgtype, h, handle, callback, key, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:2341:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2341 | __bam_salvage_walkdupint(dbp, vdp, h, key, handle, callback, flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:2402:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2402 | __bam_meta2pgset(dbp, vdp, btmeta, flags, pgset)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/bt_verify.c:2514:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2514 | __bam_safe_getdata(dbp, ip, h, i, ovflok, dbt, freedbtp)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/errors.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/execute.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/fatal_arch.c.o
+13 warnings generated.
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/fatals.c.o
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/btree/btree_auto.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/get_arch_from_host.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:17:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   17 | __bam_split_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:108:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  108 | __bam_split_log(dbp, txnp, ret_lsnp, flags, left, llsn, right, rlsn, indx,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:349:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  349 | __bam_rsplit_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:430:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  430 | __bam_rsplit_log(dbp, txnp, ret_lsnp, flags, pgno, pgdbt, root_pgno, nrec, rootent,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:640:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  640 | __bam_adj_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:704:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  704 | __bam_adj_log(dbp, txnp, ret_lsnp, flags, pgno, lsn, indx, indx_copy, is_insert)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:886:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  886 | __bam_cadjust_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:950:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  950 | __bam_cadjust_log(dbp, txnp, ret_lsnp, flags, pgno, lsn, indx, adjust, opflags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1133:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1133 | __bam_cdel_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1190:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1190 | __bam_cdel_log(dbp, txnp, ret_lsnp, flags, pgno, lsn, indx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1362:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1362 | __bam_repl_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1441:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1441 | __bam_repl_log(dbp, txnp, ret_lsnp, flags, pgno, lsn, indx, isdeleted, orig,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1655:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1655 | __bam_root_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1713:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1713 | __bam_root_log(dbp, txnp, ret_lsnp, flags, meta_pgno, root_pgno, meta_lsn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1886:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1886 | __bam_curadj_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:1959:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1959 | __bam_curadj_log(dbp, txnp, ret_lsnp, flags, mode, from_pgno, to_pgno, left_pgno, first_indx,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2146:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2146 | __bam_rcuradj_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2208:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2208 | __bam_rcuradj_log(dbp, txnp, ret_lsnp, flags, mode, root, recno, order)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2378:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2378 | __bam_relink_43_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2446:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2446 | __bam_relink_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2516:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2516 | __bam_relink_log(dbp, txnp, ret_lsnp, flags, pgno, new_pgno, prev, lsn_prev, next,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2716:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2716 | __bam_merge_44_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2795:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2795 | __bam_merge_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:2880:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2880 | __bam_merge_log(dbp, txnp, ret_lsnp, flags, pgno, lsn, npgno, nlsn, hdr,
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:3106:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3106 | __bam_pgno_read(env, dbpp, td, recbuf, argpp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:3172:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3172 | __bam_pgno_log(dbp, txnp, ret_lsnp, flags, pgno, lsn, indx, opgno, npgno)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_auto.c:3355:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3355 | __bam_init_recover(env, dtabp)
+      | ^
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/get_toc_byte_sex.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/guess_short_name.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/hash_string.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/hppa.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/llvm.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/lto.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/macosx_deployment_target.c.o
+[ 36%] Building C object src/external/cctools/libstuff/CMakeFiles/libstuff.dir/ofile.c.o
+27 warnings generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/clib/snprintf.c.o
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/common/db_byteorder.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools/libstuff/ofile.c:1968:41: warning: comparison of different enumeration types ('enum check_type' and 'enum bool') [-Wenum-compare]
+ 1968 |                 if(check_fat_object_in_archive(ofile) == FALSE)
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools/libstuff/ofile.c:2286:41: warning: comparison of different enumeration types ('enum check_type' and 'enum bool') [-Wenum-compare]
+ 2286 |                 if(check_fat_object_in_archive(ofile) == FALSE)
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools/libstuff/ofile.c:2595:42: warning: comparison of different enumeration types ('enum check_type' and 'enum bool') [-Wenum-compare]
+ 2595 |                         if(check_fat_object_in_archive(ofile) == FALSE)
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_byteorder.c:42:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   42 | __db_byteorder(env, lorder)
+      | ^
+1 warning generated.
+[ 36%] Building C object src/external/BerkeleyDB/CMakeFiles/berkeley_db.dir/db/common/db_err.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:29:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   29 | __db_fchk(env, name, flags, ok_flags)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:45:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   45 | __db_fcchk(env, name, flags, flag1, flag2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:61:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   61 | __db_ferr(env, name, iscombo)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:78:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   78 | __db_fnl(env, name)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:95:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   95 | __db_pgerr(dbp, pgno, errval)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:117:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  117 | __db_pgfmt(env, pgno)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:154:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  154 | __env_panic_msg(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:180:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  180 | __env_panic(env, errval)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:225:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  225 | db_strerror(error)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:326:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  326 | __db_unknown_error(error)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:440:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  440 | __db_errcall(dbenv, error, error_set, fmt, ap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:471:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  471 | __db_errfile(dbenv, error, error_set, fmt, ap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:542:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  542 | __db_msgadd_ap(env, mbp, fmt, ap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:599:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  599 | __db_msgcall(dbenv, fmt, ap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:616:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  616 | __db_msgfile(dbenv, fmt, ap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:637:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  637 | __db_unknown_flag(env, routine, flag)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:657:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  657 | __db_unknown_type(env, routine, type)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:679:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  679 | __db_unknown_path(env, routine)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:699:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  699 | __db_check_txn(dbp, txn, assoc_locker, read_op)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:816:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  816 | __db_txn_deadlock_err(env, txn)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:839:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  839 | __db_not_txn_env(env)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:853:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  853 | __db_rec_toobig(env, data_len, fixed_rec_len)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:870:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  870 | __db_rec_repl(env, data_size, data_dlen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/common/db_err.c:959:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  959 | __db_check_lsn(env, lsn, prev)
+      | ^

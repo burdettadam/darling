@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py",
+    "-v",
+    "RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "environment": {
+    "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "HOME": "/home/agent",
+    "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "CLANG": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "DARLING_RUNTIME_METADATA_EVIDENCE": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102-discrimination/fixtures",
+    "DARLING_RUNTIME_SUPPORT_POLICY_SOURCE_ROOT": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-source-520b102"
+  },
+  "tools": {
+    "python": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "Python 3.12.16"
+    },
+    "cmake": {
+      "path": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "sha256": "57452fa01ed0f69552c06d3e25edd0d9375347b982dfb709393526cb45396d6b",
+      "version": "cmake version 3.31.6"
+    },
+    "clang": {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "version": "Debian clang version 19.1.7 (3+b1)"
+    }
+  },
+  "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "ncurses_head": "8aab5f656c0f7a655180a4a4090d560d4e4f1b5d",
+  "ncurses_status": "",
+  "source_before": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102-discrimination/before.json",
+  "source_snapshot": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102-discrimination/source",
+  "capacity_dependency": "Root-owned parallel capacity candidate is frozen at16384entries in CMake/payload/publisher; metadata unit changes none of those bounds.",
+  "started_utc": "2026-12-03T19:20:23.040217+00:00"
+}

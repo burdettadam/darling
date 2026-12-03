@@ -1,0 +1,36 @@
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4/runtime/objc-runtime-new.mm:6177:2: warning: fixme build and search caches [-W#warnings]
+ 6177 | #warning fixme build and search caches
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4/runtime/objc-runtime-new.mm:8076:2: warning: fixme optimize class_createInstances [-W#warnings]
+ 8076 | #warning fixme optimize class_createInstances
+      |  ^
+[ 13%] Building C object src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/res_query.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Libinfo/dns.subproj/res_query.c:27:10: fatal error: 'dns_sd.h' file not found
+   27 | #include <dns_sd.h>
+      |          ^~~~~~~~~~
+1 error generated.
+gmake[2]: *** [src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/build.make:107: src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/res_query.c.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:22695: src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-runtime-old.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel-old.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel-set.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sync.mm.o
+4 warnings generated.
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-typeencoding.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-weak.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-zalloc.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Object.mm.o
+[ 13%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Protocol.mm.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-arm.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-arm64.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-i386.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-blocktramps-x86_64.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-sel-table.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-arm.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-arm64.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-retain-release-helpers-arm64.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-i386.S.o
+[ 13%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/Messengers.subproj/objc-msg-x86_64.S.o

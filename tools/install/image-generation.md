@@ -239,7 +239,7 @@ durability are not qualified by the ordinary tests.
 
 ## Bounds and focused controls
 
-The initial scope permits 1–4,096 image entries, 128 catalogs, 64 image path
+The bounded scope permits 1–16,384 image entries, 128 catalogs, 64 image path
 components, and 4,095-byte printable ASCII physical paths. Metadata bytes are
 bounded to 64 MiB for the catalog set, envelope and generated manifest
 individually; the existing declaration manifest remains bounded to 32 KiB.

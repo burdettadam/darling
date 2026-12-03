@@ -1,0 +1,78 @@
+{
+  "source_sha256": "5ab74bd95af85044a46b21f4d82f8b16b185d7a5bd38197ed4a9bf8019648566",
+  "root_head": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "profile": {
+    "COMPONENTS": "cli",
+    "selected_families": [
+      "cli",
+      "system",
+      "core"
+    ],
+    "architecture": "x86_64",
+    "build_type": "Release",
+    "install_prefix": "/usr",
+    "SWIFT_TOOLCHAIN": false,
+    "ENABLE_METAL": false
+  },
+  "summary": {
+    "configured_targets": 1212,
+    "default_all_targets": 1210,
+    "target_types": {
+      "SHARED_LIBRARY": 317,
+      "EXECUTABLE": 612,
+      "OBJECT_LIBRARY": 127,
+      "UTILITY": 23,
+      "STATIC_LIBRARY": 133
+    },
+    "nondefault_targets": [
+      "uninstall",
+      "xcproj_symlinks"
+    ],
+    "artifact_entries": 4675,
+    "unique_artifact_paths": 4675,
+    "present_artifact_paths": 4674,
+    "compile_entries": 15145,
+    "generated_compile_entries": 143,
+    "unique_nongenerated_compile_paths": 13987,
+    "missing_nongenerated_compile_paths": 0,
+    "install_rules": 2297,
+    "installer_types": {
+      "code": 324,
+      "script": 7,
+      "file": 446,
+      "target": 765,
+      "cxxModuleBmi": 736,
+      "directory": 19
+    },
+    "installer_components": {
+      "core": 346,
+      "cli": 1110,
+      "cli_gui_common": 428,
+      "core_native": 21,
+      "system": 360,
+      "cli_python_common": 32
+    },
+    "explicit_file_target_install_entries": 2321,
+    "unique_explicit_file_target_destinations": 2319,
+    "present_explicit_install_sources": 2174,
+    "install_directory_rules": 19,
+    "opaque_install_code_rules": 324,
+    "opaque_install_script_rules": 7,
+    "complete_installed_tree_inventory": false,
+    "actual_installed_files": 0
+  },
+  "provenance": {
+    "file_api_index": "/workspace/scratch/77906fa79d60/normal-cli-build/.cmake/api/v1/reply/index-2026-12-03T19-01-54-0489.json",
+    "file_api_index_sha256": "7f2a8059380fd05bdd1ab0cce26ccd237d9e8db45660808902bed159559a242f",
+    "codemodel_sha256": "9754195a94bb11d3407e010b75003ae51790961f9b5642940aaa57c9fbd5da99",
+    "makefile2_sha256": "a940ba589a96b1be0a20dc865eccff4f8a19d073bbb3154c6c73282ab95c5fd7",
+    "default_all_method": "Static traversal of the generated Makefile2 dependency rules beginning at all; no make recipe execution.",
+    "prior_receipt_sha256": {
+      "/workspace/scratch/b727ada4b839/normal-cli-build-520b102/configure-1.json": "6d3997852171c6acc962cdce2c564c3451b7d1df68595ad12b24b7723daa05c4",
+      "normal-cli-hydration/summary.json": "a457dcf51e387eb4179cc34b549d6abe19df0941d9f9d5eab25ff0a5116dc098",
+      "normal-cli-hydration-nested/summary.json": "7ae92fc8b0608085211cc61e007021341d47a1dc8f4ea5ccc42f9f35ef57a1d5",
+      "normal-cli-hydration-headers/summary.json": "3d5bb96524eab27790b9e4e60ca73f24b224e82d496faacfbc23212e109fbd0f",
+      "normal-cli-hydration-headers/header-closure-final.json": "0890517443b73f1f308c1877c8f0038af48e151bd775e2f1b84e162ff95a17dd"
+    }
+  }
+}

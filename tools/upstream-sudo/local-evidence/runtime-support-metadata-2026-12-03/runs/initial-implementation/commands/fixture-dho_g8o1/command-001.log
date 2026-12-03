@@ -1,0 +1,12 @@
+[ 12%] Building C object CMakeFiles/darling-prefsd.dir/program.c.o
+[ 25%] Building C object CMakeFiles/runningboardd.dir/program.c.o
+[ 37%] Linking C executable darling-prefsd
+[ 50%] Linking C executable runningboardd
+[ 50%] Built target darling-prefsd
+[ 50%] Built target runningboardd
+[ 62%] Building C object CMakeFiles/usernoted.dir/program.c.o
+[ 75%] Building C object CMakeFiles/mediaremoted.dir/program.c.o
+[ 87%] Linking C executable usernoted
+[100%] Linking C executable mediaremoted
+[100%] Built target mediaremoted
+[100%] Built target usernoted

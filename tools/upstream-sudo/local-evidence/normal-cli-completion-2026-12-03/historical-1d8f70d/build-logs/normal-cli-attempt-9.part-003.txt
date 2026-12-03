@@ -1,0 +1,1251 @@
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/authtoken.c.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/authutilities.c.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/ccaudit.c.o
+[ 91%] Building CXX object src/external/SecurityTokend/CMakeFiles/SecurityTokend.dir/lib/server.cpp.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/connection.c.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/crc.c.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/credential.c.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/darling_prelogin.c.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/engine.c.o
+[ 91%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/main.c.o
+[ 92%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/mechanism.c.o
+[ 92%] Building CXX object src/external/SecurityTokend/CMakeFiles/SecurityTokend.dir/mig/tokendServer.cpp.o
+[ 92%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/object.c.o
+[ 92%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/process.c.o
+[ 92%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/rule.c.o
+[ 92%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/server.c.o
+[ 92%] Building C object src/external/security/OSX/authd/CMakeFiles/authd.dir/session.c.o
+[ 92%] Linking C executable authd
+[ 92%] Building CXX object src/external/SecurityTokend/CMakeFiles/SecurityTokend.dir/lib/transition.cpp.o
+[ 92%] Built target authd
+[ 92%] Building C object src/hostcerts/CMakeFiles/darling-hostcerts-import.dir/darling-hostcerts-import.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/hostcerts/darling-hostcerts-import.c:77:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 92%] Linking C executable darling-hostcerts-import
+[ 92%] Built target darling-hostcerts-import
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/nw.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/activity.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/address_endpoint.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/advertise_descriptor.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/array.m.o
+[ 92%] Building CXX object src/external/SecurityTokend/CMakeFiles/SecurityTokend.dir/lib/transit.cpp.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/association.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/authentication_challenge.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/authentication_credential.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/authentication_protection_space.m.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/bonjour_service_endpoint.m.o
+[ 92%] Linking CXX shared library SecurityTokend
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/browse_descriptor.m.o
+[ 92%] Built target SecurityTokend
+[ 92%] Linking C shared library LDAP
+ld: warning: static initializer found in 'CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/init.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 92%] Built target LDAP
+[ 92%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_launchd.dir/modules/pam_launchd/pam_launchd.c.o
+[ 92%] Linking C shared library pam_launchd.so.2
+[ 92%] Built target pam_launchd
+[ 92%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_localauthentication.dir/modules/pam_localauthentication/pam_localauthentication.c.o
+[ 92%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/browse_result.m.o
+[ 93%] Linking C shared library pam_localauthentication.so.2
+[ 93%] Built target pam_localauthentication
+[ 93%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_smartcard.dir/modules/pam_smartcard/pam_smartcard.c.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/browser.m.o
+[ 93%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_smartcard.dir/modules/pam_smartcard/attribute_matching.c.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/channel.m.o
+[ 93%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_smartcard.dir/modules/pam_smartcard/hash_matching.c.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/config.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/connection.m.o
+[ 93%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_smartcard.dir/modules/pam_smartcard/scmatch_evaluation.c.o
+[ 93%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_smartcard.dir/common/Common.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/common/Common.c:654:83: warning: implicit conversion from enumeration type 'enum CFComparisonResult' to different enumeration type 'CFStringCompareFlags' (aka 'enum CFStringCompareFlags') [-Wenum-conversion]
+  654 |                     (CFStringCompare(CFArrayGetValueAtIndex(authparts, 1), CFSTR("Kerberosv5"), kCFCompareEqualTo)) ||
+      |                      ~~~~~~~~~~~~~~~                                                            ^~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 93%] Linking C shared library pam_smartcard.so.2
+[ 93%] Built target pam_smartcard
+[ 93%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_tid.dir/modules/pam_tid/pam_tid.c.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/content_context.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/modules/pam_tid/pam_tid.c:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/common/Logging.h:9:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 93%] Linking C shared library pam_tid.so.2
+[ 93%] Built target pam_tid
+[ 93%] Building C object src/eventmonitor/CMakeFiles/eventmonitor.dir/eventmonitor.c.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/context.m.o
+[ 93%] Linking C executable eventmonitor
+[ 93%] Built target eventmonitor
+[ 93%] Building C object src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeFiles/launchservicesd.dir/launchservicesd.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/custom_endpoint.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/data_transfer_report.m.o
+[ 93%] Building C object src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeFiles/launchservicesd.dir/LSBundle.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/dictionary.m.o
+[ 93%] Linking C executable launchservicesd
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/endpoint_fallback.m.o
+[ 93%] Built target launchservicesd
+[ 93%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/acl_keychain.cpp.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/endpoint_flow.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/endpoint_handler.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/endpoint_proxy.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/endpoint_resolver.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/endpoint_transform.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/endpoint.m.o
+[ 93%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/acl_partition.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libnetwork/src/nw/endpoint.m:150:3: warning: null returned from function that requires a non-null return value [-Wnonnull]
+  150 |                 return NULL;
+      |                 ^      ~~~~
+1 warning generated.
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/error.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/establishment_report.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/ethernet_channel.m.o
+[ 93%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/acls.cpp.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/fd_wrapper.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/frame.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/framer.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/hash.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/hostname_endpoint.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/interface_status_monitor.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/interface.m.o
+[ 93%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/agentquery.cpp.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/interpose_flow.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/interpose.m.o
+[ 93%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/ip_channel_inbox.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/ip.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/link_info.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/listener_inbox_protocol.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/listener_inbox_socket.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/listener_inbox.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/auditevents.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/listener.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/log.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/nat64_prefixes_resolver.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/authhost.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/nat64.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/netcore.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/network_agent.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/network_proxy.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/networkd.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/nexus.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/NW_URL_ENDPOINT_CLS.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/pac_resolver.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/parallel_array.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/ccaudit_extensions.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/parameters.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/path_evaluator.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/child.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/path_flow_registration.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/path_flow.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/path_observer.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/clientid.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/path_parameters.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/path.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_data_array.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_definition.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_establishment_report.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_instance_stub.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/codesigdb.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_instance.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_metadata.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_options.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_socket.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_stack.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol_transform.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/connection.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/protocol.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/proxy.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/queue.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/quic.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/read_request.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/resolver.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/service_connector.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/shoes_server.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/socks5_connection.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/credential.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/socks5_server.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/srv_endpoint.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/stubs.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/tcp_connection.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/tcp_listener.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/tcp.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/database.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/tls.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/darling_tls.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/txt_record.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/udp.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/unique_connection_request.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/unique_connection.m.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/dbcrypto.cpp.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/utilities.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/write_request.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/ws_ping_request.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/ws_request.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/ws_response.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/src/nw/ws.m.o
+[ 94%] Building C object src/external/libnetwork/CMakeFiles/libnetwork.dir/submodules/network_cmds/mptcp_client/conn_lib.c.o
+[ 94%] Linking C shared library libnetwork.dylib
+ld: warning: static initializer found in 'CMakeFiles/libnetwork.dir/src/nw/connection.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/libnetwork.dir/src/nw/stubs.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 94%] Built target libnetwork
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_brigade.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_alloc.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_eos.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_file.c.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/kcdatabase.cpp.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_flush.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_heap.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_mmap.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_pipe.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_pool.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_refcount.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_simple.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets_socket.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/buckets/apr_buckets.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/apr_crypto.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/apr_md4.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/apr_md5.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/apr_passwd.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/apr_sha1.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/crypt_blowfish.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/getuuid.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/crypto/uuid.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbd/apr_dbd_sqlite3.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbd/apr_dbd.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbm/apr_dbm_sdbm.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbm/apr_dbm.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbm/sdbm/sdbm_hash.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbm/sdbm/sdbm_lock.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbm/sdbm/sdbm_pair.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/dbm/sdbm/sdbm.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/encoding/apr_base64.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/hooks/apr_hooks.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/ldap/apr_ldap_init.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/ldap/apr_ldap_option.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/ldap/apr_ldap_rebind.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/ldap/apr_ldap_stub.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/ldap/apr_ldap_url.c.o
+[ 94%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/kckey.cpp.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/memcache/apr_memcache.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/misc/apr_date.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/misc/apr_queue.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/misc/apr_reslist.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/misc/apr_rmm.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/misc/apr_thread_pool.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/misc/apu_dso.c.o
+[ 94%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/misc/apu_version.c.o
+[ 95%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/strmatch/apr_strmatch.c.o
+[ 95%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/uri/apr_uri.c.o
+[ 95%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/xlate/xlate.c.o
+[ 95%] Building C object src/external/apr/apr-util/apr-util/CMakeFiles/aprutil.dir/xml/apr_xml.c.o
+[ 95%] Linking C shared library libaprutil-1.0.dylib
+[ 95%] Built target aprutil
+[ 95%] Building C object src/external/netcat/CMakeFiles/nc.dir/atomicio.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/netcat/atomicio.c:44:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   44 | atomicio(f, fd, _s, n)
+      | ^
+1 warning generated.
+[ 95%] Building C object src/external/netcat/CMakeFiles/nc.dir/netcat.c.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/key.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/netcat/netcat.c:1844:2: warning: incompatible pointer to integer conversion assigning to 'intptr_t' (aka 'long') from 'void *' [-Wint-conversion]
+ 1844 |         EV_SET(&kev[0], sock, EVFILT_SOCK, (EV_ADD | EV_ENABLE | EV_CLEAR),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1845 |             EVFILT_SOCK_ALL_MASK, NULL, NULL);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/event.h:162:17: note: expanded from macro 'EV_SET'
+  162 |         __kevp__->data = (e);                   \
+      |                        ^ ~~~
+1 warning generated.
+[ 95%] Building C object src/external/netcat/CMakeFiles/nc.dir/sourceroute.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/netcat/sourceroute.c:171:14: warning: implicit conversion from 'int' to 'char' changes value from 137 to -119 [-Wconstant-conversion]
+  171 |                         *lsrp++ = IPOPT_SSRR;
+      |                                 ~ ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/netinet/ip.h:194:33: note: expanded from macro 'IPOPT_SSRR'
+  194 | #define IPOPT_SSRR              137             /* strict source route */
+      |                                 ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/netcat/sourceroute.c:173:14: warning: implicit conversion from 'int' to 'char' changes value from 131 to -125 [-Wconstant-conversion]
+  173 |                         *lsrp++ = IPOPT_LSRR;
+      |                                 ~ ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/netinet/ip.h:192:33: note: expanded from macro 'IPOPT_LSRR'
+  192 | #define IPOPT_LSRR              131             /* loose source route */
+      |                                 ^~~
+2 warnings generated.
+[ 95%] Building C object src/external/netcat/CMakeFiles/nc.dir/socks.c.o
+[ 95%] Linking C executable nc
+[ 95%] Built target nc
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/Network.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreMPTCPStatsReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWSystemPathMonitor.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBCloseConnection.m.o
+[ 95%] Building C object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/keychainstasherinterface.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLBEndpointsFetchReport.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/localdatabase.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWTCPConnection.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreTCPECNInterfaceStatsReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDNWAPIUsage.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAddressEndpoint.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBEndpoint.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreTCPKernelStats.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/localkey.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDNWConnectionReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWHostEndpoint.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWMonitor.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDMPTCPConnectionReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreConnectionStatisticsReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreStatsReport.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/main.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWConnection.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDNWActivity.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreNetworkdStatsReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBBrowseDescriptor.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWRemotePacketProxy.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBServiceBrowse.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/notifications.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBAgent.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBAgentClass.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/ManagedNetworkSettings.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreTCPStatsReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreCellularFallbackReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDNWDeviceReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLBConnectionReport.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/process.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAdvertiseDescriptor.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWEndpoint.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreTCPTFOStatsReport.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBParameters.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDNWActivityEpilogue.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBUpdateBrowse.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/reader.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWNetworkAgentRegistration.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPHContext.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPHHandler.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPrivilegedHelper.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWUDPSession.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/server.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWRemoteConnectionWriteRequest.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWRemoteConnectionDirector.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWNetworkDescription.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWUDPListener.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWParameters.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWGenericNetworkAgent.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBAddressEndpoint.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWBonjourServiceEndpoint.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/session.cpp.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPath.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPathFlow.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWRemoteConnectionWrapper.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWRemoteBrowserWrapper.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWRemoteConnectionActor.m.o
+[ 95%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreMbufStatsReport.m.o
+[ 95%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/SharedMemoryServer.cpp.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBHostEndpoint.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDMPTCPSubflowSwitchingReport.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDNWL2Report.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBCommandMessage.m.o
+[ 96%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/structure.cpp.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWStreamConnection.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBOpenConnection.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWProtocolTransform.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWInterface.m.o
+[ 96%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/tempdatabase.cpp.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBStartBrowse.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreConnectionDataUsageSnapshot.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWBrowser.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDMPTCPConnectionInterfaceReport.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWBonjourBrowseDescriptor.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBPath.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreRNFActivityNotification.m.o
+[ 96%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/token.cpp.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWMessage.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWOutboundMessage.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWInboundMessage.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWMessageConnection.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWL2Report.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWDeviceReport.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWActivityStatistics.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWActivityEpilogueStatistics.m.o
+[ 96%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/tokenaccess.cpp.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWActivityEmptyTrigger.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBStopBrowse.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWConnectionStatistics.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBInterface.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBSendData.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreTCPConnectionReport.m.o
+[ 96%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/tokenacl.cpp.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDNWActivityEmptyTrigger.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBServiceEndpoint.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWDatagramConnection.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWBrowseDescriptor.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLBClientConnectionReport.m.o
+[ 96%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/tokencache.cpp.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPBUpdatePath.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWResolver.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWTCPListener.m.o
+[ 96%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWPathEvaluator.m.o
+[ 97%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/tokend.cpp.o
+[ 97%] Building C object src/frameworks/Network/CMakeFiles/Network.dir/src/NWAWDLibnetcoreTCPECNStatsReport.m.o
+[ 97%] Linking C shared library Network
+ld: warning: static initializer found in 'CMakeFiles/Network.dir/src/Network.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 97%] Built target Network
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/base/test_base.c.o
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/gen/build-export-data/sym_hcrypto.c.o
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/gen/build-export-data/sym_hx509.c.o
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/gen/build-export-data/sym_krb5.c.o
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/gen/build-export-data/sym_pkinit.c.o
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/gen/build-export-data/sym_roken.c.o
+[ 97%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/tokendatabase.cpp.o
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/gen/build-export-data/sym_asn1.c.o
+[ 97%] Building C object src/external/Heimdal/CMakeFiles/Heimdal.dir/gen/build-export-data/sym_base.c.o
+[ 97%] Linking C shared library Heimdal
+[ 97%] Built target Heimdal
+[ 97%] Building CXX object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/srCdsaUtils.cpp.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/createFVMaster.c.o
+[ 97%] Building CXX object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/mds_install.cpp.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/cmsutil.c.o
+[ 97%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/tokenkey.cpp.o
+[ 97%] Building CXX object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/db_commands.cpp.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/display_error_code.c.o
+[ 97%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/transition.cpp.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/trusted_cert_dump.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/identity_find.m.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/identity_prefs.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/key_create.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_add.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_create.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_delete.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_export.m.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_find.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_import.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_list.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_lock.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_recode.c.o
+[ 97%] Building C object src/external/security/securityd/CMakeFiles/securityd_exe.dir/src/util.m.o
+[ 97%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/mig/selfServer.cpp.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_set_settings.c.o
+[ 97%] Building CXX object src/external/security/securityd/CMakeFiles/securityd_exe.dir/mig/selfUser.cpp.o
+[ 97%] Linking CXX executable securityd
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_show_info.c.o
+[ 97%] Built target securityd_exe
+[ 97%] Building C object src/external/security/trust/trustd/CMakeFiles/trustd.dir/__/__/OSX/sec/ipc/server_entitlement_helpers.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_unlock.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/keychain_utilities.c.o
+[ 97%] Building C object src/external/security/trust/trustd/CMakeFiles/trustd.dir/trustd.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/leaks.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/readline.c.o
+[ 97%] Building C object src/external/security/trust/trustd/CMakeFiles/trustd.dir/__/__/OSX/sec/ipc/util.m.o
+[ 97%] Linking CXX executable trustd
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/security.c.o
+[ 97%] Built target trustd
+[ 97%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/GSS.dir/__/__/gen/build-export-data/sym_gss.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/smartcards.m.o
+[ 97%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/GSS.dir/cf/item.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/cf/item.c:678:46: warning: format specifies type 'char *' but the argument has type 'void *' [-Wformat]
+  678 |         asprintf(&name, "%.*s", (int)buffer.length, buffer.value);
+      |                          ~~~~                       ^~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/cf/item.c:1024:85: warning: format specifies type 'char *' but the argument has type 'void *' [-Wformat]
+ 1024 |             name = CFStringCreateWithFormat(NULL, NULL, CFSTR("%.*s"), (int)buffer.length, buffer.value);
+      |                                                                ~~~~                        ^~~~~~~~~~~~
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/trusted_cert_add.c.o
+2 warnings generated.
+[ 97%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/GSS.dir/cf/ntlm.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/trusted_cert_utils.c.o
+[ 97%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/GSS.dir/cf/credential.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/trust_settings_impexp.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/cf/credential.c:571:13: warning: incompatible integer to pointer conversion returning 'unsigned long' from a function with result type 'gss_name_t _Nullable' (aka 'struct gss_name_t_desc_struct *') [-Wint-conversion]
+  571 |             return GSS_S_FAILURE;
+      |                    ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:351:23: note: expanded from macro 'GSS_S_FAILURE'
+  351 | #define GSS_S_FAILURE (13ul << GSS_C_ROUTINE_ERROR_OFFSET)
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 97%] Building CXX object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/user_trust_enable.cpp.o
+1 warning generated.
+[ 97%] Linking C shared library GSS
+ld: warning: pointer not aligned at address 0x37344 (_krb5_mech + 20 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x3753C (_iakerb_mech + 20 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x37734 (_pku2u_mech + 20 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x3791C (___gss_appl_lkdc_supported_desc + 4 from libgss-krb5.a(external.c.o))
+ld: warning: pointer not aligned at address 0x37F6C (___gss_c_attr_stream_sizes_oid_desc + 4 from libgss-mechglue.a(gss_aeap.c.o))
+ld: warning: pointer not aligned at address 0x37FD4 (___gss_krb5_copy_ccache_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x37FEC (___gss_krb5_extract_authz_data_from_sec_context_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38004 (___gss_krb5_register_acceptor_identity_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3801C (___gss_krb5_export_lucid_context_v1_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38034 (___gss_krb5_get_subkey_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3804C (___gss_krb5_get_acceptor_subkey_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38064 (___gss_krb5_get_authtime_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3807C (___gss_krb5_set_allowable_enctypes_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38094 (___gss_krb5_ccache_name_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380AC (___gss_krb5_get_time_offset_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380C4 (___gss_ntlm_get_session_key_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380DC (___gss_c_nt_dn_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x380F4 (___gss_c_ntlm_guest_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3810C (___gss_c_ntlm_v2_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38124 (___gss_c_ntlm_force_v1_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3813C (___gss_c_nt_uuid_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38154 (___gss_c_ntlm_support_lm2_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3816C (___gss_c_ntlm_reset_keys_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38184 (___gss_c_cred_validate_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3819C (___gss_c_cred_get_default_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381B4 (___gss_c_ctx_pfs_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381CC (___gss_c_ma_mech_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381E4 (___gss_c_cred_password_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x381FC (___gss_c_cred_secidentity_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38214 (___gss_sasl_digest_md5_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3822C (___gss_appl_lkdc_supported_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38244 (___gss_netlogon_set_sign_algorithm_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3825C (___gss_c_inq_win2k_pac_x_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38274 (___gss_krb5_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3828C (___gss_iakerb_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382A4 (___gss_spnego_mechanism_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382BC (___gss_c_nt_user_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382D4 (___gss_c_nt_string_uid_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x382EC (___gss_c_nt_hostbased_service_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38304 (___gss_c_nt_export_name_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3831C (___gss_krb5_nt_principal_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38334 (___gss_c_ma_mech_concrete_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3834C (___gss_c_ma_mech_composite_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38364 (___gss_c_ma_mech_glue_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3837C (___gss_c_ma_deprecated_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38394 (___gss_c_ma_itok_framed_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383AC (___gss_c_ma_auth_targ_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383C4 (___gss_c_ma_auth_targ_init_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383DC (___gss_c_ma_auth_targ_anon_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x383F4 (___gss_c_ma_integ_prot_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3840C (___gss_c_ma_mic_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38424 (___gss_c_ma_prot_ready_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3843C (___gss_c_ma_oos_det_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38454 (___gss_c_ma_pfs_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x3846C (___gss_c_ma_ctx_trans_oid_desc + 4 from libgss-mechglue.a(gss_oid.c.o))
+ld: warning: pointer not aligned at address 0x38924 (__gss_spnego_mskrb_mechanism_oid_desc + 4 from libgss-spnego.a(compat.c.o))
+ld: warning: pointer not aligned at address 0x38954 (_spnego_mech + 20 from libgss-spnego.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38C84 (_ntlm_mech + 20 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38E6C (___gss_c_ntlm_v1 + 4 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38E84 (___gss_c_ntlm_session_key + 4 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38E9C (___gss_c_ntlm_support_channelbindings + 4 from libgss-ntlm.a(external.c.o))
+ld: warning: pointer not aligned at address 0x38FE4 (_scram_mech + 20 from libgss-digest.a(external.c.o))
+ld: warning: pointer not aligned at address 0x39234 (_netlogon_mech + 20 from libgss-netlogon.a(external.c.o))
+[ 97%] Built target GSS
+[ 97%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_krb5.dir/modules/pam_krb5/pam_krb5.c.o
+[ 97%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_krb5.dir/common/Common.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/common/Common.c:654:83: warning: implicit conversion from enumeration type 'enum CFComparisonResult' to different enumeration type 'CFStringCompareFlags' (aka 'enum CFStringCompareFlags') [-Wenum-conversion]
+  654 |                     (CFStringCompare(CFArrayGetValueAtIndex(authparts, 1), CFSTR("Kerberosv5"), kCFCompareEqualTo)) ||
+      |                      ~~~~~~~~~~~~~~~                                                            ^~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 97%] Linking C shared library pam_krb5.so.2
+[ 97%] Built target pam_krb5
+[ 97%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_ntlm.dir/modules/pam_ntlm/pam_ntlm.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/requirement.c.o
+[ 97%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_ntlm.dir/common/Common.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/authz.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/common/Common.c:654:83: warning: implicit conversion from enumeration type 'enum CFComparisonResult' to different enumeration type 'CFStringCompareFlags' (aka 'enum CFStringCompareFlags') [-Wenum-conversion]
+  654 |                     (CFStringCompare(CFArrayGetValueAtIndex(authparts, 1), CFSTR("Kerberosv5"), kCFCompareEqualTo)) ||
+      |                      ~~~~~~~~~~~~~~~                                                            ^~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 97%] Linking C shared library pam_ntlm.so.2
+[ 97%] Built target pam_ntlm
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/HeimdalProxy.dir/heim-proxy.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/verify_cert.c.o
+[ 97%] Linking C shared library libHeimdalProxy.dylib
+[ 97%] Built target HeimdalProxy
+[ 97%] Building C object src/external/passwordserver_sasl/CMakeFiles/sasl_gs2.dir/cyrus_sasl/plugins/plugin_common.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/trusted_cert_ssl.m.o
+[ 97%] Building C object src/external/passwordserver_sasl/CMakeFiles/sasl_gs2.dir/cyrus_sasl/plugins/gs2_init.c.o
+[ 97%] Building C object src/external/passwordserver_sasl/CMakeFiles/sasl_gs2.dir/cyrus_sasl/plugins/gs2.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2.c:74:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2.c:74:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2.c:74:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2.c:74:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2.c:74:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2.c:74:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  394 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/access_utils.c.o
+6 warnings generated.
+[ 97%] Building C object src/external/passwordserver_sasl/CMakeFiles/sasl_gs2.dir/cyrus_sasl/plugins/gs2_token.c.o
+[ 97%] Building C object src/external/security/SecurityTool/macOS/CMakeFiles/securitytool_macos.dir/translocate.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.c:58:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.h:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.c:58:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.h:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.c:58:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.h:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.c:58:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.h:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.c:58:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.h:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.c:58:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gs2_token.h:28:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/GSS/gssapi.h:394:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  394 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 97%] Linking C shared library libgs2.so
+[ 97%] Built target sasl_gs2
+[ 97%] Linking CXX executable security
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/auth_context.c.o
+[ 97%] Built target securitytool_macos
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/cache.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/ccache.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/creds.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/crypto.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/dummy.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/gic.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/gss-glue.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/gss-symbols.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/keytab.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/kll.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/Krb4DeprecatedAPIs.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/misc-mit.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/misc.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/mk_req.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/password.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/principal.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_err.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_file.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_FSp_glue.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_get.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/MITKerberosShim/profile/prof_FSp_glue.c:16:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   16 | FSp_profile_init(files, ret_profile)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/MITKerberosShim/profile/prof_FSp_glue.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | FSp_profile_init_path(files, ret_profile)
+      | ^
+2 warnings generated.
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_init.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_parse.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_set.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/profile/prof_tree.c.o
+[ 97%] Building C object src/external/MITKerberosShim/CMakeFiles/Kerberos.dir/rd_req.c.o
+[ 97%] Linking C shared library Kerberos
+ld: warning: pointer not aligned at address 0x13744 (_krb5_gss_oid_array + 52 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x1372C (_krb5_gss_oid_array + 28 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13714 (_krb5_gss_oid_array + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AB4 (_gss_c_nt_user_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13ACC (_gss_c_nt_machine_uid_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AE4 (_gss_c_nt_string_uid_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13AFC (_gss_c_nt_hostbased_service_x_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B14 (_gss_c_nt_hostbased_service_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B3C (_gss_c_nt_anonymous_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B54 (_gss_c_nt_export_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B74 (_gss_krb5_nt_principal_name_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13B94 (_gss_krb5_nt_principal_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13BDC (_gss_krb5_mechanism_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+ld: warning: pointer not aligned at address 0x13BFC (_gss_krb5_mechanism_old_oid_desc + 4 from CMakeFiles/Kerberos.dir/gss-symbols.c.o)
+[ 97%] Built target Kerberos
+[ 97%] Building C object src/external/passwordserver_sasl/CMakeFiles/sasl_gssapi.dir/cyrus_sasl/plugins/plugin_common.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/cleartext.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/cram.c.o
+[ 97%] Building C object src/external/passwordserver_sasl/CMakeFiles/sasl_gssapi.dir/cyrus_sasl/plugins/gssapiv2_init.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/digest.c.o
+[ 97%] Building C object src/external/passwordserver_sasl/CMakeFiles/sasl_gssapi.dir/cyrus_sasl/plugins/gssapi.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:214:34: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  214 |     ret = _plug_buf_alloc(utils, &out, &curlen, 256);
+      |                                  ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:241:31: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  241 |         ret = _plug_buf_alloc(utils, &out, &curlen, len);
+      |                                      ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:248:22: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  248 |         memcpy(out + strlen(out), msg.value, msg.length);
+      |                             ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:63:27: note: expanded from macro 'memcpy'
+   63 |                 __builtin___memcpy_chk (dest, __VA_ARGS__, __darwin_obsz0 (dest))
+      |                                         ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/string.h:86:28: note: passing argument to parameter '__s' here
+   86 | size_t   strlen(const char *__s);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:248:22: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  248 |         memcpy(out + strlen(out), msg.value, msg.length);
+      |                             ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:63:62: note: expanded from macro 'memcpy'
+   63 |                 __builtin___memcpy_chk (dest, __VA_ARGS__, __darwin_obsz0 (dest))
+      |                                                                            ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_common.h:38:55: note: expanded from macro '__darwin_obsz0'
+   38 | #define __darwin_obsz0(object) __builtin_object_size (object, 0)
+      |                                                       ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/string.h:86:28: note: passing argument to parameter '__s' here
+   86 | size_t   strlen(const char *__s);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:262:34: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  262 |     ret = _plug_buf_alloc(utils, &out, &curlen, len);
+      |                                  ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:293:31: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  293 |         ret = _plug_buf_alloc(utils, &out, &curlen, len);
+      |                                      ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:299:22: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  299 |         memcpy(out + strlen(out), msg.value, msg.length);
+      |                             ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:63:27: note: expanded from macro 'memcpy'
+   63 |                 __builtin___memcpy_chk (dest, __VA_ARGS__, __darwin_obsz0 (dest))
+      |                                         ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/string.h:86:28: note: passing argument to parameter '__s' here
+   86 | size_t   strlen(const char *__s);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:299:22: warning: passing 'unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  299 |         memcpy(out + strlen(out), msg.value, msg.length);
+      |                             ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:63:62: note: expanded from macro 'memcpy'
+   63 |                 __builtin___memcpy_chk (dest, __VA_ARGS__, __darwin_obsz0 (dest))
+      |                                                                            ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_common.h:38:55: note: expanded from macro '__darwin_obsz0'
+   38 | #define __darwin_obsz0(object) __builtin_object_size (object, 0)
+      |                                                       ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/string.h:86:28: note: passing argument to parameter '__s' here
+   86 | size_t   strlen(const char *__s);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:311:34: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  311 |     ret = _plug_buf_alloc(utils, &out, &curlen, len);
+      |                                  ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:387:37: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  387 |         ret = _plug_buf_alloc(text->utils, &(text->encode_buf),
+      |                                            ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:478:44: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  478 |             result = _plug_buf_alloc(text->utils, &text->decode_once_buf,
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:505:47: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  505 |     ret = _plug_decode(&text->decode_context, (const unsigned char *)input, inputlen,
+      |                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:198:16: note: passing argument to parameter 'input' here
+  198 |                  const char *input, unsigned inputlen,
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:506:10: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  506 |                        &text->decode_buf, &text->decode_buf_len, outputlen,
+      |                        ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:199:11: note: passing argument to parameter 'output' here
+  199 |                  char **output, unsigned *outputsize, unsigned *outputlen,
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:507:10: warning: incompatible function pointer types passing 'int (void *, const unsigned char *, unsigned int, unsigned char **, unsigned int *)' to parameter of type 'int (*)(void *, const char *, unsigned int, char **, unsigned int *)' [-Wincompatible-function-pointer-types]
+  507 |                        gssapi_decode_packet, text);
+      |                        ^~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:200:10: note: passing argument to parameter 'decode_pkt' here
+  200 |                  int (*decode_pkt)(void *rock,
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:813:38: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+  813 |                 ret = _plug_buf_alloc(text->utils, &(text->out_buf),
+      |                                                    ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:897:57: warning: comparing a pointer to a null character constant; did you mean to compare to NULL? [-Wpointer-compare]
+  897 |                 if ((realm_prefix = strchr(name_token.value, '@')) != '\0') {
+      |                                                                       ^~~~
+      |                                                                       (void *)0
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:1058:38: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+ 1058 |                 ret = _plug_buf_alloc(text->utils, &(text->out_buf),
+      |                                                    ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:1518:22: warning: assigning to 'void *' from 'const void *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 1518 |                                 name_token.value = krb5princ;
+      |                                                  ^ ~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:1556:22: warning: assigning to 'void *' from 'const void *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 1556 |                                 name_token.value = krb5princ_client;
+      |                                                  ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:1726:38: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+ 1726 |                 ret = _plug_buf_alloc(text->utils, &(text->out_buf),
+      |                                                    ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/gssapi.c:1977:38: warning: incompatible pointer types passing 'unsigned char **' to parameter of type 'char **' [-Wincompatible-pointer-types]
+ 1977 |                 ret = _plug_buf_alloc(text->utils, &(text->out_buf),
+      |                                                    ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/passwordserver_sasl/cyrus_sasl/plugins/plugin_common.h:150:55: note: passing argument to parameter 'rwbuf' here
+  150 | int _plug_buf_alloc(const sasl_utils_t *utils, char **rwbuf,
+      |                                                       ^
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/krb5_gssapi.c.o
+21 warnings generated.
+[ 97%] Linking C shared library libgssapiv2.2.0.18.so
+[ 97%] Built target sasl_gssapi
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/authenc.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/ntlm.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/commands.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/oauth2.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/spnego_gssapi.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vauth/vauth.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/main.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vtls/hostcheck.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/network.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vtls/keylog.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/ring.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vtls/openssl.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/sys_bsd.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/telnet.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/terminal.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vtls/vtls.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/tn3270.c.o
+[ 97%] Building C object src/external/remote_cmds/telnet.tproj/CMakeFiles/telnetexe.dir/utilities.c.o
+[ 97%] Linking C executable telnet
+[ 97%] Built target telnetexe
+[ 97%] Building C object src/external/bind9/bind9/bin/dig/CMakeFiles/dig.dir/dig.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vtls/x509asn1.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/bin/dig/dig.c:295:11: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+  293 |                                "bytes %" ISC_PRINT_QUADFORMAT "u)\n",
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                       %llu
+  294 |                                query->rr_count, query->msg_count,
+  295 |                                query->byte_count);
+      |                                ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/bin/dig/dig.c:313:11: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+  311 |                         printf(";; Received %" ISC_PRINT_QUADFORMAT "u bytes "
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                             %llu
+  312 |                                "from %s(%s) in %ld us\n\n",
+  313 |                                query->lookup->doing_xfr
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~
+  314 |                                  ? query->byte_count
+      |                                  ~~~~~~~~~~~~~~~~~~~
+  315 |                                  : (isc_uint64_t)bytes,
+      |                                  ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/bin/dig/dig.c:320:11: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+  318 |                         printf(";; Received %" ISC_PRINT_QUADFORMAT "u bytes "
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                             %llu
+  319 |                                "from %s(%s) in %ld ms\n\n",
+  320 |                                query->lookup->doing_xfr
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~
+  321 |                                  ?  query->byte_count
+      |                                  ~~~~~~~~~~~~~~~~~~~~
+  322 |                                  : (isc_uint64_t)bytes,
+      |                                  ~~~~~~~~~~~~~~~~~~~~~
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vquic/vquic.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/vquic/vquic-tls.c.o
+[ 97%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/altsvc.c.o
+3 warnings generated.
+[ 97%] Linking C executable dig
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/asyn-ares.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/asyn-thread.c.o
+[ 98%] Built target dig
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/base64.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/bufq.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/bufref.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cf-h1-proxy.c.o
+[ 98%] Building C object src/external/bind9/bind9/bin/dig/CMakeFiles/host.dir/host.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cf-h2-proxy.c.o
+[ 98%] Linking C executable host
+[ 98%] Built target host
+[ 98%] Building C object src/external/bind9/bind9/bin/dig/CMakeFiles/nslookup.dir/nslookup.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cf-haproxy.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cf-https-connect.c.o
+[ 98%] Linking C executable nslookup
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cf-socket.c.o
+[ 98%] Built target nslookup
+[ 98%] Building C object src/external/bind9/bind9/bin/nsupdate/CMakeFiles/nsupdate.dir/nsupdate.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cfilters.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/conncache.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/connect.c.o
+[ 98%] Linking C executable nsupdate
+[ 98%] Built target nsupdate
+[ 98%] Building C object src/external/bind9/bind9/bin/delv/CMakeFiles/delv.dir/delv.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/content_encoding.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cookie.c.o
+[ 98%] Linking C executable delv
+[ 98%] Built target delv
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_addrinfo.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_des.c.o
+[ 98%] Building C object src/external/bind9/bind9/bin/confgen/CMakeFiles/ddns-confgen.dir/ddns-confgen.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_endian.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_fnmatch.c.o
+[ 98%] Linking C executable ddns-confgen
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_get_line.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_gethostname.c.o
+[ 98%] Built target ddns-confgen
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/clientloop.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_gssapi.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_memrchr.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_multibyte.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_ntlm_core.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_ntlm_wb.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_path.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/keychain.m.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_range.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_sasl.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_sha512_256.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/mux.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_threads.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/curl_trc.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/cw-out.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/platform-misc.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/dict.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/platform-pledge.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/doh.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/readconf.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/dynbuf.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/dynhds.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/easy.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/easygetopt.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/easyoptions.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/escape.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/ssh.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/file.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/fileinfo.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/fopen.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/sshconnect.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/formdata.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/ftp.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/sshconnect2.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/ftplistparser.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/sshtty.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh.dir/openssh/utf8.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/getenv.c.o
+[ 98%] Linking C executable ssh
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/getinfo.c.o
+[ 98%] Built target ssh
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/audit-bsm.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/gopher.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/audit.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hash.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-bsdauth.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-krb5.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/headers.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-options.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hmac.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hostasyn.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-pam.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hostip.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hostip4.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-passwd.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hostip6.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hostsyn.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-rhosts.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/hsts.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-shadow.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-sia.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth-skey.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2-chall.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2-gss.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2-hostbased.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http1.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2-kbdint.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http2.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2-none.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2-passwd.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2-pubkey.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http_aws_sigv4.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/auth2.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http_chunks.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/groupaccess.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http_digest.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/gss-serv-krb5.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http_negotiate.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/gss-serv.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http_ntlm.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/kexgexs.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/http_proxy.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/kexsntrup4591761x25519.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/loginrec.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/idn.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/if2ip.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/md5crypt.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/imap.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/monitor_wrap.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/inet_ntop.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/monitor.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/inet_pton.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/krb5.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/ldap.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/platform-misc.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/platform-pledge.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/platform-tracing.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/llist.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/platform.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/macos.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/progressmeter.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/md4.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sandbox-darwin.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/md5.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/memdebug.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sandbox-null.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/mime.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/servconf.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/mprintf.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/serverloop.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/mqtt.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/multi.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/session.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sftp-common.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/netrc.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/nonblock.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sftp-server.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/noproxy.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/openldap.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/parsedate.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sshd.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/pingpong.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/pop3.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/progress.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sshlogin.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sshpty.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/psl.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/rand.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/sshd.dir/openssh/sshsig.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/rename.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/request.c.o
+[ 98%] Linking C executable sshd
+[ 98%] Built target sshd
+[ 98%] Building C object src/external/openssh/CMakeFiles/scp.dir/openssh/platform-misc.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/rtsp.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/scp.dir/openssh/progressmeter.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/scp.dir/openssh/scp.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/select.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/sendf.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/scp.dir/openssh/utf8.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/setopt.c.o
+[ 98%] Linking C executable scp
+[ 98%] Built target scp
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/sha256.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/share.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-add.dir/openssh/keychain.m.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/slist.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/smb.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-add.dir/openssh/platform-misc.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/smtp.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-add.dir/openssh/ssh-add.c.o
+[ 98%] Linking C executable ssh-add
+[ 98%] Built target ssh-add
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-agent.dir/openssh/platform-misc.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/socketpair.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-agent.dir/openssh/platform-pledge.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/socks.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-agent.dir/openssh/platform-tracing.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-agent.dir/openssh/ssh-agent.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/socks_gssapi.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/socks_sspi.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/speedcheck.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-agent.dir/openssh/ssh-pkcs11-client.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/splay.c.o
+[ 98%] Linking C executable ssh-agent
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/strcase.c.o
+[ 98%] Built target ssh-agent
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-keygen.dir/openssh/platform-misc.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-keygen.dir/openssh/ssh-keygen.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/strdup.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/strerror.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/strtok.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/strtoofft.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/system_win32.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/telnet.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/tftp.c.o
+[ 98%] Building C object src/external/openssh/CMakeFiles/ssh-keygen.dir/openssh/sshsig.c.o
+[ 98%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/timediff.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-keygen.dir/openssh/utf8.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/timeval.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/transfer.c.o
+[ 99%] Linking C executable ssh-keygen
+[ 99%] Built target ssh-keygen
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-keysign.dir/openssh/platform-misc.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-keysign.dir/openssh/readconf.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/url.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/urlapi.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-keysign.dir/openssh/ssh-keysign.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/version.c.o
+[ 99%] Linking C executable ssh-keysign
+[ 99%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/warnless.c.o
+[ 99%] Built target ssh-keysign
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-pkcs11-helper.dir/openssh/platform-misc.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curl.dir/curl/lib/ws.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-pkcs11-helper.dir/openssh/ssh-pkcs11-helper.c.o
+[ 99%] Linking C shared library libcurl.4.dylib
+[ 99%] Built target curl
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-keyscan.dir/openssh/platform-misc.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-pkcs11-helper.dir/openssh/ssh-pkcs11.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/ssh-keyscan.dir/openssh/ssh-keyscan.c.o
+[ 99%] Linking C executable ssh-keyscan
+[ 99%] Linking C executable ssh-pkcs11-helper
+[ 99%] Built target ssh-keyscan
+[ 99%] Built target ssh-pkcs11-helper
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp-server.dir/openssh/platform-misc.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/platform-misc.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp-server.dir/openssh/platform-pledge.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/progressmeter.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp-server.dir/openssh/platform-tracing.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp-server.dir/openssh/sftp-common.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/sftp-client.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp-server.dir/openssh/sftp-server-main.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp-server.dir/openssh/sftp-server.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/sftp-common.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/sftp-glob.c.o
+[ 99%] Linking C executable sftp-server
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/sftp.c.o
+[ 99%] Built target sftp-server
+[ 99%] Building C object src/external/openssh/CMakeFiles/sshd-keygen-wrapper.dir/sshd-keygen-wrapper.c.o
+[ 99%] Linking C executable sshd-keygen-wrapper
+[ 99%] Built target sshd-keygen-wrapper
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/sntrup4591761.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/utf8.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/base64.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/curl_multibyte.c.o
+[ 99%] Linking C executable sftp
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/dynbuf.c.o
+[ 99%] Built target sftp
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/nonblock.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/strtoofft.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/timediff.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/warnless.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/slist_wc.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_binmode.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_bname.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_dbg.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_hdr.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_prg.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_rea.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_see.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_wrt.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cfgable.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_dirhie.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_doswin.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_easysrc.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_filetime.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_findfile.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_formparse.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_getparam.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_getpass.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_help.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_helpers.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_hugehelp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_ipfs.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_libinfo.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_listhelp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_main.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_msgs.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_operate.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_operhlp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_paramhlp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_parsecfg.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_progress.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_setopt.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_sleep.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_stderr.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_strdup.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_urlglob.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_util.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_vms.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_writeout.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_writeout_json.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_xattr.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/var.c.o
+[100%] Linking C executable curl
+[100%] Built target curlexe

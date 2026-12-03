@@ -1,0 +1,404 @@
+{
+  "files": {
+    "root/cmake/guest-metadata-payloads.py": {
+      "bytes": 15161,
+      "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+      "source": "source-overlays/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+    },
+    "root/tests/image-generation-authority.py": {
+      "bytes": 18493,
+      "sha256": "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5",
+      "source": "source-overlays/4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5.txt"
+    },
+    "root/tests/image-generation.py": {
+      "bytes": 31343,
+      "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4",
+      "source": "git"
+    },
+    "root/tools/install/publish-image-generation.py": {
+      "bytes": 49228,
+      "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+      "source": "source-overlays/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+    },
+    "server/CMakeLists.txt": {
+      "bytes": 7587,
+      "sha256": "1ebf3aab538fdcde4c982303fb7bb2e8f7df7ecb2aadc33db2408d9434ce55f9",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/async-writer.hpp": {
+      "bytes": 1669,
+      "sha256": "399e7bb7a3c7c5871847f456aa9df8e0d78d34b91e18fb309f82934010241ef9",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/call.hpp": {
+      "bytes": 2951,
+      "sha256": "39a8671eeeaa967ceb5318b8016341bc9ae8af3e261cbddd6a2803bd1fb648d5",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/code-signing.hpp": {
+      "bytes": 8084,
+      "sha256": "f9ea4eb6fb1ed8204382ec114a0c40545391dcb93d4604fe0497212eb4a85a66",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/config.hpp": {
+      "bytes": 1083,
+      "sha256": "1161a4d36e1db821411037e10f719c1bb15843f6e4ec6146ac1fe327633bf0fc",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/filesystem-authority.hpp": {
+      "bytes": 10692,
+      "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/filesystem-object.hpp": {
+      "bytes": 2957,
+      "sha256": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/filesystem-path-context.hpp": {
+      "bytes": 1013,
+      "sha256": "f842160f9cc289dfe35f02afaef5f5b52e2ef5306b5efe75258edd378951eefe",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/filesystem-path-resolver.hpp": {
+      "bytes": 4788,
+      "sha256": "db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/filesystem-process-state.hpp": {
+      "bytes": 1917,
+      "sha256": "12abaecd750039ecdef8f59456c7ad0c4c8c5b63daff1b02e772bc29eb587187",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/filesystem-records.hpp": {
+      "bytes": 4591,
+      "sha256": "f40f9b3a6a56b630c4d7de17f0e912efd63c423c204ef5ebbcce76133533520c",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/fork-reservation.hpp": {
+      "bytes": 5207,
+      "sha256": "e888a9160305c49a06aa067099448d0bc6ba2cf4064608f1e683df22d7ae9a2a",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/guest-metadata.hpp": {
+      "bytes": 10219,
+      "sha256": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/image-generation.hpp": {
+      "bytes": 1708,
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/iosurface.hpp": {
+      "bytes": 3553,
+      "sha256": "9fa9d0ba41fd41e845ea8a578425aff063292b9d0207b4a7d2641562791ed73b",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/kqchan.hpp": {
+      "bytes": 5240,
+      "sha256": "99fb70362114410a01f93893ab9a76f7fceaddd7bb53b1eb017aff85352b576e",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/logging.hpp": {
+      "bytes": 2533,
+      "sha256": "46e1f28b994d66225ecd085a1f64c9a99581178c7aad4eefc4bd3399fdb8787e",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/message.hpp": {
+      "bytes": 7014,
+      "sha256": "2f1fdec749c314e63871eaba1bfd8b2a63419ede25ecceb8407719d4886383d3",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/metadata-parser.hpp": {
+      "bytes": 6073,
+      "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/monitor.hpp": {
+      "bytes": 1774,
+      "sha256": "5e8183acda3f453be6329605ee0663331c9669283550286597d1829213181934",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/platform-identity.hpp": {
+      "bytes": 3611,
+      "sha256": "6ad8ac3ba6cf7b65fb4010ccfb8ea5f718059fc4e3b78c2d0618eeba7e749aa5",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/prefix-setup.hpp": {
+      "bytes": 5748,
+      "sha256": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/prepared-kernel-work.hpp": {
+      "bytes": 841,
+      "sha256": "341b3b5161efb2ba8d4aaef6de69dd274b9c0bdb8afebf1db9fcff294dde81da",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/process.hpp": {
+      "bytes": 22310,
+      "sha256": "579e6c80ffae0bff95e233117d19c9f46284cc432e6478a92797d86fde75b3f6",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/protected-installation.hpp": {
+      "bytes": 2715,
+      "sha256": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/readable-object.hpp": {
+      "bytes": 2220,
+      "sha256": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/registry.hpp": {
+      "bytes": 10550,
+      "sha256": "56a2354ba8e7cbb55eda585846fd272d44841f545d8e7ad73e04ecaceffd9549",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/run-mode.hpp": {
+      "bytes": 4718,
+      "sha256": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/server.hpp": {
+      "bytes": 3154,
+      "sha256": "1d3c72edaaf8bc34cf7c6adfd3483d96e13d1f4b896c4cd89e2b2bbb2cb0fd84",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/stack-pool.hpp": {
+      "bytes": 1757,
+      "sha256": "8d27361e83249b10069ca05c7a8f54aefd85fe5bf9287660dbb8870b4881e09f",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/startup-directories.hpp": {
+      "bytes": 1956,
+      "sha256": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/system-config.hpp": {
+      "bytes": 2244,
+      "sha256": "356a19771297ac8ea752070a28ef247c1ee44b8559426eaf02a654e31b639c65",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/thread.hpp": {
+      "bytes": 17007,
+      "sha256": "c2d14f1029af4fb77b7488d16a8c391e004516ee26e71c6ffac31f6e35066fc2",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/trust-store.hpp": {
+      "bytes": 4212,
+      "sha256": "fa0a00c4c899da906c7ee801f2afb4fd9e0409b165aca1f57c270be6caadbfae",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/utility.hpp": {
+      "bytes": 452,
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+      "source": "git"
+    },
+    "server/internal-include/darlingserver/workers.hpp": {
+      "bytes": 9316,
+      "sha256": "a871ec5e9554863cafd44203a86d8b849fd9cf854896ed651f4b2596ef115bec",
+      "source": "git"
+    },
+    "server/src/async-writer.cpp": {
+      "bytes": 2929,
+      "sha256": "4e71f05691a83e352f16037deb34b3d486af57786b067468320e34d2ee08379c",
+      "source": "git"
+    },
+    "server/src/call.cpp": {
+      "bytes": 72339,
+      "sha256": "ad34c1e71ada3e26c5b9b0b9332fc9949866839483fe57bcd28884a3382b5478",
+      "source": "git"
+    },
+    "server/src/code-signing.cpp": {
+      "bytes": 24126,
+      "sha256": "9c09ee0c069a205904ad6daf6094b37a6bb77a4d8d873f8695f16191666c0eab",
+      "source": "git"
+    },
+    "server/src/codesign/dc_codesign.c": {
+      "bytes": 28018,
+      "sha256": "d6eda166668fd2a225b2900c850b6f1f8601a51a58ae5cd43304c9f3896e463f",
+      "source": "git"
+    },
+    "server/src/codesign/dc_entitlements.c": {
+      "bytes": 5729,
+      "sha256": "b5fec2ce6dc46e5bee5acd9a3a03c4807c36a445172d3c9f8765504720282271",
+      "source": "git"
+    },
+    "server/src/codesign/macho-format.h": {
+      "bytes": 2069,
+      "sha256": "1a724de60ff033533166fe797acf26b015eb5937085bb0f771abbbd60f25e2e4",
+      "source": "git"
+    },
+    "server/src/darlingserver.cpp": {
+      "bytes": 49762,
+      "sha256": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640",
+      "source": "git"
+    },
+    "server/src/filesystem-authority.cpp": {
+      "bytes": 55541,
+      "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc",
+      "source": "git"
+    },
+    "server/src/filesystem-object.cpp": {
+      "bytes": 4615,
+      "sha256": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+      "source": "git"
+    },
+    "server/src/filesystem-path-context.cpp": {
+      "bytes": 825,
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158",
+      "source": "git"
+    },
+    "server/src/filesystem-path-resolver.cpp": {
+      "bytes": 14893,
+      "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535",
+      "source": "git"
+    },
+    "server/src/filesystem-process-state.cpp": {
+      "bytes": 1084,
+      "sha256": "6834357b08de50fc3d8b1c1b9501c72b5d9bdbbf0396f881f5817246bb707228",
+      "source": "git"
+    },
+    "server/src/filesystem-records.cpp": {
+      "bytes": 20771,
+      "sha256": "08a44971f622908a0ab7748d5c45f56f97cae18246401ddb7e133c56bd607457",
+      "source": "git"
+    },
+    "server/src/fork-reservation.cpp": {
+      "bytes": 6532,
+      "sha256": "70cac76506a3391fad1a110eb64ef3c4eae4e743998b521c50f4c9bce39236cd",
+      "source": "git"
+    },
+    "server/src/guest-metadata.cpp": {
+      "bytes": 30051,
+      "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2",
+      "source": "git"
+    },
+    "server/src/image-generation.cpp": {
+      "bytes": 28545,
+      "sha256": "64079dd1a2146624f9930c94c5f1decb1ca23458a42948f845efb3eaa3b87f4a",
+      "source": "git"
+    },
+    "server/src/iosurface.cpp": {
+      "bytes": 9107,
+      "sha256": "daa9d704634b62d7bbca6798a949917226e5e8b0469732be8905e8f2e04a4d40",
+      "source": "git"
+    },
+    "server/src/kqchan.cpp": {
+      "bytes": 33855,
+      "sha256": "6551641dbb2ccc1b8c558e9791fb6c8ae58414f882510317e709466783aacbf7",
+      "source": "git"
+    },
+    "server/src/logging.cpp": {
+      "bytes": 5087,
+      "sha256": "c56a4e4f0445f2f8b7304fbf5d71b87452b05e4f6023500f9192f83b706404e4",
+      "source": "git"
+    },
+    "server/src/message.cpp": {
+      "bytes": 19982,
+      "sha256": "4c186d9630408f4d8be1c800cd762f0c787500446aa4c83088d0608d41fa444d",
+      "source": "git"
+    },
+    "server/src/platform-identity.cpp": {
+      "bytes": 11815,
+      "sha256": "b0a0d501cea7d78979939a277b9d7ebc0a30eb29ec618794cb5c87bae5696a0c",
+      "source": "git"
+    },
+    "server/src/prefix-setup.cpp": {
+      "bytes": 19105,
+      "sha256": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547",
+      "source": "git"
+    },
+    "server/src/process-filesystem.cpp": {
+      "bytes": 17011,
+      "sha256": "e88bb280c4a283a880d97ec3139e8046426a2c65c3d9765362601931c5e31916",
+      "source": "git"
+    },
+    "server/src/process-fork.cpp": {
+      "bytes": 1612,
+      "sha256": "d8caf17338ae60a8277c2f5aec2d1600cfb999d185d7988ae1a6068c58770cf6",
+      "source": "git"
+    },
+    "server/src/process.cpp": {
+      "bytes": 63958,
+      "sha256": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb",
+      "source": "git"
+    },
+    "server/src/procmap-query.h": {
+      "bytes": 1863,
+      "sha256": "96f826767162992de58289b5887dc1fd265a5a5572167b467f867f28c72d1041",
+      "source": "git"
+    },
+    "server/src/protected-installation.cpp": {
+      "bytes": 11197,
+      "sha256": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+      "source": "git"
+    },
+    "server/src/readable-object.cpp": {
+      "bytes": 2083,
+      "sha256": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950",
+      "source": "git"
+    },
+    "server/src/registry.cpp": {
+      "bytes": 1039,
+      "sha256": "7b18a519b168a23ecccc7d90696e30f7f936e14caf56fd9ca6c4ee2c191c1604",
+      "source": "git"
+    },
+    "server/src/run-mode.cpp": {
+      "bytes": 6321,
+      "sha256": "dd4777b342213f0487512185aa18bbff9b7c47821c36fab63332f9d4b3486e57",
+      "source": "git"
+    },
+    "server/src/server.cpp": {
+      "bytes": 39645,
+      "sha256": "d56383989e6cb70747eb106d74965e29da2c11aaa705a3dc7ecf66a1580d9a76",
+      "source": "git"
+    },
+    "server/src/stack-pool.cpp": {
+      "bytes": 3815,
+      "sha256": "fbdce6c4f00ba3eb9fe62a0b54674fd813d708489d1bf890fc90df1d71a2ca26",
+      "source": "git"
+    },
+    "server/src/startup-directories.cpp": {
+      "bytes": 3308,
+      "sha256": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+      "source": "git"
+    },
+    "server/src/system-config.cpp": {
+      "bytes": 5584,
+      "sha256": "88b3cc632db231afed77e9c7ee1a23a0ee3a736efffc120543e9ca5b8728ee74",
+      "source": "git"
+    },
+    "server/src/thread.cpp": {
+      "bytes": 88446,
+      "sha256": "91835d4918850485180cc5a241d2a67d8a404d3391d0c9a4aec2800b3d08d00e",
+      "source": "git"
+    },
+    "server/src/trust-store.cpp": {
+      "bytes": 9431,
+      "sha256": "ecb008ba4f6491b8f576520177086eefd4347ea9771508dce8ef1509a8066593",
+      "source": "git"
+    },
+    "server/src/utility.cpp": {
+      "bytes": 625,
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+      "source": "git"
+    },
+    "server/tests/CMakeLists.txt": {
+      "bytes": 40485,
+      "sha256": "b8529c83755dccf813a1b95635cdea879bc656b5a8f3b245e7014f82cbeccbdd",
+      "source": "git"
+    },
+    "server/tests/host/image_generation_authority_test.cpp": {
+      "bytes": 42032,
+      "sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409",
+      "source": "source-overlays/ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409.txt"
+    }
+  },
+  "git_bases": {
+    "root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "server": "7bdf81a3d0cbd0938647a30b3c190e592275ce30"
+  },
+  "reconstruction": "For source=git, read the named repository base commit at the path after server/ or root/. Otherwise read the stored overlay bytes. Verify SHA256 and byte length before writing the logical path."
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "execution-recorded-before-run",
+  "started_utc": "2026-12-03T19:14:06.665405+00:00",
+  "argv": [
+    "tests/run-filesystem-authority.sh"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "environment_overrides": {
+    "CC": "/usr/bin/cc",
+    "CXX": "/usr/bin/c++",
+    "FILESYSTEM_AUTHORITY_SANITIZE": "0"
+  },
+  "relevant_environment": {
+    "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LD_LIBRARY_PATH": null,
+    "CC": "/usr/bin/cc",
+    "CXX": "/usr/bin/c++",
+    "ASAN_OPTIONS": null,
+    "UBSAN_OPTIONS": null,
+    "PROCESS_FILESYSTEM_SANITIZE": null,
+    "OPEN_DESCRIPTION_SANITIZE": null,
+    "DSERVER_IMAGE_PUBLISHER_ROOT": null,
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": null,
+    "TMPDIR": "/tmp",
+    "PKG_CONFIG_PATH": null,
+    "PKG_CONFIG_SYSROOT_DIR": null
+  },
+  "environment_scope": "Explicit overrides and build/test-affecting variables; unrelated environment secrets are neither read into this receipt nor exposed.",
+  "timeout_seconds": 240,
+  "repository_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "repository_status": " M CMakeLists.txt\n M internal-include/darlingserver/filesystem-authority.hpp\n M internal-include/darlingserver/filesystem-process-state.hpp\n M internal-include/darlingserver/process.hpp\n M src/filesystem-authority.cpp\n M src/process-filesystem.cpp\n M tests/CMakeLists.txt\n M tests/host/process_filesystem_test.cpp\n M tests/process-filesystem.md\n M tests/run-process-filesystem.sh\n?? internal-include/darlingserver/filesystem-open-description.hpp\n?? src/filesystem-open-description.cpp\n?? tests/host/open_file_description_test.cpp\n?? tests/open-file-description.md\n?? tests/run-open-file-description.sh\n",
+  "recorder_sha256": "47a1611cc16ed4ef923f7a6bc10741e98a682896f2de5db2cff0e7dca2c9b3f3",
+  "toolchain": {
+    "cc": {
+      "path": "/usr/bin/cc",
+      "resolved_path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version_output": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "version_returncode": 0
+    },
+    "c++": {
+      "path": "/usr/bin/c++",
+      "resolved_path": "/usr/bin/x86_64-linux-gnu-g++-14",
+      "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "version_output": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "version_returncode": 0
+    },
+    "ld": {
+      "path": "/usr/bin/ld",
+      "resolved_path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "version_output": "GNU ld (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+      "version_returncode": 0
+    },
+    "python3": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version_output": "Python 3.12.16\n",
+      "version_returncode": 0
+    }
+  },
+  "source_files_before": 2516,
+  "source_objects": "../source-objects/<sha256>",
+  "source_snapshot_before_execution": true,
+  "additional_inputs": [],
+  "command_executed": false,
+  "recorder_returncode": 1,
+  "launch_error": {
+    "type": "PermissionError",
+    "errno": 13,
+    "filename": "tests/run-filesystem-authority.sh",
+    "message": "Tracked runner is not executable; invoke it through sh as intended. No test binary ran."
+  },
+  "preserved_recorder": "record-run-launch-failure.py"
+}

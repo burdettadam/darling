@@ -1,0 +1,233 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-1/source",
+      "-B",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-1/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-1/prefix with spaces"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-000.log",
+    "output_sha256": "d9780ce9a799e314c59e9cda8ffb9e854791f086ec77ec3570137c4b472a2f04"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-1/build",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-001.log",
+    "output_sha256": "2304e1e839fd99f6663202d2fb269ef411d73762fe0ecf783de98efab77ccc34"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-1/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/stage with spaces-1"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-002.log",
+    "output_sha256": "d3f4180b005098cf2f3beb39efe2646fb08b604592aeb5d69a9875c435d68947"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/source",
+      "-B",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/prefix with spaces"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-003.log",
+    "output_sha256": "c0a688f61834492918dcd6430a40f5f7c85a46a71ed8d05b66eead0a452bd716"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-004.log",
+    "output_sha256": "2f91a3b19e9292fbadc0f75e92f67128ed596d42e793a8fc8f4938ba94788566"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/stage with spaces-2"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-005.log",
+    "output_sha256": "1b2c8c4e58e4710b1ac0a00597ae029010fcb2dd2e2ffcb9073d484544dc4a18"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=core",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/stage with spaces-3"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-006.log",
+    "output_sha256": "a2b34756854308e75afcc04ae34296f0ae26e7c4641e91d3c4fcc05cb5439115"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/stage with spaces-4"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-007.log",
+    "output_sha256": "be6f20792c0ad20dc6dca26d3bb5c17498350c88b274544ea7353aad8dcb09c6"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli_gui_common",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/stage with spaces-5"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-008.log",
+    "output_sha256": "1106da7b202d347d73590bc19e3452ec2907ab0e8899a3959134d76c5a9de5b0"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=system",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/stage with spaces-6"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-009.log",
+    "output_sha256": "67f72009b1608ea48f51ca9919bf0bc5f085d663d54b994c30f121163df55108"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=unrelated",
+      "-P",
+      "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/project-2/build/cmake_install.cmake"
+    ],
+    "cwd": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav",
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "HOME": "/home/agent",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/tmp",
+      "DESTDIR": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/stage with spaces-7"
+    },
+    "returncode": 0,
+    "output": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-rb98vjav/command-010.log",
+    "output_sha256": "666e7e982b4727d7f38a467140c8a785241ac5f8839e822d65a9e7b3512d793c"
+  }
+]

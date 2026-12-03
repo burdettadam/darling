@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "kind": "exact-utf8-build-log-chunks",
+  "maximum_chunk_bytes": 160000,
+  "reassembly": "Concatenate each log's ordered pieces as raw bytes and verify the recorded total size and SHA-256. No separators or newline changes.",
+  "logs": [
+    {
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/full-normal-cli-1d8f70d-attempt-5.log",
+      "name": "full-normal-cli-1d8f70d-attempt-5.log",
+      "bytes": 359646,
+      "sha256": "254a88920746b6eaeb0fd093bcd6fa299041c1f42d6c2689bf72840a67e50053",
+      "pieces": [
+        {
+          "path": "build-logs/normal-cli-attempt-5.part-000.txt",
+          "bytes": 159898,
+          "sha256": "d2bddb50097fb346e05bed551380782288d1810440bc7585c62f2eafa555e7e5"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-5.part-001.txt",
+          "bytes": 159924,
+          "sha256": "733abc6730ad5046720d77eeb5f80c198fe80692647eed32e33b6ea56be7dd72"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-5.part-002.txt",
+          "bytes": 39824,
+          "sha256": "b2d67e310438d09a571e55fd0e46c9271408d64b275e2908dff594b3138d7660"
+        }
+      ],
+      "exact_reassembly_verified": true
+    },
+    {
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/full-normal-cli-1d8f70d-attempt-6.log",
+      "name": "full-normal-cli-1d8f70d-attempt-6.log",
+      "bytes": 17603,
+      "sha256": "2259a801c90707b215e5a14981efa35fc4ac304dd24ca4f1e8d8567e0a323767",
+      "pieces": [
+        {
+          "path": "build-logs/normal-cli-attempt-6.part-000.txt",
+          "bytes": 17603,
+          "sha256": "2259a801c90707b215e5a14981efa35fc4ac304dd24ca4f1e8d8567e0a323767"
+        }
+      ],
+      "exact_reassembly_verified": true
+    },
+    {
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/full-normal-cli-1d8f70d-attempt-7.log",
+      "name": "full-normal-cli-1d8f70d-attempt-7.log",
+      "bytes": 182884,
+      "sha256": "7c838fae4350456bf8cc47dfab0946b97825258fe8a3f342c91b2f740d28b2b7",
+      "pieces": [
+        {
+          "path": "build-logs/normal-cli-attempt-7.part-000.txt",
+          "bytes": 159986,
+          "sha256": "30e212189382916cbdfc8bc53103554ee2722476c98090926cb433a4b560c9b3"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-7.part-001.txt",
+          "bytes": 22898,
+          "sha256": "ea0a9c088ef0bc996fa3f10077dcb5e62b4b9e8179c336155d7660ab4147f0c0"
+        }
+      ],
+      "exact_reassembly_verified": true
+    },
+    {
+      "source": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/full-normal-cli-1d8f70d-attempt-8.log",
+      "name": "full-normal-cli-1d8f70d-attempt-8.log",
+      "bytes": 3901793,
+      "sha256": "ab79ed967d69e0d47d1fbd2c86ecaf0fe1c68dc1a0b3abc26a1a99f3e74a079b",
+      "pieces": [
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-000.txt",
+          "bytes": 159888,
+          "sha256": "f3a4e9d0ae7ca5a9a97ae96d3647ff6aeaf83d683400038066cd6b2d355d8b8c"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-001.txt",
+          "bytes": 159906,
+          "sha256": "d26841691273aac0747ab51d3a64c5c8d45fd18740e6b59dcfa36bff8098dc7f"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-002.txt",
+          "bytes": 159935,
+          "sha256": "4e26941bcee7321664ce7f92d2497e78fa5eb9d93cc37dea2eca1ef980d73023"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-003.txt",
+          "bytes": 159917,
+          "sha256": "634451691aaa7ef2b44e5f85126499e9ea6a990f2eccd10e12a59fc81f7b8f2b"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-004.txt",
+          "bytes": 159961,
+          "sha256": "311a89eadff1943a45a950ecaa54b14a198fcd4f11418aea260dced625d3ae6c"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-005.txt",
+          "bytes": 159982,
+          "sha256": "19e6148b6e71db8f543d51e3961dd0d969c911f6e9ecb3172b1015856245295d"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-006.txt",
+          "bytes": 159853,
+          "sha256": "a15299e04ebdfc2e48dedcae849ba1247f0944c91346a8e5c6fe90379bbe9a2f"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-007.txt",
+          "bytes": 159905,
+          "sha256": "3f3833a5abb6de60e63642f5c2191bd9762a12dee5d59e37d906c09706e5d398"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-008.txt",
+          "bytes": 159906,
+          "sha256": "9694f562004ed45b2ef46b2816d74191d780287241e3fa6645b1d427420e382b"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-009.txt",
+          "bytes": 159911,
+          "sha256": "9c8ba4193160fe8b02da21d0bbb20c1d5bebbb4619fc7885a657cfc078f764aa"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-010.txt",
+          "bytes": 159835,
+          "sha256": "65772d36be47b188ced66bccae5ccfc7ebb1202cf091d1ea120baa688465551a"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-011.txt",
+          "bytes": 159920,
+          "sha256": "b74b78c119a6d34a2080f7458555741ae4907401b54878c0e891cf1a86251fd7"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-012.txt",
+          "bytes": 159969,
+          "sha256": "99be7640bbc5d97a7d163604ecdc52fde6070166b26aa35b2ef71391474ae423"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-013.txt",
+          "bytes": 159955,
+          "sha256": "675119932f53fcf10c393dcb5d7b72597c9d944befede331c309d15d1051bc6b"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-014.txt",
+          "bytes": 159964,
+          "sha256": "f67b4bdcf2caa016557531a7627f700d1612de228071b0f3547811f9a39b96e1"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-015.txt",
+          "bytes": 159813,
+          "sha256": "7953aa13122b39443dfb4d689f393beda69239f9e2e0fe6714825a39af779ac0"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-016.txt",
+          "bytes": 159943,
+          "sha256": "cf83d604f85c7c670dbfac59f21441caf2cba76b60c9e492d88cf259276cc585"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-017.txt",
+          "bytes": 159946,
+          "sha256": "17b83986136144af0e9b0424824ef3aeb7c881a9ed0172d8bdbfce8f11b54f93"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-018.txt",
+          "bytes": 159740,
+          "sha256": "bfdf8a8171a91be5856a0e801c3fea8594fe0fc13471376f2edcc35fcb3397bd"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-019.txt",
+          "bytes": 159804,
+          "sha256": "b12850e14b5abbc34fe0296ef30106c6dd292105fab2f8c8418d5d09dcbf2f3e"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-020.txt",
+          "bytes": 159912,
+          "sha256": "809f4c6e5bc8addb289cd3738d938d4bfa99298adca0534576d45a49a6039efa"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-021.txt",
+          "bytes": 159959,
+          "sha256": "e5b97abb8ae80a5c2809eb7d141154212f39c3a6c42a10f05ea31b9447bc3a2c"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-022.txt",
+          "bytes": 159959,
+          "sha256": "173c417a86c26d40f0489466e8b3c6b547a98e8e581c9a6e92b0d966a4413ede"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-023.txt",
+          "bytes": 159955,
+          "sha256": "385a71d37af645e4c08070798de8c1c97e2c20adb27afea18bf27620a72f60c7"
+        },
+        {
+          "path": "build-logs/normal-cli-attempt-8.part-024.txt",
+          "bytes": 63955,
+          "sha256": "0787d80d71e4b374329cebf282839f56dc2678c2d7788b640347cdffe425e8ed"
+        }
+      ],
+      "exact_reassembly_verified": true
+    }
+  ]
+}

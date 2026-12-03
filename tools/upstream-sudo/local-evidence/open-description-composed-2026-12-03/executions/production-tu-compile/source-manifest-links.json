@@ -1,0 +1,12 @@
+{
+  "before": {
+    "path": "source-manifests/decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json",
+    "bytes": 688619,
+    "sha256": "decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7"
+  },
+  "after": {
+    "path": "source-manifests/decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json",
+    "bytes": 688619,
+    "sha256": "decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7"
+  }
+}

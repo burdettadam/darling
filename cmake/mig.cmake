@@ -1,5 +1,6 @@
 # Every MIG output depends on this file, so changing how stubs are generated regenerates them.
 set(MIG_CMAKE_FILE "${CMAKE_CURRENT_LIST_FILE}")
+include(darling_mig_metadata)
 
 function(mig defFileName)
         set(MIG_EXECUTABLE "${CMAKE_BINARY_DIR}/build-mig")
@@ -105,6 +106,8 @@ function(mig defFileName)
 			target_compile_options(${bareName}_xtrace_mig PRIVATE
 				"-I" "${CMAKE_SOURCE_DIR}/src/xtrace/include"
 				"-Wno-extern-initializer")
+			darling_declare_guest_mig_output(TARGET "${bareName}_xtrace_mig"
+				NAME "lib${bareName}_xtrace_mig.dylib" COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 			install(TARGETS ${bareName}_xtrace_mig DESTINATION "libexec/darling/usr/lib/darling/xtrace-mig/")
 		endif (NOT TARGET ${bareName}_xtrace_mig AND NOT MIG_NO_XTRACE)
 	endforeach()

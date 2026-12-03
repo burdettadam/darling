@@ -1,0 +1,7629 @@
+{
+  "kind": "actual-staged-undeclared-path-distribution",
+  "source_root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "inventory_sha256": "a5abd1cfdef683c009e2a64effca19fcf039c877a4013d3d9a0b0dce307021d6",
+  "configured_graph_sha256": "90e87dd00e1e00c92f4dfadd0f97a56be36d65e6c257fbc1e830c46fa806d23c",
+  "guest_paths": 11847,
+  "undeclared_paths": 11169,
+  "all_by_top_level": [
+    {
+      "path": "usr",
+      "entries": 10507
+    },
+    {
+      "path": "System",
+      "entries": 1113
+    },
+    {
+      "path": "private",
+      "entries": 122
+    },
+    {
+      "path": "bin",
+      "entries": 50
+    },
+    {
+      "path": "Library",
+      "entries": 35
+    },
+    {
+      "path": "sbin",
+      "entries": 12
+    },
+    {
+      "path": "Volumes",
+      "entries": 3
+    },
+    {
+      "path": "dev",
+      "entries": 1
+    },
+    {
+      "path": "etc",
+      "entries": 1
+    },
+    {
+      "path": "proc",
+      "entries": 1
+    },
+    {
+      "path": "tmp",
+      "entries": 1
+    },
+    {
+      "path": "var",
+      "entries": 1
+    }
+  ],
+  "undeclared_by_top_level": [
+    {
+      "path": "usr",
+      "entries": 10311
+    },
+    {
+      "path": "System",
+      "entries": 691
+    },
+    {
+      "path": "private",
+      "entries": 106
+    },
+    {
+      "path": "bin",
+      "entries": 46
+    },
+    {
+      "path": "sbin",
+      "entries": 10
+    },
+    {
+      "path": "Library",
+      "entries": 5
+    }
+  ],
+  "undeclared_by_two_levels": [
+    {
+      "path": "usr/share",
+      "entries": 9588
+    },
+    {
+      "path": "System/Library",
+      "entries": 691
+    },
+    {
+      "path": "usr/lib",
+      "entries": 316
+    },
+    {
+      "path": "usr/bin",
+      "entries": 268
+    },
+    {
+      "path": "private/etc",
+      "entries": 85
+    },
+    {
+      "path": "usr/man",
+      "entries": 50
+    },
+    {
+      "path": "usr/sbin",
+      "entries": 40
+    },
+    {
+      "path": "usr/libexec",
+      "entries": 27
+    },
+    {
+      "path": "private/var",
+      "entries": 21
+    },
+    {
+      "path": "usr/include",
+      "entries": 17
+    },
+    {
+      "path": "usr/info",
+      "entries": 5
+    },
+    {
+      "path": "Library/Developer",
+      "entries": 2
+    },
+    {
+      "path": "Library/Documentation",
+      "entries": 2
+    },
+    {
+      "path": "bin/zmore",
+      "entries": 1
+    },
+    {
+      "path": "bin/zcat",
+      "entries": 1
+    },
+    {
+      "path": "bin/zsh",
+      "entries": 1
+    },
+    {
+      "path": "bin/shar",
+      "entries": 1
+    },
+    {
+      "path": "bin/sync",
+      "entries": 1
+    },
+    {
+      "path": "sbin/route",
+      "entries": 1
+    },
+    {
+      "path": "bin/zforce",
+      "entries": 1
+    },
+    {
+      "path": "bin/cksum",
+      "entries": 1
+    },
+    {
+      "path": "bin/ps",
+      "entries": 1
+    },
+    {
+      "path": "bin/rm",
+      "entries": 1
+    },
+    {
+      "path": "sbin/nologin",
+      "entries": 1
+    },
+    {
+      "path": "bin/dd",
+      "entries": 1
+    },
+    {
+      "path": "bin/ls",
+      "entries": 1
+    },
+    {
+      "path": "bin/grep",
+      "entries": 1
+    },
+    {
+      "path": "bin/bash",
+      "entries": 1
+    },
+    {
+      "path": "bin/csh",
+      "entries": 1
+    },
+    {
+      "path": "sbin/dynamic_pager",
+      "entries": 1
+    },
+    {
+      "path": "Library/KernelCollections",
+      "entries": 1
+    },
+    {
+      "path": "bin/expr",
+      "entries": 1
+    },
+    {
+      "path": "bin/sh",
+      "entries": 1
+    },
+    {
+      "path": "bin/znew",
+      "entries": 1
+    },
+    {
+      "path": "bin/ln",
+      "entries": 1
+    },
+    {
+      "path": "bin/stty",
+      "entries": 1
+    },
+    {
+      "path": "bin/unlink",
+      "entries": 1
+    },
+    {
+      "path": "bin/chmod",
+      "entries": 1
+    },
+    {
+      "path": "sbin/halt",
+      "entries": 1
+    },
+    {
+      "path": "bin/fgrep",
+      "entries": 1
+    },
+    {
+      "path": "bin/kill",
+      "entries": 1
+    },
+    {
+      "path": "bin/bzip2",
+      "entries": 1
+    },
+    {
+      "path": "bin/cat",
+      "entries": 1
+    },
+    {
+      "path": "bin/cp",
+      "entries": 1
+    },
+    {
+      "path": "bin/date",
+      "entries": 1
+    },
+    {
+      "path": "sbin/rtsol",
+      "entries": 1
+    },
+    {
+      "path": "bin/pwd",
+      "entries": 1
+    },
+    {
+      "path": "bin/mknod",
+      "entries": 1
+    },
+    {
+      "path": "bin/mv",
+      "entries": 1
+    },
+    {
+      "path": "bin/df",
+      "entries": 1
+    },
+    {
+      "path": "sbin/dmesg",
+      "entries": 1
+    },
+    {
+      "path": "bin/tcsh",
+      "entries": 1
+    },
+    {
+      "path": "bin/readlink",
+      "entries": 1
+    },
+    {
+      "path": "bin/wait4path",
+      "entries": 1
+    },
+    {
+      "path": "bin/gzexe",
+      "entries": 1
+    },
+    {
+      "path": "bin/rmdir",
+      "entries": 1
+    },
+    {
+      "path": "sbin/ifconfig",
+      "entries": 1
+    },
+    {
+      "path": "bin/ed",
+      "entries": 1
+    },
+    {
+      "path": "sbin/shutdown",
+      "entries": 1
+    },
+    {
+      "path": "bin/stat",
+      "entries": 1
+    },
+    {
+      "path": "bin/sleep",
+      "entries": 1
+    },
+    {
+      "path": "bin/du",
+      "entries": 1
+    },
+    {
+      "path": "bin/zdiff",
+      "entries": 1
+    },
+    {
+      "path": "bin/echo",
+      "entries": 1
+    },
+    {
+      "path": "bin/pax",
+      "entries": 1
+    },
+    {
+      "path": "sbin/reboot",
+      "entries": 1
+    },
+    {
+      "path": "bin/test",
+      "entries": 1
+    },
+    {
+      "path": "bin/mkdir",
+      "entries": 1
+    },
+    {
+      "path": "bin/egrep",
+      "entries": 1
+    },
+    {
+      "path": "sbin/netstat",
+      "entries": 1
+    }
+  ],
+  "undeclared_by_three_levels": [
+    {
+      "path": "usr/share/terminfo",
+      "entries": 2727
+    },
+    {
+      "path": "usr/share/vim",
+      "entries": 2016
+    },
+    {
+      "path": "usr/share/locale",
+      "entries": 1683
+    },
+    {
+      "path": "usr/share/zsh",
+      "entries": 1259
+    },
+    {
+      "path": "usr/share/man",
+      "entries": 1083
+    },
+    {
+      "path": "usr/share/file",
+      "entries": 322
+    },
+    {
+      "path": "System/Library/OpenSSL",
+      "entries": 305
+    },
+    {
+      "path": "usr/share/groff",
+      "entries": 287
+    },
+    {
+      "path": "System/Library/DirectoryServices",
+      "entries": 266
+    },
+    {
+      "path": "usr/share/doc",
+      "entries": 72
+    },
+    {
+      "path": "usr/share/calendar",
+      "entries": 61
+    },
+    {
+      "path": "System/Library/User Template",
+      "entries": 53
+    },
+    {
+      "path": "usr/lib/darling",
+      "entries": 47
+    },
+    {
+      "path": "usr/lib/swift",
+      "entries": 43
+    },
+    {
+      "path": "usr/lib/zsh",
+      "entries": 40
+    },
+    {
+      "path": "usr/share/local",
+      "entries": 37
+    },
+    {
+      "path": "usr/man/man1",
+      "entries": 29
+    },
+    {
+      "path": "usr/lib/system",
+      "entries": 25
+    },
+    {
+      "path": "System/Library/LaunchDaemons",
+      "entries": 23
+    },
+    {
+      "path": "usr/lib/pam",
+      "entries": 19
+    },
+    {
+      "path": "usr/share/utf8encodings",
+      "entries": 18
+    },
+    {
+      "path": "private/etc/periodic",
+      "entries": 17
+    },
+    {
+      "path": "usr/man/man7",
+      "entries": 15
+    },
+    {
+      "path": "usr/include/lzma",
+      "entries": 15
+    },
+    {
+      "path": "System/Library/Security",
+      "entries": 15
+    },
+    {
+      "path": "System/Library/Frameworks",
+      "entries": 12
+    },
+    {
+      "path": "private/etc/pam.d",
+      "entries": 12
+    },
+    {
+      "path": "usr/share/misc",
+      "entries": 10
+    },
+    {
+      "path": "usr/lib/sasl2",
+      "entries": 10
+    },
+    {
+      "path": "System/Library/Extensions",
+      "entries": 9
+    },
+    {
+      "path": "private/etc/asl",
+      "entries": 9
+    },
+    {
+      "path": "private/var/root",
+      "entries": 7
+    },
+    {
+      "path": "usr/share/dict",
+      "entries": 7
+    },
+    {
+      "path": "private/var/db",
+      "entries": 5
+    },
+    {
+      "path": "usr/man/man5",
+      "entries": 5
+    },
+    {
+      "path": "private/etc/ssl",
+      "entries": 5
+    },
+    {
+      "path": "private/etc/ssh",
+      "entries": 4
+    },
+    {
+      "path": "System/Library/CoreServices",
+      "entries": 4
+    },
+    {
+      "path": "usr/libexec/darling-hostcerts",
+      "entries": 4
+    },
+    {
+      "path": "System/Library/LaunchAgents",
+      "entries": 4
+    },
+    {
+      "path": "private/var/mobile",
+      "entries": 4
+    },
+    {
+      "path": "private/var/frontrow",
+      "entries": 4
+    },
+    {
+      "path": "usr/lib/groff",
+      "entries": 3
+    },
+    {
+      "path": "usr/share/recon",
+      "entries": 2
+    },
+    {
+      "path": "private/etc/defaults",
+      "entries": 2
+    },
+    {
+      "path": "usr/share/icu",
+      "entries": 2
+    },
+    {
+      "path": "usr/share/sandbox",
+      "entries": 2
+    },
+    {
+      "path": "private/etc/paths.d",
+      "entries": 2
+    },
+    {
+      "path": "Library/Developer/DarlingCLT",
+      "entries": 2
+    },
+    {
+      "path": "private/etc/newsyslog.d",
+      "entries": 2
+    },
+    {
+      "path": "usr/bin/ssh-keyscan",
+      "entries": 1
+    },
+    {
+      "path": "bin/zmore",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libtls.6.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/locale",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libarchive.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/at",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libz.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libapple_nghttp2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pr",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsqlite3.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/expand",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.0.9.8.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libxslt.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/ttys.embedded",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nc",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/clear",
+      "entries": 1
+    },
+    {
+      "path": "bin/zcat",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libheimdal-asn1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/sdiff",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/jot",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pic",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/groffer",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/users",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/trustd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_printlog",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libicucore.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lastcomm",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ul",
+      "entries": 1
+    },
+    {
+      "path": "bin/zsh",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/basename",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/dyld",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zcat",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/sshd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libobjc-trampolines.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/sort",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_verify",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nice",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/chgrp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/systime",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/whois",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpoll.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_codegen",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/darling-dmg-mount",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libncurses.5.4.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsasl2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/fmt",
+      "entries": 1
+    },
+    {
+      "path": "usr/man",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/bzcat",
+      "entries": 1
+    },
+    {
+      "path": "bin/shar",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/last",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/colrm",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/diskarbitrationd",
+      "entries": 1
+    },
+    {
+      "path": "bin/sync",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tabs",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lookbib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/less",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsqlite3.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/cap_mkdb",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/rtadvd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lam",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libutil1.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/arch",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/head",
+      "entries": 1
+    },
+    {
+      "path": "sbin/route",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/path_helper",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libform.5.4.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/split",
+      "entries": 1
+    },
+    {
+      "path": "bin/zforce",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/patch",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/od",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/unvis",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libexpat.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/login",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/touch",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/csh.cshrc",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libc.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zipgrep",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/telnetd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libmx.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libbsm.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libz.1.2.8.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/cksum",
+      "entries": 1
+    },
+    {
+      "path": "bin/ps",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/chfn",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/machine",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/awk",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/eqn",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/manpaths",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/xxd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsasl2.2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/rm",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_dump",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/scp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/sc_usage",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lessecho",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/diff3",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/notify.conf",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/sed",
+      "entries": 1
+    },
+    {
+      "path": "sbin/nologin",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mklocale",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/toe",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nohup",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/notifyd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libobjc.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tee",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpanel.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/dd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcom_err.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/colcrt",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/accton",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/chsh",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/xar",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/false",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libenergytrace.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/openssl",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/leave",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/netstat",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/batch",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mean",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/zshrc",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/ddns-confgen",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tty",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libSystem.B.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/ls",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/chown",
+      "entries": 1
+    },
+    {
+      "path": "bin/grep",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/time",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/zdump",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/diff",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/join",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/bunzip2",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/security",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/gzcat",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/traceroute",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcharset.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/kern_loader.conf",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/grn",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libxml2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ltop",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/apply",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libbsm.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/bash",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpcre.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/atrun",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/unzipsfx",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/arp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/chpass",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/cpuctl",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/rs",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mmroff",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/talk",
+      "entries": 1
+    },
+    {
+      "path": "usr/info/groff",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/tftp",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.43.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pcregrep",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.42.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/cal",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/dirname",
+      "entries": 1
+    },
+    {
+      "path": "bin/csh",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/uniq",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pre-grohtml",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mkbom",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/zprofile",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libc++abi.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/install",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/dnctl",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libarchive.2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/host",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/finger",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_checkpoint",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcoretls.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/man.conf",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/trace",
+      "entries": 1
+    },
+    {
+      "path": "sbin/dynamic_pager",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zipcloak",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/vm_stat",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nl",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/syslogd",
+      "entries": 1
+    },
+    {
+      "path": "Library/KernelCollections",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/wall",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/afpovertcp.cfg",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/comm",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/cpio",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/groff",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/stat",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/ioalloccount",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/env",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/apropos",
+      "entries": 1
+    },
+    {
+      "path": "bin/expr",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zipsplit",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/plconvert",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/screenrc",
+      "entries": 1
+    },
+    {
+      "path": "bin/sh",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/protocols",
+      "entries": 1
+    },
+    {
+      "path": "bin/znew",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/dig",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpthread.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/ssh-keysign",
+      "entries": 1
+    },
+    {
+      "path": "bin/ln",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/cmp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_deadlock",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libexslt.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/tsig-keygen",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/killall",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libmx.A.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcoretls_cfhelpers.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/sqlite3",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsasl2.2.0.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libdl.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcurl.4.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tic",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcharset.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/stty",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libinfo.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/logname",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/grog",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.46.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ssh-agent",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_archive",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tsort",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/hexdump",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/sysctl",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libbz2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/unlink",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/file",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ssh-copy-id",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/plockstat",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/paste",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zcmp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mesg",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libmenu.5.4.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/chroot",
+      "entries": 1
+    },
+    {
+      "path": "bin/chmod",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_upgrade",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/fseventsd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.44.dylib",
+      "entries": 1
+    },
+    {
+      "path": "sbin/halt",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/xz",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libapr-1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pkgutil",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/bc",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/sftp-server",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/trace",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/nanorc",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/hostname",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.35.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/rarpd",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/getty",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libncurses.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/refer",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libbz2.1.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/sa",
+      "entries": 1
+    },
+    {
+      "path": "bin/fgrep",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tail",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libstdc++.6.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.44.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/hostinfo",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mslutil",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/notifyutil",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/vm_purgeable_stat",
+      "entries": 1
+    },
+    {
+      "path": "bin/kill",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/who",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/plutil",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/newgrp",
+      "entries": 1
+    },
+    {
+      "path": "bin/bzip2",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libtls.16.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/gencat",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libtls.15.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/periodic",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpcap.A.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/man",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tfmtodit",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.48.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/curl",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/csplit",
+      "entries": 1
+    },
+    {
+      "path": "bin/cat",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/installer",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/purge",
+      "entries": 1
+    },
+    {
+      "path": "bin/cp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/slogin",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/grodvi",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/groups",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/aslmanager",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/top",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/find",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/chflags",
+      "entries": 1
+    },
+    {
+      "path": "bin/date",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/ndp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zipinfo",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/defaults",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zip",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ssh-add",
+      "entries": 1
+    },
+    {
+      "path": "sbin/rtsol",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lsmp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/funzip",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/yes",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/telnet",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/lsof",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zlog",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libz.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/info/groff-3",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/shlock",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/rpc",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/iosim",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/filecoordinationd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/troff",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/ac",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/gzip",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/atrm",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libmenu.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/pwd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/renice",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/csh.logout",
+      "entries": 1
+    },
+    {
+      "path": "private/var/msgs",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/ttys",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libbz2.1.0.5.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/cut",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/diffstat",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/dtrace",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/gunzip",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpcreposix.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/shells",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/ioreg",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nsupdate",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libnetwork.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/mknod",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/liblzma.5.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/grolbp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ssh",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/kdumpd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/xargs",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.0.9.7.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/networks",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/tftpd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/afmtodit",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/kpgo",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/grops",
+      "entries": 1
+    },
+    {
+      "path": "Library/Documentation/Acknowledgements.rtf",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/screen",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/hpftodit",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/proc_uuid_policy",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/write",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/dc",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/gdiffmk",
+      "entries": 1
+    },
+    {
+      "path": "bin/mv",
+      "entries": 1
+    },
+    {
+      "path": "bin/df",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/calendar",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/syslog.conf",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/msgs",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/whereis",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ncal",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/paths",
+      "entries": 1
+    },
+    {
+      "path": "sbin/dmesg",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/seq",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/zic",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libxar.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/uuencode",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/printenv",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpam.2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/info/groff-1",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/indxbib",
+      "entries": 1
+    },
+    {
+      "path": "bin/tcsh",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/csh.login",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpam.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/readlink",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/taskpolicy",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libexslt.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/column",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/logger",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/post-grohtml",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/look",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lockstat",
+      "entries": 1
+    },
+    {
+      "path": "bin/wait4path",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/more",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libc++.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/info/groff-2",
+      "entries": 1
+    },
+    {
+      "path": "bin/gzexe",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/banner",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/script",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lsbom",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/soelim",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_hotbackup",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libapr-1.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libz.1.2.5.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/rmdir",
+      "entries": 1
+    },
+    {
+      "path": "usr/include",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/profile",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ipcrm",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_stat",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/charset.alias",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libtls.18.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/vipw",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/neqn",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libtls.20.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/reset",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsasl2.2.0.21.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/trustdFileHelper",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/col",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libexpat.dylib",
+      "entries": 1
+    },
+    {
+      "path": "sbin/ifconfig",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_recover",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/addftinfo",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libresolv.9.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/bashrc",
+      "entries": 1
+    },
+    {
+      "path": "bin/ed",
+      "entries": 1
+    },
+    {
+      "path": "sbin/shutdown",
+      "entries": 1
+    },
+    {
+      "path": "usr/include/lzma.h",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/uudecode",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/comsat",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.dylib",
+      "entries": 1
+    },
+    {
+      "path": "Library/Documentation",
+      "entries": 1
+    },
+    {
+      "path": "bin/stat",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libedit.3.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/memory_pressure",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/sshd-keygen-wrapper",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lkbib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/cron",
+      "entries": 1
+    },
+    {
+      "path": "bin/sleep",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.41.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/getconf",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/makewhatis.local",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tar",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libkrb524.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/coresymbolicationd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libdes425.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/asl.conf",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pagesize",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/gettytab",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libssl.0.9.7.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/du",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pcretest",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mktemp",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/hosts",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libxar.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libiconv.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/grolj4",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/uname",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libgssapi_krb5.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nano",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libedit.2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/whoami",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tput",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpam.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/gcore",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/rtadvd.conf",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/iostat",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/newsyslog",
+      "entries": 1
+    },
+    {
+      "path": "bin/zdiff",
+      "entries": 1
+    },
+    {
+      "path": "bin/echo",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.46.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.0.9.8.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/inputrc",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/ssh-keygen",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libaprutil-1.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/periodic-wrapper",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tr",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpcap.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/pax",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/md5",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/liblzma.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zipnote",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libz.1.2.11.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/atq",
+      "entries": 1
+    },
+    {
+      "path": "sbin/reboot",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libedit.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/units",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tbl",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/nvram",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/rsync",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/securityd",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsasl2.2.0.15.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/tset",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/compress",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/true",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpcre.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcurl.3.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libdtrace.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/services",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/darling-hostcerts-import",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/syslog",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/sftp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/stackshot",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/lsvfs",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/ssh-pkcs11-helper",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libc++.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libproc.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/info",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/ioclasscount",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libm.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/opendirectoryd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zprint",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/unzip",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libutil.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/what",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libform.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/checknr",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/wc",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/pwd_mkdb",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/makewhatis",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/uninstaller",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libz.1.1.3.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libauto.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pathchk",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/grotty",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libicucore.A.dylib",
+      "entries": 1
+    },
+    {
+      "path": "bin/test",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpanel.5.4.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/id",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nslookup",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/bzip2",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/memberd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/unexpand",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/zmore",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcurl.dylib",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/newsyslog.conf",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/ntalkd",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/delv",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/vis",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libaprutil-1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mail",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/getopt",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mailx",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/bsdtar",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libiconv.2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/libexec/secd",
+      "entries": 1
+    },
+    {
+      "path": "bin/mkdir",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libpcreposix.0.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libdbm.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libresolv.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/fold",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libk5crypto.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/infocmp",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/installer",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libobjc.A.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/whatis",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/ftpusers",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/hdiutil",
+      "entries": 1
+    },
+    {
+      "path": "bin/egrep",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libcrypto.35.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/mkfifo",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/which",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/hosts.bridge",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libkrb5.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/nroff",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/printf",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libxslt.1.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/db_load",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/rev",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/biff",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libsasl2.2.0.22.dylib",
+      "entries": 1
+    },
+    {
+      "path": "sbin/netstat",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/pfbtops",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libkrb5support.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libSystem.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/sbin/mkfile",
+      "entries": 1
+    },
+    {
+      "path": "private/etc/update-services.pl",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libxml2.2.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/lib/libkrb4.dylib",
+      "entries": 1
+    },
+    {
+      "path": "usr/bin/latency",
+      "entries": 1
+    }
+  ],
+  "undeclared_types": {
+    "file": 9282,
+    "directory": 760,
+    "symlink": 1127
+  },
+  "resolution": {
+    "one-producer": 10958,
+    "unresolved": 208,
+    "multiple-producers": 3
+  },
+  "one_producer_groups": [
+    {
+      "component": "core",
+      "file": "src/external/ncurses/CMakeLists.txt",
+      "line": 66,
+      "entries": 2727,
+      "types": {
+        "directory": 43,
+        "file": 2684
+      }
+    },
+    {
+      "component": "cli_python_common",
+      "file": "src/external/vim/runtime/CMakeLists.txt",
+      "line": 6,
+      "entries": 1995,
+      "types": {
+        "directory": 76,
+        "file": 1919
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libc/locale/CMakeLists.txt",
+      "line": 90,
+      "entries": 1683,
+      "types": {
+        "directory": 441,
+        "file": 418,
+        "symlink": 824
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 396,
+      "entries": 1149,
+      "types": {
+        "directory": 3,
+        "file": 1146
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/curl/CMakeLists.txt",
+      "line": 263,
+      "entries": 495,
+      "types": {
+        "file": 495
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/CMakeLists.txt",
+      "line": 63,
+      "entries": 401,
+      "types": {
+        "file": 369,
+        "directory": 32
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file/file/CMakeLists.txt",
+      "line": 68,
+      "entries": 320,
+      "types": {
+        "directory": 1,
+        "file": 319
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/openssl_certificates/CMakeLists.txt",
+      "line": 47,
+      "entries": 294,
+      "types": {
+        "symlink": 147,
+        "file": 147
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/files/CMakeLists.txt",
+      "line": 14,
+      "entries": 266,
+      "types": {
+        "directory": 8,
+        "file": 258
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 373,
+      "entries": 92,
+      "types": {
+        "directory": 1,
+        "file": 91
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/liblzma/CMakeLists.txt",
+      "line": 151,
+      "entries": 62,
+      "types": {
+        "directory": 5,
+        "file": 41,
+        "symlink": 16
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/misc_cmds/CMakeLists.txt",
+      "line": 53,
+      "entries": 59,
+      "types": {
+        "directory": 8,
+        "file": 51
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libpcap/CMakeLists.txt",
+      "line": 78,
+      "entries": 58,
+      "types": {
+        "file": 58
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/usertemplate/CMakeLists.txt",
+      "line": 3,
+      "entries": 53,
+      "types": {
+        "directory": 39,
+        "file": 14
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "line": 164,
+      "entries": 51,
+      "types": {
+        "file": 51
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/files/CMakeLists.txt",
+      "line": 8,
+      "entries": 48,
+      "types": {
+        "file": 33,
+        "directory": 15
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/pcre/CMakeLists.txt",
+      "line": 75,
+      "entries": 48,
+      "types": {
+        "file": 48
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/swift/prebuilt_install.cmake",
+      "line": 70,
+      "entries": 40,
+      "types": {
+        "file": 39,
+        "symlink": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/files/CMakeLists.txt",
+      "line": 20,
+      "entries": 38,
+      "types": {
+        "directory": 5,
+        "file": 33
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "line": 96,
+      "entries": 35,
+      "types": {
+        "file": 35
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 100,
+      "entries": 35,
+      "types": {
+        "file": 35
+      }
+    },
+    {
+      "component": "core",
+      "file": "cmake/mig.cmake",
+      "line": 108,
+      "entries": 32,
+      "types": {
+        "file": 32
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/text_cmds/CMakeLists.txt",
+      "line": 121,
+      "entries": 32,
+      "types": {
+        "file": 32
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/text_cmds/CMakeLists.txt",
+      "line": 79,
+      "entries": 31,
+      "types": {
+        "file": 31
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 320,
+      "entries": 23,
+      "types": {
+        "file": 23
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/screen/screen/CMakeLists.txt",
+      "line": 49,
+      "entries": 18,
+      "types": {
+        "directory": 1,
+        "file": 17
+      }
+    },
+    {
+      "component": "cli_python_common",
+      "file": "src/external/vim/runtime/CMakeLists.txt",
+      "line": 4,
+      "entries": 18,
+      "types": {
+        "file": 18
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/files/CMakeLists.txt",
+      "line": 14,
+      "entries": 16,
+      "types": {
+        "directory": 3,
+        "file": 13
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+      "line": 165,
+      "entries": 16,
+      "types": {
+        "file": 16
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 290,
+      "entries": 16,
+      "types": {
+        "file": 16
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 62,
+      "entries": 15,
+      "types": {
+        "file": 15
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/adv_cmds/CMakeLists.txt",
+      "line": 240,
+      "entries": 15,
+      "types": {
+        "file": 15
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/bsm/CMakeLists.txt",
+      "line": 40,
+      "entries": 15,
+      "types": {
+        "file": 15
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/openssl_certificates/CMakeLists.txt",
+      "line": 68,
+      "entries": 13,
+      "types": {
+        "directory": 3,
+        "file": 10
+      }
+    },
+    {
+      "component": "cli_python_common",
+      "file": "src/external/BerkeleyDB/CMakeLists.txt",
+      "line": 256,
+      "entries": 12,
+      "types": {
+        "file": 12
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/tcsh/CMakeLists.txt",
+      "line": 109,
+      "entries": 12,
+      "types": {
+        "file": 12
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "cmake/mig.cmake",
+      "line": 108,
+      "entries": 11,
+      "types": {
+        "file": 11
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/adv_cmds/CMakeLists.txt",
+      "line": 199,
+      "entries": 10,
+      "types": {
+        "file": 10
+      }
+    },
+    {
+      "component": "cli_python_common",
+      "file": "src/external/BerkeleyDB/CMakeLists.txt",
+      "line": 334,
+      "entries": 10,
+      "types": {
+        "file": 10
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libutil/CMakeLists.txt",
+      "line": 39,
+      "entries": 9,
+      "types": {
+        "file": 9
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+      "line": 95,
+      "entries": 8,
+      "types": {
+        "file": 7,
+        "symlink": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libarchive/libarchive/CMakeLists.txt",
+      "line": 210,
+      "entries": 8,
+      "types": {
+        "file": 8
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/openpam/darling/submodules/pam_modules/CMakeLists.txt",
+      "line": 187,
+      "entries": 7,
+      "types": {
+        "file": 7
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 361,
+      "entries": 7,
+      "types": {
+        "file": 7
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/DSTools/CMakeLists.txt",
+      "line": 12,
+      "entries": 7,
+      "types": {
+        "file": 7
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/dyld/CMakeLists.txt",
+      "line": 168,
+      "entries": 7,
+      "types": {
+        "file": 7
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "line": 91,
+      "entries": 6,
+      "types": {
+        "file": 6
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/misc_cmds/CMakeLists.txt",
+      "line": 39,
+      "entries": 6,
+      "types": {
+        "file": 6
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 66,
+      "entries": 6,
+      "types": {
+        "file": 6
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/ncurses/CMakeLists.txt",
+      "line": 64,
+      "entries": 6,
+      "types": {
+        "file": 6
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/OpenDirectory/memberd-21.1/CMakeLists.txt",
+      "line": 30,
+      "entries": 6,
+      "types": {
+        "file": 6
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/bsm/CMakeLists.txt",
+      "line": 60,
+      "entries": 6,
+      "types": {
+        "file": 6
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "line": 175,
+      "entries": 6,
+      "types": {
+        "file": 6
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 75,
+      "entries": 5,
+      "types": {
+        "file": 5
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/mail_cmds/CMakeLists.txt",
+      "line": 39,
+      "entries": 5,
+      "types": {
+        "file": 5
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/misc_cmds/CMakeLists.txt",
+      "line": 42,
+      "entries": 5,
+      "types": {
+        "file": 5
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/zip/unzip/unzip60/CMakeLists.txt",
+      "line": 89,
+      "entries": 5,
+      "types": {
+        "file": 5
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/files/CMakeLists.txt",
+      "line": 6,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/mail_cmds/CMakeLists.txt",
+      "line": 38,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/gnudiff/CMakeLists.txt",
+      "line": 72,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/zip/zip/zip30/CMakeLists.txt",
+      "line": 88,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/bash/CMakeLists.txt",
+      "line": 266,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/bzip2/CMakeLists.txt",
+      "line": 73,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/gnudiff/CMakeLists.txt",
+      "line": 82,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/basic_cmds/CMakeLists.txt",
+      "line": 19,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/zip/zip/zip30/CMakeLists.txt",
+      "line": 91,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libarchive/libarchive/CMakeLists.txt",
+      "line": 219,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/DSTools/CMakeLists.txt",
+      "line": 24,
+      "entries": 4,
+      "types": {
+        "file": 4
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/files/CMakeLists.txt",
+      "line": 3,
+      "entries": 3,
+      "types": {
+        "directory": 2,
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/tcsh/CMakeLists.txt",
+      "line": 86,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 483,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libressl-3.3.6/CMakeLists.txt",
+      "line": 937,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/dig/CMakeLists.txt",
+      "line": 56,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/zip/unzip/unzip60/CMakeLists.txt",
+      "line": 84,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/basic_cmds/CMakeLists.txt",
+      "line": 12,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libressl-2.2.9/CMakeLists.txt",
+      "line": 741,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libressl-2.5.5/CMakeLists.txt",
+      "line": 790,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libressl-2.6.5/CMakeLists.txt",
+      "line": 837,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libressl-2.8.3/CMakeLists.txt",
+      "line": 920,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libressl-3.3.6/CMakeLists.txt",
+      "line": 930,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/IOKitTools/CMakeLists.txt",
+      "line": 15,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/man/CMakeLists.txt",
+      "line": 52,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/doc_cmds/CMakeLists.txt",
+      "line": 20,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/dig/CMakeLists.txt",
+      "line": 64,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/grep/CMakeLists.txt",
+      "line": 72,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/pcre/CMakeLists.txt",
+      "line": 67,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 143,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/IOKitTools/CMakeLists.txt",
+      "line": 22,
+      "entries": 3,
+      "types": {
+        "file": 3
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/text_cmds/CMakeLists.txt",
+      "line": 77,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/adv_cmds/CMakeLists.txt",
+      "line": 215,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/bash/CMakeLists.txt",
+      "line": 257,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/login.tproj/CMakeLists.txt",
+      "line": 24,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 398,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/man/CMakeLists.txt",
+      "line": 46,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bc/CMakeLists.txt",
+      "line": 59,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libarchive/libarchive/CMakeLists.txt",
+      "line": 183,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/doc_cmds/CMakeLists.txt",
+      "line": 18,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/less/CMakeLists.txt",
+      "line": 66,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bomutils/CMakeLists.txt",
+      "line": 15,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/pcre/CMakeLists.txt",
+      "line": 65,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 650,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libxslt/CMakeLists.txt",
+      "line": 76,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/objc4/runtime/CMakeLists.txt",
+      "line": 117,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/openpam/CMakeLists.txt",
+      "line": 101,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/openpam/CMakeLists.txt",
+      "line": 103,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 354,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 313,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/hostcerts/CMakeLists.txt",
+      "line": 15,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bc/CMakeLists.txt",
+      "line": 61,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libarchive/libarchive/CMakeLists.txt",
+      "line": 195,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/curl/CMakeLists.txt",
+      "line": 258,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/dyld/CMakeLists.txt",
+      "line": 162,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/less/CMakeLists.txt",
+      "line": 69,
+      "entries": 2,
+      "types": {
+        "symlink": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/nano/CMakeLists.txt",
+      "line": 48,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libxslt/CMakeLists.txt",
+      "line": 79,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt",
+      "line": 14,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/DirectoryService/CMakeLists.txt",
+      "line": 25,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/doc_cmds/CMakeLists.txt",
+      "line": 26,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/periodic/CMakeLists.txt",
+      "line": 6,
+      "entries": 2,
+      "types": {
+        "file": 2
+      }
+    },
+    {
+      "component": "core_native",
+      "file": "src/external/cctools-port/cctools/ld64/src/CMakeLists.txt",
+      "line": 115,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/dtrace/CMakeLists.txt",
+      "line": 200,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/IOKitUser/CMakeLists.txt",
+      "line": 261,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/IOKitUser/CMakeLists.txt",
+      "line": 260,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/MITKerberosShim/CMakeLists.txt",
+      "line": 28,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/OSX/authd/CMakeLists.txt",
+      "line": 58,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/OSX/authd/CMakeLists.txt",
+      "line": 57,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/keychain/securityd/CMakeLists.txt",
+      "line": 70,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/trust/trustd/CMakeLists.txt",
+      "line": 89,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 497,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt",
+      "line": 20,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/aslmanager.tproj/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt",
+      "line": 20,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/OSX/authd/CMakeLists.txt",
+      "line": 61,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/private-frameworks/CoreSymbolication/CMakeLists.txt",
+      "line": 40,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libnotify/notifyd/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/OpenDirectory/opendirectoryd/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/securityd/CMakeLists.txt",
+      "line": 105,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/syslogd.tproj/CMakeLists.txt",
+      "line": 37,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/trust/trustd/CMakeLists.txt",
+      "line": 88,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/trust/trustd/CMakeLists.txt",
+      "line": 114,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/OpenDirectory/memberd-21.1/CMakeLists.txt",
+      "line": 29,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/talkd.tproj/CMakeLists.txt",
+      "line": 27,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/hostcerts/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/Heimdal/CMakeLists.txt",
+      "line": 450,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 481,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/tftpd.tproj/CMakeLists.txt",
+      "line": 23,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 655,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 656,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 657,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 658,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 659,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 660,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssl/src/CMakeLists.txt",
+      "line": 654,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/OSX/authd/CMakeLists.txt",
+      "line": 59,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/bash/CMakeLists.txt",
+      "line": 252,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/bzip2/CMakeLists.txt",
+      "line": 60,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/grep/CMakeLists.txt",
+      "line": 69,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 79,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sync.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/tcsh/CMakeLists.txt",
+      "line": 83,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "line": 93,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/wait4path/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 71,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 288,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/syslogd.tproj/CMakeLists.txt",
+      "line": 36,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/OSX/authd/CMakeLists.txt",
+      "line": 60,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libtrace/CMakeLists.txt",
+      "line": 38,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/files/CMakeLists.txt",
+      "line": 3,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libedit/CMakeLists.txt",
+      "line": 62,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/man/CMakeLists.txt",
+      "line": 50,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/nano/CMakeLists.txt",
+      "line": 46,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/files/CMakeLists.txt",
+      "line": 16,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libnotify/notifyd/CMakeLists.txt",
+      "line": 28,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/openpam/CMakeLists.txt",
+      "line": 106,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 482,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+      "line": 29,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/screen/screen/CMakeLists.txt",
+      "line": 47,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/syslogd.tproj/CMakeLists.txt",
+      "line": 38,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/dmesg.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/dynamic_pager.tproj/CMakeLists.txt",
+      "line": 16,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/ifconfig.tproj/CMakeLists.txt",
+      "line": 27,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/ping.tproj/CMakeLists.txt",
+      "line": 8,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/nologin.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/reboot.tproj/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/route.tproj/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rtsol.tproj/CMakeLists.txt",
+      "line": 17,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/shutdown.tproj/CMakeLists.txt",
+      "line": 20,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/utils/addftinfo/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/arch.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/at.tproj/CMakeLists.txt",
+      "line": 18,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/awk/CMakeLists.txt",
+      "line": 40,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/chpass.tproj/CMakeLists.txt",
+      "line": 29,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/cpuctl.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/curl/CMakeLists.txt",
+      "line": 250,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/foundation/CMakeLists.txt",
+      "line": 395,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/delv/CMakeLists.txt",
+      "line": 24,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/patch_cmds/CMakeLists.txt",
+      "line": 23,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/dtrace/CMakeLists.txt",
+      "line": 186,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/preproc/eqn/CMakeLists.txt",
+      "line": 24,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file/file/CMakeLists.txt",
+      "line": 63,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/gcore.tproj/CMakeLists.txt",
+      "line": 21,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/getconf.tproj/CMakeLists.txt",
+      "line": 22,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/preproc/grn/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/devices/grodvi/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/roff/groff/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/devices/grolbp/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/devices/grolj4/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/devices/grops/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/devices/grotty/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/darling-dmg/CMakeLists.txt",
+      "line": 174,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/hostinfo.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/utils/hpftodit/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/utils/indxbib/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 70,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/installer/CMakeLists.txt",
+      "line": 54,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/iosim.tproj/CMakeLists.txt",
+      "line": 17,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/kpgo.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/latency.tproj/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/utils/lkbib/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/dtrace/CMakeLists.txt",
+      "line": 190,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/logger.tproj/CMakeLists.txt",
+      "line": 17,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/login.tproj/CMakeLists.txt",
+      "line": 20,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/utils/lookbib/CMakeLists.txt",
+      "line": 16,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/lsmp.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/ltop.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/man/CMakeLists.txt",
+      "line": 44,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/mean.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/memory_pressure.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/mslutil/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/nano/CMakeLists.txt",
+      "line": 43,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/netcat/CMakeLists.txt",
+      "line": 17,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/newgrp.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libnotify/CMakeLists.txt",
+      "line": 44,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/nsupdate/CMakeLists.txt",
+      "line": 37,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libressl-3.3.6/CMakeLists.txt",
+      "line": 931,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/pagesize.tproj/CMakeLists.txt",
+      "line": 3,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/gpatch/CMakeLists.txt",
+      "line": 55,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/utils/pfbtops/CMakeLists.txt",
+      "line": 10,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/preproc/pic/CMakeLists.txt",
+      "line": 16,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/corefoundation/CMakeLists.txt",
+      "line": 242,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/dtrace/CMakeLists.txt",
+      "line": 194,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/foundation/CMakeLists.txt",
+      "line": 400,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/devices/grohtml/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/preproc/html/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/proc_uuid_policy.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/preproc/refer/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/rsync/CMakeLists.txt",
+      "line": 60,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sc_usage.tproj/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 492,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/screen/screen/CMakeLists.txt",
+      "line": 45,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/SecurityTool/macOS/CMakeLists.txt",
+      "line": 78,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 521,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/preproc/soelim/CMakeLists.txt",
+      "line": 10,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/sqlite/CMakeLists.txt",
+      "line": 41,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 477,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 494,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 496,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 529,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 499,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 513,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/stackshot.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/util.tproj/CMakeLists.txt",
+      "line": 25,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/talk.tproj/CMakeLists.txt",
+      "line": 31,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/preproc/tbl/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/telnet.tproj/CMakeLists.txt",
+      "line": 52,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/utils/tfmtodit/CMakeLists.txt",
+      "line": 10,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/top/CMakeLists.txt",
+      "line": 65,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/trace.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/groff/groff/src/roff/troff/CMakeLists.txt",
+      "line": 19,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vm_purgeable_stat.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vm_stat.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/wall.tproj/CMakeLists.txt",
+      "line": 20,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/basic_cmds/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/xar/CMakeLists.txt",
+      "line": 53,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/vim/src/CMakeLists.txt",
+      "line": 166,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/liblzma/CMakeLists.txt",
+      "line": 149,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/zip/unzip/unzip60/CMakeLists.txt",
+      "line": 86,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zlog.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zprint.tproj/CMakeLists.txt",
+      "line": 22,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libiconv/CMakeLists.txt",
+      "line": 79,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/darling-dmg/CMakeLists.txt",
+      "line": 158,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "cmake/mig.cmake",
+      "line": 108,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "cmake/mig.cmake",
+      "line": 108,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/dyld/CMakeLists.txt",
+      "line": 161,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libsystem/CMakeLists.txt",
+      "line": 99,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/nghttp2/CMakeLists.txt",
+      "line": 62,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/apr/apr/apr/CMakeLists.txt",
+      "line": 150,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/apr/apr-util/apr-util/CMakeLists.txt",
+      "line": 110,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libarchive/libarchive/CMakeLists.txt",
+      "line": 164,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libauto/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/bsm/CMakeLists.txt",
+      "line": 37,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/bzip2/CMakeLists.txt",
+      "line": 49,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libcxx/CMakeLists.txt",
+      "line": 105,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libcxxabi/CMakeLists.txt",
+      "line": 74,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libiconv/CMakeLists.txt",
+      "line": 69,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/coretls/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/coretls/CMakeLists.txt",
+      "line": 44,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/curl/CMakeLists.txt",
+      "line": 253,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/dtrace/CMakeLists.txt",
+      "line": 181,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libedit/CMakeLists.txt",
+      "line": 61,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/energytrace/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_python_common",
+      "file": "src/external/expat/CMakeLists.txt",
+      "line": 43,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/ncurses/ncurses/form/CMakeLists.txt",
+      "line": 63,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/Heimdal/CMakeLists.txt",
+      "line": 446,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libiconv/CMakeLists.txt",
+      "line": 48,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/icu/darling/CMakeLists.txt",
+      "line": 87,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/liblzma/CMakeLists.txt",
+      "line": 148,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/ncurses/ncurses/menu/CMakeLists.txt",
+      "line": 48,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/ncurses/ncurses/ncurses/CMakeLists.txt",
+      "line": 192,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/libnetwork/CMakeLists.txt",
+      "line": 139,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/ncurses/ncurses/panel/CMakeLists.txt",
+      "line": 35,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libpcap/CMakeLists.txt",
+      "line": 74,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/pcre/CMakeLists.txt",
+      "line": 48,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/pcre/CMakeLists.txt",
+      "line": 63,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libresolv/CMakeLists.txt",
+      "line": 73,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+      "line": 57,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/sqlite/CMakeLists.txt",
+      "line": 32,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libstdcxx/CMakeLists.txt",
+      "line": 109,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libutil/CMakeLists.txt",
+      "line": 38,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/xar/CMakeLists.txt",
+      "line": 52,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/libxml2/CMakeLists.txt",
+      "line": 85,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/zlib/CMakeLists.txt",
+      "line": 59,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/swift/CMakeLists.txt",
+      "line": 190,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/swift/CMakeLists.txt",
+      "line": 179,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/commoncrypto/CMakeLists.txt",
+      "line": 102,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/compiler-rt/lib/builtins/CMakeLists.txt",
+      "line": 403,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/copyfile/CMakeLists.txt",
+      "line": 29,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/corecrypto/CMakeLists.txt",
+      "line": 103,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libdispatch/CMakeLists.txt",
+      "line": 104,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/dyld/CMakeLists.txt",
+      "line": 160,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/keymgr/CMakeLists.txt",
+      "line": 32,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/xnu/libkern/kxld/CMakeLists.txt",
+      "line": 32,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/removefile/CMakeLists.txt",
+      "line": 25,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/libsystem_asl.tproj/CMakeLists.txt",
+      "line": 52,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libclosure/CMakeLists.txt",
+      "line": 64,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libc/CMakeLists.txt",
+      "line": 241,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/configd/CMakeLists.txt",
+      "line": 47,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/coretls/CMakeLists.txt",
+      "line": 108,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libc/libdarwin/CMakeLists.txt",
+      "line": 51,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/Libinfo/CMakeLists.txt",
+      "line": 84,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/xnu/darling/src/libsystem_kernel/CMakeLists.txt",
+      "line": 87,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libmalloc/CMakeLists.txt",
+      "line": 57,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libnotify/CMakeLists.txt",
+      "line": 43,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libplatform/CMakeLists.txt",
+      "line": 132,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libpthread/src/CMakeLists.txt",
+      "line": 75,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libtrace/CMakeLists.txt",
+      "line": 37,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libunwind/CMakeLists.txt",
+      "line": 65,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libxpc/CMakeLists.txt",
+      "line": 107,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/wordexp-helper.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "line": 348,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt",
+      "line": 16,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/private-frameworks/CoreSymbolication/CMakeLists.txt",
+      "line": 33,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/darling-dmg/CMakeLists.txt",
+      "line": 165,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/hostcerts/CMakeLists.txt",
+      "line": 8,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/hostcerts/CMakeLists.txt",
+      "line": 23,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt",
+      "line": 10,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/kdumpd.tproj/CMakeLists.txt",
+      "line": 8,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/doc_cmds/CMakeLists.txt",
+      "line": 19,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/doc_cmds/CMakeLists.txt",
+      "line": 21,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/talkd.tproj/CMakeLists.txt",
+      "line": 25,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/OpenDirectory/opendirectoryd/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "line": 102,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/periodic/CMakeLists.txt",
+      "line": 5,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/keychain/securityd/CMakeLists.txt",
+      "line": 69,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 515,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 501,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 507,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 523,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/telnetd.tproj/CMakeLists.txt",
+      "line": 38,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/tftp.tproj/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/tftpd.tproj/CMakeLists.txt",
+      "line": 21,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/trust/trustd/CMakeLists.txt",
+      "line": 87,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/trust/trustd/CMakeLists.txt",
+      "line": 113,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/ac.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/accton.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/arp.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/aslmanager.tproj/CMakeLists.txt",
+      "line": 24,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 86,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "line": 105,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/confgen/CMakeLists.txt",
+      "line": 49,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/dnctl/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/foundation/services/filecoordinationd/CMakeLists.txt",
+      "line": 19,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+      "line": 31,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/iostat.tproj/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/lsof/CMakeLists.txt",
+      "line": 84,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/OpenDirectory/memberd-21.1/CMakeLists.txt",
+      "line": 28,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/mkfile.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/ndp.tproj/CMakeLists.txt",
+      "line": 17,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/netstat.tproj/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/newsyslog/CMakeLists.txt",
+      "line": 5,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libnotify/notifyd/CMakeLists.txt",
+      "line": 25,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/nvram.tproj/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/periodic/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/purge.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/pwd_mkdb.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rarpd.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+      "line": 23,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sa.tproj/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/securityd/CMakeLists.txt",
+      "line": 104,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/openssh/CMakeLists.txt",
+      "line": 480,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sysctl.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/syslogd.tproj/CMakeLists.txt",
+      "line": 35,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/taskpolicy.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vifs.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/traceroute.tproj/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vipw.tproj/CMakeLists.txt",
+      "line": 8,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zdump.tproj/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zic.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file/file/CMakeLists.txt",
+      "line": 66,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/icu/darling/CMakeLists.txt",
+      "line": 91,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/at.tproj/CMakeLists.txt",
+      "line": 20,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/awk/CMakeLists.txt",
+      "line": 43,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/chpass.tproj/CMakeLists.txt",
+      "line": 34,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/foundation/CMakeLists.txt",
+      "line": 396,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/delv/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/patch_cmds/CMakeLists.txt",
+      "line": 25,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file/file/CMakeLists.txt",
+      "line": 71,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/gcore.tproj/CMakeLists.txt",
+      "line": 23,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/getconf.tproj/CMakeLists.txt",
+      "line": 24,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/iosim.tproj/CMakeLists.txt",
+      "line": 19,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/latency.tproj/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/logger.tproj/CMakeLists.txt",
+      "line": 18,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/login.tproj/CMakeLists.txt",
+      "line": 22,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/lsmp.tproj/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/ltop.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/memory_pressure.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/mslutil/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/netcat/CMakeLists.txt",
+      "line": 16,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/netstat.tproj/CMakeLists.txt",
+      "line": 28,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/newgrp.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libnotify/CMakeLists.txt",
+      "line": 45,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/nsupdate/CMakeLists.txt",
+      "line": 39,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/libressl-3.3.6/CMakeLists.txt",
+      "line": 933,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/pagesize.tproj/CMakeLists.txt",
+      "line": 5,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/gpatch/CMakeLists.txt",
+      "line": 56,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/proc_uuid_policy.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/rsync/CMakeLists.txt",
+      "line": 61,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sc_usage.tproj/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/screen/screen/CMakeLists.txt",
+      "line": 48,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/security/SecurityTool/macOS/CMakeLists.txt",
+      "line": 79,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/util.tproj/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/talk.tproj/CMakeLists.txt",
+      "line": 32,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/tcsh/CMakeLists.txt",
+      "line": 88,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/telnet.tproj/CMakeLists.txt",
+      "line": 53,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/tftp.tproj/CMakeLists.txt",
+      "line": 27,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/top/CMakeLists.txt",
+      "line": 67,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/trace.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_python_common",
+      "file": "src/external/vim/runtime/CMakeLists.txt",
+      "line": 3,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vm_purgeable_stat.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vm_stat.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/wait4path/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/wall.tproj/CMakeLists.txt",
+      "line": 21,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/xar/CMakeLists.txt",
+      "line": 54,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/libxml2/CMakeLists.txt",
+      "line": 88,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libxslt/CMakeLists.txt",
+      "line": 78,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zlog.tproj/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zprint.tproj/CMakeLists.txt",
+      "line": 24,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libkqueue/CMakeLists.txt",
+      "line": 147,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file/file/CMakeLists.txt",
+      "line": 72,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/libxml2/CMakeLists.txt",
+      "line": 89,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/adv_cmds/CMakeLists.txt",
+      "line": 241,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file/file/CMakeLists.txt",
+      "line": 73,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/man/CMakeLists.txt",
+      "line": 53,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/nano/CMakeLists.txt",
+      "line": 49,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/newsyslog/CMakeLists.txt",
+      "line": 7,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/nologin.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/files/CMakeLists.txt",
+      "line": 4,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+      "line": 27,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sysctl.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/syslogd.tproj/CMakeLists.txt",
+      "line": 40,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/basic_cmds/CMakeLists.txt",
+      "line": 28,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/text_cmds/CMakeLists.txt",
+      "line": 123,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_gui_common",
+      "file": "src/external/DirectoryService/CMakeLists.txt",
+      "line": 23,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "line": 141,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/ac.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/accton.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/arp.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/aslmanager.tproj/CMakeLists.txt",
+      "line": 25,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/atrun.tproj/CMakeLists.txt",
+      "line": 18,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/mail_cmds/CMakeLists.txt",
+      "line": 46,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/cpuctl.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/bind9/bind9/bin/confgen/CMakeLists.txt",
+      "line": 52,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/dmesg.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/dnctl/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/dynamic_pager.tproj/CMakeLists.txt",
+      "line": 18,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/getty.tproj/CMakeLists.txt",
+      "line": 12,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/hostinfo.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/ifconfig.tproj/CMakeLists.txt",
+      "line": 29,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/installer/CMakeLists.txt",
+      "line": 62,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/iostat.tproj/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/kdumpd.tproj/CMakeLists.txt",
+      "line": 10,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/lsof/CMakeLists.txt",
+      "line": 85,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/OpenDirectory/memberd-21.1/CMakeLists.txt",
+      "line": 33,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/mkfile.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/ndp.tproj/CMakeLists.txt",
+      "line": 19,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "system",
+      "file": "src/external/crontabs/newsyslog/CMakeLists.txt",
+      "line": 6,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/nologin.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/libnotify/notifyd/CMakeLists.txt",
+      "line": 27,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/talkd.tproj/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/nvram.tproj/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/ping.tproj/CMakeLists.txt",
+      "line": 10,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/purge.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/pwd_mkdb.tproj/CMakeLists.txt",
+      "line": 15,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rarpd.tproj/CMakeLists.txt",
+      "line": 13,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/reboot.tproj/CMakeLists.txt",
+      "line": 19,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/route.tproj/CMakeLists.txt",
+      "line": 14,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rtadvd.tproj/CMakeLists.txt",
+      "line": 25,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/rtsol.tproj/CMakeLists.txt",
+      "line": 19,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sa.tproj/CMakeLists.txt",
+      "line": 16,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/shutdown.tproj/CMakeLists.txt",
+      "line": 22,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sync.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/sysctl.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "core",
+      "file": "src/external/syslog/syslogd.tproj/CMakeLists.txt",
+      "line": 39,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/taskpolicy.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/telnetd.tproj/CMakeLists.txt",
+      "line": 39,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/remote_cmds/tftpd.tproj/CMakeLists.txt",
+      "line": 22,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/network_cmds/traceroute.tproj/CMakeLists.txt",
+      "line": 17,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vifs.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/vipw.tproj/CMakeLists.txt",
+      "line": 10,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zdump.tproj/CMakeLists.txt",
+      "line": 9,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zic.tproj/CMakeLists.txt",
+      "line": 11,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/misc_cmds/CMakeLists.txt",
+      "line": 58,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli",
+      "file": "src/external/system_cmds/zprint.tproj/CMakeLists.txt",
+      "line": 26,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    },
+    {
+      "component": "cli_python_common",
+      "file": "src/external/vim/CMakeLists.txt",
+      "line": 6,
+      "entries": 1,
+      "types": {
+        "file": 1
+      }
+    }
+  ],
+  "mapping_limits": [
+    "Explicit installer destinations are attributed to their configured source producer.",
+    "Directory rules are matched only when the source path kind and installed regular-file hash or literal symlink target agree; directories have kind/path matching only.",
+    "Multiple matching producers remain ambiguous; unresolved install(CODE), generated ancestors and other outputs are not guessed.",
+    "Producer and native ownership observations do not author guest policy or establish complete metadata coverage."
+  ],
+  "guest_execution": false,
+  "production_source_changes": false
+}

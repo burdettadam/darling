@@ -1,0 +1,53 @@
+{
+  "kind": "closed-normal-cli-build-install-census-checkpoint",
+  "root": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "server": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+  "selected_repositories": 147,
+  "exact_clean_repositories": 147,
+  "full_build": {
+    "attempt": 9,
+    "exit_code": 0,
+    "seconds": 369.227,
+    "source_unchanged": true
+  },
+  "failed_full_attempts_preserved_here": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "earlier_attempts_1_to_4": "Preserved in the already published30501b0 typed-resume checkpoint; not duplicated here.",
+  "private_install": {
+    "exit_code": 0,
+    "seconds": 9.014,
+    "source_unchanged": true,
+    "stage": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/stage-normal-cli-1d8f70d-attempt-1"
+  },
+  "guest_paths": 11847,
+  "native_objects_including_root": 11848,
+  "declared_paths": 523,
+  "undeclared_paths": 11324,
+  "payload_bytes": 269552627,
+  "actual_hardlink_groups": 0,
+  "metadata_partial": true,
+  "image_entry_limit": 4096,
+  "authority_object_limit": 1024,
+  "fits_either_limit": false,
+  "full_image_published": false,
+  "native_owner_protected": false,
+  "guest_execution": false,
+  "sudo_replacement_qualified": false,
+  "production_source_changes": false,
+  "new_hdr_providers": [
+    "IOStorageFamily33178aef",
+    "IONetworkingFamily28afb431"
+  ],
+  "prior_unclosed_hdr_providers": [
+    "mDNSResponder7e38ef56",
+    "librpcsvc0cc1d42e"
+  ],
+  "known_install_warning": "Historical CMP0012 literal TRUE guard warning preserved. Parent has separately corrected the later root composition with actual component controls.",
+  "maximum_file_bytes": 160000,
+  "binary_artifacts_included": false
+}

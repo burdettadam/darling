@@ -1,0 +1,70 @@
+{
+  "kind": "private-normal-cli-installation",
+  "time_utc": "2026-12-03T19:10:35.993111+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "seconds": 7.9,
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--install",
+    "/workspace/scratch/77906fa79d60/normal-cli-build"
+  ],
+  "stage": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/stage-normal-cli-c91f648-attempt-1",
+  "source_before": {
+    "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "server_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_after": {
+    "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "server_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_unchanged": true,
+  "build_receipt": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/full-normal-cli-c91f648-attempt-1.json",
+  "build_receipt_sha256": "779bdc4a53973271b11ce7b23a8fb7dabbe0405befcfe395ef593ec2d4cfd5fc",
+  "capacity_before": 8606851072,
+  "capacity_after": 8302014464,
+  "reserve_bytes": 3221225472,
+  "samples": [
+    {
+      "elapsed_seconds": 0.0,
+      "available_disk_bytes": 8606846976
+    },
+    {
+      "elapsed_seconds": 1.004,
+      "available_disk_bytes": 8530755584
+    },
+    {
+      "elapsed_seconds": 2.006,
+      "available_disk_bytes": 8506175488
+    },
+    {
+      "elapsed_seconds": 3.006,
+      "available_disk_bytes": 8434081792
+    },
+    {
+      "elapsed_seconds": 4.009,
+      "available_disk_bytes": 8395587584
+    },
+    {
+      "elapsed_seconds": 5.009,
+      "available_disk_bytes": 8325226496
+    },
+    {
+      "elapsed_seconds": 6.01,
+      "available_disk_bytes": 8303194112
+    }
+  ],
+  "log": "stage-normal-cli-c91f648-attempt-1.log",
+  "log_sha256": "712da2380f0cda662f6f8b19b925c301c2a3ca5c99c81de0e078feb949b01c2c",
+  "system_installation": false,
+  "installed_program_execution": false,
+  "guest_execution": false,
+  "runtime_qualified": false,
+  "explicit_prefix_override": false,
+  "component_filter": null,
+  "strip": false
+}

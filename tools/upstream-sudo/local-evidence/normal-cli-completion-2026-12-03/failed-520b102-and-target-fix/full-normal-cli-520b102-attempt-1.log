@@ -1,0 +1,101 @@
+[  0%] Built target bsdln
+[  0%] Built target x86_64-apple-darwin20-ar
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target stuff
+[  0%] Built target getuuid
+[  0%] Built target stuff_edit
+[  0%] Built target elfdep
+[  0%] Built target iconset2icns
+[  0%] Built target adhoc-sign
+[  0%] Building CXX object src/hosttools/CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o
+[  0%] Built target corebluetooth_wire_test
+[  0%] Built target wrapgen
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target rtsig
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target migcom
+[  0%] Built target dserver_message_recv_test
+[  0%] Built target dserver_message_recv_reuse_test
+[  0%] Built target dserver_message_send_test
+[  0%] Built target dserver_message_direct_send_test
+[  0%] Built target dserver_message_credentials_test
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_workqueue_inline_test.dir/host/workqueue_inline_test.cpp.o
+[  0%] Linking CXX executable darling-coredump
+[  0%] Built target darling-coredump
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_workqueue_prepared_test.dir/host/workqueue_prepared_test.cpp.o
+[  0%] Linking CXX executable dserver_workqueue_inline_test
+[  0%] Built target dserver_workqueue_inline_test
+[  0%] Built target dserver_stack_pool_test
+[  0%] Built target dserver_registry_test
+[  0%] Built target dserver_task_credentials_test
+[  0%] Built target dserver_credential_pairs_test
+[  0%] Built target dserver_fork_reservation_test
+[  0%] Built target dserver_fork_completion_test
+[  0%] Built target dserver_fork_snapshot_test
+[  0%] Built target dserver_task_construction_test
+[  0%] Built target dserver_logging_test
+[  0%] Built target dserver_system_config_test
+[  0%] Built target dserver_platform_identity_test
+[  0%] Built target dserver_iosurface_registry_test
+[  0%] Built target dserver_prefix_setup_test
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_run_mode_test.dir/host/run_mode_test.cpp.o
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_run_mode_test.dir/__/src/run-mode.cpp.o
+[  0%] Linking CXX executable dserver_run_mode_test
+[  0%] Built target dserver_run_mode_test
+[  0%] Built target dserver_process_memory_test
+[  0%] Built target dserver_test_rpc
+[  0%] Built target dserver_identity_readers_test
+[  0%] Built target dserver_mach_sq_attach_test
+[  0%] Built target dserver_test_call_inc
+[  0%] Built target dserver_arg_parse_test
+[  0%] Built target dserver_process_fork_architecture_test
+[  0%] Built target dserver_process_state_test
+[  0%] Built target dserver_prefix_preinit_test
+[  0%] Built target dserver_launchd_handshake_test
+[  0%] Built target dserver_guest_core_limit_test
+[  0%] Built target dserver_thread_discovery_test
+[  0%] Built target dserver_thread_registration_test
+[  0%] Built target dserver_ordinary_lifetime_test
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_ordinary_lifetime_scheduler_test.dir/host/ordinary_lifetime_scheduler_test.cpp.o
+[  0%] Linking CXX executable dserver_workqueue_prepared_test
+[  0%] Built target dserver_workqueue_prepared_test
+[  0%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_impersonation_admission_test.dir/host/impersonation_admission_test.cpp.o
+[  0%] Linking CXX executable dserver_ordinary_lifetime_scheduler_test
+[  0%] Built target dserver_ordinary_lifetime_scheduler_test
+[  1%] Built target dserver_machport_admission_test
+[  1%] Built target dserver_microthread_migration_test
+[  1%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_cleanup_test.dir/host/kernel_cleanup_test.cpp.o
+[  1%] Linking CXX executable dserver_kernel_cleanup_test
+[  1%] Linking CXX executable dserver_impersonation_admission_test
+[  1%] Built target dserver_kernel_cleanup_test
+[  1%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_async_test.cpp.o
+[  1%] Built target dserver_impersonation_admission_test
+[  1%] Built target dserver_process_maps_test
+[  1%] Built target dserver_pthread_cancel_test
+[  1%] Built target dserver_exception_codes_test
+[  1%] Built target dserver_rpc_reply_fd_test
+[  1%] Built target dserver_filesystem_object_test
+[  1%] Built target dserver_filesystem_records_test
+[  1%] Built target dserver_filesystem_account_test
+[  1%] Built target dserver_filesystem_authority_test
+[  1%] Built target dserver_filesystem_path_bound_test
+[  1%] Built target dserver_filesystem_path_context_test
+[  1%] Built target dserver_filesystem_path_resolver_test
+[  1%] Built target dserver_filesystem_identity_profile_test
+[  1%] Built target dserver_filesystem_path_mutations_test
+[  1%] Built target dserver_image_generation_authority_test
+[  1%] Built target dserver_process_info_test
+[  1%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/host/process_filesystem_test.cpp:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/host/process-filesystem-stubs/darlingserver/process.hpp:6:
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include/darlingserver/rpc.h:218:51: error: unused function 'dserver_callnum_to_string' [-Werror,-Wunused-function]
+  218 | __attribute__((always_inline)) static const char* dserver_callnum_to_string(dserver_callnum_t callnum) {
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[2]: *** [src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/build.make:85: src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:15672: src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[  1%] Linking CXX executable dserver_kernel_async_test
+[  1%] Built target dserver_kernel_async_test
+gmake: *** [Makefile:146: all] Error 2

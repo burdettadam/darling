@@ -1742,11 +1742,11 @@ class GuestMetadataDeclarations(unittest.TestCase):
             self.assertEqual(set(self.catalog(project.build)), {'dir', 'direct', 'dir2'})
 
     def test_record_count_is_bounded(self):
-        body = ('foreach(number RANGE 0 4096)\n'
+        body = ('foreach(number RANGE 0 16384)\n'
                 'darling_declare_guest_metadata(PATH "entry-${number}" TYPE file UID 0 GID 0 MODE 0644 COMPONENT core)\n'
                 'endforeach()\n')
         project = self.configure(body, expect=False)
-        self.assertIn('at most 4096 records', project.result.stdout)
+        self.assertIn('at most 16384 records', project.result.stdout)
 
     def test_component_count_matches_reader_bound(self):
         body = ('foreach(number RANGE 0 127)\n'

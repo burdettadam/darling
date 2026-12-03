@@ -1,0 +1,4088 @@
+    "sha256": "2bc87d34186fe6524fe89fa1e2d878462c6688134d03880b8bfa1486db297687"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_sigset_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1483,
+    "sha256": "df99c73ecdbde1fcb3a4a22169871e036240452472b8ea70f287456d42593972"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_size_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1468,
+    "sha256": "466586df6a9fa94dbd17fd65ec89aa8252f6784213508cffb8d5da18f5481842"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_socklen_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1465,
+    "sha256": "a747e7fd8c243c7bbbd2f2cfa4b05f56f905e1f013fb2ff230f07a1954fdbf07"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_ssize_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1473,
+    "sha256": "58eb3bdea24b27e6b5fb45e203e476faf2510b5c0aa81a0b45c17b528aa9c192"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_suseconds_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1490,
+    "sha256": "d799ffc16cf29b6559b36d879fc7d5fec80ec3c39502eaef078ae9178eeaf275"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_time_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1468,
+    "sha256": "c0a28cdc5c9c8cf99abea53556895bd8001a6cb13ae6ca9f366955500678b35a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_timespec.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1552,
+    "sha256": "3314f260a6b3ce09c02df185ba2253577b2a268dac05d3cad55f76bb3e8019e8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_timeval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1667,
+    "sha256": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_timeval32.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1618,
+    "sha256": "5d80e8bf5f32db57d31158140f8bfe6b57f2720c89591d1bee3e0bb789a75026"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_timeval64.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1590,
+    "sha256": "76ac085edf939eac51da6b4a605f42ac3b97e9ea69c6f4935a7c5b3c70721226"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_u_char.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1405,
+    "sha256": "50e11dbb6152079cdefd9eaf854e3182496130b651142e0fc08fcd1456802e81"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_u_int.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1401,
+    "sha256": "85e9858c13fdc4fb614948fbcadec5f5973dbf6874b97464044a3b4e23486978"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_u_int16_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1433,
+    "sha256": "9dabbd8280c28416a5ba115355678d2540588df1a7251bd9b4a13e30c309a71b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_u_int32_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1425,
+    "sha256": "196cba7a865c086bba457758d3b2605a4c1299c54a758366b7d420a585895f1d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_u_int64_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1425,
+    "sha256": "d096eee54a5acc2c3cd5cf71256d69198ada8f8d82cdb0a717bc8ed65650ad93"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_u_int8_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1421,
+    "sha256": "7505dbbdf3ecca2b8e585871ad81c0e67a3cb63c97c47abe73fe262e071a3ebb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_u_short.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1409,
+    "sha256": "f78b1ac66a04e293df9a08ce2466401f50075a773c5f64000864b9d59ec4edc9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_ucontext.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2466,
+    "sha256": "d67fecbd5fba1fc876b41b0a69ff080e3d47c9884f3ea4012f8a334ffda62681"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_ucontext64.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2366,
+    "sha256": "3817e3beba12c2c481ddcf9abad5dc4ff36763c312b71e2dccfb7c5279323bf8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_uid_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1458,
+    "sha256": "d2140a65a17943a857381757c0b73a920f35ade41dc9809437c168be457c276a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_uintptr_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1430,
+    "sha256": "d06bd79cba8b4b51ce53211d14531820bf3456225073394ae5e7cc05482722de"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_useconds_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1484,
+    "sha256": "37c49808a92cc4417181adb1530cc24ca11cc89f064c6c0494a1aff981f92870"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user32_itimerval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1653,
+    "sha256": "1f9cd4ad1c7cae980669256bee8dd57b832ea1805586e8adc6c7e0a54a933a57"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user32_ntptimeval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1646,
+    "sha256": "1f2d7048d8e8188c59d63b2bfe320a1c8c970e91d1431e013a789df400ff1816"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user32_timespec.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1614,
+    "sha256": "9089400131e084c3358cab7743cf2d61a54714b5020a9ff0f4767feafee2d0b5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user32_timeval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1635,
+    "sha256": "f46070705759135cc992a6d2e5fb5b326b405a15ad1836c3428d8f54694c899f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user32_timex.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1924,
+    "sha256": "39a27c888dddf9deede676c4ba626bf9e2db4899dd8026e093d19db55b1e68eb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user64_itimerval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1655,
+    "sha256": "faf2f8eed84f9f66372ebbea22a6905ca24ae3dbe864ae55deae914a3ac4c668"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user64_ntptimeval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1646,
+    "sha256": "e96dfde9ad8167764d3fee9e6ed82e98adedb2b9b373a38ad0ad9ee892de9bc8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user64_timespec.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1614,
+    "sha256": "2f1a4255b0d6ff44065e01129e55bb48ce1945a2cea163ef3e81fee3787ffa37"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user64_timeval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1635,
+    "sha256": "813d879dcad2b7b4ef9b8e550144e10556ddc003e34f768d1594ae653653e64e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user64_timex.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1924,
+    "sha256": "d97e0eb77db9d65c61b957523898556d473e9c96b7ca7bd0e5e58e9b5e2ac4e0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user_timespec.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1771,
+    "sha256": "392963851d053be2bae79c3d610c2a24e4013e1efdc896f378aa87ca5d32a94c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_user_timeval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1627,
+    "sha256": "db2121c91df95b1fbcc42c54c3baaadc2d5086c57405d1e2fc0373c42188cb3e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_uuid_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1456,
+    "sha256": "ba8364ff4aed847f5ca3259e27fc2d1920432d02e8e79c7ac57ec043f1dc2842"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_va_list.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1467,
+    "sha256": "031fd812933948912fee2a9fc5c9a7eead7d3276a25e01c5ffde1e59f3c9d707"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_wchar_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1547,
+    "sha256": "f6568627dba9171c53baef6908f69aa626add348d70bd84f8831062584970e93"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types/_wint_t.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1456,
+    "sha256": "f6bb1d228df3635d191ee34fdd786fad6851f679ed9da7d6c48e12d3f437854e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_types.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4117,
+    "sha256": "05c2492e48ffb3929b077b1d191b25495361c87773a761951f9b61b4602b2f3d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/acct.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5331,
+    "sha256": "f5a3776b1c94713a3ea34d6f09849c0f49acbbbce72d8f0350c52a3c09f59991"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/aio.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11814,
+    "sha256": "036fff4d8a5b95039e729e33a420a275125beb7bdf46727c5f287e809f7e13c7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/aio_kern.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2005,
+    "sha256": "66a532908ccf90894aac635a1e0ff26b9908354edabd1ffce00124d355f75348"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/appleapiopts.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2065,
+    "sha256": "efd9793f56c08917cf1ddf5108b78240ede88a5bbc8977d6fdaf1684b6b01c1c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/attr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 27048,
+    "sha256": "6ba17faf79e268c3fb893090023a2d3710eb69bb0e3f850ce18058321b5e7778"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/bitstring.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8927,
+    "sha256": "af88d94539bb94887af6ba662138ace46b7c5330effb37de3b7cde5a4d9a1533"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/bsdtask_info.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6161,
+    "sha256": "0c13845f26f4f98968093e7aae486419832853a92e3c4589cf9f71afa1f16317"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/buf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 54894,
+    "sha256": "4877168c93c115ecc93e55c11dd35906114eb8eeaa1de7eb4a298cee45615830"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/buf_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 15329,
+    "sha256": "e0d9de202a994d9e42d96e2063ade6e3ad8871e663e674395cea40e1743f6e23"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/cdefs.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 39047,
+    "sha256": "5da8400624468e678cf69ec5231aba7e4bd5f89e04a05395e08994b02601cd0b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/clonefile.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2233,
+    "sha256": "b07b85724f11116ec3d33e2c27a6cb9c2b877e8b28b7db201b5d680008453278"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/coalition.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8411,
+    "sha256": "30b7dbe814b11b2d6c61f90bf35d93ec3eda7ccea6b330a2c581024f5ebe2789"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/codedir_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1545,
+    "sha256": "eaa891145e166cb4c3d997ab989004bb00ece7543a868c0b034f28dcaa5472f4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/codesign.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7661,
+    "sha256": "4e78a192601f251a7a2a477eafde43ab1a662e79cdc478782e555ec818b1cb5f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/commpage.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3141,
+    "sha256": "cac69ca211cc1e2e79056018aaa8beb64544b5096ee60868870ea2df69b0aa0e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/conf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10123,
+    "sha256": "c4b9dd8892fe7e1a7bcec829608987984268998be3bfb2b44962fe3a0514997d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/content_protection.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2150,
+    "sha256": "b474233af27611f788693ff0a651ec0f7cfd78bb3894d11ec9ff7036ff1add18"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/cprotect.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7233,
+    "sha256": "ab125e1f0091b39c7eeba8721e529c801a48068ece875581a429eeff8f8309bb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/csr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4317,
+    "sha256": "c62c7e21fbe34f636f8a7aedc92faa8dc0b70069525b12d8a1077aa8958582e4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/decmpfs.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10820,
+    "sha256": "51c90d709dcb2e708a05ac661a0f08f61d86adf229d863b422e36794a52884af"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dir.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4032,
+    "sha256": "68cf90738c122ec49768832973e53a56ffccd0ffcf5d29b689bf8ea5c023656c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dirent.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6003,
+    "sha256": "b423d39dfc553e6fb41f917ca32c10a467465a152a00ef1bafc67983113ee7a0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dis_tables.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1765,
+    "sha256": "9e47d2d1f9355289d743c108f64a40b0189f642fe07168e9cfed4eb604f29925"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/disk.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14015,
+    "sha256": "b722a3e4ec3ae3e1741e0a8c8c9392daf199e483aa04baad17d5705cf3f6f7f0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/disklabel.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14290,
+    "sha256": "8633eae9f36fb9211712298027b093f64521ab63bcc66833126fffe173c2c0b4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/disktab.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4503,
+    "sha256": "22bd32c8d7f0a2a1edb4baa6ff774caea66347e4ac986908e0130284561ee873"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dkstat.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3771,
+    "sha256": "45cb9b5f6395c3e14f4759ef29851372fc766cb7c3ab9d436971c5ce5f45165b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dmap.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4117,
+    "sha256": "35ec1e773383aff8c6b2161724e15d477c9bc1dfe162a527ab4f48162496b9a1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/doc_tombstone.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2682,
+    "sha256": "cdf2a696aeac64db9a17594fa40b7e701378da75f3d7b077750cfca17d04c8e4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/domain.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7921,
+    "sha256": "f46d47f42595afc56a02c75791943e8a7d3392e02b1b568dc957e6850d45057c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dtrace.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 117068,
+    "sha256": "245838d6db1657f2f353b7f73bc4042160859c0dcd06550ae90538e8868746a7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dtrace_glue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16493,
+    "sha256": "517f09ba7935d9918fb1622dac1384e2b9a4e7624100485d6f0804717d092d2d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dtrace_impl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 70407,
+    "sha256": "6bc87d348e3e4ad60ac0700b01ff70e7a6ce5ce96b392c1de3c0daa9055a89d3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/dtrace_ptss.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4299,
+    "sha256": "c62274b045c94f52db4b7c9e4362171684f94c7f3d8db5011239618e0022e2ee"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/errno.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13843,
+    "sha256": "c8a527ee020cee45bf69cd150b0c5743c148863d54bfa29e1193caa6af274f36"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ev.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2336,
+    "sha256": "c9f6a02362e1f75a3d4edadaa8a6fe398d4574a920895fb3926a5fc4f55516c7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/event.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 53342,
+    "sha256": "91cd0489002974b88d7af4d8f1847b56fd504142038669e845c9d8cd14591269"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/eventhandler.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10024,
+    "sha256": "d690e34cf4c3ff678ba93c120e83e4798458448bad377fcff6e35045a9cbcbcc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/eventvar.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14632,
+    "sha256": "b89c3b975acbe3f6bfd90e57a0ebb13fd4e09a1aef40d40747a81a4b6f8677fd"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/exec.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3970,
+    "sha256": "5b72d5974d12fca3cf8b7fb320dbe7762e8e93c187b8dbd4077abd3129404415"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fasttrap.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3802,
+    "sha256": "9e7e025aa3115e3c1b7624d17f1ee8d9ca55edf61df5e40e170b556df814d90e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fasttrap_impl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8321,
+    "sha256": "1148c166fbf3a7f7a4dd50e1a6d27a36f900d1d978c9c7938a6032595f9a63d6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fasttrap_isa.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1777,
+    "sha256": "5c0838cda0f462dfe82fe216cdb6ad6a8a3cc3dd3b4f0ac16204b38e923ae9f0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fbt.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2726,
+    "sha256": "ec27dc3c656a7252452f5fbad7ec60daaf43e60532810a5c6a93cfb9c4e0ae3b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fcntl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 33153,
+    "sha256": "02d4a9cedd50f1914d4c661f56c7b718bc92420ca7a78ce5daaf9265d166356c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/file.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4442,
+    "sha256": "be29fc8063853de1f80771fd1695a6f682cad240645617024f93b8b9570bd025"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/file_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 15084,
+    "sha256": "aba5a16ff2ef1874364a4eb7de1d8b7eec688ea1f1d87b932160d38a79ee3157"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/filedesc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9840,
+    "sha256": "88464bc87b6a2b515a3f171333748a3655f17139fef9c71d239ffe6a02fc2dd1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fileport.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1862,
+    "sha256": "969c6f38a33b2ae631f254fd9765bbd7893df7ad5d460aebcebaa9f9ac818fb0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/filio.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4487,
+    "sha256": "26291b4acd52a706883c4b091b1e477b7e5bca14e81404b1ef18647bac25c9cf"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fsctl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14017,
+    "sha256": "f2bcc3bae50f1ae2f7b76a2855fd0fbae71b0eebae4679f5555b6d14bea9aa0b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fsevents.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6209,
+    "sha256": "1a507752178f6089afdf14f0e1de5e6293da1894e885e2fe726aeee5d363f63a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fsgetpath.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3619,
+    "sha256": "ba592b4e17e485b3bff3c7ebb99e05ee7eee7086f7d2943bddf9ca1ebca832a3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/fslog.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1863,
+    "sha256": "ded5b515cb31f812c9bdc2b2461b9f5a325da24c5c257ff20692aea18a499dfb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/gmon.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9726,
+    "sha256": "b507e4d2558a7c37a478025ebe01db689e7869381d496011c5248d406b0b26cd"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/guarded.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5857,
+    "sha256": "121ca25cd7ad99e06473f1ad49570f09a19bc8b95cd2b7057fb1fa698833c6c6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/imageboot.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2565,
+    "sha256": "0a89050c5fa3413107d6b24e9258a4a364bb755687d595b981916eeb91a1d8d2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/imgact.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8326,
+    "sha256": "49517ec42a6b630e1b6f0bc531d841da6bc38bf13aed2e245b6241692f5d51ad"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/imgsrc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4243,
+    "sha256": "03d10df25d8b93e2bf135c286fc8d463dcea630d1797da1c194a07adbcd0b2e4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ioccom.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4673,
+    "sha256": "b3284ebc39413010e71d77efbae1b5ec71d2cf0b3c9ae9f2095e7fe827976694"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ioctl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4521,
+    "sha256": "5ecf6e340fc981cda526ffd2621fe3c940cfc1eb049d0cc6f75984e3e152975c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ioctl_compat.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10271,
+    "sha256": "3a017ea7bb8dcd35d27e540db1839a2fba0529a50f5d7f6b6a6debf6b3a52eb7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ipc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7429,
+    "sha256": "747cb4f1c6be9e65fb54d59f6cedade53a801111ab55b3945cf0c7b9b99b3758"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ipcs.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3797,
+    "sha256": "deed16684554c7d898b5c65cba0d1b728808a884d8723efa6c89a42278dfa258"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kas_info.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2067,
+    "sha256": "5d631d1ebacfc8aabf765e3269a9be717a4978e0adc6c097cecda6dae279ebfd"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kasl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1803,
+    "sha256": "b14add380b284748afd87fd1ddec38e20bc69ca1f78bca93ec21050d636bbc63"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kauth.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 32168,
+    "sha256": "9dad49a6deb1b9d278714f8893c817de2f51a8f394d7d7fd91916a47f67a9f11"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kdebug.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 47859,
+    "sha256": "03d9a42fb2173fb7d18f4dc7c0d5362a4c40d4fae95c5285af7fb911bf73d47e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kdebug_kernel.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16851,
+    "sha256": "8b15410369db2349fa5b523d707a57104a6d067116d7b820e44536108a5343c8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kdebug_signpost.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2429,
+    "sha256": "8c8ecc78c75ceecae34a17c49209747b27774f1c309f514d1173b486901d0878"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kern_control.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 30071,
+    "sha256": "a6dafa808253f6b59c7b2bf30a393f4a4ccf9d9eb323b870214bdc647fd3b6d6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kern_event.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13116,
+    "sha256": "1c329c73488414b815c5ec558f02e2d7a6f02bdc423eef5005fc40dcafa2ab83"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kern_memorystatus.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 30164,
+    "sha256": "047204ff0b0130c811fa7bb0d5eaae6775368325da2c903445a2e01c76fac9c1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kern_memorystatus_freeze.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7872,
+    "sha256": "321fa2417adf98a75f3a5c98cff6af6dd5394d4a8c6a5051ee692859eab25567"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kern_memorystatus_notify.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2740,
+    "sha256": "e963bbbd09fc7824f36a307f04b61be30d6f12bbaef99b82df52bf278676d467"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kern_overrides.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3656,
+    "sha256": "a275455b8e69fe76254390d57005ec6a8b03cf4e92c68b44e306ecf6023ad459"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kern_sysctl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2206,
+    "sha256": "8b342563abba376ebffb13618dea13aee0238fb676af9a119aec2aa040cc2e7a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kernel.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4470,
+    "sha256": "f82619b03de0f83ffd737fbb8fedb3a4952a35dca3d4b623b9e12467a3f90c30"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kernel_types.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4624,
+    "sha256": "0f991e64f1d9d6b75edc967ebf84882596966b87d971594912b724929332225d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kpi_mbuf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 94157,
+    "sha256": "db0e42d8b61d4671e06144996e30d760edb19f3c8951f45eb41eb5fcd488f1e8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kpi_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1755,
+    "sha256": "40d795f0d5621b81eb80f88e3c927b53e0d66b897c80290d5e0dd074368221d0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kpi_socket.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 27493,
+    "sha256": "5f199b53749357fe20f1c95edaca0d1bf3dfabd7bdd5b30b9324e3e09ccceae5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/kpi_socketfilter.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 33846,
+    "sha256": "06488efb17d75511c498bc183e2521a24339534b146809df5621484f16455e80"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ktrace.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4510,
+    "sha256": "1901ea0d6b25ca25bf34ad89e66fd08ca6a8adf99a75f3f90410148e75000300"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/lctx.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 458,
+    "sha256": "e0a94d25cd39d8e51172e73fda60a15663e6548dd61b61be1ea03883af6af984"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/linker_set.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9575,
+    "sha256": "669425f7252157aff8978684207e0ffa1190a587a3cce7d4f28b623059545353"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/loadable_fs.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4365,
+    "sha256": "87b11d74c0e7171980545ebbb37317b26c6898551900eacd9cf667c1d50dd08c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/lock.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3672,
+    "sha256": "4eb2746b76aa7872a31915b3e0abcda7ab5676dda8f68b20a3ebf6bc9bceab92"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/lockf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5119,
+    "sha256": "371083931c37af1899288be62c452a9a4b8075fded9d64c2aecd3404e2334f45"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/lockstat.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3990,
+    "sha256": "e157e57d6851c5fd3fdd3a4b52906ac4fb2e54d9c024039b7fa8a4325895bb32"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/log_data.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1602,
+    "sha256": "828ae3a6ba9ed033a467f96c7377ce056d33efd3b2cb989e59721f870dc87b84"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/mach_swapon.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1722,
+    "sha256": "94f723c63610097c748f715d70eef73c9e1e47dbaac7a0af0e9d48f5c9d7aba8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/make_posix_availability.sh",
+    "mode": "0o755",
+    "symlink": false,
+    "bytes": 2960,
+    "sha256": "8929d127e28dbe1c87778022bc32a8b04fd80467cd105701aa13a7ade6cbc6d6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/make_symbol_aliasing.sh",
+    "mode": "0o755",
+    "symlink": false,
+    "bytes": 4438,
+    "sha256": "2c86352519ca29e3f6ea869309dfe49cb0d7e106601df78a6bc2959678dac8c9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/malloc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9936,
+    "sha256": "1fa79a658403f68a0a44d12cd92d11c742716af72ea94375e183289f48dfcbcf"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/mbuf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 67240,
+    "sha256": "7858569748923ef0388645c2b505588ebb7d621b916f48e0b4590c47b6880d1b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/mcache.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16390,
+    "sha256": "7d8e2592df30eeb1bb64d52d939808e7a35184f55cbc5041383df1fc45738db4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/md5.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1668,
+    "sha256": "d1f5df2cb3b28fef82cb077941cf1e71bad967a46f4bed40955f9b0a83757d7f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/memory_maintenance.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2546,
+    "sha256": "ded2bc495cd1d849a25645eedc712a33a234b690eedc80f08846637171a5259c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/mman.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11740,
+    "sha256": "cbe4fe5829f72dba57094c15b62d49e11af655a64fc5d9c33299aa0e19026893"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/monotonic.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5107,
+    "sha256": "09873efc98177ff7546b9bd5f4c7f2e272c1383c9483f0b28f082f48945bdc64"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/mount.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 63416,
+    "sha256": "c0c35555ad4fff9508e047eb724848ab0160c7821c5273bd87b02e3ee9877a3d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/mount_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 25966,
+    "sha256": "a07d2457229da3c8cb3d2091f6d4d3a7da23437be2cf3bd4b60d371948a40f3c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/msg.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14181,
+    "sha256": "2fc2a83660b33577298efdcaf21c91c60db16ea1eb7c8b9b6da1e7229b91e46f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/msgbuf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4005,
+    "sha256": "41518b9595ab75d4aff9fd52d7156e6356e0a120439f75a0385fbc2198fed5a0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/munge.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7348,
+    "sha256": "ccdeb64a48b268c4a4b19ef6769dac9ffa3c2a5768e6b89cfdb9b693dcde5774"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/namei.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12486,
+    "sha256": "eb22dfeef0d95c522f7c1f07afe52cfaba6e7fe7a7fe1c7494d40bbdba60d1c7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/netboot.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1817,
+    "sha256": "a3f802ce836e8f154836fe29c7ff2c59c7096eaba513e62334ad308260653ebc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/netport.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1887,
+    "sha256": "38f4f1eaf44e3636cc427e0a2e9f191fb7d3d705c1168f1f66e54ffa15a0753f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10144,
+    "sha256": "054975412e6c24bd225c9ae7b3f5599bbed98a06b36e6be3c350ab00b0c9d412"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/paths.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1752,
+    "sha256": "55cb5d0c1502ae72d424572598a53170edb1f2c062aa710f4ff5fe5aacbf9351"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/persona.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14536,
+    "sha256": "1f6aebd8ddfd990ff8e414275831048f8913261d1a96ac4616a9e877be3ea4ef"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/pgo.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2921,
+    "sha256": "938ec25912fa9bac6e5daffaca769dc55084ea659367a253068c5e340105d259"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/pipe.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6859,
+    "sha256": "d9284b353e5abc04c2a89577d44d40474a8d902ff83c2de8197cbe8818a63d2b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/poll.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4918,
+    "sha256": "0b8cebda20c1bf38e48f5d37d9a64355415f82c8c3660bdf9ceb0c79585b5769"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/posix_sem.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2465,
+    "sha256": "905b2bd078cbc5883bbb6ba99e9ce669c62724ead83936ea7cf40f49292a1e0e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/posix_shm.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2110,
+    "sha256": "7fe9c194f004e30e94ba841fafa09554c366de4242928d656e83d9ab683901cc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/priv.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9915,
+    "sha256": "46ddd1303713db8c1d0747a8b8d728d40f822392e964e6d8b461b21c03117505"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 23547,
+    "sha256": "6d15aad1f6e72c8e8ade180a510ce0040f79a499755e282d62d9c0d5bbbb8217"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc_info.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 38176,
+    "sha256": "7773ddaccec1956ab289ffa23ab9e4827d7e6f38d1513f1797b0e208502dd06a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 44521,
+    "sha256": "578a07aafff6a915fb7bc2ea6420ba6f070bdc8d2f28d3715ae753db227b8a04"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc_require.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1848,
+    "sha256": "f148d14c04489699e590630e91c41b2eb9f0937bf32a8b9c3c78c8b4f3d89fe6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc_uuid_policy.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4858,
+    "sha256": "5ef47141992b840fe57481c2c8853167c00f1983cedd6210bf9255f761bb9ce7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/process_policy.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11206,
+    "sha256": "110e60c6c6e9bc79c0d1be030ea6d0745fde4c50014520880af18c08c7c36b5b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/protosw.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 26339,
+    "sha256": "0e17b6cfd1f3d54dabba7eb681649d72d679f21bb970aa52bcc331c66802c032"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/pthread_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1686,
+    "sha256": "5d3bd86874b3bf74b4898cfeddf402d6b281de6e2e3f0342d47e825b9e523aae"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/pthread_shims.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13526,
+    "sha256": "ed3260eb208f3e94cc05198550f6ca6822676125efa0a9853874372d31a3e5af"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ptrace.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4834,
+    "sha256": "8165abcd37b1d7267a7463bd2dc0334eef079f8c0096981d433d66da804947b6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/queue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 47718,
+    "sha256": "cc64e15ab2e5f2e0b70269305f3acf987c3f375f660af68d81cc012de2b7a2c6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/quota.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14269,
+    "sha256": "2591eecff2632320968e58e58bb12e8c26e7192fe3551f3636809faa51d452a2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/random.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1933,
+    "sha256": "7fcc025f0f0af7982811e410fdafe2d5a625a0b6e826542b6a0ebc387457b838"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/reason.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12465,
+    "sha256": "9d35f476d7c00bd3c52b259e52131b46b14cb73420b75077593b852f1f549103"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/reboot.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6576,
+    "sha256": "4e562639aa4d901b593c660315ed79eb15d0a772bed60cefcbbd2e32852fba88"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/resource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 22075,
+    "sha256": "55f0ff7850b48ac842a30b04dd54d2fb9b75ab18dba0bdb9cf18555c8d2dbb6e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/resourcevar.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5481,
+    "sha256": "beec215c1c6261c51101ff93241285100cf8d4c914049344a9b2ae4f0ed78448"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sbuf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3561,
+    "sha256": "621614bf15f50bdb68234538ac25e454b6ca44321242d5aaba9e4dfca689443e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sdt.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1617,
+    "sha256": "31ec74615f12b02061a30fccd84968db67de5953865498bdea67fe5fe934f572"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sdt_impl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4035,
+    "sha256": "b590ffe6448e2ecbce9edc7130125069b9323e0f5d6869ef97b400be0a5de598"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/select.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6487,
+    "sha256": "5deb0ac0425e174b82c6a85fd7b460a15696054ca4de082cd6e0e4cd0e1b8672"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sem.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7327,
+    "sha256": "a77bf48e30def6f59f0719b5149b9f69dc9e84973a2b8206fa01f0b107c81cca"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sem_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9034,
+    "sha256": "01f52faeca6a3da034c2b9543a42e9fb0e525b7f1c84fb0d8eacd4b1d331a22a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/semaphore.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2180,
+    "sha256": "e17b25db8625f0aa8d911c12c743707c6155e8d97680ad05fea5f70702cd758a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sfi.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4405,
+    "sha256": "0401338d5a3105c4e371ae479ea48b20a4c30043852c5b1e1e3955d25cd2f7f6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/shm.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7554,
+    "sha256": "ad8b21f3b8830f3684749f71eb82688daaf4f759b9895db7fb2fe67e08bd66b3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/shm_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6078,
+    "sha256": "694117adb0222e249f905d07859ec878e80738c14665aaf97689167c0234e2e5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/signal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 24518,
+    "sha256": "756fed2cab1ebcff529a90b6216629a4b14ebc58fda84acc314ecad458cd17b8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/signalvar.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11132,
+    "sha256": "6b1bf361207ebd06580d8d1f9eda29299965e21933a4acb65c974e20a40d8a16"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/snapshot.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2952,
+    "sha256": "c14b61f701f652a3eb88a1e7f6f8a8a3cf70a576660955d2512075ef58531ab9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/socket.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 59447,
+    "sha256": "0a319d2a5363f30e0a9c1f21b583491f80546493e9699f5c39c1391203a502e2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/socketvar.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 45885,
+    "sha256": "3954962e631d4fba635b38c9fe825d1a23bfcb7781cc0049a279e4120f106126"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sockio.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 19540,
+    "sha256": "6407f7cdd87cbf4fed38dc7dabf6f7c17ccd6826f5ad9ab5ab9f2b2f7c1ade27"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/spawn.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3763,
+    "sha256": "ec21960d173b9377c47c726b7b2f797042f4f079b5466238b39a88a0ca83d19e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/spawn_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 19758,
+    "sha256": "a6cd6f53401a374fa2637d866990556ff325502904b066edf56704119e193cd0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/stackshot.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3332,
+    "sha256": "e429c06cdb82371a125ac2b6afd30beeb49426fbe72931971aa4c2c3764f0d39"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/stat.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 29876,
+    "sha256": "afbb76885d19b10c17fa9d12d154dba96dcfeea6092e4aeb0f0ed4245f0c4095"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/stdio.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2242,
+    "sha256": "cce8995189945046bcd5b77f5e7f526977754ca30bbd99571327b33dbed05d7c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/subr_prf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4320,
+    "sha256": "4131ed7007036c5b1e21b0864a70bc5b45e738a15c5ba23468284a66079187fe"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sys__types.modulemap",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1410,
+    "sha256": "60957782e9a046567a0d81e1a1c28341264ebace5486bf66e611ce835e026180"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sys_cdefs.modulemap",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 248,
+    "sha256": "f04b788a7eeca2c7f3ae73424190445bd506fd1f0a4b93a2ce5cab341356bea3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sys_domain.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2755,
+    "sha256": "28254d72b105c9e57bb7029bfac6fe2936901d5cf81c9b9813ca0fe864a27dba"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sys_types.modulemap",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 809,
+    "sha256": "827bd31c837a3296500e80c4b9dcf4027e5933318e47901689e8cd40408ffbea"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sysctl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 62795,
+    "sha256": "e981ef622c1677238e445cc6b6b32558e8325e37e6e999931fa7ab7961ca3408"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sysent.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3108,
+    "sha256": "4a0ad1cd5dc8a53bb75006db13aee3e48d524ee3fb4218c54e2d64962d6b1761"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/syslimits.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6341,
+    "sha256": "6cebe82961b51188ff024eabc7c1ea25ca2cd06529bbedc31141ed1c4bcfb178"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/syslog.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13133,
+    "sha256": "58fa4c384555f3069a20644a31245bee42783cec0e795e97e29625f66ec02fb8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/systm.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11374,
+    "sha256": "21bddfe93d43c4d5b2709570ffd7f864a30f4a2c7ec94ce7a0b65bc90579a471"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/systrace_args.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1285,
+    "sha256": "4ab693de1f9f6b5621b413d190ad91700eea42c1a506500a10abe82da113a1f6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/termios.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16454,
+    "sha256": "296b9c3459e120c331183bd6115e4e3f09c78c0a5baa55a62d9f3dfde13dcf83"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/time.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10574,
+    "sha256": "fddf8bfae64c35c2779802d2f1d9f62722bc5477e9ee99abc697c2e2a7d3fea0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/timeb.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4343,
+    "sha256": "278488608d5026c569a60cfee129305cb19974a3ebfb15a1ae2bd2c62c3f76c6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/times.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4261,
+    "sha256": "81eea8597a0efc7c0529160fbde66948f72a6f98e77c973ba8a2d4b285e1c60c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/timex.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9602,
+    "sha256": "2d39fba224be2daf2b945953fb3340554ac3b8fe869d5e3ddb868a97c2eab8e2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/tprintf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3663,
+    "sha256": "516c6ed9ea87b128d8f60bd0f080ad2232bacdfc2f12d19e02053d6a09a4f559"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/trace.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6558,
+    "sha256": "2f71ce7b8c379889e5497367cab9d2c1ea2e411e7aba91a55b7d469e6f7dcca2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/tree.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1347,
+    "sha256": "e3192b8968932e5020a76405b8fc5ec41c190c2296ccaf4fcad207f00c311043"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/tty.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13948,
+    "sha256": "316c2766188223e688e6d5de78c56b9cfe9d0819164c31252a6cb1993c8d0eaa"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ttychars.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4368,
+    "sha256": "7dc0d8fa072df4c77013c9b5e4d259c0c54f9c95d5788126acffa9477804ce4c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ttycom.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11145,
+    "sha256": "10983b12166f00df2b17ec6f7ff83ea6d5723c38bcdcecf23d6c0bacc3cbc10a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ttydefaults.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5233,
+    "sha256": "d2ab60271dc08c35f748b815bbf34fc5cd40e9bcbd724f7c72c57ee2a228f3d9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ttydev.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3783,
+    "sha256": "a685322c893b42d215077a09a56b2deae21102ecd9851ad34b3b5e7cb05a342b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/types.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8909,
+    "sha256": "8de4be3fecec4887ca0d5d5f11f2d1ad43ef93d7acdba46c17f5a2bcde002a8b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ubc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6393,
+    "sha256": "81d058f391661802c6457388b4b2bfe44a63deae9f697f4e3fd48afed4f2e65f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ubc_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9937,
+    "sha256": "159e67146df16f970e463433ee781711a38d8ea096333651ddf1255f239552c3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ucontext.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2616,
+    "sha256": "4192f2a592e56f5f9a6fc3c5182c1f03a9a1d6a4836639307f63cad424015cf1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ucred.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6924,
+    "sha256": "e0ccfc5e238757fc803f9d0e614614133c2c678258f1b5a835860a32177fee3b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/uio.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9783,
+    "sha256": "b35dfa5abdad82d757d82045f869c2e6d3b861004e6929f1727d1fe16c6508b3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/uio_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8147,
+    "sha256": "9a14fe97f6f6a3f7b3e206d6e58051c29337b069aad49bce7781861b632dbe17"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ulock.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4761,
+    "sha256": "33aca3bfbe2e139094deeddd8871a4d236bd2ff20db2c44eadb81a519b45607c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/un.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5383,
+    "sha256": "473980ac87f28a1ca263f3fc12c3fd45257fcb3674cd113a905fc824e0854d86"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/unicode.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12528,
+    "sha256": "8348a2f3e55a95c04c2f007b51b46afe561a58524f8af3e81b7cc55829a6c9ec"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/unistd.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9563,
+    "sha256": "44a0a84c24525422d808e9916c52b3d62154fb47babb573d6d92010d956d5871"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/unpcb.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10773,
+    "sha256": "4b9154fcd8b073d3407624cb7f1e635634fff872385c51adae70947063a84196"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/user.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14833,
+    "sha256": "1781db9b64f5b98134893196bfdbe164ab60d15b89f46bb6841aa1131f62201a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/utfconv.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7034,
+    "sha256": "78ee7b38f46cd17c2822df4b96593aad0b21003a6496ec8ed7c71e96725ff240"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/utsname.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3879,
+    "sha256": "2d51c76d8c2448b0402aa92296747b4619b1956a3b98eeaf16875a40099a6b0e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/ux_exception.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2483,
+    "sha256": "98228db0822fa6d47474183c6727aab62e2b9cf71e39c00e6659fac8f9d6c08f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vadvise.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3907,
+    "sha256": "3b0451054e41361f685889ff287fa97c1ac8fbcb81fc833152bb8ad6b68e93e9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vcmd.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3539,
+    "sha256": "0feef72e49b12f062457cce2476b2d857477fc5aa2076c7ee17369b53dde36a3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vfs_context.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 378,
+    "sha256": "ba490e1edb70a84e7f1801aa4ce9e9028b9d666cdb1f2b5a908787ae7ffe43af"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vlimit.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3917,
+    "sha256": "7e4bf42a011effe5e41e58487577f2091f909f05207d5727d8f5994378aef73c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vm.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6732,
+    "sha256": "cdf9b052c7d82ccea3118fa36b1e9b6f9b131ef081392c177cdb66eb9ea35279"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vmmeter.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6663,
+    "sha256": "31414fc40f3f0564790554578e1db860ba25ef47517daea0c1cf82dda6259b03"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vmparam.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1753,
+    "sha256": "e2a003033554369a0d1b065dc8b36860e1d7f12e3f1ddf274f0221f1857621f4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vnioctl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6324,
+    "sha256": "aa130d97b9c2136621773b72078d314dc3644b1605057247a06bb01050911bf9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vnode.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 115359,
+    "sha256": "e72240c7637461694c5d2e2e97f228bb680159360cf6fd81e684130b08d35014"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vnode_if.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 78615,
+    "sha256": "cde4272f2048ef61c34546e2ee7b6c07eb494997f886b6008664abf238ef571e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vnode_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 27835,
+    "sha256": "e54df107a214a60a67e7f34bb72bb0aef2b3c8e12d25668e444713b6afe0e19a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vsock.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3118,
+    "sha256": "787d1fcc3cdd12713a094b50f60803f662e95ef8192dc73c6e6503a3015706ac"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vsock_domain.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2288,
+    "sha256": "aa24617be4fab67aad8d3d1693ce9a3b724058d9c584f459ca5503a4f682d866"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vsock_transport.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2626,
+    "sha256": "8f2178f727c6a1396b914b8117b68c92c52ce2d758dbbfddba4c63427c97eaeb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vstat.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3651,
+    "sha256": "89b30398aa2e01fdaa814a43f7d371343cd43991c9e31ec1377d512511e2dd2e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/wait.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10384,
+    "sha256": "3a5896c72f9b60736234a05016da01cbc9bd62ddf9f4d00bf9a39f988c57c228"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/work_interval.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13286,
+    "sha256": "9417f1a5754e0aa6082533bb46483af040f1d61fcf3babd4b2a5f540eebcd4f7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/xattr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3843,
+    "sha256": "8364b9be6cca539faa09d52809afbd166282d71b14f3cbed11967b3b097b7bc2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys_private/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 960,
+    "sha256": "1cd8d2293e2783dd8efd608731fb0962d4ca36ae4c190302b43e2bd30e7d702c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys_private/kdebug_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 18260,
+    "sha256": "e141a23dd699a8d524f8f6a02a0fe13f4b602d7cc8e9ebf4ccc698b768a50912"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/uuid/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 775,
+    "sha256": "db95b3ee0be11a9d868399a654d3cd3fda03cdffbde544c289e4977fef056c71"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/uuid/uuid.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2756,
+    "sha256": "44b15054890b872fdd904b05f00119c4817126edeec1f560f15b94b073a77f82"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 495,
+    "sha256": "2d9dd095d6d691619b9417b2ecf46392746df84f4a5f78e4cfabbdcf0b645a06"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/vfs_disk_conditioner.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1694,
+    "sha256": "f136213386ddbc9937f38f04f1148e01035e7f9ab17734e73d9c966901cc7955"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/vfs_io_compression_stats.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2558,
+    "sha256": "72344f52e809191e27daa3b7e01204706ce3d89031ac80f12b7796ceb90dbf7f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/vfs_support.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6352,
+    "sha256": "2068d6d6166966d2b4d75112130b48b0b48b9f4b306f53f7cc334016af693abc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/vfs_unicode_data.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 148656,
+    "sha256": "5a4324a09eb03058b1a8f4e834e9204dcb05169e45b43ea7d2110c5675b1c821"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/vfs_utfconvdata.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 93074,
+    "sha256": "696f99ae7235aad56b3af6201b482bda7530e422bda92aafeb9d59d280b4c032"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/vnode_if.sh",
+    "mode": "0o755",
+    "symlink": false,
+    "bytes": 9846,
+    "sha256": "af27c7725681f1f8b1419f2b929f3527b6b6d297e250d1db4602bb5a7acb0b65"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vfs/vnode_if.src",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1963,
+    "sha256": "7e1eea73078ba88d2d8d6a995ff60c0f077eb83034fb36e8f7a2c745ab8c68a5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vm/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 436,
+    "sha256": "2b6b017834eaee3681094e4ded22cc4d1b976a2c1dd1137f35c959a5862e70f4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vm/vm_pager.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2597,
+    "sha256": "b8ba3dd34fae4073c6f236d8fbb0a7a38cbfa3d10dcb0e1155bc0c0ac308455c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd/vm/vnode_pager.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4855,
+    "sha256": "5623f789770610faeaab0f78b105ded6bb1b5f7ecf3ead106c733963d545fd38"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/DriverKit/IOKitKeys.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11599,
+    "sha256": "903861e6f2740595f70a5430376690385b24f3789ba6bdb2ca7fb2dae08ebdab"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/DriverKit/IORPC.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7064,
+    "sha256": "ec35631c309ea8dde29c291bfb1cf7bbd0fc5f3952265ed02f73d52bed74e4d2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/DriverKit/IOReturn.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9673,
+    "sha256": "fe21c42f576ffd09757c8d27df8ed246eea091589782756d8325328ae65783c7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/DriverKit/IOTypes.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8472,
+    "sha256": "4d85698b6df7fd54e6dd81fda2db95d8dd9484b56953b09a395692ac8f52074c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/DriverKit/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1694,
+    "sha256": "02df17dbba633809db03a6ca3c0751cf935d1116360b1176ebeeea894864ac97"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Examples/drvGenericInterruptController/GenericInterruptController.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3273,
+    "sha256": "b02fa1b46233c5f56aa602fcd0505bb06c38f7b6adae52f8b1ee1312b6c64179"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/AppleKeyStoreInterface.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2047,
+    "sha256": "5231cdee177f50b6628a6c69ad5af09820f188624ad20c453faf47f82190e805"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOBSD.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2872,
+    "sha256": "3f0ae5bc879c5960edd4c4677ffd79c38f49ad990392964bbb8811cb4bff01d5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOBufferMemoryDescriptor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 15801,
+    "sha256": "1565be10f28c849c0b9f1a8624e9c332d83824c54984e9f4bc70febcddc36604"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOCPU.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5459,
+    "sha256": "5c1560cc0832a32f9cbeb41aab54e50717b9583219d2cf4c93886c6fbf15ad24"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOCatalogue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10748,
+    "sha256": "c35b0d1198d0ff997d098cfc7b3a325bbf20817c8df9b1a01e38fab3c25dba3b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOCommand.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2845,
+    "sha256": "365ad4100c0b55bb9d0351b16f12d44265c7e50f7b6f604c571df02eb4b6f2e2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOCommandGate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14614,
+    "sha256": "c5157bbcc68d92246f9b300ed6a4733f9db7180c54b05a9bd1c20081c42359c3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOCommandPool.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7683,
+    "sha256": "14a523af0cda0cc2837a33a51be86f2e6bcf4f4623529bb6bfe85264a68c36ae"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOCommandQueue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3230,
+    "sha256": "91fda016528c937cb595c02db30683292f81a7c9a1f4b47c5ffb45d71149405e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOConditionLock.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2732,
+    "sha256": "0e48c8160b821c823111c671f55de6523341f474e4e239fb0febe3798c1315de"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IODMACommand.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 37658,
+    "sha256": "b051ce89dbf0c74c2c181e469300ce638ba2487bf627d40fb303201cb2a516bc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IODMAController.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3363,
+    "sha256": "d5570ffc7ea89e9a96d63a253cd503070de8636f15e29152c5009cd6080df06d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IODMAEventSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3616,
+    "sha256": "40b99cc53d3304070e59a52378570dd2e3126987fb3cda92cfe6188154e3ba90"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IODataQueue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9664,
+    "sha256": "58d016164e015c43de47ee354a61198607bbc861f022b7358b3de8a74324ccd7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IODataQueueShared.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5035,
+    "sha256": "c7cb61c75a0cf1daf2985465df8fd23c55c8ad879feee2345e1fbcccba2e4afc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IODeviceMemory.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4857,
+    "sha256": "13127f899ead3da37394532afa6011b817f8b2070d1b3ea806db47b0cf2bccc9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IODeviceTreeSupport.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4598,
+    "sha256": "b38c6af01e8a3fa2befe5cdf65de6ca4516e436dae18c6efde2bfb50f6504142"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOEventSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12070,
+    "sha256": "1b9a1f4ce021b4973993856c1534d84498448e06a18ad20c8e171642684b76b2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOFilterInterruptEventSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9640,
+    "sha256": "08d6d62f2dcbade3ac40ccfae2e97c8a2c3f5212756881a1ae8824127c4e3020"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOHibernatePrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 19358,
+    "sha256": "a214717c9898ce348b2e97c9f4efd0282c92fc118b07c034a294fbe4325e6fe3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOInterleavedMemoryDescriptor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7996,
+    "sha256": "94180a078230f09c5e2f397b578399754889bf8b3ccfa5ebe4dee7a6eb2a723a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOInterruptAccounting.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8344,
+    "sha256": "f6a104b7e2ef13d4ca27fa08e285134be72ac31283dad72693a6997a51f92f55"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOInterruptAccountingPrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11024,
+    "sha256": "23f74308b1488ba72a512f487be3136528eea614e46bfa04b1485778b1e4e462"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOInterruptController.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6347,
+    "sha256": "e133249eb223dc610a8648359ed1ddf65b9769ef47ca04965d9d19b518f13d0a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOInterruptEventSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14272,
+    "sha256": "4d93f783c6693b3b9505edc9e3762a6a367d9836d3b16fb4a0c15ef46951a6c2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOInterrupts.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2138,
+    "sha256": "12ed6bf742f5c5765fc7ba5bb6566e212117d73a9f183dcc05ee0df87922f8a8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOKernelReportStructs.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3763,
+    "sha256": "9916c2297293c6d1d79c9e9bea30edbdae1eb1910bc4c2ee2f2a9f67bc03c3d6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOKernelReporters.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 73915,
+    "sha256": "db9f464951fe669403c1c397252cec32b8f7958420a6c39dc5ed66b7b91a3a2f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOKitDebug.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9504,
+    "sha256": "14d47f3eecece8bba75b9c635cc1e6cd031b0ce01dac83905b31eb15af81645e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOKitDiagnosticsUserClient.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 630,
+    "sha256": "e01b21795f1bfcbc7f7b5eb294d1c619c30ce9541b462fc0ac8adc5b8ab3b15e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOKitKeys.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11599,
+    "sha256": "903861e6f2740595f70a5430376690385b24f3789ba6bdb2ca7fb2dae08ebdab"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOKitKeysPrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6260,
+    "sha256": "9b589e78a78e7dd7e3ff3b6cb61386dbf2b915d7039875baa40317d3b44163e7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOKitServer.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7380,
+    "sha256": "52998e69803322078e292fcd3f275e0374e71b3e06d1831f57a70cb3d87c02d0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOLib.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 24013,
+    "sha256": "4bee0a4d2eb457a2fe0ea82387be9fce242a792a7330ccf2e6bae9d0937a7c54"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOLocks.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 22173,
+    "sha256": "f48ecc5a8ab4d7fc1361f6bb62b307acd2a9db2d31f25402e133d72df1bedfdf"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOLocksPrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1817,
+    "sha256": "bfe91da5c37d0b63e1d5a223b8d77e68da61f590b7c1aea65cfa1d70a36c7bcc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOMapper.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4927,
+    "sha256": "4d3b01ee42f2bbf9cd3dd5d94fe54b60355b4a44013906e0701532f9c776c466"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOMemoryCursor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 21352,
+    "sha256": "1d1da75319600fd89defdb837e34e45e98f652e5d5e4308a035d13c40b2e6412"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOMemoryDescriptor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 59513,
+    "sha256": "2d611c35bee1f42126b93ad8b6360fa887461cf477c347aa2164fac3b0609b0e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOMessage.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9760,
+    "sha256": "f8b13759a23d60957e0547915f4413bc12f393664c6056a1e785405ad4ce77cb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOMultiMemoryDescriptor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8041,
+    "sha256": "03c7776807f15d689df852a77a350c779c0c442130a8bcfa73be480dd31ce519"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IONVRAM.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8105,
+    "sha256": "d74aa413e69b7c40658af874465a537587d7e58d0d414a4c33def5e93d9a8dc2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IONotifier.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3244,
+    "sha256": "d9bd546bbda8a61b6f9f9cd3e05b4585a34690b40d12d14af09c46f2728bbdee"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOPMGR.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5725,
+    "sha256": "33a8036a87ed7d013224d0555787fcd75dd4a7a3ec708ac707d05e8a98e4fe32"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOPlatformActions.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1849,
+    "sha256": "c13814cd6e55761535baa657e31a0d87bb66831b658cfae0239cdf9faaf9c433"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOPlatformExpert.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16483,
+    "sha256": "2fc32f8b3da5616c44d77751f4ba95d416cc58f7f1a85a5000a2b5970870c503"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOPolledInterface.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9352,
+    "sha256": "73998aa342cf8a359d6ffe5c191b011fc4171e4a6abe13354fb6dae93a5a3f52"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IORPC.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7064,
+    "sha256": "ec35631c309ea8dde29c291bfb1cf7bbd0fc5f3952265ed02f73d52bed74e4d2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IORangeAllocator.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8515,
+    "sha256": "2dc8ef8a4af34218317feae5d704a77204fd364ab7c9bae89e5d52e29a9f762e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IORegistryEntry.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 78796,
+    "sha256": "d64bb6350eb348b890bc23b25d49a3373bfa1afde4f4d54d66bf3b40f094774d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOReportMacros.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 24915,
+    "sha256": "f93bcbb19c036b98493375cc0a9929acab42a89797526b77a2ce87afcbbfd4e5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOReportTypes.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 17208,
+    "sha256": "d6b1a66d6e5933416e025efada06367fe15e642b9120eb0c24c13196a76e705f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOReturn.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9673,
+    "sha256": "fe21c42f576ffd09757c8d27df8ed246eea091589782756d8325328ae65783c7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOService.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 146876,
+    "sha256": "605d6937a3884d73102354918e0d40f503bfe3587d58b4388b34e7ba08425cc6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOServicePM.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3632,
+    "sha256": "7d90a526a5b2e5bbaf0d1fa180ed795347587737817120e1bf59407f7c409136"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOSharedDataQueue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10843,
+    "sha256": "37b82fdd5078ba5affc25dd0329715c2e4c3bd413ae8b5c4e73d9248b03d67dd"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOSharedLock.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1293,
+    "sha256": "34fa7c2606df238ee8ec1503c766e0ed97019dbbe803212b7215298a96bd4289"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOStatistics.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6369,
+    "sha256": "8d84be6ee0afe7d3fe1b39f41d32cda2d7be11016db7f7eb5fe0e39e39cd2bab"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOStatisticsPrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10755,
+    "sha256": "0ee01409bf09dd203bd422cb4048e563e054cb7a888fbc1c92d2622e8a7597a8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOSubMemoryDescriptor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5511,
+    "sha256": "69d88d1e79b2d8c8c7181a461c0dc8d07e2da1c60e2b11b07a1f69741f17c0bb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOSyncer.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2157,
+    "sha256": "11d2dfbfd240371e0e7ee30e79b8da40103f61720dd23afea780ec185abbff4d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOTimeStamp.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11927,
+    "sha256": "30b49ef0de0663f8eac4ab52ed37c156161895e745b76255b1bc4712ccc7c449"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOTimerEventSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16679,
+    "sha256": "a84f2b9683eed968eba158de88bb9d33f7278cd781121717cb59bdbfd46944f4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOTypes.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8472,
+    "sha256": "4d85698b6df7fd54e6dd81fda2db95d8dd9484b56953b09a395692ac8f52074c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOUserClient.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 18235,
+    "sha256": "b43105924dd93e9b3fab73ce722fd72570cd0e4ba198f9f6694ec687d8d2acda"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOUserServer.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10399,
+    "sha256": "6a17307a2f29a6126dd52cba7d456a29bf29eea82e938e811ac56548807ecfd9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/IOWorkLoop.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16929,
+    "sha256": "061ff4245f2e4b23ae74513ffcffdca4d94a2d2d02915b7785fea30b1bb8ee6a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2354,
+    "sha256": "4269086b3937df3e8a8ca471bed1e3858d8003a70054a942fcd32df0b1c01fc6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/OSMessageNotification.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4502,
+    "sha256": "83e7a147c8d19c07c59594035f8b22b639b310aedc4535d18a3400a061f7664d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/PassthruInterruptController.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3016,
+    "sha256": "4b361400e786966e028a5979251bba1ee24b9464c1c76e33183d6f91eccdfbb2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/assert.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1763,
+    "sha256": "d67228bd894e89517c03fb73fd8993f1b7bf2b055eeb994fab3fe1799a86e6ef"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/machine/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 732,
+    "sha256": "de0cb38d93b9eaaaa184c4589ea29d698c844302d57bb7d1236003e427549e54"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/nvram/IONVRAMController.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1866,
+    "sha256": "b951767601681dcd101508bdd2f894f91f3573fcde2873ee485efd5d37083a76"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/nvram/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 692,
+    "sha256": "0e6cd7c79fb98f6c18dd25644b37f79723ee8229619ad260d3df812b03373ced"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/perfcontrol/IOPerfControl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12739,
+    "sha256": "1aa68911083583e64047ba1fa02b2e7a0d30682925770f4a5d65cb1ee0975b11"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/perfcontrol/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 915,
+    "sha256": "f2579931bdac8b520c65a389c5a4a323dbc641e5ffd22f3764c757659883d55d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/platform/AppleMacIO.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2519,
+    "sha256": "c666b60636ee9e0f61deadab9d39af0959913c8a1f1103875ea51f977d5f1c4c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/platform/AppleMacIODevice.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2188,
+    "sha256": "4d13b9ab1dc3f6a8356db8881774235bc56274ad3de41ca1fff3a498acf415cf"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/platform/AppleNMI.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2548,
+    "sha256": "c0c9dd7001c2b463baf6a6cb31932c6090b31b30f95f92dc0ed4f583de19e73a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/platform/ApplePlatformExpert.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2858,
+    "sha256": "23e986452b2b8c7ff61b22f392d5c7dd2b1476eec19fb592b68b2f81a469a7da"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/platform/IOPlatformIO.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2317,
+    "sha256": "e66d890cafd7be6c3d747f4d8861474104feffab786cbd032477965345eb9898"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/platform/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 789,
+    "sha256": "dcb99c81a6853085a56696df450a24e7e71eafd4a53d7fdf8b97a6f7fd8d2b9a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/power/IOPwrController.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1500,
+    "sha256": "8bbeb9e7495e02155ab4734bfe2d1dfbf60aafdf1b3aeff27d7c53e3f60e5bb3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/power/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 692,
+    "sha256": "14dd2169fe818129b0ed2912866bd9434369ae5389fd414aaf3facf25cd4f69f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPM.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 41535,
+    "sha256": "a8ec533c968fb75c57fc59ca539d7a807b5a9aa6a9b9d9d902a806bb3a5d4262"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMLibDefs.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2102,
+    "sha256": "a865a4fcf5c8e3a778f334265432327cc14069c9b082fe206e2129ca4bc722eb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMPowerSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9241,
+    "sha256": "7b7f070cde0850e7e044d57a3e23924a8b3344a2ed2e38508d34d48bd1d65f9a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMPowerSourceList.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2043,
+    "sha256": "17feaf998b6e10e5922928fb067a2986e762c192e1c592f1d2d57765918b780b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMPrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 42535,
+    "sha256": "e4fc21fc872b5e751484345a30f641bde310deebb1b7c4df67e22d9b3267e506"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMinformee.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2027,
+    "sha256": "2702626fd4c1b504abbf70a30d71114d6fa4c21c260765145e29452c4407c41f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMinformeeList.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2505,
+    "sha256": "d3f5785a58a9f6bb4bb492f3288d7152ba314e9835d504ac9673bedb6029b9a3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMlog.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4958,
+    "sha256": "5fc7c2b29a634639069a945a0bd82da8fb68982a3903a5f57e0fbe11f1311c41"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPMpowerState.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3972,
+    "sha256": "66e19c7c0544e2523d1dc3617cbf436f0b0b7eff7205651b9f36c3798516a424"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/IOPowerConnection.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6346,
+    "sha256": "2655ce3cd08b362d219f780626644f46c4aea86a89cb45c724d60d0327866319"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 859,
+    "sha256": "ad520f3917a924a5343f268b43d244ededa6debc85ef5c667b64cd36c5fc634f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/pwr_mgt/RootDomain.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 38619,
+    "sha256": "6fcdeab407e2a92b36e9276e926160921d8c5a57a1bb96cab72ba1dd3b76748d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/rtc/IORTCController.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2994,
+    "sha256": "db9c932714bb9e1d6e3741f1e0ce5c43b956f543e4b7bd360b0d5f46c979af2a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/rtc/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 690,
+    "sha256": "0547d93238b6803577ff00cb28ab64fc0948b2bebd79eac231308560c8330611"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/system.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2319,
+    "sha256": "8f12b8235115cae2345f2997fdcf2cc8ec2d414f5f835da8c59c3c994ecef584"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/system_management/IOWatchDogTimer.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2161,
+    "sha256": "a5bac851d1fb715af22f21aaca66f045a7de066e252c424d966e843dadf86d2c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKit/system_management/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 704,
+    "sha256": "33b417c5c50ef71d8ebb476c790be67ee3cee92fa763ac80781a0dd2c7b27eb0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOBlockStorageDevice.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 44,
+    "sha256": "5931cc582d17c51a7241a1267492d2dc989bde20efc0514028e9a3a4c1fab129"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOBufferMemoryDescriptor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 48,
+    "sha256": "af9d843a9fde32f7b557ce6690c47f55e57eb24bae62682099a9772296684467"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IODataQueueDispatchSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 49,
+    "sha256": "18432c89ea379b8d4d4be261417ab48bf6613600566acbfd49621f61d7475794"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IODispatchQueue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 39,
+    "sha256": "84486439680029dfe2cb480c66d526961964d0d1ae0e1c2e023d8a1f34b1ae8c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IODispatchSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 40,
+    "sha256": "817f25d2b8d268c01a8325e3d868b3a7b307a7a01b8362678106e396b3e7c5d4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOInterruptDispatchSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 49,
+    "sha256": "806518cd0e40c6567e73032561d97a5b55cf42950a37294e4d57687c182ea029"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOMemoryDescriptor.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 42,
+    "sha256": "681f779b9b34969e16e9383b5dbbca3ab36b40139b564f835e16f3c5ea8fb7f2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOMemoryMap.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 35,
+    "sha256": "8c294e555100c3c7b3bdfeb2002d939fecc812af101837ecdf83d521c179da3a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOService.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 33,
+    "sha256": "523b6d2442828f156e102884869fd22724cf927278b015b70ada242a2fcba710"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOTimerDispatchSource.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 45,
+    "sha256": "c21ccae6337437779a99a15dfaf81680a247476307725d7e64a81c2b8e90c900"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/IOUserServer.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 36,
+    "sha256": "2eec84ad0a25c12b4c578528202b238d29230f48ec16f148be441bc1137f2788"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 442,
+    "sha256": "43ab6f672c7b5f8bc812fa6c9374ea8e5c91a3da066ec2385cde1608dcbb1442"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSAction.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 32,
+    "sha256": "c00a816b46025b0b64f2b42d310ed2dd715cf40b2eca82463bc6c7f98e510f60"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSArray.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 31,
+    "sha256": "46cb85845a626b075f36ac34751b86b6275219741b97618b281e4d3a1d77e592"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSBoolean.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 33,
+    "sha256": "235ca70f78dc0219e489bfec9ff309fa0723ebdd49ba25f0e315ea4879c24800"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSCollection.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 36,
+    "sha256": "8b584f95cbbae7375694e00148632c175ebe8752fa084e5efdd36335d38b43e2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSContainer.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 35,
+    "sha256": "b7f051273ebf5a1458e0eb8e41f20874ec545c8035e620d82383776141c78d1e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSData.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 30,
+    "sha256": "2659391860b9ccbf93ac0a9aa32a02f5b3beb8b827542c9cd38c8cbffb9216cc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSDictionary.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 36,
+    "sha256": "b007809db7d617d75b00a02cba4d3fa708a670388e74fc6d9978b34f38b51463"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSNumber.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 32,
+    "sha256": "f540af71cc2f1f4ebabadc2c4d57fe7f5c9843f87ccb6ea6bc2a488f32677caf"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSObject.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 32,
+    "sha256": "2e86fc57422ad67f8648b67be7e323e53c39a072ea9e017222e5de56e48b73af"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSSerialization.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 39,
+    "sha256": "7bfa91388041084ba16488c20cba9b625b47a4d22000ab586d15d37250dadc4f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/IOKitUser/OSString.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 32,
+    "sha256": "1356597e7669dadbf6fd83e4fc2718b460846f2c4bd23ce375e120fb9bce7fed"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/IOHibernateInternal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3734,
+    "sha256": "e8390aee1727bc41520c75cf8cd151d7fba7b0cddb877e11c696ca16da10595e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/IOKitKernelInternal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6810,
+    "sha256": "47932ac9d017c0d805d0c9ed5a4beaf7c1b0de17db35b7b6675837dbc6e1f762"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/IOPMPowerStateQueue.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2228,
+    "sha256": "2c7ace9074e918779eb5c6396db1e17aff6ff9bc9515d9e1863f409b99407e5d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/IOPMrootDomainInternal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2427,
+    "sha256": "5bfc8c6a1df64a8fe2e6635c907b17ea2d0475daf443f975e0d481eaad862ac7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/IOReporterDefs.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4448,
+    "sha256": "e695ba792a174b648ac5292abb93eacbbc22680ff971ac782f598ee04dc3b67a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/IOServicePMPrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 29268,
+    "sha256": "844ee9a1b8ddf81f202792e0e2835f7717c257079098f5ba1c3bac054d398f82"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/IOServicePrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7725,
+    "sha256": "188a9854b3f78af28cb9809ce0444845a4cf6ee4c21944f7241791fcd2a66182"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/RootDomainUserClient.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3319,
+    "sha256": "b70692b56ab820887336ac28f15c133ba783c1632bc683dba50c88f08ad6e625"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/printPlist",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2199,
+    "sha256": "dc5ef6ac729ec85bde9d8bf727163d71af0123f01a7d1812d0b675b4d3f6c9f8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Kernel/x86_64/IOAsmSupport.s",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1657,
+    "sha256": "3d64050b97148ea63e7ef859d5fb20405cc8de3a809b75750259e92f78be375f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 408,
+    "sha256": "71f5296fd59e9cbb411214fb94e20312b4c8749dd86de2035c50b7f703f29358"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/System/IODataQueueDispatchSourceShared.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 15893,
+    "sha256": "fc6a1fff01d9c139dbcad337f7b96d1ce2d5c23c711354508a870129bbaf7d39"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/System/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 552,
+    "sha256": "78ad45e7dad211b22ae2f98e66f017e3a3b1c9cbd6dbc65024748426ba57f464"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/bsddev/DINetBootHook.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3533,
+    "sha256": "8694af44a437b0a9675d235be4affff87d8955ad53d62258323f65342268aec4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/iokit/bsddev/IOKitBSDInit.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1673,
+    "sha256": "60b7b179b5286d5038792c809062f8c2b6606d7e36e2346c5747cd90d9d98f30"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 659,
+    "sha256": "5318386f933dd3d8616d76cd94add071737f229ee36189f04728636519ad477e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/c++/priority_queue.cpp",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14099,
+    "sha256": "19a768d94a379b1efa4e68d540265d1153aa4f6655774de80358a20bdfa3fc05"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/firehose/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 916,
+    "sha256": "076eb76c4e63539f82fa96f9ab8edceeb640010e8f64a00f3d461f46f18437d1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/firehose/chunk_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6738,
+    "sha256": "e8bb074feef2980cd4ac66d3db286ce18725f0e586353440be8487adffc7519c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/firehose/firehose_types_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10251,
+    "sha256": "7e4291b0452a7a12ca04c2c1652156f6298b7b56a49a1a52424a1e20622f92f3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/firehose/ioctl_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1371,
+    "sha256": "8f9ff9f519f34ea07aef000738598f73a4424641a72a18462c5ee1bcf32582a7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/firehose/private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 986,
+    "sha256": "f316f0cd6b75edfadd2a3bff8319d0f7f2dda01307e255ba5bab3e9809995fd7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/firehose/tracepoint_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5356,
+    "sha256": "5aa89671fd16d6f47deded950ffc2e51c85e815181ca6c92d9071b52362ae353"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/gen/OSAtomicOperations.c",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6667,
+    "sha256": "fb9c7719fb6f88d59be9ab19d7727c80c8c0722119993cba68a5f57fdaa37c58"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6239,
+    "sha256": "0cfd8b0d2bf439e8417ed48462083a4e4caa181a2ee6c63137c6eeb78c46f463"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_array.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7055,
+    "sha256": "b5d6cea456b8d97b818d386a7f49da6488c80811bca48e0971e6610dfefa8ef0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_demangle.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2139,
+    "sha256": "76368b675b72470f78c8543f18f963d70d66e438b98b55282c87fb6b1f89c8c7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_dict.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6462,
+    "sha256": "ea71ac79ac3cf836e6b3716f426129ef52ab78b05588479cc149114eb534c4bc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_kext.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4047,
+    "sha256": "1d8c26b3dda166506555f508d98d9ef4cc96ee0ff3860795c6dbef72cb5393df"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_object.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6563,
+    "sha256": "574027a8669f8429f6b91b1ae667ecf5e14916b0cc3813a371dd8b15c762fcb8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_reloc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6305,
+    "sha256": "bd8efa308cd0c3ba40f9183468bce0a7e9d83131dfa86c29d29adf49d7607fee"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_sect.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7241,
+    "sha256": "93b1e0c96a6ddda8f5fd2cc9bb5ec810c9712953a96fa33799a07aa551a069f1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_seg.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6003,
+    "sha256": "df1b8a9dbacbccad0f88e3e7eb24d90975d48f2da7f802c2514d66b986cd47ec"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_splitinfolc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2716,
+    "sha256": "16f83f87d4940c1dba03b9ce595a4a1a94449dee3e18131f989151fc04238e46"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_srcversion.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2585,
+    "sha256": "28dd843c303e8ae9f8b531a3f30bca99b6329907d352b392ea284417b7f6438c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_sym.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10575,
+    "sha256": "612f9c47391cfcc2bb08e3477ff2385238a5ee0d0900463b2007a0ba0adc679e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_symtab.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5540,
+    "sha256": "bebb11a28828478123fb0d598d40a4e0d8abc0511ccd3a23f17d3e9908af79c2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_util.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9013,
+    "sha256": "68ed47bad5fce53289df7439bb32327216e0193d6dd6f085ad6dbb9c4aa23654"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_uuid.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2465,
+    "sha256": "2f7866187cbb7817f64742158c502d63b9ce54928b29c1bb8d7e34b2ab539ba9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_versionmin.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2943,
+    "sha256": "5feb2a4ad4bbb42983ae7ca2fb158e516f959dfee20da5f644c1837d174177a9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/kxld_vtable.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3536,
+    "sha256": "592029a0824ee8ef32f7d2442c96730bbfcba48d80bb3e17e4c3a958068057fe"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/tests/kxld_test.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1460,
+    "sha256": "5d52b5c7686ab3e0860309fb089fbe50cd0e9776ac8b0698ea23f31f56592fe1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/kxld/tests/loadtest.py",
+    "mode": "0o755",
+    "symlink": false,
+    "bytes": 2283,
+    "sha256": "e1c732e956005a0aeeed697016958a7b8c97453b3fedeef5bf62e1591411b93f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/Block.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1785,
+    "sha256": "8bcdb0eafa15c2843835e573071a40d14ac41e785b25b6b1a663d60a0644119a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/Block_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 16663,
+    "sha256": "4049bc4d10f8af4ab3a476d84c817b173228d0d2d79a0b60266832353dbdf1f3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2090,
+    "sha256": "4ba86f8280360fc683f5c1f37a72feb49caac09a7ef79b6456de942e08786cd3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSAtomic.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 30939,
+    "sha256": "16068fdeb84710515542f726ae5ddc64ac640028c7db32b0d5396fdeff8a8e8c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSBase.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2778,
+    "sha256": "d3d2697a914bc09d7542651866598c5ea8eac1a6e7a089b1b9573afd5edfd345"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSByteOrder.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10968,
+    "sha256": "d17d3304cb999d80a98165490aa38e0a550a8a3fa914b764e906dd68681bd3c9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSCrossEndian.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2534,
+    "sha256": "af3e17d0d04db50f664bda4fcc048c109564f8854a4c5c9ed4e840b7b5f33d3d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSDebug.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2526,
+    "sha256": "c3425f48358c5fbebf41cf746a61d4273a8f11b672bc3b6229135b987f2da698"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSKextLib.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 39487,
+    "sha256": "ed26f68e16cdbc2d46b39b81cb4819496bc4fc323ffb5f961cd11ca2fb18bfb5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSKextLibPrivate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 37190,
+    "sha256": "567568766e766a5e1fe0a40054008a9b301747e0d099c42d6f3a153fbf32dd2c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSMalloc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7963,
+    "sha256": "9fb209c1fdfc67768497a530d25351a63121190b31e0cd9d80e550ddf95778f9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSReturn.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6572,
+    "sha256": "f0af9d956ffa7335fb08554910b1f368ee68371784c200f3b9cb0b3e6c8c4879"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSRuntime.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1674,
+    "sha256": "414e1d60816df7b3eb66d348e66c8acb93f7701b1c217d7148f77e96224c5da8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSSerializeBinary.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2044,
+    "sha256": "eb949d4386865265743d5c3b46ae0220825f77143407b922c0442938ca56ed01"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/OSTypes.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3494,
+    "sha256": "d69bfc819b4c2974d47feef84a9e02b91d723f0901db89e1685d0138a0494f08"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/_OSByteOrder.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4334,
+    "sha256": "17e0812916668d7179e319a0bc52fb4f2d51d737d06bba4a122bcc1d56f4f69c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/arm/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 627,
+    "sha256": "21c78c7d27f6bd5dcf191ef9429cf27cc5effc4c741a03628494f6cc7dc8dc9a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/arm/OSByteOrder.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4351,
+    "sha256": "2f293c0246a66b7ea8acd0c3af286574c29b21a999d055c00a7ed2aa734bc961"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1316,
+    "sha256": "46b1eb88e7a183bc3f6cb13ccf2cbb5fcab1e29d823ce09432f416a8bfd7d20d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSAllocation.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2129,
+    "sha256": "b97f35addbbd83db2dc15877651613bd6892f3426ec789280dee90f39d708eb5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSArray.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 22923,
+    "sha256": "078641c07822cc38b2c7b4eafdf4b4fef9ced3d083b59458d82103d43c551545"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSBoolean.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7488,
+    "sha256": "74926239b4ec1114e3839e417b30e865b86b4a53a720335153b068142418c1fe"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSBoundedArray.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1699,
+    "sha256": "c08b038d0dcd290519a6983dd7351e1f144b5529824015ff8ad6c84661daad7e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSBoundedArrayRef.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1689,
+    "sha256": "8b45e4c2ea6a73b324382268054079987d0b631a73c574c77739763ca202d4fc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSBoundedPtr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1740,
+    "sha256": "2c84fee36c8a52552060e8ac6a3d41e49836aa2badec81416cc6b44d2a30a307"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSBoundedPtrFwd.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1711,
+    "sha256": "e970e0face92a0cda9b2a6441a6d431876d3f5c9dea3a15f1d0ff723aac6bb03"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSCPPDebug.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1701,
+    "sha256": "ae84a345d07b58f221142f2659e8193b926c71322daf2a85cca01bc151e3133c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSCollection.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 15196,
+    "sha256": "12d1fbdace076c2ce609e98f351d2e58c46c7fd18ca0c54ac9aa2393c4a28813"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSCollectionIterator.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6344,
+    "sha256": "515c476fa181c8a0a4f4cfc08fa375f91c93fa69d73a5bb44bda9a6598685476"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSContainers.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1947,
+    "sha256": "b194d296f2cd84db12c9506bb311bf39c2d6fbac78b35f86e0c154950c07c332"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSData.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 21864,
+    "sha256": "e3fd658fe34f28cfba61d36ea0bec333d64d2c8ba5029d4496cbefbdcf55a0c2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSDictionary.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 31686,
+    "sha256": "bfede57a39004d92b59df3cd68b301a116fed830ba0147f841d7da48930bf8fb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSEndianTypes.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6894,
+    "sha256": "3a306094ee4f88f4fb24b64386555e17645e95cb771b8d0b3273806120c20347"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSIterator.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4148,
+    "sha256": "7e2decf6a33148fe7082b460eabc8c1c84a70fee4e190a687699588c85146517"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSKext.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 27633,
+    "sha256": "7307b65e8330666741d31d385b1027bab53365a671739e3ba386e58ce82b3d1a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSLib.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2907,
+    "sha256": "5df7083051df3122bbf11a2c2a63e89c96cffdd013a663bc2eb0ccfaabfb633c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSMetaClass.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 85191,
+    "sha256": "5b9adcfbae9a712c7a7091a2a0ffc6ef1d9780454ec9eb70fd6e571022371789"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSNumber.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12208,
+    "sha256": "aac891f9e2aa7b20fd1e7348f96f29e37a9cadc1768f257fb39d476e4dfaa753"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSObject.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 14987,
+    "sha256": "85fb9cd093b7c57b53ff6dd4ff5bca488361459b275bbf20497e990e2664403e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSOrderedSet.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 24657,
+    "sha256": "96efe99ac3c1cc57ff8f35fdee7658f49577ae6b3f8a6ef883363845272b6606"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSPtr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4480,
+    "sha256": "46dbced72337fb91501fbd0d7ab27c50027b1e1529c6369e72d2d8c4e6d2e61f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSSerialize.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10565,
+    "sha256": "1c77ea7d3e8356e07b05cb29fc0050628f0f5bb243a1a067e94de03ab4128972"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSSet.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 24351,
+    "sha256": "38a4c427eb56b84e62451147f58ce64e7ebbe1fd70fa778cc1308deea8f9d37b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSSharedPtr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4594,
+    "sha256": "760920935fcb2964dd9a6b78071658a4728d333e7c2f162b92240203d1fc31ad"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSString.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13290,
+    "sha256": "61394cf4c5f1cb26e3a73d9da6910b095ccd9c027150909f7f93b85a162ab45b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSSymbol.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12806,
+    "sha256": "c1ca5e86fbf90b33bff8750148fb545a09d1dd900a91a4860d8fbbe084569528"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/OSUnserialize.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4268,
+    "sha256": "7ad50664216e46a72e9404371f35e692eef136a480741d3e14246c40cef7cb2e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/bounded_array.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3026,
+    "sha256": "03258586e0a93b5bd2b2c5563c19904aad507dc21c824df738230f4e7ee1bd74"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/bounded_array_ref.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10387,
+    "sha256": "af9f57e9d8a4820a540d1334bc83fbb8061cb494ddb3f77d26d4ce67b343298a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/bounded_ptr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 26457,
+    "sha256": "c2da20f7c072c44511b5acc0a33a0668a6afcfa7206e9fed8fb14e550b9b5b1f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/bounded_ptr_fwd.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1619,
+    "sha256": "97a9b0ee4d1bfba93e7e2a7e2fdeaca9e7d7bce397b496a9216d7d872cfc60b4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/intrusive_shared_ptr.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 22087,
+    "sha256": "8eead8a0c3e50b78c18cfa2b4e4e80974cc93bfa1b1f96868346ca15149d710c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/c++/safe_allocation.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 15187,
+    "sha256": "85c64fdfd7c1f1ec6cc7528a6df4d555e96db2f554729f8bda144116d0baf25c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/coretrust/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 653,
+    "sha256": "ed8e3bab2a777fb3fdd521871b5c7faf19ae6bd85c347fc34141f9207d3e2133"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/coretrust/coretrust.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2858,
+    "sha256": "990fdcbd1de0d821bbbefde92b23365be0f2cd48b9ce24384265c5715a5e2844"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crc.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1611,
+    "sha256": "dca8b287bf63b00de15a9db5f9a3f3794db15948d1599a7d5966ec072d07aae1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 643,
+    "sha256": "065340b49e4fc6b2ae8e30993a1155dcaeea836972b644fff104e19d499215dd"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/aes.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5277,
+    "sha256": "e217855801b7232726d8e877bd74d07b626b0007193c697d7d976ed949dd6049"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/aesxts.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2830,
+    "sha256": "99fb8800883434614b16313603382a2cfbc39d34aad6ba4ac961505e4d0aca21"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/chacha20poly1305.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2323,
+    "sha256": "abaaf12bc45e1bdd48eb2e8ed9b43372e8c97690a861828c70935cc24a122dae"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/crypto_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1640,
+    "sha256": "3a106a4087dae188fe3837010b239f8820f14445526abd10f78c66115a48aa39"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/des.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2698,
+    "sha256": "26fdea28e502d1535f0d9fe8891a94dfd072252677ad3109f2eb1b564158309b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/md5.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2874,
+    "sha256": "bdd9478fe190f8ad66f1043fc23cc84f3ed47ceb7dd7ac2242658142db3bfa4e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/rand.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1571,
+    "sha256": "268b3b112a5dd1d8b945efc31d300718c9cccd2a2d8f7d92e9f1476dcc73ff6d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/register_crypto.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7335,
+    "sha256": "8191bcbacbc6b13d05b7bfccbf59412b1ded37e122c93daf090383943a713df1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/rsa.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1895,
+    "sha256": "247cb00eb6648ddbca4ec99151c3d1fc14bc2db9866cf1f93c8d5b49f9eb77d3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/sha1.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2437,
+    "sha256": "10fa76b45c72736ddaccd2eafdbeaceb9f1655bbd567e3416a4c9719e5e37af5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/crypto/sha2.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2932,
+    "sha256": "bf0d9f345cc763fe926d7b9394585df445df146d2f4bc1a844727c8033d2fb94"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/i386/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 669,
+    "sha256": "1b868fcc138ac3658cae0f3536e4ea728d148e4d7b07d18aaf96a646d11a24a6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/i386/OSByteOrder.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2844,
+    "sha256": "9b92de53b00b766b6891c679bb74a18268e15b1dad1b299918357e5b6ae1a99d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/i386/_OSByteOrder.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2704,
+    "sha256": "ba73efa9978366809f73cfe9a6ded5ce363aba499a5b24d8a43b5c258f3cb9bd"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/img4/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 644,
+    "sha256": "80bcd700dca7f2f9b01548c1c376a9b4ae1ff211a9c2d751652adf536ec2c87b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/img4/interface.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8436,
+    "sha256": "392a0f92199f019cb7a997763756f1b30e97ffca39aa1b6557f4321824468cf6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/kernel_mach_header.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4594,
+    "sha256": "8b101886344d9a166ad27970398522f10cf0547d1733c63eeb00bd6bc61ed076"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/kext_panic_report.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2720,
+    "sha256": "c7e0dbfb2d0c12997f8e9dd9dd9b8108642811e4e217fedb35afdb650c1440ed"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/kext_request_keys.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 25737,
+    "sha256": "6861a754f6a58468cc089e7f99a46e22177d1bd34de2391e68583a347d0ff58d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/kxld.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5629,
+    "sha256": "45f6a4a015c141e343d90a5c90fba80b72c1ef230e58e61c7217d256e514a56e"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/kxld_types.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6695,
+    "sha256": "6b0d251195e953b20f041972d5e483b1e51b20ce6c40991e4873b441ec025235"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/locks.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1492,
+    "sha256": "60f96222e8fc12cf36c740da14a6ce1c1dd5519ceb9f88e6c31b9f71f614ecb3"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/machine/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 635,
+    "sha256": "a8f49a99c54e96dd42ebd09ed37ebd67dd1c7b62d0c74f7494663e2347b85c54"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/machine/OSByteOrder.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3585,
+    "sha256": "9f175caca865780e8b8583552bd588e83cd3514b9b1371ad0286a09cadce747d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/mkext.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10071,
+    "sha256": "8ce19b4167050852d75ac595bd00c7315ba03b3c8ad1fa0adbb9bacaf7887b04"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/prelink.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3150,
+    "sha256": "6f6665ddbfab6300328cfefdb6139da016423509685981d62ee377e010c8630d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/ptrauth_utils.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4238,
+    "sha256": "5d3a67668ff2b9a44059fe69b2fbca17bcf49d147f85a3a188e2a8de2221e0f1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/section_keywords.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3227,
+    "sha256": "e53fd54bb8c5f5abf54fcbf4aa837c52c85567253cb56c727873a9400d07f872"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/stack_protector.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1613,
+    "sha256": "6fe88a4018507ce9ae54c7b07e17b82ed2f6ef82993e579ea0a3d20fd51caf34"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/sysctl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 6478,
+    "sha256": "d27328acc88ae9af67cefef247ad567ee0bb9fc6ce28002e86b480c9013dbef7"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/tree.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 51744,
+    "sha256": "f607a7649e7f52d3bcd6f800fa988fa0f6cb0215c82f63abeaf8edccc0672564"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/version.h.template",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3800,
+    "sha256": "4d4ff4e98b12d5a17d468d391fab5bd6f6bc2fb0277610dcde3c40032ad387ee"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/zconf.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10805,
+    "sha256": "71d589d47bebbe0f7ce5fc05210faf1e993d9622e85c882439c32456ff12d6ed"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/libkern/zlib.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 67707,
+    "sha256": "a3aa40faa1ecb75e48f7d384fbbe281aa01d126e73a3afa29fbbe030f5c2303d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1247,
+    "sha256": "5367a2738101d670b00408df635cf6d15ea616048cdb93f5e5e6629edbb55647"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/atomic.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4364,
+    "sha256": "636a5ec02f2e628d565eb7a6f6c2c21d4d53507b8dda003ccb73e6acd5d516c5"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/atomic_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 28063,
+    "sha256": "02342da0bfd9743045a4d5f07943087b3f016cd102a655852fc04190de42f21a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/atomic_private_arch.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7268,
+    "sha256": "2c947d8075c1b8da19126a8f8b76e0044ed603d8b58e8ed7562c659b395f2633"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/atomic_private_impl.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11353,
+    "sha256": "84585d9e7f440541b90a4e4b299b880b676ffdd15ba0be4eede14b075d30be0d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/base.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 11581,
+    "sha256": "555a46a554a6cb6f42bda5351506f02400d6fd8b8a433ad00e8a8cf75cf84965"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/base_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1193,
+    "sha256": "240724f230889c4bfd1c2fae833b84e6bf5e5fb2ac5f0af1c248c1edd60959ff"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/cpp_util.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2632,
+    "sha256": "d50e41c26946ec2460d609d27646e0b383887c0b57d48341f75009407cc9ec79"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/firehose.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2169,
+    "sha256": "f1fbae2d84840f14d21ab3d1699e56e9ac6434779f0912b30e963955c3c51679"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/hash.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3158,
+    "sha256": "f8694727758425b998747e2eb28c3b1b3ececb41251eee1a2844095e1af13c90"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/log.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 23434,
+    "sha256": "a0e21380a3d2a5f8c32e670eea8f7f2a5a0dd7d141d502b5b78f6015006c3238"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/log_encode.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1283,
+    "sha256": "387446fb967998dd4c8b8fc3e5782ff7f59863b0612eba67c63150ae7e645c35"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/log_encode_types.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3876,
+    "sha256": "4ffd8cb9486dc125ff840fc48f43fb9f6c458ba745a0fa5bd38e731b8507dc50"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/log_mem.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2909,
+    "sha256": "7b28847446df1c413e103ff533f4e9e3e12f2b9a750af0f2a4e13c550ba1eefb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/log_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2883,
+    "sha256": "738539189ff7face1ae54b1c395a20a74240d5d3dd7546ad17b681c97d0c81ab"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/object.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5860,
+    "sha256": "bab695d53ccfd7baad06b50c36f81f28325f31a7b7aa05a7776335c26983630f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/overflow.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 4137,
+    "sha256": "81280b4d4b846aec803c00a569127e0de22acd88039edbe9d677cc781ee92f8d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/ptrtools.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1723,
+    "sha256": "dce33d3839ceadc05615f3568d7a71f90604ad8c064397732919d5e42bcfa74f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/reason_private.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2358,
+    "sha256": "550fcda7518ffe1cb0658b83f8b53e95af301cb45e4b4b2e688b07d9ab7f4fb8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/refcnt.c",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12814,
+    "sha256": "6da29eb0138e1bb76ea6172bc0237be088cf602ec6021c6ea37fccf9df8c9489"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/refcnt.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10034,
+    "sha256": "38d25efbab00e865829eab8c5662602b9081588cf98d40e446212016ef487527"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/refcnt_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 12283,
+    "sha256": "b7edc8f4a9719e99200d7d44199a9fd7da01ac3e213bd006fccb3932b765e760"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/trace.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 36469,
+    "sha256": "cc9aabb5ffb1da91874755b8379dfc75d4354c07256d13841a9e29ed0342e171"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/os/trace_internal.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1506,
+    "sha256": "9e3e906c6a5dad59cbb4cefe85cba2bb17db33ef2a5c8a140f217d6154558924"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/README",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 5696,
+    "sha256": "365db9b693fda6c66ddd97d81ae3eb17be32c890909553973a77439d85900494"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/crc32.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 31892,
+    "sha256": "d647ca4940f08ae60f34487be1899e9307592769d491a148edd3ae49e26e8f3b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/deflate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13500,
+    "sha256": "f7fd32d56c28a8e66c7206d6e1447f6516f5ec754996b896673cba356234cbad"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/inffast.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1731,
+    "sha256": "3bfade4d1d38ad26f6bd06ed68133e0bd76d89297b5afba2ce06de333d939c37"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/inffixed.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7667,
+    "sha256": "d29ac76459a03b1685eaaea3f004566eef13b081c673014c8fd4ca35f51dec62"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/inflate.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 7240,
+    "sha256": "4e0718ed7fc8390dcea2409ebce32bcafa9268e6b6a745d7d3db98066262e79f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/inftrees.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3697,
+    "sha256": "018a9993972d9c17f7a8d583d9c4e664532c69e9a00e615534ce1a5506a21c05"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/trees.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9768,
+    "sha256": "54dc408dc94529ed8f623549b65f825e25526bf46a564267195128e69573faa0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/libkern/zlib/zutil.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8520,
+    "sha256": "232a04f543b0a29ba129436a42ee2c984e209b80413031935c5cba312261bd19"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1183,
+    "sha256": "6e510aea8e51870cca652d4ff9c6ed80cf998ab02a6d38255155b19098ba4d69"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/KUNCUserNotifications.c",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10649,
+    "sha256": "337accaafbf01cefcbdaa73897c43d5c9aca1734268dab821ce93ba9b4b6a212"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/KUNCUserNotifications.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8500,
+    "sha256": "4261dcdad9d045ef2a8ecf2685820b7e7731e1032ce72762ee4a6eeac9a0f9e6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1553,
+    "sha256": "c9d6d6b1f7521653180d6230ff434ae6d15f143a77cbb657232f5abf0ba22879"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/UNDReply.defs",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 1739,
+    "sha256": "e639b8692d8a659b9b06c55c4be14c9569e925dd9d8f0d627f464a12f3a9652b"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/UNDRequest.defs",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3961,
+    "sha256": "aa152668c6045e4996c25dabbf1a8278c83f62c9923a4688333ed8fe179bd9a6"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/UNDTypes.defs",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2111,
+    "sha256": "aef6ce6c41eb359808659f51cdd018c45774d67f8e3247978f1232eb0c5815e0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/UNDTypes.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2392,
+    "sha256": "55a90095292ba902d277b62a131cda89b5f181003ef4cbc00f0d54abf94e6ad0"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/Makefile",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2555,
+    "sha256": "eaced4760a5ae16d308ce90aef6b77bf4957e0e33d4f0e08e9aedecc8534e424"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/WKdmCompress_new.s",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 28954,
+    "sha256": "9c2247174c435165ac10ebf0e4b3988de7cde55eabecaa22ad386f094c2085f2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/WKdmData_new.s",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 3924,
+    "sha256": "496f1f51ac465f771a0055c1719d051446213885380048e9c048284b0035338f"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/WKdmDecompress_new.s",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 13533,
+    "sha256": "293957c56a55932c46d50304fde3255713ad799dbbfc042732312958fef1f7f2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/arch.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2411,
+    "sha256": "cb3f50b425ea13434174db4fdffa6213cb97a24848aa9caa3d4edca311462f25"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/arm_init.c",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 23440,
+    "sha256": "9d704058c399d7d2a90f8637c9aca0f2a981ca43aee54aa776bcdcaa567b1cf2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/arm_timer.c",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 8971,
+    "sha256": "6705f6ba542edec341efb81151a81aa63a35b59e1041c3f90fbe0d55380918ab"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/arm_vm_init.c",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 22953,
+    "sha256": "b18065d35053e8ec0c87b93a56e103f531f4a9c9d46862424a595a594bdf9101"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/asm.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 9333,
+    "sha256": "02ae2145b7268311115e55816e6e16c65dcae9e1821a183c3ad1468dc6dd26dc"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/atomic.h",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 2339,
+    "sha256": "07e256e4e471669eb1b6370ebe243d4e3694677967a4636879c434f71f989a4d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk/arm/bcopy.s",
+    "mode": "0o644",
+    "symlink": false,
+    "bytes": 10170,

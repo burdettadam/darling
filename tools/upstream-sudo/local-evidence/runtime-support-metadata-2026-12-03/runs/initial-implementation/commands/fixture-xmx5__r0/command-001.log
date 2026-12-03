@@ -1,0 +1,13 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:200 (message):
+  Guest metadata declarations: duplicate physical PATH usr/sbin
+Call Stack (most recent call first):
+  CMakeLists.txt:176 (darling_declare_guest_metadata)
+
+
+-- Configuring incomplete, errors occurred!

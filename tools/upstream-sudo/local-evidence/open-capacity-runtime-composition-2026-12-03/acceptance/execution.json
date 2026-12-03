@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/acceptance.py"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "start_utc": "2026-12-03T19:26:46.059936+00:00",
+  "python_version": "Python 3.12.16\n",
+  "environment": {
+    "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PYTHONPATH": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "seconds": 4.210858775993984,
+  "source_stable": true,
+  "log_sha256": "4689529ceb56838077db2f3140b943a871464f7b470dd68dbbcd513f2a2ef094",
+  "finish_utc": "2026-12-03T19:26:50.273934+00:00"
+}

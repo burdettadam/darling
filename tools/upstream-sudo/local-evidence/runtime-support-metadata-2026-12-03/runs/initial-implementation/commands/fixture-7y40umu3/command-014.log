@@ -1,0 +1,9 @@
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:11 (message):
+  Guest metadata declarations: PATH must be nonempty printable ASCII, at most
+  4095 bytes
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:153 (_darling_guest_metadata_text)
+  CMakeLists.txt:5 (darling_declare_guest_metadata)
+
+
+-- Configuring incomplete, errors occurred!

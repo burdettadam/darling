@@ -1,0 +1,255 @@
+{
+  "kind": "exact-pre-execution-source-overlay",
+  "parent": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 7624,
+      "sha256": "a651cb969863e738c2f3b6f7ae9ffe613d9f751fea54a3ca7570ebb5a77b0a12",
+      "source": "executed-candidate/server/CMakeLists.txt",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "1ebf3aab538fdcde4c982303fb7bb2e8f7df7ecb2aadc33db2408d9434ce55f9"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 11939,
+      "sha256": "4895cee7db4c7174576ba1543db03ab1d7cd52399a48a2cba71594f639dc94be",
+      "source": "executed-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-process-state.hpp",
+      "bytes": 2083,
+      "sha256": "44f123ef6cbb26e78f3d51317f5e1561fc2cdd20db4d7fc61cc143c424755c7f",
+      "source": "executed-candidate/server/internal-include/darlingserver/filesystem-process-state.hpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "12abaecd750039ecdef8f59456c7ad0c4c8c5b63daff1b02e772bc29eb587187"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 4594,
+      "sha256": "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b",
+      "source": "executed-candidate/server/internal-include/darlingserver/filesystem-records.hpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "f40f9b3a6a56b630c4d7de17f0e912efd63c423c204ef5ebbcce76133533520c"
+    },
+    {
+      "path": "internal-include/darlingserver/guest-metadata.hpp",
+      "bytes": 10221,
+      "sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37",
+      "source": "executed-candidate/server/internal-include/darlingserver/guest-metadata.hpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340"
+    },
+    {
+      "path": "internal-include/darlingserver/process.hpp",
+      "bytes": 23774,
+      "sha256": "352cec7cbff247ebec5b830620a2bc6d7564cf357dd7e38dbacdf91e042fab53",
+      "source": "executed-candidate/server/internal-include/darlingserver/process.hpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "579e6c80ffae0bff95e233117d19c9f46284cc432e6478a92797d86fde75b3f6"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 59162,
+      "sha256": "1bcae8e34b0e3db6ea2db81095eaa2e4307af19b2b9a13742181e454c826d03f",
+      "source": "executed-candidate/server/src/filesystem-authority.cpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc"
+    },
+    {
+      "path": "src/image-generation.cpp",
+      "bytes": 28742,
+      "sha256": "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2",
+      "source": "executed-candidate/server/src/image-generation.cpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "64079dd1a2146624f9930c94c5f1decb1ca23458a42948f845efb3eaa3b87f4a"
+    },
+    {
+      "path": "src/process-filesystem.cpp",
+      "bytes": 21862,
+      "sha256": "5fc123d77204b275c6caa7db604b3254b06df73c1335688a2e1be7653f0df8bd",
+      "source": "executed-candidate/server/src/process-filesystem.cpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "e88bb280c4a283a880d97ec3139e8046426a2c65c3d9765362601931c5e31916"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 43851,
+      "sha256": "3ffb2d1f56d06c7b7e98d5454ac7d03aa64210661ad5b1fb6802211922211818",
+      "source": "executed-candidate/server/tests/CMakeLists.txt",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "75289e09aaf27e1a1b137cf6c424dd5a33e841023b6d491ed0472e33e33ac739"
+    },
+    {
+      "path": "tests/filesystem-authority.md",
+      "bytes": 17485,
+      "sha256": "ea025a00207a19b8c7e6f82718410433a7d3151b664e49324f4a237f37dc2c45",
+      "source": "executed-candidate/server/tests/filesystem-authority.md",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "4ea5fbe1a4c0d941d7152be54cdccc93713a126222e50a99406e37bc4ea981dd"
+    },
+    {
+      "path": "tests/guest-metadata.md",
+      "bytes": 23515,
+      "sha256": "d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2",
+      "source": "executed-candidate/server/tests/guest-metadata.md",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "28b4651813af42b094dbf205fab2c839cedb5917a6cbf33308184c8836ce7e44"
+    },
+    {
+      "path": "tests/host/filesystem_records_test.cpp",
+      "bytes": 16875,
+      "sha256": "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974",
+      "source": "executed-candidate/server/tests/host/filesystem_records_test.cpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "5a816a8e7a7e164ebd6e1ae14f5b313a2a4b51456e442caa19429266ff5291fc"
+    },
+    {
+      "path": "tests/host/image_generation_authority_test.cpp",
+      "bytes": 42032,
+      "sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409",
+      "source": "executed-candidate/server/tests/host/image_generation_authority_test.cpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "7ea8497d8c75ccf12201361452385846556df29a3112e11d62cfaa50dc947d45"
+    },
+    {
+      "path": "tests/host/process_filesystem_test.cpp",
+      "bytes": 30979,
+      "sha256": "ea385494068c5463ee32ad1df9e39daf0b5fbe19cc476445d326bd84fb45b7f0",
+      "source": "executed-candidate/server/tests/host/process_filesystem_test.cpp",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "c5e4565fd569015ae9c02475cf8176145f5e6dda2e7e954ed6fd8eefc94a0af0"
+    },
+    {
+      "path": "tests/image-generation-authority.md",
+      "bytes": 16199,
+      "sha256": "15b7eac324e0a3742d8230d215e02fae873f229621a271c2467c3080ff7e93e0",
+      "source": "executed-candidate/server/tests/image-generation-authority.md",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "39614a0514281ca82e800f84d847980838c32e7e4321d0be762f2f9b1a5f7915"
+    },
+    {
+      "path": "tests/process-filesystem.md",
+      "bytes": 10053,
+      "sha256": "6370542b7e0cadff38e68a6ce59b29a148319126bad0b7e31abf60da3ba3e961",
+      "source": "executed-candidate/server/tests/process-filesystem.md",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "04618d67941a9e4663833b3961015bcd7747d9141a2e450811fe1bc9b93ae085"
+    },
+    {
+      "path": "tests/run-filesystem-authority.sh",
+      "bytes": 1639,
+      "sha256": "5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd",
+      "source": "executed-candidate/server/tests/run-filesystem-authority.sh",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "3b63fda1800c693d27e251d33c93af8afa4eda2b83bb44075bbf25fb21514d5d"
+    },
+    {
+      "path": "tests/run-filesystem-identity-profile.sh",
+      "bytes": 966,
+      "sha256": "2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46",
+      "source": "executed-candidate/server/tests/run-filesystem-identity-profile.sh",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "1f7b91903ec59b41e60cb585d24aefed72740936e88475ea54a0bb732a4db454"
+    },
+    {
+      "path": "tests/run-filesystem-path-mutations.sh",
+      "bytes": 936,
+      "sha256": "427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83",
+      "source": "executed-candidate/server/tests/run-filesystem-path-mutations.sh",
+      "mode": "0o644",
+      "new_file": false,
+      "base_sha256": "775b42cf0b1e36bb193d1c432370c0dceb38f2aa5a0a34fe22d14b4c40c65351"
+    },
+    {
+      "path": "tests/run-filesystem-path.sh",
+      "bytes": 1273,
+      "sha256": "539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799",
+      "source": "executed-candidate/server/tests/run-filesystem-path.sh",
+      "mode": "0o755",
+      "new_file": false,
+      "base_sha256": "532f4da8b4c576ae8b0e163a1ebd67c44470d4d4001f53bb0855e763966fa296"
+    },
+    {
+      "path": "tests/run-process-filesystem.sh",
+      "bytes": 2126,
+      "sha256": "9599b099a7429481d37ef610d1b1b05f159f11ae2c8f4dcbd02da00c8b7bd224",
+      "source": "executed-candidate/server/tests/run-process-filesystem.sh",
+      "mode": "0o755",
+      "new_file": false,
+      "base_sha256": "ccb47aa1c6f5676def8860527d9f9079cbb9a1cd25d7939c070688b88f15b81c"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-open-description.hpp",
+      "bytes": 2166,
+      "sha256": "2310df6663ca61944d669a99fd98307435737fa5b4bae03518d091dbe9c99b6c",
+      "source": "executed-candidate/server/internal-include/darlingserver/filesystem-open-description.hpp",
+      "mode": "0o644",
+      "new_file": true,
+      "base_sha256": null
+    },
+    {
+      "path": "src/filesystem-open-description.cpp",
+      "bytes": 3560,
+      "sha256": "1dc0e5edfebd8a6169066519380f98209fb78e43693cbe26599389d5d6f509c6",
+      "source": "executed-candidate/server/src/filesystem-open-description.cpp",
+      "mode": "0o644",
+      "new_file": true,
+      "base_sha256": null
+    },
+    {
+      "path": "tests/host/open_file_description_test.cpp",
+      "bytes": 53422,
+      "sha256": "6966423c8eaa74adb22936c56924237b09fe916a81ad250f81d5d585fa87ec12",
+      "source": "executed-candidate/server/tests/host/open_file_description_test.cpp",
+      "mode": "0o644",
+      "new_file": true,
+      "base_sha256": null
+    },
+    {
+      "path": "tests/open-file-description.md",
+      "bytes": 11819,
+      "sha256": "09c8258289e4e8e09d4360f4e14b1456bfadd70a644913b85037822a4f17a5db",
+      "source": "executed-candidate/server/tests/open-file-description.md",
+      "mode": "0o644",
+      "new_file": true,
+      "base_sha256": null
+    },
+    {
+      "path": "tests/run-open-file-description.sh",
+      "bytes": 2162,
+      "sha256": "af947592607d985b711c49115e7931da64fbb6e50c0eab0753aee4d9060f5b16",
+      "source": "executed-candidate/server/tests/run-open-file-description.sh",
+      "mode": "0o755",
+      "new_file": true,
+      "base_sha256": null
+    }
+  ],
+  "source_manifest": {
+    "path": "source-manifests/decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json",
+    "bytes": 688619,
+    "sha256": "decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7"
+  },
+  "note": "These bytes were captured before execution. Later commit identities do not replace the recorded e71d-plus-overlay execution identity."
+}

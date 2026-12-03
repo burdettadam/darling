@@ -1,0 +1,5 @@
+{
+  "observation": "Early isolated image runner snapshots bound the three direct root files but omitted the indirectly imported cmake/guest-metadata-payloads.py. Filesystem sanitizer run selected-environment dictionary also omitted FILESYSTEM_AUTHORITY_SANITIZE though the wrapper explicitly set it from --sanitize.",
+  "limits": "Do not call those early receipts complete transitive input/environment records. Preserve them as observed focused runs, along with wrapper source when captured.",
+  "correction": "The runner now snapshots the payload helper and records the sanitizer switch. Final composed run will bind all root cmake files plus actual server source before/after; final targeted sanitizer run will use corrected receipt scope."
+}

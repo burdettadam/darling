@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "seconds": 32.08733069700247,
+  "inputs": 2704,
+  "source_unchanged": true,
+  "log_sha256": "7492f8c63c0cca1dacbe7240311d60d12939915406349cb44fcab0995f7f44a4",
+  "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-2/request.json"
+}

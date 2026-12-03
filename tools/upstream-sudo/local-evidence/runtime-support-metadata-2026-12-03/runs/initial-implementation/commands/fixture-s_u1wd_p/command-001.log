@@ -1,0 +1,3 @@
+[ 50%] Building C object CMakeFiles/darling-prefsd.dir/program.c.o
+[100%] Linking C executable darling-prefsd
+[100%] Built target darling-prefsd

@@ -1,0 +1,182 @@
+[  0%] Built target migcom
+[  0%] Built target migexe
+[  0%] Generating asl_ipcUser.c, asl_ipc.h, asl_ipcServer.c, asl_ipcServer.h, asl_ipcXtraceMig.c
+[  0%] Generating clock_privUser.c, clock_priv.h, clock_privServer.c, clock_privServer.h, clock_privXtraceMig.c
+[  1%] Building C object CMakeFiles/asl_ipc_xtrace_mig.dir/asl_ipcXtraceMig.c.o
+[  2%] Building C object CMakeFiles/clock_priv_xtrace_mig.dir/clock_privXtraceMig.c.o
+[  3%] Linking C shared library libasl_ipc_xtrace_mig.dylib
+[  4%] Linking C shared library libclock_priv_xtrace_mig.dylib
+[  4%] Built target asl_ipc_xtrace_mig
+[  5%] Built target clock_priv_xtrace_mig
+[  5%] Generating clock_replyUser.c, clock_reply.h, clock_replyServer.c, clock_replyServer.h, clock_replyXtraceMig.c
+[  6%] Generating clockUser.c, clock.h, clockServer.c, clockServer.h, clockXtraceMig.c
+[  6%] Building C object CMakeFiles/clock_reply_xtrace_mig.dir/clock_replyXtraceMig.c.o
+[  7%] Building C object CMakeFiles/clock_xtrace_mig.dir/clockXtraceMig.c.o
+[  8%] Linking C shared library libclock_reply_xtrace_mig.dylib
+[  8%] Linking C shared library libclock_xtrace_mig.dylib
+[  8%] Built target clock_reply_xtrace_mig
+[  9%] Generating configUser.c, config.h, configServer.c, configServer.h, configXtraceMig.c
+[  9%] Built target clock_xtrace_mig
+[  9%] Generating excUser.c, exc.h, excServer.c, excServer.h, excXtraceMig.c
+[ 10%] Building C object CMakeFiles/config_xtrace_mig.dir/configXtraceMig.c.o
+[ 11%] Building C object CMakeFiles/exc_xtrace_mig.dir/excXtraceMig.c.o
+[ 12%] Linking C shared library libconfig_xtrace_mig.dylib
+[ 13%] Linking C shared library libexc_xtrace_mig.dylib
+[ 13%] Built target exc_xtrace_mig
+[ 13%] Built target config_xtrace_mig
+[ 14%] Generating firehose_replyUser.c, firehose_reply.h, firehose_replyServer.c, firehose_replyServer.h, firehose_replyXtraceMig.c
+[ 15%] Generating firehoseUser.c, firehose.h, firehoseServer.c, firehoseServer.h, firehoseXtraceMig.c
+[ 16%] Building C object CMakeFiles/firehose_xtrace_mig.dir/firehoseXtraceMig.c.o
+[ 16%] Building C object CMakeFiles/firehose_reply_xtrace_mig.dir/firehose_replyXtraceMig.c.o
+[ 16%] Linking C shared library libfirehose_xtrace_mig.dylib
+[ 17%] Linking C shared library libfirehose_reply_xtrace_mig.dylib
+[ 17%] Built target firehose_xtrace_mig
+[ 17%] Generating helperUser.c, helper.h, helperServer.c, helperServer.h, helperXtraceMig.c
+[ 17%] Built target firehose_reply_xtrace_mig
+[ 18%] Generating host_privUser.c, host_priv.h, host_privServer.c, host_privServer.h, host_privXtraceMig.c
+[ 19%] Building C object CMakeFiles/helper_xtrace_mig.dir/helperXtraceMig.c.o
+[ 19%] Building C object CMakeFiles/host_priv_xtrace_mig.dir/host_privXtraceMig.c.o
+[ 20%] Linking C shared library libhelper_xtrace_mig.dylib
+[ 21%] Linking C shared library libhost_priv_xtrace_mig.dylib
+[ 21%] Built target helper_xtrace_mig
+[ 22%] Generating host_securityUser.c, host_security.h, host_securityServer.c, host_securityServer.h, host_securityXtraceMig.c
+[ 22%] Built target host_priv_xtrace_mig
+[ 23%] Generating internalUser.c, internal.h, internalServer.c, internalServer.h, internalXtraceMig.c
+[ 24%] Building C object CMakeFiles/host_security_xtrace_mig.dir/host_securityXtraceMig.c.o
+[ 25%] Building C object CMakeFiles/internal_xtrace_mig.dir/internalXtraceMig.c.o
+[ 25%] Linking C shared library libhost_security_xtrace_mig.dylib
+[ 26%] Linking C shared library libinternal_xtrace_mig.dylib
+[ 26%] Built target host_security_xtrace_mig
+[ 26%] Built target internal_xtrace_mig
+[ 27%] Generating job_forwardUser.c, job_forward.h, job_forwardServer.c, job_forwardServer.h, job_forwardXtraceMig.c
+[ 28%] Generating job_replyUser.c, job_reply.h, job_replyServer.c, job_replyServer.h, job_replyXtraceMig.c
+[ 28%] Building C object CMakeFiles/job_forward_xtrace_mig.dir/job_forwardXtraceMig.c.o
+[ 29%] Building C object CMakeFiles/job_reply_xtrace_mig.dir/job_replyXtraceMig.c.o
+[ 30%] Linking C shared library libjob_forward_xtrace_mig.dylib
+[ 30%] Linking C shared library libjob_reply_xtrace_mig.dylib
+[ 30%] Built target job_reply_xtrace_mig
+[ 30%] Built target job_forward_xtrace_mig
+[ 31%] Generating job-x86_64-User.c, job-x86_64-.h, job-x86_64-Server.c, job-x86_64-Server.h, job-x86_64-XtraceMig.c
+[ 32%] Generating lock_setUser.c, lock_set.h, lock_setServer.c, lock_setServer.h, lock_setXtraceMig.c
+[ 33%] Building C object CMakeFiles/job_xtrace_mig.dir/job-x86_64-XtraceMig.c.o
+[ 33%] Building C object CMakeFiles/lock_set_xtrace_mig.dir/lock_setXtraceMig.c.o
+[ 34%] Linking C shared library libjob_xtrace_mig.dylib
+[ 35%] Linking C shared library liblock_set_xtrace_mig.dylib
+[ 35%] Built target job_xtrace_mig
+[ 35%] Built target lock_set_xtrace_mig
+[ 36%] Generating mach_eventlinkUser.c, mach_eventlink.h, mach_eventlinkServer.c, mach_eventlinkServer.h, mach_eventlinkXtraceMig.c
+[ 37%] Generating mach_excUser.c, mach_exc.h, mach_excServer.c, mach_excServer.h, mach_excXtraceMig.c
+[ 38%] Building C object CMakeFiles/mach_eventlink_xtrace_mig.dir/mach_eventlinkXtraceMig.c.o
+[ 39%] Building C object CMakeFiles/mach_exc_xtrace_mig.dir/mach_excXtraceMig.c.o
+[ 39%] Linking C shared library libmach_eventlink_xtrace_mig.dylib
+[ 40%] Linking C shared library libmach_exc_xtrace_mig.dylib
+[ 40%] Built target mach_eventlink_xtrace_mig
+[ 40%] Generating mach_hostUser.c, mach_host.h, mach_hostServer.c, mach_hostServer.h, mach_hostXtraceMig.c
+[ 40%] Built target mach_exc_xtrace_mig
+[ 41%] Generating mach_portUser.c, mach_port.h, mach_portServer.c, mach_portServer.h, mach_portXtraceMig.c
+[ 42%] Building C object CMakeFiles/mach_host_xtrace_mig.dir/mach_hostXtraceMig.c.o
+[ 43%] Building C object CMakeFiles/mach_port_xtrace_mig.dir/mach_portXtraceMig.c.o
+[ 44%] Linking C shared library libmach_host_xtrace_mig.dylib
+[ 44%] Linking C shared library libmach_port_xtrace_mig.dylib
+[ 44%] Built target mach_host_xtrace_mig
+[ 45%] Generating mach_vmUser.c, mach_vm.h, mach_vmServer.c, mach_vmServer.h, mach_vmXtraceMig.c
+[ 45%] Built target mach_port_xtrace_mig
+[ 45%] Generating mach_voucherUser.c, mach_voucher.h, mach_voucherServer.c, mach_voucherServer.h, mach_voucherXtraceMig.c
+[ 46%] Building C object CMakeFiles/mach_vm_xtrace_mig.dir/mach_vmXtraceMig.c.o
+[ 47%] Building C object CMakeFiles/mach_voucher_xtrace_mig.dir/mach_voucherXtraceMig.c.o
+[ 48%] Linking C shared library libmach_vm_xtrace_mig.dylib
+[ 49%] Linking C shared library libmach_voucher_xtrace_mig.dylib
+[ 49%] Built target mach_vm_xtrace_mig
+[ 50%] Generating memory_entryUser.c, memory_entry.h, memory_entryServer.c, memory_entryServer.h, memory_entryXtraceMig.c
+[ 50%] Built target mach_voucher_xtrace_mig
+[ 51%] Generating netnameUser.c, netname.h, netnameServer.c, netnameServer.h, netnameXtraceMig.c
+[ 52%] Building C object CMakeFiles/netname_xtrace_mig.dir/netnameXtraceMig.c.o
+[ 52%] Building C object CMakeFiles/memory_entry_xtrace_mig.dir/memory_entryXtraceMig.c.o
+[ 53%] Linking C shared library libmemory_entry_xtrace_mig.dylib
+[ 53%] Linking C shared library libnetname_xtrace_mig.dylib
+[ 53%] Built target memory_entry_xtrace_mig
+[ 54%] Generating notify_ipcUser.c, notify_ipc.h, notify_ipcServer.c, notify_ipcServer.h, notify_ipcXtraceMig.c
+[ 54%] Built target netname_xtrace_mig
+[ 54%] Generating notifyUser.c, notify.h, notifyServer.c, notifyServer.h, notifyXtraceMig.c
+[ 55%] Building C object CMakeFiles/notify_ipc_xtrace_mig.dir/notify_ipcXtraceMig.c.o
+[ 56%] Building C object CMakeFiles/notify_xtrace_mig.dir/notifyXtraceMig.c.o
+[ 57%] Linking C shared library libnotify_ipc_xtrace_mig.dylib
+[ 58%] Linking C shared library libnotify_xtrace_mig.dylib
+[ 58%] Built target notify_ipc_xtrace_mig
+[ 59%] Generating processor_setUser.c, processor_set.h, processor_setServer.c, processor_setServer.h, processor_setXtraceMig.c
+[ 59%] Built target notify_xtrace_mig
+[ 59%] Generating processorUser.c, processor.h, processorServer.c, processorServer.h, processorXtraceMig.c
+[ 60%] Building C object CMakeFiles/processor_xtrace_mig.dir/processorXtraceMig.c.o
+[ 61%] Building C object CMakeFiles/processor_set_xtrace_mig.dir/processor_setXtraceMig.c.o
+[ 62%] Linking C shared library libprocessor_set_xtrace_mig.dylib
+[ 63%] Linking C shared library libprocessor_xtrace_mig.dylib
+[ 63%] Built target processor_set_xtrace_mig
+[ 63%] Generating protocolUser.c, protocol.h, protocolServer.c, protocolServer.h, protocolXtraceMig.c
+[ 63%] Built target processor_xtrace_mig
+[ 64%] Generating taskUser.c, task.h, taskServer.c, taskServer.h, taskXtraceMig.c
+[ 65%] Building C object CMakeFiles/protocol_xtrace_mig.dir/protocolXtraceMig.c.o
+[ 66%] Building C object CMakeFiles/task_xtrace_mig.dir/taskXtraceMig.c.o
+[ 67%] Linking C shared library libprotocol_xtrace_mig.dylib
+[ 67%] Linking C shared library libtask_xtrace_mig.dylib
+[ 67%] Built target protocol_xtrace_mig
+[ 67%] Built target task_xtrace_mig
+[ 68%] Generating thread_actUser.c, thread_act.h, thread_actServer.c, thread_actServer.h, thread_actXtraceMig.c
+[ 69%] Generating vm_mapUser.c, vm_map.h, vm_mapServer.c, vm_mapServer.h, vm_mapXtraceMig.c
+[ 70%] Building C object CMakeFiles/vm_map_xtrace_mig.dir/vm_mapXtraceMig.c.o
+[ 71%] Building C object CMakeFiles/thread_act_xtrace_mig.dir/thread_actXtraceMig.c.o
+[ 72%] Linking C shared library libthread_act_xtrace_mig.dylib
+[ 73%] Linking C shared library libvm_map_xtrace_mig.dylib
+[ 73%] Built target vm_map_xtrace_mig
+[ 73%] Built target thread_act_xtrace_mig
+[ 74%] Generating heim_ipc_asyncUser.c, heim_ipc_async.h, heim_ipc_asyncServer.c, heim_ipc_asyncServer.h, heim_ipc_asyncXtraceMig.c
+[ 74%] Generating heim_ipcUser.c, heim_ipc.h, heim_ipcServer.c, heim_ipcServer.h, heim_ipcXtraceMig.c
+[ 75%] Building C object CMakeFiles/heim_ipc_async_xtrace_mig.dir/heim_ipc_asyncXtraceMig.c.o
+[ 76%] Building C object CMakeFiles/heim_ipc_xtrace_mig.dir/heim_ipcXtraceMig.c.o
+[ 77%] Linking C shared library libheim_ipc_xtrace_mig.dylib
+[ 78%] Linking C shared library libheim_ipc_async_xtrace_mig.dylib
+[ 78%] Built target heim_ipc_async_xtrace_mig
+[ 78%] Built target heim_ipc_xtrace_mig
+[ 78%] Generating iokitmigUser.c, iokitmig.h, iokitmigServer.c, iokitmigServer.h, iokitmigXtraceMig64.c
+[ 78%] Generating kextmanager_migUser.c, kextmanager_mig.h, kextmanager_migServer.c, kextmanager_migServer.h, kextmanager_migXtraceMig.c
+[ 79%] Building C object CMakeFiles/iokitmig_xtrace_mig.dir/iokitmigXtraceMig64.c.o
+[ 80%] Building C object CMakeFiles/kextmanager_mig_xtrace_mig.dir/kextmanager_migXtraceMig.c.o
+[ 81%] Linking C shared library libkextmanager_mig_xtrace_mig.dylib
+[ 82%] Linking C shared library libiokitmig_xtrace_mig.dylib
+[ 82%] Built target kextmanager_mig_xtrace_mig
+[ 83%] Built target iokitmig_xtrace_mig
+[ 83%] Generating mach_notifyUser.c, mach_notify.h, mach_notifyServer.c, mach_notifyServer.h, mach_notifyXtraceMig.c
+[ 84%] Generating ocspdUser.c, ocspd.h, ocspdServer.c, ocspdServer.h, ocspdXtraceMig.c
+[ 84%] Building C object CMakeFiles/mach_notify_xtrace_mig.dir/mach_notifyXtraceMig.c.o
+[ 84%] Building C object CMakeFiles/ocspd_xtrace_mig.dir/ocspdXtraceMig.c.o
+[ 85%] Linking C shared library libmach_notify_xtrace_mig.dylib
+[ 86%] Linking C shared library libocspd_xtrace_mig.dylib
+[ 86%] Built target ocspd_xtrace_mig
+[ 87%] Generating powermanagementUser.c, powermanagement.h, powermanagementServer.c, powermanagementServer.h, powermanagementXtraceMig.c
+[ 87%] Built target mach_notify_xtrace_mig
+[ 88%] Generating selfUser.c, self.h, selfServer.c, selfServer.h, selfXtraceMig.c
+[ 89%] Building C object CMakeFiles/powermanagement_xtrace_mig.dir/powermanagementXtraceMig.c.o
+[ 89%] Building C object CMakeFiles/self_xtrace_mig.dir/selfXtraceMig.c.o
+[ 90%] Linking C shared library libself_xtrace_mig.dylib
+[ 90%] Linking C shared library libpowermanagement_xtrace_mig.dylib
+[ 90%] Built target self_xtrace_mig
+[ 90%] Built target powermanagement_xtrace_mig
+[ 90%] Generating tokendUser.c, tokend.h, tokendServer.c, tokendServer.h, tokendXtraceMig.cpp
+[ 91%] Generating ucspNotifyUser.c, ucspNotify.h, ucspNotifyServer.c, ucspNotifyServer.h, ucspNotifyXtraceMig.c
+[ 91%] Building C object CMakeFiles/ucspNotify_xtrace_mig.dir/ucspNotifyXtraceMig.c.o
+[ 92%] Building CXX object CMakeFiles/tokend_xtrace_mig.dir/tokendXtraceMig.cpp.o
+[ 93%] Linking C shared library libucspNotify_xtrace_mig.dylib
+[ 94%] Linking CXX shared library libtokend_xtrace_mig.dylib
+[ 94%] Built target ucspNotify_xtrace_mig
+[ 95%] Generating ucspUser.c, ucsp.h, ucspServer.c, ucspServer.h, ucspXtraceMig.c
+[ 95%] Built target tokend_xtrace_mig
+[ 95%] Generating memberdUser.c, memberd.h, memberdServer.c, memberdServer.h, memberdXtraceMig.c
+[ 96%] Building C object CMakeFiles/ucsp_xtrace_mig.dir/ucspXtraceMig.c.o
+[ 96%] Linking C shared library libucsp_xtrace_mig.dylib
+[ 97%] Building C object CMakeFiles/memberd_xtrace_mig.dir/memberdXtraceMig.c.o
+[ 97%] Built target ucsp_xtrace_mig
+[ 98%] Linking C shared library libmemberd_xtrace_mig.dylib
+[ 98%] Generating kextmanagerUser.c, kextmanager.h, kextmanagerServer.c, kextmanagerServer.h, kextmanagerXtraceMig.c
+[ 98%] Built target memberd_xtrace_mig
+[ 99%] Building C object CMakeFiles/kextmanager_xtrace_mig.dir/kextmanagerXtraceMig.c.o
+[100%] Linking C shared library libkextmanager_xtrace_mig.dylib
+[100%] Built target kextmanager_xtrace_mig

@@ -1,0 +1,1511 @@
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cyrus.c:608:5: warning: data argument not used by format string [-Wformat-extra-args]
+  608 |                                 Debug( LDAP_DEBUG_TRACE,
+      |                                 ^
+  609 |                                         "ldap_int_sasl_bind: no data in step!\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cyrus.c:620:4: warning: data argument not used by format string [-Wformat-extra-args]
+  620 |                         Debug( LDAP_DEBUG_TRACE, "sasl_client_step: %d\n",
+      |                         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/release_name.c.o
+9 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/dds.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/dds.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/delete.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/delete.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Linking C static library libgss-digest.a
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/delete.c:59:2: warning: data argument not used by format string [-Wformat-extra-args]
+   59 |         Debug( LDAP_DEBUG_TRACE, "ldap_delete_ext\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/delete.c:147:2: warning: data argument not used by format string [-Wformat-extra-args]
+  147 |         Debug( LDAP_DEBUG_TRACE, "ldap_delete\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+[ 30%] Built target gss-digest
+5 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/deref.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/assert.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/bprint.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/deref.c:25:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/bprint.c:37:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/debug.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/dnssrv.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/debug.c:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/dnssrv.c:28:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/decode.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/decode.c:37:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/error.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/error.c:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/error.c:36:2: warning: data argument not used by format string [-Wformat-extra-args]
+   36 |         Debug( LDAP_DEBUG_TRACE, "ldap_err2string\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/error.c:251:2: warning: data argument not used by format string [-Wformat-extra-args]
+  251 |         Debug( LDAP_DEBUG_TRACE, "ldap_parse_result\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+5 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/extended.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/encode.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/extended.c:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/encode.c:41:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/extended.c:58:2: warning: data argument not used by format string [-Wformat-extra-args]
+   58 |         Debug( LDAP_DEBUG_TRACE, "ldap_extended_operation\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/extended.c:128:2: warning: data argument not used by format string [-Wformat-extra-args]
+  128 |         Debug( LDAP_DEBUG_TRACE, "ldap_extended_operation_s\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/extended.c:179:2: warning: data argument not used by format string [-Wformat-extra-args]
+  179 |         Debug( LDAP_DEBUG_TRACE, "ldap_parse_extended_result\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/extended.c:303:2: warning: data argument not used by format string [-Wformat-extra-args]
+  303 |         Debug( LDAP_DEBUG_TRACE, "ldap_parse_intermediate\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+7 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/fetch.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/fetch.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/io.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/filter.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/io.c:40:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:367:2: warning: data argument not used by format string [-Wformat-extra-args]
+  367 |         Debug( LDAP_DEBUG_TRACE, "put_filter: \"%s\"\n", str_in, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:385:5: warning: data argument not used by format string [-Wformat-extra-args]
+  385 |                                 Debug( LDAP_DEBUG_TRACE, "put_filter: AND\n",
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:399:5: warning: data argument not used by format string [-Wformat-extra-args]
+  399 |                                 Debug( LDAP_DEBUG_TRACE, "put_filter: OR\n",
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:413:5: warning: data argument not used by format string [-Wformat-extra-args]
+  413 |                                 Debug( LDAP_DEBUG_TRACE, "put_filter: NOT\n",
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:431:5: warning: data argument not used by format string [-Wformat-extra-args]
+  431 |                                 Debug( LDAP_DEBUG_TRACE, "put_filter: simple\n",
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:477:4: warning: data argument not used by format string [-Wformat-extra-args]
+  477 |                         Debug( LDAP_DEBUG_TRACE, "put_filter: end\n",
+      |                         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:492:4: warning: data argument not used by format string [-Wformat-extra-args]
+  492 |                         Debug( LDAP_DEBUG_TRACE, "put_filter: default\n",
+      |                         ^                        ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:523:2: warning: data argument not used by format string [-Wformat-extra-args]
+  523 |         Debug( LDAP_DEBUG_TRACE, "put_filter_list \"%s\"\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:563:2: warning: data argument not used by format string [-Wformat-extra-args]
+  563 |         Debug( LDAP_DEBUG_TRACE, "put_simple_filter: \"%s\"\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:729:2: warning: data argument not used by format string [-Wformat-extra-args]
+  729 |         Debug( LDAP_DEBUG_TRACE, "put_substring_filter \"%s=%s\"\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:815:2: warning: data argument not used by format string [-Wformat-extra-args]
+  815 |         Debug( LDAP_DEBUG_TRACE, "put_vrFilter: \"%s\"\n", str_in, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:855:5: warning: data argument not used by format string [-Wformat-extra-args]
+  855 |                                 Debug( LDAP_DEBUG_TRACE, "put_vrFilter: simple\n",
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:901:4: warning: data argument not used by format string [-Wformat-extra-args]
+  901 |                         Debug( LDAP_DEBUG_TRACE, "put_vrFilter: end\n",
+      |                         ^                        ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:916:4: warning: data argument not used by format string [-Wformat-extra-args]
+  916 |                         Debug( LDAP_DEBUG_TRACE, "put_vrFilter: default\n",
+      |                         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:959:2: warning: data argument not used by format string [-Wformat-extra-args]
+  959 |         Debug( LDAP_DEBUG_TRACE, "put_vrFilter_list \"%s\"\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/filter.c:993:2: warning: data argument not used by format string [-Wformat-extra-args]
+  993 |         Debug( LDAP_DEBUG_TRACE, "put_simple_vrFilter: \"%s\"\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/memory.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/memory.c:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+19 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/free.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/free.c:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/options.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getattr.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/options.c:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/sockbuf.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getattr.c:25:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getattr.c:39:2: warning: data argument not used by format string [-Wformat-extra-args]
+   39 |         Debug( LDAP_DEBUG_TRACE, "ldap_first_attribute\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getattr.c:101:2: warning: data argument not used by format string [-Wformat-extra-args]
+  101 |         Debug( LDAP_DEBUG_TRACE, "ldap_next_attribute\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getattr.c:134:2: warning: data argument not used by format string [-Wformat-extra-args]
+  134 |         Debug( LDAP_DEBUG_TRACE, "ldap_get_attribute_ber\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/sockbuf.c:26:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+6 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getdn.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:25:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:92:2: warning: data argument not used by format string [-Wformat-extra-args]
+   92 |         Debug( LDAP_DEBUG_TRACE, "ldap_get_dn\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:115:2: warning: data argument not used by format string [-Wformat-extra-args]
+  115 |         Debug( LDAP_DEBUG_TRACE, "ldap_get_dn_ber\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:162:2: warning: data argument not used by format string [-Wformat-extra-args]
+  162 |         Debug( LDAP_DEBUG_TRACE, "ldap_dn2ufn\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:181:2: warning: data argument not used by format string [-Wformat-extra-args]
+  181 |         Debug( LDAP_DEBUG_TRACE, "ldap_explode_dn\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:221:2: warning: data argument not used by format string [-Wformat-extra-args]
+  221 |         Debug( LDAP_DEBUG_TRACE, "ldap_explode_rdn\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:302:2: warning: data argument not used by format string [-Wformat-extra-args]
+  302 |         Debug( LDAP_DEBUG_TRACE, "ldap_dn2dcedn\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:315:2: warning: data argument not used by format string [-Wformat-extra-args]
+  315 |         Debug( LDAP_DEBUG_TRACE, "ldap_dcedn2dn\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:327:2: warning: data argument not used by format string [-Wformat-extra-args]
+  327 |         Debug( LDAP_DEBUG_TRACE, "ldap_dn2ad_canonical\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:358:2: warning: data argument not used by format string [-Wformat-extra-args]
+  358 |         Debug( LDAP_DEBUG_TRACE, "ldap_dn_normalize\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:710:2: warning: data argument not used by format string [-Wformat-extra-args]
+  710 |         Debug( LDAP_DEBUG_ARGS, "=> ldap_bv2dn(%s,%u)\n", str, flags, 0 );
+      |         ^                       ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getdn.c:2984:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 2984 |         Debug( LDAP_DEBUG_ARGS, "=> ldap_dn2bv(%u)\n", flags, 0, 0 );
+      |         ^                       ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/stdio.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/liblber/stdio.c:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Built target liblber
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/auth.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/enc_des.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/encrypt.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/forward.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/forward.c:36:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   36 | rd_and_store_for_creds(context, auth_context, inbuf, ticket)
+      | ^
+1 warning generated.
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/genget.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/getent.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/kerberos.c.o
+14 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getentry.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/kerberos5.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getentry.c:25:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:139:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  139 | Data(ap, type, d, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:183:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  183 | kerberos5_init(ap, server)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:224:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  224 | kerberos5_send(ap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:368:28: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  368 |         if (!auth_sendname(UserNameRequested, strlen(UserNameRequested))) {
+      |                            ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/auth-proto.h:74:34: note: passing argument to parameter here
+   74 | int auth_sendname(unsigned char *, int);
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:386:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  386 | kerberos5_is(ap, data, cnt)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:401:8: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+  401 |         char *getenv();
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdlib.h:158:7: note: conflicting prototype is here
+  158 | char    *getenv(const char *);
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:630:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  630 | kerberos5_reply(ap, data, cnt)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:674:22: warning: passing arguments to 'kerberos5_forward' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  674 |                   kerberos5_forward(ap);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:724:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  724 | kerberos5_status(ap, name, level)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:748:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  748 | kerberos5_printsub(data, cnt, buf, buflen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:817:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  817 | kerberos5_forward(ap)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtelnet/kerberos5.c:96:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   96 | void kerberos5_forward();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getvalues.c.o
+12 warnings generated.
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/krb4encpwd.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getvalues.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/misc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getvalues.c:45:2: warning: data argument not used by format string [-Wformat-extra-args]
+   45 |         Debug( LDAP_DEBUG_TRACE, "ldap_get_values\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/getvalues.c:102:2: warning: data argument not used by format string [-Wformat-extra-args]
+  102 |         Debug( LDAP_DEBUG_TRACE, "ldap_get_values_len\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+5 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/gssapi.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/read_password.c.o
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/rsaencpwd.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/gssapi.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/libtelnet/CMakeFiles/telnet.dir/sra.c.o
+[ 30%] Linking C static library libtelnet.a
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/init.c.o
+[ 30%] Built target telnet
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/apprentice.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:26:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:234:2: warning: data argument not used by format string [-Wformat-extra-args]
+  234 |         Debug(LDAP_DEBUG_TRACE, "ldap_init: trying %s\n", file, 0, 0);
+      |         ^                       ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:242:2: warning: data argument not used by format string [-Wformat-extra-args]
+  242 |         Debug(LDAP_DEBUG_TRACE, "ldap_init: using %s\n", file, 0, 0);
+      |         ^                       ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:398:3: warning: data argument not used by format string [-Wformat-extra-args]
+  398 |                 Debug(LDAP_DEBUG_TRACE, "ldap_init: HOME env is %s\n",
+      |                 ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:402:3: warning: data argument not used by format string [-Wformat-extra-args]
+  402 |                 Debug(LDAP_DEBUG_TRACE, "ldap_init: HOME env is NULL\n",
+      |                 ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:779:4: warning: data argument not used by format string [-Wformat-extra-args]
+  779 |                         Debug(LDAP_DEBUG_TRACE, "ldap_init: %s env is %s\n",
+      |                         ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:784:4: warning: data argument not used by format string [-Wformat-extra-args]
+  784 |                         Debug(LDAP_DEBUG_TRACE, "ldap_init: %s env is NULL\n",
+      |                         ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:792:4: warning: data argument not used by format string [-Wformat-extra-args]
+  792 |                         Debug(LDAP_DEBUG_TRACE, "ldap_init: %s env is %s\n",
+      |                         ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/init.c:797:4: warning: data argument not used by format string [-Wformat-extra-args]
+  797 |                         Debug(LDAP_DEBUG_TRACE, "ldap_init: %s env is NULL\n",
+      |                         ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+11 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/ldap_sync.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/ldif.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldif.c:37:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/messages.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/messages.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/modify.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/modify.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/apptype.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/modify.c:91:2: warning: data argument not used by format string [-Wformat-extra-args]
+   91 |         Debug( LDAP_DEBUG_TRACE, "ldap_modify_ext\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/modify.c:181:2: warning: data argument not used by format string [-Wformat-extra-args]
+  181 |         Debug( LDAP_DEBUG_TRACE, "ldap_modify\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/ascmagic.c.o
+5 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/modrdn.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/modrdn.c:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/modrdn.c:80:2: warning: data argument not used by format string [-Wformat-extra-args]
+   80 |         Debug( LDAP_DEBUG_TRACE, "ldap_rename\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/modrdn.c:163:2: warning: data argument not used by format string [-Wformat-extra-args]
+  163 |         Debug( LDAP_DEBUG_TRACE, "ldap_rename2\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+5 warnings generated.
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/buffer.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/open.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/open.c:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/cdf_time.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/open.c:81:2: warning: data argument not used by format string [-Wformat-extra-args]
+   81 |         Debug( LDAP_DEBUG_TRACE, "ldap_open(%s, %d)\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/open.c:98:2: warning: data argument not used by format string [-Wformat-extra-args]
+   98 |         Debug( LDAP_DEBUG_TRACE, "ldap_open: %s\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/open.c:112:55: warning: incompatible function pointer types passing 'void (void)' to parameter of type 'dispatch_function_t _Nonnull' (aka 'void (*)(void * _Nullable)') [-Wincompatible-function-pointer-types]
+  112 |         dispatch_once_f(&ldap_global_opts_initialized, NULL, ldap_int_init_global_opts);
+      |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/once.h:108:23: note: passing argument to parameter 'function' here
+  108 |                 dispatch_function_t function)
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/open.c:135:2: warning: data argument not used by format string [-Wformat-extra-args]
+  135 |         Debug( LDAP_DEBUG_TRACE, "ldap_create\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/open.c:396:2: warning: data argument not used by format string [-Wformat-extra-args]
+  396 |         Debug( LDAP_DEBUG_TRACE, "ldap_int_open_connection\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/open.c:558:2: warning: data argument not used by format string [-Wformat-extra-args]
+  558 |         Debug( LDAP_DEBUG_TRACE, "ldap_dup\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+9 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/options.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/cdf.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/options.c:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/options.c:103:55: warning: incompatible function pointer types passing 'void (void)' to parameter of type 'dispatch_function_t _Nonnull' (aka 'void (*)(void * _Nullable)') [-Wincompatible-function-pointer-types]
+  103 |         dispatch_once_f(&ldap_global_opts_initialized, NULL, ldap_int_init_global_opts);
+      |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/once.h:108:23: note: passing argument to parameter 'function' here
+  108 |                 dispatch_function_t function)
+      |                                     ^
+4 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/os-ip.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:100:43: warning: data argument not used by format string [-Wformat-extra-args]
+  100 |         osip_debug(ld, "ldap_ndelay_on: %d\n",fd,0,0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:107:44: warning: data argument not used by format string [-Wformat-extra-args]
+  107 |         osip_debug(ld, "ldap_ndelay_off: %d\n",fd,0,0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:115:43: warning: data argument not used by format string [-Wformat-extra-args]
+  115 |         osip_debug(ld, "ldap_new_socket: %d\n",s,0,0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:125:45: warning: data argument not used by format string [-Wformat-extra-args]
+  125 |         osip_debug(ld, "ldap_close_socket: %d\n",s,0,0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:132:50: warning: data argument not used by format string [-Wformat-extra-args]
+  132 |         osip_debug( ld, "ldap_prepare_socket: %d\n", s, 0, 0 );
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:143:8: warning: data argument not used by format string [-Wformat-extra-args]
+  141 |                         osip_debug( ld, "ldap_prepare_socket: "
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+  142 |                                 "setsockopt(%d, SO_KEEPALIVE) failed (ignored).\n",
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  143 |                                 s, 0, 0 );
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:159:6: warning: data argument not used by format string [-Wformat-extra-args]
+  157 |                         osip_debug( ld, "ldap_prepare_socket: "
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+  158 |                                         "sockopt TCP_KEEPIDLE not supported on this system.\n", 
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  159 |                                         0, 0, 0 );
+      |                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:47: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:171:9: warning: data argument not used by format string [-Wformat-extra-args]
+  169 |                                 osip_debug( ld, "ldap_prepare_socket: "
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~
+  170 |                                         "setsockopt(%d, TCP_KEEPCNT) failed (ignored).\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  171 |                                         s, 0, 0 );
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:188:9: warning: data argument not used by format string [-Wformat-extra-args]
+  186 |                                 osip_debug( ld, "ldap_prepare_socket: "
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~
+  187 |                                         "setsockopt(%d, TCP_KEEPINTVL) failed (ignored).\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  188 |                                         s, 0, 0 );
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:203:8: warning: data argument not used by format string [-Wformat-extra-args]
+  201 |                         osip_debug( ld, "ldap_prepare_socket: "
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+  202 |                                 "setsockopt(%d, TCP_NODELAY) failed (ignored).\n",
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  203 |                                 s, 0, 0 );
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:216:8: warning: data argument not used by format string [-Wformat-extra-args]
+  214 |                         osip_debug(ld, "ldap_set_noaddrerr: "
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~
+  215 |                                 "setsockopt(%d, SO_NOADDRERR) failed (ignored).\n",
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  216 |                                 s, 0, 0);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:240:46: warning: data argument not used by format string [-Wformat-extra-args]
+  240 |         osip_debug(ld, "ldap_is_sock_ready: %d\n",s,0,0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:296:31: warning: data argument not used by format string [-Wformat-extra-args]
+  295 |         osip_debug(ld, "ldap_int_poll: fd: %d tm: %ld\n",
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  296 |                 s, tvp ? tvp->tv_sec : -1L, 0);
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:59: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:414:46: warning: data argument not used by format string [-Wformat-extra-args]
+  414 |         osip_debug(ld, "ldap_int_poll: timed out\n",0,0,0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:47: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:468:47: warning: data argument not used by format string [-Wformat-extra-args]
+  468 |         osip_debug(ld, "ldap_pvt_connect: %d\n", rc, 0, 0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:583:16: warning: data argument not used by format string [-Wformat-extra-args]
+  582 |                         "ldap_connect_to_host: TCP %s:%d\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  583 |                         host, port, 0);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:59: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:588:16: warning: data argument not used by format string [-Wformat-extra-args]
+  587 |                         "ldap_connect_to_host: UDP %s:%d\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  588 |                         host, port, 0);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:59: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:592:11: warning: data argument not used by format string [-Wformat-extra-args]
+  591 |                 osip_debug( ld, "ldap_connect_to_host: unknown proto: %d\n",
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  592 |                         proto, 0, 0 );
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:615:26: warning: data argument not used by format string [-Wformat-extra-args]
+  614 |                 osip_debug(ld, "ldap_connect_to_host: getaddrinfo failed: %s\n",
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  615 |                         AC_GAI_STRERROR(err), 0, 0);
+      |                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:53: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:623:27: warning: data argument not used by format string [-Wformat-extra-args]
+  622 |                         osip_debug(ld, "ldap_connect_to_host: getaddrinfo "
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  623 |                                 "ai_addr is NULL?\n", 0, 0, 0);
+      |                                 ~~~~~~~~~~~~~~~~~~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:47: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:646:18: warning: data argument not used by format string [-Wformat-extra-args]
+  645 |                                 osip_debug(ld, "ldap_connect_to_host: Trying %s %s\n", 
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  646 |                                         addr, serv, 0);
+      |                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:59: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:655:18: warning: data argument not used by format string [-Wformat-extra-args]
+  654 |                                 osip_debug(ld, "ldap_connect_to_host: Trying %s:%s\n", 
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  655 |                                         addr, serv, 0);
+      |                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:57:59: note: expanded from macro 'osip_debug'
+   57 |         ldap_log_printf(NULL, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                                 ~~~              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:921:2: warning: data argument not used by format string [-Wformat-extra-args]
+  921 |         Debug( LDAP_DEBUG_ASYNC, "ldap_int_handle_select_updates: sip = %p\n", sip, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:950:3: warning: data argument not used by format string [-Wformat-extra-args]
+  950 |                 Debug( LDAP_DEBUG_ASYNC, "ldap_int_mark_select_write: sip = %p, sd = %d\n", sip, (int)sd, 0 );
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:991:3: warning: data argument not used by format string [-Wformat-extra-args]
+  991 |                 Debug( LDAP_DEBUG_ASYNC, "ldap_int_mark_select_read: sip = %p, sd = %d\n", sip, (int)sd, 0 );
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1033:3: warning: data argument not used by format string [-Wformat-extra-args]
+ 1033 |                 Debug( LDAP_DEBUG_ASYNC, "ldap_int_mark_select_clear: sip = %p, sd = %d\n", sip, (int)sd, 0 );
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1062:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 1062 |     Debug( LDAP_DEBUG_ASYNC, "ldap_mark_select_write: sip = %p, sd = %d\n", sip, (int)sd, 0 );
+      |     ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1117:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 1117 |     Debug( LDAP_DEBUG_ASYNC, "ldap_mark_select_read: sip = %p, sd = %d\n", sip, (int)sd, 0 );
+      |     ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1172:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 1172 |     Debug( LDAP_DEBUG_ASYNC, "ldap_mark_select_clear: sip = %p, sd = %d\n", sip, (int)sd, 0 );
+      |     ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1272:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1272 |         Debug( LDAP_DEBUG_ASYNC, "ldap_pvt_open_select_pipe: sip = %p\n", sip, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1303:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1303 |         Debug( LDAP_DEBUG_ASYNC, "ldap_pvt_close_select_pipe: sip = %p\n", sip, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1399:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1399 |         Debug( LDAP_DEBUG_TRACE, "ldap_int_select\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-ip.c:1432:33: warning: data argument not used by format string [-Wformat-extra-args]
+ 1432 |                                 Debug( LDAP_DEBUG_ASYNC, "ldap_int_select: %s\n",
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/compress.c.o
+36 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/os-local.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:79:46: warning: data argument not used by format string [-Wformat-extra-args]
+   79 |         oslocal_debug(ld, "ldap_ndelay_on: %d\n",fd,0,0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:51: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:86:47: warning: data argument not used by format string [-Wformat-extra-args]
+   86 |         oslocal_debug(ld, "ldap_ndelay_off: %d\n",fd,0,0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:51: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:94:46: warning: data argument not used by format string [-Wformat-extra-args]
+   94 |         oslocal_debug(ld, "ldap_new_socket: %d\n",s,0,0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:51: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:104:48: warning: data argument not used by format string [-Wformat-extra-args]
+  104 |         oslocal_debug(ld, "ldap_close_socket: %d\n",s,0,0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:51: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:124:49: warning: data argument not used by format string [-Wformat-extra-args]
+  124 |         oslocal_debug(ld, "ldap_is_sock_ready: %d\n",s,0,0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:51: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:316:56: warning: data argument not used by format string [-Wformat-extra-args]
+  316 |         oslocal_debug(ld, "ldap_connect_timeout: timed out\n",0,0,0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:45: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:329:45: warning: data argument not used by format string [-Wformat-extra-args]
+  329 |         oslocal_debug(ld, "ldap_connect_to_path\n",0,0,0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~ ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:45: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:345:63: warning: data argument not used by format string [-Wformat-extra-args]
+  345 |         oslocal_debug(ld, "ldap_connect_to_path: Trying %s\n", path, 0, 0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/os-local.c:61:51: note: expanded from macro 'oslocal_debug'
+   61 |         ldap_log_printf(ld, LDAP_DEBUG_TRACE, fmt, arg1, arg2, arg3); \
+      |                                               ~~~        ^
+11 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/pagectrl.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/der.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/pagectrl.c:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/passwd.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/encoding.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/passwd.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/ppolicy.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ppolicy.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/fsmagic.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/print.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/print.c:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/funcs.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/rb_response.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/rb.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/is_csv.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/references.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/is_json.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/references.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/request.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/is_tar.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:49:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:129:2: warning: data argument not used by format string [-Wformat-extra-args]
+  129 |         Debug( LDAP_DEBUG_TRACE, "ldap_send_initial_request\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:144:3: warning: data argument not used by format string [-Wformat-extra-args]
+  144 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+  145 |                         "ldap_open_defconn: successful\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:236:2: warning: data argument not used by format string [-Wformat-extra-args]
+  236 |         Debug( LDAP_DEBUG_TRACE, "ldap_send_server_request\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:564:5: warning: data argument not used by format string [-Wformat-extra-args]
+  564 |                                 Debug( LDAP_DEBUG_TRACE, "Call application rebind_proc\n", 0, 0, 0);
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:594:4: warning: data argument not used by format string [-Wformat-extra-args]
+  594 |                         Debug( LDAP_DEBUG_TRACE,
+      |                         ^
+  595 |                                 "anonymous rebind via ldap_sasl_bind(\"\")\n",
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:721:2: warning: data argument not used by format string [-Wformat-extra-args]
+  721 |         Debug( LDAP_DEBUG_TRACE,
+      |         ^
+  722 |                 "ldap_free_connection %d %d\n",
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:825:3: warning: data argument not used by format string [-Wformat-extra-args]
+  825 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+  826 |                         "ldap_free_connection: actually freed\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:831:3: warning: data argument not used by format string [-Wformat-extra-args]
+  831 |                 Debug( LDAP_DEBUG_TRACE, "ldap_free_connection: refcnt %d\n",
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:845:2: warning: data argument not used by format string [-Wformat-extra-args]
+  845 |         Debug( LDAP_DEBUG_TRACE, "** ld %p Connection%s:\n", (void *)ld, all ? "s" : "", 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:855:3: warning: data argument not used by format string [-Wformat-extra-args]
+  855 |                 Debug( LDAP_DEBUG_TRACE, "  refcnt: %d  status: %s\n", lc->lconn_refcnt,
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:860:3: warning: data argument not used by format string [-Wformat-extra-args]
+  860 |                 Debug( LDAP_DEBUG_TRACE, "  last used: %s%s\n",
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:875:5: warning: data argument not used by format string [-Wformat-extra-args]
+  875 |                                 Debug( LDAP_DEBUG_TRACE, "    queue is empty\n", 0, 0, 0 );
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:878:3: warning: data argument not used by format string [-Wformat-extra-args]
+  878 |                 Debug( LDAP_DEBUG_TRACE, "\n", 0, 0, 0 );
+      |                 ^                        ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:896:2: warning: data argument not used by format string [-Wformat-extra-args]
+  896 |         Debug( LDAP_DEBUG_TRACE, "** ld %p Outstanding Requests:\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:900:3: warning: data argument not used by format string [-Wformat-extra-args]
+  900 |                 Debug( LDAP_DEBUG_TRACE, "   Empty\n", 0, 0, 0 );
+      |                 ^                        ~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:911:3: warning: data argument not used by format string [-Wformat-extra-args]
+  911 |                 Debug( LDAP_DEBUG_TRACE, "   outstanding referrals %d, parent count %d\n",
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:937:2: warning: data argument not used by format string [-Wformat-extra-args]
+  937 |         Debug( LDAP_DEBUG_TRACE, "  ld %p response count %d\n", (void *)ld, i, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1001:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1001 |         Debug( LDAP_DEBUG_TRACE, "ldap_free_request (origid %d, msgid %d)\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1088:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1088 |         Debug( LDAP_DEBUG_TRACE, "ldap_chase_v3referrals\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1104:3: warning: data argument not used by format string [-Wformat-extra-args]
+ 1104 |                 Debug( LDAP_DEBUG_ANY,
+      |                 ^
+ 1105 |                     "more than %d referral hops (dropping)\n", ld->ld_refhoplimit, 0, 0 );
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1192:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 1192 |                                 Debug( LDAP_DEBUG_TRACE,
+      |                                 ^
+ 1193 |                                         "ldap_chase_v3referrals: queue referral \"%s\"\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1257:3: warning: data argument not used by format string [-Wformat-extra-args]
+ 1257 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+ 1258 |                         "ldap_chase_v3referral: msgid %d, url \"%s\"\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1353:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1353 |         Debug( LDAP_DEBUG_TRACE, "ldap_chase_referrals\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1376:3: warning: data argument not used by format string [-Wformat-extra-args]
+ 1376 |                 Debug( LDAP_DEBUG_ANY,
+      |                 ^
+ 1377 |                     "more than %d referral hops (dropping)\n",
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1401:4: warning: data argument not used by format string [-Wformat-extra-args]
+ 1401 |                         Debug( LDAP_DEBUG_TRACE,
+      |                         ^
+ 1402 |                                 "ignoring %s referral <%s>\n",
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1409:3: warning: data argument not used by format string [-Wformat-extra-args]
+ 1409 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+ 1410 |                     "chasing LDAP referral: <%s>\n", ref, 0, 0 );
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1525:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1525 |         Debug( LDAP_DEBUG_TRACE,
+      |         ^
+ 1526 |             "re_encode_request: new msgid %ld, new dn <%s>\n",
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/request.c:1630:3: warning: data argument not used by format string [-Wformat-extra-args]
+ 1630 |                 Debug( LDAP_DEBUG_ANY, "re_encode_request new request is:\n",
+      |                 ^                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/magic.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/print.c.o
+31 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/result.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/readcdf.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:61:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:113:2: warning: data argument not used by format string [-Wformat-extra-args]
+  113 |         Debug( LDAP_DEBUG_ASYNC, "ldap_pvt_clear_search_results_callback: ld %p\n", (void *)ld, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:138:2: warning: data argument not used by format string [-Wformat-extra-args]
+  138 |         Debug( LDAP_DEBUG_ASYNC, "ldap_set_search_results_callback: ld %p callback %p\n", (void *)ld, cb, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:184:2: warning: data argument not used by format string [-Wformat-extra-args]
+  184 |         Debug( LDAP_DEBUG_ASYNC, "ldap_result_async starting, ld = %p\n", ld, 0, 0);
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:210:2: warning: data argument not used by format string [-Wformat-extra-args]
+  210 |         Debug( LDAP_DEBUG_ASYNC, "ldap_result_async exiting, ld = %p\n", ld, 0, 0);
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:212:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+  212 | }
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:249:2: warning: data argument not used by format string [-Wformat-extra-args]
+  249 |         Debug( LDAP_DEBUG_TRACE, "ldap_result ld %p msgid %d\n", (void *)ld, msgid, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:288:4: warning: data argument not used by format string [-Wformat-extra-args]
+  288 |                         Debug( LDAP_DEBUG_TRACE,
+      |                         ^
+  289 |                                   "ldap_chkResponseList msg abandoned, msgid %d\n",
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:335:3: warning: data argument not used by format string [-Wformat-extra-args]
+  335 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+  336 |                           "ldap_chkResponseList returns ld %p NULL\n", (void *)ld, 0, 0);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:484:3: warning: data argument not used by format string [-Wformat-extra-args]
+  484 |                 Debug( LDAP_DEBUG_TRACE, "wait4msg ld %p msgid %d (infinite timeout)\n",
+      |                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:541:6: warning: data argument not used by format string [-Wformat-extra-args]
+  541 |                                         Debug( LDAP_DEBUG_TRACE,
+      |                                         ^
+  542 |                                                 "ldap_int_select returned -1: errno %d\n",
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:737:3: warning: data argument not used by format string [-Wformat-extra-args]
+  737 |                 Debug( LDAP_DEBUG_CONNS,
+      |                 ^
+  738 |                         "ber_get_next failed.\n", 0, 0, 0 );
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:912:8: warning: data argument not used by format string [-Wformat-extra-args]
+  912 |                                                         Debug( LDAP_DEBUG_TRACE,
+      |                                                         ^
+  913 |                                                                 "read1msg:  search ref chased, "
+      |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  914 |                                                                 "mark request chasing refs, "
+      |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  915 |                                                                 "id = %d\n",
+      |                                                                 ~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:961:8: warning: data argument not used by format string [-Wformat-extra-args]
+  961 |                                                         Debug( LDAP_DEBUG_TRACE,
+      |                                                         ^
+  962 |                                                                 "read1msg: referral decode error, "
+      |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  963 |                                                                 "mark request completed, ld %p msgid %d\n",
+      |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:1006:7: warning: data argument not used by format string [-Wformat-extra-args]
+ 1006 |                                                 Debug( LDAP_DEBUG_TRACE,
+      |                                                 ^
+ 1007 |                                                         "read1msg:  V2 referral chased, "
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1008 |                                                         "mark request completed, id = %d\n",
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:1034:3: warning: data argument not used by format string [-Wformat-extra-args]
+ 1034 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+ 1035 |                         "read1msg: ld %p %d new referrals\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^

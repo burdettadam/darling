@@ -1,0 +1,4054 @@
+        "sha256": "a511d114d7f8483bbbd557f6bd31c308df8a339ece559e580229fac2b99c8cea",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z110": {
+        "bytes": 707,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "595ec520a0cd018446e872c800c685a586929fcc513dd66986271fde911ca287",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z110bw": {
+        "bytes": 689,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a511d114d7f8483bbbd557f6bd31c308df8a339ece559e580229fac2b99c8cea",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z19": {
+        "bytes": 627,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "567782be7c27bd99241937019589d2f95051c032db49e010231a19ac38553866",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z29": {
+        "bytes": 1219,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da1f5b67915008da26246b8d6848c3ae55aa893bbcb7188de6dd0aa644a6f6e0",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z29a": {
+        "bytes": 1413,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "78cc8dd47afeb1eada89efd269258d2ac769ac675e4f185c42e6c9140db90c23",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z29a-kc-bc": {
+        "bytes": 1413,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "78cc8dd47afeb1eada89efd269258d2ac769ac675e4f185c42e6c9140db90c23",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z29a-kc-uc": {
+        "bytes": 1426,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f81a79053804bf1bfa19598a634712c8b9e37712adb923a2d9ed19de57b09801",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z29a-nkc-bc": {
+        "bytes": 1429,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8affea68990a6da77dd224f18861f03013febfefb4fc8373e40dd1fcef7e2b4a",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z29a-nkc-uc": {
+        "bytes": 1433,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "41ff7388a2bf2b467bf37bbd8f9ded9b78e57a31495b6018544e3c342e8f95b0",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z29b": {
+        "bytes": 1219,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da1f5b67915008da26246b8d6848c3ae55aa893bbcb7188de6dd0aa644a6f6e0",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z30": {
+        "bytes": 446,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "916d0e11efe4abd206c7b80f7bb7d4fd9158f98a71064184eb251b0cdba26981",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z340": {
+        "bytes": 1557,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "365590ecc75e720a98c115c08eb92896dc63af0aef927571e141f84bf7c2d652",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z340-nam": {
+        "bytes": 1585,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "01908ba09741c07f8f3fe222ce917ad4223930ab675cbddc35b48a00490789f2",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z39-a": {
+        "bytes": 1124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "03773f1ab93379c10f167f03686255ee8a199b740778c45a0f6d26a0922fc13c",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z39a": {
+        "bytes": 1124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "03773f1ab93379c10f167f03686255ee8a199b740778c45a0f6d26a0922fc13c",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z50": {
+        "bytes": 336,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "571fdd0e529444b16d495380ade7b644015df1990f8e3a71f5ae5de46ec3e15b",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/z8001": {
+        "bytes": 527,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "df828a376c73cadc0f03b447cdcde54d4a552b10bfd51bf1349d95ae27760155",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zen30": {
+        "bytes": 446,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "916d0e11efe4abd206c7b80f7bb7d4fd9158f98a71064184eb251b0cdba26981",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zen50": {
+        "bytes": 336,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "571fdd0e529444b16d495380ade7b644015df1990f8e3a71f5ae5de46ec3e15b",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zen8001": {
+        "bytes": 527,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "df828a376c73cadc0f03b447cdcde54d4a552b10bfd51bf1349d95ae27760155",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zenith": {
+        "bytes": 627,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "567782be7c27bd99241937019589d2f95051c032db49e010231a19ac38553866",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zenith29": {
+        "bytes": 1219,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da1f5b67915008da26246b8d6848c3ae55aa893bbcb7188de6dd0aa644a6f6e0",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zenith39-a": {
+        "bytes": 1124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "03773f1ab93379c10f167f03686255ee8a199b740778c45a0f6d26a0922fc13c",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zenith39-ansi": {
+        "bytes": 1124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "03773f1ab93379c10f167f03686255ee8a199b740778c45a0f6d26a0922fc13c",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/zt-1": {
+        "bytes": 535,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "882d3c52f7f1230404b971f999d8461fc0c7a41c0d3baef04a38fe80d9bf0397",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/ztx": {
+        "bytes": 535,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "882d3c52f7f1230404b971f999d8461fc0c7a41c0d3baef04a38fe80d9bf0397",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/ztx-1-a": {
+        "bytes": 535,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "882d3c52f7f1230404b971f999d8461fc0c7a41c0d3baef04a38fe80d9bf0397",
+        "source": "git"
+      },
+      "gen/usr/share/terminfo/7a/ztx11": {
+        "bytes": 535,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "882d3c52f7f1230404b971f999d8461fc0c7a41c0d3baef04a38fe80d9bf0397",
+        "source": "git"
+      },
+      "ncurses/COPYING": {
+        "bytes": 1408,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9ee75aa86227a4ec1153522aa454bf9edc9be2d2347426bd3814e16e594d68da",
+        "source": "git"
+      },
+      "ncurses/misc/run_tic.sh": {
+        "bytes": 5796,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c285c2f927449b3bdc93312869c4d710b3651e6f37e6bcc383c06324b2b88738",
+        "source": "git"
+      },
+      "ncurses/misc/terminfo.src": {
+        "bytes": 1028808,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "65b97422563b1905277a0aec5d8b889c28a670cd6a38a326bbacb87400adeb61",
+        "source": "git"
+      }
+    },
+    "git_base": "8aab5f656c0f7a655180a4a4090d560d4e4f1b5d",
+    "scopes": [
+      "CMakeLists.txt",
+      "README.md",
+      "gen/usr/share/terminfo",
+      "ncurses/COPYING",
+      "darling/script/gen_terminfo.sh",
+      "ncurses/misc/terminfo.src",
+      "ncurses/misc/run_tic.sh"
+    ],
+    "tree": "2fe7f7b62da532124bf356ea67c01e4152071da9"
+  },
+  "src/external/xnu": {
+    "files": {
+      "bsd/kern/syscalls.master": {
+        "bytes": 57402,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c8375ae8ac723a15e39d8985c1be0141493342e2503df30ff3f36886604a32c6",
+        "source": "git"
+      },
+      "bsd/sys/errno.h": {
+        "bytes": 13843,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c8a527ee020cee45bf69cd150b0c5743c148863d54bfa29e1193caa6af274f36",
+        "source": "git"
+      },
+      "bsd/sys/syslimits.h": {
+        "bytes": 6341,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6cebe82961b51188ff024eabc7c1ea25ca2cd06529bbedc31141ed1c4bcfb178",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/CMakeLists.txt": {
+        "bytes": 22931,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9f47b55346d529c939838b5c39b451da6eb16264ec93cc4a2d44427d4e6efe50",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/base.h": {
+        "bytes": 1741,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d49051d4e9eb1f2a0549e45e9d181f90a0749701b86a87dd3f86a1158e4eb279",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/bsdthread/per_thread_wd.h": {
+        "bytes": 1040,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4e9eb150f8a1f4833303c0b8ca27802b514758a34c06fab85a6a51a14fd056ed",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/dc_image_snapshot.h": {
+        "bytes": 1792,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1f4e5afd28cb94c7a5e73e4d29fe874d036ce540a2d31f4933d3bde3aa11b6d6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/dc_mseal.h": {
+        "bytes": 1939,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7d668d11c94a25b525e7075964c3caa40cace9c26630c628621e1325277e2214",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/guarded/guard_args.h": {
+        "bytes": 2088,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f983b8ada759b0eb3d7bc0c9af165e296d9c3e7092077cfc2b989ccb18d9b45f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/guarded/table.h": {
+        "bytes": 1468,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "19cfb39a5a199c7f5b15fdec991ed263f92cfd71cc5e0f1094bab4a3be867bfc",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/simple.h": {
+        "bytes": 1774,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0a3571433bbfd771bae812ec64f24e290bd3f7e663a97980735cd63e052815e3",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/string.h": {
+        "bytes": 328,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "84e9016c75e7cd3d0676ff454e6d0b3b0181ffb3ac085d974de0d44a2ae06853",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/common/tsd.h": {
+        "bytes": 1129,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4d56b0113d723b8350960888bc5c45c278451851bacbd447cb97a7ab4ba6cecb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/common_at.h": {
+        "bytes": 853,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e78eef011e424a5995eab77aa8181ee42b8db6ae7a0aedf90ac50133e411061b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/dirent/getdirentries.h": {
+        "bytes": 604,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3c6f97fcd720eeac66dc7e0bef334715dd956747508f98f3e1a5149fb48cfa58",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/duct_errno.h": {
+        "bytes": 3363,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eb3c3891198cbe014ee2375450e78b8652abb00b4a810407a76034b74eabb459",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/errno.h": {
+        "bytes": 103,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6aa8322e7afce8772e67e5d1730ecca17df5afd708dc15d1e822e6179f4585eb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/fcntl/fcntl.h": {
+        "bytes": 1554,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2eb0d6f05debd993d7676c3b9d734cbfb60d4c8edbb1b6ac43a260c0418760e0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/fcntl/open.h": {
+        "bytes": 1573,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2f5e21d81903f91a511a9f080e22436ab8b9119898d92d5760f8cfdc0342d716",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/ioctl/ioctl.h": {
+        "bytes": 2823,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b901f1bbfadfdcc52a342b7d51c2c4ed2eafa90d438d81323c7e8ce6637f8959",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/ioctl/termios.h": {
+        "bytes": 12674,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2664c985923b4e12737dbc07395ac2965a82281626b83be06c000fd7c1eb9fab",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/misc/getrlimit.h": {
+        "bytes": 1454,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0afdfd557430423d750e989831d0e1c42e39ed3871f6180922fd431072b0554a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/misc/sysctl_inc.h": {
+        "bytes": 3961,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6a7aa8938465bb49897f432a997fbf55b40dff56173e2b5687b594f9dec95dd1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/mman/duct_mman.h": {
+        "bytes": 1703,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ea518047e93fdc17101ac6a97f09133684d53a0eba6e6a75c165d95bfe69ce4c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/mman/msync.h": {
+        "bytes": 275,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8544f9556acca13264eda3d51f9c19df29438ec04a269199ff1d889ae53ef1df",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/network/cmsg.h": {
+        "bytes": 3621,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0fda42e6ba2c7e66907a2d1a5f345a2e95dba69eb82aeac6df8ce234cafafa46",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/network/duct.h": {
+        "bytes": 1718,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5fbd234e9680a4308ae434c200499295d5ad098d71884aef8dd44ecf518c0e6c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/network/getsockopt.h": {
+        "bytes": 3627,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9c50925edb69af477f9a4f6444b6335e7e9586e5b55e2e0344671743a9b3f445",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/network/ifreq.h": {
+        "bytes": 1752,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3befa4982e9d135ce86e7fff5fbfd6cd822a429bc7748bd514e718be38ff0990",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/network/recvmsg.h": {
+        "bytes": 1547,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b94c0d25f147ce37354af67a59229fa3fcbd7044a4435882728280c33288ed7c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/network/socket.h": {
+        "bytes": 234,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "76c64e450bc7c8db65785079d1384f845acebfa8240f0949fa744d4d9c17440a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/process/posix_spawn.h": {
+        "bytes": 1277,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d39755a2dc1dffa5a69472b9f3fdc1fe1b29a186db43ed1b02b96b23bce7e73a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/process/priority.h": {
+        "bytes": 616,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "637e56c8f1f7a61705cd7777764bbdb8e20db2a1d5137b7ec78bf2d23b6ed205",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/process/wait4.h": {
+        "bytes": 471,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "531fa35abcaedfb50a9652c36610a72b82c15c3c35ff9236f6ec5c8e00b0b8f7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/signal/duct_signals.h": {
+        "bytes": 1687,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e723f0b4e04d8372f144c32576e8f419742c7b28f947e5cd0ed651760bb48c1a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/signal/sigaction.h": {
+        "bytes": 7853,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a99498524d1c480381ece4c5948f69e558d7a4521ac832ff859546e35d007379",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/stat/common.h": {
+        "bytes": 5437,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6ced364094b5aa559fe183159f086ba95c693aaa2f30a3e8bf85ab30a5fb7f7a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/stat/dev.h": {
+        "bytes": 1917,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a5c55679fedaeb8d48cb4d214eddacdd3910121400c7c953314830d103ca9a31",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/stat/types.h": {
+        "bytes": 402,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bfd383bec3aea5f57999b3af14dc6bcea758eb1b35c7cb024003c75e7d8db387",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/sysv_sem/semctl.h": {
+        "bytes": 855,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "773a5bd89379983242656bda62aafa6a951011b3c143a3f1cf995d85220322f8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/time/gettimeofday.h": {
+        "bytes": 290,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "93874e87dca412c98eda18ab6beedd18bbd17ffaaf1d8444d49e99db98ecebf0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/time/setitimer.h": {
+        "bytes": 376,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cf11142b280af7b9aa34b88913322e562d58c4c31cddfa3f84860caa374e514a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/time/utimes.h": {
+        "bytes": 1938,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d82fc38a1f0bde6d03ff2dfa49a1734a30d16aa89d98335418f0296497aeaece",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/xattr/getattrlist.h": {
+        "bytes": 404,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c0cc18f62508d80706d8324f8b84b66077d15455b698e3b6bf159f66dcb61f8e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/conversion/xattr/getxattr.h": {
+        "bytes": 155,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e315e3bb9f1c0724bc4ad158fd18816e387635bf9acaf211472bba33a3cb18fc",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/elfcalls_size.h": {
+        "bytes": 1130,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f631f548a23a54efc51cc7de958501d4efe18dbb0b2d709ddc00278f6f5125a4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/elfcalls_wrapper.h": {
+        "bytes": 1241,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "297994a6fdd04565395d98e33f609f28b512c935369d2b0888f8d7bcf7aaa246",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/darling-nanosleep.h": {
+        "bytes": 529,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "92f5e546bd1d25931516d82c09e0765441e8690aadda9f8d5a66d45fc659589b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/fanotify.h": {
+        "bytes": 338,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "11821b33ec2c07c6a8b9d2698cac85c862890fde5df4db77d9c164009b97a49d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/file_handle.h": {
+        "bytes": 843,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "93eeaa31b36b31822a1bf43d016aa425b094e694c70aede090636aed888ec48e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/for-iosurface.h": {
+        "bytes": 3051,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7a54f894167c741c1dfb57d20244147e76aa505b2fbe4136ea04c75745ac5956",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/for-libelfloader.h": {
+        "bytes": 393,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "26de3a6240fde7197665a182c9d3afaa15629b343a8862d08f2f6f0ab5cb42bc",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/for-libkqueue.h": {
+        "bytes": 804,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "18aa0d3dfd7a85c25bac29d8928dbba86324d2ecb029bb1e34cfe37616d40687",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/for-platform-identity.h": {
+        "bytes": 1700,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "654e3ada1e428e768c16946718ce4ed1585b3ef81d7d548af16874e8cb62a6cc",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/for-sandbox.h": {
+        "bytes": 1689,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d473baf5a64a9e99dff1ae3b2003e49f47594e369953e7dc249cda8091c12e94",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/for-sysconfig.h": {
+        "bytes": 1675,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e2e04c424a486c18a8bb3638e1caca5c1d2f504eb35c8b8efb8cc946b3559da5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/for-xtrace.h": {
+        "bytes": 1136,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "899b4d2599604296461e54812ea86dd2a8a1161bf281b491e6a7ff3325b0857d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/futex.h": {
+        "bytes": 436,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "23d1b03b68724038ce4dca028f6a4e79930d69402ff187ddb9556d45f739082b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/host-pid.h": {
+        "bytes": 1514,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ef806523c0fa317dec50cae0fd90693f0be9ba7c36c799222ede8a8444543cc3",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/mremap.h": {
+        "bytes": 182,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bc8945bed8bc17ee36eedfc915e801a1f1900de37bf3cfe768fedc09b9d1e8e5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sys/epoll.h": {
+        "bytes": 1255,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a0f505edee9eadf7b1de210d304e823d94076f7ea546b81f3e2025e1b3463d3c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sys/eventfd.h": {
+        "bytes": 650,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eaffa703bbb1b7d362d3265f554a6965e1032290f8d884ab543a0c757a7cb328",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sys/inotify.h": {
+        "bytes": 1982,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fba59f96976c22e6e65cb0ffd7f303ef40672a2106a71b6c1670c49e79008b81",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sys/linux_time.h": {
+        "bytes": 810,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "93967f12e8fd0ff5d4c789d0982a2ae570c9c90c365bc0e20b8502d2bb25309c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sys/signalfd.h": {
+        "bytes": 669,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c52c3f584f372097c824ad186d41ccce929c42b9c53578b434c538fce82e808d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sys/timerfd.h": {
+        "bytes": 1532,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dfff6c4ca691da5a70162494ca86f398f21bb3be623eaf49318715cf14fd9e90",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sys/utsname.h": {
+        "bytes": 394,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "73023e48626007f3fb0eaf24de98206894a829e496cfb17f20cd447a368aca78",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/sysinfo.h": {
+        "bytes": 455,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e49417787ecee6445821e138690f9476905e596f5ba50e845eb3e0a77e5bcf4a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/ext/syslog.h": {
+        "bytes": 198,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "96fe9d6522ec71c2a811b67238e9b6b94a7eff132b44c3e334dbbf875637f76c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/linux-syscalls/linux-arm64.h": {
+        "bytes": 909,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "42abc98e3e51d7b13ce606a039f6d3651fbf509b7fb99de922a6460dbb152d9e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/linux-syscalls/linux-generic.h": {
+        "bytes": 30423,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "06df46e19501d619d81d92900aca7ae6c313c26fe455ae51e333569d6118d572",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/linux-syscalls/linux-x86.h": {
+        "bytes": 11552,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb08a5f8f3cffdb1138616a5fb93994db107bb0e99975e168aab8fe54b033e11",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/linux-syscalls/linux-x86_64.h": {
+        "bytes": 9363,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "febf980e46e43e5bf7e1789290e56dc421a68367bea3e731283f78c59ccde5ff",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/linux-syscalls/linux.h": {
+        "bytes": 460,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a1beba5aee43f56fcdb3770fac6296c5ce04a41a8791d74dfe55b28cb6d75802",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/misc/ioctl.h": {
+        "bytes": 117,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "174c65facb580c3a7f81e1b9b859079d3f384510b8a3eb75b2ebf33dafda9b3d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/resources/dserver-rpc-defs.h": {
+        "bytes": 11998,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "486da7789c08ed33ef1770ab5967451e9f23747f99ab3273bb91f135856d1281",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/signal/sigexc.h": {
+        "bytes": 4303,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3ca81538254b9a6f896bd28e5a56b75c0f8fa1f3eca98e6b247e823d0c9a9159",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/signal/tsd_trap.h": {
+        "bytes": 1752,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "54cdb1995c9733a45181fd18db83ddb32d6b82adf041d2f4645ddf5acad164ba",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/linux_premigration/vchroot_expand.h": {
+        "bytes": 2067,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6f4f437041caae098c08abb340d0ea8cc95a1d2e3c1a5f354aaed229c5187ea2",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/other/mach/lkm.h": {
+        "bytes": 2734,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "46663c942cfb0566bf45a94d688677ede3acd2c352f1945adee808716c8cfb82",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/bsd_syscall_table.h": {
+        "bytes": 279,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "64cc809683449709997c6d1c94e7a089af8ab8c49471954605763c5a96ff6202",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/bpf/bpf_device.h": {
+        "bytes": 2302,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "82a92ece832ace66b183181528ced36e6beb802217aae1f3537a71acefce797b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/bsdthread/cancelable.h": {
+        "bytes": 1908,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "76c8902ab663a8a0d4012e1dc0afed3c1146760089d5758afc0901a94041cb3a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/ioctl/filio.h": {
+        "bytes": 111,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a919ef2fc2857ec560fc507d7b9a2717bb1aa37d960c9ee203c8d16071871c18",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/ioctl/socket.h": {
+        "bytes": 201,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5a6f32c68f537b8abafd8d683061ba9be392b6f509be09ad87c262b42e9e536c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/ioctl/termios.h": {
+        "bytes": 205,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb30c2769dac5f58fa3787540927d4cc6b2d0dbc32fc08562015018236f04327",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/bsdflags.h": {
+        "bytes": 3641,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "70d7369d437b62c4147682955c2d5a7c31b98554f5dbd128ce4176ac4c337a76",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/fdpath.h": {
+        "bytes": 125,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d56ba17cc18ca770056f4f8844fb633f84e952659155dcecd559e7c3a38417f4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/file_metadata.h": {
+        "bytes": 911,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "72145e8eb58a9a34e8c81dca26f900974f9c25a9c65074ba381373b3b3571c0e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/fstore_passthrough.h": {
+        "bytes": 414,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a157fe0f7d4fe08d7c59c5e883ff9cd647610f0b8cfd887fc981a6dd0a2ae578",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/host_platform.h": {
+        "bytes": 1314,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3b1393904dce45d8e7087a1ab29e8c144294a66e6392dc848108c172f73bd261",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/nofile_limit.h": {
+        "bytes": 906,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cdce6c37a6998f7b07b36e5fe8282b2c72cb98bf5f694d6ce7d883366369212a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/ownership.h": {
+        "bytes": 375,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2cf60ee47fe94a12210782add4ffc90a6bce59f3ae90792a043350022c4cd86e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/platform_identity.h": {
+        "bytes": 1301,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "840dd592a71f811d38795807c2f20c33292a0c872229ea1b761e4c8f1691ef73",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/posix_ipc_name.h": {
+        "bytes": 1602,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e43627cf897acaa0b9bb47a2d8f240dc607f2c893185e3e626588a054bf7f7b1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/readline.h": {
+        "bytes": 244,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e83a27168d0f7ca67865db09dd996135f0702f027c370d2cb7b27e742b40c0bd",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_hw.h": {
+        "bytes": 179,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "02e5a2ea825e0592f83e9dcc0ecfdcc674ac9874930e3c023ac802f6a2639a0e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_kern.h": {
+        "bytes": 228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "de96c70a143aa3b4a41dd43b1e3a516d78be116b1cf57ecf2c9791d1934677fa",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_machdep.h": {
+        "bytes": 199,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1afcdc31efb859b4716c8ec23206b2b44c3270be9b1a7ba4c2272980f56da1eb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_net.h": {
+        "bytes": 252,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fa9595aee077a58e69be3fdaebdfcecb9d145aa0bdd88342e90755b6ae50501a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_proc.h": {
+        "bytes": 671,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "09c1dd751d07839f47e64a662669907812741b323afd48a517862ac88023843b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_sysctl.h": {
+        "bytes": 195,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ed1a473a710a5536109e8d83c926fcea5d7cf9c44e80a7da33edf89252d1faee",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_unspec.h": {
+        "bytes": 195,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b4990e8547801f6183dfa9511a0a67dfd7667d60a6ed4785b31ccc7326d348a6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/sysctl_vm.h": {
+        "bytes": 313,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "df1541d985aaa14e82888c103cbc79d9265ddddc234c1be954cb08e8f02d8abb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/network/duct.h": {
+        "bytes": 2701,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "23378877079a1df6a0838d4580f1d6f0db93a3fafbf275a7c0f89b9e908871f1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/network/nosigpipe.h": {
+        "bytes": 1415,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c8405b7bf1d2bbec0a7ae463172c8c7aadebbe9a2bb40c3b3baec7ac10fa9991",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/network/sockopt_extra.h": {
+        "bytes": 1125,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9fa95a7a9294134dd1f2f6b89bee686ee8777889f9a6f9c1abc6ecb27289dcb7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/stat/guest_mount.h": {
+        "bytes": 3043,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1bdc3fee4b956881efc2fcb79091aac859e142e51a1e1f51e0f7cc1ace40f562",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/stat/linux_statfs.h": {
+        "bytes": 1016,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "578b83d151cb148f03b9746724aa1833d8209e031edf3c694ae7c1a7e9dfa347",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/stat/mount_options.h": {
+        "bytes": 597,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4d3790b119d0704cf501f619928be9008f9fc2de53bbe5745bc6404222a4bece",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/xattr/getattrlist_generic.c": {
+        "bytes": 39922,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f8b912bd0539f81a054e872c43a3b43046d0d8687edb0e2de8fde2ba315a3296",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/xattr/mountroot.h": {
+        "bytes": 3950,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "77975c40330f4fa56fcdcd5a531091fb4ecb77cd3fe9110998dfa8073281a2a7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/xattr/setattrlist_generic.c": {
+        "bytes": 7399,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "48cb059f42d25e352f56be897aff4d101242aee9b323d54c9a42dd261e1b4eeb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/aio/aio.h": {
+        "bytes": 765,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b9bcd6e0965fb0a4ef81d6b38069323d9ceb311450a87f7b5646201f6a3b4b4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/audit/audit.h": {
+        "bytes": 169,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1c7b14a5a535cbbe34946ffdccc5ca34c764cf6e117b3cdde840a0d415eeb55a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/audit/audit_addr.h": {
+        "bytes": 949,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "15735108afe9bd82b1fd65f2dd2a9c4b9f690488a38b778ec1d0add3640592bf",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/audit/audit_session_join.h": {
+        "bytes": 271,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2c63c8c45e7bafe7a9dd85e9b2a683500007a47de0895b00ccf3a6ab3de516f8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/audit/audit_session_port.h": {
+        "bytes": 283,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c7ffedd5b899aefe4a23aeb0445f1935c3a7dca702343d91840b2f895f670e33",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/audit/audit_session_self.h": {
+        "bytes": 237,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "106470b6d942c0f32eef7eca38e7a9ca157fd4ee3117f26ac54413ac129dae95",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/audit/auditon.h": {
+        "bytes": 228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e1a86c18269ab5bd366d07ad3fea31360ac143ba819c463c7239a187f768491f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/bsdthread_create.h": {
+        "bytes": 1084,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "52e04a9bde71b4a9a72ff535739387fef2ec63a1117d6b65e1538e7e89cc25f6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/bsdthread_ctl.h": {
+        "bytes": 237,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ec8c72a732d337b773ed064d306ca9fd0cf491187e686a48cef36fb36e37fc9d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/bsdthread_register.h": {
+        "bytes": 1577,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dfbb2fc6589f47e278ee296d2d246d96463aadecebfe493304090992b9055db6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/bsdthread_terminate.h": {
+        "bytes": 212,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "45a1f837f2a37be096b8123c36c0e7bcaf6b6c64990ef1a8f058a3ec4b9026f7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/disable_threadsignal.h": {
+        "bytes": 141,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a6f5e297c4410b70c52f32a9264caf2a754feb3f569f22d90721824e80803268",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/pthread_canceled.h": {
+        "bytes": 1888,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4c18bcf868d778ad6b9030c671459623b8d1259267110e8ea5f15af39f359ef3",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/pthread_chdir.h": {
+        "bytes": 118,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2a47f57a96b711cab96df846136fac171663b4e7371c79036f2d4b02a60f6255",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/pthread_fchdir.h": {
+        "bytes": 112,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "19034cd1f5eb7b2f14edfc29fb53c80e9905a6d6fec51394d3e605890cc84224",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/pthread_kill.h": {
+        "bytes": 122,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3e54c5d754df38a41b96e05dae758d0bc2fefd3360399a0e37420af683b7174e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/pthread_markcancel.h": {
+        "bytes": 146,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a643b46341730260455d0f2d4d3ec1f88773041a439b733ea0b263632e7ab3e0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.h": {
+        "bytes": 889,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "22d404a60523453542ef53b041578ca02ed9621dcfa8e7e89e3fb037bcbae48c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/bsdthread/workq_open.h": {
+        "bytes": 94,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c464d7feb82c7b71365b5b67d3cd47cf02f4961c45e99c2ac958817da6d4a360",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/conf/fpathconf.h": {
+        "bytes": 247,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e6852daad72d0558b57da9c6aaf47490cc31ed64ec516dd96ef4f8817233057e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/conf/pathconf.h": {
+        "bytes": 126,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2d8ebcabe4b21f76d21f19769d4b542aab9e4315ec32bc9a1e912b4cf96c32c8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/dirent/getdirentries.h": {
+        "bytes": 244,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cfca241551e402030aacbe226fb5a2afeb16400b2ace2a797c546dd907a6f864",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/fcntl/fcntl.h": {
+        "bytes": 165,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "af78e390402c1b9a3add1ae505fa74bda764f5b080daa8fa83e76723bb57ee9d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/fcntl/open.h": {
+        "bytes": 210,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "88845882c84ce6da3944ca633394af3e8f998ca08c463a07dc9c3d72458a1f90",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/fcntl/openat.h": {
+        "bytes": 571,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ad18fd5d2ddae0b3e37e15ecf951e25416ffc94cfdcba62aa10dcdd14004c0c1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/guarded/change_fdguard_np.h": {
+        "bytes": 277,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "59cbfee54bca62f0edc83bfc9f3882183c0932961935442cc4b9d51b02a7bbe4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/guarded/guarded_close_np.h": {
+        "bytes": 175,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b2ddef7c5e639de304525d711c9fdd637fff6bbcc4e15e31102c2214259c7aa4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/guarded/guarded_kqueue_np.h": {
+        "bytes": 192,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "13167ddbe4d5e6c2ecf2b9fa8e5c921231411bff3a034a1aba1247b71b68c890",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/guarded/guarded_open_np.h": {
+        "bytes": 240,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3a10a48ff41cfde8dd52db27e661f0069b889b2ca165bf1cd25a95383d48ef3e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/hfs/stub.h": {
+        "bytes": 366,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0634eff66afb53b2abae5a095c125084a003d940b2aae334494e4c40833b27a1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/ioctl/ioctl.h": {
+        "bytes": 296,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3d57c48a45bfb81da2a13b6387781d0e1818bf7e8f6f9c667ea14e27ea0ca6f9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/kqueue/kevent.h": {
+        "bytes": 255,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e639b855d0bc7981c9275140a7789daa2dbc0313a548b034e2957d30cf6b7975",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/kqueue/kevent64.h": {
+        "bytes": 295,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0255a1286485a5b7ebdc2860ec406d38bf376c90ee088e79486eb7919ae9d4a0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/kqueue/kevent_qos.h": {
+        "bytes": 327,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "91dc5c0d60f9367d0371b59d1d6dd4f43f448a09f817646b144bfd7a4eda34e0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/kqueue/kqueue.h": {
+        "bytes": 96,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9633174ccbeb7e25a1bb03dff8dc71065da341b17ba6b966200a8613c7c5f336",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/mach/mach_eventlink.h": {
+        "bytes": 727,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f51b297939d64483ee5cc1483457c91af540c004c601b746e16db84670a2b1ac",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/abort_with_payload.h": {
+        "bytes": 510,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3d0d8fd17cfb2a7d49ab49ec4e02f78620d27d126c2bf80acb69d2d8b739790b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/clonefile.h": {
+        "bytes": 504,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "53ce808a1588fac252fda5084f4d57efd2961a5ab7b2b7c5fd4cc115ac237f28",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/csops.h": {
+        "bytes": 746,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "daf90301ef6ba69f87e1805c10ccb7bd89b27dba42b894dcf0f733b90de0f6b6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/csrctl.h": {
+        "bytes": 177,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2edb00384189ab506fac9e59f8fa9b8c1fbbd55b1efe90b8deac9e46baaed94e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/fileport_makefd.h": {
+        "bytes": 136,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a6e82d618c78357f9718d6cbfc332e8489acd89c033852731d839798989c5d7f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/fileport_makeport.h": {
+        "bytes": 153,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ab5f1533e1c4355c29749895c50108fbba45445bc8428624ee0904cb1e3646c6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/fsctl.h": {
+        "bytes": 235,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8bbd0cbe68b8a07163bb4e972372906fe940d136b09294dbf59554108937871a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/fsgetpath.h": {
+        "bytes": 177,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9ab5de7d68a65fe6594de42fae7580daf9cd01f4ab3684c703b3b0523607ebb4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/getentropy.h": {
+        "bytes": 137,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b18c8c8a887445898f9e27a499966cfeeb15c3db21f055204a66dc1356a73d7a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/gethostuuid.h": {
+        "bytes": 150,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "65d45e28da1fc21e67da9ccb65b807bdbd2e90eb0a6fb01d3f89958b44a4ccd6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/getlogin.h": {
+        "bytes": 127,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7725bafb9fce4b3b97ab57188ee011f8018898b2fb19e8071e1c8ba2531ab75e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/getrlimit.h": {
+        "bytes": 204,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "68a29f503905792d1c11300ef4a3c28abfa71e03cf878e5cfa6a5dcdd5c9ad97",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/getrusage.h": {
+        "bytes": 125,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "938375a248d433765547cc716689f52200ef2a416b9fb87dffa80f03773f52e4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/iopolicysys.h": {
+        "bytes": 130,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "99a0af6865cb1eecfa74d49b4887f39efdcb34852582c6ea85f5acb5c6c9fc8d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/kdebug_trace.h": {
+        "bytes": 346,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "667b55e8034e9b9ef3b4055dee0e5c6827daa8bb9816e8b4cbf5cb1991d6a746",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/mac_syscall.h": {
+        "bytes": 873,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1158296d3ba67d3bd3af72c190fa30c4f220ece29bc41b96d578b333521b2c0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/mremap_encrypted.h": {
+        "bytes": 202,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "90494ae440ed880c2916da305700238d65402f387479d6187e37c69b8e143c86",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/proc_info.h": {
+        "bytes": 378,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "449f366781d202a12b6a3f8d0f9d29f34ef49133b1f35373b5ea2fd6ee9a8677",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/ptrace.h": {
+        "bytes": 972,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "11043072eb984e37a9d3c5d7dcccc4a9e3f2e02358f7ac307a8997ac477002c8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/reboot.h": {
+        "bytes": 116,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "55a7ff94256224ff4b817f9dbc7552c9a311c409e5a9f9e743f3a573d327b3b4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/setlogin.h": {
+        "bytes": 115,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6cd0686bf9f1e015d9e39d3d4744a9bc72b06d0e3b5273c4d9fa51b4fcba6c1b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/setrlimit.h": {
+        "bytes": 220,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cd1225b00ff47093f438c06d05c5e480b82eb47511d93389da16bbb1a1904b13",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/shared_region_check_np.h": {
+        "bytes": 166,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ac50f2b605193c19396308f69083652f22e4d5b2abb458ca2cfcd5e6ef0e4c60",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/syscall.h": {
+        "bytes": 207,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f80f242ae6d9a775b81623635860e748875c4fe89162f5dc72c37206bab5b6ae",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/sysctl.h": {
+        "bytes": 1535,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e450d219826e88b3d50f72831fb9aae45b77889a261d87c9a94374307d87f1c6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/thread_selfid.h": {
+        "bytes": 124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f66594ebcc59d7960834b6d7a7449cb59aac1649b7ffa6f17b7365b1892b44b2",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/misc/thread_selfusage.h": {
+        "bytes": 177,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9d5adf6425b288e8bd4fa77bd15183ab40116542f0668ee70bad5b283d5ff21d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/mman/madvise.h": {
+        "bytes": 137,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1ddf89b2f6315cf6a67594feac2f58aa83b5faf7dbf0e837dfb75cf081f73a3a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/mman/mman.h": {
+        "bytes": 427,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2fa51f9c0ed9c1b3ea5605eb924d15216ed5aeae65c61b765813be8e2f26af0d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/mman/msync.h": {
+        "bytes": 195,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c48f1cae396232935f59346b6f7028c6446337a085a5126c1b58bfac5316ad8d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/mount/unmount.h": {
+        "bytes": 120,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9135bf8fca5d0c9c93b7685ff0fdd8188bfffd07c3d101c4e1206f0ac9e88512",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/accept.h": {
+        "bytes": 212,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "86b24ee1b087ff409124c6b35ef360169d8eea31f6ec1601f07a792b49d75c79",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/bind.h": {
+        "bytes": 147,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e1602b69a95967274c49bfaf6d549f8540c74d63c0ce0cd4a0d5f0977ea89b46",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/connect.h": {
+        "bytes": 456,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a96fd5edf501a557d080a7a6880be36ce8552de2ea380c410b0fc531873c1762",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/getpeername.h": {
+        "bytes": 176,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ba505711d726ab8f5493b18658668c87913d1d57d19c5857283c4adae9411bea",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/getsockname.h": {
+        "bytes": 176,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "20657d85f5f403eb85ce297c2a86facbbd8dd877402c2992353df760d4ab5264",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/getsockopt.h": {
+        "bytes": 165,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3d7c2fe70f5225187f9279da03acbb86fd8eb981c803e9ec5f02bd3fe4d78cdd",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/listen.h": {
+        "bytes": 139,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bf2522c78d9c53e7d67472abcb121ee790be4fcab71f82b8f8086ce17fdedf88",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/msg_x.h": {
+        "bytes": 601,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c16ea8d95f670e2f2e44ea2fefa7b7a20ed2ee85f6a2f070859911e938c192aa",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/recvfrom.h": {
+        "bytes": 311,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b00199b178d9601e37e00af430929843d8c4304f81ac0a42e8a3bae0b8ab2fa2",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/recvmsg.h": {
+        "bytes": 274,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e26dc45039ab5777680ee639c6e586057094399a98e50a5f89e52904ba18bb5f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/sendfile.h": {
+        "bytes": 226,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "99deefb8b028e752d17d4ab7aeefea7b4e7d2c2de0708732b806e8b2a1ba6182",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/sendmsg.h": {
+        "bytes": 347,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "68f199ae5d71998c123667d2fdf8a6ea2d53d8128588406d5a98c9af2583be54",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/sendto.h": {
+        "bytes": 341,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "72181e9f84cd400ac2219788b15cdc2928b83979e950f454445545b7c358c8bc",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/setsockopt.h": {
+        "bytes": 203,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cd28e7ef41afd77443c13c7447cfe4b72d58403bd995498bb6b6b1376bf7ca85",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/shutdown.h": {
+        "bytes": 146,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4b970431931d3dd24bc290cba521ad8c769248dd2dc8ecba66a47c9f57ca6a4f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/socket.h": {
+        "bytes": 126,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "42267eb17550005f5d391ecb15096fb308e3a0cb82b38225294d26c8b6187d91",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/network/socketpair.h": {
+        "bytes": 185,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b4e5bb3d5398279c4561eab4d9bf1e80e395ead614e86b207166da1c1aae4cae",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/execve.h": {
+        "bytes": 148,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0a4be7e25760ff40d9353e457c96352fc290c7dcff4e134c5a964ba59c1a9eba",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/fork.h": {
+        "bytes": 88,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "05047746e58c96f16d86fdd34c3669940eed0e90e25929d022b5a3003b2c572f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/getpriority.h": {
+        "bytes": 190,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6a8a0e0b8553e2fbb13cfea38cd193f41ba9cc1b4b587f185727f43d8c9ad202",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/posix_spawn.h": {
+        "bytes": 543,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "69dc2c3a8af51affa4e1634c9f9d7aaf1ff6a6aa43bc8169a79ecc021da6b620",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/setpriority.h": {
+        "bytes": 199,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f5abb77595b157ff36c16481b62c03048e032179b52b2fbe426ffb6afa5b6434",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/task_inspect_for_pid.h": {
+        "bytes": 199,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bf6b6093d1dff955938c476ddcab3be8b5fb701e7b5dcb5ffc1be46a2394c660",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/task_read_for_pid.h": {
+        "bytes": 187,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6e6bcb018a2f4d80a7a0343a1dda8a46eb9f73322a831c47d9c6ed427b17ea43",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/vfork.h": {
+        "bytes": 92,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7727851187e0087725bcbeb246fed4ac068b0cd4bb82d8608ebd022bfba8cc02",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/wait4.h": {
+        "bytes": 249,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e4b42b87aaa0baaaf6528fd46f9c78ac524c0c9f639cc3ffd4ce57df32f30a7e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/process/waitid.h": {
+        "bytes": 2888,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "30d1bac203f82e2c69f643dfc4d10ba8f44609e9d298024e1f64f589f9e85187",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_cvbroad.h": {
+        "bytes": 250,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4c8d2711080623370f4a6abb682ee7418632294efff69ce61e57934aba66bbe0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_cvclrprepost.h": {
+        "bytes": 277,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "847849640ee76d3c213bb1ab3b96b5931cf8e71a40c909c8c89abce48a9f24a4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_cvsignal.h": {
+        "bytes": 270,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d6b071d1516951a483101d0af32d53bf2dbb851f7a263938e4b27370c0e4f51d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_cvwait.h": {
+        "bytes": 259,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "add3ec0cd7c854e1339b26513303c33926aabef6aa241893dddbd8b1d162d2ac",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_inproc.h": {
+        "bytes": 2269,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "464c10d8a51b048cee6b8d148cbdbbb00a5542dff14c36b0a632bdc95c404eb3",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_mutexdrop.h": {
+        "bytes": 224,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7d7538e2df136a326b56a165eaa05971b58ddc7cbec03db81b2f362d993cd575",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_mutexwait.h": {
+        "bytes": 224,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ac5e0987c8d635f8b8997079f7bce6e1130ee5b4cad31a2ff42a9bfcb43ba42a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_rw_rdlock.h": {
+        "bytes": 228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a3f53be69cc02ca7ea626c53fa67c559215f32290dcf2a77d95e8a00f02e3bbf",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_rw_unlock.h": {
+        "bytes": 228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fe3682f9dc802c6cda3255fb1defc3f93ced8acaa54691c3eda4d77b3daf4eef",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/psynch_rw_wrlock.h": {
+        "bytes": 228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b4a508ae925d430c410270b786b9d7ce2364a3fbb913056566d5c3aa819ac9b4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/ulock_wait.h": {
+        "bytes": 1290,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "363d2fdad6d2ed4d3f5d6e6ff447b782d1830c06d70bdf7c1eb48d5cbce57bfe",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/psynch/ulock_wake.h": {
+        "bytes": 297,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "82610963bd0792f757f75268324a81b4a34113a70e4be7a840c07697a6475577",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/select/poll.h": {
+        "bytes": 226,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f26ee6044d3f31158e8ebd096bad43b8e2bb0d824cd509074097c9e344e55f09",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/select/pselect.h": {
+        "bytes": 864,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "104afb392046c4ae89c200f8e49f8dc167981309760c05915237c01f68c4b832",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/select/select.h": {
+        "bytes": 462,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1572234d25d5a16bcd1ada3fcfdf42ed57494147a1bf16422d607f43f82080c9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/kill.h": {
+        "bytes": 114,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "809f74c646e7cc30f2d91714ede56eacbe7b704589e07c0f1d6f0fc1aa84704e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/sigaction.h": {
+        "bytes": 377,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2945cff297d869306f88548e8545233576d886bdc28455e801e9d3a7f1ecf8ea",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/sigaltstack.h": {
+        "bytes": 420,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2f23bd18f98182250ea8d1d326d15184613fe8d67331196e5ec958957eef0ef4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/sigpending.h": {
+        "bytes": 184,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "24ac259234dcd8f588304a128588452351086cc6294b68d1b488527504650b8d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/sigprocmask.h": {
+        "bytes": 221,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "50f447b9cbf749700768e5356b9ad48d8c3a5f925705b50e568ad0438a85b83b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/sigreturn.h": {
+        "bytes": 104,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "88c1f16e2e6860f41d221cca131f2a2217edb7b7192a003ae713f198d9a6b2dd",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/sigsuspend.h": {
+        "bytes": 227,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "701cfbb81bf784b79ab37d09529586081bd08c2a5d2ab5c0f89b08b7390da80a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/signal/sigwait.h": {
+        "bytes": 240,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "96ad030bfebb7196e7c07cf9f19e36dfb8e682a8ebe8614985fe9e6d1cbca202",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/fstat.h": {
+        "bytes": 230,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c5e07daca997f3e15ba9ccde0687f95d5dddee130d0c0dedd83e2f008498153f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/fstat64_extended.h": {
+        "bytes": 254,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8544740ab5d439c9a1d42838f4411767f97ca26f3960835f92fc3f46bcd7e057",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/fstatat.h": {
+        "bytes": 296,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2c50b85d28486cbbda89f5e67cb326d7698d11b537d2b624f73d49f9f26d200f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/fstatfs.h": {
+        "bytes": 235,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cf82d8b7562852238ecab013e3795d7a5c0c48dfd5cbd50f282eaf87f14e1c80",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/getfsstat.h": {
+        "bytes": 277,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "291033bbf651b8657f6d0000e60019602ff88fa13ef60ba596d04944853613cc",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/lstat.h": {
+        "bytes": 250,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "feca185574194aad0bef728667ea3c72beb50469b1540e459fe1283dd3271b02",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/lstat64_extended.h": {
+        "bytes": 264,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4d4aea2f98a905c3ec919ee9681521ea5f083bc471aa611b8390fed4b81cdd65",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/mkdir.h": {
+        "bytes": 123,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cdc345bbf54119dc8a23feec001e8b8d87a3c325df4deb77350e90780065ceea",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/mkdirat.h": {
+        "bytes": 139,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "42bccd6a49f6fe3f7f949940eea1d3f619fbbf64bbae388940355cfad5fd0e38",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/mkfifo.h": {
+        "bytes": 127,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "58df88fb0d10780e20d0efb94a3fef9a6f1fe3deaad694b15cba98c95b17f475",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/mkfifoat.h": {
+        "bytes": 123,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0c7cd6865e53cee25da595a5cd3b8f28e48c4644ddeddaeed8b5cdf81fd50589",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/mount_table.h": {
+        "bytes": 2027,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f62cf36769a36acfc3a852101528ab4881bf69e0432b861607b2e410346b90d5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/rmdir.h": {
+        "bytes": 104,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "372d6fbb91dc344be2be346458462223cf646282c62a625ef673ca8f9d48ad66",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/stat.h": {
+        "bytes": 245,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d4e7c859cf8dd8536bbf03f0d8a9edf4fc11cd9abef513224325a90b0751b924",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/stat64_extended.h": {
+        "bytes": 260,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e430a92b89325b5334b08f32413ea4c933c01cecabdf1b61b81a6d6d9c7e68ab",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/stat/statfs.h": {
+        "bytes": 250,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d26cf830d137065f9225c99cfc8915d16a89033d6aea52564f8275c49ef8946",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/synch/semwait_signal.h": {
+        "bytes": 355,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d9b548852375d77a255b3d914833b9c627d8946a08bf49b13f308d4919ff6b9e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/sysv_sem/semctl.h": {
+        "bytes": 217,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "543141bb08a76e4e162f85b21320749ca8032fdd268d423584e11a3a20c83956",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/sysv_sem/semget.h": {
+        "bytes": 162,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb77cf62409c60398341e119b4057efe2f05f65bb39e935f80ca5b6c49ccf940",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/sysv_sem/semop.h": {
+        "bytes": 181,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "646c2d0627e71d259ef52c3e9c6c32701f0498e1dba657bdd4df1e1f914d4252",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/time/futimes.h": {
+        "bytes": 197,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3403f4f5fb01c790e1b6075b08cd01cdb8c8df9fb3ccf1ad57d50d05f08c912c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/time/getitimer.h": {
+        "bytes": 209,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "36c1a42a7c3247edb773c7e738f71c54dd929123d43b878633b71f706f641e19",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/time/gettimeofday.h": {
+        "bytes": 279,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9594d0d8f73c07617239abca802d17e7162d65111012762fbd686a2f911b4358",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/time/ntp_adjtime.h": {
+        "bytes": 152,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2d907c16a3421b9bb97862c4794ea1af65ca12c40b9c8df89fd401242628cde7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/time/ntp_gettime.h": {
+        "bytes": 136,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "68c1339b254d20e80eea33d8b5d54a8ab622bd1d5ee712dcece5c6cce5e8ed4c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/time/setitimer.h": {
+        "bytes": 228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da6a5327556557a7f79940b3d81e927632bc57cad8b9670397e9f6aab4a438fb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/time/utimes.h": {
+        "bytes": 203,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eb42fef2e958cec0325e3906ed250ead2accdecb7973ba83c2da1863ea04f6f4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/access.h": {
+        "bytes": 152,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "706cccd9debf2a12d66a471acbe63ace452561b18376342193cd349c837b6db1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/chdir.h": {
+        "bytes": 104,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "79299c06062164aa9c55b57cea188c5ff69a477dc6c77118800f14fa699d4ac9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/chflags.h": {
+        "bytes": 123,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "04d6a0afd9c61fea0f548e78fd973ac0810147909001e17d3d47153d2b173de7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/chmod.h": {
+        "bytes": 114,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8dbbeaec11d0e09f4cf419d90382815637fe961a640acb46f393c9c8790cd074",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/chmod_extended.h": {
+        "bytes": 180,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "74e418f7a2b16bb6e47305fa010b1e073625b824c54b92a81d10303e74e472ae",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/chown.h": {
+        "bytes": 122,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b357c53e024bca0fbb6dcc54a9af22fd5e7188799d8e82c72948af589da2057a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/chroot.h": {
+        "bytes": 108,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "704dcd3ece5669f3be76495ac71b6845a96be0fac037c30e69fbc3337460ca6a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/close.h": {
+        "bytes": 157,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "463d662a1e1eabd53b01c7bfac2937d1f3f2c84b12ed3db6d57fde58e8fa082a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/dup.h": {
+        "bytes": 86,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9429368387672ebe784296e75933e9cf799021aeaa504ca7541a1490e6ea1a5e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/dup2.h": {
+        "bytes": 106,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "36a0bc15173e239f5fd7fcc6e64ffc9276e97da72f9504d62a52473a76b5ca77",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/exit.h": {
+        "bytes": 94,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b2d202bb7e4a87bb0da9eee9a60768dd014e13de871cbb27e29235021fa0a8a4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/faccessat.h": {
+        "bytes": 153,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0971c55aa524d09097149258a7a226e6518f535bc4aff200a5a1aa043c3f741b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fchdir.h": {
+        "bytes": 98,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "743bc989f34b13ca7614c90100179ae93e562bbc248774baedbcf6e0541ceece",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fchflags.h": {
+        "bytes": 117,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2f38c30416e528cf9a2dfcd787edad4d915a77b068b6d35b1221c269a918b677",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fchmod.h": {
+        "bytes": 108,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0839e58169a78c5ce0dbda54da69affa0d0d2936bcd4f537e19ce8d434e74401",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fchmod_extended.h": {
+        "bytes": 174,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a3ade448cbc4272a6f87ed3b74d9ad0845369277706af72680b5fb63f1e514ad",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fchmodat.h": {
+        "bytes": 144,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a2581b3a32d8eb73124032b4ecba532d0b839d141e6f4cc62e10716c8130113a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fchown.h": {
+        "bytes": 116,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "218036fc38090f37773ed092272bdc90a9bb9c2779c4de53f651c63cbb0fe5a6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fchownat.h": {
+        "bytes": 152,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d27e6a34e553477bdd9ca800737b8e2ab98140fed1bb9f193c6636611a90093f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fdatasync.h": {
+        "bytes": 110,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e92c07c5739270fc1a0c0956894a5f9640d219ba424b5db15e87aff8d90d9654",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/flock.h": {
+        "bytes": 102,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3d179b43e5fb68adca99afa7d47f2829679544a1f701a0957a5c241b647f3db1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/fsync.h": {
+        "bytes": 127,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fbadda4241ba17bd2bdb820250c92313087e7cd0badb22239a2837e15a7f3ff1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/ftruncate.h": {
+        "bytes": 128,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d089c57f7a3cb4865bd6f6307c57d43d9b2abb0d668968c1e30a731eda005aa1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getdtablesize.h": {
+        "bytes": 124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2868819a1797332ec64a54ecc219bbc8806d0c8542ffc1c9280fd08ced9e5ae4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getegid.h": {
+        "bytes": 100,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ca051fcc5942d8f3c978365a2b774619618f15083f56f368da4af5c3af8dcfda",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/geteuid.h": {
+        "bytes": 100,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "57c768c1e068794573db2f22422677707f816a6ece3b02f96788c35eb2218cc1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getgid.h": {
+        "bytes": 96,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "766118b23dde2065acae7ed223da9ef216f3ef4a630b0b4dced3faedfddaf3ca",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getgroups.h": {
+        "bytes": 259,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0ce4258e706efd86a0a60b03613c3e91253a54f1a4dda46d24e13e2091daca95",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getpgid.h": {
+        "bytes": 103,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8fbd4c4c719d5b6f9da96001be01c6ec298cd87e21b5a1e6b7fca9540717adb4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getpgrp.h": {
+        "bytes": 100,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0551dbebe5f08124985870ef9ce71f8eb38f840065068ab65febf305e9421bc6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getpid.h": {
+        "bytes": 96,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e4d6bda5da0b2b5fb05d02d51107dfbc7e9ada0e2f5b8680e2bdd3dce363a9b7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getppid.h": {
+        "bytes": 100,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8f58abd284e2cda7b307b3a1099f7fa86b5d3e69187bcb995e553fb2d35ec9ed",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getsid.h": {
+        "bytes": 99,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7af2f2c5371a2e2cb8df0daab376afd52f1ef057ff09ccb2131d959f9352ac60",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/gettid.h": {
+        "bytes": 110,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1404fbf35b9d37924cd8300faa42e39e4692805ca2494d04194901a179e21a3",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getuid.h": {
+        "bytes": 353,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "898a985c5dff925780a288734bd41900737d48305422b6647dbd5aa806163b76",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/initgroups.h": {
+        "bytes": 149,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "802c722d8d3f301460de81547e559d6803b96732f9579f83e0b8b68338218d8d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/issetugid.h": {
+        "bytes": 108,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ee88f43c3dfbf3524f1498f24d41316ade8db71310d28c6d90e8b311d91c0d03",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/lchown.h": {
+        "bytes": 126,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "89f86c2188f5b2d006a3b572c21fe9b3af741f88703c5d4abc839fd9add31fa9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/link.h": {
+        "bytes": 118,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "22e7a13f3d3b013709ce6a14c935c714935298308c2cdb679f568c97efedafd5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/link_copy.h": {
+        "bytes": 1912,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d9f6ec87b26c12b5d1e72a519115599e7d230f0f3d27c1ae0bcc6e0eaf25a13c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/linkat.h": {
+        "bytes": 156,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "625c6a54c3786a7bf099aea294657f7947bb072fb18539418fd5d1a0b0ecee64",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/lseek.h": {
+        "bytes": 129,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f8dfb531d3d89cee1fadec0d0212c80ad186620e80ff66cb42afe4bc212d7906",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/mknod.h": {
+        "bytes": 123,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "69e3799d1bc55dac34e8368470665f83f34f33b7a2dd1eb72a00b69c022118d9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/mknodat.h": {
+        "bytes": 204,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ebdb576346b8ca99d4d80639b17cb9f2190108ac04d9a94954d1606c48026c3d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/pipe.h": {
+        "bytes": 93,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c3459c21d9c28b22c8447d3ffdf49fc893076da631210dad252ab1f3c6688da0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/pread.h": {
+        "bytes": 197,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "49723d8f8267ab72be5c938d69a330ed3d5c4c81e296014ea8c4e8ac2fc1f06e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/preadv.h": {
+        "bytes": 253,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "130f15fef040c6b993fe208a1b5abe26d8cbaa60525ce2db43ca7ee46000e430",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/pwrite.h": {
+        "bytes": 214,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "95f46e640c51c02b26cc7a136d03e45dbcb93160ff67220b1fa2b1fdb075f323",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/pwritev.h": {
+        "bytes": 258,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "45f14a8d0de2e33855f317f50091c623613ecbfc38f67174177cfd1771a1388f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/read.h": {
+        "bytes": 162,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d88fa63b1762b54475caab6f5894c7c7ffcf2596eea3442f8be73e1a5b72878e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/readlink.h": {
+        "bytes": 138,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "58fc87dbeec439f48798dac7fb1fe40cc495fad2700f59b06fee4d3c88d4a39c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/readlinkat.h": {
+        "bytes": 154,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2ac51e15f7ed9c19735a6b80dc4ca2d585caff24ea4bcda0961f888a293acf57",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/readv.h": {
+        "bytes": 218,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "18bef35398856e3b8befd53e62dbfa5b3328eebdf632a8c3ca876b6fcb81059e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/rename.h": {
+        "bytes": 132,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ef8e8a18bac282fa081f6a8e0cc6dadc39a93285eca923d48046d394b0b0b95b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/renameat.h": {
+        "bytes": 162,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "59333bb8782b69bcfc960e21a40d33ee24fedde5e7163a7731e154e84f560a22",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/renameatx_np.h": {
+        "bytes": 170,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a24a5bacdcbc61c608014bd26abcfbf14de6a32458f6bfd0f75ec57a8851e143",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setegid.h": {
+        "bytes": 104,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4dae802ba365294a2c15820783d43f354fda7172ea637f34c3795a22d3248708",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/seteuid.h": {
+        "bytes": 104,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4f6afbb587545da0a97c0aa7e24d4d1ddbdda38a793d32b5a30b00c41c198307",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setgid.h": {
+        "bytes": 99,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cde087372c831a9215e911e4f64e42b445e987ccb13dbbf1b8601356640df08a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setgroups.h": {
+        "bytes": 134,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d2db6e85b9af5e32ab592afd595e7df1a1306ddd40f3f5f1cb9f2b8afb0c8c0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setpgid.h": {
+        "bytes": 113,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "152cbb89ce5a9d8682d42fe0b5753b83bd185266041474bb352342f98bf2bb12",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setregid.h": {
+        "bytes": 138,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a08748c741beace09635594e7daaaaa017e049abf57a651aa65eb36b038dc15e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setreuid.h": {
+        "bytes": 138,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8c501744ae7b2087eebe622403add066574bf26e47d187bc56823a1c67c95010",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setsid.h": {
+        "bytes": 96,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cdcda06c4378a5c0727b42f0dbae1ff2aaf5fc44e10d79e3ce2a3010fa5f1a3a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/settid.h": {
+        "bytes": 108,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5c4403db2315d76a7132cbe4e7a50cc7c8e73f223fc23c841e58e2adaedbb88f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setuid.h": {
+        "bytes": 99,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "21ae5c435169e994df02e01ab39dc75a01a0552a8c4b77114f567bdc845e6c34",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/symlink.h": {
+        "bytes": 130,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "058c47df3a0a34f0bc46ea8b4cb36e4c1fa7bf84c9deb47ec8ef1e03d1ba6459",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/symlinkat.h": {
+        "bytes": 146,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ed48f3e3cc60b1cc2c812874b045e091acce46079dee5ba76b5b0f2d4b6d4753",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/sync.h": {
+        "bytes": 88,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c01be3d43e5d51415bca9d1665d6d9cd8a64e45dffc32e85b6e9dbb4f542bc9d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/truncate.h": {
+        "bytes": 134,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9f8851cb2b39d247236062622b8b9aa1546a1095bf8cb9d92db1437c41baccf0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/umask.h": {
+        "bytes": 108,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7038a88b5b81296537a9cb2f490237581b61ec1f47adc7e9539930c9db1ff4bd",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/unlink.h": {
+        "bytes": 108,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1a7a91e267cf1b11ce699e6b02b3ccdab179c4042aa93e7c47473e303f64b62b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/unlinkat.h": {
+        "bytes": 134,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "93a08d0420075791bcb00228b0a5c1248bd96d2cfc127607358d62b6ae8108e4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/write.h": {
+        "bytes": 179,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "abb7cdcfd5b87ffd5f6d204d9367c34644a1198101212a972ba2cd71546f2425",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/writev.h": {
+        "bytes": 223,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0d537094ef2aee3e4c7a57339a60db252ad319fd538caaf8f30a4d825b16bda5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/sem_close.h": {
+        "bytes": 111,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "35ff59c4679618390e4eb2e21945a257dac17a008fa6eacb1b53a800a3814930",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/sem_open.h": {
+        "bytes": 148,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e703fabc323a3533363e12ccfaa1f6effbba7c85c4240f67f0ffe17b304e15ff",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/sem_post.h": {
+        "bytes": 108,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "62eb35470ff622a1a268a373dc23d915b856c37bb72dfd304a6564c255ebe7a8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/sem_trywait.h": {
+        "bytes": 120,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b6052b97778e3257612be62bd7f82276e7ef4e1ef0e7cd42cc1248556030ee7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/sem_unlink.h": {
+        "bytes": 124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9d4833247b5483d06ddeae388c1fa12d27045a553a3e18c18bf83672f2265f04",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/sem_wait.h": {
+        "bytes": 146,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "073f0ae76f3dba6f1e1bc07327f871e0a470c645e1dc49a39df578793cb99cce",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/shm_open.h": {
+        "bytes": 137,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1a06a71f56fef4c8fd7ec7d1e4d8372177bc70fc446f9d860446df4992a9fbc6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/wrapped/shm_unlink.h": {
+        "bytes": 124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a4c12ea08cf3b7d6438dac6fef7ce1a75f997a75ff7101cdb0bf31d44e5eed0f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/fgetattrlist.h": {
+        "bytes": 293,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c709f9276492b9a0ca11ca90723d4ba9d628f883b7934d27e5963829ed0fc2e5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/fgetxattr.h": {
+        "bytes": 194,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c2f2fae8e58d07ac48c5abed72e1be79b55bd0c656d786f82413aa396574008c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/flistxattr.h": {
+        "bytes": 162,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2c42d6cba3f5e516fa901c7fde977828712e7e0c3408489569fc341fc8fe6b6e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/fremovexattr.h": {
+        "bytes": 153,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "76f6987f5c43033ba8d2648513f20773a73132416a1f74e9521b7599f8162913",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/fsetattrlist.h": {
+        "bytes": 293,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9d03d5626260bc8d16d16b58ba61696ab61044e32ec282064d32ebd205a4ebd5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/fsetxattr.h": {
+        "bytes": 200,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb490dedc61169fb8e1aaa688d34ff627dec36b3044cec8f2f8cc3b0659d3796",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/getattrlist.h": {
+        "bytes": 289,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c09f0b73114b2910406be0850c9eb77b9fa0923ab33dd3d8c4bfea6bd1ad2de9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/getattrlistat.h": {
+        "bytes": 706,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ed20db2e74fec25b0d7820f008279b5b87d94e1c17ad4510f170925e9fd5737e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/getattrlistbulk.h": {
+        "bytes": 298,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e3be0ef71da7d4f2ab350332d9028ac6066f4e5c50db117b4717c9e2d496602a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/getxattr.h": {
+        "bytes": 200,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ce905de7f449ca4624790947aa621efa85caf655163c8c0ba1608e5e6691d788",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/listxattr.h": {
+        "bytes": 168,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a255f1a66561ba0451b31de033ff4acb09b2caf8d78060b3fa26833e57ae8acf",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/removexattr.h": {
+        "bytes": 159,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6520a3a11ba0e207762df6c7218a8b9ec92c640dc32f24734db0cedf91839229",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/setattrlist.h": {
+        "bytes": 299,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ac071266f4b55cd18a7a30d6fff5a291edf1adfae8c4385a6efd671cc66b3c2d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/setattrlistat.h": {
+        "bytes": 315,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4ffaad08abea6dbb7b50e84c0c81e850c61322cde3cabef92b3be314f6440838",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/setxattr.h": {
+        "bytes": 206,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4d4c0b4fd1f597ccdbda8107cf6b569868f204f71a8c2ddfb27b58a66fbdbeb9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/xattr/xattr_utils.h": {
+        "bytes": 5163,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b1b01cec8cb55eb150d0a2d3e99e310d889c0b6fc4443b822304d936e040ceae",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/mach/impl/mach_sq.h": {
+        "bytes": 1625,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0233b3fa2c6f5e198a0527bb28369939912c1d6f2e7930aed97947352f839290",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/mach/impl/mach_time.h": {
+        "bytes": 252,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8386e6a5c63e5da0ca70a17466f4554aaa650cf67ea862987cffca218852ed04",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/mach/impl/mach_traps.h": {
+        "bytes": 5742,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "51229731d6a685c7ca3ab902c28ef81faea27106cfae58998451d17a6fc943ed",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/mach/mach_syscall_table.h": {
+        "bytes": 125,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e7f0d5b33cf6cfa59a0d7184500b8e704610b1089612241a9be125bf046a6871",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/machdep/impl/tls.h": {
+        "bytes": 410,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dbdb012ec808fc960d8a9e58a741659287d58a1840328bc12c891bcea8cb24cc",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/machdep/machdep_syscall_table.h": {
+        "bytes": 106,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "722278dd44b34c760332dc8202a1f160621e6eaf909e2f89dc2011b4ef8b7fc3",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/conversion/errno.c": {
+        "bytes": 2983,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "18899636de568ae5b5ff487e7f0912f9ef8b999e1262496cf3f65372ea276eca",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/conversion/fcntl/open.c": {
+        "bytes": 1947,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "babc5d417b4dddf34868ba075644c0c032a8cffcf2a8d79125f4199201d07032",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c": {
+        "bytes": 5690,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "889bc5ec5e7f1673e7f04b52665f9a6f426bcafd793812a1331fa8ab9210d5d7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/elfcalls_wrapper.c": {
+        "bytes": 3495,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d7d1d388ea457597546a9364f258952f43a0e7d8240ed9c4f784dfb7b97bbb5f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/README": {
+        "bytes": 133,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6ba639a78b5f6d75d84ced4f7410223f2878cb36190fa1f777d8b448d47f7e06",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/clock_gettime.c": {
+        "bytes": 3611,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f214fceed2fe1e906b5fe4d76ee54f533d8159c5158addb6bc39ae11366d150a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/clock_nanosleep.c": {
+        "bytes": 553,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "97fd6680edc01fe43bf5a9e485d2976fd1ca299f099b44231d03c096efa08cf8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/darling-nanosleep.c": {
+        "bytes": 3021,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2f986208f27a3b185802ffedc5a8bc39e3e6db5f52c58ff380b8663cf49b7195",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/epoll_create.c": {
+        "bytes": 576,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "48e8301d76777fd33cf0a3ccdc69c66cb05bd650ca2b878523a491176b3d485a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/epoll_create1.c": {
+        "bytes": 443,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "760a02336299f3b407d6aa0809b2cd79d4882258e9da04a41d4c951050eecb36",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/epoll_ctl.c": {
+        "bytes": 508,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d4a74cb030c49ca9e7b72730bbfd6e980984be54e1983f259ed088b3e24fa75d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/epoll_wait.c": {
+        "bytes": 694,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2922a2b5fab273fefccfd921296fb20f82f4e5edafc374c0126527425a607cf2",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/eventfd.c": {
+        "bytes": 711,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f02a16bde6cdba21925a42a98e2ecb27b0199ec1892a3740133f97a780447637",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/eventfd_read.c": {
+        "bytes": 459,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2f4399191e3925815ee8bd3a3dfca9bfd1bcfcd293fb89c343a8a85d3b7ff4f0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/eventfd_write.c": {
+        "bytes": 468,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b35fa62b8747fff4bbefd75f8b13c6493efd55cc4efdd66ecb71a57c1a2e21bd",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/fanotify.c": {
+        "bytes": 1074,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7f4992eece834b17af15eb1f802abd5f35f9fd782b6543e4337247cb6a0214cb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/file_handle.c": {
+        "bytes": 5076,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "739ea4affc62b347c24d0a01726c91c31a293d7edb5e8ce6c0d422dfe24a69f4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/for-iosurface.c": {
+        "bytes": 3059,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "186b1e6f700d0fc16366fc8fa86f1bae472196bfd6942c647be6966ac77e5337",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/for-libelfloader.c": {
+        "bytes": 977,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b184195d0948c24e421f7cfb94045ccf1b323eedd37d0024fc7566f23587b40",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/for-libkqueue.c": {
+        "bytes": 1355,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a78066ab1f70129efd61f78677a94946308eb259bc9ec31d6a1379a5413dfcd4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/for-platform-identity.c": {
+        "bytes": 1501,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f92f6646225f8c8562fb7069c210772b074e64428df4b6bb1b30bc0122a951a1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/for-sandbox.c": {
+        "bytes": 1601,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0e817b59d91f3fc20ace63c10d4a84d1bc29e5b3075d37b34a6e7d221ee6553d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/for-sysconfig.c": {
+        "bytes": 1431,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ba2d9fe3bd4356a2c8993b92045dad750e7135bda895bd9b4f149b3d513b1488",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/for-xtrace.c": {
+        "bytes": 1444,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0ba98e45af4e20b6c3a21d0e242566425b97e7bec3aed5a8d826205f05f8d186",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/futex.c": {
+        "bytes": 799,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4fb59d26ffbe769aad35f38ec045be46917b5904eee54fae975ee67d3f6b77f4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/host-pid.c": {
+        "bytes": 1413,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d808123e64688d89b69e6dec16b7695dd7e01106a27a518e68f2da6ff4551870",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/inotify_add_watch.c": {
+        "bytes": 912,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "59699c7ea87762cd367eec5b9699047a6e37bc961d79998cc3aaaaff1c9c7c90",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/inotify_init.c": {
+        "bytes": 502,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6f8a4b99488b749ebfaad179759b8129b38331a3472f1ff35cc3b7b4bb9d280c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/inotify_init1.c": {
+        "bytes": 445,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1239e7d8a27c47ed91b2f7900a95b29419f71dd3913d80f3a70c300840e8057c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/inotify_rm_watch.c": {
+        "bytes": 461,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "879dab8ea14cb66be667ce0012c1afb9f8968c3b1c27c276e835993192b0282e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/mremap.c": {
+        "bytes": 573,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "247b35ce37725c0071149e0c7923de6a1153664a0b8d58c7e17d6136720d68fb",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/nanosleep.c": {
+        "bytes": 462,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d927800592080f8f6130a7f67b0c353ef9712eca3385b8bf14163e6f82bdba1d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/sched_yield.c": {
+        "bytes": 185,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c03d7cd7f9dc50be1c9d5751b66fc2b78090e33c99c50f67a563d259b7cd3ab4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/signalfd.c": {
+        "bytes": 1107,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f633b2ee3f5380bcb36d8bb93cd431b359dd487ff515fe7dda1f9a9631dcf500",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/sysinfo.c": {
+        "bytes": 435,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "02c90081e03dca95005b116c1e750166c8344c2352913150ba85a5db0ec3beb2",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/syslog.c": {
+        "bytes": 461,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8e5581e2d5de4dfb5749ffd9128c46516dd78d6d92a36f4490f6151426aaed32",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/timerfd_create.c": {
+        "bytes": 475,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "85bca2cd2e14bdb68b19803dd648999cb0e23a6d4529c6894915c76ca8eff628",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/timerfd_gettime.c": {
+        "bytes": 478,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9051922d9ea6dffeacb5840f93b3789f620369f153049dabb91edaefda033428",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/timerfd_settime.c": {
+        "bytes": 545,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "48343d79e0eafa1567a22e3319152127bccb38a17524246833bfc94079342b12",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/uname.c": {
+        "bytes": 430,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cca41892ac7522747106eb318addafce43526e4626ae543ea16aa3d9435713c8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/linux-syscall.S": {
+        "bytes": 1414,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7c97ebf16df0523d2d746954dd6ff3769a30c94ce08edbfcde4561a803300c2b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/misc/ioctl.c": {
+        "bytes": 395,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "75b911b3ba088ec6f113c59bd301241fee48b4f3eb61dcec394bbae285436d78",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.c": {
+        "bytes": 6762,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3b04af81f9710d08718cdce7a8a00923cfabc0d35296cf41fff0c483132ed098",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.h": {
+        "bytes": 469,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b489b314b15a9397b37a295b8da9f0651b1f7ff4f72f0c68be05de08798cefcd",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/resources/dserver-rpc-defs.c": {
+        "bytes": 3884,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "222063a51cb3bf8e7a1444e5dc027306aff6196657d08976af0ed1eb66f68347",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/signal/sig_restorer.S": {
+        "bytes": 269,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "12f2bac4d7dfb5602b5e0f94d9e60330db62a156487a78a7b61740c6758c6ee6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/signal/sigexc.c": {
+        "bytes": 53739,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f614fe701d356523c2ee11493cc11ba411483c20161327efbcf9d14ced4256fe",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/unicode_decomposition.h": {
+        "bytes": 81060,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "831adf1e7c1f01734a2809777700b58d2db59d9f8828de739afa95a12295347f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration/vchroot_userspace.c": {
+        "bytes": 46228,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eaaf1672902aeb82e0a83698f6c00632cbfbdbd7a34ccfb8c143d362cc821d25",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/bsd_syscall_table.c": {
+        "bytes": 24470,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ae2eb0efc9e3c242364fcecacf368252f56f1b43f757654b103b600474284887",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/common_at.c": {
+        "bytes": 1320,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c1eb4d1e2dfdbeb5e6d6343ae704025bcbd9ee7665c97f7d7ad1c59c85f6dc37",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/file_metadata.c": {
+        "bytes": 3394,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b981622a0106dccf5e136c4e5aa9d9d571e46e9f897ec0791cf9b611c6f09432",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/stat/guest_mount.c": {
+        "bytes": 11745,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "979d2a45450326895aa75a4dcfa6a1a4c2c56f3452b017966ee6f893ad234a78",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/stat/mount_options.c": {
+        "bytes": 940,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d7a370e7c49748f7997019b546c2b0316b9cc31a207a35c1d1d33ca089655b90",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/fcntl/openat.c": {
+        "bytes": 5339,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c35dec45dab8979043cc8da94736c61c9d005ddfe280a704f58acbf54990641d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c": {
+        "bytes": 16657,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "47a1671757aaab5a570aac55dc0a4b429c7449a36cf15d4087e4c75c749d24fd",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/fstat.c": {
+        "bytes": 1661,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eab8ee0f13d1aac776ee2350658665ba5e589811445186571cf058b12d80861c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/fstat64_extended.c": {
+        "bytes": 520,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ab22fb8cf5c9a10541a0eaec271f53d2dde909cbf99bb0e45a528822d87bee9c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/fstatat.c": {
+        "bytes": 2718,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "114027fd8847f1b2aa54dc81adb24e280bac08b6d3c1aa1f38eb60adbce30648",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/fstatfs.c": {
+        "bytes": 1952,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d0193f78e06a55f3eaf35be15426c95119b04d5822bc7e0c004aefc849991f6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/getfsstat.c": {
+        "bytes": 585,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8252514c839814e24ab827b41e10421d9fcba9bd76da82585bf8d1d92fa3207b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/lstat.c": {
+        "bytes": 522,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d0d5805b72d3adb1ebb540da33b2532e32bb8e6faf1fc627ff9a16ae00ae7add",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/lstat64_extended.c": {
+        "bytes": 532,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ef3cac831ff23db844dda8e519c4e16dded1eacebd89a5fa49123d2c06a10f77",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/mkdir.c": {
+        "bytes": 517,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e4db352d551044502dae2e8167cd5730acd28572d49d7131775466162d423485",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/mkdirat.c": {
+        "bytes": 919,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "56e2c93531a4b61cacc3f15ed33604ecc8ba6234c8b90f3139f4f108a33c5ef1",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/mkfifo.c": {
+        "bytes": 288,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bae2fae29dc2b1a90207e884187545e783f447771f1143f0d714b8ec16e34c4d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/mkfifoat.c": {
+        "bytes": 970,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "91ca6a6f9888bc0e12a44035f1f5f94e199e1587d693d12d745cab930eab7937",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/mount_table.c": {
+        "bytes": 10219,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b9e92e18aa5d21db88bef3e16c66d71334bba63ede000579aacf373acf7e604",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/rmdir.c": {
+        "bytes": 907,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0bdd635cf50f289f0bf77198b908a9cbad1ebc1d04c35134f275acc173818f87",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/stat.c": {
+        "bytes": 639,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "175fc6680022d71dccabf51a2506d4eae77e98a38762c4f345893bf5864b5888",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/stat64_extended.c": {
+        "bytes": 528,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1fcae030f578ca80730de1759563eced0956e0091a034353b50429b17e6fd903",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat/statfs.c": {
+        "bytes": 1787,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "46e7ff63252eb6e6a6a56083fd2be00666449e754cf111749cb4b4c63306c907",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/access.c": {
+        "bytes": 477,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c11c3fe42cb1361d4bcb24b12cbb2c59216a030e47fc1a165157e834779a6490",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chdir.c": {
+        "bytes": 748,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "150e80b3d732c872eebdeb1dfb183edcbf5f6674120e8d537052b8ab25ff2db7",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chflags.c": {
+        "bytes": 970,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1d69a1ce96c93ee9c0c3cfefdcf8894bed06221b62919378c3a84136eba3c9a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chmod.c": {
+        "bytes": 463,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e04482398f7d6644c7d429569928974e7e97bd0cdd22df819a6ceb00dfbf87b5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chmod_extended.c": {
+        "bytes": 1097,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d24b295861ee024c5569cc499a661e53d5fe0d259dfa94ac11e6cf6f50dfa2af",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chown.c": {
+        "bytes": 475,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ca20ee3243fafe17d3fde14e2d2dfb27e4d516f1b3a6e3dbf970afc964d37f61",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chroot.c": {
+        "bytes": 381,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "38a228b81ef78061c6de90edd71e2608351c468df0449105ae7c784e3f4694f0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/close.c": {
+        "bytes": 2244,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "730ec4b29574e2d2a7d64f8df6a738b5317333a705a9228223d277ec65fb5ec2",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/dup.c": {
+        "bytes": 827,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c3dafb38e090f1840f859d8dcde3a980e3537b50b0c26ae0656ca8bc54538665",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/dup2.c": {
+        "bytes": 1618,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5506e7c686710a6f36ab7b4341a3a3dd922fa39f9afbbfb439c3b02a0ab0a2db",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/exit.c": {
+        "bytes": 468,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cfe79f1324a6fe3dea39a254187e481bec1ff6459606794b6226a36bacac3f86",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/faccessat.c": {
+        "bytes": 1838,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8d5201e984daf886e51accffe8705391967f3b66273810d22d98f4fff602b309",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchdir.c": {
+        "bytes": 370,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0adabca7b1f3566d1d0cb217aeb1d403704c9e51f97609d6616dacc5e3dd1d23",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchflags.c": {
+        "bytes": 698,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "802529c44ff47d2a51902a727158297615ccb7931747093dcaebd203792f87b8",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchmod.c": {
+        "bytes": 386,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "96792ed46be4c12b15f98122d19398dd241df8ec6c6f01062b1457a278b06402",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchmod_extended.c": {
+        "bytes": 728,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "20a4acf27ddd127921f88154bbc7a2b6f386cf9136635a9816dfb78178bec59e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchmodat.c": {
+        "bytes": 865,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8c51726d56d17a6c72af3054caa25fe74d2ad6c7625545f24a6d655890e3a3ed",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchown.c": {
+        "bytes": 628,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0742cbf70460e365aaabc4b0e99cf90cfc8017c5d939c4732cc43e630aa94001",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchownat.c": {
+        "bytes": 1153,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6501fd0a606f7fd2e3ebf4b15e68f6c8fa79654d2dadac7103be351f3c04d6b6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fdatasync.c": {
+        "bytes": 379,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d184236948a7eefc95e113b12be0991d5b4f289c407e5f3fc2a15ce4d7275314",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/flock.c": {
+        "bytes": 378,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f59872b99eedcb5718388af71be338e84dda9f990a1be39c7788c285a0132a4c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fsync.c": {
+        "bytes": 436,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d46aca82b13bd76168b7366d60842ce80d96b3a994f1eeac47acdda586400803",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/ftruncate.c": {
+        "bytes": 509,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "89163fcf0555dbfdb29d1029d0ef63628cdebf4b6d2f39b508a72cb77a828b85",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getdtablesize.c": {
+        "bytes": 557,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "878dfebd63bf0c4f2d2359ba91150f71244407dbedd17edbdd3bf1fc8d2208fe",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getegid.c": {
+        "bytes": 491,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c19ff446d1b736f8cf7f6a4d11ceec6e6e58d6dab10f4b88d9d8069d008f8835",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/geteuid.c": {
+        "bytes": 491,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5944e83d4af3a11df613fc11a8d6795a99c918a662d91e5a91ccadcdff5e252d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getgid.c": {
+        "bytes": 494,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b24da5eda9ae54802c50df246065ce636f39a7b2b21be872d11e16a6bb9126e4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getgroups.c": {
+        "bytes": 1634,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f89de77462809c3dc6b5449f320ec62dd8dfb58cc20dda2ded272902af9c3950",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getpgid.c": {
+        "bytes": 374,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bc2deb7b3644f01f90b52815e8ca52c1615bd91f2b6b04592de16afb1e69f76d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getpgrp.c": {
+        "bytes": 439,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2c48295ca23066b8422e21768e08ccdaf35df2d0aae2cf90ea972a708b326f28",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getpid.c": {
+        "bytes": 364,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e30a396febbcdbeb60274eba3f85f414b9a50805a246a7be11fab2d790e387f6",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getppid.c": {
+        "bytes": 577,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0c6d3bb449487601d389564ccf93daea7a069f314cb428973f565432e1d7634b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getsid.c": {
+        "bytes": 371,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "19bd231c0ee8d1a70429031c782aa71165446e6608372bb8a899858f2ef67202",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/gettid.c": {
+        "bytes": 350,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7314d9ca705f5535fae49bed6008ecb79fc3656f4199b1d65f671a4ed107e758",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getuid.c": {
+        "bytes": 1886,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9b8d1e7822282b0aa03c5fa1bf19841e3ba2ed32995af0caf4734787e92e2b72",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/initgroups.c": {
+        "bytes": 288,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "79da49f9f70411b335145256bbba9b6118ccf697eb40034c499e4c3eabc11811",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/issetugid.c": {
+        "bytes": 635,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2c5afea17f62bb9aff6072578c840c9316f2a8ff8d0b4f49679fb63457eda5b5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/lchown.c": {
+        "bytes": 389,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a644ad7f476a32f67b6f962a0b78cb7bd3e920a708f49002cff513c9cdfdc788",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/link.c": {
+        "bytes": 483,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "830cd5cb0f8fddbe48d022c91b9bdaa2ac109e256803920ea0ef3ce345714908",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/linkat.c": {
+        "bytes": 3679,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a9a497126a622279288a1d8c173874c0e79a081aa99e86b8d68cf21747638eea",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/lseek.c": {
+        "bytes": 776,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "793a2b6f5f728e8edd8cdf043877ef638e857a6f5a6defe99b91fdb311b245d5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/mknod.c": {
+        "bytes": 293,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "21a417446f3093ea35df6c1633c0e8e65012b44ed7457f47a9b584eb8b7f36f3",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/mknodat.c": {
+        "bytes": 940,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "25f0f0b48862b4f117157f0717a45088ebf8e60dc32dac6d3d7c5e499baf5282",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/pipe.c": {
+        "bytes": 1334,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9ab7efbec5655cc40eaafc2b6c0399a737243d7dbb46e49177ccef95b1905115",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/pread.c": {
+        "bytes": 898,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0c3c5e16129052b05083c56183e79d408e87a632410f715f495891b736a63795",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/preadv.c": {
+        "bytes": 980,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "63e4d8b6f1434adbe8d82f7c094ae67aad3e596cdbcfba93d61c65be3dcd4795",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/pwrite.c": {
+        "bytes": 930,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e72d263c822529f75850db27c3c86dbf17fae9637339a8a015519ee58e99694e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/pwritev.c": {
+        "bytes": 988,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bebf567165a1600ff4828f24609e022d8852f327ed2a9715b466b1849df1c05b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/read.c": {
+        "bytes": 2092,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f9d0adc483fe8e9c5acf060c57a33e336dba3cc2f476451bea4fb76abca20a86",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/readlink.c": {
+        "bytes": 535,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2b439ebc2b782cffe6d166fc7230095cf774b32fc12c1f0f68a651e4a0a9d230",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/readlinkat.c": {
+        "bytes": 944,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5667822031a2d4ce3f47e4497e667b045671f5fcfd0721fc3549e4debfc60d0d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/readv.c": {
+        "bytes": 888,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "77da507f74494725e05cbe81a2169d09f3da2b3216570734c0e413dd0f2cb113",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/rename.c": {
+        "bytes": 500,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8b4c9213c09407c82200bcd55aba3f76a45b5f09ecda8dbe0ff1b159546fc44c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/renameat.c": {
+        "bytes": 1029,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "88d73bf33cef37066e6d71bab7367904439c2487ccace73d4bc7aa59fabf7e14",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/renameatx_np.c": {
+        "bytes": 3044,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "510cf38f48cb71530d448f6557473fddc24677a8890ee7ccbf09a1040474ed19",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setegid.c": {
+        "bytes": 422,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "466bb1801b45b21309428e900d7099a994c3d85bfde97fe7ef3eba05f1409a25",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/seteuid.c": {
+        "bytes": 422,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e7719c4a39d524fa229794d7673207639ada28072d05d9732f677c4e20b4bdb0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setgid.c": {
+        "bytes": 417,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4f43af1295d633393340bd4a1ff1f85c6e3965388ce97f199270ddd3c5a8fef4",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setgroups.c": {
+        "bytes": 413,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1abee1a8ee05d29c0545d54812dc875a00ff9169c77a71c6545f1f8b7f06ceec",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setpgid.c": {
+        "bytes": 390,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4095e1fda0603e10bfbfa67b1ce3906016d3a9eb51663661ba0661ca7d41294e",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setregid.c": {
+        "bytes": 311,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b72a3e688f0fa1a17d70033cd37b49b866945902cb947fcd08d54e88de5ad88d",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setreuid.c": {
+        "bytes": 311,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2e0a30684eec11d27e87a990bf48906e17d634427f3dbdab0a8c154717b6ffdf",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setsid.c": {
+        "bytes": 364,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bf2c7fec2d21f6ba303bf2af7cb9870e8f035e7242b3d5b3abef7bce4b65a6c5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/settid.c": {
+        "bytes": 510,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9aaec73a80bb8850bf1d653241b160d2f61a82ae1bbf809940109da8058d5d27",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setuid.c": {
+        "bytes": 417,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fc7118a71c0a40fa763d84393561b11f3160658a37154ce5ef713f11ee04baee",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/symlink.c": {
+        "bytes": 474,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a0943be6e4cd0365276e37c07f55db5bcb2f63a3fcb86cabae9b65cfada80c92",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/symlinkat.c": {
+        "bytes": 853,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a210083579b9cc167e8a1612a1240ec02851cda0ccb19e9b0a10e6097886996b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/sync.c": {
+        "bytes": 358,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "129e84c1fd818a608642890ef7f79bd3d791941251f82772c95fc48877f4ef08",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/truncate.c": {
+        "bytes": 891,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "55d8f87cbbf0067e51b952e43a71467655cc7413e359818b4d3d7fdb330a35e2",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/umask.c": {
+        "bytes": 385,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ce44aa93d4c9e597c1c98023d10e4f594507d321df49491fa5fe17a358aef4e5",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/unlink.c": {
+        "bytes": 449,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5eaae20ef66979ce59042b1c26383ed22617ffd1139e79e1c04e071a6a601669",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/unlinkat.c": {
+        "bytes": 1311,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "442949c3de198ff099fa0fa71202008c19be74295ea637a955b28739a57a2f57",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/write.c": {
+        "bytes": 1724,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b4806358c27205ff0aa6dfeea6ac5518446cab60ded8abea2037b543788d4739",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/writev.c": {
+        "bytes": 1439,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8e17b41bd12083c0294d447408f2faa78b2b8be91d5d886e6316d287d736ba2b",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/fgetattrlist.c": {
+        "bytes": 207,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "af2b4c1f93a65cd95421a93aaaa05b3a44bcf5b969a9e54322722389d10a769c",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/fgetxattr.c": {
+        "bytes": 823,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f5849b7abffc821bc0ef42d6b9b8abe9ccbf538e12170aa393add5b673509197",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/flistxattr.c": {
+        "bytes": 1565,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b332b61d3ddc03cb184301f632bb29b9708503ced0a48d5f813f894f246dd9b0",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/fremovexattr.c": {
+        "bytes": 626,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "294a4a0854b098881c7e461e1b0c80b084c8e056f01802244f4863c7e4f459a9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/fsetattrlist.c": {
+        "bytes": 207,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "176cbe01825c84e8ba4d28282a7fb5eaab754dd2a77271657f54455c6aacb039",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/fsetxattr.c": {
+        "bytes": 821,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3cecd31e6666a5d2280930c6f5a548a0832cca29141b119dd52ba9fb6ee7d86f",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/getattrlist.c": {
+        "bytes": 562,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5ea6db23753d52d61fe7440bc1c17a4bbb4174bb59465a7bf7f4191ec2a7fd92",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/getattrlistat.c": {
+        "bytes": 2605,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8cca98ec6f1d527ae619ddb16865e81d86b605b0e23dbf1d5cf9502784424367",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/getattrlistbulk.c": {
+        "bytes": 5607,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0e29bfe76e58153dc5eb7348962785fd8ff9282259a4289749a1374b26d3cbd9",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/getxattr.c": {
+        "bytes": 1346,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f3f30b971e0c1884311a32e17c22176b5f14510593668f6cf21128e52aaa402",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/listxattr.c": {
+        "bytes": 998,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "713106e9b794feebb69a038a85815aab902ed932207e9d8abafa76e41b25fc82",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/removexattr.c": {
+        "bytes": 1140,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fd0c3cfd16ab9ff917f09de584d4694d079846539129ee49680075be7c497294",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/setattrlist.c": {
+        "bytes": 562,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9b70e704d921f88cb22eaa0c24439ff3167b8a17e9cc85ccce491bd9daf50d45",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/setattrlistat.c": {
+        "bytes": 209,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "03f1c37a4a947f07e8afa307d560b6bc8abcebe06bb3aeeec229d7ba625e1d4a",
+        "source": "git"
+      },
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr/setxattr.c": {
+        "bytes": 1340,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d48bee6844717050633ecf889a068914c61dc46a941e8b9b61624b96a9910b5",
+        "source": "git"
+      },
+      "darling/tests/credential-client/CMakeLists.txt": {
+        "bytes": 1110,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb49d73c6d0fbad5d5347eb087674c764a4fda70dd82a28232b00c67499454d9",
+        "source": "git"
+      },
+      "darling/tests/credential-client/README.md": {
+        "bytes": 13138,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f501eb5260c64b20361f84d2ca80c2bf17a592e95e6cc48cbf6cd0ed8b26b3b8",
+        "source": "git"
+      },
+      "darling/tests/credential-client/check-pair-route.py": {
+        "bytes": 1253,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0c3690a9ec7bde05303c173591c3e6cdf9f5680c1b2b68b8c7dc04a9ed92b5f4",
+        "source": "git"
+      },
+      "darling/tests/credential-client/client.c": {
+        "bytes": 17133,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0cc2b2af7f129d52aa3c9c4f85cb52e952527192a1e635624131f70779380976",
+        "source": "git"
+      },
+      "darling/tests/credential-client/run-host.sh": {
+        "bytes": 2205,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e0495eedaf6b25e39af2aa05df503008b4554cf3ac5a96d4cfc7b222766be5a7",
+        "source": "git"
+      },
+      "darling/tests/getattrlist-basic-metadata.c": {
+        "bytes": 10654,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9db4fcf0f94db7efd2ba5a0a2bc298690c76c27784c95dba0b5c841dc5da7d84",
+        "source": "git"
+      },
+      "darling/tests/getattrlist-basic-metadata/CMakeLists.txt": {
+        "bytes": 652,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9ddeb6c804f9f5e43a502aac33f85679825f6c0c46c0a71997d2bbd229d531a0",
+        "source": "git"
+      },
+      "darling/tests/getattrlist-basic-metadata/README.md": {
+        "bytes": 5679,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "abc9ce4b2325024b987240f3aa9d9955f9dc1481b8a49cb8385a569b7f916844",
+        "source": "git"
+      },
+      "darling/tests/getattrlist-basic-metadata/host.c": {
+        "bytes": 21200,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e37e5a5033659ebc676fef786c86009435c52de3112f8aa13dafedc7721c5d76",
+        "source": "git"
+      },
+      "darling/tests/getattrlist-basic-metadata/host.h": {
+        "bytes": 1511,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "df80aa5826aeb0fe62ccf8573dac279651646532f7ae363f1714041437ad5641",
+        "source": "git"
+      },
+      "darling/tests/getattrlist-basic-metadata/resolver.c": {
+        "bytes": 402,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e8292dd6714c635165b3364eab38966a8f9f02247ba4e59100630861ddf4c119",
+        "source": "git"
+      },
+      "darling/tests/getattrlist-basic-metadata/run-host.sh": {
+        "bytes": 1858,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3b86a2f1746bcc93470af50c70e34ba762f30b2a3c1ea300ee9f4b6bac3954d5",
+        "source": "git"
+      },
+      "darling/tests/metadata-mutations/CMakeLists.txt": {
+        "bytes": 940,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0e5149e60920f134dfce8e7ca46b2a45ddfbb1e9857f8a907a56780c08191cc2",
+        "source": "git"
+      },
+      "darling/tests/metadata-mutations/README.md": {
+        "bytes": 6147,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8d909900256b3205070c3298d039de2873dd36c4c3f04520d2bcedb33417d490",
+        "source": "git"
+      },
+      "darling/tests/metadata-mutations/host.c": {
+        "bytes": 30495,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "898d1f6faf7216784049b4be8bb4ccbc3a284e0002b74427d74074f51718dae7",
+        "source": "git"
+      },
+      "darling/tests/metadata-mutations/run-host.py": {
+        "bytes": 6266,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "59456351b4504dacb8f4f28e1400025308e76d11a812b0bf6a749948cd431ec2",
+        "source": "git"
+      },
+      "darling/tests/ownership-inputs/include/os/tsd.h": {
+        "bytes": 151,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "958490b07ca405ce19991e5e3e11335027fde471e2e467969b3be2a88bdda260",
+        "source": "git"
+      },
+      "darling/tests/ownership-inputs/include/pthread/tsd_private.h": {
+        "bytes": 250,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "829f89100da15e2750a6e2b0608ab2f8612ac3118b9f861014e3d4cd9743c798",
+        "source": "git"
+      },
+      "darling/tests/shared-path-operations/CMakeLists.txt": {
+        "bytes": 961,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f99eb45b2ed59b29b49a524b18cedc6235765174f510d0685112c7c19def5715",
+        "source": "git"
+      },
+      "darling/tests/shared-path-operations/README.md": {
+        "bytes": 6650,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "999c4e3346ea8f5a9a07c3005bc4534923092213c64fd686a74607c7fa1bca87",
+        "source": "git"
+      },
+      "darling/tests/shared-path-operations/host.c": {
+        "bytes": 12167,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "07cd975c7194c8140319af1745ce6a21d1d7a3599cce6151ec9e4c1907411e24",
+        "source": "git"
+      },
+      "darling/tests/shared-path-operations/mount-controls.c": {
+        "bytes": 2535,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ad854cc64e35e7a0c47eb4ebfbb9b182719763da373d112f30e1cc3646a26190",
+        "source": "git"
+      },
+      "darling/tests/shared-path-operations/mount-source.py": {
+        "bytes": 1419,
+        "kind": "file",
+        "mode": 420,

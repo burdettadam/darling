@@ -1,0 +1,6 @@
+[ 25%] Building C object CMakeFiles/ditto.dir/program.c.o
+[ 50%] Building C object CMakeFiles/xip_extract_cpio.dir/program.c.o
+[ 75%] Linking C executable xip_extract_cpio
+[100%] Linking C executable ditto
+[100%] Built target xip_extract_cpio
+[100%] Built target ditto

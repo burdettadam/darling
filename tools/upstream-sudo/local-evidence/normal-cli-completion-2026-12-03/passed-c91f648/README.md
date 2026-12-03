@@ -1,0 +1,11 @@
+# Exact c91f648 normal build and private installation
+
+The clean committed c91f648/e71d4d8/59c72a5 tuple configured, completed the full normal CLI/system/core default build in 79.283 seconds, and installed into a fresh private DESTDIR in 7.9 seconds. All 147 selected repositories were exact and clean; the root/server source state stayed unchanged. The build used two jobs and a three-GiB disk reserve. The actual native darlingserver binary was installed privately and hashed, without execution.
+
+The measured guest lower contains 11,847 paths and 11,848 unique native objects including its root: 993 directories, 9,578 regular files and 1,276 symlinks, with no hardlink alias groups. Its 678 explicit declaration paths all exist and match type/link shape. The normal install recorded 296 declared regular-file payloads. There remain 11,169 undeclared paths, and this namespace exceeds both unchanged 4,096-entry and 1,024-object bounds. This is build/install evidence, not a complete guest image or runtime qualification.
+
+Compared with historical 1d8/723, no guest paths were added or removed. The 155 new declarations comprise 149 files, four directories and two symlinks; all prior declarations are unchanged. Two guest regular-file hashes differ (dyld and libsystem_kernel); the full before/after hashes are retained. Native owner/mode observations do not author guest ownership. The numeric full-install guard produces no CMP0012 warning in this actual install.
+
+Producer attribution maps 10,958 undeclared paths to one configured source producer, leaves 208 unresolved, and preserves three ambiguous paths. Compact producer groups index the complete ordered census; the complete configured installer graph is retained in text segments. No guessed policy is assigned to unresolved paths.
+
+All payloads are UTF-8 text, at most 160,000 bytes each. large-file-reassembly.json lists complete ordered byte segments, offsets and SHA256 hashes for large logs/inventories. The index binds every payload. No binaries are included. The full build's legacy-named error-context file is a retained log tail; its receipt has no first error and exit zero. Earlier failed exact tuples and their diagnostics remain in their separate immutable checkpoints.

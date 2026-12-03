@@ -1,0 +1,1018 @@
+{
+  "completed_utc": "2026-12-03T19:29:49.978851+00:00",
+  "format": 1,
+  "full_build_executed": false,
+  "guest_executed": false,
+  "jobs": 2,
+  "kind": "darling-focused-host-checks",
+  "passed": true,
+  "profiles": [
+    "metadata",
+    "filesystem",
+    "exec",
+    "packages"
+  ],
+  "requested_tools": {
+    "cc": "cc",
+    "clang": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "cmake": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "cxx": "c++"
+  },
+  "runtime_qualified": false,
+  "sanitizers": false,
+  "source_root": "/workspace/scratch/8c7f57c41726/darling",
+  "source_stable": true,
+  "sources_after": {
+    "file": "sources-after.json",
+    "sha256": "ba6815f824cc0a3977c7c174067f78d79946ca6da2b978b3c50361a6bc1f561d"
+  },
+  "sources_before": {
+    "file": "sources-before.json",
+    "sha256": "ba6815f824cc0a3977c7c174067f78d79946ca6da2b978b3c50361a6bc1f561d"
+  },
+  "started_utc": "2026-12-03T19:26:24.773010+00:00",
+  "tests": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py"
+      ],
+      "driver": "tests/guest-metadata-declarations.py",
+      "duration_seconds": 40.003,
+      "environment": {},
+      "exit_code": 0,
+      "log": "guest_metadata_declarations.log",
+      "log_sha256": "4eacacf5baa2bb1d8712e4af73a502018c53c011d45e8e216b3d89e802cf9f6b",
+      "name": "guest_metadata_declarations",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py"
+      ],
+      "driver": "tests/framework-resource-metadata.py",
+      "duration_seconds": 7.553,
+      "environment": {},
+      "exit_code": 0,
+      "log": "framework_resource_metadata.log",
+      "log_sha256": "817fe6c34076c51bbe79c1b6353aefcb0ed8ab103dbcd02772b71ecf19c8b316",
+      "name": "framework_resource_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py"
+      ],
+      "driver": "tests/installed-library-metadata.py",
+      "duration_seconds": 16.281,
+      "environment": {
+        "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "installed_library_metadata.log",
+      "log_sha256": "8062fee97bb8035363dbd26d8975c474576bdf399ede532d5c533be166d2ce08",
+      "name": "installed_library_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-cctools-metadata.py"
+      ],
+      "driver": "tests/guest-cctools-metadata.py",
+      "duration_seconds": 5.838,
+      "environment": {
+        "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "guest_cctools_metadata.log",
+      "log_sha256": "956a362cd75749a30c4aa1f45aa8ded3754304c3f2d5b0d8004feabc1882ad5f",
+      "name": "guest_cctools_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py"
+      ],
+      "driver": "tests/guest-runtime-support-metadata.py",
+      "duration_seconds": 32.207,
+      "environment": {
+        "CLANG": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "guest_runtime_support_metadata.log",
+      "log_sha256": "cd69de829f42237264f2ca38e1a4b55a4ded15a024e1ce2bbf818940f7ad0348",
+      "name": "guest_runtime_support_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py"
+      ],
+      "driver": "tests/framework-install-ownership.py",
+      "duration_seconds": 12.777,
+      "environment": {
+        "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "framework_install_ownership.log",
+      "log_sha256": "61784ae39236a7f2bd27000655e5c500223b4ce625ba187686862a6a4dda89e3",
+      "name": "framework_install_ownership",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/setcap-install.py"
+      ],
+      "driver": "tests/setcap-install.py",
+      "duration_seconds": 1.067,
+      "environment": {
+        "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake"
+      },
+      "exit_code": 0,
+      "log": "setcap_installation_staging.log",
+      "log_sha256": "1b4753916478a9892eadf92aa403ab8745faae931aa94ea03636f116b8fe5f23",
+      "name": "setcap_installation_staging",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-payloads.py"
+      ],
+      "driver": "tests/guest-metadata-payloads.py",
+      "duration_seconds": 4.807,
+      "environment": {},
+      "exit_code": 0,
+      "log": "guest_metadata_payloads.log",
+      "log_sha256": "acdac412d8aa820ec6180f85e8c6eaff4cac015eb9ae1539f0dd1bab59eb9eea",
+      "name": "guest_metadata_payloads",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py"
+      ],
+      "driver": "tests/direct-uninstall.py",
+      "duration_seconds": 19.034,
+      "environment": {},
+      "exit_code": 0,
+      "log": "direct_uninstall.log",
+      "log_sha256": "4e2b151868ee67d2c94c50bc43d9b7ca32a41e3dfefa61983fd816a918d2f47f",
+      "name": "direct_uninstall",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/package-metadata.py"
+      ],
+      "driver": "tests/package-metadata.py",
+      "duration_seconds": 1.198,
+      "environment": {},
+      "exit_code": 0,
+      "log": "package_metadata.log",
+      "log_sha256": "9c70cf78a87ce81475a7ae1de93c3c7db3c54bc2eafe6e46ad9fc5952269c3bc",
+      "name": "package_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/package-metadata-triggers.py"
+      ],
+      "driver": "tests/package-metadata-triggers.py",
+      "duration_seconds": 1.021,
+      "environment": {},
+      "exit_code": 0,
+      "log": "package_metadata_triggers.log",
+      "log_sha256": "1a14779c63bf4912dbcada4ce324a73a82e2a0095ded57bb33f032742e8272cf",
+      "name": "package_metadata_triggers",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py"
+      ],
+      "driver": "tests/image-generation.py",
+      "duration_seconds": 0.616,
+      "environment": {},
+      "exit_code": 0,
+      "log": "image_generation_publisher.log",
+      "log_sha256": "32434992f25bc7ee151b7135d8f998f0bff2101853740608f4f14054f0f78144",
+      "name": "image_generation_publisher",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/complete-image-envelope.py"
+      ],
+      "driver": "tests/complete-image-envelope.py",
+      "duration_seconds": 1.021,
+      "environment": {},
+      "exit_code": 0,
+      "log": "complete_image_envelope.log",
+      "log_sha256": "4eeb57fdc203d289097a738a4a004023f342dae56044a03c1eae946390b12d04",
+      "name": "complete_image_envelope",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/tests.py"
+      ],
+      "driver": "tools/upstream-sudo/image-generation-native/tests.py",
+      "duration_seconds": 0.315,
+      "environment": {},
+      "exit_code": 0,
+      "log": "native_image_publication_control.log",
+      "log_sha256": "20e1a394462dce3405ac9e70756f4128dbc0dc98d1049170e11ed87b2181e02d",
+      "name": "native_image_publication_control",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/tests.py"
+      ],
+      "driver": "tools/upstream-sudo/managed-volume-backend/tests.py",
+      "duration_seconds": 2.325,
+      "environment": {},
+      "exit_code": 0,
+      "log": "managed_volume_backend_host_controls.log",
+      "log_sha256": "7bcc45731fae725f64e6e61a22754b35f30eb0bf0e04a747efd334710749e4cf",
+      "name": "managed_volume_backend_host_controls",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-guest-metadata.sh",
+        "/usr/bin/x86_64-linux-gnu-g++-14"
+      ],
+      "driver": "src/external/darlingserver/tests/run-guest-metadata.sh",
+      "duration_seconds": 9.159,
+      "environment": {},
+      "exit_code": 0,
+      "log": "darlingserver_guest_metadata.log",
+      "log_sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909",
+      "name": "darlingserver_guest_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-startup-directories.sh",
+        "/usr/bin/x86_64-linux-gnu-g++-14"
+      ],
+      "driver": "src/external/darlingserver/tests/run-startup-directories.sh",
+      "duration_seconds": 2.023,
+      "environment": {},
+      "exit_code": 0,
+      "log": "darlingserver_startup_directories.log",
+      "log_sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad",
+      "name": "darlingserver_startup_directories",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-object.sh"
+      ],
+      "driver": "src/external/darlingserver/tests/run-filesystem-object.sh",
+      "duration_seconds": 0.717,
+      "environment": {},
+      "exit_code": 0,
+      "log": "darlingserver_filesystem_object.log",
+      "log_sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f",
+      "name": "darlingserver_filesystem_object",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-authority.sh"
+      ],
+      "driver": "src/external/darlingserver/tests/run-filesystem-authority.sh",
+      "duration_seconds": 30.539,
+      "environment": {},
+      "exit_code": 0,
+      "log": "darlingserver_filesystem_authority.log",
+      "log_sha256": "1fce50909c871a0d2122e845eebf8ce16cc37c79899aa7ddb86a42b424f1d04c",
+      "name": "darlingserver_filesystem_authority",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-path.sh"
+      ],
+      "driver": "src/external/darlingserver/tests/run-filesystem-path.sh",
+      "duration_seconds": 19.344,
+      "environment": {
+        "FILESYSTEM_PATH_SANITIZE": "0"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_filesystem_path.log",
+      "log_sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502",
+      "name": "darlingserver_filesystem_path",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-identity-profile.sh"
+      ],
+      "driver": "src/external/darlingserver/tests/run-filesystem-identity-profile.sh",
+      "duration_seconds": 10.728,
+      "environment": {
+        "FILESYSTEM_IDENTITY_PROFILE_SANITIZE": "0"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_filesystem_identity_profile.log",
+      "log_sha256": "5b6f6f0c667f7056bb771408078bbb113b17c909785eb79f39532207ebca6e02",
+      "name": "darlingserver_filesystem_identity_profile",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-path-mutations.sh"
+      ],
+      "driver": "src/external/darlingserver/tests/run-filesystem-path-mutations.sh",
+      "duration_seconds": 12.823,
+      "environment": {
+        "FILESYSTEM_PATH_MUTATIONS_SANITIZE": "0"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_filesystem_path_mutations.log",
+      "log_sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67",
+      "name": "darlingserver_filesystem_path_mutations",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-process-filesystem.sh"
+      ],
+      "driver": "src/external/darlingserver/tests/run-process-filesystem.sh",
+      "duration_seconds": 24.06,
+      "environment": {
+        "PROCESS_FILESYSTEM_SANITIZE": "0"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_process_filesystem.log",
+      "log_sha256": "394e20640b511c94e26bfdb5f973258ab3c057955c8607e42a7ce6f47aca6502",
+      "name": "darlingserver_process_filesystem",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-open-file-description.sh"
+      ],
+      "driver": "src/external/darlingserver/tests/run-open-file-description.sh",
+      "duration_seconds": 24.968,
+      "environment": {
+        "OPEN_DESCRIPTION_SANITIZE": "0"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_open_file_description.log",
+      "log_sha256": "2117d532b1785983acdbd5d55a26b35f894566fd6fb0362ce143b808276d0f02",
+      "name": "darlingserver_open_file_description",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+        "--server-root",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver"
+      ],
+      "driver": "tests/image-generation-authority.py",
+      "duration_seconds": 28.816,
+      "environment": {
+        "IMAGE_GENERATION_AUTHORITY_SANITIZE": "0"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_image_generation_authority.log",
+      "log_sha256": "1d24c65dffcf8820b0617dcce2708f702514108d087b5d3385f481ea9e56e7a1",
+      "name": "darlingserver_image_generation_authority",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/vchroot-object/run-host.py",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "driver": "src/external/xnu/darling/tests/vchroot-object/run-host.py",
+      "duration_seconds": 1.02,
+      "environment": {},
+      "exit_code": 0,
+      "log": "xnu_vchroot_object_metadata.log",
+      "log_sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2",
+      "name": "xnu_vchroot_object_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/vchroot-ancestors/run-host.py",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "driver": "src/external/xnu/darling/tests/vchroot-ancestors/run-host.py",
+      "duration_seconds": 0.617,
+      "environment": {},
+      "exit_code": 0,
+      "log": "xnu_vchroot_ancestor_resolution.log",
+      "log_sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5",
+      "name": "xnu_vchroot_ancestor_resolution",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/shared-path-operations/run-host.sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "driver": "src/external/xnu/darling/tests/shared-path-operations/run-host.sh",
+      "duration_seconds": 1.169,
+      "environment": {},
+      "exit_code": 0,
+      "log": "xnu_shared_path_operations.log",
+      "log_sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f",
+      "name": "xnu_shared_path_operations",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/getattrlist-basic-metadata/run-host.sh",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "driver": "src/external/xnu/darling/tests/getattrlist-basic-metadata/run-host.sh",
+      "duration_seconds": 1.569,
+      "environment": {},
+      "exit_code": 0,
+      "log": "xnu_getattrlist_basic_metadata.log",
+      "log_sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f",
+      "name": "xnu_getattrlist_basic_metadata",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/metadata-mutations/run-host.py",
+        "--server",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "driver": "src/external/xnu/darling/tests/metadata-mutations/run-host.py",
+      "duration_seconds": 1.468,
+      "environment": {},
+      "exit_code": 0,
+      "log": "xnu_metadata_mutations.log",
+      "log_sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938",
+      "name": "xnu_metadata_mutations",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-exec-attempts.sh",
+        "/usr/bin/x86_64-linux-gnu-g++-14"
+      ],
+      "driver": "src/external/darlingserver/tests/run-exec-attempts.sh",
+      "duration_seconds": 5.031,
+      "environment": {},
+      "exit_code": 0,
+      "log": "darlingserver_exec_attempts.log",
+      "log_sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d",
+      "name": "darlingserver_exec_attempts",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "workqueue_prepared"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 1.719,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_workqueue_prepared.log",
+      "log_sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c",
+      "name": "darlingserver_workqueue_prepared",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "kernel_cleanup"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 4.844,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_kernel_cleanup.log",
+      "log_sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "name": "darlingserver_kernel_cleanup",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "kernel_async"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 7.86,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_kernel_async.log",
+      "log_sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1",
+      "name": "darlingserver_kernel_async",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "ordinary_lifetime"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 3.285,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_ordinary_lifetime.log",
+      "log_sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956",
+      "name": "darlingserver_ordinary_lifetime",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "ordinary_lifetime_scheduler"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 4.901,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_ordinary_lifetime_scheduler.log",
+      "log_sha256": "691e0288bc63a3916e81748abe236190fe1a2184650908451f0425e8999427ec",
+      "name": "darlingserver_ordinary_lifetime_scheduler",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "impersonation_admission"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 9.37,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_impersonation_admission.log",
+      "log_sha256": "1bc68346a281f2b302cd0a58cddc610c16ea7610a511ca2eb0fe161489543467",
+      "name": "darlingserver_impersonation_admission",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "machport_admission"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 2.119,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_machport_admission.log",
+      "log_sha256": "dd0b9b50fac290bff4a3dc463098714b850e7e07bb673b4e4188e1ba1368f716",
+      "name": "darlingserver_machport_admission",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "stack_pool"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 0.717,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_stack_pool.log",
+      "log_sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26",
+      "name": "darlingserver_stack_pool",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "logging"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 1.218,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_logging.log",
+      "log_sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096",
+      "name": "darlingserver_logging",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "credential_pairs"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 0.265,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_credential_pairs.log",
+      "log_sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01",
+      "name": "darlingserver_credential_pairs",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/credential-client/run-host.sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "pairs"
+      ],
+      "driver": "src/external/xnu/darling/tests/credential-client/run-host.sh",
+      "duration_seconds": 0.675,
+      "environment": {
+        "CREDENTIAL_CLIENT_SANITIZE": "0"
+      },
+      "exit_code": 0,
+      "log": "xnu_credential_pairs_client.log",
+      "log_sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d",
+      "name": "xnu_credential_pairs_client",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/test-decision.py"
+      ],
+      "driver": "tools/upstream-sudo/credential-saved-ids/test-decision.py",
+      "duration_seconds": 2.076,
+      "environment": {},
+      "exit_code": 0,
+      "log": "upstream_sudo_saved_id_decision.log",
+      "log_sha256": "394f40fbb9dede5ca81e6b14d90a09a90ca8ca27edf84b5de6e1df4f0d09684f",
+      "name": "upstream_sudo_saved_id_decision",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/tests.py",
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest"
+      ],
+      "driver": "tools/upstream-sudo/credential-saved-ids/tests.py",
+      "duration_seconds": 11.504,
+      "environment": {},
+      "exit_code": 0,
+      "log": "upstream_sudo_saved_id_fixture.log",
+      "log_sha256": "47576a214d3dcfe4f18d68f0406117ce56ce279ab246154fc635124f864fd137",
+      "name": "upstream_sudo_saved_id_fixture",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "process_fork_architecture"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 2.825,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_process_fork_architecture.log",
+      "log_sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e",
+      "name": "darlingserver_process_fork_architecture",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "fork_snapshot"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 2.171,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_fork_snapshot.log",
+      "log_sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97",
+      "name": "darlingserver_fork_snapshot",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "fork_reservation"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 3.576,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_fork_reservation.log",
+      "log_sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689",
+      "name": "darlingserver_fork_reservation",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "fork_completion"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 2.071,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_fork_completion.log",
+      "log_sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60",
+      "name": "darlingserver_fork_completion",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "registry"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 3.624,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_registry.log",
+      "log_sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39",
+      "name": "darlingserver_registry",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "call_fork_checkin"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 3.271,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_call_fork_checkin.log",
+      "log_sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e",
+      "name": "darlingserver_call_fork_checkin",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "thread_registration"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 2.677,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_thread_registration.log",
+      "log_sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572",
+      "name": "darlingserver_thread_registration",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "call_thread_owner"
+      ],
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "duration_seconds": 2.875,
+      "environment": {
+        "SANITIZE": "undefined"
+      },
+      "exit_code": 0,
+      "log": "darlingserver_call_thread_owner.log",
+      "log_sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b",
+      "name": "darlingserver_call_thread_owner",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/usr/bin/dash",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-exec-protocol-transport.sh",
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "/usr/bin/x86_64-linux-gnu-g++-14"
+      ],
+      "driver": "src/external/darlingserver/tests/run-exec-protocol-transport.sh",
+      "duration_seconds": 3.283,
+      "environment": {},
+      "exit_code": 0,
+      "log": "darlingserver_exec_protocol_transport.log",
+      "log_sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea",
+      "name": "darlingserver_exec_protocol_transport",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/mldr/run-xnu-exec-transition.py",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "driver": "tests/mldr/run-xnu-exec-transition.py",
+      "duration_seconds": 0.566,
+      "environment": {},
+      "exit_code": 0,
+      "log": "mldr_xnu_exec_transition.log",
+      "log_sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e",
+      "name": "mldr_xnu_exec_transition",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/mldr/run-exec-transition.py",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "driver": "tests/mldr/run-exec-transition.py",
+      "duration_seconds": 0.917,
+      "environment": {},
+      "exit_code": 0,
+      "log": "mldr_exec_transition.log",
+      "log_sha256": "4260f273679ef8568be8406bb7729e4c03fa249dfaeaa9a2244acc641a6973e0",
+      "name": "mldr_exec_transition",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/package-lifecycle.py"
+      ],
+      "driver": "tools/upstream-sudo/tests/package-lifecycle.py",
+      "duration_seconds": 5.339,
+      "environment": {},
+      "exit_code": 0,
+      "log": "upstream_sudo_package_lifecycle.log",
+      "log_sha256": "a43e76d0c0a75a3b88e52891e03753836b2712ffee4a68c1157852c20f22d8d4",
+      "name": "upstream_sudo_package_lifecycle",
+      "status": "passed"
+    }
+  ],
+  "timeout_seconds": 120,
+  "tools": {
+    "cc": {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    "clang": {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "version": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin"
+    },
+    "cmake": {
+      "path": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "sha256": "57452fa01ed0f69552c06d3e25edd0d9375347b982dfb709393526cb45396d6b",
+      "version": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+    },
+    "cxx": {
+      "path": "/usr/bin/x86_64-linux-gnu-g++-14",
+      "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "version": "x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    "dpkg": {
+      "path": "/usr/bin/dpkg",
+      "sha256": "0a20f6015fbb7c011571f3ed227a138b12ce282e46b7fdfc239558bc5a7bc9e5",
+      "version": "Debian 'dpkg' package management program version 1.22.22 (amd64).\nThis is free software; see the GNU General Public License version 2 or\nlater for copying conditions. There is NO warranty."
+    },
+    "dpkg-deb": {
+      "path": "/usr/bin/dpkg-deb",
+      "sha256": "5346e5fdfdc81d58bbc9d2a3de20ff3738dc479cdb04cc52b91503cbb13440eb",
+      "version": "Debian 'dpkg-deb' package archive backend version 1.22.22 (amd64).\nThis is free software; see the GNU General Public License version 2 or\nlater for copying conditions. There is NO warranty."
+    },
+    "python": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "Python 3.12.16"
+    },
+    "sh": {
+      "path": "/usr/bin/dash",
+      "sha256": "a6f559e00b69a4aa4d8cb607be18d9386c5aee55c509e2c075549dcf00e00fc7",
+      "version": null
+    }
+  }
+}

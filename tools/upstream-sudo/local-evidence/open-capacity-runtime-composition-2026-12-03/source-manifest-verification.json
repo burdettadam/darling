@@ -1,0 +1,37 @@
+{
+  "baseline_bytes_verified": true,
+  "changed_bytes_verified": true,
+  "manifests": [
+    {
+      "bytes": 772584,
+      "path": "combined/sources-before.json",
+      "semantically_identical_to_combined_before": true,
+      "sha256": "ba6815f824cc0a3977c7c174067f78d79946ca6da2b978b3c50361a6bc1f561d"
+    },
+    {
+      "bytes": 772584,
+      "path": "combined/sources-after.json",
+      "semantically_identical_to_combined_before": true,
+      "sha256": "ba6815f824cc0a3977c7c174067f78d79946ca6da2b978b3c50361a6bc1f561d"
+    },
+    {
+      "bytes": 772584,
+      "path": "acceptance/sources-before.json",
+      "semantically_identical_to_combined_before": true,
+      "sha256": "7da97891d03b471143df7bfa12e538ee5991d704321297822b585d948ca2d43e"
+    },
+    {
+      "bytes": 772584,
+      "path": "acceptance/sources-after.json",
+      "semantically_identical_to_combined_before": true,
+      "sha256": "7da97891d03b471143df7bfa12e538ee5991d704321297822b585d948ca2d43e"
+    }
+  ],
+  "same_measured_source_set": true,
+  "totals": {
+    "files": 3977,
+    "git_blobs": 3930,
+    "overlays": 47,
+    "symlinks": 18
+  }
+}

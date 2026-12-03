@@ -1,0 +1,157 @@
+{
+  "0a68829fcd5de335d9ee1244c68077a2dc9109785b69901ba1f21ffb7673a8e3": {
+    "bytes": 17250,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/server/tests/filesystem-authority.md",
+    "path": "source-overlays/0a68829fcd5de335d9ee1244c68077a2dc9109785b69901ba1f21ffb7673a8e3.txt"
+  },
+  "0edf66598b4b05fef5d58cf72f4599204272eb204244a8d798e4a3f34b49d06a": {
+    "bytes": 40723,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/duplicate-link-input-review/tests/CMakeLists.txt",
+    "path": "source-overlays/0edf66598b4b05fef5d58cf72f4599204272eb204244a8d798e4a3f34b49d06a.txt"
+  },
+  "10361d2a821d5b988c5eb64af572700835c5b0b9991804e9d4583d75b0dce666": {
+    "bytes": 10220,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-close-review-predecessor/source/server/internal-include/darlingserver/guest-metadata.hpp",
+    "path": "source-overlays/10361d2a821d5b988c5eb64af572700835c5b0b9991804e9d4583d75b0dce666.txt"
+  },
+  "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d": {
+    "bytes": 15161,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-substitution-review/focused-predecessor/source/root/cmake/guest-metadata-payloads.py",
+    "path": "source-overlays/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591": {
+    "bytes": 11152,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/darling_complete_image.cmake",
+    "path": "source-overlays/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  "2ccaa28327d0577f392f9069f628245a0f5ef07068eafc91ef7a4f427ea34996": {
+    "bytes": 40689,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-close-review-predecessor/source/server/tests/CMakeLists.txt",
+    "path": "source-overlays/2ccaa28327d0577f392f9069f628245a0f5ef07068eafc91ef7a4f427ea34996.txt"
+  },
+  "2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46": {
+    "bytes": 966,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-sharing-before-capacity/server/tests/run-filesystem-identity-profile.sh",
+    "path": "source-overlays/2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46.txt"
+  },
+  "3607eb4738d1eabb7d9bc81e2446a318ec641056d442a4608b9539069114ad92": {
+    "bytes": 40689,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-sharing-before-capacity/server/tests/CMakeLists.txt",
+    "path": "source-overlays/3607eb4738d1eabb7d9bc81e2446a318ec641056d442a4608b9539069114ad92.txt"
+  },
+  "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9": {
+    "bytes": 49228,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/record-capacity-predecessor/source/root/tools/install/publish-image-generation.py",
+    "path": "source-overlays/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  "427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83": {
+    "bytes": 936,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-sharing-before-capacity/server/tests/run-filesystem-path-mutations.sh",
+    "path": "source-overlays/427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83.txt"
+  },
+  "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5": {
+    "bytes": 18493,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-substitution-review/focused-predecessor/source/root/tests/image-generation-authority.py",
+    "path": "source-overlays/4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5.txt"
+  },
+  "4c16f18e03a0ff4100865209340dbe35df852f6f76faed4483c957442aad4890": {
+    "bytes": 56500,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/server/src/filesystem-authority.cpp",
+    "path": "source-overlays/4c16f18e03a0ff4100865209340dbe35df852f6f76faed4483c957442aad4890.txt"
+  },
+  "4c4beb7cfd32f36d4bc671a4a9db894ac8c80c346b6113778d5d6ed5a0ce0276": {
+    "bytes": 1605,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-sharing-before-capacity/server/tests/run-filesystem-authority.sh",
+    "path": "source-overlays/4c4beb7cfd32f36d4bc671a4a9db894ac8c80c346b6113778d5d6ed5a0ce0276.txt"
+  },
+  "539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799": {
+    "bytes": 1273,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-sharing-before-capacity/server/tests/run-filesystem-path.sh",
+    "path": "source-overlays/539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799.txt"
+  },
+  "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1": {
+    "bytes": 18867,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake",
+    "path": "source-overlays/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  "5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd": {
+    "bytes": 1639,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/server/tests/run-filesystem-authority.sh",
+    "path": "source-overlays/5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd.txt"
+  },
+  "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2": {
+    "bytes": 28742,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-close-review-predecessor/source/server/src/image-generation.cpp",
+    "path": "source-overlays/6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2.txt"
+  },
+  "713d64fa32c660f0d0a973f25790ee17ba3680aa0b467b4d0ffe9a35416d5bf0": {
+    "bytes": 17992,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/record-capacity-predecessor/source/root/tests/image-generation-authority.py",
+    "path": "source-overlays/713d64fa32c660f0d0a973f25790ee17ba3680aa0b467b4d0ffe9a35416d5bf0.txt"
+  },
+  "85ccb4ab97de347926c231280c9d5160ec07362175f05e11e95301aeed27181d": {
+    "bytes": 56473,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-close-review-predecessor/source/server/src/filesystem-authority.cpp",
+    "path": "source-overlays/85ccb4ab97de347926c231280c9d5160ec07362175f05e11e95301aeed27181d.txt"
+  },
+  "98233d90fd0f0c2efdd32265eca2af5110ee64c05590a08eab9a144baa8deeb5": {
+    "bytes": 36423,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-predecessor/source/server/tests/host/image_generation_authority_test.cpp",
+    "path": "source-overlays/98233d90fd0f0c2efdd32265eca2af5110ee64c05590a08eab9a144baa8deeb5.txt"
+  },
+  "c121dec257d66b5501f2f612bd535c3a1541f72552e2cfef5726bf5d9648db68": {
+    "bytes": 10751,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-close-review-predecessor/source/server/internal-include/darlingserver/filesystem-authority.hpp",
+    "path": "source-overlays/c121dec257d66b5501f2f612bd535c3a1541f72552e2cfef5726bf5d9648db68.txt"
+  },
+  "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b": {
+    "bytes": 4594,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-close-review-predecessor/source/server/internal-include/darlingserver/filesystem-records.hpp",
+    "path": "source-overlays/c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b.txt"
+  },
+  "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37": {
+    "bytes": 10221,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-substitution-review/frozen/server/internal-include/darlingserver/guest-metadata.hpp",
+    "path": "source-overlays/c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37.txt"
+  },
+  "cd6374a592e1ebcef51c88e01b5f6d74bf4bf88fefe99cb62561499887fdf21b": {
+    "bytes": 17424,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-predecessor/source/root/tests/image-generation-authority.py",
+    "path": "source-overlays/cd6374a592e1ebcef51c88e01b5f6d74bf4bf88fefe99cb62561499887fdf21b.txt"
+  },
+  "d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2": {
+    "bytes": 23515,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/server/tests/guest-metadata.md",
+    "path": "source-overlays/d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2.txt"
+  },
+  "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31": {
+    "bytes": 114344,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+    "path": "source-overlays/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  "eb84bb1c4bfb1aa93d55ecc60b46941661a63c5d5418c414472d80b82684c33e": {
+    "bytes": 2110,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-sharing-before-capacity/server/tests/run-process-filesystem.sh",
+    "path": "source-overlays/eb84bb1c4bfb1aa93d55ecc60b46941661a63c5d5418c414472d80b82684c33e.txt"
+  },
+  "ed42bbbbcca514489f2fbe8594de554d8c5bf7b9502f5c043145a307202c230c": {
+    "bytes": 36738,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-close-review-predecessor/source/server/tests/host/image_generation_authority_test.cpp",
+    "path": "source-overlays/ed42bbbbcca514489f2fbe8594de554d8c5bf7b9502f5c043145a307202c230c.txt"
+  },
+  "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974": {
+    "bytes": 16875,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/record-capacity-predecessor/source/server/tests/host/filesystem_records_test.cpp",
+    "path": "source-overlays/ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974.txt"
+  },
+  "eeaa83818680f70f8448b8862aebf9e1355ee29809990541f063cfa79beb469a": {
+    "bytes": 16190,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/server/tests/image-generation-authority.md",
+    "path": "source-overlays/eeaa83818680f70f8448b8862aebf9e1355ee29809990541f063cfa79beb469a.txt"
+  },
+  "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409": {
+    "bytes": 42032,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/image-capacity/pin-substitution-review/focused-predecessor/source/server/tests/host/image_generation_authority_test.cpp",
+    "path": "source-overlays/ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409.txt"
+  }
+}

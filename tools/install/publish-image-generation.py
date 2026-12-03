@@ -27,7 +27,7 @@ import sys
 
 HERE = Path(__file__).resolve()
 PRODUCER = HERE.parents[2] / 'cmake' / 'guest-metadata-payloads.py'
-MAX_ENTRIES = 4096
+MAX_ENTRIES = 16384
 MAX_DEPTH = 64
 MAX_PATH = 4095
 MAX_METADATA = 64 * 1024 * 1024

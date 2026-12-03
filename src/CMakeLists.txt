@@ -270,6 +270,9 @@ darling_install_guest_clt_directories()
 
 include(PipeWire)
 
+include(darling_mig_metadata)
+darling_install_guest_mig_directory()
+
 add_definitions(
 	-D__APPLE__
 	-D__DYNAMIC__
@@ -431,6 +434,8 @@ endif()
 
 # typically considered CLI components, but required by launchctl (which is necessary for launchd to bootstrap)
 add_subdirectory(external/libedit)
+include(darling_terminfo_metadata)
+darling_declare_guest_terminfo_metadata()
 add_subdirectory(external/ncurses)
 
 #

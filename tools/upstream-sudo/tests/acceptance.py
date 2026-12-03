@@ -151,12 +151,14 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 56)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 184)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 184)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 58)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 186)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 186)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('guest_runtime_support_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_open_file_description', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_process_filesystem', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_install_ownership', ledger.COMPONENT_HOST_CASES)
         self.assertIn('setcap_installation_staging', ledger.COMPONENT_HOST_CASES)
@@ -197,22 +199,26 @@ class LedgerControls(unittest.TestCase):
         runner = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(runner)
         tools = {'python': {'path': '/native/python with spaces'}, 'sh': {'path': '/bin/sh'},
-                 'cmake': {'path': '/native/cmake with spaces'}}
+                 'cmake': {'path': '/native/cmake with spaces'},
+                 'clang': {'path': '/native/clang with spaces'}}
         metadata_names = {'installed_library_metadata', 'framework_install_ownership', 'setcap_installation_staging',
-                          'guest_cctools_metadata'}
+                          'guest_cctools_metadata', 'guest_runtime_support_metadata'}
         generation_name = 'darlingserver_image_generation_authority'
         for sanitize in (False, True):
             with self.subTest(sanitize=sanitize):
                 cases = runner.cases(runner.PROFILES, tools, sanitize)
-                self.assertEqual(len(cases), 54)
-                self.assertEqual(len({case['name'] for case in cases}), 54)
+                self.assertEqual(len(cases), 56)
+                self.assertEqual(len({case['name'] for case in cases}), 56)
                 by_name = {case['name']: case for case in cases}
                 for name in metadata_names | {generation_name}:
                     case = by_name[name]
                     self.assertEqual(case['command'][:3], ['/native/python with spaces', '-I', '-B'])
                     self.assertIn(name, ledger.COMPONENT_HOST_CASES)
                     if name in metadata_names:
-                        self.assertEqual(case['environment'], {'CMAKE': '/native/cmake with spaces'})
+                        expected = {'CMAKE': '/native/cmake with spaces'}
+                        if name == 'guest_runtime_support_metadata':
+                            expected['CLANG'] = '/native/clang with spaces'
+                        self.assertEqual(case['environment'], expected)
                 generation = by_name[generation_name]
                 self.assertEqual(generation['driver'], 'tests/image-generation-authority.py')
                 self.assertEqual(generation['command'][-2:], ['--server-root', str(runner.ROOT / runner.SERVER)])
@@ -227,6 +233,11 @@ class LedgerControls(unittest.TestCase):
                 self.assertEqual(process['environment'], {'PROCESS_FILESYSTEM_SANITIZE': '1' if sanitize else '0'})
                 self.assertIn('darlingserver_process_filesystem', filesystem)
                 self.assertNotIn('darlingserver_process_filesystem', metadata)
+                description = by_name['darlingserver_open_file_description']
+                self.assertEqual(description['driver'], runner.SERVER + '/tests/run-open-file-description.sh')
+                self.assertEqual(description['environment'], {'OPEN_DESCRIPTION_SANITIZE': '1' if sanitize else '0'})
+                self.assertIn('darlingserver_open_file_description', filesystem)
+                self.assertNotIn('darlingserver_open_file_description', metadata)
                 self.assertTrue(metadata_names.isdisjoint(filesystem))
 
     def test_matching_receipt_passes(self):

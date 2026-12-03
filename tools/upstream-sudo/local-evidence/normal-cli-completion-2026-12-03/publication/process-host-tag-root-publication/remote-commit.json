@@ -1,0 +1,35 @@
+{
+  "sha": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "node_id": "C_kwDOV8t0ANoAKDUyMGIxMDI2MWUwNDdlMTgyYmJmM2ZmYWExZjhmNzVhN2M2ZTczYzY",
+  "url": "https://api.github.com/repos/burdettadam/darling/git/commits/520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "html_url": "https://github.com/burdettadam/darling/commit/520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "author": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T18:55:47Z"
+  },
+  "committer": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T18:55:47Z"
+  },
+  "tree": {
+    "sha": "ddbcd7e07918f20bb51d554baa91aaaaba9e05f0",
+    "url": "https://api.github.com/repos/burdettadam/darling/git/trees/ddbcd7e07918f20bb51d554baa91aaaaba9e05f0"
+  },
+  "message": "Pin Clang-compatible Process filesystem host adapters\n\nThe first full normal CLI build of 57d514c/be08b118 rejected two host\nadapter tags under Clang 19 strict warnings. Pin 7bdf81a, which uses\nclass tags matching the production forward declarations and explicit\npublic sections preserving fixture access.\n\nThe exact predecessor reproduces both diagnostics; the corrected isolated\nClang 19 host driver passes 146/146. No production behavior or warning\npolicy changes. Full-build continuation uses this exact committed tuple.\n\nAI-assisted correction and validation.",
+  "parents": [
+    {
+      "sha": "57d514c4b8660942d93336773a4255031c12db11",
+      "url": "https://api.github.com/repos/burdettadam/darling/git/commits/57d514c4b8660942d93336773a4255031c12db11",
+      "html_url": "https://github.com/burdettadam/darling/commit/57d514c4b8660942d93336773a4255031c12db11"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "minimal-independent-leak-sanitizer-runtime-control",
+  "source_sha256": "9cf48a07a45ce513732a969b74b61df9ba33593e9b886980cd4858dea196e76f",
+  "commands": [
+    [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-g",
+      "-O1",
+      "-pthread",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "/workspace/scratch/b727ada4b839/open-file-description/lsan-control.cpp",
+      "-o",
+      "/workspace/scratch/b727ada4b839/open-file-description/lsan-control"
+    ],
+    [
+      "/workspace/scratch/b727ada4b839/open-file-description/lsan-control"
+    ]
+  ],
+  "results": [
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-g",
+        "-O1",
+        "-pthread",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "/workspace/scratch/b727ada4b839/open-file-description/lsan-control.cpp",
+        "-o",
+        "/workspace/scratch/b727ada4b839/open-file-description/lsan-control"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/b727ada4b839/open-file-description/lsan-control"
+      ],
+      "returncode": -6
+    }
+  ]
+}

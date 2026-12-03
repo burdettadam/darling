@@ -1,0 +1,167 @@
+[
+  {
+    "exit_code": 1,
+    "filesystem_sanitizer_switch_recorded": false,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "255b5dabf6a7e450371ff75c5aec6863628946448dd0d5c565dc6c040648d4d7",
+    "python_cases": 1,
+    "run": "pin-predecessor",
+    "seconds": 17.40168615699804,
+    "source_binding": {
+      "committed_files": 76,
+      "files": 78,
+      "overlaid_files": 2
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 0,
+    "filesystem_sanitizer_switch_recorded": false,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "43cc79ef2ed650aec62977837d4cd643603ed99f151829cd3857d7b5019ada33",
+    "python_cases": 55,
+    "run": "pin-candidate",
+    "seconds": 19.275129298999673,
+    "source_binding": {
+      "committed_files": 73,
+      "files": 78,
+      "overlaid_files": 5
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 0,
+    "filesystem_sanitizer_switch_recorded": false,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "bda338f4b1b9e2dc67fd0124b72d108d78e46d989bd18d1857958eab576f9295",
+    "python_cases": 55,
+    "run": "pin-sanitizer",
+    "seconds": 37.88050161200226,
+    "source_binding": {
+      "committed_files": 72,
+      "files": 78,
+      "overlaid_files": 6
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 0,
+    "filesystem_sanitizer_switch_recorded": false,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "315c1e0a0f3f9a1f27adcc4f2ae46ddfaca43aeafabefaa2b3d5b1a65e5c3bb6",
+    "python_cases": 56,
+    "run": "capacity-candidate",
+    "seconds": 27.819506979001744,
+    "source_binding": {
+      "committed_files": 69,
+      "files": 78,
+      "overlaid_files": 9
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 1,
+    "filesystem_sanitizer_switch_recorded": false,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "c495198600d2aa0195fd5b1efd941c060e6cd607568a854221f2632f98455be8",
+    "python_cases": null,
+    "run": "record-capacity-predecessor",
+    "seconds": 26.896530359997996,
+    "source_binding": {
+      "committed_files": 319,
+      "files": 323,
+      "overlaid_files": 4
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 0,
+    "filesystem_sanitizer_switch_recorded": false,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "0aa37c8690e062d1463b5903b0279a7b5025f8b2d647f2d7d2b810f10f026d31",
+    "python_cases": null,
+    "run": "record-capacity-sanitizer",
+    "seconds": 57.74333117799688,
+    "source_binding": {
+      "committed_files": 308,
+      "files": 323,
+      "overlaid_files": 15
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 1,
+    "filesystem_sanitizer_switch_recorded": true,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "4b9303e9825323e1c3734569c22c9d56083020bd2e3d0f6bcd2b706b4d669f23",
+    "python_cases": 2,
+    "run": "pin-close-review-predecessor",
+    "seconds": 27.098496457998408,
+    "source_binding": {
+      "committed_files": 69,
+      "files": 78,
+      "overlaid_files": 9
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 0,
+    "filesystem_sanitizer_switch_recorded": true,
+    "imported_payload_helper_bound": false,
+    "output_sha256": "9850a5493beaf720f478e523fc99d5ffe5a394a23ceb722b3de3d0b8bda91dcf",
+    "python_cases": 56,
+    "run": "capacity-close-corrected-sanitizer",
+    "seconds": 49.456835488999786,
+    "source_binding": {
+      "committed_files": 69,
+      "files": 78,
+      "overlaid_files": 9
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 1,
+    "filesystem_sanitizer_switch_recorded": true,
+    "imported_payload_helper_bound": true,
+    "output_sha256": "cbcbb059e415577205b62e1174e1d9287131824b4de8c9b1d85408b48217244d",
+    "python_cases": 1,
+    "run": "pin-substitution-review--focused-predecessor",
+    "seconds": 19.365411776001565,
+    "source_binding": {
+      "committed_files": 75,
+      "files": 79,
+      "overlaid_files": 4
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 0,
+    "filesystem_sanitizer_switch_recorded": true,
+    "imported_payload_helper_bound": true,
+    "output_sha256": "80490f95b7b6a0ff626f8af1e0d8cc472479863bfdbe2d3f76c66bb783452cc0",
+    "python_cases": 1,
+    "run": "pin-substitution-review--focused-sanitizer",
+    "seconds": 35.238960314003634,
+    "source_binding": {
+      "committed_files": 69,
+      "files": 79,
+      "overlaid_files": 10
+    },
+    "source_stable_within_recorded_scope": true
+  },
+  {
+    "exit_code": 0,
+    "filesystem_sanitizer_switch_recorded": true,
+    "imported_payload_helper_bound": true,
+    "output_sha256": "333b8143e89e7083477e8924c2a13e3049f8a67a7cc1de8549b2afec28ca4fa4",
+    "python_cases": 57,
+    "run": "pin-substitution-review--full-sanitizer",
+    "seconds": 52.27269666900247,
+    "source_binding": {
+      "committed_files": 69,
+      "files": 79,
+      "overlaid_files": 10
+    },
+    "source_stable_within_recorded_scope": true
+  }
+]

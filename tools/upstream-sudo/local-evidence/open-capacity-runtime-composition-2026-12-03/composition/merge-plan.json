@@ -1,0 +1,126 @@
+{
+  "primary_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "capacity_base": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "merge_exit": 0,
+      "before_sha256": "1a36aedef6457341c4f5434c67ace39556019efe418f0fd63a12bd006f2e6cfa",
+      "capacity_sha256": "c121dec257d66b5501f2f612bd535c3a1541f72552e2cfef5726bf5d9648db68",
+      "merged_sha256": "4895cee7db4c7174576ba1543db03ab1d7cd52399a48a2cba71594f639dc94be",
+      "stderr": ""
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "merge_exit": 0,
+      "before_sha256": "f40f9b3a6a56b630c4d7de17f0e912efd63c423c204ef5ebbcce76133533520c",
+      "capacity_sha256": "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b",
+      "merged_sha256": "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b",
+      "stderr": ""
+    },
+    {
+      "path": "internal-include/darlingserver/guest-metadata.hpp",
+      "merge_exit": 0,
+      "before_sha256": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340",
+      "capacity_sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37",
+      "merged_sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37",
+      "stderr": ""
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "merge_exit": 0,
+      "before_sha256": "d76881e4f7d486682a9cd0f0179f0a8b4820338fff342f0916c0159b2603a961",
+      "capacity_sha256": "4c16f18e03a0ff4100865209340dbe35df852f6f76faed4483c957442aad4890",
+      "merged_sha256": "1bcae8e34b0e3db6ea2db81095eaa2e4307af19b2b9a13742181e454c826d03f",
+      "stderr": ""
+    },
+    {
+      "path": "src/image-generation.cpp",
+      "merge_exit": 0,
+      "before_sha256": "64079dd1a2146624f9930c94c5f1decb1ca23458a42948f845efb3eaa3b87f4a",
+      "capacity_sha256": "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2",
+      "merged_sha256": "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2",
+      "stderr": ""
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "merge_exit": 0,
+      "before_sha256": "0906459bd6f78f5d9a2f3ec220ba45139836d602353f088b4497311e16780bcf",
+      "capacity_sha256": "2ccaa28327d0577f392f9069f628245a0f5ef07068eafc91ef7a4f427ea34996",
+      "merged_sha256": "3ffb2d1f56d06c7b7e98d5454ac7d03aa64210661ad5b1fb6802211922211818",
+      "stderr": ""
+    },
+    {
+      "path": "tests/filesystem-authority.md",
+      "merge_exit": 0,
+      "before_sha256": "bbefe4136a542913250de112790b74cdbd42dbb0ef37ffbedc4bf86d68b58c17",
+      "capacity_sha256": "0a68829fcd5de335d9ee1244c68077a2dc9109785b69901ba1f21ffb7673a8e3",
+      "merged_sha256": "ea025a00207a19b8c7e6f82718410433a7d3151b664e49324f4a237f37dc2c45",
+      "stderr": ""
+    },
+    {
+      "path": "tests/guest-metadata.md",
+      "merge_exit": 0,
+      "before_sha256": "28b4651813af42b094dbf205fab2c839cedb5917a6cbf33308184c8836ce7e44",
+      "capacity_sha256": "d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2",
+      "merged_sha256": "d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2",
+      "stderr": ""
+    },
+    {
+      "path": "tests/host/filesystem_records_test.cpp",
+      "merge_exit": 0,
+      "before_sha256": "5a816a8e7a7e164ebd6e1ae14f5b313a2a4b51456e442caa19429266ff5291fc",
+      "capacity_sha256": "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974",
+      "merged_sha256": "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974",
+      "stderr": ""
+    },
+    {
+      "path": "tests/host/image_generation_authority_test.cpp",
+      "merge_exit": 0,
+      "before_sha256": "7ea8497d8c75ccf12201361452385846556df29a3112e11d62cfaa50dc947d45",
+      "capacity_sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409",
+      "merged_sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409",
+      "stderr": ""
+    },
+    {
+      "path": "tests/image-generation-authority.md",
+      "merge_exit": 0,
+      "before_sha256": "39614a0514281ca82e800f84d847980838c32e7e4321d0be762f2f9b1a5f7915",
+      "capacity_sha256": "eeaa83818680f70f8448b8862aebf9e1355ee29809990541f063cfa79beb469a",
+      "merged_sha256": "eeaa83818680f70f8448b8862aebf9e1355ee29809990541f063cfa79beb469a",
+      "stderr": ""
+    },
+    {
+      "path": "tests/run-filesystem-authority.sh",
+      "merge_exit": 0,
+      "before_sha256": "3b63fda1800c693d27e251d33c93af8afa4eda2b83bb44075bbf25fb21514d5d",
+      "capacity_sha256": "5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd",
+      "merged_sha256": "5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd",
+      "stderr": ""
+    },
+    {
+      "path": "tests/run-filesystem-identity-profile.sh",
+      "merge_exit": 0,
+      "before_sha256": "1f7b91903ec59b41e60cb585d24aefed72740936e88475ea54a0bb732a4db454",
+      "capacity_sha256": "2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46",
+      "merged_sha256": "2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46",
+      "stderr": ""
+    },
+    {
+      "path": "tests/run-filesystem-path-mutations.sh",
+      "merge_exit": 0,
+      "before_sha256": "775b42cf0b1e36bb193d1c432370c0dceb38f2aa5a0a34fe22d14b4c40c65351",
+      "capacity_sha256": "427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83",
+      "merged_sha256": "427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83",
+      "stderr": ""
+    },
+    {
+      "path": "tests/run-filesystem-path.sh",
+      "merge_exit": 0,
+      "before_sha256": "532f4da8b4c576ae8b0e163a1ebd67c44470d4d4001f53bb0855e763966fa296",
+      "capacity_sha256": "539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799",
+      "merged_sha256": "539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799",
+      "stderr": ""
+    }
+  ]
+}

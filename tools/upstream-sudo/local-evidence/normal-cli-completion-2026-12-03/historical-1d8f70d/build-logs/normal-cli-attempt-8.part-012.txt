@@ -1,0 +1,1355 @@
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/der_plist.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getppid.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getpriority.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/der_plist_internal.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getrlimit.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getrusage.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getsgroups.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/der_set.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getsid.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getsockname.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getsockopt.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gettid.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/der_string.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gettimeofday.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getuid.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/fileIo.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getwgroups.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/iCloudKeychainTrace.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getxattr.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_grab_pgo_data.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_close_np.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/iOSforOSX-SecAttr.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_kqueue_np.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/iOSforOSX-SecRandom.c.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___guarded_open_dprotected_np.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/NSURL+SOSPlistStore.m.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___guarded_open_np.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_pwrite_np.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_write_np.S.o
+[ 42%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecABC.m.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_writev_np.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___identitysvc.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___initgroups.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ioctl.S.o
+[ 42%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___iopolicysys.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecAKSWrappers.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_issetugid.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kas_info.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace64.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecAppleAnchor.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace_string.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_typefilter.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent64.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecAutorelease.m.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecBuffer.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent_id.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecCFCCWrappers.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent_qos.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecCFError.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kill.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kqueue.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kqueue_workloop_ctl.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecCFWrappers.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lchown.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ledger.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_linkat.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_link.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecCoreCrypto.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lio_listio.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecDb.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___listen.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_listxattr.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___log_data.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lseek.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lstat64_extended.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecFileLocations.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lstat64.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lstat_extended.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lstat.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecNSAdditions.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_execve.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_fd.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_file.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_getfsstat.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_link.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecPLWrappers.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_mount.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_pid.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_proc.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_bridge_remote_time.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecSCTUtils.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_signal.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_signal_wait_until.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecTrace.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_wait_until.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecXPCError.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_mount.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_fd.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecXPCHelper.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_file.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_link.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_proc.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_syscall.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_madvise.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___memorystatus_available_memory.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/SecXPCUtils.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_memorystatus_control.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_memorystatus_get_level.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___microstackshot.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mincore.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_minherit.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/sec_action.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkdirat.S.o
+[ 43%] Building C object src/external/security/OSX/utilities/CMakeFiles/utilities.dir/simulate_crash.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mkdir_extended.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkdir.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mkfifo_extended.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkfifo.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkfifoat.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mknodat.S.o
+[ 43%] Linking C static library libutilities.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libutilities.a(iCloudKeychainTrace.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libutilities.a(iCloudKeychainTrace.c.o) has no symbols
+[ 43%] Built target utilities
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/__/__/__/keychain/SecureObjectSync/SOSCloudCircle.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mknod.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mlockall.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mlock.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mmap.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mount.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mprotect.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mremap_encrypted.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgctl.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgget.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgrcv_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgrcv.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgsnd_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgsnd.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgsys.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/p12import.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msync_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msync.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_munlockall.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_munlock.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/p12pbegen.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___munmap.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecAccessControl.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_client_action.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_match_policy.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_open.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_session_action.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_session_open.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecCFAllocator.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_netagent_trigger.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_net_qos_guideline.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecCTKKey.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_nfsclnt.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_nfssvc.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ntp_adjtime.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ntp_gettime.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_____old_semwait_signal_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___old_semwait_signal.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___openat_nocancel.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecDH.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___openat.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_openbyid_np.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecECKey.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_dprotected_np.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_extended.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_os_fault_with_payload.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pathconf.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecImportExport.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_peeloff.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___persona.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_hibernate.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecItem.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_resume.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_shutdown_sockets.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_suspend.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pipe.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pivot_root.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___poll_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_poll.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___posix_spawn.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecItem.m.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pread_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pread.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___preadv_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_preadv.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___process_policy.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___proc_info_extended_id.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___proc_info.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_rlimit_control.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_trace_log.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_uuid_policy.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pselect_nocancel.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pselect.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvbroad.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvclrprepost.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecItemBackup.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvsignal.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvwait.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_mutexdrop.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecItemConstants.c.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_mutexwait.S.o
+[ 43%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_downgrade.S.o
+[ 43%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecKey.m.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_longrdlock.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_rdlock.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_unlock2.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_unlock.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_upgrade.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_wrlock.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_yieldwrlock.S.o
+[ 44%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecKeyAdaptors.m.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_canceled.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_chdir.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_fchdir.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_kill.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_markcancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_sigmask.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ptrace.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pwrite_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pwrite.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pwritev_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pwritev.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_quotactl.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readlinkat.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readlink.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___read_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_read.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___readv_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readv.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___reboot.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvfrom_nocancel.S.o
+[ 44%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecKeyProxy.m.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvfrom.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvmsg_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvmsg.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_recvmsg_x.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_removexattr.S.o
+[ 44%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecPasswordGenerate.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___renameat.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___renameatx_np.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___rename.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_revoke.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___rmdir.S.o
+[ 44%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecRSAKey.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_searchfs.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___select_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___select.S.o
+[ 44%] Building C object src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX.dir/SecuritydXPC.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_close.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semctl.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_semget.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sem_open.S.o
+[ 44%] Linking C static library libSecItemShimOSX.a
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_semop.S.o
+[ 44%] Built target SecItemShimOSX
+[ 44%] Linking C shared library libCoreAutoLayout_firstpass.dylib
+[ 44%] Built target CoreAutoLayout_firstpass
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_post.S.o
+[ 44%] Linking C shared library libCFNetwork_firstpass.dylib
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semsys.S.o
+[ 44%] Built target CFNetwork_firstpass
+[ 44%] Building CXX object src/external/security/OSX/CMakeFiles/csparser.dir/lib/plugins/csparser.cpp.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_trywait.S.o
+[ 44%] Linking CXX shared library csparser.bundle
+[ 44%] Built target csparser
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_unlink.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/init.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sem_wait_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_wait.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semwait_signal_nocancel.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/misc.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semwait_signal.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sendfile.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/stubs.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendmsg_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendmsg.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/locks.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sendmsg_x.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendto_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendto.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setattrlistat.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/memory.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setattrlist.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setaudit_addr.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setauid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setegid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_seteuid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setgid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setgroups.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setitimer.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setlogin.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setpgid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setpriority.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setprivexec.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setregid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setreuid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setrlimit.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setsgroups.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setsid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setsockopt.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task-credentials.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settid_with_pid.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task-fork-credentials.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settimeofday.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setuid.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/thread.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setwgroups.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setxattr.S.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/src/thread.c:18:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/systm.h:110:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sfi_ctl.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sfi_pidctl.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_check_np.S.o
+1 warning generated.
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/timer.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_map_and_slide_2_np.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/traps.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_map_and_slide_np.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmat.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/host.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shmctl.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmdt.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmget.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/processor.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shm_open.S.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/src/processor.c:413:4: warning: call to undeclared function 'dtape_task_release'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  413 |                         dtape_task_release(tasks[i]);
+      |                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/src/processor.c:428:4: warning: call to undeclared function 'dtape_task_release'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  428 |                         dtape_task_release(tasks[i]);
+      |                         ^
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shmsys.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shm_unlink.S.o
+2 warnings generated.
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/kqchan.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shutdown.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigaction.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigaltstack.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/semaphore.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sigpending.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sigprocmask.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/psynch.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigreturn.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigsuspend_nocancel.S.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/src/psynch.c:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigsuspend.S.o
+1 warning generated.
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/eventlink.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_____sigwait_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigwait.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/condvar.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_socket_delegate.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___socketpair.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/debug.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_socket.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stack_snapshot_with_config.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stat64_extended.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/fileport.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_stat64.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stat_extended.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/csr.c.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/mach_sq.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_statfs64.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_statfs.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_stat.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_swapon.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_symlinkat.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_symlink.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/__/sq/mach-sq.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sync.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___syscall.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sysctlbyname.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/os/refcnt.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sysctl.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/gen/OSAtomicOperations.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_system_override.S.o
+[ 44%] Building CXX object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/c++/priority_queue.cpp.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_task_inspect_for_pid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_task_read_for_pid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___telemetry.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___terminate_with_payload.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_thread_selfcounts.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_clock.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___thread_selfid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___thread_selfusage.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_host.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_truncate.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wait2.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wait.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_kobject.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wake.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___umask_extended.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_umask.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_undelete.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___unlinkat.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_mig.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___unlink.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_unmount.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_usrctl.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_utimes.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_misc.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___vfork.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_vfs_purge.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_sync.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_vm_pressure_monitor.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___wait4_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___wait4.S.o
+[ 44%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_tt.c.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___waitid_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_waitid.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___work_interval_ctl.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___workq_kernreturn.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___workq_open.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___write_nocancel.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_write.S.o
+[ 44%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___writev_nocancel.S.o
+[ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/turnstile.c.o
+[ 45%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_writev.S.o
+[ 45%] Built target libsyscall
+[ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/waitq.c.o
+[ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/clock.c.o
+[ 45%] Linking C shared library libsystem_c_firstpass.dylib
+[ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ltable.c.o
+[ 45%] Built target system_c_firstpass
+[ 46%] Linking C static library libsystem_kernel_static64.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(socketpair.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(dummy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(ksyn_jmp.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(socketpair.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(dummy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(ksyn_jmp.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(socketpair.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(dummy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(ksyn_jmp.S.o) has no symbols
+[ 46%] Built target system_kernel_static64
+[ 46%] Linking C shared library libsystem_asl_firstpass.dylib
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/mpsc_queue.c.o
+[ 46%] Built target system_asl_firstpass
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/thread_call.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/thread_call.c:1903:32: warning: cast to smaller integer type 'thread_call_flavor_t' from 'timer_call_param_t' (aka 'void *') [-Wvoid-pointer-to-enum-cast]
+ 1903 |         thread_call_flavor_t flavor = (thread_call_flavor_t) p1;
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/mk_timer.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/host.c.o
+1 warning generated.
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/host_notify.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/timer_call.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/clock_oldops.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/sync_sema.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/sync_lock.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/syscall_emulation.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ux_handler.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/exception.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/task_ident.c.o
+[ 46%] Linking C shared library libsystem_m.dylib
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_entry.c.o
+[ 46%] Built target system_m
+[ 46%] Linking CXX shared library libunwind.dylib
+[ 46%] Built target unwind
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_hash.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_importance.c.o
+[ 46%] Building ASM object src/external/dyld/CMakeFiles/system_loader.dir/src/dyldStartup.S.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/dyld2.cpp.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_init.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_kmsg.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_mqueue.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:120:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.h:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_notify.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:851:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  851 |                         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofSectionCount*sizeof(dof_helper_t)];
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:851:46: note: initializer of 'dofSectionCount' is not a constant expression
+  851 |                         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofSectionCount*sizeof(dof_helper_t)];
+      |                                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:843:15: note: declared here
+  843 |         const size_t dofSectionCount = dofs.size();
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1145:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1145 |         uint8_t buffer[totalSize + MAX_TRAILER_SIZE];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1145:17: note: read of non-const variable 'totalSize' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1134:11: note: declared here
+ 1134 |         unsigned totalSize = (sizeof(struct dyld_process_info_notify_header) + entriesSize + pathsSize + 127) & -128;   // align
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1316:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1316 |                 dyld_image_info infos[allImagesCount()+1];
+      |                                       ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1316:25: note: non-constexpr function 'allImagesCount' cannot be used in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:189:15: note: declared here
+  189 | extern size_t allImagesCount();
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1317:29: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1317 |         ImageLoader* images[allImagesCount()+1];
+      |                             ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1317:29: note: non-constexpr function 'allImagesCount' cannot be used in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:189:15: note: declared here
+  189 | extern size_t allImagesCount();
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1335:27: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1335 |                         const mach_header* mhs[imageCount];
+      |                                                ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1335:27: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1330:12: note: declared here
+ 1330 |                 uint32_t imageCount = (uint32_t)(end-images);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1336:29: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1336 |                         const char*        paths[imageCount];
+      |                                                  ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1336:29: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1330:12: note: declared here
+ 1330 |                 uint32_t imageCount = (uint32_t)(end-images);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1431:23: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1431 |                                 const char* paths[imageCount];
+      |                                                   ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1431:23: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1330:12: note: declared here
+ 1330 |                 uint32_t imageCount = (uint32_t)(end-images);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1432:28: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1432 |                                 const mach_header* mhs[imageCount];
+      |                                                        ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1432:28: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1330:12: note: declared here
+ 1330 |                 uint32_t imageCount = (uint32_t)(end-images);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1433:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1433 |                                 ImageLoader* unprotected[imageCount];
+      |                                                          ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1433:30: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1330:12: note: declared here
+ 1330 |                 uint32_t imageCount = (uint32_t)(end-images);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1484:44: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1484 |                         const struct mach_header* loadAddresses[imageCount];
+      |                                                                 ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1484:44: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1330:12: note: declared here
+ 1330 |                 uint32_t imageCount = (uint32_t)(end-images);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1485:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1485 |                         const char* loadPaths[imageCount];
+      |                                               ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1485:26: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1330:12: note: declared here
+ 1330 |                 uint32_t imageCount = (uint32_t)(end-images);
+      |                          ^
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_object.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1889:54: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1889 |         ImageLoader::InitializerTimingList initializerTimes[allImagesCount()];
+      |                                                             ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:1889:54: note: non-constexpr function 'allImagesCount' cannot be used in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:189:15: note: declared here
+  189 | extern size_t allImagesCount();
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2480:28: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2480 |                                 char mainExecutableDir[strlen(sExecPath)+2];
+      |                                                        ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2480:35: note: read of non-constexpr variable 'sExecPath' is not allowed in a constant expression
+ 2480 |                                 char mainExecutableDir[strlen(sExecPath)+2];
+      |                                                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:412:24: note: declared here
+  412 | static const char*                                      sExecPath = NULL;
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2494:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2494 |                                                                 char key[keyLen+1];
+      |                                                                          ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2494:18: note: initializer of 'keyLen' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2491:21: note: declared here
+ 2491 |                                                         const size_t keyLen = equals-keyEqualsValue;
+      |                                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2654:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2654 |                                 char key[keyLen+1];
+      |                                          ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2654:14: note: initializer of 'keyLen' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2653:18: note: declared here
+ 2653 |                                 const size_t keyLen = equals-keyEqualsValue;
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2915:20: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2915 |                                 char framework[len+1];
+      |                                                ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2915:20: note: read of non-const variable 'len' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:2914:12: note: declared here
+ 2914 |                                 size_t len = dirDot - frameworkStart;
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:3970:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3970 |                         char pathWithSuffix[strlen(path)+strlen(*suffix)+2];
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:3970:32: note: function parameter 'path' with unknown value cannot be used in a constant expression
+ 3970 |                         char pathWithSuffix[strlen(path)+strlen(*suffix)+2];
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:3964:44: note: declared here
+ 3964 | static ImageLoader* loadPhase4(const char* path, const char* orgPath, const LoadContext& context, unsigned& cacheIndex, std::vector<const char*>* exceptions)
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4004:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4004 |                 char newPath[strlen(executablePath) + strlen(path)];
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4004:23: note: read of non-constexpr variable 'executablePath' is not allowed in a constant expression
+ 4004 |                 char newPath[strlen(executablePath) + strlen(path)];
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4003:15: note: declared here
+ 4003 |                 const char* executablePath = sExecPath;
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4018:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4018 |                         char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4018:28: note: read of non-constexpr variable 'resolvedPath' is not allowed in a constant expression
+ 4018 |                         char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4016:8: note: declared here
+ 4016 |                 char resolvedPath[PATH_MAX];
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4035:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4035 |                 char newPath[strlen(context.origin) + strlen(path)];
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4035:23: note: function parameter 'context' with unknown value cannot be used in a constant expression
+ 4035 |                 char newPath[strlen(context.origin) + strlen(path)];
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:3994:90: note: declared here
+ 3994 | static ImageLoader* loadPhase3(const char* path, const char* orgPath, const LoadContext& context, unsigned& cacheIndex, std::vector<const char*>* exceptions)
+      |                                                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4049:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4049 |                         char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4049:28: note: read of non-constexpr variable 'resolvedPath' is not allowed in a constant expression
+ 4049 |                         char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4047:8: note: declared here
+ 4047 |                 char resolvedPath[PATH_MAX];
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4068:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4068 |                                         char newPath[strlen(anRPath) + strlen(trailingPath)+2];
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4068:26: note: read of non-constexpr variable 'anRPath' is not allowed in a constant expression
+ 4068 |                                         char newPath[strlen(anRPath) + strlen(trailingPath)+2];
+      |                                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4067:18: note: declared here
+ 4067 |                                         const char* anRPath = *it;
+      |                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4134:16: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4134 |                                 char npath[strlen(*fp)+frameworkPartialPathLen+8];
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4134:24: note: read of non-constexpr variable 'fp' is not allowed in a constant expression
+ 4134 |                                 char npath[strlen(*fp)+frameworkPartialPathLen+8];
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4133:27: note: declared here
+ 4133 |                         for(const char* const* fp = frameworkPaths; *fp != NULL; ++fp) {
+      |                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4169:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4169 |                         char libpath[strlen(*lp)+libraryLeafNameLen+8];
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4169:25: note: read of non-constexpr variable 'lp' is not allowed in a constant expression
+ 4169 |                         char libpath[strlen(*lp)+libraryLeafNameLen+8];
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4168:26: note: declared here
+ 4168 |                 for(const char* const* lp = libraryPaths; *lp != NULL; ++lp) {
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4275:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4275 |                 char flatPath[sourceLangth];
+      |                               ^~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4275:17: note: read of non-const variable 'sourceLangth' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4274:10: note: declared here
+ 4274 |                 size_t sourceLangth = strlen(path);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4297:18: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4297 |                                 char newPath[rootLen + strlen(path)+2];
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4297:18: note: read of non-const variable 'rootLen' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4295:11: note: declared here
+ 4295 |                         size_t rootLen = strlen(*rootPath);
+      |                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4564:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4564 |                 const mach_header* mhs[count];
+      |                                        ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4564:26: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4561:11: note: declared here
+ 4561 |         unsigned count = dyld::gProcessInfo->infoArrayCount;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4565:28: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 4565 |                 const char*        paths[count];
+      |                                          ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4565:28: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:4561:11: note: declared here
+ 4561 |         unsigned count = dyld::gProcessInfo->infoArrayCount;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:5349:54: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 5349 |         ImageLoader::InitializerTimingList initializerTimes[allImagesCount()];
+      |                                                             ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:5349:54: note: non-constexpr function 'allImagesCount' cannot be used in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:189:15: note: declared here
+  189 | extern size_t allImagesCount();
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:5403:27: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 5403 |                 ImageLoader* deadImages[sAllImages.size()];
+      |                                         ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:5403:38: note: non-constexpr function 'size' cannot be used in a constant expression
+ 5403 |                 ImageLoader* deadImages[sAllImages.size()];
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libcxx/include/vector:634:65: note: declared here
+  634 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI size_type size() const _NOEXCEPT {
+      |                                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:5417:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 5417 |                         __cxa_range_t ranges[maxRangeCount];
+      |                                              ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:5417:25: note: read of non-const variable 'maxRangeCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:5405:7: note: declared here
+ 5405 |                 int maxRangeCount = 0;
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:6294:2: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 6294 |         STACK_ALLOC_ARRAY(dyld3::LoadedImage, allImages, mainClosure->initialLoadCount());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:6294:51: note: function parameter 'mainClosure' with unknown value cannot be used in a constant expression
+ 6294 |         STACK_ALLOC_ARRAY(dyld3::LoadedImage, allImages, mainClosure->initialLoadCount());
+      |                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:6274:68: note: declared here
+ 6274 | static bool launchWithClosure(const dyld3::closure::LaunchClosure* mainClosure,
+      |                                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:6675:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 6675 |         uint8_t filesBootToken[bootToken.count()];
+      |                                ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:6675:25: note: function parameter 'bootToken' with unknown value cannot be used in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.cpp:6661:47: note: declared here
+ 6661 |                                                                                                                                         const dyld3::Array<uint8_t>& bootToken)
+      |                                                                                                                                                                      ^
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_port.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_pset.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_right.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_space.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_table.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_voucher.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_debug.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_kernelrpc.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_msg.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_port.c.o
+34 warnings generated.
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mig_log.c.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/dyldAPIs.cpp.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_eventlink.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/i386/rtclock.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/prng/prng_random.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/vm/vm32_user.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_priv_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_reply_user.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_server.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:52:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/exc_user.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:690:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  690 |                         char pathMsg[strlen(msg)+strlen(path)+4];
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:690:24: note: read of non-constexpr variable 'msg' is not allowed in a constant expression
+  690 |                         char pathMsg[strlen(msg)+strlen(path)+4];
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:687:21: note: declared here
+  687 |         catch (const char* msg) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:1252:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1252 |                 __cxa_range_t ranges[image->segmentCount()];
+      |                                      ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:1252:24: note: read of non-constexpr variable 'image' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:1247:15: note: declared here
+ 1247 |         ImageLoader* image = NSModuleToImageLoader(module);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:1909:23: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1909 |         char underscoredName[strlen(symbolName)+2];
+      |                              ^~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:1909:30: note: function parameter 'symbolName' with unknown value cannot be used in a constant expression
+ 1909 |         char underscoredName[strlen(symbolName)+2];
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldAPIs.cpp:1886:48: note: declared here
+ 1886 | void* dlsym_internal(void* handle, const char* symbolName, void* callerAddress)
+      |                                                ^
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/exc_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/host_priv_server.c.o
+4 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/dyld_debugger.cpp.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/host_security_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/lock_set_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_exc_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_exc_user.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_host_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_port_server.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld_debugger.cpp:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld_debugger.cpp:219:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  219 |                 uint64_t machHeaders[infoCount];
+      |                                      ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld_debugger.cpp:219:24: note: function parameter 'infoCount' with unknown value cannot be used in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld_debugger.cpp:216:69: note: declared here
+  216 |         static void gdb_image_notifier(enum dyld_image_mode mode, uint32_t infoCount, const dyld_image_info info[])
+      |                                                                            ^
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_vm_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_voucher_attr_control_server.c.o
+2 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/dyldInitialization.cpp.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_voucher_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/memory_entry_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/notify_user.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/processor_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/processor_set_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/restartable_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/task_server.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldInitialization.cpp:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.h:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+1 warning generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/dyldLock.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/dyldNew.cpp.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/thread_act_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_eventlink_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/vm32_map_server.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/device/device_server.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyldNew.cpp:34:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.h:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+1 warning generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/ImageLoader.cpp.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/UserNotification/UNDReplyServer.c.o
+[ 46%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/pthread/kern_synch.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:134:9: warning: 'htons' macro redefined [-Wmacro-redefined]
+  134 | #define htons(x)        __DARWIN_OSSwapInt16(x)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:64:9: note: previous definition is here
+   64 | #define htons   ntohs
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:137:9: warning: 'htonl' macro redefined [-Wmacro-redefined]
+  137 | #define htonl(x)        __DARWIN_OSSwapInt32(x)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:85:9: note: previous definition is here
+   85 | #define htonl   ntohl
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:156:9: warning: 'NTOHL' macro redefined [-Wmacro-redefined]
+  156 | #define NTOHL(x)        (x) = ntohl((__uint32_t)x)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:88:9: note: previous definition is here
+   88 | #define NTOHL(x)        (x) = ntohl((unsigned long)x)
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:157:9: warning: 'NTOHS' macro redefined [-Wmacro-redefined]
+  157 | #define NTOHS(x)        (x) = ntohs((__uint16_t)x)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:89:9: note: previous definition is here
+   89 | #define NTOHS(x)        (x) = ntohs((unsigned short)x)
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:159:9: warning: 'HTONL' macro redefined [-Wmacro-redefined]
+  159 | #define HTONL(x)        (x) = htonl((__uint32_t)x)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:90:9: note: previous definition is here
+   90 | #define HTONL(x)        (x) = htonl((unsigned long)x)
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:160:9: warning: 'HTONS' macro redefined [-Wmacro-redefined]
+  160 | #define HTONS(x)        (x) = htons((__uint16_t)x)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:91:9: note: previous definition is here
+   91 | #define HTONS(x)        (x) = htons((unsigned short)x)
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:935:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/classq/if_classq.h:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/net/classq/classq.h:140:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/sysctl.h:96:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/vm.h:136:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/thread.h:97:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/vm/vm_kern.h:461:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/task.h:122:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/cpu_data.h:42:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/machine/cpu_data.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/i386/cpu_data.h:43:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/processor.h:82:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: note: previous definition is here
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:37:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_internal.h:56:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern/kern_trace.h:63:40: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'vm_offset_t' (aka 'unsigned long') [-Wint-conversion]
+   63 |     vm_kernel_unslide_or_perm_external(ptr, &unslid_ptr);
+      |                                        ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/vm/vm_kern.h:494:14: note: passing argument to parameter 'addr' here
+  494 |         vm_offset_t addr,
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:578:43: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  578 |                         pthread_kern->psynch_wait_update_owner(kwq, THREAD_NULL,
+      |                                                                ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:642:43: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  642 |                         pthread_kern->psynch_wait_update_owner(kwq, THREAD_NULL,
+      |                                                                ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:701:42: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  701 |                 pthread_kern->psynch_wait_update_owner(kwq, kwq->kw_owner,
+      |                                                        ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:738:42: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  738 |                 pthread_kern->psynch_wait_update_owner(kwq, kwq->kw_owner,
+      |                                                        ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:824:37: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  824 |         pthread_kern->psynch_wait_complete(kwq, &kwq->kw_turnstile);
+      |                                            ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/pthread/kern_synch.c:2017:41: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+ 2017 |         ret = pthread_kern->psynch_wait_wakeup(kwq, kwe, tstore);
+      |                                                ^~~
+14 warnings generated.
+[ 46%] Linking CXX static library libdarlingserver_duct_tape.a
+[ 46%] Built target darlingserver_duct_tape
+[ 46%] Linking CXX shared library libSecurity_x86_64_firstpass.dylib
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementLexer.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementParser.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(Token.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(BaseAST.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:369:38: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  369 |         const ImageLoader* dontSearchImages[imageCount];
+      |                                             ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:369:38: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:368:15: note: declared here
+  368 |         unsigned int imageCount = context.imageCount()+2;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:378:38: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  378 |         const ImageLoader* dontSearchImages[imageCount];
+      |                                             ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:378:38: note: read of non-const variable 'imageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:377:15: note: declared here
+  377 |         unsigned int imageCount = context.imageCount()+2;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:599:41: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  599 |         ImageLoader::UninitedUpwards upsBuffer[maxImageCount];
+      |                                                ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:599:41: note: read of non-const variable 'maxImageCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:598:11: note: declared here
+  598 |         uint32_t maxImageCount = context.imageCount()+2;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:679:2: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  679 |         STACK_ALLOC_ARRAY(ImageLoader*, danglingUpwards, maxDepth);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:679:2: note: function parameter 'maxDepth' with unknown value cannot be used in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:59: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:677:52: note: declared here
+  677 | unsigned int ImageLoader::updateDepth(unsigned int maxDepth)
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:736:37: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  736 |                 DependentLibraryInfo libraryInfos[fLibraryCount]; 
+      |                                                   ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:736:37: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1031:39: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1031 |         ImageLoader* imagesNeedingCoalescing[fgImagesRequiringCoalescing];
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1031:39: note: read of non-const variable 'fgImagesRequiringCoalescing' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:50:30: note: declared here
+   50 | uint32_t                                                                ImageLoader::fgImagesRequiringCoalescing = 0;
+      |                                                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1032:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1032 |         unsigned imageIndexes[fgImagesRequiringCoalescing];
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1032:24: note: read of non-const variable 'fgImagesRequiringCoalescing' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:50:30: note: declared here
+   50 | uint32_t                                                                ImageLoader::fgImagesRequiringCoalescing = 0;
+      |                                                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1185:39: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1185 |                 ImageLoader::CoalIterator iterators[count];
+      |                                                     ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1185:39: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1033:6: note: declared here
+ 1033 |         int count = context.getCoalescedImages(imagesNeedingCoalescing, imageIndexes);
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1186:40: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1186 |                 ImageLoader::CoalIterator* sortedIts[count];
+      |                                                      ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1186:40: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1033:6: note: declared here
+ 1033 |         int count = context.getCoalescedImages(imagesNeedingCoalescing, imageIndexes);
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1333:39: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1333 |         ImageLoader* imagesNeedingCoalescing[fgImagesRequiringCoalescing];
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1333:39: note: read of non-const variable 'fgImagesRequiringCoalescing' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:50:30: note: declared here
+   50 | uint32_t                                                                ImageLoader::fgImagesRequiringCoalescing = 0;
+      |                                                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1334:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1334 |         unsigned imageIndexes[fgImagesRequiringCoalescing];
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1334:24: note: read of non-const variable 'fgImagesRequiringCoalescing' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:50:30: note: declared here
+   50 | uint32_t                                                                ImageLoader::fgImagesRequiringCoalescing = 0;
+      |                                                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1419:39: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1419 |                 ImageLoader::CoalIterator iterators[count];
+      |                                                     ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1419:39: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1335:6: note: declared here
+ 1335 |         int count = context.getCoalescedImages(imagesNeedingCoalescing, imageIndexes);
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1420:40: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1420 |                 ImageLoader::CoalIterator* sortedIts[count];
+      |                                                      ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1420:40: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.cpp:1335:6: note: declared here
+ 1335 |         int count = context.getCoalescedImages(imagesNeedingCoalescing, imageIndexes);
+      |             ^
+[ 46%] Built target Security_x86_64_firstpass
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+14 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/ImageLoaderMachOClassic.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:55:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.h:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.h:39:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:565:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  565 |                                                                 char reexportAndSuffix[strlen(*suffix)+strlen(exportThruName)+1];
+      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:565:40: note: read of non-constexpr variable 'suffix' is not allowed in a constant expression
+  565 |                                                                 char reexportAndSuffix[strlen(*suffix)+strlen(exportThruName)+1];
+      |                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:564:31: note: declared here
+  564 |                                                         for(const char* const* suffix = context.imageSuffix; *suffix != NULL; ++suffix) {
+      |                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:596:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  596 |                                 char childLeafName[len+1];
+      |                                                    ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:596:24: note: read of non-const variable 'len' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:591:12: note: declared here
+  591 |                                 size_t len;
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:613:37: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  613 |                                                                                 char aSubLibNameAndSuffix[strlen(*suffix)+strlen(aSubLibName)+1];
+      |                                                                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:613:45: note: read of non-constexpr variable 'suffix' is not allowed in a constant expression
+  613 |                                                                                 char aSubLibNameAndSuffix[strlen(*suffix)+strlen(aSubLibName)+1];
+      |                                                                                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:612:33: note: declared here
+  612 |                                                                         for(const char* const* suffix = context.imageSuffix; *suffix != NULL; ++suffix) {
+      |                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:648:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  648 |                                                                                 char umbrellaAndSuffix[strlen(*suffix)+strlen(aSubUmbrellaName)+1];
+      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:648:42: note: read of non-constexpr variable 'suffix' is not allowed in a constant expression
+  648 |                                                                                 char umbrellaAndSuffix[strlen(*suffix)+strlen(aSubUmbrellaName)+1];
+      |                                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOClassic.cpp:647:33: note: declared here
+  647 |                                                                         for(const char* const* suffix = context.imageSuffix; *suffix != NULL; ++suffix) {
+      |                                                                                                ^
+5 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/ImageLoaderMachOCompressed.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachOCompressed.cpp:43:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.h:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+1 warning generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/ImageLoaderMachO.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.cpp:60:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.h:39:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.cpp:1512:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1512 |                                                 char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.cpp:1512:31: note: read of non-constexpr variable 'resolvedPath' is not allowed in a constant expression
+ 1512 |                                                 char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.cpp:1510:11: note: declared here
+ 1510 |                                         char resolvedPath[PATH_MAX];
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.cpp:1528:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1528 |                                                 char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.cpp:1528:31: note: read of non-constexpr variable 'resolvedPath' is not allowed in a constant expression
+ 1528 |                                                 char newRealPath[strlen(resolvedPath) + strlen(path)];
+      |                                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.cpp:1526:11: note: declared here
+ 1526 |                                         char resolvedPath[PATH_MAX];
+      |                                              ^
+3 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/src/ImageLoaderMegaDylib.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/message.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMegaDylib.cpp:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMegaDylib.h:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoaderMachO.h:39:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+1 warning generated.
+[ 46%] Building C object src/external/dyld/CMakeFiles/system_loader.dir/src/dyldExceptions.c.o
+[ 46%] Building C object src/external/dyld/CMakeFiles/system_loader.dir/src/glue.c.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+[ 46%] Building ASM object src/external/dyld/CMakeFiles/system_loader.dir/src/stub_binding_helper.S.o
+[ 46%] Building ASM object src/external/dyld/CMakeFiles/system_loader.dir/src/start_glue.S.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/BootArgs.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/ClosureBuilder.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:846:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  846 |                 char msgCopy[strlen(msg)+4];
+      |                              ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:846:37: note: read of non-constexpr variable 'msg' is not allowed in a constant expression
+  846 |                 char msgCopy[strlen(msg)+4];
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:844:29: note: declared here
+  844 |                 const char* msg = _diag.errorMessage();
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1088:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1088 |             BLOCK_ACCCESSIBLE_ARRAY(uint32_t, initOffsets, initCount);
+      |                                                            ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1088:60: note: read of non-const variable 'initCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1081:22: note: declared here
+ 1081 |     __block unsigned initCount = 0;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1113:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1113 |             BLOCK_ACCCESSIBLE_ARRAY(uint32_t, termOffsets, termCount);
+      |                                                            ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1113:60: note: read of non-const variable 'termCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1108:26: note: declared here
+ 1108 |         __block unsigned termCount = 0;
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1138:64: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1138 |         BLOCK_ACCCESSIBLE_ARRAY(Image::DyldCacheSegment, segs, segCount);
+      |                                                                ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1138:64: note: initializer of 'segCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1135:20: note: declared here
+ 1135 |     const uint32_t segCount = mh->segmentCount();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1150:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1150 |         BLOCK_ACCCESSIBLE_ARRAY(Image::DiskSegment, dsegs, segCount*3); // room for padding
+      |                                                            ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1150:60: note: initializer of 'segCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1135:20: note: declared here
+ 1135 |     const uint32_t segCount = mh->segmentCount();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1208:67: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1208 |         BLOCK_ACCCESSIBLE_ARRAY(InterposingTuple, resolvedTuples, tupleCount);
+      |                                                                   ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1208:67: note: initializer of 'tupleCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1206:24: note: declared here
+ 1206 |         const uint32_t tupleCount = (uint32_t)(sectVmSize/entrySize);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1276:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1276 |         STACK_ALLOC_ARRAY(InterposingTuple, goodTuples, tupleCount);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1276:9: note: initializer of 'tupleCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:59: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1206:24: note: declared here
+ 1206 |         const uint32_t tupleCount = (uint32_t)(sectVmSize/entrySize);

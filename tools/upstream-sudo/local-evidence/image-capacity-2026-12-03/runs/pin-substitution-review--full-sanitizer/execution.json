@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+    "--server-root",
+    "/workspace/scratch/b727ada4b839/image-capacity/server"
+  ],
+  "compiler_version": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "elapsed_seconds": 52.27269666900247,
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "CC": null,
+    "CPATH": null,
+    "CPLUS_INCLUDE_PATH": null,
+    "CXX": null,
+    "FILESYSTEM_AUTHORITY_SANITIZE": "1",
+    "IMAGE_GENERATION_AUTHORITY_SANITIZE": "1",
+    "LD_LIBRARY_PATH": null,
+    "LIBRARY_PATH": null,
+    "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": null,
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 0,
+  "finish_utc": "2026-12-03T19:24:38.441826+00:00",
+  "output_sha256": "333b8143e89e7083477e8924c2a13e3049f8a67a7cc1de8549b2afec28ca4fa4",
+  "python_version": "Python 3.12.16\n",
+  "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "server": "/workspace/scratch/b727ada4b839/image-capacity/server",
+  "server_head": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "source_stable": true,
+  "start_utc": "2026-12-03T19:23:46.168752+00:00"
+}

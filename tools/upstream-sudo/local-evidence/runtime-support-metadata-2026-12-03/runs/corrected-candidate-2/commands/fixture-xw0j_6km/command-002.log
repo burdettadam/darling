@@ -1,0 +1,14 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:177 (message):
+  Guest metadata declarations: invalid COMPONENT name
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/darling_mig_metadata.cmake:52 (darling_declare_guest_metadata)
+  CMakeLists.txt:11 (darling_declare_guest_mig_output)
+
+
+-- Configuring incomplete, errors occurred!

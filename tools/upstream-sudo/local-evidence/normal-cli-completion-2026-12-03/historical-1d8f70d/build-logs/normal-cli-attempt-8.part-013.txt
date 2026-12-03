@@ -1,0 +1,1716 @@
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1286:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1286 |         STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, goodTuples.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1286:68: note: non-constexpr function 'count' cannot be used in a constant expression
+ 1286 |         STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, goodTuples.count());
+      |                                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:63:21: note: declared here
+   63 |     uintptr_t       count() const                { return _usedCount; }
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1793:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1793 |     InitInfo initInfos[_loadedImages.count()];
+      |                        ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1793:24: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1818:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1818 |     STACK_ALLOC_ARRAY(uint32_t, indexOfImagesWithInits, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1818:57: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 1818 |     STACK_ALLOC_ARRAY(uint32_t, indexOfImagesWithInits, _loadedImages.count());
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1841:23: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1841 |     ImageNum initNums[indexOfImagesWithInits.count()];
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1841:46: note: non-constexpr function 'count' cannot be used in a constant expression
+ 1841 |     ImageNum initNums[indexOfImagesWithInits.count()];
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:63:21: note: declared here
+   63 |     uintptr_t       count() const                { return _usedCount; }
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2815:31: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2815 |                 void *clslist[count];
+      |                               ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2815:31: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2795:22: note: declared here
+ 2795 |             uint32_t count = objcClassOpt->getClassHeaderAndIndex(className, cls, hi, index);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2816:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2816 |                 void *hilist[count];
+      |                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2816:30: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2795:22: note: declared here
+ 2795 |             uint32_t count = objcClassOpt->getClassHeaderAndIndex(className, cls, hi, index);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2965:31: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2965 |                 void *clslist[count];
+      |                               ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2965:31: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2957:22: note: declared here
+ 2957 |             uint32_t count = objcProtocolOpt->getClassAndHeader(protocolName, cls, hi);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2966:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2966 |                 void *hilist[count];
+      |                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2966:30: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2957:22: note: declared here
+ 2957 |             uint32_t count = objcProtocolOpt->getClassAndHeader(protocolName, cls, hi);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3206:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3206 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3206:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3206 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3269:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3269 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3269:65: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3269 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3504:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3504 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3504:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3504 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3568:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3568 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3568:65: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3568 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3679:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3679 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3679:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3679 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2010:20: note: in instantiation of member function 'dyld3::MultiMap<const char *, dyld3::closure::Image::ObjCClassImageOffset, dyld3::closure::ClosureBuilder::HashCString, dyld3::closure::ClosureBuilder::EqualCString>::forEachEntry' requested here
+ 2010 |     seenClassesMap.forEachEntry(^(const char *const &key, const Image::ObjCClassImageOffset **values,
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+22 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/Closure.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Closure.cpp:37:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:32:33: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   32 | } ccdigest_ctx_t __attribute__((transparent_union));
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:54:35: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   54 | } ccdigest_state_t __attribute__((transparent_union));
+      |                                   ^
+2 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/ClosureFileSystemNull.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/ClosureFileSystemPhysical.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/ClosureWriter.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureWriter.cpp:617:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  617 |     char temp[len+8];
+      |               ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureWriter.cpp:617:15: note: read of non-const variable 'len' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureWriter.cpp:616:14: note: declared here
+  616 |     unsigned len = (unsigned)strlen(envVar);
+      |              ^
+1 warning generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/Tracing.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/Loading.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:57:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.h:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:196:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  196 |     STACK_ALLOC_ARRAY(ImageOverride, overrides, _existingImages.maxCount() + _newImages.maxCount() + 512);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:196:49: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  196 |     STACK_ALLOC_ARRAY(ImageOverride, overrides, _existingImages.maxCount() + _newImages.maxCount() + 512);
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:368:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  368 |         STACK_ALLOC_OVERFLOW_SAFE_ARRAY(DOFInfo, dofImages, _newImages.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:309:39: note: expanded from macro 'STACK_ALLOC_OVERFLOW_SAFE_ARRAY'
+  309 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:368:61: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  368 |         STACK_ALLOC_OVERFLOW_SAFE_ARRAY(DOFInfo, dofImages, _newImages.count());
+      |                                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:722:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  722 |         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofs.count()*sizeof(dof_helper_t)];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:722:51: note: function parameter 'dofs' with unknown value cannot be used in a constant expression
+  722 |         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofs.count()*sizeof(dof_helper_t)];
+      |                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:711:49: note: declared here
+  711 | void Loader::registerDOFs(const Array<DOFInfo>& dofs)
+      |                                                 ^
+4 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/Diagnostics.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/SharedCacheRuntime.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/shared-cache/DyldSharedCache.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/MachOAnalyzer.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1454:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1454 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1454:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1449:18: note: declared here
+ 1449 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1932:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1932 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1932:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1927:18: note: declared here
+ 1927 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2311:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2311 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2311:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2306:18: note: declared here
+ 2306 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2574:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2574 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2574:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2569:18: note: declared here
+ 2569 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2680:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2680 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2680:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2675:18: note: declared here
+ 2675 |     LinkEditInfo leInfo;
+      |                  ^
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/registry.cpp.o
+5 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/MachOAnalyzerSet.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/MachOFile.cpp.o
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/MachOLoaded.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOLoaded.cpp:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:32:33: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   32 | } ccdigest_ctx_t __attribute__((transparent_union));
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:54:35: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   54 | } ccdigest_state_t __attribute__((transparent_union));
+      |                                   ^
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process.cpp.o
+2 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/PathOverrides.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:109:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  109 |     char buffer[allocSize];
+      |                 ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:109:17: note: read of non-const variable 'allocSize' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:108:12: note: declared here
+  108 |     size_t allocSize = strlen(key) + strlen(value) + 2;
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:151:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  151 |     char tmp[strlen(var)+strlen(value)+2];
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:151:21: note: function parameter 'var' with unknown value cannot be used in a constant expression
+  151 |     char tmp[strlen(var)+strlen(value)+2];
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:144:44: note: declared here
+  144 | void PathOverrides::setString(const char*& var, const char* value)
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:194:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  194 |         char buffer[strlen(list)+1];
+      |                     ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:194:28: note: read of non-constexpr variable 'list' is not allowed in a constant expression
+  194 |         char buffer[strlen(list)+1];
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:191:22: note: declared here
+  191 |     for (const char* list : { list1, list2 }) {
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:350:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  350 |             char npath[strlen(path)+strlen(suffix)+8];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:350:31: note: function parameter 'path' with unknown value cannot be used in a constant expression
+  350 |             char npath[strlen(path)+strlen(suffix)+8];
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:343:52: note: declared here
+  343 | void PathOverrides::forEachImageSuffix(const char* path, bool isFallbackPath, bool pathIsInDyldCacheWhichCannotBeOverridden, bool& stop, void (^handler)(const char* possiblePath, bool isFallbackPath, bool& stop)) const
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:374:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  374 |                     char npath[strlen(frDir)+frameworkPartialPathLen+8];
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:374:39: note: function parameter 'frDir' with unknown value cannot be used in a constant expression
+  374 |                     char npath[strlen(frDir)+frameworkPartialPathLen+8];
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:373:108: note: declared here
+  373 |                 forEachInColonList(_frameworkPathOverridesEnv, _frameworkPathOverridesExeLC, ^(const char* frDir, bool &innerStop) {
+      |                                                                                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:390:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  390 |                     char npath[strlen(libDir)+libraryLeafNameLen+8];
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:390:39: note: function parameter 'libDir' with unknown value cannot be used in a constant expression
+  390 |                     char npath[strlen(libDir)+libraryLeafNameLen+8];
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:389:100: note: declared here
+  389 |                 forEachInColonList(_dylibPathOverridesEnv, _dylibPathOverridesExeLC, ^(const char* libDir, bool &innerStop) {
+      |                                                                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:415:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  415 |         char rtpath[strlen("/System/iOSSupport")+strlen(initialPath)+8];
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:415:57: note: function parameter 'initialPath' with unknown value cannot be used in a constant expression
+  415 |         char rtpath[strlen("/System/iOSSupport")+strlen(initialPath)+8];
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:361:52: note: declared here
+  361 | void PathOverrides::forEachPathVariant(const char* initialPath, bool pathIsInDyldCacheWhichCannotBeOverridden, void (^handler)(const char* possiblePath, bool isFallbackPath, bool& stop), Platform platform) const
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:434:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  434 |             char npath[strlen(dir)+frameworkPartialPathLen+8];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:434:31: note: function parameter 'dir' with unknown value cannot be used in a constant expression
+  434 |             char npath[strlen(dir)+frameworkPartialPathLen+8];
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:433:58: note: declared here
+  433 |         forEachFrameworkFallback(platform, ^(const char* dir, bool& innerStop) {
+      |                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:450:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  450 |             char libpath[strlen(dir)+libraryLeafNameLen+8];
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:450:33: note: function parameter 'dir' with unknown value cannot be used in a constant expression
+  450 |             char libpath[strlen(dir)+libraryLeafNameLen+8];
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:449:54: note: declared here
+  449 |         forEachDylibFallback(platform, ^(const char* dir, bool& innerStop) {
+      |                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:484:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  484 |                 char framework[len+1];
+      |                                ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:484:32: note: read of non-const variable 'len' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:483:24: note: declared here
+  483 |                 size_t len = dirDot - frameworkStart;
+      |                        ^
+10 warnings generated.
+[ 46%] Building CXX object src/external/dyld/CMakeFiles/system_loader.dir/dyld3/RootsChecker.cpp.o
+[ 46%] Building C object src/external/dyld/CMakeFiles/system_loader.dir/darling/src/hell.c.o
+[ 46%] Building C object src/external/dyld/CMakeFiles/system_loader.dir/darling/src/sandbox-dummy.c.o
+[ 46%] Building C object src/external/dyld/CMakeFiles/system_loader.dir/version.c.o
+[ 46%] Linking CXX executable dyld
+ld: warning: prefered load addresses (-seg1addr) are disabled with chained fixups
+ld: warning: duplicate symbol '_memset' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libplatform/libplatform_static.a(bzero.c.o)
+ld: warning: duplicate symbol '___stdoutp' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(findfp.c.o)
+ld: warning: duplicate symbol '___stderrp' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(findfp.c.o)
+ld: warning: duplicate symbol '_uuid_unparse_upper' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(unparse.c.o)
+ld: warning: duplicate symbol '__NSConcreteGlobalBlock' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(data.c.o)
+ld: warning: duplicate symbol '__NSConcreteStackBlock' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(data.c.o)
+ld: warning: duplicate symbol '__Block_object_assign' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(runtime.cpp.o)
+ld: warning: duplicate symbol '__Block_object_dispose' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(runtime.cpp.o)
+[ 46%] Built target system_loader
+[ 46%] Linking C shared library libsystem_kernel_firstpass.dylib
+[ 46%] Built target system_kernel_firstpass
+[ 46%] Linking C shared library libsystem_kernel.dylib
+[ 46%] Built target system_kernel
+[ 46%] Linking C shared library libsystem_platform.dylib
+[ 46%] Built target platform
+[ 46%] Linking C shared library libsystem_pthread.dylib
+[ 46%] Built target system_pthread
+[ 46%] Linking C shared library libsystem_trace.dylib
+[ 46%] Built target system_trace
+[ 46%] Linking C shared library libsystem_c.dylib
+[ 46%] Built target system_c
+[ 46%] Linking C shared library libsystem_darwin.dylib
+[ 46%] Built target system_darwin
+[ 46%] Linking C shared library libmacho.dylib
+[ 46%] Built target macho
+[ 46%] Linking CXX shared library libdyld.dylib
+[ 46%] Built target system_dyld
+[ 46%] Linking CXX shared library libdispatch.dylib
+[ 46%] Built target libdispatch_shared
+[ 46%] Linking C shared library libcompiler_rt.dylib
+ld: warning: linker symbol '$ld$hide$os10.4$___divtc3' hides a non-existent symbol '___divtc3'
+ld: warning: linker symbol '$ld$hide$os10.5$___divtc3' hides a non-existent symbol '___divtc3'
+ld: warning: linker symbol '$ld$hide$os10.4$___fixtfdi' hides a non-existent symbol '___fixtfdi'
+ld: warning: linker symbol '$ld$hide$os10.5$___fixtfdi' hides a non-existent symbol '___fixtfdi'
+ld: warning: linker symbol '$ld$hide$os10.4$___fixunstfdi' hides a non-existent symbol '___fixunstfdi'
+ld: warning: linker symbol '$ld$hide$os10.5$___fixunstfdi' hides a non-existent symbol '___fixunstfdi'
+ld: warning: linker symbol '$ld$hide$os10.4$___floatditf' hides a non-existent symbol '___floatditf'
+ld: warning: linker symbol '$ld$hide$os10.5$___floatditf' hides a non-existent symbol '___floatditf'
+ld: warning: linker symbol '$ld$hide$os10.4$___floatunditf' hides a non-existent symbol '___floatunditf'
+ld: warning: linker symbol '$ld$hide$os10.5$___floatunditf' hides a non-existent symbol '___floatunditf'
+ld: warning: linker symbol '$ld$hide$os10.4$___multc3' hides a non-existent symbol '___multc3'
+ld: warning: linker symbol '$ld$hide$os10.5$___multc3' hides a non-existent symbol '___multc3'
+ld: warning: linker symbol '$ld$hide$os10.4$___powitf2' hides a non-existent symbol '___powitf2'
+ld: warning: linker symbol '$ld$hide$os10.5$___powitf2' hides a non-existent symbol '___powitf2'
+[ 46%] Built target compiler_rt
+[ 46%] Linking C shared library libsystem_malloc.dylib
+[ 46%] Built target system_malloc
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-fork.cpp.o
+[ 46%] Linking C shared library libxpc.dylib
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse2' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse3' [-Wunused-command-line-argument]
+[ 46%] Built target xpc
+[ 46%] Linking C shared library libsystem_info.dylib
+[ 46%] Built target system_info
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/fork-reservation.cpp.o
+[ 46%] Linking C shared library libsystem_asl.dylib
+[ 46%] Built target system_asl
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/thread.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/utility.cpp.o
+[ 46%] Linking CXX shared library libsystem_blocks.dylib
+[ 46%] Built target system_blocks
+[ 46%] Building C object src/quarantine/CMakeFiles/system_quarantine.dir/quarantine.c.o
+[ 46%] Linking C shared library libquarantine.dylib
+[ 46%] Built target system_quarantine
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/kqchan.cpp.o
+[ 46%] Linking C shared library libsystem_duct.dylib
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/async-writer.cpp.o
+[ 46%] Built target system_duct
+[ 46%] Linking C shared library libkeymgr.dylib
+[ 46%] Built target keymgr
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/stack-pool.cpp.o
+[ 46%] Linking C shared library libsystem_coretls.dylib
+[ 46%] Built target system_coretls
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/system-config.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/platform-identity.cpp.o
+[ 46%] Building C object src/libsystem_coreservices/CMakeFiles/system_coreservices.dir/dirhelper.c.o
+[ 46%] Building C object src/libsystem_coreservices/CMakeFiles/system_coreservices.dir/NSSystemDirectories.c.o
+[ 46%] Building C object src/libsystem_coreservices/CMakeFiles/system_coreservices.dir/sysdir.c.o
+[ 46%] Linking C shared library libsystem_coreservices.dylib
+[ 46%] Built target system_coreservices
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/iosurface.cpp.o
+[ 46%] Building C object src/external/removefile/CMakeFiles/removefile.dir/removefile.c.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/code-signing.cpp.o
+[ 46%] Building C object src/external/removefile/CMakeFiles/removefile.dir/removefile_random.c.o
+[ 46%] Building C object src/external/removefile/CMakeFiles/removefile.dir/removefile_rename_unlink.c.o
+[ 46%] Building C object src/external/removefile/CMakeFiles/removefile.dir/removefile_sunlink.c.o
+[ 46%] Building C object src/external/removefile/CMakeFiles/removefile.dir/removefile_tree_walker.c.o
+[ 46%] Linking C shared library libremovefile.dylib
+[ 46%] Built target removefile
+[ 46%] Linking C shared library libsystem_sandbox.dylib
+[ 46%] Built target system_sandbox
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/trust-store.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/prefix-setup.cpp.o
+[ 46%] Linking C shared library libcorecrypto.dylib
+[ 46%] Built target corecrypto
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-object.cpp.o
+[ 46%] Linking C shared library libcommonCrypto.dylib
+[ 46%] Built target commonCrypto
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/startup-directories.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/guest-metadata.cpp.o
+[ 46%] Building C object src/networkextension/CMakeFiles/system_networkextension.dir/ne_session.c.o
+[ 46%] Building C object src/networkextension/CMakeFiles/system_networkextension.dir/NEHelperClient.c.o
+[ 46%] Linking C shared library libsystem_networkextension.dylib
+[ 46%] Built target system_networkextension
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/image-generation.cpp.o
+[ 46%] Linking C shared library libcache.dylib
+[ 46%] Built target libcache
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-records.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-authority.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-path-context.cpp.o
+[ 46%] Building C object src/libgcc/CMakeFiles/gcc_s.dir/dummy.c.o
+[ 46%] Linking C shared library libgcc_s.1.dylib
+[ 46%] Built target gcc_s
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-path-resolver.cpp.o
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/protected-installation.cpp.o
+[ 46%] Running lipo to create Security_firstpass
+[ 46%] Built target Security_firstpass_lipo
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/readable-object.cpp.o
+[ 46%] Building C object src/lib/system/dnssd/CMakeFiles/system_dnssd.dir/src/system_dnssd.c.o
+[ 46%] Linking C shared library libsystem_dnssd.dylib
+[ 46%] Built target system_dnssd
+[ 46%] Linking C shared library liblaunch.dylib
+[ 46%] Built target launch
+[ 46%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/run-mode.cpp.o
+[ 46%] Building C object src/external/copyfile/CMakeFiles/system_copyfile.dir/copyfile.c.o
+[ 46%] Linking CXX executable darlingserver
+[ 46%] Built target darlingserver
+[ 46%] Linking C shared library libsystem_notify.dylib
+[ 46%] Built target system_notify
+[ 46%] Building C object src/external/configd/CMakeFiles/system_configuration.dir/nwi/network_information.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/configd/nwi/network_information.c:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 46%] Building C object src/external/copyfile/CMakeFiles/system_copyfile.dir/xattr_flags.c.o
+1 warning generated.
+[ 46%] Building C object src/external/configd/CMakeFiles/system_configuration.dir/libSystemConfiguration/libSystemConfiguration_client.c.o
+[ 46%] Linking C shared library libcopyfile.dylib
+[ 46%] Built target system_copyfile
+[ 46%] Building C object src/external/configd/CMakeFiles/system_configuration.dir/config-agent-info/config_agent_info.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/configd/libSystemConfiguration/libSystemConfiguration_client.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 46%] Building C object src/external/configd/CMakeFiles/system_configuration.dir/darling/src/dnsinfo/dnsinfo.c.o
+[ 46%] Linking C shared library libsystem_configuration.dylib
+[ 46%] Built target system_configuration
+[ 46%] Linking C shared library libSystem.B.dylib
+[ 46%] Linking C shared library libresolv.9.dylib
+ld: warning: static initializer found in 'CMakeFiles/system_obj.dir/init.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: symbol '_semctl' re-exported from libsystem_c.dylib and libsystem_kernel.dylib
+ld: warning: symbol '_msgctl' re-exported from libsystem_c.dylib and libsystem_kernel.dylib
+ld: warning: symbol '_setreuid' re-exported from libsystem_c.dylib and libsystem_kernel.dylib
+ld: warning: symbol '_setregid' re-exported from libsystem_c.dylib and libsystem_kernel.dylib
+ld: warning: symbol '_shmctl' re-exported from libsystem_c.dylib and libsystem_kernel.dylib
+ld: warning: symbol '_matrix_identity_float4x4' re-exported from libsystem_c.dylib and libsystem_m.dylib
+ld: warning: symbol '_abs' re-exported from libsystem_c.dylib and libsystem_m.dylib
+ld: warning: symbol '__os_log_default' re-exported from libsystem_trace.dylib and libsystem_duct.dylib
+ld: warning: symbol '_os_log_shim_legacy_logging_enabled' re-exported from libsystem_trace.dylib and libsystem_duct.dylib
+ld: warning: symbol '_acl_size' re-exported from libsystem_c.dylib and libsystem_duct.dylib
+ld: warning: symbol '_acl_copy_int_native' re-exported from libsystem_c.dylib and libsystem_duct.dylib
+ld: warning: symbol '_launch_get_fd' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_info' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_get_root' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_create_service' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_create_server' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_check_in3' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_look_up2' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_look_up' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_unprivileged' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_register' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_standby_begin' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_integer' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vprocmgr_log_drain' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_post_fork_ping' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_dict_iterate' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_bool' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_array_get_count' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_reboot2' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_get_last_exit_status' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vprocmgr_switch_to_session' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_look_up3' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_check_in' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_standby_count' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_msg' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vprocmgr_log_forward' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_errno' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vprocmgr_detach_from_console' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_swap_integer' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_swap_complex' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_log_error' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_standby_end' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_transactions_enable' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_opaque_size' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_fd' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_alloc' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vprocmgr_lookup_vproc' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_release' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_standby_begin' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_integer' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_subset' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_log' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_socket_service_check_in' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vprocmgr_init' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_transaction_end' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_standby_timeout' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_dict_insert' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_transaction_count_for_pid' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_logv' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_errno' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__spawn_via_launchd' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_real' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_array_get_index' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_swap_string' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_bool' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_opaque' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_machport' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_parent' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_fd' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_init' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_errno' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_look_up_per_user' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_dict_get_count' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_wait' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_machport' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_string' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_type' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_bool' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_string' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_pack' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_string' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_opaque' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_new_machport' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_copy' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_dict_lookup' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_dict_remove' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_transaction_begin' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_free' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_fd' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_register2' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_integer' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_opaque' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launchd_close' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launchd_fdopen' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launchd_getfd' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launchd_msg_recv' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_load_launchd_jobs_at_loginwindow_prompt' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_mpm_uncork_fork' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_transaction_begin' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_transaction_end' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vprocmgr_getsocket' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_transaction_try_exit' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_transaction_set_clean_callback' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_mpm_wait' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_grab_subset' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_kickstart_by_label' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_pid_is_managed' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_send_signal_by_label' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_set_global_on_demand' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_standby_end' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launchd_msg_send' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vproc_transaction_count' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_create_and_switch_to_per_session_launchd' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_vproc_retain' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '__vprocmgr_move_subset_to_user' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_get_real' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_status' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_unpack' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_strerror' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_check_in2' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_array_set_index' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_launch_data_set_real' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_bootstrap_lookup_children' re-exported from liblaunch.dylib and libxpc.dylib
+ld: warning: symbol '_DNSServiceRefDeallocate' re-exported from libsystem_duct.dylib and libsystem_dnssd.dylib
+ld: warning: symbol '_DNSServiceProcessResult' re-exported from libsystem_duct.dylib and libsystem_dnssd.dylib
+ld: warning: symbol '_DNSServiceQueryRecord' re-exported from libsystem_duct.dylib and libsystem_dnssd.dylib
+ld: warning: symbol '_DNSServiceCreateConnection' re-exported from libsystem_duct.dylib and libsystem_dnssd.dylib
+ld: warning: symbol '_DNSServiceRefSockFD' re-exported from libsystem_duct.dylib and libsystem_dnssd.dylib
+[ 46%] Built target resolv-darwin
+[ 46%] Built target system
+[ 46%] Building C object src/lib/libdiskunlock/CMakeFiles/DiskUnlock.dir/src/DiskUnlock.c.o
+[ 46%] Building C object src/vchroot/CMakeFiles/vchroot.dir/vchroot.c.o
+[ 46%] Linking C shared library libDiskUnlock.dylib
+[ 46%] Linking C executable vchroot
+[ 46%] Built target DiskUnlock
+[ 46%] Linking CXX shared library libc++abi.dylib
+[ 46%] Built target vchroot
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_audit.c.o
+[ 46%] Built target cxxabi
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/define_key.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_class.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/key_defined.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_control.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/keybound.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/keyok.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_domain.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/legacy_coding.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_addch.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_event.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_flags.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_addstr.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_io.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_beep.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_bkgd.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_box.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_chgat.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clear.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clearok.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clrbot.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_mask.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clreol.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_notify.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_color.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ncurses/ncurses/ncurses/base/lib_color.c:93:9: warning: 'TYPE_CALLOC' macro redefined [-Wmacro-redefined]
+   93 | #define TYPE_CALLOC(type,elts) typeCalloc(type, (unsigned)(elts))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ncurses/ncurses/ncurses/curses.priv.h:1644:9: note: previous definition is here
+ 1644 | #define TYPE_CALLOC(type, size, name) \
+      |         ^
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_socket_type.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_token.c.o
+1 warning generated.
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_colorset.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_delch.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_delwin.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_dft_fgbg.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_user.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_echo.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_endwin.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_wrappers.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_erase.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_flash.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_errno.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_freeall.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_fcntl.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_getch.c.o
+[ 46%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/stub.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bsm/stub.c:59:16: warning: cast to 'FILE *' (aka 'struct __sFILE *') from smaller integer type 'int' [-Wint-to-pointer-cast]
+   59 |         ash->ash_fp = (FILE *)flags;
+      |                       ^~~~~~~~~~~~~
+1 warning generated.
+[ 46%] Linking C shared library libbsm.0.dylib
+[ 46%] Built target bsm.0
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_getstr.c.o
+[ 46%] Linking CXX shared library libc++.1.dylib
+ld: warning: static initializer found in 'CMakeFiles/cxx_obj.dir/src/iostream.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 46%] Built target cxx
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_hline.c.o
+[ 46%] Building C object src/launchd/support/CMakeFiles/launchproxy.dir/launchproxy.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_immedok.c.o
+[ 46%] Linking C executable launchproxy
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_inchstr.c.o
+[ 46%] Built target launchproxy
+[ 46%] Building C object src/external/libnotify/CMakeFiles/notifyutil.dir/notifyutil/notifyutil.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_initscr.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_insch.c.o
+[ 46%] Linking C executable notifyutil
+[ 46%] Built target notifyutil
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_insdel.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_insnstr.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_instr.c.o
+[ 46%] Generating notify_ipcUser.c, notify_ipc.h, notify_ipcServer.c, notify_ipcServer.h, notify_ipcXtraceMig.c
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_isendwin.c.o
+[ 46%] Generating notifyUser.c, notify.h, notifyServer.c, notifyServer.h, notifyXtraceMig.c
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_leaveok.c.o
+[ 46%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notifyd.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_mouse.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_move.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_mvwin.c.o
+[ 46%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notify_proc.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_newterm.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_newwin.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_nl.c.o
+[ 46%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/pathwatch.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_overlay.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_pad.c.o
+[ 46%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/service.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_printw.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_redrawln.c.o
+[ 46%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notify_ipcServer.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_refresh.c.o
+[ 46%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notifyServer.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_restart.c.o
+[ 46%] Linking C executable notifyd
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scanw.c.o
+[ 46%] Built target notifyd
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/asl_action.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_screen.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scroll.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scrollok.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scrreg.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_set_term.c.o
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/bsd_in.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slk.c.o
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/bsd_out.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatr_set.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatrof.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatron.c.o
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/daemon.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatrset.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/syslogd.tproj/daemon.c:46:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/syslogd.tproj/daemon.h:191:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  191 | void launchd_callback();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/syslogd.tproj/daemon.c:1328:1: note: conflicting prototype is here
+ 1328 | launchd_callback(struct timeval *when, pid_t from_pid, pid_t about_pid, uid_t sender_uid, gid_t sender_gid, int priority, const char *from_name, const char *about_name, const char *session_name, const char *msg)
+      | ^
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkattr.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkclear.c.o
+1 warning generated.
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/dbserver.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkcolor.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkinit.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slklab.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkrefr.c.o
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/klog_in.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkset.c.o
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/remote.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slktouch.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_touch.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_ungetch.c.o
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/syslogd.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_vline.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_wattroff.c.o
+[ 46%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/udp_in.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_wattron.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_winch.c.o
+[ 46%] Linking C executable syslogd
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_window.c.o
+[ 46%] Built target syslogd
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/adler32.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/compress.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/nc_abi.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/crc32.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/deflate.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/nc_panel.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/resizeterm.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/infback.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/safe_sprintf.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/tries.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/use_window.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/inffast.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/version.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/inflate.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/wresize.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/access.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/add_tries.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/alloc_entry.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/inftrees.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/alloc_ttype.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/trees.c.o
+[ 46%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/captoinfo.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/uncompr.c.o
+[ 46%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/zutil.c.o
+[ 47%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzclose.c.o
+[ 47%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_error.c.o
+[ 47%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzlib.c.o
+[ 47%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_expand.c.o
+[ 47%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzread.c.o
+[ 47%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_hash.c.o
+[ 47%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzwrite.c.o
+[ 47%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_parse.c.o
+[ 47%] Linking C shared library libz.1.dylib
+[ 47%] Built target z
+[ 47%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_scan.c.o
+[ 48%] Building C object src/external/syslog/util.tproj/CMakeFiles/syslog.dir/syslog.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/util.tproj/syslog.c:2006:54: warning: incompatible function pointer types passing 'int (const void **, const void **)' to parameter of type 'int (* _Nonnull)(const void *, const void *)' [-Wincompatible-function-pointer-types]
+ 2006 |                                 qsort(res->msg, res->count, sizeof(asl_msg_t *), sort_compare);
+      |                                                                                  ^~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdlib.h:177:22: note: passing argument to parameter '__compar' here
+  177 |             int (* _Nonnull __compar)(const void *, const void *));
+      |                             ^
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/db_iterator.c.o
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/doalloc.c.o
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/entries.c.o
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/free_ttype.c.o
+1 warning generated.
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/getenv_num.c.o
+[ 48%] Linking C executable syslog
+[ 48%] Built target syslog
+[ 48%] Building C object src/external/coretls/CMakeFiles/coretls.dir/dummy.c.o
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/home_terminfo.c.o
+[ 48%] Linking C shared library libcoretls.dylib
+[ 48%] Built target coretls
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/init_keytry.c.o
+[ 48%] Building C object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/dummy.c.o
+[ 48%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-arm.S.o
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_acs.c.o
+[ 48%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-i386.S.o
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_baudrate.c.o
+[ 48%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-x86_64.S.o
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_cur_term.c.o
+[ 48%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-arm64.S.o
+[ 48%] Linking C shared library libobjc-trampolines.dylib
+[ 48%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_data.c.o
+[ 48%] Built target objc-trampolines
+[ 48%] Building C object src/shellspawn/CMakeFiles/shellspawn.dir/shellspawn.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_has_cap.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_kernel.c.o
+[ 49%] Building C object src/shellspawn/CMakeFiles/shellspawn.dir/shellspawn-config.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_longname.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/shellspawn/shellspawn-config.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 49%] Building C object src/shellspawn/CMakeFiles/shellspawn.dir/duct_signals.c.o
+[ 49%] Linking C executable shellspawn
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_napms.c.o
+[ 49%] Built target shellspawn
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bz2.dir/bzip2/blocksort.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_options.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_print.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_raw.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_setup.c.o
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bz2.dir/bzip2/bzlib.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_termcap.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_termname.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_tgoto.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_ti.c.o
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bz2.dir/bzip2/compress.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_tparm.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_tputs.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_ttyflags.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/name_match.c.o
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bz2.dir/bzip2/crctable.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/obsolete.c.o
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bz2.dir/bzip2/decompress.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/parse_entry.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/read_entry.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ncurses/ncurses/ncurses/tinfo/read_entry.c:46:9: warning: 'TYPE_CALLOC' macro redefined [-Wmacro-redefined]
+   46 | #define TYPE_CALLOC(type,elts) typeCalloc(type, (unsigned)(elts))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ncurses/ncurses/ncurses/curses.priv.h:1644:9: note: previous definition is here
+ 1644 | #define TYPE_CALLOC(type, size, name) \
+      |         ^
+1 warning generated.
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/read_termcap.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/setbuf.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/strings.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/trim_sgr0.c.o
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bz2.dir/bzip2/huffman.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/use_screen.c.o
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bz2.dir/bzip2/randtable.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/write_entry.c.o
+[ 49%] Linking C shared library libbz2.1.0.dylib
+[ 49%] Built target bz2
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/alone_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/alone_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/trace/lib_trace.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/trace/visbuf.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/auto_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/block_buffer_decoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/hardscroll.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/block_buffer_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/hashmap.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/block_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/block_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/block_header_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/block_header_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_mvcur.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/block_util.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/common.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_tstp.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/easy_buffer_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_twait.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/easy_decoder_memusage.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/easy_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_vidattr.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/easy_encoder_memusage.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/easy_preset.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/tty_update.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/filter_buffer_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/filter_buffer_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/filter_common.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/filter_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/filter_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/filter_flags_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/filter_flags_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/hardware_cputhreads.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/charable.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/hardware_physmem.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_add_wch.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/index.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_box_set.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/index_decoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_cchar.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/index_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_erasewchar.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/index_hash.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_get_wch.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/outqueue.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_get_wstr.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_buffer_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_buffer_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_hline_set.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_decoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_in_wch.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_in_wchnstr.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_encoder_mt.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_ins_wch.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_inwstr.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_key_name.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_flags_common.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_flags_decoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_pecho_wchar.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/stream_flags_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_slk_wset.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/vli_decoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_unget_wch.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/vli_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/common/vli_size.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_vid_attr.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/arm.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_vline_set.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/armthumb.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_wacs.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/ia64.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/powerpc.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_wunctrl.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/codes.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/simple_coder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/comp_captab.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/simple_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/simple_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/sparc.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/expanded.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/simple/x86.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/fallback.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/lib_gen.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lz/lz_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lz/lz_encoder.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/lib_keyname.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/names.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lz/lz_encoder_mf.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/unctrl.c.o
+[ 49%] Linking C shared library libncurses.5.4.dylib
+[ 49%] Built target ncurses
+[ 49%] Building C object src/external/sqlite/CMakeFiles/sqlite3.dir/sqlite3.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/fastpos_table.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/lzma2_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/lzma2_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/lzma_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/lzma_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/lzma_encoder_optimum_fast.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/lzma_encoder_optimum_normal.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/lzma/lzma_encoder_presets.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/rangecoder/price_table.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/delta/delta_common.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/delta/delta_decoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/delta/delta_encoder.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/check/check.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/check/crc32_fast.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/check/crc32_table.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/check/crc64_fast.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/check/crc64_table.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/liblzma/check/sha256.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/common/tuklib_cpucores.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/common/tuklib_exit.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/common/tuklib_mbstr_fw.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/common/tuklib_mbstr_width.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/common/tuklib_open_stdxxx.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/common/tuklib_physmem.c.o
+[ 49%] Building C object src/external/liblzma/CMakeFiles/lzma.dir/src/common/tuklib_progname.c.o
+[ 49%] Linking C shared library liblzma.5.dylib
+[ 49%] Built target lzma
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_borrow_cred.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_configure.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_dispatch.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_dynamic.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_findenv.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_free_data.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_free_envlist.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_get_option.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_load.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_log.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_nullconv.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_readline.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_restore_cred.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_set_option.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_static.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/openpam_ttyconv.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_acct_mgmt.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_authenticate.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_chauthtok.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_close_session.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_end.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_error.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_get_authtok.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_get_authtok.c:70:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   70 |         if (pamh == NULL || authtok == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam.h:97:2: note: declared 'nonnull' here
+   97 |         OPENPAM_NONNULL((1,3));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_get_authtok.c:70:22: warning: comparison of nonnull parameter 'authtok' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   70 |         if (pamh == NULL || authtok == NULL)
+      |                             ^~~~~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam.h:97:2: note: declared 'nonnull' here
+   97 |         OPENPAM_NONNULL((1,3));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+2 warnings generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_get_data.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_get_data.c:59:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   59 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:81:2: note: declared 'nonnull' here
+   81 |         OPENPAM_NONNULL((1,2,3));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+1 warning generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_get_item.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_get_item.c:74:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   74 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:87:2: note: declared 'nonnull' here
+   87 |         OPENPAM_NONNULL((1,3));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+1 warning generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_get_user.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_get_user.c:66:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   66 |         if (pamh == NULL || user == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:93:2: note: declared 'nonnull' here
+   93 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_get_user.c:66:22: warning: comparison of nonnull parameter 'user' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   66 |         if (pamh == NULL || user == NULL)
+      |                             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:93:2: note: declared 'nonnull' here
+   93 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+2 warnings generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_getenv.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_getenv.c:60:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   60 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:98:2: note: declared 'nonnull' here
+   98 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_getenv.c:62:6: warning: comparison of nonnull parameter 'name' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   62 |         if (name == NULL || strchr(name, '=') != NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:98:2: note: declared 'nonnull' here
+   98 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+2 warnings generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_getenvlist.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_getenvlist.c:59:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   59 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:102:2: note: declared 'nonnull' here
+  102 |         OPENPAM_NONNULL((1));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+1 warning generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_info.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_open_session.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_prompt.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_putenv.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_putenv.c:60:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   60 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:112:2: note: declared 'nonnull' here
+  112 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_putenv.c:64:6: warning: comparison of nonnull parameter 'namevalue' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   64 |         if (namevalue == NULL || (p = strchr(namevalue, '=')) == NULL)
+      |             ^~~~~~~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:112:2: note: declared 'nonnull' here
+  112 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+2 warnings generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_set_data.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_set_data.c:63:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   63 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:121:2: note: declared 'nonnull' here
+  121 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+1 warning generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_set_item.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_set_item.c:63:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   63 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/pam_appl.h:127:2: note: declared 'nonnull' here
+  127 |         OPENPAM_NONNULL((1));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+1 warning generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_setcred.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_setenv.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_setenv.c:63:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   63 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam.h:120:2: note: declared 'nonnull' here
+  120 |         OPENPAM_NONNULL((1,2,3));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_setenv.c:67:6: warning: comparison of nonnull parameter 'name' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   67 |         if (name == NULL || value == NULL || strchr(name, '=') != NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam.h:120:2: note: declared 'nonnull' here
+  120 |         OPENPAM_NONNULL((1,2,3));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_setenv.c:67:22: warning: comparison of nonnull parameter 'value' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   67 |         if (name == NULL || value == NULL || strchr(name, '=') != NULL)
+      |                             ^~~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam.h:120:2: note: declared 'nonnull' here
+  120 |         OPENPAM_NONNULL((1,2,3));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+3 warnings generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_start.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_strerror.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_unsetenv.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_unsetenv.c:21:6: warning: comparison of nonnull parameter 'pamh' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   21 |         if (pamh == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam.h:125:2: note: declared 'nonnull' here
+  125 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/lib/pam_unsetenv.c:25:6: warning: comparison of nonnull parameter 'name' equal to a null pointer is 'false' on first encounter [-Wtautological-pointer-compare]
+   25 |         if (name == NULL)
+      |             ^~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam.h:125:2: note: declared 'nonnull' here
+  125 |         OPENPAM_NONNULL((1,2));
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/openpam/include/security/openpam_attr.h:23:49: note: expanded from macro 'OPENPAM_NONNULL'
+   23 | # define OPENPAM_NONNULL(params) __attribute__((__nonnull__ params))
+      |                                                 ^
+2 warnings generated.
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_verror.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_vinfo.c.o
+[ 49%] Building C object src/external/openpam/CMakeFiles/pam.2.dir/openpam/lib/pam_vprompt.c.o
+[ 49%] Linking C shared library libpam.2.dylib
+[ 49%] Built target pam.2
+[ 49%] Building C object src/external/energytrace/CMakeFiles/energytrace.dir/src/energytrace.c.o
+[ 49%] Linking C shared library libenergytrace.dylib
+ld: warning: static initializer found in 'CMakeFiles/energytrace.dir/src/energytrace.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 49%] Built target energytrace
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_array.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_copyright.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_demangle.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_dict.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_kext.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_object.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_reloc.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_sect.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_seg.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_splitinfolc.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_srcversion.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_sym.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_symtab.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_util.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_uuid.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_versionmin.c.o
+[ 49%] Building C object src/external/xnu/libkern/kxld/CMakeFiles/libkxld.dir/kxld_vtable.c.o
+[ 49%] Linking C shared library libkxld.dylib
+[ 49%] Built target libkxld
+[ 49%] Building C object src/libDiagnosticMessagesClient/CMakeFiles/DiagnosticMessagesClient.dir/src/functions.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/libDiagnosticMessagesClient/src/functions.c:40:96: warning: non-void function does not return a value [-Wreturn-type]
+   40 | void *_Z23msgtracer_log_with_keysPciS_z(void) { puts("stub _Z23msgtracer_log_with_keysPciS_z");}
+      |                                                                                                ^
+1 warning generated.
+[ 49%] Linking C shared library libDiagnosticMessagesClient.dylib
+ld: warning: static initializer found in 'CMakeFiles/DiagnosticMessagesClient.dir/src/functions.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 49%] Built target DiagnosticMessagesClient
+[ 49%] Building C object src/private-frameworks/AppleFSCompression/CMakeFiles/AppleFSCompression.dir/src/AppleFSCompression.c.o
+[ 49%] Linking C shared library AppleFSCompression
+ld: warning: static initializer found in 'CMakeFiles/AppleFSCompression.dir/src/AppleFSCompression.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 49%] Built target AppleFSCompression
+[ 49%] Building C object src/external/ncurses/CMakeFiles/clear.dir/ncurses/progs/clear.c.o
+[ 49%] Linking C executable clear
+[ 49%] Built target clear
+[ 49%] Building C object src/external/ncurses/CMakeFiles/infocmp.dir/ncurses/progs/infocmp.c.o
+[ 49%] Linking C executable infocmp
+[ 49%] Built target infocmp
+[ 49%] Building C object src/external/ncurses/CMakeFiles/tic.dir/ncurses/progs/tic.c.o
+[ 49%] Linking C executable tic
+[ 49%] Built target tic
+[ 49%] Building C object src/external/ncurses/CMakeFiles/toe.dir/ncurses/progs/toe.c.o
+[ 49%] Linking C executable toe
+[ 49%] Built target toe
+[ 49%] Building C object src/external/ncurses/CMakeFiles/tput.dir/ncurses/progs/tput.c.o
+[ 49%] Linking C executable tput
+[ 49%] Built target tput
+[ 49%] Building C object src/external/ncurses/CMakeFiles/tset.dir/ncurses/progs/tset.c.o
+[ 49%] Linking C executable tset
+[ 49%] Built target tset
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_attribs.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_cursor.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_driver.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_format.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_global.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_hook.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_cur.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_nam.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_new.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_opt.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_top.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_use.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_val.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_vis.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_items.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_new.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_opts.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_pad.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_pattern.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_post.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_req_name.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_scale.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_spacing.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_sub.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_userptr.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_win.c.o
+[ 49%] Linking C shared library libmenu.5.4.dylib
+[ 49%] Built target menu
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_above.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_below.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_bottom.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_delete.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_hidden.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_hide.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_move.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_new.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_replace.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_show.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_top.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_update.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_user.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_win.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/panel.c.o
+[ 49%] Linking C shared library libpanel.5.4.dylib
+[ 49%] Built target panel
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_arg.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_attr.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_current.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_def.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_dup.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_ftchoice.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_ftlink.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_info.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_just.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_link.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_max.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_move.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_newftyp.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_opts.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_pad.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_page.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_stat.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_type.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_user.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_cursor.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_data.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_def.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_driver.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_hook.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_opts.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_page.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_post.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_req_name.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_scale.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_sub.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_user.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_win.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_alnum.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_alpha.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_enum.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_generic.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_int.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_ipv4.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_num.c.o
+[ 49%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_regex.c.o
+[ 49%] Linking C shared library libform.5.4.dylib
+[ 49%] Built target form
+[ 49%] Building C object src/external/libiconv/CMakeFiles/charset.dir/libiconv/libcharset/lib/localcharset.c.o
+[ 49%] Building C object src/external/libiconv/CMakeFiles/charset.dir/libiconv/libcharset/lib/relocatable.c.o
+[ 49%] Linking C shared library libcharset.1.dylib
+[ 49%] Built target charset
+[ 49%] Building C object src/external/bzip2/CMakeFiles/bzip2.dir/bzip2/bzip2.c.o
+[ 49%] Linking C executable bzip2
+[ 49%] Built target bzip2
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_cbc.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_core.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/camellia/camellia.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/camellia/cmll_cbc.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/rc4/rc4_enc.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/rc4/rc4_skey.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/whrlpool/wp_block.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cpt_err.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cryptlib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/crypto_init.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cversion.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/ex_data.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/malloc-wrapper.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/mem_clr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/mem_dbg.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/o_init.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/o_str.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/o_time.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_cfb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_ctr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_ecb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_ige.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_misc.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_ofb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/aes/aes_wrap.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_bitstr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_bool.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_bytes.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_d2i_fp.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_digest.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_dup.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_enum.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_i2d_fp.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_int.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_mbstr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_object.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_octet.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_print.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_set.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_sign.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_strex.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_strnid.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_time.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_type.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_utf8.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/a_verify.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/ameth_lib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/asn_mime.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/asn_moid.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/asn_pack.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/asn1_err.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/asn1_gen.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/asn1_lib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/asn1_par.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/bio_asn1.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/bio_ndef.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/d2i_pr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/d2i_pu.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/evp_asn1.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/f_enum.c.o
+[ 49%] Linking C shared library libsqlite3.0.dylib
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/f_int.c.o
+[ 49%] Built target sqlite3
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_core.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/f_string.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/i2d_pr.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_cbc.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/camellia/camellia.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/i2d_pu.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/n_pkey.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/camellia/cmll_cbc.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/rc4/rc4_enc.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/nsseq.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/rc4/rc4_skey.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/p5_pbe.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/whrlpool/wp_block.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/p5_pbev2.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/cpt_err.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/p8_pkey.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/cryptlib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/t_bitst.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/crypto_init.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/t_crl.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/cversion.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/t_pkey.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/ex_data.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/t_req.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/malloc-wrapper.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/t_spki.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/mem_clr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/t_x509.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/mem_dbg.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/o_init.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/o_str.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/t_x509a.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/o_time.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_cfb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/tasn_dec.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_ctr.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_ecb.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_ige.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_misc.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/tasn_enc.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_ofb.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/aes/aes_wrap.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/tasn_fre.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_bitstr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/tasn_new.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_bool.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/tasn_prn.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_d2i_fp.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_digest.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/tasn_typ.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_dup.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/tasn_utl.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_enum.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_i2d_fp.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_algor.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_int.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_attrib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_bignum.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_mbstr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_crl.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_object.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_exten.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_octet.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_info.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_print.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_long.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_sign.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_name.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_strex.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_nx509.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_strnid.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_pkey.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_time.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_pubkey.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_type.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_utf8.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_req.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/a_verify.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_sig.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/ameth_lib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_spki.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/asn1_err.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_val.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/asn1_gen.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_x509.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/asn1/x_x509a.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/asn1_lib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bf/bf_cfb64.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/asn1_par.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bf/bf_ecb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bf/bf_enc.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/asn_mime.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bf/bf_ofb64.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bf/bf_skey.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/b_dump.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/asn_moid.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/b_print.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/asn_pack.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/b_sock.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/bio_asn1.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bf_buff.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/bio_ndef.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bf_nbio.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/d2i_pr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bf_null.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bio_cb.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/d2i_pu.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bio_err.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/evp_asn1.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bio_lib.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/f_enum.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bio_meth.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/f_int.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_acpt.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/f_string.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_bio.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/i2d_pr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_conn.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/i2d_pu.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/n_pkey.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_dgram.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/nsseq.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_fd.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/p5_pbe.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/p5_pbev2.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_file.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/p8_pkey.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_mem.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/t_bitst.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/t_crl.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/t_pkey.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/t_req.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_null.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/t_spki.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bio/bss_sock.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/t_x509.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_add.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_asm.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/t_x509a.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/tasn_dec.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/tasn_enc.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/tasn_fre.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_blind.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/tasn_new.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_const.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_ctx.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/tasn_prn.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_depr.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_div.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/tasn_typ.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_err.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/tasn_utl.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_exp.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_algor.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_attrib.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_bignum.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_exp2.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_crl.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_gcd.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_exten.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_gf2m.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_info.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_long.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_name.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_kron.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_nx509.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_lib.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_pkey.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_pubkey.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_mod.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_mont.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_req.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_sig.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_mpi.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_mul.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_spki.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_val.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_x509.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_nist.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/asn1/x_x509a.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_prime.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bf/bf_cfb64.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bf/bf_ecb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_print.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bf/bf_enc.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bf/bf_ofb64.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_rand.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bf/bf_skey.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_recp.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/b_dump.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_shift.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/b_print.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/b_sock.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_sqr.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bf_buff.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_sqrt.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_word.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bf_nbio.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bf_null.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/bn/bn_x931p.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bio_cb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/buffer/buf_err.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/buffer/buf_str.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bio_err.c.o
+[ 49%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bio_lib.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/buffer/buffer.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/camellia/cmll_cfb.c.o
+[ 49%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/camellia/cmll_ctr.c.o
+[ 50%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bio_meth.c.o
+[ 50%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/camellia/cmll_ecb.c.o
+[ 50%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_acpt.c.o
+[ 50%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/camellia/cmll_misc.c.o
+[ 50%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/camellia/cmll_ofb.c.o
+[ 50%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_bio.c.o
+[ 50%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cast/c_cfb64.c.o
+[ 50%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cast/c_ecb.c.o
+[ 50%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cast/c_enc.c.o
+[ 50%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_conn.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cast/c_ofb64.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_dgram.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cast/c_skey.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_fd.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/chacha/chacha.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_file.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_mem.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cmac/cm_ameth.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cmac/cm_pmeth.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_null.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bio/bss_sock.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/cmac/cmac.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_add.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/comp/c_rle.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_asm.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/comp/c_zlib.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/comp/comp_err.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/comp/comp_lib.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/conf/conf_api.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/conf/conf_def.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_blind.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/conf/conf_err.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/conf/conf_lib.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_const.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_ctx.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/conf/conf_mall.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/conf/conf_mod.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_depr.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_div.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/conf/conf_sap.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_err.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/curve25519/curve25519-generic.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_exp.c.o
+[ 51%] Building C object src/external/libressl-2.8.3/CMakeFiles/crypto44.dir/crypto/curve25519/curve25519.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_exp2.c.o
+[ 51%] Building C object src/external/libressl-3.3.6/CMakeFiles/crypto46.dir/crypto/bn/bn_gcd.c.o

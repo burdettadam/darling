@@ -1,0 +1,146 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--parallel",
+    "2"
+  ],
+  "expected_root": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "expected_server": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "configure_receipt": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configure-9.json",
+  "configure_receipt_sha256": "ee06c27ce4261676423961d69a949f27c26bdd4d114d2bc6ee7a00b7a0de1d26",
+  "max_seconds": 1200,
+  "reserve_bytes": 3221225472,
+  "jobs": 2,
+  "source_before": {
+    "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+    "server_head": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+    "root_status": "",
+    "server_status": ""
+  },
+  "system_installation": false,
+  "guest_execution": false,
+  "executed": true,
+  "status": "build_failed",
+  "exit_code": 2,
+  "seconds": 350.261,
+  "source_after": {
+    "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+    "server_head": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_unchanged": true,
+  "tools": [
+    {
+      "path": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "resolved": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "sha256": "57452fa01ed0f69552c06d3e25edd0d9375347b982dfb709393526cb45396d6b"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "resolved": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "resolved": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+    }
+  ],
+  "samples": [
+    {
+      "time_utc": "2026-12-03T17:54:58.470953+00:00",
+      "elapsed_seconds": 0.0,
+      "available_disk_bytes": 11253456896,
+      "available_memory_bytes": 9306001408
+    },
+    {
+      "time_utc": "2026-12-03T17:54:58.491873+00:00",
+      "elapsed_seconds": 0.021,
+      "available_disk_bytes": 11253452800,
+      "available_memory_bytes": 9305845760
+    },
+    {
+      "time_utc": "2026-12-03T17:55:28.512694+00:00",
+      "elapsed_seconds": 30.042,
+      "available_disk_bytes": 11229601792,
+      "available_memory_bytes": 9101336576
+    },
+    {
+      "time_utc": "2026-12-03T17:55:58.523660+00:00",
+      "elapsed_seconds": 60.053,
+      "available_disk_bytes": 11219959808,
+      "available_memory_bytes": 9033277440
+    },
+    {
+      "time_utc": "2026-12-03T17:56:28.542052+00:00",
+      "elapsed_seconds": 90.071,
+      "available_disk_bytes": 11206955008,
+      "available_memory_bytes": 9051283456
+    },
+    {
+      "time_utc": "2026-12-03T17:56:58.560051+00:00",
+      "elapsed_seconds": 120.089,
+      "available_disk_bytes": 11194626048,
+      "available_memory_bytes": 9135558656
+    },
+    {
+      "time_utc": "2026-12-03T17:57:28.580492+00:00",
+      "elapsed_seconds": 150.11,
+      "available_disk_bytes": 11186077696,
+      "available_memory_bytes": 9069563904
+    },
+    {
+      "time_utc": "2026-12-03T17:57:58.602318+00:00",
+      "elapsed_seconds": 180.131,
+      "available_disk_bytes": 11179130880,
+      "available_memory_bytes": 9029214208
+    },
+    {
+      "time_utc": "2026-12-03T17:58:28.626134+00:00",
+      "elapsed_seconds": 210.155,
+      "available_disk_bytes": 11169828864,
+      "available_memory_bytes": 9030242304
+    },
+    {
+      "time_utc": "2026-12-03T17:58:58.648521+00:00",
+      "elapsed_seconds": 240.178,
+      "available_disk_bytes": 11160092672,
+      "available_memory_bytes": 8974983168
+    },
+    {
+      "time_utc": "2026-12-03T17:59:28.668383+00:00",
+      "elapsed_seconds": 270.198,
+      "available_disk_bytes": 11152228352,
+      "available_memory_bytes": 9001299968
+    },
+    {
+      "time_utc": "2026-12-03T17:59:58.691878+00:00",
+      "elapsed_seconds": 300.221,
+      "available_disk_bytes": 11145302016,
+      "available_memory_bytes": 8932728832
+    },
+    {
+      "time_utc": "2026-12-03T18:00:28.705035+00:00",
+      "elapsed_seconds": 330.234,
+      "available_disk_bytes": 11138666496,
+      "available_memory_bytes": 8881750016
+    },
+    {
+      "time_utc": "2026-12-03T18:00:46.711699+00:00",
+      "elapsed_seconds": 348.241,
+      "available_disk_bytes": 11132035072,
+      "available_memory_bytes": 9102446592
+    }
+  ],
+  "log": "full-normal-cli-1d8f70d-attempt-7.log",
+  "log_sha256": "7c838fae4350456bf8cc47dfab0946b97825258fe8a3f342c91b2f740d28b2b7",
+  "log_bytes": 182884,
+  "progress": "full-normal-cli-1d8f70d-attempt-7-progress.jsonl",
+  "first_error_line": 1733,
+  "error_context": "full-normal-cli-1d8f70d-attempt-7-error-context.txt",
+  "monitor_error": null,
+  "automatic_retry": false
+}

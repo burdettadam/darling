@@ -1,0 +1,14 @@
+{
+  "phase": "recorder bootstrap before request.json or test launch",
+  "tests_started": false,
+  "observed_files": [
+    "before.json",
+    "source/"
+  ],
+  "source_inputs": 2704,
+  "clang_which": null,
+  "compiler_selection": "CLANG=shutil.which('clang') yields None in the current execution environment",
+  "interpretation": "Recorder did not reach subprocess test invocation; this is not a failed implementation test. Original stderr was not retained before tool-output truncation.",
+  "implementation_source_changed_since_snapshot": false,
+  "recorder_sha256": "ed283d2f398075b9fb262ec631cc18dc6fb073ecde6cc50db757512ab2b7b604"
+}

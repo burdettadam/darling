@@ -1,0 +1,1558 @@
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSXMLParser.h:219:1: note: method 'initWithContentsofURL:' declared here
+  219 | - (instancetype) initWithContentsofURL: (NSURL *) url;
+      | ^
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/aname_to_localname.c.o
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCInterface.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCInterface.m:259:39: warning: comparison of distinct pointer types ('NSSet<Class> *' and 'NSNull *') [-Wcompare-distinct-pointer-types]
+  259 |         return (target[argumentIndex] == [NSNull null]) ? nil : target[argumentIndex];
+      |                 ~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCInterface.m:283:39: warning: comparison of distinct pointer types ('NSXPCInterface *' and 'NSNull *') [-Wcompare-distinct-pointer-types]
+  283 |         return (target[argumentIndex] == [NSNull null]) ? nil : target[argumentIndex];
+      |                 ~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCInterface.m:307:52: warning: comparison of distinct pointer types ('NSSet<Class> *' and 'NSNull *') [-Wcompare-distinct-pointer-types]
+  307 |         return (xpc_type_t)((target[argumentIndex] == [NSNull null]) ? nil : target[argumentIndex]);
+      |                              ~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCInterface.m:409:39: warning: comparison of distinct pointer types ('NSXPCInterface *' and 'NSNull *') [-Wcompare-distinct-pointer-types]
+  409 |         return (target[argumentIndex] == [NSNull null]) ? nil : target[argumentIndex];
+      |                 ~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCInterface.m:431:27: warning: comparison of distinct pointer types ('NSXPCInterface *' and 'NSNull *') [-Wcompare-distinct-pointer-types]
+  431 |             if (target[i] != [NSNull null]) {
+      |                 ~~~~~~~~~ ^  ~~~~~~~~~~~~~
+5 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCConnection.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/appdefault.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnectionInternal.h:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSCFTSDKeys.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:538:66: warning: implicit conversion from 'unsigned long' to 'double' changes value from 18446744073709551615 to 18446744073709551616 [-Wimplicit-const-int-float-conversion]
+  538 |     return (CFHashCode)(integralHash + (CFHashCode)((d - dInt) * ULONG_MAX));
+      |                                                                ~ ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/limits.h:79:25: note: expanded from macro 'ULONG_MAX'
+   79 | #define ULONG_MAX       0xffffffffffffffffUL    /* max unsigned long */
+      |                         ^~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSCFTSDKeys.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation/ForFoundationOnly.h:604:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/Foundation.h:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:145:76: warning: passing 'void **' to parameter of type 'const void **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  145 |         CFDictionaryGetValueIfPresent(_imports, (void*)proxy._proxyNumber, &value);
+      |                                                                            ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:539:94: note: passing argument to parameter 'value' here
+  539 | Boolean CFDictionaryGetValueIfPresent(CFDictionaryRef theDict, const void *key, const void **value);
+      |                                                                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:155:80: warning: passing 'void **' to parameter of type 'const void **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  155 |         if (CFDictionaryGetValueIfPresent(_imports, (void*)proxy._proxyNumber, &value)) {
+      |                                                                                ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:539:94: note: passing argument to parameter 'value' here
+  539 | Boolean CFDictionaryGetValueIfPresent(CFDictionaryRef theDict, const void *key, const void **value);
+      |                                                                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:553:50: warning: instance method '-_initWithConnection:exportedObject:interface:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  553 |             return [[[_NSXPCDistantObject alloc] _initWithConnection: self exportedObject: objectToReplace interface: interface] autorelease];
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSXPCDistantObject.h:35:12: note: receiver is instance of class declared here
+   35 | @interface _NSXPCDistantObject : NSObject <NSSecureCoding, NSXPCProxyCreating> {
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:666:41: warning: instance method '-_addAttachedObject:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  666 |                             [invocation _addAttachedObject: object];
+      |                                         ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSInvocation.h:5:12: note: receiver is instance of class declared here
+    5 | @interface NSInvocation : NSObject
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:751:25: warning: instance method '-_addAttachedObject:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  751 |             [invocation _addAttachedObject: progress];
+      |                         ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSInvocation.h:5:12: note: receiver is instance of class declared here
+    5 | @interface NSInvocation : NSObject
+      |            ^
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/asn1_glue.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:1026:65: warning: instance method '-_addAttachedObject:' not found (return type defaults to 'id') [-Wobjc-method-access]
+ 1026 |                                                     [invocation _addAttachedObject: object];
+      |                                                                 ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSBlockInvocation.h:5:12: note: receiver is instance of class declared here
+    5 | @interface NSBlockInvocation : NSInvocation
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:1049:37: warning: instance method '-_addAttachedObject:' not found (return type defaults to 'id') [-Wobjc-method-access]
+ 1049 |                         [invocation _addAttachedObject: forwardingBlock];
+      |                                     ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSInvocation.h:5:12: note: receiver is instance of class declared here
+    5 | @interface NSInvocation : NSObject
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnection.m:1424:17: warning: method definition for '_initWithConnection:' not found [-Wincomplete-implementation]
+ 1424 | @implementation NSXPCListenerEndpoint (NSXPCPrivateStuff)
+      |                 ^
+ 1425 | 
+ 1426 | - (xpc_endpoint_t)_endpoint
+ 1427 | {
+ 1428 |     return _endpoint;
+ 1429 | }
+ 1430 | 
+ 1431 | - (void)set_endpoint: (xpc_endpoint_t)endpoint
+ 1432 | {
+ 1433 |     [_endpoint release];
+ 1434 |     _endpoint = [endpoint retain];
+ 1435 | }
+ 1436 | 
+ 1437 | @end
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSXPCConnection_Private.h:28:1: note: method '_initWithConnection:' declared here
+   28 | - (instancetype)_initWithConnection: (xpc_connection_t)connection;
+      | ^
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/auth_context.c.o
+13 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCCoder.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSXPCDistantObject.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/build_ap_req.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/_NSXPCDistantObject.m:26:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnectionInternal.h:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCDecoder.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCDecoder.m:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/NSInvocationInternal.h:3:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCDecoder.m:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCDecoder.m:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCConnectionInternal.h:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCDecoder.m:187:58: warning: passing 'const struct NSXPCObject *' to parameter of type 'struct NSXPCObject *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  187 |     if (!_NSXPCSerializationTypeOfObject(&_deserializer, object, &marker)) {
+      |                                                          ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCSerialization.h:271:101: note: passing argument to parameter 'object' here
+  271 | Boolean _NSXPCSerializationTypeOfObject(struct NSXPCDeserializer* deserializer, struct NSXPCObject* object, unsigned char* outType);
+      |                                                                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCDecoder.m:228:29: warning: assigning to 'struct NSXPCObject *' from 'const struct NSXPCObject *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  228 |                 _collection = object;
+      |                             ^ ~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCDecoder.m:550:53: warning: receiver 'NSNull' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+  550 |     if (!_currentWhitelist || _currentWhitelist == [NSNull null]) {
+      |                                                     ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFBase.h:251:8: note: forward declaration of class here
+  251 | @class NSNull;
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCDecoder.m:550:60: warning: class method '+null' not found (return type defaults to 'id') [-Wobjc-method-access]
+  550 |     if (!_currentWhitelist || _currentWhitelist == [NSNull null]) {
+      |                                                            ^~~~
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/build_auth.c.o
+8 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCEncoder.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCEncoder.m:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/NSInvocationInternal.h:3:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+2 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCSerialization.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/cache.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCSerializationObjC.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCSerializationObjC.m:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/NSInvocationInternal.h:3:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSXPCSerializationObjC.m:269:37: warning: sending 'const char *' to parameter of type 'void *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  269 |                     [data getBytes: str length: [data length]];
+      |                                     ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSData.h:62:26: note: passing argument to parameter 'buffer' here
+   62 | - (void)getBytes:(void *)buffer length:(NSUInteger)length;
+      |                          ^
+3 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSZone.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/changepw.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteHashTable.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteHashTable.m:39:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsInternal.h:3:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteHashTable.m:46:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsArchiving.h:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteHashTable.m:316:7: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  316 |       NSCAssert(concreteClass != Nil, NSInternalInconsistencyException);
+      |       ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSException.h:49:45: note: expanded from macro 'NSCAssert'
+   49 |             lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+      |                                             ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteHashTable.m:316:7: note: treat the string as an argument to avoid this
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSException.h:49:45: note: expanded from macro 'NSCAssert'
+   49 |             lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteHashTable.m:1147:28: warning: 'NSHashTable' may not respond to 'sizeInBytesExcluding:'
+ 1147 |   NSUInteger    size = [super sizeInBytesExcluding: exclude];
+      |                         ~~~~~ ^
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/codec.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/config_file.c.o
+4 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteMapTable.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteMapTable.m:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsInternal.h:3:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteMapTable.m:41:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSPointerFunctionsArchiving.h:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteMapTable.m:474:7: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+  474 |       NSCAssert(concreteClass != Nil, NSInternalInconsistencyException);
+      |       ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSException.h:49:45: note: expanded from macro 'NSCAssert'
+   49 |             lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+      |                                             ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteMapTable.m:474:7: note: treat the string as an argument to avoid this
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSException.h:49:45: note: expanded from macro 'NSCAssert'
+   49 |             lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteMapTable.m:1350:100: warning: format specifies type 'id' but the argument has type 'SEL' [-Wformat]
+ 1350 |     [NSException raise: NSInvalidArgumentException format: @"%@ requires key and value functions", _cmd];
+      |                                                              ~~                                    ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSConcreteMapTable.m:1520:28: warning: 'NSMapTable' may not respond to 'sizeInBytesExcluding:'
+ 1520 |   NSUInteger    size = [super sizeInBytesExcluding: exclude];
+      |                         ~~~~~ ^
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/constants.c.o
+5 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCallBacks.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/context.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSCallBacks.m:272:13: warning: instance method '-describe' not found (return type defaults to 'id') [-Wobjc-method-access]
+  272 |   return [o describe];
+      |             ^~~~~~~~
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSpellServer.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSpellEngine.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileWrapper.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapper.m:231:46: warning: data argument not used by format string [-Wformat-extra-args]
+  231 |         if (NSDebugEnabled) NSLog(@"NSFileWrapper", @"initWithPath: %@", path);
+      |                                   ~~~~~~~~~~~~~~~~  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapper.m:190:17: warning: method definition for 'initWithSerializedRepresentation:' not found [-Wincomplete-implementation]
+  190 | @implementation NSFileWrapper
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSFileWrapper.h:28:1: note: method 'initWithSerializedRepresentation:' declared here
+   28 | - (id)initWithSerializedRepresentation:(NSData *)serializeRepresentation;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapper.m:190:17: warning: method definition for 'writeToURL:options:originalContentsURL:error:' not found [-Wincomplete-implementation]
+  190 | @implementation NSFileWrapper
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSFileWrapper.h:37:1: note: method 'writeToURL:options:originalContentsURL:error:' declared here
+   37 | - (BOOL)writeToURL:(NSURL *)url options:(NSFileWrapperWritingOptions)options originalContentsURL:(NSURL *)originalContentsURL error:(NSError **)outError;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapper.m:190:17: warning: method 'encodeWithCoder:' in protocol 'NSCoding' not implemented [-Wprotocol]
+  190 | @implementation NSFileWrapper
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSObject.h:22:1: note: method 'encodeWithCoder:' declared here
+   22 | - (void)encodeWithCoder:(NSCoder *)aCoder;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapper.m:190:17: warning: method 'initWithCoder:' in protocol 'NSCoding' not implemented [-Wprotocol]
+  190 | @implementation NSFileWrapper
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSObject.h:23:1: note: method 'initWithCoder:' declared here
+   23 | - (id)initWithCoder:(NSCoder *)aDecoder;
+      | ^
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/convert_creds.c.o
+5 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileWrapperSerialization.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapperSerialization.m:155:55: warning: instance method '-path' not found (return type defaults to 'id') [-Wobjc-method-access]
+  155 |         return [[[wrapper symbolicLinkDestinationURL] path] dataUsingEncoding: NSUTF8StringEncoding];
+      |                                                       ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFBase.h:261:8: note: receiver is instance of class declared here
+  261 | @class NSURL;
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapperSerialization.m:421:50: warning: instance method '-initSymbolicLinkWithDestination:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  421 |                 result = [[[NSFileWrapper alloc] initSymbolicLinkWithDestination: destination] autorelease];
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSFileWrapper.h:15:12: note: receiver is instance of class declared here
+   15 | @interface NSFileWrapper : NSObject<NSCoding> {
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapperSerialization.m:453:53: warning: instance method '-initSymbolicLinkWithDestination:' not found (return type defaults to 'id') [-Wobjc-method-access]
+  453 |                     child = [[[NSFileWrapper alloc] initSymbolicLinkWithDestination: destination] autorelease];
+      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSFileWrapper.h:15:12: note: receiver is instance of class declared here
+   15 | @interface NSFileWrapper : NSObject<NSCoding> {
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileWrapperSerialization.m:502:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  502 | - (id) initWithSerializedRepresentation: (NSData *) serialized {
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSFileWrapper.h:28:1: note: method 'initWithSerializedRepresentation:' declared here
+   28 | - (id)initWithSerializedRepresentation:(NSData *)serializeRepresentation;
+      | ^
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/copy_host_realm.c.o
+4 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAppleEventDescriptor.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crc.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAppleEventManager.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManager.m:7:17: warning: method definition for 'currentAppleEvent' not found [-Wincomplete-implementation]
+    7 | @implementation NSAppleEventManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:15:1: note: method 'currentAppleEvent' declared here
+   15 | - (NSAppleEventDescriptor *)currentAppleEvent;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManager.m:7:17: warning: method definition for 'currentReplyAppleEvent' not found [-Wincomplete-implementation]
+    7 | @implementation NSAppleEventManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:16:1: note: method 'currentReplyAppleEvent' declared here
+   16 | - (NSAppleEventDescriptor *)currentReplyAppleEvent;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManager.m:7:17: warning: method definition for 'dispatchRawAppleEvent:withRawReply:handlerRefCon:' not found [-Wincomplete-implementation]
+    7 | @implementation NSAppleEventManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:18:1: note: method 'dispatchRawAppleEvent:withRawReply:handlerRefCon:' declared here
+   18 | - (OSErr)dispatchRawAppleEvent:(const AppleEvent *)theAppleEvent
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManager.m:7:17: warning: method definition for 'removeEventHandlerForEventClass:andEventID:' not found [-Wincomplete-implementation]
+    7 | @implementation NSAppleEventManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:21:1: note: method 'removeEventHandlerForEventClass:andEventID:' declared here
+   21 | - (void)removeEventHandlerForEventClass:(AEEventClass)eventClass
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManager.m:7:17: warning: method definition for 'setEventHandler:andSelector:forEventClass:andEventID:' not found [-Wincomplete-implementation]
+    7 | @implementation NSAppleEventManager
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:26:1: note: method 'setEventHandler:andSelector:forEventClass:andEventID:' declared here
+   26 | - (void)setEventHandler:(id)handler
+      | ^
+5 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAppleEventManagerHandlers.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/creds.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManagerHandlers.m:171:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  171 | - (NSAppleEventDescriptor *) currentAppleEvent {
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:15:1: note: method 'currentAppleEvent' declared here
+   15 | - (NSAppleEventDescriptor *)currentAppleEvent;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManagerHandlers.m:175:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  175 | - (NSAppleEventDescriptor *) currentReplyAppleEvent {
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:16:1: note: method 'currentReplyAppleEvent' declared here
+   16 | - (NSAppleEventDescriptor *)currentReplyAppleEvent;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManagerHandlers.m:162:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  162 | - (void) removeEventHandlerForEventClass: (AEEventClass) eventClass andEventID: (AEEventID) eventID {
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:21:1: note: method 'removeEventHandlerForEventClass:andEventID:' declared here
+   21 | - (void)removeEventHandlerForEventClass:(AEEventClass)eventClass
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSAppleEventManagerHandlers.m:139:1: warning: category is implementing a method which will also be implemented by its primary class [-Wobjc-protocol-method-implementation]
+  139 | - (void) setEventHandler: (id) handler
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSAppleEventManager.h:26:1: note: method 'setEventHandler:andSelector:forEventClass:andEventID:' declared here
+   26 | - (void)setEventHandler:(id)handler
+      | ^
+4 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateComponentsFormatter.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-aes.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMeasurementFormatter.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-algs.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMetadata.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSExtensionContext.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-arcfour.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSExtensionItem.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSISO8601DateFormatter.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptObjectSpecifiers.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-des-common.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptCoercionHandler.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptCommand.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-des.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptCommandDescription.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptClassDescription.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSScriptClassDescription.m:28:13: warning: receiver 'NSMethodSignature' is a forward class and corresponding @interface may not exist [-Wreceiver-forward-class]
+   28 |     return [NSMethodSignature signatureWithObjCTypes: "v@:"];
+      |             ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:13:18: note: forward declaration of class here
+   13 | @class NSString, NSMethodSignature, NSInvocation;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSScriptClassDescription.m:28:31: warning: class method '+signatureWithObjCTypes:' not found (return type defaults to 'id') [-Wobjc-method-access]
+   28 |     return [NSMethodSignature signatureWithObjCTypes: "v@:"];
+      |                               ^~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptExecutionContext.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptStandardSuiteCommands.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-des3.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptSuiteRegistry.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptWhoseTests.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserNotification.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-evp.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserScriptTask.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-null.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateInterval.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateIntervalFormatter.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-pk.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPersonNameComponents.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSGarbageCollector.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnarchiver.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-rand.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDeserializer.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto-stubs.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSHFSFileTypes.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMeasurement.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/crypto.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSMeasurement.m:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnit.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUnit.m:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDimension.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSDimension.m:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnitConverter.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUnitConverter.m:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnitConverterLinear.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSUnitConverterLinear.m:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:120:11: warning: 'NSDecodingFailurePolicy' is only available on macOS 10.13 or newer [-Wunguarded-availability-new]
+  120 | @property NSDecodingFailurePolicy decodingFailurePolicy;
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSCoder.h:5:28: note: 'NSDecodingFailurePolicy' has been marked as being introduced in macOS 10.13 here, but the deployment target is macOS 10.10.0
+    5 | typedef NS_ENUM(NSInteger, NSDecodingFailurePolicy) {
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSKeyedArchiver.h:91:12: note: annotate 'NSKeyedUnarchiver' with an availability attribute to silence this warning
+   91 | @interface NSKeyedUnarchiver : NSCoder
+      |            ^
+1 warning generated.
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnitDimensions.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/data.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/deprecated.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/derived-key-test.c.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDeprecatedKeyValueCoding.m.o
+[ 27%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCFType.m.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/doxygen.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSCFType.m:2:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/CFInternal.h:48:45: warning: 'NSObject' may not respond to 'descriptionWithLocale:'
+   48 |         NSString *desc = [(NSObject *)value descriptionWithLocale:(id)formatOpts];
+      |                           ~~~~~~~~~~~~~~~~~ ^
+1 warning generated.
+[ 27%] Built target Foundation_obj
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_wind.dir/lib/wind/icu.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/eai_to_heim_errno.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_wind.dir/lib/wind/utf8.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/error_string.c.o
+[ 27%] Linking C static library libheim_wind.a
+[ 27%] Built target heim_wind
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_gssapi_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_krb5_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/expand_hostname.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/expand_path.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_pkcs12_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_pkcs8_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_pkcs9_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/fast.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_pkinit_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_pku2u_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-defs.dir/gen/asn1-generate-template/asn1-generate-template/asn1_spnego_asn1.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/fcache.c.o
+[ 27%] Linking C static library libheim_asn1-defs.a
+[ 27%] Built target heim_asn1-defs
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_com_err.dir/lib/com_err/com_err.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_com_err.dir/lib/com_err/error.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/free_host_realm.c.o
+[ 27%] Linking C static library libheim_com_err.a
+[ 27%] Built target heim_com_err
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/base64.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/bswap.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/free.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/cloexec.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/closefrom.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/generate_seq_number.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/concat.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/generate_subkey.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/ct.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_addrs.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/dumpdata.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/ecalloc.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_cred.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/emalloc.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/environment.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/eread.c.o
+[ 27%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_default_principal.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/erealloc.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/esetenv.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_default_realm.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/estrdup.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_for_creds.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/ewrite.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/get_default_username.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/getnameinfo_verified.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_host_realm.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/hex.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_in_tkt.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/issuid.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/net_read.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/get_port.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/net_write.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/init_creds_pw.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/parse_bytes.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/parse_time.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/parse_units.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/krb5/init_creds_pw.c:4297:52: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4297 |                     uuid_array = NEHelperCacheCopyAppUUIDMapping(delegate_bundle, NULL);
+      |                                                                  ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/NEHelperClient.h:3:52: note: passing argument to parameter here
+    3 | xpc_object_t NEHelperCacheCopyAppUUIDMapping(char *, void *unknown);
+      |                                                    ^
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/rand.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/resolve.c.o
+1 warning generated.
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/rkcf.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/init_creds.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/roken_gethostby.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/kcm.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/rtbl.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/socket.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/keyblock.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/strlwr.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/strpool.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/keytab_any.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/strsep_copy.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/keytab_file.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/strupr.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken.dir/lib/roken/xfree.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/keytab_keyfile.c.o
+[ 28%] Linking C static library libheim_roken.a
+[ 28%] Built target heim_roken
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/keytab_memory.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/keytab.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/closefrom.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/ct.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/kkdcp.m.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/ecalloc.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/emalloc.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/krbhst-test.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/erealloc.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/get_default_username.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/krbhst.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/get_window_size.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/getarg.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/kuserok.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/k_getpwnam.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/k_getpwuid.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/log.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/mini_inetd.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/rand.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/krb5/log.c:284:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/simple_exec.c.o
+1 warning generated.
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mcache.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/strcollect.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/timeval.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/misc.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/tm2time.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/write_pid.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mit_glue.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_roken-application.dir/lib/roken/xfree.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mk_error.c.o
+[ 28%] Linking C static library libheim_roken-application.a
+[ 28%] Built target heim_roken-application
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_vers.dir/lib/vers/print_version.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mk_priv.c.o
+[ 28%] Linking C static library libheim_vers.a
+[ 28%] Built target heim_vers
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/asn1_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/gkrb5_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/hc_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/hdb_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/heim_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mk_rep.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/hx509_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/k524_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/kadm5_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/krb_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/krb5_err.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mk_req_ext.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_error-tables.dir/gen/error-tables/error-tables/wind_err.c.o
+[ 28%] Linking C static library libheim_error-tables.a
+[ 28%] Built target heim_error-tables
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ca.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mk_req.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/cert.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/mk_safe.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/n-fold.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/net_read.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/cms.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/net_write.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/collector.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/pac.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/crypto.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/hx509/crypto.c:474:27: warning: incompatible pointer types passing 'EC_KEY *' (aka 'struct EC_KEY *') to parameter of type 'ECDSA *' (aka 'struct ECDSA *') [-Wincompatible-pointer-types]
+  474 |              sig->data, &siglen, signer->private_key.ecdsa);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/hcrypto/ecdsa.h:60:49: note: passing argument to parameter here
+   60 |                unsigned char *, unsigned int *, ECDSA *);
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/hx509/crypto.c:2095:17: warning: incompatible pointer types passing 'EC_KEY *' (aka 'struct EC_KEY *') to parameter of type 'ECDSA *' (aka 'struct ECDSA *') [-Wincompatible-pointer-types]
+ 2095 |             ECDSA_free(key->private_key.ecdsa);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/hcrypto/ecdsa.h:96:27: note: passing argument to parameter here
+   96 | void    ECDSA_free(ECDSA *);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/hx509/crypto.c:2161:13: warning: incompatible pointer types passing 'EC_KEY *' (aka 'struct EC_KEY *') to parameter of type 'ECDSA *' (aka 'struct ECDSA *') [-Wincompatible-pointer-types]
+ 2161 |         ECDSA_free(key->private_key.ecdsa);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/hcrypto/ecdsa.h:96:27: note: passing argument to parameter here
+   96 | void    ECDSA_free(ECDSA *);
+      |                           ^
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/padata.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/pcache.c.o
+3 warnings generated.
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/doxygen.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/env.c.o
+[ 28%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/pfs.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/error.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/file.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/pkinit.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/keyset.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/plugin.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ks_dir.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ks_file.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/principal.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ks_keychain.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/prompter_posix.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ks_mem.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ks_null.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/rd_cred.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ks_p11.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/rd_error.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/ks_p12.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/rd_priv.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/lock.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/rd_rep.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/name.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/rd_req.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/peer.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/print.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/rd_safe.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/read_message.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/req.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hx509.dir/lib/hx509/revoke.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/recvauth.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/replay.c.o
+[ 29%] Linking C static library libheim_hx509.a
+[ 29%] Built target heim_hx509
+[ 29%] Generating lib/ipc/heim_ipc_asyncUser.c, lib/ipc/heim_ipc_async.h, lib/ipc/heim_ipc_asyncServer.c, lib/ipc/heim_ipc_asyncServer.h, lib/ipc/heim_ipc_asyncXtraceMig.c
+[ 29%] Generating lib/ipc/heim_ipcUser.c, lib/ipc/heim_ipc.h, lib/ipc/heim_ipcServer.c, lib/ipc/heim_ipcServer.h, lib/ipc/heim_ipcXtraceMig.c
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_ipc-client.dir/lib/ipc/client.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/salt-aes.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_ipc-client.dir/lib/ipc/common.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/salt-arcfour.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_ipc-client.dir/lib/ipc/heim_ipc_asyncServer.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_ipc-client.dir/lib/ipc/heim_ipcUser.c.o
+[ 29%] Linking C static library libheim_ipc-client.a
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/salt-des.c.o
+[ 29%] Built target heim_ipc-client
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/bn.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/common.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/salt-des3.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/dh-cdsa.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/dh-sf.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/dh.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/salt.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/ecdsa.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/send_to_kdc.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/engine.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/krb5/send_to_kdc.c:283:60: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  283 |         xpc_object_t uuid_array = NEHelperCacheCopyAppUUIDMapping(signingIdentity, NULL);
+      |                                                                   ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/NEHelperClient.h:3:52: note: passing argument to parameter here
+    3 | xpc_object_t NEHelperCacheCopyAppUUIDMapping(char *, void *unknown);
+      |                                                    ^
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/evp-cc.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/evp.c.o
+1 warning generated.
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/sendauth.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/pkcs5.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/set_default_realm.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/pkcs12.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/sock_principal.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/rsa-cdsa.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/rsa-sf.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/stat-kerberos.m.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/rsa.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/ui.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/stat.m.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_hcrypto.dir/lib/hcrypto/validate.c.o
+[ 29%] Linking C static library libheim_hcrypto.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_hcrypto.a(dh-sf.c.o) has no symbols
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/store_emem.c.o
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_hcrypto.a(dh-sf.c.o) has no symbols
+[ 29%] Built target heim_hcrypto
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_heimbase.dir/base/abort.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_heimbase.dir/base/cf.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/store_fd.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_heimbase.dir/base/json.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/store_mem.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_heimbase.dir/base/log.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/store-int.c.o
+[ 29%] Linking C static library libheim_heimbase.a
+[ 29%] Built target heim_heimbase
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-hx509.dir/gen/asn1-generate-template/asn1-generate-template/asn1_cms_asn1.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/store.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-hx509.dir/gen/asn1-generate-template/asn1-generate-template/asn1_ocsp_asn1.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-hx509.dir/gen/asn1-generate-template/asn1-generate-template/asn1_pkcs10_asn1.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-hx509.dir/gen/asn1-generate-template/asn1-generate-template/asn1_rfc2459_asn1.c.o
+[ 29%] Linking C static library libheim_asn1-hx509.a
+[ 29%] Built target heim_asn1-hx509
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/test_rfc3961.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_asn1-digest.dir/gen/asn1-generate-template/asn1-generate-template/asn1_digest_asn1.c.o
+[ 29%] Linking C static library libheim_asn1-digest.a
+[ 29%] Built target heim_asn1-digest
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/8003.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/ticket.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/accept_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/time.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/acquire_cred.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/tkt.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/transited.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/add_cred.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/verify_init.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/address_to_krb5addr.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/verify_user.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/aeap.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/version.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/arcfour.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/warn.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/authorize_localname.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/write_message.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/canonicalize_name.c.o
+[ 29%] Building C object src/external/Heimdal/CMakeFiles/heim_krb5.dir/lib/krb5/xcache.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/ccache_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/cfx.c.o
+[ 29%] Linking C static library libheim_krb5.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(codec.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(convert_creds.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(crypto-des.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(doxygen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(get_in_tkt.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_any.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_keyfile.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_memory.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(mit_glue.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(salt-des.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(codec.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(convert_creds.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(crypto-des.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(doxygen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(get_in_tkt.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_any.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_keyfile.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_memory.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(mit_glue.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(salt-des.c.o) has no symbols
+[ 29%] Built target heim_krb5
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-spnego.dir/spnego/accept_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-spnego.dir/spnego/compat.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/compare_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-spnego.dir/spnego/context_stubs.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-spnego.dir/spnego/cred_stubs.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/compat.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-spnego.dir/spnego/external.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/context_time.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-spnego.dir/spnego/init_sec_context.c.o
+[ 29%] Linking C static library libgss-spnego.a
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/copy_ccache.c.o
+[ 29%] Built target gss-spnego
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/mech/context.c:41:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/mech/context.c:268:13: warning: format specifies type 'char *' but the argument has type 'void *' [-Wformat]
+  266 |         values[4] = CFStringCreateWithFormat(NULL, NULL, CFSTR("%.*s"),
+      |                                                                 ~~~~
+  267 |                                                (int)mg->min_error.length,
+  268 |                                                mg->min_error.value);
+      |                                                ^~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/creds.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_accept_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/decapsulate.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_acquire_cred_ex.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/delete_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_acquire_cred_ext.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_acquire_cred_with_password.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/display_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_acquire_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/display_status.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_add_cred_with_password.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_add_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/duplicate_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_add_oid_set_member.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_aeap.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/encapsulate.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_authorize_localname.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/export_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_buffer_set.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_canonicalize_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/export_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_cb.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/external.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_compare_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_context_time.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/get_mic.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_create_empty_oid_set.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_cred_hold.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/import_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/import_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_decapsulate_token.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_delete_name_attribute.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/indicate_mechs.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_delete_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_destroy_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/init_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_display_name_ext.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_display_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/init.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_display_status.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/inquire_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_duplicate_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_duplicate_oid.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/inquire_cred_by_mech.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_encapsulate_token.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_export_name_composite.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/inquire_cred_by_oid.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_export_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_export_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/inquire_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_get_mic.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/inquire_mechs_for_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_get_name_attribute.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_import_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/inquire_names_for_mech.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_import_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_indicate_mechs.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/inquire_sec_context_by_oid.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_init_sec_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/iter_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_context.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_cred_by_mech.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/pname_to_uid.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_cred_by_oid.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/prf.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_mechs_for_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/process_context_token.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/release_buffer.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_names_for_mech.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_inquire_sec_context_by_oid.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/release_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_iter_cred.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/release_name.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_krb5.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/sequence.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_mech_switch.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/set_cred_option.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_mo.c.o
+[ 29%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/set_sec_context_option.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_names.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/store_cred.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_oid_equal.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/ticket_flags.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_oid_to_str.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/unwrap.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_oid.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_pname_to_uid.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/verify_mic.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_process_context_token.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_pseudo_random.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-krb5.dir/krb5/wrap.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_release_buffer.c.o
+[ 30%] Linking C static library libgss-krb5.a
+[ 30%] Built target gss-krb5
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/accept_sec_context.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_release_cred.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_release_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/acquire_cred.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_release_oid_set.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/add_cred.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_release_oid.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/canonicalize_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_seal.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/compare_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_set_cred_option.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_set_name_attribute.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/context_time.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_set_sec_context_option.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/creds.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_sign.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/crypto.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_store_cred.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_test_oid_set_member.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/delete_sec_context.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_unseal.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/digest.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_unwrap.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/display_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_utils.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_verify_mic.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/duplicate_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_verify.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/export_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_wrap_size_limit.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/export_sec_context.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-mechglue.dir/mech/gss_wrap.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/external.c.o
+[ 30%] Linking C static library libgss-mechglue.a
+[ 30%] Built target gss-mechglue
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/accept_sec_context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/accept_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/accept_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/accept_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/accept_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/accept_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/import_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/accept_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/acquire_cred.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/acquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/acquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/acquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/acquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/acquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/import_sec_context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/acquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/add_cred.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/add_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/add_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/add_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/add_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/add_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/indicate_mechs.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/add_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/canonicalize_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/canonicalize_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/canonicalize_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/canonicalize_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/canonicalize_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/canonicalize_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/init_sec_context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/canonicalize_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/compare_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/compare_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/compare_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/compare_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/compare_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/compare_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/compare_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/inquire_context.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/context_time.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/context_time.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/context_time.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/context_time.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/context_time.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/context_time.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/context_time.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/inquire_cred_by_mech.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/crypto.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/crypto.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/crypto.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/crypto.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/crypto.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/crypto.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/crypto.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/inquire_mechs_for_name.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/delete_sec_context.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/inquire_names_for_mech.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/delete_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/delete_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/delete_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/delete_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/delete_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/delete_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/display_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/inquire_sec_context_by_oid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:

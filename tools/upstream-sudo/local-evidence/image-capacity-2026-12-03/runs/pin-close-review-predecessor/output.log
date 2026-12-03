@@ -1,0 +1,57 @@
+test_shared_image_pins_with_actual_descriptor_budget (__main__.GenerationAuthority.test_shared_image_pins_with_actual_descriptor_budget) ... FAIL
+test_large_complete_image_with_actual_publisher_and_pins (__main__.GenerationAuthority.test_large_complete_image_with_actual_publisher_and_pins) ... FAIL
+
+======================================================================
+FAIL: test_shared_image_pins_with_actual_descriptor_budget (__main__.GenerationAuthority.test_shared_image_pins_with_actual_descriptor_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 341, in test_shared_image_pins_with_actual_descriptor_budget
+    self.consumer('shared-pins')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 58, in consumer
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : PASS: many-object image retains actual live native descriptors
+PASS: real exhausted join refuses without exposing an authority or replacing the input
+PASS: prepublication descriptor exhaustion leaves no checkpoint and releases temporary descriptors
+PASS: typed construction shares retained image pins within a fixed 47-descriptor headroom
+PASS: successful authority retains a constant number of additional native descriptors
+PASS: shared pin ownership survives image-wrapper release and returns actual payload bytes
+PASS: limited shared-pin authority publishes an actual clean checkpoint
+FAIL: confirmed close immediately releases image pins while the closed authority wrapper remains alive
+PASS: retiring authority and image releases every retained object descriptor
+PASS: typed resume shares exact live input pins under the same fixed headroom
+PASS: resumed shared-pin authority closes successfully
+FAIL: confirmed resumed close retains no image pins after the caller releases its image wrapper
+PASS: typed resume retirement also releases every object descriptor
+OBSERVATION: image_entries=607 loaded_fds=623 initial_fds=5 headroom=47
+RESULT: 11 passed, 2 failed
+
+
+======================================================================
+FAIL: test_large_complete_image_with_actual_publisher_and_pins (__main__.GenerationAuthority.test_large_complete_image_with_actual_publisher_and_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 331, in test_large_complete_image_with_actual_publisher_and_pins
+    self.consumer('shared-pins')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 58, in consumer
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : PASS: many-object image retains actual live native descriptors
+PASS: real exhausted join refuses without exposing an authority or replacing the input
+PASS: prepublication descriptor exhaustion leaves no checkpoint and releases temporary descriptors
+PASS: typed construction shares retained image pins within a fixed 47-descriptor headroom
+PASS: successful authority retains a constant number of additional native descriptors
+PASS: shared pin ownership survives image-wrapper release and returns actual payload bytes
+PASS: limited shared-pin authority publishes an actual clean checkpoint
+FAIL: confirmed close immediately releases image pins while the closed authority wrapper remains alive
+PASS: retiring authority and image releases every retained object descriptor
+PASS: typed resume shares exact live input pins under the same fixed headroom
+PASS: resumed shared-pin authority closes successfully
+FAIL: confirmed resumed close retains no image pins after the caller releases its image wrapper
+PASS: typed resume retirement also releases every object descriptor
+OBSERVATION: image_entries=12288 loaded_fds=12304 initial_fds=5 headroom=47
+RESULT: 11 passed, 2 failed
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.274s
+
+FAILED (failures=2)

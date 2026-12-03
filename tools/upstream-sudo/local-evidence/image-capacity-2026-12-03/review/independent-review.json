@@ -1,0 +1,152 @@
+{
+  "time_utc": "2026-12-03T19:25:44.237172+00:00",
+  "reviewer": "recover_local_work",
+  "scope": "Independent review of isolated capacity candidate against server7bdf and listed root capacity paths; no production activation or guest execution.",
+  "conclusion": "No remaining production correctness issue found in the reviewed changes after the two fixes and the focused real native key-substitution control.",
+  "findings": [
+    {
+      "id": "duplicate-object-link-input",
+      "severity": "build regression",
+      "status": "corrected by parent",
+      "observation": "The Process shell runner passed filesystem-object.cpp twice. Its existing single occurrence is retained; redundant new occurrence removed.",
+      "evidence": "../duplicate-link-input-review",
+      "validation_kind": "Static source proof; no failing execution invented."
+    },
+    {
+      "id": "closed-authority-retains-image-pins",
+      "severity": "descriptor lifetime regression",
+      "status": "reproduced and corrected by parent",
+      "observation": "Successful close cleared nodes/callback but retained new imagePins map, holding up to one FD per unique object while Closed wrapper lived. Successful close now clears imagePins after confirmed publication.",
+      "evidence": "../pin-close-review-predecessor",
+      "negative_result": "Both607and12288 actual images failed two new immediate-close FD assertions before fix.",
+      "corrected_validation": "Final57case ASan/UBSan gate includes both immediate-close and resumed-close assertions."
+    },
+    {
+      "id": "key-substitution-during-pin-selection",
+      "severity": "focused coverage gap",
+      "status": "implemented and validated",
+      "observation": "Existing mutations preceded construction or followed record publication; new control performs actual nonaliased same-path replacement after all expected native keys are captured.",
+      "corrected_result": "Substitution at successful capture9; new object key at13; candidate stops at13, returns ESTALE, leaves Closed output/checkpoint unchanged, and balances descriptors.",
+      "predecessor_result": "Exact7bdf production plus test overlay captures the replacement at13 but continues to20 before later refusal:5controls pass,1early-stop assertion fails.",
+      "fake_successful_native_handles": false,
+      "errno_and_return_forwarding_preserved": true
+    }
+  ],
+  "accepted_invariants": [
+    "Shared Objects are const and retain native descriptor ownership independent of the original image wrapper.",
+    "Pin lookup uses complete volume/generation/profile/native keys and checks live native device/inode/type before sharing.",
+    "Existing alias-key guest metadata equality and complete scan/manifest comparisons remain enforced.",
+    "Only typed read-only generation construction/resume supplies shared pins; mutable development components retain their owned descriptors.",
+    "Failed and indeterminate publication paths retain their original no-guessed-cleanup behavior.",
+    "CMake/Python/declaration reader/record counts align at16384 namespace entries and16385 objects including root.",
+    "Maximum-width record/store fixture encodes19890962bytes below the33554432byte bound.",
+    "Real FD exhaustion remains a returned error; the count maximum does not promise every image fits every host descriptor limit."
+  ],
+  "files_changed_by_reviewer": {
+    "server/tests/host/image_generation_authority_test.cpp": {
+      "path": "/workspace/scratch/b727ada4b839/image-capacity/server/tests/host/image_generation_authority_test.cpp",
+      "bytes": 42032,
+      "sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409"
+    },
+    "server/internal-include/darlingserver/guest-metadata.hpp": {
+      "path": "/workspace/scratch/b727ada4b839/image-capacity/server/internal-include/darlingserver/guest-metadata.hpp",
+      "bytes": 10221,
+      "sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37"
+    },
+    "root/tests/image-generation-authority.py": {
+      "path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+      "bytes": 18493,
+      "sha256": "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5"
+    }
+  },
+  "control_patch": "control.patch",
+  "control_patch_sha256": "4d825afadf2c1cf1a7e2f5b72c3a2934c1598622f5b5aa7764e2283d75021f08",
+  "validation": {
+    "focused_asan_ubsan": {
+      "cases": 1,
+      "cpp_controls_passed": 6,
+      "seconds": 35.238960314003634,
+      "log_sha256": "80490f95b7b6a0ff626f8af1e0d8cc472479863bfdbe2d3f76c66bb783452cc0"
+    },
+    "exact7bdf_predecessor": {
+      "cases": 1,
+      "cpp_controls_passed": 5,
+      "cpp_controls_failed": 1,
+      "seconds": 19.365411776001565,
+      "log_sha256": "cbcbb059e415577205b62e1174e1d9287131824b4de8c9b1d85408b48217244d",
+      "failed_exact_source_preserved": true
+    },
+    "full_asan_ubsan": {
+      "cases": 57,
+      "exit_code": 0,
+      "seconds": 52.27269666900247,
+      "log_sha256": "333b8143e89e7083477e8924c2a13e3049f8a67a7cc1de8549b2afec28ca4fa4",
+      "source_stable": true
+    }
+  },
+  "reviewed_source_hashes": {
+    "server/internal-include/darlingserver/filesystem-authority.hpp": {
+      "bytes": 10751,
+      "sha256": "c121dec257d66b5501f2f612bd535c3a1541f72552e2cfef5726bf5d9648db68"
+    },
+    "server/internal-include/darlingserver/filesystem-records.hpp": {
+      "bytes": 4594,
+      "sha256": "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b"
+    },
+    "server/internal-include/darlingserver/guest-metadata.hpp": {
+      "bytes": 10221,
+      "sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37"
+    },
+    "server/src/filesystem-authority.cpp": {
+      "bytes": 56500,
+      "sha256": "4c16f18e03a0ff4100865209340dbe35df852f6f76faed4483c957442aad4890"
+    },
+    "server/src/image-generation.cpp": {
+      "bytes": 28742,
+      "sha256": "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2"
+    },
+    "server/tests/host/image_generation_authority_test.cpp": {
+      "bytes": 42032,
+      "sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409"
+    },
+    "server/tests/host/filesystem_records_test.cpp": {
+      "bytes": 16875,
+      "sha256": "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974"
+    },
+    "server/tests/run-process-filesystem.sh": {
+      "bytes": 2076,
+      "sha256": "ccb47aa1c6f5676def8860527d9f9079cbb9a1cd25d7939c070688b88f15b81c"
+    },
+    "server/tests/CMakeLists.txt": {
+      "bytes": 40689,
+      "sha256": "2ccaa28327d0577f392f9069f628245a0f5ef07068eafc91ef7a4f427ea34996"
+    },
+    "root/cmake/darling_guest_metadata.cmake": {
+      "bytes": 18867,
+      "sha256": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1"
+    },
+    "root/cmake/darling_complete_image.cmake": {
+      "bytes": 11152,
+      "sha256": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591"
+    },
+    "root/cmake/guest-metadata-payloads.py": {
+      "bytes": 15161,
+      "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d"
+    },
+    "root/tools/install/publish-image-generation.py": {
+      "bytes": 49228,
+      "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9"
+    },
+    "root/tests/image-generation-authority.py": {
+      "bytes": 18493,
+      "sha256": "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5"
+    },
+    "root/tests/guest-metadata-declarations.py": {
+      "bytes": 114344,
+      "sha256": "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31"
+    }
+  },
+  "production_source_changed_by_reviewer": false,
+  "guest_execution": false,
+  "runtime_qualification_changed": false
+}

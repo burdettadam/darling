@@ -80,7 +80,7 @@ set. These checks detect observed changes; they do not prove that all files were
 observed at one instant or make native payload bytes immutable.
 
 Metadata input and output are bounded to 64 MiB, declaration manifests to 32 KiB,
-catalogs to 128 and declarations to 4096. The producer hashes at most 1 GiB per
+catalogs to 128 and declarations to 16,384. The producer hashes at most 1 GiB per
 regular file and 16 GiB across one invocation. It streams contents rather than
 buffering the installed payloads in memory. A larger source fails explicitly;
 it does not produce a partial file set.

@@ -1,0 +1,14 @@
+CMake Deprecation Warning at install-OLD-all.cmake:1 (cmake_policy):
+  The OLD behavior for policy CMP0012 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+
+
+-- Install configuration: ""
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-9gmywlgn/policy-stage-OLD-all/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-9gmywlgn/project-1/prefix with spaces/share/darling/guest-metadata/cli.json
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-9gmywlgn/policy-stage-OLD-all/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-9gmywlgn/project-1/prefix with spaces/share/darling/guest-metadata/core.json
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-9gmywlgn/policy-stage-OLD-all/workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-9gmywlgn/project-1/prefix with spaces/share/darling/guest-metadata/generation.manifest

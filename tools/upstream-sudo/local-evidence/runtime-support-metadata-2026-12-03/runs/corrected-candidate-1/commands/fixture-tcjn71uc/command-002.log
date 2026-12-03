@@ -1,0 +1,13 @@
+-- Install configuration: ""
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/refused-source-symlink/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/prefix with spaces/libexec/darling/usr
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/refused-source-symlink/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/prefix with spaces/libexec/darling/usr/lib
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/refused-source-symlink/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/prefix with spaces/libexec/darling/usr/lib/darling
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/refused-source-symlink/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-tcjn71uc/project-1/prefix with spaces/libexec/darling/usr/share
+CMake Error at project-1/build/CMakeFiles/guest-terminfo-source/install-verify.cmake:11 (message):
+  Terminfo source inventory: Terminfo source inventory: expected regular
+  source file: 31/1178
+
+Call Stack (most recent call first):
+  project-1/build/cmake_install.cmake:62 (include)
+
+

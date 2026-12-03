@@ -1,0 +1,171 @@
+Internal ctest changing into directory: /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests
+UpdateCTestConfiguration  from :/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/DartConfiguration.tcl
+Test project /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 72
+    Start 72: darlingserver_process_filesystem
+
+72: Test command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 "-I" "-B" "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/../tests/process-filesystem-generation.py" "--publisher-root" "/workspace/scratch/77906fa79d60/normal-cli-source" "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/dserver_process_filesystem_test"
+72: Working Directory: /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests
+72: Test timeout computed to be: 75
+72: PASS: native path prerequisite: .
+72: PASS: native path prerequisite: regular
+72: PASS: native path prerequisite: link
+72: PASS: ordinary Process has no managed attachment and preserves output
+72: PASS: explicit caller-owned context attaches without consulting native identity
+72: PASS: an existing attachment is not silently replaced
+72: PASS: process cwd uses the actual retained directory and search rules
+72: PASS: another registered thread observes shared process cwd and actual bytes
+72: PASS: authored guest metadata stays distinct from ordinary native owner and mode
+72: PASS: explicit-offset write changes real data through the existing authority
+72: PASS: nonroot data mutation uses shared revision and set-ID clearing
+72: PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+72: PASS: in-flight selection prevents attachment retirement
+72: PASS: fresh lookup of a closed handle fails without changing output
+72: PASS: closing one entry preserves captured operation and duplicated grant
+72: PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+72: PASS: prior cwd remains usable after refusals
+72: PASS: relative managed dirfd selects its retained directory
+72: PASS: absolute open ignores an invalid relative handle
+72: PASS: relative selection rejects wrong-kind and unknown managed handles
+72: PASS: absolute chdir and create also ignore invalid relative handles
+72: PASS: process cwd follows its object through managed rename
+72: PASS: managed directory handle also survives rename
+72: PASS: explicit registered-thread cwd override selects its own retained object
+72: PASS: thread override leaves process cwd for other threads intact
+72: PASS: clearing an override resumes process cwd
+72: PASS: guest mask changes process state and reports prior mask
+72: PASS: exclusive creation consumes current task credentials and process mask
+72: PASS: creation uses explicit guest UID, parent GID and masked permissions
+72: PASS: exclusive duplicate-name refusal preserves the prior handle
+72: PASS: only nine permission bits belong to the guest creation mask
+72: PASS: attached retained context prevents authority close
+72: PASS: filesystem snapshots release task ownership without credential publication
+72: PASS: explicit development capacities reject zero and over-limit values
+72: PASS: duplicate refuses exhausted table before changing output
+72: PASS: create reserves a table slot before native namespace mutation
+72: PASS: foreign process handle and unrelated registered-thread owner both refuse
+72: PASS: thread override capacity has an explicit independent bound
+72: PASS: expired thread override slot can be reused by an exact new identity
+72: PASS: new attachment never revives an older opaque handle
+72: PASS: opaque serial exhaustion fails without wraparound
+72: PASS: attachment identity exhaustion also refuses instead of reusing names
+72: PASS: task wait retries current IDs groups and mask as one coherent selection
+72: PASS: the same retried snapshot retains the changed cwd with its selected credentials
+72: PASS: retried context selects current retained cwd
+72: PASS: contended selection rechecks the handle table after an intervening close
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: observed native lifetime closure refuses before delayed Process death notification
+72: PASS: all contended and refused selections balance task retains
+72: PASS: open completion refuses a replaced registered Thread and preserves output
+72: PASS: failed completion releases its preallocated reservation
+72: PASS: even a canceled intervening checkout invalidates a delayed handle publication
+72: PASS: actual credential-vector allocation failure happens after unlock and preserves output
+72: PASS: actual resolver allocation failure retires a reserved slot without table publication
+72: PASS: pre-native allocation refusal leaves the authority active and creates no name
+72: PASS: real record-publication failure keeps existing uncertain-mutation outcome
+72: PASS: authority poisoning withdraws fresh and already-captured managed reads
+72: PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+72: PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+72: PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+72: PASS: Thread death during resolver work refuses delayed cwd or handle publication
+72: PASS: refused delayed cwd publication preserves previous process cwd
+72: PASS: Thread death during resolver work refuses delayed cwd or handle publication
+72: PASS: refused delayed cwd publication preserves previous process cwd
+72: PASS: actual published generation supplies data through Process-owned authority
+72: PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+72: PASS: Process development join cannot activate a production guest filesystem
+72: PASS: typed generation input remains unchanged
+72: PASS: ordinary Process has no managed attachment and preserves output
+72: PASS: explicit caller-owned context attaches without consulting native identity
+72: PASS: an existing attachment is not silently replaced
+72: PASS: process cwd uses the actual retained directory and search rules
+72: PASS: another registered thread observes shared process cwd and actual bytes
+72: PASS: authored guest metadata stays distinct from ordinary native owner and mode
+72: PASS: explicit-offset write changes real data through the existing authority
+72: PASS: nonroot data mutation uses shared revision and set-ID clearing
+72: PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+72: PASS: in-flight selection prevents attachment retirement
+72: PASS: fresh lookup of a closed handle fails without changing output
+72: PASS: closing one entry preserves captured operation and duplicated grant
+72: PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+72: PASS: prior cwd remains usable after refusals
+72: PASS: relative managed dirfd selects its retained directory
+72: PASS: absolute open ignores an invalid relative handle
+72: PASS: relative selection rejects wrong-kind and unknown managed handles
+72: PASS: absolute chdir and create also ignore invalid relative handles
+72: PASS: process cwd follows its object through managed rename
+72: PASS: managed directory handle also survives rename
+72: PASS: explicit registered-thread cwd override selects its own retained object
+72: PASS: thread override leaves process cwd for other threads intact
+72: PASS: clearing an override resumes process cwd
+72: PASS: guest mask changes process state and reports prior mask
+72: PASS: exclusive creation consumes current task credentials and process mask
+72: PASS: creation uses explicit guest UID, parent GID and masked permissions
+72: PASS: exclusive duplicate-name refusal preserves the prior handle
+72: PASS: only nine permission bits belong to the guest creation mask
+72: PASS: attached retained context prevents authority close
+72: PASS: filesystem snapshots release task ownership without credential publication
+72: PASS: explicit development capacities reject zero and over-limit values
+72: PASS: duplicate refuses exhausted table before changing output
+72: PASS: create reserves a table slot before native namespace mutation
+72: PASS: foreign process handle and unrelated registered-thread owner both refuse
+72: PASS: thread override capacity has an explicit independent bound
+72: PASS: expired thread override slot can be reused by an exact new identity
+72: PASS: new attachment never revives an older opaque handle
+72: PASS: opaque serial exhaustion fails without wraparound
+72: PASS: attachment identity exhaustion also refuses instead of reusing names
+72: PASS: task wait retries current IDs groups and mask as one coherent selection
+72: PASS: the same retried snapshot retains the changed cwd with its selected credentials
+72: PASS: retried context selects current retained cwd
+72: PASS: contended selection rechecks the handle table after an intervening close
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: blocked selector rechecks death exec registered-thread identity or missing task
+72: PASS: observed native lifetime closure refuses before delayed Process death notification
+72: PASS: all contended and refused selections balance task retains
+72: PASS: open completion refuses a replaced registered Thread and preserves output
+72: PASS: failed completion releases its preallocated reservation
+72: PASS: even a canceled intervening checkout invalidates a delayed handle publication
+72: PASS: actual credential-vector allocation failure happens after unlock and preserves output
+72: PASS: actual resolver allocation failure retires a reserved slot without table publication
+72: PASS: pre-native allocation refusal leaves the authority active and creates no name
+72: PASS: real record-publication failure keeps existing uncertain-mutation outcome
+72: PASS: authority poisoning withdraws fresh and already-captured managed reads
+72: PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+72: PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+72: PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+72: PASS: Thread death during resolver work refuses delayed cwd or handle publication
+72: PASS: refused delayed cwd publication preserves previous process cwd
+72: PASS: Thread death during resolver work refuses delayed cwd or handle publication
+72: PASS: refused delayed cwd publication preserves previous process cwd
+72: PASS: actual published generation supplies data through Process-owned authority
+72: PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+72: PASS: Process development join cannot activate a production guest filesystem
+72: PASS: typed generation input remains unchanged
+72: PASS: no C++ allocation runs with task credential lock held
+72: PASS: real native identity operations run outside Process and task locks
+72: PASS: native descriptor and task retirement happen after native locks release
+72: PASS: task waits occur without holding Process or task locks
+72: PASS: all managed and fixture native descriptors return to baseline
+72: process_filesystem: 146/146 controls passed
+1/1 Test #72: darlingserver_process_filesystem ...   Passed    0.19 sec
+
+The following tests passed:
+	darlingserver_process_filesystem
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.19 sec

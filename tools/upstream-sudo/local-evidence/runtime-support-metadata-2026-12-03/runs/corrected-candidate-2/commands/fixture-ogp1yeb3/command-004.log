@@ -1,0 +1,14 @@
+[  0%] Built target migcom
+[  0%] Built target migexe
+[ 11%] Generating job-x86_64-User.c, job-x86_64-.h, job-x86_64-Server.c, job-x86_64-Server.h, job-x86_64-XtraceMig.c
+[ 22%] Generating kextmanagerUser.c, kextmanager.h, kextmanagerServer.c, kextmanagerServer.h, kextmanagerXtraceMig.c
+[ 33%] Building C object CMakeFiles/kextmanager_xtrace_mig.dir/kextmanagerXtraceMig.c.o
+[ 44%] Building C object CMakeFiles/job_xtrace_mig.dir/job-x86_64-XtraceMig.c.o
+[ 55%] Linking C shared library libkextmanager_xtrace_mig.dylib
+[ 66%] Linking C shared library libjob_xtrace_mig.dylib
+[ 66%] Built target kextmanager_xtrace_mig
+[ 66%] Built target job_xtrace_mig
+[ 77%] Generating iokitmigUser.c, iokitmig.h, iokitmigServer.c, iokitmigServer.h, iokitmigXtraceMig64.c
+[ 88%] Building C object CMakeFiles/iokitmig_xtrace_mig.dir/iokitmigXtraceMig64.c.o
+[100%] Linking C shared library libiokitmig_xtrace_mig.dylib
+[100%] Built target iokitmig_xtrace_mig

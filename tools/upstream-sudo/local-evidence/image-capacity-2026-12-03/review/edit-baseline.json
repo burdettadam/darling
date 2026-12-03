@@ -1,0 +1,17 @@
+{
+  "server/tests/host/image_generation_authority_test.cpp": {
+    "path": "/workspace/scratch/b727ada4b839/image-capacity/server/tests/host/image_generation_authority_test.cpp",
+    "bytes": 36738,
+    "sha256": "ed42bbbbcca514489f2fbe8594de554d8c5bf7b9502f5c043145a307202c230c"
+  },
+  "server/internal-include/darlingserver/guest-metadata.hpp": {
+    "path": "/workspace/scratch/b727ada4b839/image-capacity/server/internal-include/darlingserver/guest-metadata.hpp",
+    "bytes": 10220,
+    "sha256": "10361d2a821d5b988c5eb64af572700835c5b0b9991804e9d4583d75b0dce666"
+  },
+  "root/tests/image-generation-authority.py": {
+    "path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+    "bytes": 17992,
+    "sha256": "713d64fa32c660f0d0a973f25790ee17ba3680aa0b467b4d0ffe9a35416d5bf0"
+  }
+}

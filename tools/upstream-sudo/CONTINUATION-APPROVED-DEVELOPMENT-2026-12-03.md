@@ -5,7 +5,32 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
-The latest [Process and CLT composition](PROCESS-AND-CLT-RESULTS-2026-12-03.md)
+The latest [open-description, capacity and resource composition](OPEN-DESCRIPTION-AND-CAPACITY-RESULTS-2026-12-03.md)
+adds shared regular-file descriptions, truthful counted write progress, exact
+shared read-only image pins and finite 16,384-entry/16,385-object image bounds.
+The focused description driver passes **218/218** ordinary and ASan/UBSan
+controls; the final image-authority sanitizer suite passes **57/57** methods.
+Independent review reproduced and corrected immediate-close descriptor
+retention, and the actual key-substitution control distinguishes **5/6** old
+from **6/6** corrected behavior. Explicit terminfo and MIG policy adds **2,773
+paths** without deriving guest owners or modes from native stat. The complete
+composition passes **56/56 focused drivers**, **76/76 acceptance controls** and
+**5/5 actual Clang CTests**, with **3,977 unchanged scoped source inputs** in
+the combined driver run. Failed and source-unstable attempts remain preserved.
+LeakSanitizer has a separately reproduced runtime limitation; only ASan/UBSan
+is qualified by the corrected description run.
+
+The [normal CLI completion](NORMAL-CLI-COMPLETION-2026-12-03.md) separately
+closes the full build and private DESTDIR installation at root
+`c91f648f8e7427407c8f36ced06da10fe126c350` and server
+`e71d4d8961414a502c8034f5d9ea3185465753c5`. All **147 selected repositories**
+were exact and clean. The resulting stage has **11,847 paths**, of which **678**
+are authored and **11,169** remain undeclared. The two preceding Clang failures
+and small host-target corrections are recorded. The newly composed metadata
+projects authored coverage to **3,451**; the next exact committed-source normal
+build must measure it. No new guest execution or image selection is supplied.
+
+The preceding [Process and CLT composition](PROCESS-AND-CLT-RESULTS-2026-12-03.md)
 adds server `be08b1183f8d173bf75aeb7fee93ed572f11f8c1`: an explicit internal
 Process-owned filesystem attachment with coherent current credentials, retained
 cwd and managed handles. Corrected ordinary and ASan/UBSan runs each pass
@@ -316,7 +341,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **184 unique host test names** and
+Future complete compositions require **186 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.
@@ -331,9 +356,11 @@ a direct read-only development join with fresh construction and typed resume
 of the same clean bound generation. Production filesystem authority still needs their coherent
 integration with complete authored installation input, the admitted native
 backing arrangement, authenticated server requests, public ancestor/cwd/dirfd
-resolution and all descriptor/mutation routes. The new Process join samples
+resolution and all descriptor/mutation routes. The Process join samples
 actual task credentials and retained path/handle state internally, but it does
-not establish an authenticated public request. Native
+not establish an authenticated public request. Its regular-file descriptions
+now supply shared cursor/status state and counted native progress internally;
+fork/exec inheritance and public descriptor routes remain open. Native
 ownership or a stat-only remapping cannot supply that contract.
 The [source-backed filesystem assessment](FILESYSTEM-AUTHORITY-ASSESSMENT-2026-12-03.md)
 selects a fresh managed-volume engine for development and identifies a

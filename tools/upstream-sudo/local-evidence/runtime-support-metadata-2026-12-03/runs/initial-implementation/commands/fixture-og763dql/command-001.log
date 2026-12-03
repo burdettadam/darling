@@ -1,0 +1,7 @@
+-- Install configuration: ""
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-og763dql/project-1/prefix with spaces/share/darling/guest-metadata/core.json
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-og763dql/project-1/prefix with spaces/share/darling/guest-metadata/generation.manifest
+CMake Error at project-1/build/cmake_install.cmake:50 (message):
+  metadata install changed caller copy settings
+
+

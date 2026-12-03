@@ -1,0 +1,24 @@
+{
+  "files": {
+    "root/tests/image-generation-authority.py": {
+      "bytes": 18493,
+      "sha256": "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5",
+      "source": "source-overlays/4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5.txt"
+    },
+    "server/internal-include/darlingserver/guest-metadata.hpp": {
+      "bytes": 10221,
+      "sha256": "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37",
+      "source": "source-overlays/c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37.txt"
+    },
+    "server/tests/host/image_generation_authority_test.cpp": {
+      "bytes": 42032,
+      "sha256": "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409",
+      "source": "source-overlays/ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409.txt"
+    }
+  },
+  "git_bases": {
+    "root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "server": "7bdf81a3d0cbd0938647a30b3c190e592275ce30"
+  },
+  "reconstruction": "For source=git, read the named repository base commit at the path after server/ or root/. Otherwise read the stored overlay bytes. Verify SHA256 and byte length before writing the logical path."
+}

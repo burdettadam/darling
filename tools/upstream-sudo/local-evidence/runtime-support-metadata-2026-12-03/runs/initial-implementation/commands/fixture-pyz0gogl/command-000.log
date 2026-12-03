@@ -1,0 +1,10 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: /usr/bin/python3.13 (found suitable version "3.13.5", minimum required is "3.7") found components: Interpreter
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-pyz0gogl/project-1/build

@@ -1,0 +1,1309 @@
+{
+  "time_utc": "2026-12-03T19:11:40.105001+00:00",
+  "previous_inventory_sha256": "55ab099cb461c2e247cdb6404829efa156aa8ec425db9531df4c5b7bac045b9c",
+  "current_inventory_sha256": "a5abd1cfdef683c009e2a64effca19fcf039c877a4013d3d9a0b0dce307021d6",
+  "previous_root": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "current_root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "scope": "Guest lower paths; native host launcher/server outside guest lower are not counted. Native device/inode, timestamps and directory size are not content equivalence claims.",
+  "path_count": 11847,
+  "added_guest_paths": [],
+  "removed_guest_paths": [],
+  "guest_shape_payload_native_owner_mode_changes": [
+    {
+      "path": "usr/lib/dyld",
+      "changes": {
+        "sha256": {
+          "previous": "94e37f6ca7aec99ea1d8069ba825813c9d2e644e0f455a3bcd5d7e2ba6440aba",
+          "current": "48162d4e130341c9dbca5639e120b83e6c4309bdeab8843832c6b67014ce5d1b"
+        }
+      }
+    },
+    {
+      "path": "usr/lib/system/libsystem_kernel.dylib",
+      "changes": {
+        "sha256": {
+          "previous": "cd5871bac9b10feefdcd0aa91441e5980cfdac4d2d4a9b46832932fc98a3d232",
+          "current": "4932ae5c31dea38d06d13587239284f0ac525b5dc45221db5cd6f22087118cd9"
+        }
+      }
+    }
+  ],
+  "all_regular_payload_hashes_equal": false,
+  "old_declared_paths": 523,
+  "new_declared_paths": 678,
+  "declarations_added_count": 155,
+  "declarations_added_types": {
+    "directory": 4,
+    "file": 149,
+    "symlink": 2
+  },
+  "declarations_added_components": {
+    "core": 44,
+    "cli": 111
+  },
+  "declarations_added": [
+    {
+      "path": "Library/Developer",
+      "type": "directory",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT",
+      "type": "directory",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr",
+      "type": "directory",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin",
+      "type": "directory",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/bitcode_strip",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/check_dylib",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/checksyms",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/cmpdylib",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/codesign_allocate",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/ctf_insert",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/indr",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/install_name_tool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/libtool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/lipo",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/nm",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/otool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/pagestuff",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/redo_prebinding",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/seg_addr_table",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/seg_hack",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/segedit",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/size",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/strings",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/strip",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/vtool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/xcrun",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/BuildStrings",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/CpMac",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/DeRez",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/GetFileInfo",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/MergePef",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/MvMac",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ResMerger",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/Rez",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/RezDet",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/RezWack",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/SetFile",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/SplitForks",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/UnRezWack",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/agvtool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ar",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/as",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/asa",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/bison",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/c++",
+      "type": "symlink",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777",
+      "target": "clang++",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/cc",
+      "type": "symlink",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777",
+      "target": "clang",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/clang",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/clang++",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/cmpdylib",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/codesign_allocate",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/cpp",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ctags",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ctf_insert",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/desdp",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ditto",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/dsymutil",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/dwarfdump",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/flex",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/flex++",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/g++",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/gatherheaderdoc",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/gcc",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/gcov",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/genstrings",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/git",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/git-cvsserver",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/git-receive-pack",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/git-shell",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/git-upload-archive",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/git-upload-pack",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/gm4",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/gnumake",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/gperf",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/hdxml2manxml",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/headerdoc2html",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ibtool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ictool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/indent",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/install_name_tool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/instruments",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/iprofiler",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ld",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/lex",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/libtool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/lipo",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/lldb",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/llvm-g++",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/llvm-gcc",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/lorder",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/m4",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/make",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/mig",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/mkdep",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/nasm",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ndisasm",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/nm",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/nmedit",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/objdump",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/opendiff",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/otool",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/pagestuff",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/ranlib",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/rebase",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/redo_prebinding",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/resolveLinks",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/rpcgen",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/sdef",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/sdp",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/segedit",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/size",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/strings",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/strip",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/svn",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/svnadmin",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/svndumpfilter",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/svnlook",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/svnserve",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/svnsync",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/svnversion",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/swift",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/swiftc",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/unifdef",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/unifdefall",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/unxip",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xcode-select",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xcodebuild",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xcrun",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xcscontrol",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xcsdiagnose",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xed",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xml2man",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/xtrace",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/bin/yacc",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/lib/system/libmacho.dylib",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "core"
+    },
+    {
+      "path": "usr/libexec/darling/clt_install.py",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/libexec/xip_extract_cpio",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/sbin/diskutil",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "component": "cli"
+    },
+    {
+      "path": "usr/share/man/man1/bitcode_strip.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/check_dylib.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/checksyms.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/cmpdylib.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/codesign_allocate.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/ctf_insert.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/indr.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/install_name_tool.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/lipo.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/nm.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/otool.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/pagestuff.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/redo_prebinding.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/seg_addr_table.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/segedit.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/size.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/strings.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/strip.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "component": "core"
+    }
+  ],
+  "declarations_removed": [],
+  "previous_declaration_records_changed": [],
+  "previous_catalog_sha256": {
+    "cli.json": "157f8546155a0e094c36a9423eef91163264096f20c487d3bef3052befc2a8aa",
+    "cli_gui_common.json": "190b3b3bc35be685d8968e7fa4cc1dbce246c0a56b703ecfe664b86ce9f425ea",
+    "core.json": "3097439e672ba04e8f707d3b1428c3ee77f8a59961b2409ab3beefebb66f6eb0",
+    "core_native.json": "70c1a3fd921759a46e977c6d7d11b6860a1ea72e144f329dbbcd9cd6acabd336",
+    "system.json": "b1b96ee0e2b635eae0439e1e758952baa4c660cee05ad137a12675650b709645"
+  },
+  "current_catalog_sha256": {
+    "cli.json": "9f7a226ce3ab722bd9c1111dffdc7b580d12d8119c0e6c8aa1aea707c118249a",
+    "cli_gui_common.json": "190b3b3bc35be685d8968e7fa4cc1dbce246c0a56b703ecfe664b86ce9f425ea",
+    "core.json": "23d5b43d1bf699ba376863e3dbe5e8e9315f24e7678c70dd1e0d9dfa0c0877e5",
+    "core_native.json": "70c1a3fd921759a46e977c6d7d11b6860a1ea72e144f329dbbcd9cd6acabd336",
+    "system.json": "b1b96ee0e2b635eae0439e1e758952baa4c660cee05ad137a12675650b709645"
+  },
+  "bounds_unchanged": {
+    "image_entries": 4096,
+    "authority_objects": 1024
+  },
+  "guest_execution": false
+}

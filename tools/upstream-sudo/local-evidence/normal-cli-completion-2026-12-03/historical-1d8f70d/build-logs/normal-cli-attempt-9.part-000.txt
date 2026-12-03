@@ -1,0 +1,2171 @@
+[  0%] Built target bsdln
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target x86_64-apple-darwin20-ar
+[  0%] Built target stuff_edit
+[  0%] Built target stuff
+[  0%] Built target getuuid
+[  0%] Built target elfdep
+[  0%] Built target iconset2icns
+[  0%] Built target adhoc-sign
+[  0%] Built target corebluetooth_wire_test
+[  0%] Built target darling-coredump
+[  0%] Built target wrapgen
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target rtsig
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target migcom
+[  0%] Built target dserver_message_recv_test
+[  0%] Built target dserver_message_recv_reuse_test
+[  0%] Built target dserver_message_send_test
+[  0%] Built target dserver_message_direct_send_test
+[  0%] Built target dserver_message_credentials_test
+[  0%] Built target dserver_workqueue_inline_test
+[  0%] Built target dserver_workqueue_prepared_test
+[  0%] Built target dserver_stack_pool_test
+[  0%] Built target dserver_registry_test
+[  0%] Built target dserver_task_credentials_test
+[  0%] Built target dserver_credential_pairs_test
+[  0%] Built target dserver_fork_reservation_test
+[  0%] Built target dserver_fork_completion_test
+[  0%] Built target dserver_fork_snapshot_test
+[  0%] Built target dserver_task_construction_test
+[  1%] Built target dserver_logging_test
+[  1%] Built target dserver_system_config_test
+[  1%] Built target dserver_platform_identity_test
+[  1%] Built target dserver_iosurface_registry_test
+[  1%] Built target dserver_run_mode_test
+[  1%] Built target dserver_prefix_setup_test
+[  1%] Built target dserver_test_rpc
+[  1%] Built target dserver_process_memory_test
+[  1%] Built target dserver_mach_sq_attach_test
+[  1%] Built target dserver_identity_readers_test
+[  1%] Built target dserver_test_call_inc
+[  1%] Built target dserver_arg_parse_test
+[  1%] Built target dserver_process_fork_architecture_test
+[  1%] Built target dserver_process_state_test
+[  1%] Built target dserver_prefix_preinit_test
+[  1%] Built target dserver_launchd_handshake_test
+[  1%] Built target dserver_guest_core_limit_test
+[  1%] Built target dserver_thread_discovery_test
+[  1%] Built target dserver_thread_registration_test
+[  1%] Built target dserver_ordinary_lifetime_test
+[  1%] Built target dserver_ordinary_lifetime_scheduler_test
+[  1%] Built target dserver_impersonation_admission_test
+[  1%] Built target dserver_machport_admission_test
+[  1%] Built target dserver_microthread_migration_test
+[  1%] Built target dserver_kernel_cleanup_test
+[  1%] Built target dserver_kernel_async_test
+[  1%] Built target dserver_process_maps_test
+[  1%] Built target dserver_pthread_cancel_test
+[  1%] Built target dserver_exception_codes_test
+[  1%] Built target dserver_rpc_reply_fd_test
+[  1%] Built target dserver_filesystem_object_test
+[  1%] Built target dserver_filesystem_records_test
+[  1%] Built target dserver_filesystem_account_test
+[  1%] Built target dserver_filesystem_authority_test
+[  1%] Built target dserver_filesystem_path_bound_test
+[  1%] Built target dserver_filesystem_path_context_test
+[  1%] Built target dserver_filesystem_path_resolver_test
+[  1%] Built target dserver_filesystem_identity_profile_test
+[  1%] Built target dserver_filesystem_path_mutations_test
+[  1%] Built target dserver_image_generation_authority_test
+[  1%] Built target dserver_process_info_test
+[  1%] Built target dserver_readable_object_test
+[  1%] Built target adhoc-sign-check
+[  1%] Built target dtc_host
+[  1%] Built target darling
+[  1%] Built target darling-binfmt
+[  1%] Built target darling-binfmt-test
+[  1%] Built target darling-binfmt-stub
+[  1%] Built target darpath_host
+[  1%] Built target shellspawn_fds_test
+[  1%] Built target shellspawn_shell_test
+[  1%] Built target od_passwd_file_test
+[  1%] Built target launcher_ids_test
+[  1%] Built target launcher_locale_test
+[  1%] Built target launcher_env_test
+[  1%] Built target launcher_hostlink_test
+[  1%] Built target launcher_pulse_test
+[  1%] Built target launcher_path_test
+[  1%] Built target launcher_openargs_test
+[  1%] Built target launcher_tmp_test
+[  1%] Built target launcher_mode_test
+[  1%] Built target launcher_rootless_ns_test
+[  1%] Built target launcher_prefix_test
+[  1%] Built target launcher_server_test
+[  1%] Built target launcher_prefix_state_test
+[  1%] Built target launcher_profile_prefix_test
+[  1%] Built target shellspawn_accept_test
+[  1%] Built target shellspawn_identity_test
+[  1%] Built target prefsd_validate_test
+[  1%] Built target mldr_socket_bitmap_test
+[  1%] Built target mldr_native_fork_test
+[  2%] Built target mldr_image_protection_test
+[  2%] Built target mldr_interpreter_path_test
+[  2%] Built target mldr_fat_slice_test
+[  2%] Built target mldr_thread_stack_test
+[  2%] Built target mldr_commpage_test
+[  2%] Built target mldr_tsd_rewrite_test
+[  2%] Built target mldr_segment_mapping_test
+[  2%] Built target mldr_cpu_caps_x86_test
+[  2%] Built target mldr_exec_policy_test
+[  2%] Built target libc-x86_64
+[  2%] Built target libc-stdio_legacy
+[  2%] Built target libc-compat_legacy
+[  2%] Built target libc-stdlib_legacy
+[  2%] Built target libc-stdtime_legacy
+[  2%] Built target libc-gen_legacy
+[  2%] Built target libc-string_legacy
+[  2%] Built target libc-gdtoa_legacy
+[  2%] Built target libc-regex_legacy
+[  2%] Built target libc-locale_legacy
+[  2%] Built target libc-net_legacy
+[  2%] Built target libc-i386
+[  2%] Built target libc-hwplat_dyld
+[  2%] Built target generate-security-exp
+[  2%] Built target icu_data
+[  2%] Built target build-security-certificates
+[  2%] Built target ranlib
+[  2%] Built target lipo
+[  2%] Built target install_name_tool_host
+[  2%] Built target rtsig_h
+[  2%] Built target migexe
+[  2%] Built target dserver_process_credentials_test
+[  2%] Built target dserver_call_peer_uid_test
+[  2%] Built target dserver_call_pid_order_test
+[  2%] Built target dserver_call_push_reply_pipe_test
+[  2%] Built target dserver_call_thread_owner_test
+[  2%] Built target dserver_call_fork_checkin_test
+[  2%] Built target dserver_call_sigprocess_legacy_test
+[  2%] Built target dserver_call_refused_pending_test
+[  2%] Built target dserver_call_body_validation_test
+[  2%] Built target test_astc_block
+[  2%] Built target test_astc_decode
+[  2%] Built target test_astc_endpoint
+[  2%] Built target test_astc_file
+[  2%] Built target test_astc_image
+[  2%] Built target test_astc_ise
+[  2%] Built target test_astc_partition
+[  2%] Built target test_fuzz
+[  2%] Built target test_vectors
+[  2%] Built target mldr_dserver_rpc
+[  2%] Built target mldr_layout_retry_test
+[  2%] Built target darling_dbus_loader
+[  2%] Built target darling_texturecodec
+[  2%] Built target libsimple_darling
+[  2%] Built target libsyscall_generate_mig_internal_headers
+[  2%] Built target kqueue
+[  2%] Built target libsyscall_generate_mig_headers
+[  2%] Built target system_malloc_obj
+[  2%] Built target system_pthread_obj
+[  3%] Built target platform_obj
+[  5%] Built target emulation
+[  5%] Built target platform_x86_64
+[  5%] Built target libc-compat
+[  5%] Built target libc-db
+[  5%] Built target libc-compat_cancelable
+[  5%] Built target libc-emulated
+[  5%] Built target libc-gdtoa
+[  5%] Built target libc-gen_cancelable
+[  5%] Built target libc-gen_noinode64
+[  5%] Built target libc-gen_extsn
+[  6%] Built target libc-gen
+[  6%] Built target libc-gen_pre1050
+[  6%] Built target libc-gmon
+[  6%] Built target libc-os
+[  6%] Built target libc-uuid
+[  6%] Built target libc-util
+[  6%] Built target libc-stdtime
+[  6%] Built target libc-string
+[  7%] Built target libc-sys
+[  7%] Built target libc-sys_noinode64
+[  7%] Built target libc-stdlib_cancelable
+[  7%] Built target libc-stdlib_extsn
+[  7%] Built target libc-stdlib
+[  7%] Built target libc-stdio_extsn
+[  7%] Built target libc-secure
+[  7%] Built target libc-regex
+[  7%] Built target libc-posix1e
+[  7%] Built target libc-nls
+[  8%] Built target libc-stdio
+[  9%] Built target libc-net
+[  9%] Built target libc-net_cancelable
+[  9%] Built target libc-darwin
+[  9%] Built target libc-locale
+[  9%] Built target system_dyld_obj
+[ 10%] Built target compiler_rt_x86_64
+[ 10%] Built target mach_exc_xtrace_mig
+[ 10%] Built target exc_xtrace_mig
+[ 10%] Built target clock_xtrace_mig
+[ 10%] Built target clock_priv_xtrace_mig
+[ 10%] Built target clock_reply_xtrace_mig
+[ 12%] Built target emulation_dyld
+[ 12%] Built target host_priv_xtrace_mig
+[ 12%] Built target host_security_xtrace_mig
+[ 12%] Built target lock_set_xtrace_mig
+[ 12%] Built target mach_host_xtrace_mig
+[ 12%] Built target mach_port_xtrace_mig
+[ 12%] Built target memory_entry_xtrace_mig
+[ 12%] Built target mach_voucher_xtrace_mig
+[ 12%] Built target processor_xtrace_mig
+[ 12%] Built target processor_set_xtrace_mig
+[ 12%] Built target task_xtrace_mig
+[ 12%] Built target thread_act_xtrace_mig
+[ 12%] Built target vm_map_xtrace_mig
+[ 12%] Built target mach_vm_xtrace_mig
+[ 12%] Built target mach_eventlink_xtrace_mig
+[ 12%] Built target netname_xtrace_mig
+[ 12%] Built target pthread_static
+[ 12%] Built target platform_static_x86_64
+[ 12%] Built target system_trace_obj
+[ 12%] Built target system_duct_obj
+[ 12%] Built target syslog_generate_mig_headers
+[ 12%] Built target asl_ipc_user
+[ 12%] Built target libdispatch_shared_obj
+[ 12%] Built target aslcommon
+[ 12%] Built target system_blocks_obj
+[ 12%] Built target system_trace_static
+[ 12%] Built target macho_obj
+[ 12%] Built target launch_obj
+[ 12%] Built target system_m_extra_x86_64
+[ 12%] Built target objc_obj
+[ 13%] Built target system_m_x86_64
+[ 13%] Built target darling-resolver
+[ 13%] Built target info-gen
+[ 13%] Built target info-util
+[ 13%] Built target xpc_obj
+[ 13%] Built target info-dns
+[ 14%] Built target info-nis
+[ 14%] Built target info-rpc
+[ 14%] Built target info-lookup
+[ 14%] Built target info-membership
+[ 14%] Built target system_notify_obj
+[ 14%] Built target corecrypto_obj
+[ 14%] Built target libc-gdtoa_dyld
+[ 14%] Built target libc-gen_dyld
+[ 14%] Built target libc-string_dyld
+[ 14%] Built target libc-sys_dyld
+[ 14%] Built target libc-stdlib_dyld
+[ 14%] Built target libc_static64
+[ 14%] Built target libc_static32
+[ 14%] Built target crt1.10.6
+[ 14%] Built target system_darwin_obj
+[ 14%] Built target system_sandbox_obj
+[ 14%] Built target unwind_obj
+[ 14%] Built target keymgr_obj
+[ 14%] Built target resolv-darwin_obj
+[ 14%] Built target system_coretls_obj
+[ 14%] Built target system_featureflags
+[ 15%] Built target commonCrypto_obj
+[ 15%] Built target libcache_obj
+[ 15%] Built target system_obj
+[ 15%] Built target cxxabi_obj
+[ 15%] Built target job_xtrace_mig
+[ 15%] Built target helper_xtrace_mig
+[ 15%] Built target internal_xtrace_mig
+[ 15%] Built target job_forward_xtrace_mig
+[ 15%] Built target job_reply_xtrace_mig
+[ 15%] Built target notify_xtrace_mig
+[ 15%] Built target cxx_obj
+[ 15%] Built target system_m_static_x86_64
+[ 15%] Built target macho_static
+[ 15%] Built target compiler_rt_static_x86_64
+[ 15%] Built target system_duct_static
+[ 15%] Built target system_blocks_static
+[ 15%] Built target keymgr_static
+[ 15%] Built target unwind_static
+[ 15%] Built target corecrypto_static
+[ 16%] Built target cxxabi_static_obj
+[ 17%] Built target CoreFoundation_obj
+[ 17%] Built target clang_rt_osx
+[ 17%] Built target notify_ipc_xtrace_mig
+[ 17%] Built target asl_ipc_xtrace_mig
+[ 17%] Built target cxx_static
+[ 17%] Built target asl_ipc_server
+[ 17%] Built target utilities_x86_64
+[ 17%] Built target coretls_cfhelpers_obj
+[ 17%] Built target Security_x86_64_only_stuff
+[ 18%] Built target SecureObjectSyncFramework
+[ 18%] Built target security_asn1
+[ 18%] Built target Security_obj
+[ 18%] Built target SecOtrOSX
+[ 18%] Built target SecTrustOSX
+[ 18%] Built target SecItemShimOSX_64bit_only
+[ 18%] Built target logging
+[ 18%] Built target security_apple_cspdl
+[ 18%] Built target security_apple_file_dl
+[ 18%] Built target security_apple_x509_cl
+[ 19%] Built target security_apple_csp
+[ 19%] Built target security_apple_x509_tp
+[ 19%] Built target security_authorization
+[ 19%] Built target security_cdsa_plugin
+[ 19%] Built target security_cdsa_client
+[ 19%] Built target security_cdsa_utils
+[ 19%] Built target security_checkpw
+[ 19%] Built target security_cms
+[ 20%] Built target security_cdsa_utilities
+[ 20%] Built target security_comcryption
+[ 21%] Built target security_cryptkit
+[ 21%] Built target security_cssm
+[ 21%] Built target security_filedb
+[ 21%] Built target security_keychain
+[ 21%] Linking CXX static library libsecurity_codesigning.a
+[ 21%] Linking CXX static library libsecurity_manifest.a
+[ 21%] Built target security_manifest
+[ 21%] Built target security_codesigning
+[ 21%] Linking CXX static library libsecurity_ocspd.a
+[ 21%] Linking CXX static library libsecurity_mds.a
+[ 21%] Built target security_ocspd
+[ 21%] Built target security_mds
+[ 21%] Linking CXX static library libsecurity_sd_cspdl.a
+[ 21%] Linking CXX static library libsecurity_pkcs12.a
+[ 22%] Built target security_sd_cspdl
+[ 22%] Built target security_pkcs12
+[ 22%] Linking C static library libsecurity_ssl.a
+[ 22%] Built target security_ssl
+[ 22%] Built target security_translocate
+[ 22%] Linking CXX static library libsecurity_transform.a
+[ 22%] Built target security_transform
+[ 22%] Built target securityd_client
+[ 22%] Built target system_coretls_firstpass
+[ 22%] Built target libcache_firstpass
+[ 22%] Linking CXX static library libsecurity_utilities.a
+[ 22%] Built target config_xtrace_mig
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurity_utilities.a(endian.cpp.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurity_utilities.a(superblob.cpp.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurity_utilities.a(tqueue.cpp.o) has no symbols
+[ 22%] Built target system_firstpass
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurity_utilities.a(endian.cpp.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurity_utilities.a(superblob.cpp.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurity_utilities.a(tqueue.cpp.o) has no symbols
+[ 22%] Built target security_utilities
+[ 22%] Linking C static library libcrt1.a
+[ 23%] Linking C static library libcrt1.10.5.a
+[ 23%] Built target crt1
+[ 23%] Built target crt1.10.5
+[ 23%] Linking C static library libcrt0.a
+[ 24%] Linking C static library libdylib1.a
+[ 24%] Built target crt0
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libdylib1.a(icplusplus.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libdylib1.a(icplusplus.c.o) has no symbols
+[ 24%] Built target dylib1
+[ 24%] Linking ASM static library libdylib1.10.5.a
+[ 24%] Linking ASM static library libbundle1.a
+[ 24%] Built target dylib1.10.5
+[ 24%] Built target bundle1
+[ 24%] Linking C static library liblazydylib1.a
+[ 24%] Built target bz2_crc_x86_64
+[ 24%] Built target lazydylib1
+[ 24%] Built target CoreAutoLayout_obj
+[ 24%] Built target CFNetwork_obj
+[ 24%] Built target iokit_generate_mig
+[ 24%] Linking C static library libacm.a
+[ 24%] Built target acm
+[ 24%] Linking C static library libaks.a
+[ 24%] Built target aks
+[ 24%] Linking C static library libDER.a
+[ 24%] Built target DER
+[ 24%] Built target nc_dump_entry
+[ 24%] Built target nc_tparm_type
+[ 24%] Built target nc_transform
+[ 24%] Linking C static library liblibressl_2_8_3_libcompat.a
+[ 24%] Built target libressl_2_8_3_libcompat
+[ 24%] Built target crypto44_64
+[ 24%] Linking C static library liblibressl_3_3_6_libcompat.a
+[ 24%] Built target libressl_3_3_6_libcompat
+[ 24%] Built target crypto46_64
+[ 24%] Built target archive_fe
+[ 24%] Built target memberd_xtrace_mig
+[ 24%] Linking C static library libbash_sh.a
+[ 24%] Built target bash_sh
+[ 24%] Linking C static library libbash_intl.a
+[ 24%] Built target bash_intl
+[ 26%] Built target Foundation_obj
+[ 26%] Linking C static library libbash_glob.a
+[ 26%] Built target bash_glob
+[ 26%] Built target swift_prebuilt_rewritten
+[ 26%] Linking C static library libbash_readline.a
+[ 26%] Linking C static library liblzfse.a
+[ 26%] Built target lzfse
+[ 27%] Built target bash_readline
+[ 27%] Linking C static library libheim_heimcred.a
+[ 27%] Built target heim_heimcred
+[ 27%] Linking C static library libheim_wind.a
+[ 27%] Built target heim_wind
+[ 27%] Linking C static library libheim_asn1-defs.a
+[ 27%] Built target heim_asn1-defs
+[ 27%] Linking C static library libheim_com_err.a
+[ 27%] Built target heim_com_err
+[ 27%] Linking C static library libheim_roken.a
+[ 28%] Built target heim_roken
+[ 28%] Linking C static library libheim_roken-application.a
+[ 28%] Built target heim_roken-application
+[ 28%] Linking C static library libheim_vers.a
+[ 28%] Built target heim_vers
+[ 28%] Linking C static library libheim_error-tables.a
+[ 28%] Built target heim_error-tables
+[ 28%] Linking C static library libheim_hx509.a
+[ 29%] Built target heim_hx509
+[ 29%] Linking C static library libheim_ipc-client.a
+[ 29%] Built target heim_ipc-client
+[ 29%] Linking C static library libheim_krb5.a
+[ 29%] Linking C static library libheim_hcrypto.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(codec.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(convert_creds.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(crypto-des.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(doxygen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(get_in_tkt.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_any.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_keyfile.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_memory.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(mit_glue.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(salt-des.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_hcrypto.a(dh-sf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_hcrypto.a(dh-sf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(codec.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(convert_creds.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(crypto-des.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(doxygen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(get_in_tkt.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_any.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_keyfile.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(keytab_memory.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(mit_glue.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libheim_krb5.a(salt-des.c.o) has no symbols
+[ 29%] Built target heim_hcrypto
+[ 29%] Built target heim_krb5
+[ 29%] Linking C static library libheim_asn1-hx509.a
+[ 29%] Linking C static library libheim_heimbase.a
+[ 29%] Built target heim_heimbase
+[ 29%] Built target heim_asn1-hx509
+[ 29%] Linking C static library libheim_asn1-digest.a
+[ 29%] Built target heim_asn1-digest
+[ 29%] Linking C static library libgss-spnego.a
+[ 29%] Built target gss-spnego
+[ 29%] Linking C static library libgss-krb5.a
+[ 29%] Built target gss-krb5
+[ 29%] Linking C static library libgss-ntlm.a
+[ 30%] Built target gss-mechglue
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgss-ntlm.a(inquire_names_for_mech.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgss-ntlm.a(inquire_names_for_mech.c.o) has no symbols
+[ 30%] Built target gss-ntlm
+[ 30%] Linking C static library libgss-netlogon.a
+[ 30%] Built target gss-netlogon
+[ 30%] Linking C static library libgss-digest.a
+[ 30%] Built target gss-digest
+[ 30%] Built target liblber
+[ 30%] Linking C static library libtelnet.a
+[ 30%] Built target telnet
+[ 30%] Built target libldap_r
+[ 30%] Built target kextmanager_xtrace_mig
+[ 30%] Linking C static library libmagic.a
+[ 30%] Built target magic
+[ 30%] Linking CXX static library libgroff.a
+[ 30%] Linking CXX static library libdriver.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgroff.a(spawnvp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgroff.a(spawnvp.c.o) has no symbols
+[ 31%] Built target libgroff
+[ 31%] Built target groff_driver
+[ 31%] Built target bcstatic
+[ 31%] Linking CXX static library libbib.a
+[ 31%] Built target groff_bib
+[ 31%] Built target zip_common
+[ 31%] Built target zip_commonutil
+[ 31%] Built target zip_commonutilcrypt
+[ 31%] Linking C static library libbind9_base.a
+[ 31%] Linking C static library libbind9_isccfg.a
+[ 31%] Built target bind9_base
+[ 31%] Built target bind9_isccfg
+[ 31%] Linking C static library libbind9_isc.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libbind9_isc.a(aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libbind9_isc.a(aes.c.o) has no symbols
+[ 31%] Built target bind9_isc
+[ 31%] Linking C static library libbind9_dns.a
+[ 31%] Linking C static library libbind9_lwres.a
+[ 32%] Built target bind9_lwres
+[ 32%] Linking C static library libbind9_isccc.a
+[ 32%] Built target bind9_isccc
+[ 32%] Linking C static library libbind9_irs.a
+[ 32%] Built target bind9_irs
+[ 32%] Built target dighost
+[ 33%] Built target bind9_dns
+[ 33%] Built target confgen_base
+[ 34%] Built target diffutils
+[ 34%] Linking C static library libssh.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(ssh-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(sshkey-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_commons.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_fast.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash_address.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_wots.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(ssh-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(sshkey-xmss.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_commons.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_fast.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash_address.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_hash.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libssh.a(xmss_wots.c.o) has no symbols
+[ 35%] Built target libssh
+[ 35%] Linking C static library libopenbsd_compat.a
+[ 35%] Built target top-static
+[ 35%] Linking C static library liblibressl_2_2_9_libcompat.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(arc4random.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(basename.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bindresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-asprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-cygwin_util.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-getpeereid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-nextstep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-openpty.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-poll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-snprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-statvfs.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-waitpid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(daemon.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(dirname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(fake-rfc2553.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getcwd.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getgrouplist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getopt_long.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getrrsetbyname-ldns.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_aton.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntoa.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntop.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(kludge-fd_set.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(memmem.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(md5.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(mktemp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-aix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-irix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-linux.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-solaris.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-uw.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(readpassphrase.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rmd160.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(setenv.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sha1.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sigact.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcat.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcpy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strmode.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strnlen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strptime.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strsep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoul.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoull.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(timingsafe_bcmp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-aes.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(cipher-ctr.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(arc4random.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(basename.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bindresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-asprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-cygwin_util.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-getpeereid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-nextstep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-openpty.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-poll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-snprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-statvfs.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(bsd-waitpid.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(daemon.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(dirname.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(fake-rfc2553.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getcwd.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getgrouplist.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getopt_long.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(getrrsetbyname-ldns.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_aton.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntoa.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(inet_ntop.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(kludge-fd_set.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(memmem.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(md5.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(mktemp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-aix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-irix.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-linux.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-solaris.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(port-uw.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(readpassphrase.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rmd160.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(rresvport.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(setenv.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sha1.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(sigact.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcat.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strlcpy.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strmode.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strnlen.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strptime.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strsep.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoll.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoul.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(strtoull.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libopenbsd_compat.a(timingsafe_bcmp.c.o) has no symbols
+[ 35%] Built target openbsd_compat
+[ 35%] Built target libressl_2_2_9_libcompat
+[ 35%] Linking C static library liblibressl_2_5_5_libcompat.a
+[ 35%] Linking C static library liblibressl_2_6_5_libcompat.a
+[ 35%] Built target libressl_2_5_5_libcompat
+[ 35%] Built target libressl_2_6_5_libcompat
+[ 36%] Built target crypto42_64
+[ 36%] Built target iokitmig_xtrace_mig
+[ 36%] Built target kextmanager_mig_xtrace_mig
+[ 36%] Built target powermanagement_xtrace_mig
+[ 36%] Built target heim_ipc_xtrace_mig
+[ 36%] Built target heim_ipc_async_xtrace_mig
+[ 36%] Linking C static library libopendirectory_internal.a
+[ 36%] Linking C static library libMobileKeyBag.a
+[ 36%] Built target opendirectory_internal
+[ 36%] Built target MobileKeyBag
+[ 36%] Linking C static library libberkeley_db_util.a
+[ 36%] Built target berkeley_db_util
+[ 36%] Built target protocol_xtrace_mig
+[ 36%] Built target firehose_xtrace_mig
+[ 36%] Built target firehose_reply_xtrace_mig
+[ 36%] Built target libdispatch_static
+[ 36%] Linking C static library liblibstuff.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibstuff.a(lto.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibstuff.a(lto.c.o) has no symbols
+[ 36%] Built target libstuff
+[ 36%] Linking C static library libsecurityd_ios.a
+[ 36%] Linking C static library libberkeley_db.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurityd_ios.a(iCloudTrace.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsecurityd_ios.a(iCloudTrace.c.o) has no symbols
+[ 36%] Built target libsecurityd_ios
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libberkeley_db.a(snprintf.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libberkeley_db.a(snprintf.c.o) has no symbols
+[ 37%] Built target berkeley_db
+[ 37%] Built target ocspd_xtrace_mig
+[ 37%] Built target mach_notify_xtrace_mig
+[ 37%] Built target ucsp_xtrace_mig
+[ 37%] Built target ucspNotify_xtrace_mig
+[ 37%] Linking CXX static library libsecurityd_server.a
+[ 37%] Built target securityd_server
+[ 37%] Built target self_xtrace_mig
+[ 37%] Linking CXX static library libsecurity_tokend_client.a
+[ 37%] Built target security_tokend_client
+[ 37%] Linking C static library libsecuritydservice_client.a
+[ 37%] Linking C static library libSecureObjectSyncServer.a
+[ 37%] Built target securitydservice_client
+[ 37%] Built target SecureObjectSyncServer
+[ 37%] Built target tokend_xtrace_mig
+[ 37%] Linking C static library libctf.a
+[ 37%] Built target ctf
+[ 37%] Linking C static library libtrustd.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libtrustd.a(md.m.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libtrustd.a(personalization.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libtrustd.a(md.m.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libtrustd.a(personalization.c.o) has no symbols
+[ 37%] Linking C static library libelf.a
+[ 37%] Built target libtrustd
+[ 37%] Built target elf
+[ 38%] Built target kernel_mig_generate
+[ 38%] Linking C static library libdwarf.a
+[ 38%] Built target mldr
+[ 38%] Built target dwarf
+[ 38%] Built target libsyscall_dynamic
+[ 39%] Built target libsyscall_64
+[ 39%] Built target libsyscall_pre1050
+[ 39%] Built target system_malloc_firstpass
+[ 39%] Built target system_pthread_firstpass
+[ 39%] Built target platform_firstpass
+[ 39%] Built target system_dyld_firstpass
+[ 39%] Built target compiler_rt_firstpass
+[ 39%] Built target platform_static_lipo
+[ 39%] Built target system_trace_firstpass
+[ 39%] Built target libdispatch_shared_firstpass
+[ 39%] Built target system_duct_firstpass
+[ 39%] Built target system_asl_obj
+[ 39%] Built target system_blocks_firstpass
+[ 40%] Built target objc_firstpass
+[ 40%] Built target macho_firstpass
+[ 40%] Built target launch_firstpass
+[ 40%] Built target system_m_firstpass
+[ 40%] Built target xpc_firstpass
+[ 40%] Built target system_info_firstpass
+[ 40%] Built target system_notify_firstpass
+[ 40%] Built target corecrypto_firstpass
+[ 40%] Built target libc_static
+[ 40%] Built target system_darwin_firstpass
+[ 40%] Built target system_sandbox_firstpass
+[ 40%] Built target unwind_firstpass
+[ 40%] Built target resolv-darwin_firstpass
+[ 40%] Built target keymgr_firstpass
+[ 40%] Built target commonCrypto_firstpass
+[ 43%] Built target libsyscall
+[ 43%] Built target system_m_static_lipo
+[ 43%] Built target compiler_rt_static_lipo
+[ 43%] Built target cxxabi_static
+[ 43%] Built target coretls_cfhelpers_firstpass
+[ 43%] Linking C static library libSecItemShimOSX.a
+[ 43%] Linking C static library libutilities.a
+[ 43%] Built target SecItemShimOSX
+[ 43%] Built target CoreAutoLayout_firstpass
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libutilities.a(iCloudKeychainTrace.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libutilities.a(iCloudKeychainTrace.c.o) has no symbols
+[ 44%] Built target utilities
+[ 44%] Built target CFNetwork_firstpass
+[ 44%] Built target system_kernel_firstpass
+[ 44%] Built target system_c_firstpass
+[ 45%] Built target system_kernel_static64
+[ 45%] Built target platform
+[ 45%] Built target system_pthread
+[ 45%] Built target system_asl_firstpass
+[ 45%] Built target system_darwin
+[ 45%] Built target macho
+[ 45%] Built target system_dyld
+[ 45%] Built target libdispatch_shared
+[ 45%] Built target compiler_rt
+[ 45%] Built target system_malloc
+[ 45%] Built target system_m
+[ 45%] Built target xpc
+[ 45%] Built target system_info
+[ 45%] Built target system_asl
+[ 46%] Built target darlingserver_duct_tape
+[ 46%] Built target system_blocks
+[ 46%] Built target system_duct
+[ 46%] Built target keymgr
+[ 46%] Built target unwind
+[ 46%] Built target system_coretls
+[ 46%] Built target corecrypto
+[ 46%] Built target commonCrypto
+[ 46%] Built target libcache
+[ 46%] Built target gcc_s
+[ 46%] Linking CXX shared library libSecurity_x86_64_firstpass.dylib
+[ 46%] Built target system_loader
+[ 46%] Linking CXX shared library csparser.bundle
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementLexer.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(RequirementParser.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(Token.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'libsecurity_codesigning/libsecurity_codesigning.a(BaseAST.cpp.o)'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 46%] Built target csparser
+[ 46%] Built target darlingserver
+[ 46%] Built target system_kernel
+[ 46%] Built target system_trace
+[ 46%] Built target system_c
+[ 46%] Built target launch
+[ 46%] Built target system_quarantine
+[ 46%] Built target system_notify
+[ 46%] Built target system_coreservices
+[ 46%] Built target removefile
+[ 46%] Built target system_sandbox
+[ 46%] Built target system_networkextension
+[ 46%] Built target system_configuration
+[ 46%] Built target system_dnssd
+[ 46%] Built target system_copyfile
+[ 46%] Built target resolv-darwin
+[ 46%] Built target Security_x86_64_firstpass
+[ 46%] Running lipo to create Security_firstpass
+[ 46%] Built target system
+[ 46%] Built target vchroot
+[ 46%] Built target Security_firstpass_lipo
+[ 46%] Built target DiskUnlock
+[ 46%] Built target cxxabi
+[ 46%] Built target bsm.0
+[ 46%] Built target cxx
+[ 46%] Built target launchproxy
+[ 46%] Built target notifyutil
+[ 46%] Built target notifyd
+[ 46%] Built target syslogd
+[ 47%] Built target z
+[ 48%] Built target syslog
+[ 48%] Built target coretls
+[ 48%] Built target objc-trampolines
+[ 48%] Built target shellspawn
+[ 48%] Built target bz2
+[ 49%] Built target ncurses
+[ 49%] Built target sqlite3
+[ 49%] Built target pam.2
+[ 49%] Built target energytrace
+[ 49%] Built target lzma
+[ 49%] Built target DiagnosticMessagesClient
+[ 49%] Built target libkxld
+[ 49%] Built target AppleFSCompression
+[ 49%] Built target clear
+[ 49%] Built target infocmp
+[ 49%] Built target tic
+[ 49%] Built target toe
+[ 49%] Built target tput
+[ 49%] Built target tset
+[ 49%] Built target panel
+[ 49%] Built target menu
+[ 49%] Built target charset
+[ 49%] Built target bzip2
+[ 49%] Built target form
+[ 49%] Linking C shared library libcrypto.44.dylib
+[ 49%] Linking C shared library libcrypto.46.dylib
+[ 52%] Built target crypto44
+[ 52%] Built target xz
+[ 55%] Built target crypto46
+[ 55%] Built target opendirectoryd
+[ 55%] Built target periodic-wrapper
+[ 55%] Built target newsyslog
+[ 55%] Built target swift_errno
+[ 55%] Built target swiftWebKit
+[ 55%] Built target fuse
+[ 55%] Built target mkbom
+[ 55%] Built target lsbom
+[ 55%] Linking C executable bash
+[ 55%] Built target util
+[ 55%] Built target xtracelib
+[ 55%] Built target bash
+[ 55%] Built target nghttp2
+[ 55%] Built target sasl
+[ 55%] Built target sasl_anonymous
+[ 55%] Built target sasl_cram
+[ 56%] Built target sasl_digestmd5
+[ 56%] Built target heimdal-asn1
+[ 56%] Built target sasl_login
+[ 56%] Built target sasl_ntlm
+[ 56%] Built target sasl_plain
+[ 56%] Built target pcre
+[ 56%] Built target pcap
+[ 56%] Built target logger
+[ 56%] Built target talk
+[ 56%] Built target ntalkd
+[ 56%] Linking C executable telnetd
+[ 56%] Built target telnetd
+[ 56%] Built target tftpd
+[ 56%] Built target wall
+[ 56%] Built target CoreSymbolication
+[ 56%] Built target apr
+[ 56%] Built target expat
+[ 56%] Linking C executable file
+[ 56%] Built target file
+[ 59%] Built target crypto098
+[ 59%] Built target basename
+[ 59%] Built target chroot
+[ 59%] Built target date
+[ 59%] Built target dirname
+[ 59%] Built target echo
+[ 59%] Built target pwd
+[ 59%] Built target env
+[ 59%] Built target yes
+[ 59%] Built target false
+[ 59%] Built target true
+[ 59%] Built target apply
+[ 59%] Built target getopt
+[ 59%] Built target hostname
+[ 59%] Built target kill
+[ 59%] Built target killall
+[ 59%] Built target mktemp
+[ 59%] Built target nice
+[ 59%] Built target nohup
+[ 59%] Built target printenv
+[ 59%] Built target printf
+[ 59%] Built target renice
+[ 59%] Built target script
+[ 59%] Built target seq
+[ 59%] Built target shlock
+[ 59%] Built target sleep
+[ 59%] Built target systime
+[ 59%] Built target tee
+[ 59%] Built target test-bin
+[ 59%] Built target time
+[ 59%] Built target uname
+[ 59%] Built target users
+[ 59%] Built target what
+[ 59%] Built target whereis
+[ 59%] Built target which
+[ 59%] Built target who
+[ 59%] Built target xargs
+[ 60%] Built target find
+[ 60%] Built target hexdump
+[ 60%] Built target jot
+[ 60%] Built target id
+[ 60%] Built target lastcomm
+[ 60%] Built target logname
+[ 60%] Built target path_helper
+[ 60%] Built target expr
+[ 60%] Built target chflags
+[ 60%] Built target chmod
+[ 60%] Built target chown
+[ 60%] Built target cksum
+[ 60%] Built target compress
+[ 60%] Built target cp
+[ 60%] Built target dd
+[ 60%] Built target df
+[ 60%] Built target du
+[ 60%] Built target gzip
+[ 60%] Built target install-bin
+[ 60%] Built target ipcrm
+[ 60%] Built target ln
+[ 60%] Built target ls
+[ 60%] Built target mkdir
+[ 60%] Built target mkfifo
+[ 60%] Built target mknod
+[ 60%] Built target mv
+[ 60%] Built target pathchk
+[ 60%] Built target rm
+[ 60%] Built target pax
+[ 60%] Built target rmdir
+[ 60%] Built target stat
+[ 60%] Built target touch
+[ 60%] Built target banner
+[ 60%] Built target cat
+[ 60%] Built target col
+[ 60%] Built target colrm
+[ 60%] Built target column
+[ 60%] Built target comm
+[ 60%] Built target csplit
+[ 60%] Built target cut
+[ 60%] Built target ed
+[ 60%] Built target expand
+[ 60%] Built target fmt
+[ 60%] Built target fold
+[ 60%] Built target head
+[ 60%] Built target join
+[ 60%] Built target lam
+[ 60%] Built target look
+[ 60%] Built target md5
+[ 60%] Built target nl
+[ 60%] Built target paste
+[ 60%] Built target pr
+[ 60%] Built target rev
+[ 60%] Built target rs
+[ 60%] Built target sed
+[ 60%] Built target sort
+[ 60%] Built target split
+[ 60%] Built target tail
+[ 60%] Built target tr
+[ 60%] Built target ul
+[ 60%] Built target unexpand
+[ 60%] Built target uniq
+[ 60%] Built target unvis
+[ 60%] Built target vis
+[ 60%] Built target wc
+[ 60%] Built target stty
+[ 60%] Built target ps
+[ 60%] Built target cap_mkdb
+[ 60%] Built target finger
+[ 60%] Built target gencat
+[ 60%] Built target last
+[ 60%] Built target locale
+[ 60%] Built target lsvfs
+[ 60%] Built target mklocale
+[ 60%] Built target tabs
+[ 60%] Built target tty
+[ 60%] Built target whois
+[ 60%] Built target arp
+[ 60%] Built target dnctl
+[ 60%] Built target kdumpd
+[ 60%] Built target ifconfig
+[ 60%] Built target ndp
+[ 60%] Built target ping
+[ 60%] Built target rarpd
+[ 60%] Built target netstat
+[ 60%] Built target route
+[ 60%] Built target rtadvd
+[ 60%] Built target rtsol
+[ 60%] Built target ac
+[ 60%] Built target traceroute
+[ 60%] Built target accton
+[ 60%] Built target at
+[ 60%] Built target atrun
+[ 60%] Built target cpuctl
+[ 60%] Built target dmesg
+[ 60%] Built target getconf
+[ 60%] Built target getty
+[ 60%] Built target hostinfo
+[ 60%] Built target kpgo
+[ 60%] Built target latency
+[ 60%] Built target login-exe
+[ 60%] Built target lsmp
+[ 60%] Built target ltop
+[ 60%] Built target mean
+[ 60%] Built target memory_pressure
+[ 60%] Built target mkfile
+[ 60%] Built target mslutil
+[ 60%] Built target newgrp
+[ 60%] Built target nologin
+[ 60%] Built target purge
+[ 60%] Built target proc_uuid_policy
+[ 60%] Built target pwd_mkdb
+[ 60%] Built target reboot
+[ 60%] Built target sa
+[ 60%] Built target sc_usage
+[ 60%] Built target sync
+[ 60%] Built target stackshot
+[ 60%] Built target sysctl
+[ 60%] Built target taskpolicy
+[ 60%] Built target vifs
+[ 60%] Built target trace
+[ 60%] Built target vm_purgeable_stat
+[ 60%] Built target vipw
+[ 60%] Built target vm_stat
+[ 60%] Built target wait4path
+[ 60%] Built target wordexp-helper
+[ 60%] Built target zdump
+[ 60%] Built target zic
+[ 60%] Built target biff
+[ 61%] Built target mail
+[ 61%] Built target comsat
+[ 61%] Built target msgs
+[ 61%] Built target checknr
+[ 61%] Built target colcrt
+[ 61%] Built target makewhatis
+[ 61%] Built target mesg
+[ 61%] Built target uudecode
+[ 61%] Built target uuencode
+[ 61%] Built target write
+[ 61%] Built target calendar
+[ 61%] Built target leave
+[ 61%] Built target ncal
+[ 61%] Built target cal
+[ 61%] Built target tsort
+[ 61%] Built target units
+[ 61%] Built target diffstat
+[ 61%] Built target lessecho
+[ 62%] Built target less
+[ 63%] Built target grep
+[ 63%] Built target awkexe
+[ 63%] Linking CXX executable groff
+[ 63%] Linking CXX executable troff
+[ 63%] Built target groff
+[ 63%] Linking CXX executable tbl
+[ 63%] Built target troff
+[ 63%] Linking CXX executable pic
+[ 63%] Built target tbl
+[ 63%] Linking CXX executable eqn
+[ 63%] Built target pic
+[ 63%] Linking CXX executable grn
+[ 63%] Built target eqn
+[ 63%] Linking CXX executable refer
+[ 63%] Built target grn
+[ 63%] Linking CXX executable soelim
+[ 63%] Built target refer
+[ 63%] Built target soelim
+[ 63%] Linking CXX executable pre-grohtml
+[ 63%] Linking CXX executable grops
+[ 63%] Built target pre-grohtml
+[ 63%] Linking CXX executable grotty
+[ 63%] Built target grops
+[ 63%] Linking CXX executable grodvi
+[ 63%] Built target grotty
+[ 63%] Linking CXX executable grolj4
+[ 63%] Built target grodvi
+[ 63%] Linking CXX executable post-grohtml
+[ 63%] Built target grolj4
+[ 63%] Linking CXX executable grolbp
+[ 63%] Built target post-grohtml
+[ 63%] Built target grolbp
+[ 63%] Linking CXX executable tfmtodit
+[ 63%] Linking CXX executable hpftodit
+[ 63%] Built target tfmtodit
+[ 63%] Built target hpftodit
+[ 63%] Linking CXX executable lookbib
+[ 63%] Linking CXX executable indxbib
+[ 63%] Built target lookbib
+[ 63%] Linking CXX executable lkbib
+[ 63%] Built target indxbib
+[ 63%] Linking CXX executable addftinfo
+[ 63%] Built target lkbib
+[ 63%] Linking CXX executable pfbtops
+[ 63%] Built target addftinfo
+[ 63%] Built target nano
+[ 63%] Built target pfbtops
+[ 63%] Built target dc
+[ 63%] Built target bc
+[ 63%] Built target zipcloak
+[ 63%] Built target zip
+[ 63%] Built target zipsplit
+[ 63%] Built target zipnote
+[ 63%] Built target funzip
+[ 63%] Built target unzip
+[ 63%] Built target unzipsfx
+[ 63%] Built target cmp
+[ 63%] Built target patch
+[ 63%] Built target diff3
+[ 63%] Built target diff
+[ 63%] Built target sdiff
+[ 64%] Built target lsof
+[ 64%] Built target screen
+[ 64%] Built target quit
+[ 64%] Built target ScreenReader
+[ 64%] Linking C executable lzfse
+[ 64%] Built target rsync
+[ 64%] Built target lzfse_cli
+[ 64%] Built target xcrun_clt
+[ 64%] Linking C shared library libcrypto.35.dylib
+[ 64%] Linking C shared library libcrypto.41.dylib
+[ 67%] Built target crypto35
+[ 70%] Built target crypto41
+[ 70%] Built target sqlite
+[ 70%] Built target pam.1
+[ 70%] Built target pam_deny
+[ 70%] Built target pam_permit
+[ 70%] Built target pam_env
+[ 70%] Built target pam_group
+[ 70%] Built target sandbox_not_system
+[ 70%] Built target pam_nologin
+[ 70%] Built target pam_rootok
+[ 70%] Built target pam_sacl
+[ 70%] Built target pam_self
+[ 70%] Built target pam_uwtmp
+[ 70%] Built target pmenergy
+[ 70%] Built target pmsample
+[ 70%] Built target systemstats
+[ 70%] Built target dbus
+[ 70%] Linking C executable db_archive
+[ 70%] Built target db_archive
+[ 70%] Linking C executable db_checkpoint
+[ 70%] Built target db_checkpoint
+[ 70%] Linking C executable db_codegen
+[ 70%] Built target db_codegen
+[ 70%] Linking C executable db_deadlock
+[ 70%] Built target db_deadlock
+[ 70%] Linking C executable db_dump
+[ 70%] Linking C shared library libcrypto.42.dylib
+[ 70%] Built target db_dump
+[ 70%] Linking C executable db_hotbackup
+[ 70%] Built target db_hotbackup
+[ 73%] Built target crypto42
+[ 73%] Linking C executable db_load
+[ 73%] Linking C executable db_printlog
+[ 73%] Built target db_load
+[ 73%] Linking C executable db_recover
+[ 73%] Built target db_printlog
+[ 73%] Linking C executable db_stat
+[ 73%] Built target db_recover
+[ 73%] Linking C executable db_upgrade
+[ 73%] Built target db_stat
+[ 73%] Linking C executable db_verify
+[ 73%] Built target db_upgrade
+[ 73%] Built target xxd
+[ 73%] Built target db_verify
+[ 73%] Built target sudo
+[ 73%] Built target codesign
+[ 73%] Built target dsmemberutil
+[ 73%] Built target softwareupdate
+[ 73%] Built target spctl
+[ 73%] Built target darpath
+[ 73%] Built target vmnet
+[ 73%] Built target login
+[ 73%] Built target coresymbolicationd
+[ 73%] Linking C shared library AppleSRP
+[ 73%] Linking C executable lipo
+[ 73%] Built target AppleSRP
+[ 73%] Built target lipo_cctools_misc
+[ 73%] Linking C executable strings
+[ 73%] Linking C executable size
+[ 73%] Built target strings_cctools_misc
+[ 73%] Built target size_cctools_misc
+[ 73%] Linking C executable checksyms
+[ 73%] Linking C executable indr
+[ 73%] Built target checksyms_cctools_misc
+[ 73%] Built target indr_cctools_misc
+[ 73%] Linking C executable strip
+[ 73%] Linking C executable segedit
+[ 73%] Built target strip_cctools_misc
+[ 73%] Built target segedit_cctools_misc
+[ 73%] Linking C executable cmpdylib
+[ 73%] Linking C executable pagestuff
+[ 73%] Built target cmpdylib_cctools_misc
+[ 73%] Built target pagestuff_cctools_misc
+[ 73%] Linking C executable redo_prebinding
+[ 73%] Linking C executable seg_addr_table
+[ 73%] Built target redo_prebinding_cctools_misc
+[ 73%] Built target seg_addr_table_cctools_misc
+[ 73%] Linking C executable seg_hack
+[ 73%] Linking C executable check_dylib
+[ 73%] Built target check_dylib_cctools_misc
+[ 73%] Built target seg_hack_cctools_misc
+[ 73%] Linking C executable install_name_tool
+[ 73%] Linking C executable codesign_allocate
+[ 73%] Built target install_name_tool_cctools_misc
+[ 73%] Built target codesign_allocate_cctools_misc
+[ 73%] Linking C executable ctf_insert
+[ 73%] Linking C executable bitcode_strip
+[ 73%] Built target ctf_insert_cctools_misc
+[ 73%] Built target bitcode_strip_cctools_misc
+[ 73%] Linking C executable libtool
+[ 73%] Linking C executable nm
+[ 73%] Built target nm_cctools_misc
+[ 73%] Built target libtool_cctools_misc
+[ 73%] Built target vtool_cctools_misc
+[ 73%] Linking C static library libsecurityd_ucspc.a
+[ 73%] Built target auto
+[ 73%] Built target securityd_ucspc
+[ 73%] Built target launchd
+[ 74%] Built target stdcxx
+[ 74%] Built target edit
+[ 74%] Built target objc
+[ 74%] Built target aslmanager
+[ 74%] Built target compression
+[ 74%] Built target iconv
+[ 74%] Linking C shared library libssl.46.dylib
+[ 74%] Built target ssl46
+[ 74%] Linking C executable darling_ec_tls_regress
+[ 74%] Built target darling_ec_tls_regress
+[ 74%] Linking C shared library libssl.48.dylib
+[ 74%] Built target ssl48
+[ 74%] Built target archive
+[ 75%] Built target zsh
+[ 75%] Built target zmod_rlimits
+[ 75%] Built target zmod_sched
+[ 75%] Built target zmod_attr
+[ 75%] Built target zmod_cap
+[ 75%] Built target zmod_clone
+[ 75%] Built target zmod_curses
+[ 75%] Built target zmod_datetime
+[ 75%] Built target zmod_example
+[ 75%] Built target zmod_files
+[ 75%] Built target zmod_langinfo
+[ 75%] Built target zmod_mapfile
+[ 75%] Built target zmod_mathfunc
+[ 75%] Built target zmod_nearcolor
+[ 75%] Built target zmod_newuser
+[ 75%] Built target zmod_param_private
+[ 75%] Built target zmod_parameter
+[ 75%] Built target zmod_regex
+[ 75%] Built target zmod_socket
+[ 75%] Built target zmod_stat
+[ 75%] Built target zmod_system
+[ 75%] Built target zmod_tcp
+[ 75%] Built target zmod_termcap
+[ 75%] Built target zmod_terminfo
+[ 75%] Built target zmod_zftp
+[ 75%] Built target zmod_zprof
+[ 75%] Built target zmod_zpty
+[ 75%] Built target zmod_zselect
+[ 75%] Built target zmod_zutil
+[ 75%] Built target zmod_compctl
+[ 75%] Built target zmod_complete
+[ 75%] Built target zmod_complist
+[ 75%] Built target zmod_computil
+[ 75%] Built target zmod_deltochar
+[ 75%] Built target zmod_zle
+[ 75%] Built target zmod_zleparameter
+[ 76%] Built target tcsh
+[ 76%] Built target ssl098
+[ 76%] Built target pcregrep
+[ 76%] Built target pcretest
+[ 76%] Built target pcreposix
+[ 76%] Built target tftp
+[ 76%] Built target gcore
+[ 76%] Built target ditto
+[ 76%] Linking C shared library libssl.35.dylib
+[ 76%] Built target ssl35
+[ 76%] Linking C shared library libssl.43.dylib
+[ 77%] Built target ssl43
+[ 77%] Linking C shared library libssl.44.dylib
+[ 77%] Built target ssl44
+[ 77%] Linking C executable otool
+[ 77%] Built target otool
+[ 77%] Linking C shared library libtls.18.dylib
+[ 80%] Built target icucore
+[ 80%] Built target tls18
+[ 80%] Linking C executable openssl
+[ 80%] Linking C shared library libtls.20.dylib
+[ 81%] Built target openssl
+[ 81%] Built target tls20
+[ 81%] Built target cpio
+[ 81%] Built target bsdtar
+[ 81%] Linking C executable openssl
+[ 81%] Linking C shared library CommonAuth
+[ 81%] Built target CommonAuth
+[ 81%] Built target openssl_3_3_6
+[ 81%] Linking C shared library libtls.6.dylib
+[ 81%] Linking C shared library libtls.15.dylib
+[ 81%] Built target tls6
+[ 81%] Built target tls15
+[ 81%] Built target CoreFoundation_x86_64
+[ 81%] Linking C shared library libtls.16.dylib
+[ 81%] Built target tls16
+[ 81%] Built target xml2
+[ 81%] Built target CoreFoundation_lipo
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/unichar.cpp.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/archive.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/arcmod.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/b64.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/bzxar.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/darwinattr.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darling-dmg/src/unichar.cpp:3:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/unistr.h:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:132:2: warning: Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools. [-W#warnings]
+  132 | #warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:133:2: warning: ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates. [-W#warnings]
+  133 | #warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
+      |  ^
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/data.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/ea.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/err.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/ext2.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/fbsdattr.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/filetree.c.o
+2 warnings generated.
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/Reader.cpp.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/hash.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/io.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/linuxattr.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/lzmaxar.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/script.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/signature.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/stat.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/subdoc.c.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/util.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/FileReader.cpp.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xar.dir/xar/lib/zxar.c.o
+[ 81%] Linking C shared library libxar.1.dylib
+[ 81%] Built target xar
+[ 81%] Building C object src/frameworks/DiskArbitration/CMakeFiles/DiskArbitration.dir/DAClient.c.o
+[ 81%] Building C object src/frameworks/DiskArbitration/CMakeFiles/DiskArbitration.dir/DADisk.c.o
+[ 81%] Building C object src/frameworks/DiskArbitration/CMakeFiles/DiskArbitration.dir/DADissenter.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/DiskArbitration/DADissenter.c:77:3: warning: null returned from function that requires a non-null return value [-Wnonnull]
+   77 |                 return NULL;
+      |                 ^      ~~~~
+1 warning generated.
+[ 81%] Building C object src/frameworks/DiskArbitration/CMakeFiles/DiskArbitration.dir/DASession.c.o
+[ 81%] Building C object src/frameworks/DiskArbitration/CMakeFiles/DiskArbitration.dir/DASessionEvents.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSVolume.cpp.o
+[ 81%] Linking C shared library DiskArbitration
+ld: warning: static initializer found in 'CMakeFiles/DiskArbitration.dir/DADisk.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/DiskArbitration.dir/DADissenter.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/DiskArbitration.dir/DASession.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Built target DiskArbitration
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/attributes.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/attrvt.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/documents.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/extensions.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/extra.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/functions.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/AppleDisk.cpp.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/imports.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/keys.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/namespaces.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/numbers.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/pattern.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/preproc.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/SubReader.cpp.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/security.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/templates.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSBTree.cpp.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/transform.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/variables.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/xslt.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/xsltlocale.c.o
+[ 81%] Building C object src/external/libxslt/CMakeFiles/xslt.dir/libxslt/libxslt/xsltutils.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSFork.cpp.o
+[ 81%] Linking C shared library libxslt.1.dylib
+[ 81%] Built target xslt
+[ 81%] Building C object src/xcselect/CMakeFiles/xcselect.dir/xcselect.c.o
+[ 81%] Linking C shared library libxcselect.dylib
+[ 81%] Built target xcselect
+[ 81%] Building C object src/external/system_cmds/arch.tproj/CMakeFiles/arch.dir/arch.c.o
+[ 81%] Linking C executable arch
+[ 81%] Built target arch
+[ 81%] Building C object src/external/system_cmds/zlog.tproj/CMakeFiles/zlog.dir/SymbolicationHelper.c.o
+[ 81%] Building C object src/external/system_cmds/zlog.tproj/CMakeFiles/zlog.dir/zlog.c.o
+[ 81%] Linking C executable zlog
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSCatalogBTree.cpp.o
+[ 81%] Built target zlog
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/man.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/manfile.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/manpath.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/man-config.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darling-dmg/src/HFSCatalogBTree.cpp:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/unistr.h:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:132:2: warning: Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools. [-W#warnings]
+  132 | #warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:133:2: warning: ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates. [-W#warnings]
+  133 | #warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
+      |  ^
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/man-getopt.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/man-iconv.c.o
+2 warnings generated.
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSExtentsOverflowBTree.cpp.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/to_cat.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/different.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/gripes.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/glob.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/util.c.o
+[ 81%] Building C object src/external/man/CMakeFiles/man.dir/man/src/msg.c.o
+[ 81%] Linking C executable man
+[ 81%] Built target man
+[ 81%] Building C object src/unxip/CMakeFiles/xip_extract_cpio.dir/xip_extract_cpio.c.o
+[ 81%] Linking C executable xip_extract_cpio
+[ 81%] Built target xip_extract_cpio
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSAttributeBTree.cpp.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/DMGDisk.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darling-dmg/src/HFSAttributeBTree.cpp:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/unistr.h:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:132:2: warning: Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools. [-W#warnings]
+  132 | #warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unicode/utypes.h:133:2: warning: ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates. [-W#warnings]
+  133 | #warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
+      |  ^
+2 warnings generated.
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/DMGPartition.cpp.o
+[ 81%] Building C object src/PlistBuddy/CMakeFiles/PlistBuddy.dir/PlistBuddy.c.o
+[ 81%] Linking C executable PlistBuddy
+[ 81%] Built target PlistBuddy
+[ 81%] Building C object src/external/foundation/CMakeFiles/defaults.dir/tools/defaults.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/DMGDecompressor.cpp.o
+[ 81%] Linking C executable defaults
+[ 81%] Built target defaults
+[ 81%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_akm.dir/modules/pam_aks/pam_aks.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/modules/pam_aks/pam_aks.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 81%] Linking C shared library pam_akm.so.2
+[ 81%] Built target pam_akm
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/adc.cpp.o
+[ 81%] Building C object src/external/xar/CMakeFiles/xarexe.dir/xar/src/xar.c.o
+[ 81%] Linking C executable xar
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSZlibReader.cpp.o
+[ 81%] Built target xarexe
+[ 81%] Building C object src/libIOReport/CMakeFiles/IOReport.dir/src/IOReport.c.o
+[ 81%] Linking C shared library libIOReport.dylib
+[ 81%] Built target IOReport
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/MemoryReader.cpp.o
+[ 81%] Building C object src/libLaunchServicesSupport/CMakeFiles/LaunchServicesSupport.dir/src/LaunchServicesSupport.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/GPTDisk.cpp.o
+[ 81%] Linking C shared library libLaunchServicesSupport.dylib
+[ 81%] Built target LaunchServicesSupport
+[ 81%] Building C object src/frameworks/CoreServices/src/SharedFileList/CMakeFiles/SharedFileList.dir/constants.c.o
+[ 81%] Building C object src/frameworks/CoreServices/src/SharedFileList/CMakeFiles/SharedFileList.dir/sharedfilelist.c.o
+[ 81%] Linking C shared library SharedFileList
+[ 81%] Built target SharedFileList
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/MacBinary.cpp.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/ResourceFork.cpp.o
+[ 81%] Building C object src/frameworks/CoreServices/src/DictionaryServices/CMakeFiles/DictionaryServices.dir/Dictionaries.c.o
+[ 81%] Building C object src/frameworks/CoreServices/src/DictionaryServices/CMakeFiles/DictionaryServices.dir/DictionaryServices.c.o
+[ 81%] Linking C shared library DictionaryServices
+[ 81%] Built target DictionaryServices
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/CacheZone.cpp.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/CachedReader.cpp.o
+[ 81%] Building C object src/frameworks/CoreServices/src/Metadata/CMakeFiles/Metadata.dir/MDQuery.c.o
+[ 81%] Building C object src/frameworks/CoreServices/src/Metadata/CMakeFiles/Metadata.dir/MDItem.c.o
+[ 81%] Linking C shared library Metadata
+[ 81%] Built target Metadata
+[ 81%] Building C object src/frameworks/CoreServices/src/OSServices/CMakeFiles/OSServices.dir/Power.c.o
+[ 81%] Linking C shared library OSServices
+[ 81%] Built target OSServices
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/HFSHighLevelVolume.cpp.o
+[ 81%] Building C object src/frameworks/CoreServices/src/SearchKit/CMakeFiles/SearchKit.dir/SKAnalysis.c.o
+[ 81%] Building C object src/frameworks/CoreServices/src/SearchKit/CMakeFiles/SearchKit.dir/SKIndex.c.o
+[ 81%] Building C object src/frameworks/CoreServices/src/SearchKit/CMakeFiles/SearchKit.dir/SKSummary.c.o
+[ 81%] Linking C shared library SearchKit
+[ 81%] Built target SearchKit
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/DiskImage.cpp.o
+[ 81%] Building C object src/tools/CMakeFiles/sw_vers.dir/sw_vers.c.o
+[ 81%] Linking C executable sw_vers
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/LicenseAgreement.cpp.o
+[ 81%] Built target sw_vers
+[ 81%] Building C object src/tools/CMakeFiles/system_profiler.dir/system_profiler.c.o
+[ 81%] Linking C executable system_profiler
+[ 81%] Built target system_profiler
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/MountPointName.cpp.o
+[ 81%] Building C object src/frameworks/CoreDisplay/CMakeFiles/CoreDisplay.dir/src/CoreDisplay.c.o
+[ 81%] Linking C shared library CoreDisplay
+[ 81%] Built target CoreDisplay
+[ 81%] Building C object src/frameworks/DiskArbitration/diskarbitrationd/CMakeFiles/diskarbitrationd.dir/main.c.o
+[ 81%] Building C object src/frameworks/DiskArbitration/diskarbitrationd/CMakeFiles/diskarbitrationd.dir/DAModel.c.o
+[ 81%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg.dir/src/darling_dmg.cpp.o
+[ 81%] Building C object src/frameworks/DiskArbitration/diskarbitrationd/CMakeFiles/diskarbitrationd.dir/DAServer.c.o
+[ 81%] Building C object src/frameworks/DiskArbitration/diskarbitrationd/CMakeFiles/diskarbitrationd.dir/DAOperations.c.o
+[ 81%] Linking C executable diskarbitrationd
+[ 81%] Built target diskarbitrationd
+[ 81%] Building C object src/private-frameworks/AppleSystemInfo/CMakeFiles/AppleSystemInfo.dir/src/AppleSystemInfo.c.o
+[ 81%] Building C object src/private-frameworks/AppleSystemInfo/CMakeFiles/AppleSystemInfo.dir/src/functions.c.o
+[ 81%] Linking C shared library AppleSystemInfo
+ld: warning: static initializer found in 'CMakeFiles/AppleSystemInfo.dir/src/functions.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Built target AppleSystemInfo
+[ 81%] Building C object src/private-frameworks/DisplayServices/CMakeFiles/DisplayServices.dir/src/DisplayServices.c.o
+[ 81%] Linking C shared library DisplayServices
+[ 81%] Built target DisplayServices
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_aggregate.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_aggregate.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_aggregate.c:35:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+[ 81%] Linking CXX shared library libdarling-dmg.dylib
+ld: warning: static initializer found in 'CMakeFiles/darling-dmg.dir/src/unichar.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 81%] Built target darling-dmg
+[ 81%] Built target launchctl
+[ 81%] Built target coretls_cfhelpers
+[ 81%] Built target SystemConfiguration
+[ 81%] Built target plconvert
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_as.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_as.c:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_as.c:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_buf.c.o
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_cc.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_buf.c:42:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_buf.c:42:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_cc.c:103:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_cc.c:103:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_cg.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_cg.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_cg.c:35:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 81%] Built target darling-prefsd
+[ 81%] Linking C shared library Foundation_x86_64
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_consume.c.o
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSCocoaErrorDescriptions.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSException.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSPlatform_Apportable.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSProcessInfo.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/Foundation_obj.dir/src/NSThread.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: instance method 'isEqualToNumber:' in category from CMakeFiles/Foundation_obj.dir/src/NSNumber.m.o overrides method from class in CMakeFiles/Foundation_obj.dir/src/NSNumber.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_consume.c:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+ld: warning: instance method 'encodeWithCoder:' in category from CMakeFiles/Foundation_obj.dir/src/NSString.m.o overrides method from class in CMakeFiles/Foundation_obj.dir/src/NSString.m.o
+ld: warning: instance method 'initWithCoder:' in category from CMakeFiles/Foundation_obj.dir/src/NSString.m.o overrides method from class in CMakeFiles/Foundation_obj.dir/src/NSString.m.o
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+ld: warning: instance method 'rangeValue' in category from CMakeFiles/Foundation_obj.dir/src/NSRange.m.o conflicts with same method from another category
+ld: warning: instance method 'URLByAppendingPathComponent:isDirectory:' in category from CMakeFiles/Foundation_obj.dir/src/NSURL.m.o conflicts with same method from another category
+ld: warning: instance method 'URLByAppendingPathComponent:' in category from CMakeFiles/Foundation_obj.dir/src/NSURL.m.o conflicts with same method from another category
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_consume.c:40:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+ld: warning: symbol '_OBJC_CLASS_$_NSObject' re-exported from CoreFoundation and libobjc.A.dylib
+ld: warning: symbol '_OBJC_METACLASS_$_NSObject' re-exported from CoreFoundation and libobjc.A.dylib
+ld: warning: symbol '_OBJC_IVAR_$_NSObject.isa' re-exported from CoreFoundation and libobjc.A.dylib
+[ 81%] Built target Foundation_x86_64
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_decl.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_decl.c:38:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_decl.c:38:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_dis.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_dis.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_dis.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/network.subproj/IONetworkLib.c.o
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_dof.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_dof.c:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_dof.c:40:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/network.subproj/IOUserEthernetController.c.o
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/platform.subproj/IOPlatformSupport.c.o
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_error.c.o
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/ps.subproj/IOPowerSources.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_error.c:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_error.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_errtags.c.o
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_handle.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/ps.subproj/IOPowerSources.c:43:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_handle.c:34:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_handle.c:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+1 warning generated.
+[ 81%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/ps.subproj/IOPowerSourcesPrivate.c.o
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_ident.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_ident.c:37:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_provider.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_ident.c:37:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_provider.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 81%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_inttab.c.o
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMAssertions.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_inttab.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_inttab.c:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_list.c.o
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_map.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:39:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:296:61: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  296 |         if (!CFDictionaryGetValueIfPresent(gAssertionsDict, (uintptr_t)idx, (const void **)&value)) {
+      |                                                             ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:539:76: note: passing argument to parameter 'key' here
+  539 | Boolean CFDictionaryGetValueIfPresent(CFDictionaryRef theDict, const void *key, const void **value);
+      |                                                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:303:58: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  303 |                 CFDictionaryRemoveValue(gAssertionsDict, (uintptr_t)idx);
+      |                                                          ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:658:74: note: passing argument to parameter 'key' here
+  658 | void CFDictionaryRemoveValue(CFMutableDictionaryRef theDict, const void *key);
+      |                                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:323:58: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  323 |                 CFDictionaryRemoveValue(gAssertionsDict, (uintptr_t)idx);
+      |                                                          ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:658:74: note: passing argument to parameter 'key' here
+  658 | void CFDictionaryRemoveValue(CFMutableDictionaryRef theDict, const void *key);
+      |                                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:339:55: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  339 |             CFDictionaryReplaceValue(gAssertionsDict, (uintptr_t)idx, remoteIDCf);
+      |                                                       ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:644:75: note: passing argument to parameter 'key' here
+  644 | void CFDictionaryReplaceValue(CFMutableDictionaryRef theDict, const void *key, const void *value);
+      |                                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:344:54: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  344 |             CFDictionaryRemoveValue(gAssertionsDict, (uintptr_t)idx);
+      |                                                      ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:658:74: note: passing argument to parameter 'key' here
+  658 | void CFDictionaryRemoveValue(CFMutableDictionaryRef theDict, const void *key);
+      |                                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:364:61: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  364 |         if (!CFDictionaryGetValueIfPresent(gAssertionsDict, (uintptr_t)idx, (const void **)&value)) {
+      |                                                             ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:539:76: note: passing argument to parameter 'key' here
+  539 | Boolean CFDictionaryGetValueIfPresent(CFDictionaryRef theDict, const void *key, const void **value);
+      |                                                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:416:46: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  416 |     CFDictionaryRemoveValue(gAssertionsDict, (uintptr_t)idx);
+      |                                              ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:658:74: note: passing argument to parameter 'key' here
+  658 | void CFDictionaryRemoveValue(CFMutableDictionaryRef theDict, const void *key);
+      |                                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:538:78: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  538 |         for (idx=gNextAssertionIdx; CFDictionaryContainsKey(gAssertionsDict, (uintptr_t)idx) == true;) {
+      |                                                                              ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:476:70: note: passing argument to parameter 'key' here
+  476 | Boolean CFDictionaryContainsKey(CFDictionaryRef theDict, const void *key);
+      |                                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:543:54: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  543 |         if (CFDictionaryContainsKey(gAssertionsDict, (uintptr_t)idx) == true) {
+      |                                                      ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:476:70: note: passing argument to parameter 'key' here
+  476 | Boolean CFDictionaryContainsKey(CFDictionaryRef theDict, const void *key);
+      |                                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:563:47: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  563 |         CFDictionarySetValue(gAssertionsDict, (uintptr_t)idx, (const void *)mutableProps);
+      |                                               ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:625:71: note: passing argument to parameter 'key' here
+  625 | void CFDictionarySetValue(CFMutableDictionaryRef theDict, const void *key, const void *value);
+      |                                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:612:61: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  612 |         if (!CFDictionaryGetValueIfPresent(gAssertionsDict, (uintptr_t)idx, (const void **)&value)) {
+      |                                                             ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:539:76: note: passing argument to parameter 'key' here
+  539 | Boolean CFDictionaryGetValueIfPresent(CFDictionaryRef theDict, const void *key, const void **value);
+      |                                                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:622:54: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  622 |             CFDictionaryRemoveValue(gAssertionsDict, (uintptr_t)idx);
+      |                                                      ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:658:74: note: passing argument to parameter 'key' here
+  658 | void CFDictionaryRemoveValue(CFMutableDictionaryRef theDict, const void *key);
+      |                                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:663:61: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'const void *' [-Wint-conversion]
+  663 |         if (!CFDictionaryGetValueIfPresent(gAssertionsDict, (uintptr_t)idx, (const void **)&value)) {
+      |                                                             ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFDictionary.h:539:76: note: passing argument to parameter 'key' here
+  539 | Boolean CFDictionaryGetValueIfPresent(CFDictionaryRef theDict, const void *key, const void **value);
+      |                                                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:1356:79: warning: incompatible pointer to integer conversion passing 'dispatch_queue_attr_t' (aka 'struct dispatch_queue_attr_s *') to parameter of type 'intptr_t' (aka 'long') [-Wint-conversion]
+ 1356 |                                                     dispatch_get_global_queue(DISPATCH_QUEUE_CONCURRENT, 0), 0);
+      |                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:742:3: note: expanded from macro 'DISPATCH_QUEUE_CONCURRENT'
+  742 |                 DISPATCH_GLOBAL_OBJECT(dispatch_queue_attr_t, \
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  743 |                 _dispatch_queue_attr_concurrent)
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/object.h:112:46: note: expanded from macro 'DISPATCH_GLOBAL_OBJECT'
+  112 | #define DISPATCH_GLOBAL_OBJECT(type, object) ((type)&(object))
+      |                                              ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:698:36: note: passing argument to parameter 'identifier' here
+  698 | dispatch_get_global_queue(intptr_t identifier, uintptr_t flags);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:1363:63: warning: incompatible pointer to integer conversion passing 'dispatch_queue_attr_t' (aka 'struct dispatch_queue_attr_s *') to parameter of type 'intptr_t' (aka 'long') [-Wint-conversion]
+ 1363 |                                     dispatch_get_global_queue(DISPATCH_QUEUE_CONCURRENT, 0));
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:742:3: note: expanded from macro 'DISPATCH_QUEUE_CONCURRENT'
+  742 |                 DISPATCH_GLOBAL_OBJECT(dispatch_queue_attr_t, \
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  743 |                 _dispatch_queue_attr_concurrent)
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/object.h:112:46: note: expanded from macro 'DISPATCH_GLOBAL_OBJECT'
+  112 | #define DISPATCH_GLOBAL_OBJECT(type, object) ((type)&(object))
+      |                                              ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:698:36: note: passing argument to parameter 'identifier' here
+  698 | dispatch_get_global_queue(intptr_t identifier, uintptr_t flags);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:1955:29: warning: incompatible pointer to integer conversion initializing 'vm_offset_t' (aka 'unsigned long') with an expression of type 'void *' [-Wint-conversion]
+ 1955 |     vm_offset_t             inDataPtr       = NULL;
+      |                             ^                 ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:2034:29: warning: incompatible pointer to integer conversion initializing 'vm_offset_t' (aka 'unsigned long') with an expression of type 'void *' [-Wint-conversion]
+ 2034 |     vm_offset_t             logPtr = NULL;
+      |                             ^        ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:2043:16: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOReturn' (aka 'int') [-Wint-conversion]
+ 2043 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:2142:29: warning: incompatible pointer to integer conversion initializing 'vm_offset_t' (aka 'unsigned long') with an expression of type 'void *' [-Wint-conversion]
+ 2142 |     vm_offset_t             addr = NULL;
+      |                             ^      ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:2251:16: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+ 2251 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAssertions.c:2276:12: warning: incompatible pointer to integer conversion returning '_IOPMAssertionExceptionHandle *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+ 2276 |     return hdl;
+      |            ^~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_map.c:38:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_map.c:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_module.c.o
+22 warnings generated.
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMAutoWake.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.c:51:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.c:51:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAutoWake.c:606:43: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'vm_offset_t' (aka 'unsigned long') [-Wint-conversion]
+  606 |     io_pm_schedule_power_event(pm_server, NULL, NULL, kIOPMCancelAllScheduledEvents, &ret);
+      |                                           ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/IOTypes.h:62:14: note: expanded from macro 'NULL'
+   62 | #define NULL ((void *)0)
+      |              ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/IOKitUser/pwr_mgt.subproj/powermanagement.h:144:14: note: passing argument to parameter 'package' here
+  144 |         vm_offset_t package,
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMAutoWake.c:606:49: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'mach_msg_type_number_t' (aka 'unsigned int') [-Wint-conversion]
+  606 |     io_pm_schedule_power_event(pm_server, NULL, NULL, kIOPMCancelAllScheduledEvents, &ret);
+      |                                                 ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/IOTypes.h:62:14: note: expanded from macro 'NULL'
+   62 | #define NULL ((void *)0)
+      |              ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/IOKitUser/pwr_mgt.subproj/powermanagement.h:145:25: note: passing argument to parameter 'packageCnt' here
+  145 |         mach_msg_type_number_t packageCnt,
+      |                                ^
+2 warnings generated.
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMEnergyPrefs.c.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_names.c.o
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_open.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMEnergyPrefs.c:57:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMEnergyPrefs.c:198:12: warning: incompatible pointer to integer conversion returning '_PrefsChangeNotification *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  198 |     return _prefschange;
+      |            ^~~~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_open.c:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_open.c:50:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_options.c.o
+2 warnings generated.
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMLib.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_options.c:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_options.c:45:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_parser.c.o
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMLibPrivate.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_parser.c:111:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_parser.c:111:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:38:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:239:17: warning: incompatible integer to pointer conversion assigning to '_UserActiveNotification *' from 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  239 |     _useractive = IOPMScheduleUserActivityLevelNotificationWithTimeout(queue, UINT_MAX,
+      |                 ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  240 |                                                                                 ^(uint64_t levels, uint64_t most) {
+      |                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  241 |                                                                                     bool is_active = decodeIOPMUserIsActive(levels, most);
+      |                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  242 |                                                                                     if (is_active != gIOPMUserIsActive) {
+      |                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  243 |                                                                                         gIOPMUserIsActive = is_active;
+      |                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  244 |                                                                                         block(is_active);
+      |                                                                                         ~~~~~~~~~~~~~~~~~
+  245 |                                                                                     }
+      |                                                                                     ~
+  246 |                                                                                 });
+      |                                                                                 ~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:247:12: warning: incompatible pointer to integer conversion returning '_UserActiveNotification *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  247 |     return _useractive;
+      |            ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:361:40: warning: incompatible pointer to integer conversion passing '_UserActiveNotification *' to parameter of type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  361 |                 unregisterNotification(_useractive);
+      |                                        ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:189:59: note: passing argument to parameter 'handle' here
+  189 | static void unregisterNotification(IOPMNotificationHandle handle)
+      |                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:381:16: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  381 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:387:16: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  387 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:412:36: warning: incompatible pointer to integer conversion passing '_UserActiveNotification *' to parameter of type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  412 |         IOPMUnregisterNotification(_useractive);
+      |                                    ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:251:56: note: passing argument to parameter 'handle' here
+  251 | void IOPMUnregisterNotification(IOPMNotificationHandle handle)
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:413:16: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  413 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:416:12: warning: incompatible pointer to integer conversion returning '_UserActiveNotification *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  416 |     return _useractive;
+      |            ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:449:16: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  449 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:478:12: warning: incompatible pointer to integer conversion returning '_UserActiveNotification *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  478 |     return _useractive;
+      |            ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:573:16: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  573 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:611:12: warning: incompatible pointer to integer conversion returning '_powerNotification *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  611 |     return handle;
+      |            ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:620:12: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'IOPMNotificationHandle' (aka 'unsigned long') [-Wint-conversion]
+  620 |     return NULL;
+      |            ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:1142:55: warning: incompatible pointer to integer conversion passing 'dispatch_queue_attr_t' (aka 'struct dispatch_queue_attr_s *') to parameter of type 'intptr_t' (aka 'long') [-Wint-conversion]
+ 1142 |                             dispatch_get_global_queue(DISPATCH_QUEUE_CONCURRENT, 0), 0);
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:742:3: note: expanded from macro 'DISPATCH_QUEUE_CONCURRENT'
+  742 |                 DISPATCH_GLOBAL_OBJECT(dispatch_queue_attr_t, \
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  743 |                 _dispatch_queue_attr_concurrent)
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/object.h:112:46: note: expanded from macro 'DISPATCH_GLOBAL_OBJECT'
+  112 | #define DISPATCH_GLOBAL_OBJECT(type, object) ((type)&(object))
+      |                                              ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:698:36: note: passing argument to parameter 'identifier' here
+  698 | dispatch_get_global_queue(intptr_t identifier, uintptr_t flags);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:1149:55: warning: incompatible pointer to integer conversion passing 'dispatch_queue_attr_t' (aka 'struct dispatch_queue_attr_s *') to parameter of type 'intptr_t' (aka 'long') [-Wint-conversion]
+ 1149 |                             dispatch_get_global_queue(DISPATCH_QUEUE_CONCURRENT, 0));
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:742:3: note: expanded from macro 'DISPATCH_QUEUE_CONCURRENT'
+  742 |                 DISPATCH_GLOBAL_OBJECT(dispatch_queue_attr_t, \
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  743 |                 _dispatch_queue_attr_concurrent)
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/object.h:112:46: note: expanded from macro 'DISPATCH_GLOBAL_OBJECT'
+  112 | #define DISPATCH_GLOBAL_OBJECT(type, object) ((type)&(object))
+      |                                              ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/queue.h:698:36: note: passing argument to parameter 'identifier' here
+  698 | dispatch_get_global_queue(intptr_t identifier, uintptr_t flags);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMLibPrivate.c:2169:16: warning: incompatible integer to pointer conversion returning 'int' from a function with result type 'CFDictionaryRef' (aka 'const struct __CFDictionary *') [-Wint-conversion]
+ 2169 |         return kIOReturnNoMemory;
+      |                ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/IOReturn.h:141:34: note: expanded from macro 'kIOReturnNoMemory'
+  141 | #define kIOReturnNoMemory        iokit_common_err(0x2bd) // can't allocate memory
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/IOReturn.h:135:44: note: expanded from macro 'iokit_common_err'
+  135 | #define iokit_common_err(return )          (sys_iokit|sub_iokit_common|return)
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+17 warnings generated.
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMPowerNotifications.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/pwr_mgt.subproj/IOPMPowerNotifications.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/SystemConfiguration/SCPrivate.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMRepeatingPower.c.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_pcb.c.o
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/IOPMUPSPrefs.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pcb.c:49:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pcb.c:49:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_pid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pid.c:37:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pid.c:37:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/usb.subproj/IOUSBLib.c.o
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/iokitmig.c.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_pq.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pq.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pq.c:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_pragma.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pragma.c:42:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pragma.c:42:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_print.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_print.c:78:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_print.c:78:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_printf.c.o
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/kext.subproj/kextmanager_migUser.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_printf.c:45:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_printf.c:45:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+[ 82%] Building C object src/external/IOKitUser/CMakeFiles/IOKit.dir/pwr_mgt.subproj/powermanagementUser.c.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_proc.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_proc.c:87:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 82%] Linking CXX shared library IOKit
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_proc.c:87:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDEvent.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDEventSystemClient.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning

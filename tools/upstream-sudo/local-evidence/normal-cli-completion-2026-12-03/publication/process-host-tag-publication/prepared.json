@@ -1,0 +1,9 @@
+{
+  "local_commit": "ebcfb77442ed612fe390867af6e07fb48c94434a",
+  "parent": "be08b1183f8d173bf75aeb7fee93ed572f11f8c1",
+  "expected_tree": "49112cd9bead122102bc1e89e78854a69f343565",
+  "base_tree": "2ea84375954578d9d188d748b17f0456ac19f237",
+  "message": "Match Process filesystem host adapter class tags\n\nThe normal Clang 19 build rejects the new Process and Thread host adapters\nunder -Werror,-Wmismatched-tags because their struct definitions disagree\nwith the production class forward declarations. Use matching class tags and\nexplicit public sections to preserve all existing fixture visibility.\n\nThe exact be08 predecessor reproduces both diagnostics. The corrected host\ndriver compiles with the actual Clang 19 toolchain and passes 146/146 controls.\nNo warning suppression or production behavior changes.\n\nAI-assisted correction and validation.",
+  "chunks": 1,
+  "files": 2
+}

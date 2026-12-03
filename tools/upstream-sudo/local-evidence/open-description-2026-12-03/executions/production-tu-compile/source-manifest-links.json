@@ -1,0 +1,10 @@
+{
+  "before": {
+    "path": "source-manifests/ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893.json",
+    "sha256": "ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893"
+  },
+  "after": {
+    "path": "source-manifests/ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893.json",
+    "sha256": "ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893"
+  }
+}

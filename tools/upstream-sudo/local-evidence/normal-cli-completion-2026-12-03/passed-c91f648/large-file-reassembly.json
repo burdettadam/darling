@@ -1,0 +1,470 @@
+[
+  {
+    "original_name": "stage-normal-cli-c91f648-attempt-1.log",
+    "original_path": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/stage-normal-cli-c91f648-attempt-1.log",
+    "bytes": 1861443,
+    "sha256": "712da2380f0cda662f6f8b19b925c301c2a3ca5c99c81de0e078feb949b01c2c",
+    "reassembly": "Concatenate part bytes in listed order, with no separators.",
+    "parts": [
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-001.txt",
+        "offset": 0,
+        "bytes": 159976,
+        "sha256": "071b84211e00b958520a309818e7cb594bcbfc7460f2ae0722911b2d38a65ea7"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-002.txt",
+        "offset": 159976,
+        "bytes": 159955,
+        "sha256": "89b7a2b77318678c0cffccae1bd9cdee94565f6ba1f720f830e252fbf3315d48"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-003.txt",
+        "offset": 319931,
+        "bytes": 159960,
+        "sha256": "13122da6bb06685878b03785da740a1a9603c2c541443b14bdfb1a01087c02f1"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-004.txt",
+        "offset": 479891,
+        "bytes": 159872,
+        "sha256": "047fa88365621fc424a168288793fe4bd577cfae2d3e62a4bafa748b716ca360"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-005.txt",
+        "offset": 639763,
+        "bytes": 159904,
+        "sha256": "513e383f92f5ef66b646984950cfcca5178e2bf9961bf1b9597a673d6770b249"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-006.txt",
+        "offset": 799667,
+        "bytes": 159958,
+        "sha256": "be749493019ab72dc44e62416ad3f7a3ce031d0d3a41944647722a94c8a541e9"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-007.txt",
+        "offset": 959625,
+        "bytes": 159977,
+        "sha256": "e68ab5bed658503e8cbdf00b3b5aeeaaab157302706539fdd86213d375a75c56"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-008.txt",
+        "offset": 1119602,
+        "bytes": 159849,
+        "sha256": "151149293b77436a26cfd8d11f2bd4958509dd66a4721bfd4c70ac27c2edfee9"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-009.txt",
+        "offset": 1279451,
+        "bytes": 159957,
+        "sha256": "450976a9166939ebc414d548a18e92d0064bcfda611bd1eece3e2bffb0989447"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-010.txt",
+        "offset": 1439408,
+        "bytes": 159927,
+        "sha256": "37ade206f005b5c6a55249c8d36e68618f10313e26afe5098ee8307e8507a33f"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-011.txt",
+        "offset": 1599335,
+        "bytes": 159869,
+        "sha256": "26fbb49a543b5bd41ae773834682f13c1976c50ee13665e51ac2d2cf0717c499"
+      },
+      {
+        "path": "segments/stage-normal-cli-c91f648-attempt-1.log.part-012.txt",
+        "offset": 1759204,
+        "bytes": 102239,
+        "sha256": "879b6ab79c7741b01b615e53557301eaa86bee6062d54940f66b97b63e92e9d8"
+      }
+    ]
+  },
+  {
+    "original_name": "configured-inventory-c91f648.json",
+    "original_path": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/configured-inventory-c91f648.json",
+    "bytes": 4519273,
+    "sha256": "90e87dd00e1e00c92f4dfadd0f97a56be36d65e6c257fbc1e830c46fa806d23c",
+    "reassembly": "Concatenate part bytes in listed order, with no separators.",
+    "parts": [
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-001.txt",
+        "offset": 0,
+        "bytes": 159987,
+        "sha256": "12f88a7327146c0de3c18cee15f33caf98f8142238a503f394e4e86cd4f37d63"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-002.txt",
+        "offset": 159987,
+        "bytes": 159939,
+        "sha256": "41edcd67f60eddb7a788544889c97b8e7da5243e86db578567f18bffcb35d205"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-003.txt",
+        "offset": 319926,
+        "bytes": 159886,
+        "sha256": "410ef6b78cd866f13420af97d7c937a71d893011695b2442b0a56c2781319c71"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-004.txt",
+        "offset": 479812,
+        "bytes": 159962,
+        "sha256": "c70e116cc200c16a14642c8f83abd7b7b3b5fd8980947e331466707a79e51dc4"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-005.txt",
+        "offset": 639774,
+        "bytes": 159994,
+        "sha256": "f6cec8a948b8f7c48f08ef3c4d5a68a4e88d3e99fb0901ec0f68fb0505e50267"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-006.txt",
+        "offset": 799768,
+        "bytes": 159993,
+        "sha256": "ec7de8c24d38341c3d3f4ad262f7f9ae258cecaf409cb0ee7c01a70c55accaa0"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-007.txt",
+        "offset": 959761,
+        "bytes": 159986,
+        "sha256": "3bbf753b4b7e9f367712a99716f8f7cd9a7e61c9e40905ae57827de97241791f"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-008.txt",
+        "offset": 1119747,
+        "bytes": 159991,
+        "sha256": "19c5f7dd5925b28a22069029b0a300c303f3eba1e46d598726749e4f2d4658b5"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-009.txt",
+        "offset": 1279738,
+        "bytes": 159998,
+        "sha256": "60f6eaa4e5d14898be58720dd0a837d2825a65be77b6dec850942f7fa78de685"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-010.txt",
+        "offset": 1439736,
+        "bytes": 159984,
+        "sha256": "80e2edd61630ca6dcbd2698125adeba16faa75e22e7631f0215f8c5ff17b7b97"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-011.txt",
+        "offset": 1599720,
+        "bytes": 159988,
+        "sha256": "b1d949590e26fce19c1c21ff30d2b2d69d9085a59fb8663b5b41c4f00791a836"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-012.txt",
+        "offset": 1759708,
+        "bytes": 159970,
+        "sha256": "a5cb2c2a8f74eda49f091578593c8ce39d40b77ba09b78aee1e96aa236b855c4"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-013.txt",
+        "offset": 1919678,
+        "bytes": 159984,
+        "sha256": "e8721dc1ef892229384b103a3f56f1289fb425febde94e0cf4f0cacdbc1e68ab"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-014.txt",
+        "offset": 2079662,
+        "bytes": 159980,
+        "sha256": "7fc12eeac18dc62e3bd13e7e2ead8c6e980dc2d6f49c0fb028ac6bfe8a776d03"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-015.txt",
+        "offset": 2239642,
+        "bytes": 159939,
+        "sha256": "3e2cae01beb000baa19996974f9c8f9ba750a8aee11172a5b9ffc437142a92c6"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-016.txt",
+        "offset": 2399581,
+        "bytes": 159998,
+        "sha256": "e0a7f2cc8752ff5a6d61b115a320f0b5f47ccc79efd0d4101f3cde0df581f426"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-017.txt",
+        "offset": 2559579,
+        "bytes": 159991,
+        "sha256": "971ec71251a1244a62e5d23ccd3d49425082fca60bde4eb6708424bf111d60bf"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-018.txt",
+        "offset": 2719570,
+        "bytes": 159982,
+        "sha256": "18c34fa809e7561f38d1262d55b6037fa9b110e01474374c6cb231f85f90d026"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-019.txt",
+        "offset": 2879552,
+        "bytes": 159955,
+        "sha256": "f61bada8baf514ae7fcf5954c93929c6bb738372a52d4b74fdb6ff83c3ccd070"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-020.txt",
+        "offset": 3039507,
+        "bytes": 159976,
+        "sha256": "bd79c6cb80fed1560533e66f1af06ac32798760ceb2389b2a71493c5839a841e"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-021.txt",
+        "offset": 3199483,
+        "bytes": 159997,
+        "sha256": "75de09b7b540575f76d7aa7ca59145e04b7b546081a7a303bad1aa93036eae15"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-022.txt",
+        "offset": 3359480,
+        "bytes": 159998,
+        "sha256": "a334f716ea30729916d698baf3fdbe0d008967d3a534dcdf4cce4aaf9c7756b6"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-023.txt",
+        "offset": 3519478,
+        "bytes": 159998,
+        "sha256": "dd9d7956aeed50df5d9623ccd60e9b879447feeaa81fff021890b8f19d5af496"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-024.txt",
+        "offset": 3679476,
+        "bytes": 160000,
+        "sha256": "ba975a2a83b34707dde2b473150ca3b4284ed1dc35122fd62e59b045e02f3240"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-025.txt",
+        "offset": 3839476,
+        "bytes": 159995,
+        "sha256": "a748820b6fe616d3e1f29324fd3959b201bb1290a0961626e743169f016adbc4"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-026.txt",
+        "offset": 3999471,
+        "bytes": 159954,
+        "sha256": "ef885ea778b091122adaee5a1a2ec0a8319c65a7210e1805d054f599c35ff9a4"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-027.txt",
+        "offset": 4159425,
+        "bytes": 159987,
+        "sha256": "4ecba8bd9e973671ffd1c25c4808bd2bac6ac46029360cdaf36ab34227e77c77"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-028.txt",
+        "offset": 4319412,
+        "bytes": 159944,
+        "sha256": "8657f0a7cb35177ad66fa547cdcd017fee54b4855dc2ea50aafa5bfdf8a15005"
+      },
+      {
+        "path": "segments/configured-inventory-c91f648.json.part-029.txt",
+        "offset": 4479356,
+        "bytes": 39917,
+        "sha256": "63f2efc3e40b83bdba574746fbda3631dda0ff849e8039553b4fb1fbcba127da"
+      }
+    ]
+  },
+  {
+    "original_name": "staged-namespace-c91f648.json",
+    "original_path": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/staged-namespace-c91f648.json",
+    "bytes": 4611342,
+    "sha256": "a5abd1cfdef683c009e2a64effca19fcf039c877a4013d3d9a0b0dce307021d6",
+    "reassembly": "Concatenate part bytes in listed order, with no separators.",
+    "parts": [
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-001.txt",
+        "offset": 0,
+        "bytes": 159987,
+        "sha256": "5f6ad24530e3aa59dba8aa6a7217f8078d49dfe8d37f9c91b61fb080ada5808f"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-002.txt",
+        "offset": 159987,
+        "bytes": 159998,
+        "sha256": "76f9d9a46d78ab8be7924093748071ef0e916e5b345a65dc8835634406a10457"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-003.txt",
+        "offset": 319985,
+        "bytes": 159979,
+        "sha256": "a85b042c4d7a6b286688f3b94a49dc0603131fbe9eb64fbbca03130e56012352"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-004.txt",
+        "offset": 479964,
+        "bytes": 159965,
+        "sha256": "971609d8257489666dc63011c78344c294cf1950eba9336e5feb0de20703a273"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-005.txt",
+        "offset": 639929,
+        "bytes": 159990,
+        "sha256": "042a25077674f3d7e5c9e9986e05efe7b6f26ebfb64fcf4ad336a75324c6302d"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-006.txt",
+        "offset": 799919,
+        "bytes": 159957,
+        "sha256": "6aca8f65128837c5d4af875c4c8fe9326a4b08e41b211f5e646d3fc2a47f98f3"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-007.txt",
+        "offset": 959876,
+        "bytes": 159993,
+        "sha256": "8110b1c8b8d7fb686b7064c6acf50ca863e60ce0427137432c8e6a866d2f8e52"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-008.txt",
+        "offset": 1119869,
+        "bytes": 159994,
+        "sha256": "56223b24c71ed4f0edc2efb5bb96c18dbd7862e06cd5837c97206c836de8f275"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-009.txt",
+        "offset": 1279863,
+        "bytes": 159986,
+        "sha256": "8c5737539690cc8dfbc483e30389d0b41506545c573e47686fc649bcb9ebca73"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-010.txt",
+        "offset": 1439849,
+        "bytes": 159966,
+        "sha256": "e74d814778f249d07525ca6efc7cdfab2e2f021a026b1a9f4e76ba101bc064f9"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-011.txt",
+        "offset": 1599815,
+        "bytes": 159994,
+        "sha256": "20485358703edc0cebec069c857b66ff8e782a58d5f3979405726427df039842"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-012.txt",
+        "offset": 1759809,
+        "bytes": 159974,
+        "sha256": "c6600b5deed0930b8b0ff10790ebd6bb014d1497138615a806c71a55358c72b4"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-013.txt",
+        "offset": 1919783,
+        "bytes": 160000,
+        "sha256": "48e24c3a27515a28628f8cd80d6121e2627aa0585ecd7a96241e75a648b8ac68"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-014.txt",
+        "offset": 2079783,
+        "bytes": 159976,
+        "sha256": "e0258cc9894bf49e3838e94ae3c9beff4470369c726f8a69b4dd0ec1bda62ecf"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-015.txt",
+        "offset": 2239759,
+        "bytes": 159980,
+        "sha256": "4bfc4f3442abb0b1fac4a14ad653736eb68d12a485600a96bedfaec138585e24"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-016.txt",
+        "offset": 2399739,
+        "bytes": 160000,
+        "sha256": "11d86df29954ce8c23e4d23cf44280b5a819f578c3c7029afa7d0d31fa6b6273"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-017.txt",
+        "offset": 2559739,
+        "bytes": 159990,
+        "sha256": "b44565d5f49d7cdef6c004c14829b722380a759eea0ba77c019c50c4914003aa"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-018.txt",
+        "offset": 2719729,
+        "bytes": 160000,
+        "sha256": "b2ed97ddcb8b788ab29aafd52b9ed72fe30c134eb39e65c309939f557f156cf1"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-019.txt",
+        "offset": 2879729,
+        "bytes": 159940,
+        "sha256": "d6f1e83b9b450dfc19bce06f29457c3c52b4e1bd523b19932e1490d63d21fb80"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-020.txt",
+        "offset": 3039669,
+        "bytes": 159941,
+        "sha256": "afbf10108bbe4cd949a71169da9268a62de53fb3cf5aacd4a0d367b8828313b5"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-021.txt",
+        "offset": 3199610,
+        "bytes": 159986,
+        "sha256": "bf719d791408b705ea4a3012ad50a83e91e7ea9b3d08a53f0f24b87e070bc640"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-022.txt",
+        "offset": 3359596,
+        "bytes": 159946,
+        "sha256": "580d8e8b3ff40649e5dc78e82110bdc4bc76854f581a6e18cae11459497eccc8"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-023.txt",
+        "offset": 3519542,
+        "bytes": 159942,
+        "sha256": "4320e206664ccb2132e64c6e9008aad15816cb73ecf478e04230a2cc0494c003"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-024.txt",
+        "offset": 3679484,
+        "bytes": 159951,
+        "sha256": "976c529e353bd181e099df2e8ffe73f14696f67efc86316ce3ca89b6cb928205"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-025.txt",
+        "offset": 3839435,
+        "bytes": 159933,
+        "sha256": "1e47bcb0951c15211f93abe638412d89c518d16cfdb7db85baae85e039eeca79"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-026.txt",
+        "offset": 3999368,
+        "bytes": 159992,
+        "sha256": "bac1a70dafced279e6c8b77d4bb6f2ef2e5c1b24fe845b91ea564f3db47ce52a"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-027.txt",
+        "offset": 4159360,
+        "bytes": 159985,
+        "sha256": "d0194323a34c5efeef55e3216581112675fa6cb801f6f69d7fc4cb7cd0eb3541"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-028.txt",
+        "offset": 4319345,
+        "bytes": 159959,
+        "sha256": "0c47b163a757478d25f504248f4cc9004ea861ab273a282eb4eaa42fedbcbef8"
+      },
+      {
+        "path": "segments/staged-namespace-c91f648.json.part-029.txt",
+        "offset": 4479304,
+        "bytes": 132038,
+        "sha256": "961be98e0d75edc4ca8cf8f63a794badaa2946739183eda21f61d06a3ab3343c"
+      }
+    ]
+  },
+  {
+    "original_name": "staged-producer-groups-c91f648.json",
+    "original_path": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/staged-producer-groups-c91f648.json",
+    "bytes": 240461,
+    "sha256": "34bd4711c88a4b8d70028bc785039dbd51f3e379f79d5792e98805d107005fef",
+    "reassembly": "Concatenate part bytes in listed order, with no separators.",
+    "parts": [
+      {
+        "path": "segments/staged-producer-groups-c91f648.json.part-001.txt",
+        "offset": 0,
+        "bytes": 160000,
+        "sha256": "a76b223b4512799982bf0a2ca1d85318b7bd7d1a06d92c34b69a0659a615bacf"
+      },
+      {
+        "path": "segments/staged-producer-groups-c91f648.json.part-002.txt",
+        "offset": 160000,
+        "bytes": 80461,
+        "sha256": "2e313db780c922bf4da5a740adf67c3dca6e7da1572e47c537c2768dac55b0e1"
+      }
+    ]
+  }
+]

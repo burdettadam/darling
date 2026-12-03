@@ -1,0 +1,6124 @@
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 124,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ndisasm_shim::@2287a301f78ebabc9807",
+        "index": 729
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 126,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/nm"
+      ],
+      "targetId": "nm_shim::@2287a301f78ebabc9807",
+      "targetIndex": 739,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 126,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "nm_shim::@2287a301f78ebabc9807",
+        "index": 739
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 128,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/nmedit"
+      ],
+      "targetId": "nmedit_shim::@2287a301f78ebabc9807",
+      "targetIndex": 740,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 128,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "nmedit_shim::@2287a301f78ebabc9807",
+        "index": 740
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 130,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/objdump"
+      ],
+      "targetId": "objdump_shim::@2287a301f78ebabc9807",
+      "targetIndex": 755,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 130,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "objdump_shim::@2287a301f78ebabc9807",
+        "index": 755
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 132,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/otool"
+      ],
+      "targetId": "otool_shim::@2287a301f78ebabc9807",
+      "targetIndex": 765,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 132,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "otool_shim::@2287a301f78ebabc9807",
+        "index": 765
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 134,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/pagestuff"
+      ],
+      "targetId": "pagestuff_shim::@2287a301f78ebabc9807",
+      "targetIndex": 767,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 134,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "pagestuff_shim::@2287a301f78ebabc9807",
+        "index": 767
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 136,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/ranlib"
+      ],
+      "targetId": "ranlib_shim::@2287a301f78ebabc9807",
+      "targetIndex": 832,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 136,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ranlib_shim::@2287a301f78ebabc9807",
+        "index": 832
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 138,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/rebase"
+      ],
+      "targetId": "rebase_shim::@2287a301f78ebabc9807",
+      "targetIndex": 834,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 138,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "rebase_shim::@2287a301f78ebabc9807",
+        "index": 834
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 140,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/redo_prebinding"
+      ],
+      "targetId": "redo_prebinding_shim::@2287a301f78ebabc9807",
+      "targetIndex": 837,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 140,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "redo_prebinding_shim::@2287a301f78ebabc9807",
+        "index": 837
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 142,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/resolveLinks"
+      ],
+      "targetId": "resolveLinks_shim::@2287a301f78ebabc9807",
+      "targetIndex": 844,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 142,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "resolveLinks_shim::@2287a301f78ebabc9807",
+        "index": 844
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 144,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/rpcgen"
+      ],
+      "targetId": "rpcgen_shim::@2287a301f78ebabc9807",
+      "targetIndex": 849,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 144,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "rpcgen_shim::@2287a301f78ebabc9807",
+        "index": 849
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 146,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/segedit"
+      ],
+      "targetId": "segedit_shim::@2287a301f78ebabc9807",
+      "targetIndex": 915,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 146,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "segedit_shim::@2287a301f78ebabc9807",
+        "index": 915
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 148,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/size"
+      ],
+      "targetId": "size_shim::@2287a301f78ebabc9807",
+      "targetIndex": 928,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 148,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "size_shim::@2287a301f78ebabc9807",
+        "index": 928
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 150,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/strings"
+      ],
+      "targetId": "strings_shim::@2287a301f78ebabc9807",
+      "targetIndex": 956,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 150,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "strings_shim::@2287a301f78ebabc9807",
+        "index": 956
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 152,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/strip"
+      ],
+      "targetId": "strip_shim::@2287a301f78ebabc9807",
+      "targetIndex": 958,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 152,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "strip_shim::@2287a301f78ebabc9807",
+        "index": 958
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 154,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/svn"
+      ],
+      "targetId": "svn_shim::@2287a301f78ebabc9807",
+      "targetIndex": 963,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 154,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "svn_shim::@2287a301f78ebabc9807",
+        "index": 963
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 156,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/svnadmin"
+      ],
+      "targetId": "svnadmin_shim::@2287a301f78ebabc9807",
+      "targetIndex": 964,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 156,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "svnadmin_shim::@2287a301f78ebabc9807",
+        "index": 964
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 158,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/svndumpfilter"
+      ],
+      "targetId": "svndumpfilter_shim::@2287a301f78ebabc9807",
+      "targetIndex": 965,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 158,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "svndumpfilter_shim::@2287a301f78ebabc9807",
+        "index": 965
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 160,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/svnlook"
+      ],
+      "targetId": "svnlook_shim::@2287a301f78ebabc9807",
+      "targetIndex": 966,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 160,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "svnlook_shim::@2287a301f78ebabc9807",
+        "index": 966
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 162,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/svnserve"
+      ],
+      "targetId": "svnserve_shim::@2287a301f78ebabc9807",
+      "targetIndex": 967,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 162,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "svnserve_shim::@2287a301f78ebabc9807",
+        "index": 967
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 164,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/svnsync"
+      ],
+      "targetId": "svnsync_shim::@2287a301f78ebabc9807",
+      "targetIndex": 968,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 164,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "svnsync_shim::@2287a301f78ebabc9807",
+        "index": 968
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 166,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/svnversion"
+      ],
+      "targetId": "svnversion_shim::@2287a301f78ebabc9807",
+      "targetIndex": 969,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 166,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "svnversion_shim::@2287a301f78ebabc9807",
+        "index": 969
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 168,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/swift"
+      ],
+      "targetId": "swift_shim::@2287a301f78ebabc9807",
+      "targetIndex": 974,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 168,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "swift_shim::@2287a301f78ebabc9807",
+        "index": 974
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 170,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/swiftc"
+      ],
+      "targetId": "swiftc_shim::@2287a301f78ebabc9807",
+      "targetIndex": 975,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 170,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "swiftc_shim::@2287a301f78ebabc9807",
+        "index": 975
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 172,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/unifdef"
+      ],
+      "targetId": "unifdef_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1098,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 172,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "unifdef_shim::@2287a301f78ebabc9807",
+        "index": 1098
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 174,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/unifdefall"
+      ],
+      "targetId": "unifdefall_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1099,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 174,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "unifdefall_shim::@2287a301f78ebabc9807",
+        "index": 1099
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 176,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/xml2man"
+      ],
+      "targetId": "xml2man_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1154,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 176,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xml2man_shim::@2287a301f78ebabc9807",
+        "index": 1154
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 178,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/yacc"
+      ],
+      "targetId": "yacc_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1162,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 178,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "yacc_shim::@2287a301f78ebabc9807",
+        "index": 1162
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 61,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 181,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/agvtool"
+      ],
+      "targetId": "agvtool_shim::@2287a301f78ebabc9807",
+      "targetIndex": 105,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 181,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "agvtool_shim::@2287a301f78ebabc9807",
+        "index": 105
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 183,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/desdp"
+      ],
+      "targetId": "desdp_shim::@2287a301f78ebabc9807",
+      "targetIndex": 281,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 183,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "desdp_shim::@2287a301f78ebabc9807",
+        "index": 281
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 185,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/genstrings"
+      ],
+      "targetId": "genstrings_shim::@2287a301f78ebabc9807",
+      "targetIndex": 411,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 185,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "genstrings_shim::@2287a301f78ebabc9807",
+        "index": 411
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 187,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/ibtool"
+      ],
+      "targetId": "ibtool_shim::@2287a301f78ebabc9807",
+      "targetIndex": 472,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 187,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ibtool_shim::@2287a301f78ebabc9807",
+        "index": 472
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 189,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/ictool"
+      ],
+      "targetId": "ictool_shim::@2287a301f78ebabc9807",
+      "targetIndex": 475,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 189,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ictool_shim::@2287a301f78ebabc9807",
+        "index": 475
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 191,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/instruments"
+      ],
+      "targetId": "instruments_shim::@2287a301f78ebabc9807",
+      "targetIndex": 496,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 191,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "instruments_shim::@2287a301f78ebabc9807",
+        "index": 496
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 193,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/iprofiler"
+      ],
+      "targetId": "iprofiler_shim::@2287a301f78ebabc9807",
+      "targetIndex": 506,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 193,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "iprofiler_shim::@2287a301f78ebabc9807",
+        "index": 506
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 195,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/opendiff"
+      ],
+      "targetId": "opendiff_shim::@2287a301f78ebabc9807",
+      "targetIndex": 759,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 195,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "opendiff_shim::@2287a301f78ebabc9807",
+        "index": 759
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 197,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/sdef"
+      ],
+      "targetId": "sdef_shim::@2287a301f78ebabc9807",
+      "targetIndex": 872,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 197,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sdef_shim::@2287a301f78ebabc9807",
+        "index": 872
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 199,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/sdp"
+      ],
+      "targetId": "sdp_shim::@2287a301f78ebabc9807",
+      "targetIndex": 874,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 199,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sdp_shim::@2287a301f78ebabc9807",
+        "index": 874
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 201,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/xcodebuild"
+      ],
+      "targetId": "xcodebuild_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1144,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 201,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xcodebuild_shim::@2287a301f78ebabc9807",
+        "index": 1144
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 203,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/xcscontrol"
+      ],
+      "targetId": "xcscontrol_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1148,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 203,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xcscontrol_shim::@2287a301f78ebabc9807",
+        "index": 1148
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 205,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/xcsdiagnose"
+      ],
+      "targetId": "xcsdiagnose_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1149,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 205,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xcsdiagnose_shim::@2287a301f78ebabc9807",
+        "index": 1149
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 207,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xcselect/xed"
+      ],
+      "targetId": "xed_shim::@2287a301f78ebabc9807",
+      "targetIndex": 1151,
+      "type": "target",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 207,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xed_shim::@2287a301f78ebabc9807",
+        "index": 1151
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 46,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 55,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 76,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 209,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 81,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 211,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 84,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file/file/file"
+      ],
+      "targetId": "file::@fd86a855282ab519ea9a",
+      "targetIndex": 388,
+      "type": "target",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "origin": [
+        {
+          "file": "src/external/file/file/CMakeLists.txt",
+          "line": 63,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file/file/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "file::@fd86a855282ab519ea9a",
+        "index": 388
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "origin": [
+        {
+          "file": "src/external/file/file/CMakeLists.txt",
+          "line": 63,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file/file/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/file",
+      "paths": [
+        "src/external/file/file/../gen/magic.mgc"
+      ],
+      "type": "file",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "origin": [
+        {
+          "file": "src/external/file/file/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file/file/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/file/magic",
+      "paths": [
+        {
+          "from": "src/external/file/file/magic/Magdir",
+          "to": "."
+        }
+      ],
+      "type": "directory",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "origin": [
+        {
+          "file": "src/external/file/file/CMakeLists.txt",
+          "line": 68,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file/file/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/file/file/../gen/file.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "origin": [
+        {
+          "file": "src/external/file/file/CMakeLists.txt",
+          "line": 71,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file/file/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man3",
+      "paths": [
+        "src/external/file/file/../gen/libmagic.3"
+      ],
+      "type": "file",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "origin": [
+        {
+          "file": "src/external/file/file/CMakeLists.txt",
+          "line": 72,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file/file/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man5",
+      "paths": [
+        "src/external/file/file/../gen/magic.5"
+      ],
+      "type": "file",
+      "source_directory": "src/external/file/file",
+      "build_directory": "src/external/file/file",
+      "origin": [
+        {
+          "file": "src/external/file/file/CMakeLists.txt",
+          "line": 73,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file/file/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/shell_cmds/date"
+      ],
+      "targetId": "date::@b5d9f24f0007ac58cd17",
+      "targetIndex": 262,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "date::@b5d9f24f0007ac58cd17",
+        "index": 262
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/shell_cmds/echo"
+      ],
+      "targetId": "echo::@b5d9f24f0007ac58cd17",
+      "targetIndex": 371,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "echo::@b5d9f24f0007ac58cd17",
+        "index": 371
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/shell_cmds/pwd"
+      ],
+      "targetId": "pwd::@b5d9f24f0007ac58cd17",
+      "targetIndex": 828,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "pwd::@b5d9f24f0007ac58cd17",
+        "index": 828
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/shell_cmds/kill"
+      ],
+      "targetId": "kill::@b5d9f24f0007ac58cd17",
+      "targetIndex": 520,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "kill::@b5d9f24f0007ac58cd17",
+        "index": 520
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/shell_cmds/sleep"
+      ],
+      "targetId": "sleep::@b5d9f24f0007ac58cd17",
+      "targetIndex": 929,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sleep::@b5d9f24f0007ac58cd17",
+        "index": 929
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/shell_cmds/expr"
+      ],
+      "targetId": "expr::@b5d9f24f0007ac58cd17",
+      "targetIndex": 385,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "expr::@b5d9f24f0007ac58cd17",
+        "index": 385
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 91,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        {
+          "from": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/shell_cmds/test-bin",
+          "to": "test"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 93,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/env"
+      ],
+      "targetId": "env::@b5d9f24f0007ac58cd17",
+      "targetIndex": 379,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "env::@b5d9f24f0007ac58cd17",
+        "index": 379
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/which"
+      ],
+      "targetId": "which::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1132,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "which::@b5d9f24f0007ac58cd17",
+        "index": 1132
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/basename"
+      ],
+      "targetId": "basename::@b5d9f24f0007ac58cd17",
+      "targetIndex": 128,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "basename::@b5d9f24f0007ac58cd17",
+        "index": 128
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/dirname"
+      ],
+      "targetId": "dirname::@b5d9f24f0007ac58cd17",
+      "targetIndex": 289,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "dirname::@b5d9f24f0007ac58cd17",
+        "index": 289
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/apply"
+      ],
+      "targetId": "apply::@b5d9f24f0007ac58cd17",
+      "targetIndex": 107,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "apply::@b5d9f24f0007ac58cd17",
+        "index": 107
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/nohup"
+      ],
+      "targetId": "nohup::@b5d9f24f0007ac58cd17",
+      "targetIndex": 741,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "nohup::@b5d9f24f0007ac58cd17",
+        "index": 741
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/getopt"
+      ],
+      "targetId": "getopt::@b5d9f24f0007ac58cd17",
+      "targetIndex": 413,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "getopt::@b5d9f24f0007ac58cd17",
+        "index": 413
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/true"
+      ],
+      "targetId": "true::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1087,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "true::@b5d9f24f0007ac58cd17",
+        "index": 1087
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/false"
+      ],
+      "targetId": "false::@b5d9f24f0007ac58cd17",
+      "targetIndex": 387,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "false::@b5d9f24f0007ac58cd17",
+        "index": 387
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/killall"
+      ],
+      "targetId": "killall::@b5d9f24f0007ac58cd17",
+      "targetIndex": 521,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "killall::@b5d9f24f0007ac58cd17",
+        "index": 521
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/mktemp"
+      ],
+      "targetId": "mktemp::@b5d9f24f0007ac58cd17",
+      "targetIndex": 703,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "mktemp::@b5d9f24f0007ac58cd17",
+        "index": 703
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/nice"
+      ],
+      "targetId": "nice::@b5d9f24f0007ac58cd17",
+      "targetIndex": 736,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "nice::@b5d9f24f0007ac58cd17",
+        "index": 736
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/printenv"
+      ],
+      "targetId": "printenv::@b5d9f24f0007ac58cd17",
+      "targetIndex": 819,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "printenv::@b5d9f24f0007ac58cd17",
+        "index": 819
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/printf"
+      ],
+      "targetId": "printf::@b5d9f24f0007ac58cd17",
+      "targetIndex": 820,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "printf::@b5d9f24f0007ac58cd17",
+        "index": 820
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/renice"
+      ],
+      "targetId": "renice::@b5d9f24f0007ac58cd17",
+      "targetIndex": 840,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "renice::@b5d9f24f0007ac58cd17",
+        "index": 840
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/script"
+      ],
+      "targetId": "script::@b5d9f24f0007ac58cd17",
+      "targetIndex": 871,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "script::@b5d9f24f0007ac58cd17",
+        "index": 871
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/seq"
+      ],
+      "targetId": "seq::@b5d9f24f0007ac58cd17",
+      "targetIndex": 917,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "seq::@b5d9f24f0007ac58cd17",
+        "index": 917
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/systime"
+      ],
+      "targetId": "systime::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1044,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "systime::@b5d9f24f0007ac58cd17",
+        "index": 1044
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/shlock"
+      ],
+      "targetId": "shlock::@b5d9f24f0007ac58cd17",
+      "targetIndex": 925,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "shlock::@b5d9f24f0007ac58cd17",
+        "index": 925
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/id"
+      ],
+      "targetId": "id::@b5d9f24f0007ac58cd17",
+      "targetIndex": 478,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "id::@b5d9f24f0007ac58cd17",
+        "index": 478
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/tee"
+      ],
+      "targetId": "tee::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1052,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "tee::@b5d9f24f0007ac58cd17",
+        "index": 1052
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/time"
+      ],
+      "targetId": "time::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1071,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "time::@b5d9f24f0007ac58cd17",
+        "index": 1071
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/uname"
+      ],
+      "targetId": "uname::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1096,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "uname::@b5d9f24f0007ac58cd17",
+        "index": 1096
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/jot"
+      ],
+      "targetId": "jot::@b5d9f24f0007ac58cd17",
+      "targetIndex": 511,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "jot::@b5d9f24f0007ac58cd17",
+        "index": 511
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/lastcomm"
+      ],
+      "targetId": "lastcomm::@b5d9f24f0007ac58cd17",
+      "targetIndex": 526,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "lastcomm::@b5d9f24f0007ac58cd17",
+        "index": 526
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/logname"
+      ],
+      "targetId": "logname::@b5d9f24f0007ac58cd17",
+      "targetIndex": 654,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "logname::@b5d9f24f0007ac58cd17",
+        "index": 654
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/users"
+      ],
+      "targetId": "users::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1112,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "users::@b5d9f24f0007ac58cd17",
+        "index": 1112
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/what"
+      ],
+      "targetId": "what::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1130,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "what::@b5d9f24f0007ac58cd17",
+        "index": 1130
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/whereis"
+      ],
+      "targetId": "whereis::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1131,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "whereis::@b5d9f24f0007ac58cd17",
+        "index": 1131
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/xargs"
+      ],
+      "targetId": "xargs::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1142,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xargs::@b5d9f24f0007ac58cd17",
+        "index": 1142
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/find"
+      ],
+      "targetId": "find::@b5d9f24f0007ac58cd17",
+      "targetIndex": 390,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "find::@b5d9f24f0007ac58cd17",
+        "index": 390
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/hexdump"
+      ],
+      "targetId": "hexdump::@b5d9f24f0007ac58cd17",
+      "targetIndex": 465,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "hexdump::@b5d9f24f0007ac58cd17",
+        "index": 465
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/hostname"
+      ],
+      "targetId": "hostname::@b5d9f24f0007ac58cd17",
+      "targetIndex": 470,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "hostname::@b5d9f24f0007ac58cd17",
+        "index": 470
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/yes"
+      ],
+      "targetId": "yes::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1163,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "yes::@b5d9f24f0007ac58cd17",
+        "index": 1163
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/shell_cmds/who"
+      ],
+      "targetId": "who::@b5d9f24f0007ac58cd17",
+      "targetIndex": 1133,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "who::@b5d9f24f0007ac58cd17",
+        "index": 1133
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 96,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/external/shell_cmds/path_helper"
+      ],
+      "targetId": "path_helper::@b5d9f24f0007ac58cd17",
+      "targetIndex": 791,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 102,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "path_helper::@b5d9f24f0007ac58cd17",
+        "index": 791
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 102,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/external/shell_cmds/chroot"
+      ],
+      "targetId": "chroot::@b5d9f24f0007ac58cd17",
+      "targetIndex": 168,
+      "type": "target",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 105,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "chroot::@b5d9f24f0007ac58cd17",
+        "index": 168
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 105,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 107,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 108,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 109,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/shell_cmds/alias/alias.1",
+        "src/external/shell_cmds/alias/builtin.1",
+        "src/external/shell_cmds/apply/apply.1",
+        "src/external/shell_cmds/basename/basename.1",
+        "src/external/shell_cmds/basename/dirname.1",
+        "src/external/shell_cmds/date/date.1",
+        "src/external/shell_cmds/echo/echo.1",
+        "src/external/shell_cmds/env/env.1",
+        "src/external/shell_cmds/expr/expr.1",
+        "src/external/shell_cmds/false/false.1",
+        "src/external/shell_cmds/find/find.1",
+        "src/external/shell_cmds/getopt/getopt.1",
+        "src/external/shell_cmds/hexdump/hexdump.1",
+        "src/external/shell_cmds/hexdump/od.1",
+        "src/external/shell_cmds/hostname/hostname.1",
+        "src/external/shell_cmds/id/groups.1",
+        "src/external/shell_cmds/id/id.1",
+        "src/external/shell_cmds/id/whoami.1",
+        "src/external/shell_cmds/jot/jot.1",
+        "src/external/shell_cmds/kill/kill.1",
+        "src/external/shell_cmds/killall/killall.1",
+        "src/external/shell_cmds/lastcomm/lastcomm.1",
+        "src/external/shell_cmds/locate/locate/locate.1",
+        "src/external/shell_cmds/logname/logname.1",
+        "src/external/shell_cmds/mktemp/mktemp.1",
+        "src/external/shell_cmds/nice/nice.1",
+        "src/external/shell_cmds/nohup/nohup.1",
+        "src/external/shell_cmds/printenv/printenv.1",
+        "src/external/shell_cmds/printf/printf.1",
+        "src/external/shell_cmds/pwd/pwd.1",
+        "src/external/shell_cmds/script/script.1",
+        "src/external/shell_cmds/seq/seq.1",
+        "src/external/shell_cmds/shlock/shlock.1",
+        "src/external/shell_cmds/sleep/sleep.1",
+        "src/external/shell_cmds/su/su.1",
+        "src/external/shell_cmds/systime/systime.1",
+        "src/external/shell_cmds/tee/tee.1",
+        "src/external/shell_cmds/test/test.1",
+        "src/external/shell_cmds/time/time.1",
+        "src/external/shell_cmds/true/true.1",
+        "src/external/shell_cmds/uname/uname.1",
+        "src/external/shell_cmds/users/users.1",
+        "src/external/shell_cmds/w/uptime.1",
+        "src/external/shell_cmds/w/w.1",
+        "src/external/shell_cmds/what/what.1",
+        "src/external/shell_cmds/whereis/whereis.1",
+        "src/external/shell_cmds/which/which.1",
+        "src/external/shell_cmds/who/who.1",
+        "src/external/shell_cmds/xargs/xargs.1",
+        "src/external/shell_cmds/yes/yes.1",
+        "src/external/shell_cmds/test/[.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 164,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man8",
+      "paths": [
+        "src/external/shell_cmds/chroot/chroot.8",
+        "src/external/shell_cmds/locate/bigram/locate.bigram.8",
+        "src/external/shell_cmds/locate/code/locate.code.8",
+        "src/external/shell_cmds/locate/locate/locate.updatedb.8",
+        "src/external/shell_cmds/path_helper/path_helper.8",
+        "src/external/shell_cmds/renice/renice.8"
+      ],
+      "type": "file",
+      "source_directory": "src/external/shell_cmds",
+      "build_directory": "src/external/shell_cmds",
+      "origin": [
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt",
+          "line": 175,
+          "command": "install"
+        },
+        {
+          "file": "src/external/shell_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 36,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 37,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/chmod"
+      ],
+      "targetId": "chmod::@a6681abb4fb417e1c5d6",
+      "targetIndex": 165,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "chmod::@a6681abb4fb417e1c5d6",
+        "index": 165
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/cksum"
+      ],
+      "targetId": "cksum::@a6681abb4fb417e1c5d6",
+      "targetIndex": 169,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "cksum::@a6681abb4fb417e1c5d6",
+        "index": 169
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/cp"
+      ],
+      "targetId": "cp::@a6681abb4fb417e1c5d6",
+      "targetIndex": 211,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "cp::@a6681abb4fb417e1c5d6",
+        "index": 211
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/dd"
+      ],
+      "targetId": "dd::@a6681abb4fb417e1c5d6",
+      "targetIndex": 277,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "dd::@a6681abb4fb417e1c5d6",
+        "index": 277
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/df"
+      ],
+      "targetId": "df::@a6681abb4fb417e1c5d6",
+      "targetIndex": 282,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "df::@a6681abb4fb417e1c5d6",
+        "index": 282
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/du"
+      ],
+      "targetId": "du::@a6681abb4fb417e1c5d6",
+      "targetIndex": 365,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "du::@a6681abb4fb417e1c5d6",
+        "index": 365
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/ln"
+      ],
+      "targetId": "ln::@a6681abb4fb417e1c5d6",
+      "targetIndex": 646,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ln::@a6681abb4fb417e1c5d6",
+        "index": 646
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/ls"
+      ],
+      "targetId": "ls::@a6681abb4fb417e1c5d6",
+      "targetIndex": 658,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ls::@a6681abb4fb417e1c5d6",
+        "index": 658
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/mkdir"
+      ],
+      "targetId": "mkdir::@a6681abb4fb417e1c5d6",
+      "targetIndex": 698,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "mkdir::@a6681abb4fb417e1c5d6",
+        "index": 698
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/mknod"
+      ],
+      "targetId": "mknod::@a6681abb4fb417e1c5d6",
+      "targetIndex": 702,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "mknod::@a6681abb4fb417e1c5d6",
+        "index": 702
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/mv"
+      ],
+      "targetId": "mv::@a6681abb4fb417e1c5d6",
+      "targetIndex": 720,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "mv::@a6681abb4fb417e1c5d6",
+        "index": 720
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/pax"
+      ],
+      "targetId": "pax::@a6681abb4fb417e1c5d6",
+      "targetIndex": 793,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "pax::@a6681abb4fb417e1c5d6",
+        "index": 793
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/rm"
+      ],
+      "targetId": "rm::@a6681abb4fb417e1c5d6",
+      "targetIndex": 846,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "rm::@a6681abb4fb417e1c5d6",
+        "index": 846
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/rmdir"
+      ],
+      "targetId": "rmdir::@a6681abb4fb417e1c5d6",
+      "targetIndex": 847,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "rmdir::@a6681abb4fb417e1c5d6",
+        "index": 847
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/stat"
+      ],
+      "targetId": "stat::@a6681abb4fb417e1c5d6",
+      "targetIndex": 953,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "stat::@a6681abb4fb417e1c5d6",
+        "index": 953
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file_cmds/gzip"
+      ],
+      "targetId": "gzip::@a6681abb4fb417e1c5d6",
+      "targetIndex": 441,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "gzip::@a6681abb4fb417e1c5d6",
+        "index": 441
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file_cmds/pathchk"
+      ],
+      "targetId": "pathchk::@a6681abb4fb417e1c5d6",
+      "targetIndex": 792,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "pathchk::@a6681abb4fb417e1c5d6",
+        "index": 792
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file_cmds/compress"
+      ],
+      "targetId": "compress::@a6681abb4fb417e1c5d6",
+      "targetIndex": 196,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "compress::@a6681abb4fb417e1c5d6",
+        "index": 196
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file_cmds/chflags"
+      ],
+      "targetId": "chflags::@a6681abb4fb417e1c5d6",
+      "targetIndex": 164,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "chflags::@a6681abb4fb417e1c5d6",
+        "index": 164
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file_cmds/ipcrm"
+      ],
+      "targetId": "ipcrm::@a6681abb4fb417e1c5d6",
+      "targetIndex": 505,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ipcrm::@a6681abb4fb417e1c5d6",
+        "index": 505
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file_cmds/mkfifo"
+      ],
+      "targetId": "mkfifo::@a6681abb4fb417e1c5d6",
+      "targetIndex": 699,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "mkfifo::@a6681abb4fb417e1c5d6",
+        "index": 699
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/file_cmds/touch"
+      ],
+      "targetId": "touch::@a6681abb4fb417e1c5d6",
+      "targetIndex": 1081,
+      "type": "target",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "touch::@a6681abb4fb417e1c5d6",
+        "index": 1081
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 66,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        {
+          "from": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/install-bin",
+          "to": "install"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 70,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        {
+          "from": "src/external/file_cmds/compress/zcat.sh",
+          "to": "zcat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/file_cmds",
+      "build_directory": "src/external/file_cmds",
+      "origin": [
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt",
+          "line": 71,
+          "command": "install"
+        },
+        {
+          "file": "src/external/file_cmds/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/file_cmds/gzip/zdiff",
+        "src/external/file_cmds/gzip/zmore",
+        "src/external/file_cmds/gzip/znew",
+        "src/external/file_cmds/gzip/zforce",

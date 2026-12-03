@@ -1,0 +1,1501 @@
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/display_status.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/iter_cred.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_status.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_status.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_status.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_status.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_status.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/display_status.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/duplicate_name.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/process_context_token.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/duplicate_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/duplicate_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/duplicate_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/duplicate_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/duplicate_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/duplicate_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/export_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/release_cred.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/export_sec_context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-ntlm.dir/ntlm/release_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/export_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/external.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/external.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/external.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/external.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/external.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/external.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Linking C static library libgss-ntlm.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgss-ntlm.a(inquire_names_for_mech.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgss-ntlm.a(inquire_names_for_mech.c.o) has no symbols
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/external.c:36[ 30%] Built target gss-ntlm
+:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/accept_sec_context.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/import_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/acquire_cred.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/import_sec_context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/import_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/add_cred.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/indicate_mechs.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/indicate_mechs.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/indicate_mechs.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/indicate_mechs.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/indicate_mechs.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/indicate_mechs.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/indicate_mechs.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/canonicalize_name.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/init_sec_context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/init_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/init_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/init_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/init_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/init_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/init_sec_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/compare_name.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/inquire_context.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_context.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/context_time.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/inquire_cred_by_mech.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred_by_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred_by_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred_by_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred_by_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred_by_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred_by_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/creds.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/inquire_cred.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/delete_sec_context.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/inquire_mechs_for_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_mechs_for_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_mechs_for_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_mechs_for_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_mechs_for_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_mechs_for_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_mechs_for_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/display_name.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/inquire_names_for_mech.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_names_for_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_names_for_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_names_for_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_names_for_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_names_for_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/inquire_names_for_mech.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/iter_cred.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/display_status.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/iter_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/iter_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/iter_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/iter_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/iter_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/iter_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/process_context_token.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/duplicate_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/process_context_token.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/process_context_token.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/process_context_token.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/process_context_token.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/process_context_token.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/process_context_token.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/release_cred.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/export_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_cred.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/export_sec_context.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-netlogon.dir/netlogon/release_name.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/fcntl.h:23:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   23 | #include <sys/fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dispatch/dispatch.h:44:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   44 | #include <fcntl.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFStream.h:20:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   20 | #include <dispatch/dispatch.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CFPropertyList.h:19:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   19 | #include <CoreFoundation/CFStream.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/CoreFoundation/CoreFoundation.h:68:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+   68 | #include <CoreFoundation/CFPropertyList.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h:709:9: note: previous '#pragma pack' directive that modifies alignment is here
+  709 | #pragma pack()
+      |         ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/external.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/release_name.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/netlogon/netlogon.h:47:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Heimdal/lib/gssapi/gssapi/gssapi.h:393:10: warning: the current #pragma pack alignment value is modified in the included file [-Wpragma-pack]
+  393 | #include <CoreFoundation/CoreFoundation.h>
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/kauth.h:67:9: note: previous '#pragma pack' directive that modifies alignment is here
+   67 | #pragma pack()    /* pop packing to previous packing level */
+      |         ^
+6 warnings generated.
+[ 30%] Linking C static library libgss-netlogon.a
+[ 30%] Built target gss-netlogon
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/rdwr.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap_r/rdwr.c:39:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/import_name.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/rmutex.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap_r/rmutex.c:28:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/rq.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap_r/rq.c:28:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/import_sec_context.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_cthreads.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_debug.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_lwp.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_nt.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_posix.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/indicate_mechs.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_pth.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_stub.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_thr.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/threads.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap_r/threads.c:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/init_sec_context.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/tpool.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap_r/tpool.c:23:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/inquire_context.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/abandon.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/abandon.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/abandon.c:71:2: warning: data argument not used by format string [-Wformat-extra-args]
+   71 |         Debug( LDAP_DEBUG_TRACE, "ldap_abandon_ext %d\n", msgid, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/abandon.c:101:2: warning: data argument not used by format string [-Wformat-extra-args]
+  101 |         Debug( LDAP_DEBUG_TRACE, "ldap_abandon %d\n", msgid, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/abandon.c:133:2: warning: data argument not used by format string [-Wformat-extra-args]
+  133 |         Debug( LDAP_DEBUG_TRACE, "do_abandon origid %d, msgid %d\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+6 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/inquire_cred_by_mech.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/add.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/add.c:25:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/add.c:123:2: warning: data argument not used by format string [-Wformat-extra-args]
+  123 |         Debug( LDAP_DEBUG_TRACE, "ldap_add_ext\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+4 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/addentry.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/addentry.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/apple_compat.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/inquire_mechs_for_name.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/assertion.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/assertion.c:20:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/bind.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/bind.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/inquire_sec_context_by_oid.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/bind.c:68:2: warning: data argument not used by format string [-Wformat-extra-args]
+   68 |         Debug( LDAP_DEBUG_TRACE, "ldap_bind\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/bind.c:109:2: warning: data argument not used by format string [-Wformat-extra-args]
+  109 |         Debug( LDAP_DEBUG_TRACE, "ldap_bind_s\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+5 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/cancel.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cancel.c:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/charray.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/charray.c:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/iter_cred.c.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/compare.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/compare.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/compare.c:65:2: warning: data argument not used by format string [-Wformat-extra-args]
+   65 |         Debug( LDAP_DEBUG_TRACE, "ldap_compare\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+4 warnings generated.
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/process_context_token.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/controls.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/controls.c:39:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/cyrus.c.o
+[ 30%] Building C object src/external/Heimdal/lib/gssapi/CMakeFiles/gss-digest.dir/digest/release_cred.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cyrus.c:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cyrus.c:95:3: warning: data argument not used by format string [-Wformat-extra-args]
+   95 |                 Debug( LDAP_DEBUG_ANY,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+   96 |                 "ldap_int_sasl_init: SASL library version mismatch:"
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   97 |                 " expected " SASL_VERSION_STRING ","
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   98 |                 " got %s\n", version, 0, 0 );
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cyrus.c:364:2: warning: data argument not used by format string [-Wformat-extra-args]
+  364 |         Debug( LDAP_DEBUG_TRACE, "ldap_int_sasl_open: host=%s\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cyrus.c:412:2: warning: data argument not used by format string [-Wformat-extra-args]
+  412 |         Debug( LDAP_DEBUG_TRACE, "ldap_int_sasl_bind: %s\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/cyrus.c:587:5: warning: data argument not used by format string [-Wformat-extra-args]
+  587 |                                 Debug( LDAP_DEBUG_TRACE,
+      |                                 ^
+  588 |                                         "ldap_int_sasl_bind: rc=%d len=%ld\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \

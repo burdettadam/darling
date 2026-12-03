@@ -1,0 +1,7 @@
+{
+  "original": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/monitor-normal-cli-build.py",
+  "original_sha256": "a7a3a7889b1bc38045dd9e4c4d53e3606d204ef3bb41434abaa105089db7ef59",
+  "corrected": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/monitor-normal-cli-build-v2.py",
+  "corrected_sha256": "aaa2f7be21a84c72053d24b71d0704e095ff5084045a243ebf37ceadbaafaa8f",
+  "change": "Anchor GCC/Clang diagnostics after colon-space so Objective-C selector parameters named error: are not reported as compiler failures. Build exit status and historical receipts unchanged."
+}

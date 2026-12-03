@@ -1,0 +1,282 @@
+{
+  "0906459bd6f78f5d9a2f3ec220ba45139836d602353f088b4497311e16780bcf": {
+    "bytes": 43647,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/tests/CMakeLists.txt/ours",
+    "path": "source-overlays/0906459bd6f78f5d9a2f3ec220ba45139836d602353f088b4497311e16780bcf.txt"
+  },
+  "09c8258289e4e8e09d4360f4e14b1456bfadd70a644913b85037822a4f17a5db": {
+    "bytes": 11819,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/open-file-description.md",
+    "path": "source-overlays/09c8258289e4e8e09d4360f4e14b1456bfadd70a644913b85037822a4f17a5db.txt"
+  },
+  "0a68829fcd5de335d9ee1244c68077a2dc9109785b69901ba1f21ffb7673a8e3": {
+    "bytes": 17250,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/tests/filesystem-authority.md/theirs",
+    "path": "source-overlays/0a68829fcd5de335d9ee1244c68077a2dc9109785b69901ba1f21ffb7673a8e3.txt"
+  },
+  "15b7eac324e0a3742d8230d215e02fae873f229621a271c2467c3080ff7e93e0": {
+    "bytes": 16199,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/image-generation-authority.md",
+    "path": "source-overlays/15b7eac324e0a3742d8230d215e02fae873f229621a271c2467c3080ff7e93e0.txt"
+  },
+  "191e06ac050e6dde02f1ff89044c390438167345649c5b32a7f5618f82d4be5d": {
+    "bytes": 15938,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tools/install/image-generation.md",
+    "path": "source-overlays/191e06ac050e6dde02f1ff89044c390438167345649c5b32a7f5618f82d4be5d.txt"
+  },
+  "1a36aedef6457341c4f5434c67ace39556019efe418f0fd63a12bd006f2e6cfa": {
+    "bytes": 11880,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/internal-include/darlingserver/filesystem-authority.hpp/ours",
+    "path": "source-overlays/1a36aedef6457341c4f5434c67ace39556019efe418f0fd63a12bd006f2e6cfa.txt"
+  },
+  "1ae10b3cfd9b86c1f6daa0189b8969bae4ba68ca3a5c5a1188284b965cc8e418": {
+    "bytes": 57254,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/acceptance.py",
+    "path": "source-overlays/1ae10b3cfd9b86c1f6daa0189b8969bae4ba68ca3a5c5a1188284b965cc8e418.txt"
+  },
+  "1bcae8e34b0e3db6ea2db81095eaa2e4307af19b2b9a13742181e454c826d03f": {
+    "bytes": 59162,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/src/filesystem-authority.cpp",
+    "path": "source-overlays/1bcae8e34b0e3db6ea2db81095eaa2e4307af19b2b9a13742181e454c826d03f.txt"
+  },
+  "1dc0e5edfebd8a6169066519380f98209fb78e43693cbe26599389d5d6f509c6": {
+    "bytes": 3560,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-open-description.cpp",
+    "path": "source-overlays/1dc0e5edfebd8a6169066519380f98209fb78e43693cbe26599389d5d6f509c6.txt"
+  },
+  "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d": {
+    "bytes": 15161,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+    "path": "source-overlays/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.txt"
+  },
+  "2310df6663ca61944d669a99fd98307435737fa5b4bae03518d091dbe9c99b6c": {
+    "bytes": 2166,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-open-description.hpp",
+    "path": "source-overlays/2310df6663ca61944d669a99fd98307435737fa5b4bae03518d091dbe9c99b6c.txt"
+  },
+  "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591": {
+    "bytes": 11152,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/darling_complete_image.cmake",
+    "path": "source-overlays/2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591.txt"
+  },
+  "2ccaa28327d0577f392f9069f628245a0f5ef07068eafc91ef7a4f427ea34996": {
+    "bytes": 40689,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/tests/CMakeLists.txt/theirs",
+    "path": "source-overlays/2ccaa28327d0577f392f9069f628245a0f5ef07068eafc91ef7a4f427ea34996.txt"
+  },
+  "2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46": {
+    "bytes": 966,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/run-filesystem-identity-profile.sh",
+    "path": "source-overlays/2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46.txt"
+  },
+  "352cec7cbff247ebec5b830620a2bc6d7564cf357dd7e38dbacdf91e042fab53": {
+    "bytes": 23774,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/process.hpp",
+    "path": "source-overlays/352cec7cbff247ebec5b830620a2bc6d7564cf357dd7e38dbacdf91e042fab53.txt"
+  },
+  "3ffb2d1f56d06c7b7e98d5454ac7d03aa64210661ad5b1fb6802211922211818": {
+    "bytes": 43851,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/CMakeLists.txt",
+    "path": "source-overlays/3ffb2d1f56d06c7b7e98d5454ac7d03aa64210661ad5b1fb6802211922211818.txt"
+  },
+  "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9": {
+    "bytes": 49228,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+    "path": "source-overlays/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.txt"
+  },
+  "427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83": {
+    "bytes": 936,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/run-filesystem-path-mutations.sh",
+    "path": "source-overlays/427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83.txt"
+  },
+  "44f123ef6cbb26e78f3d51317f5e1561fc2cdd20db4d7fc61cc143c424755c7f": {
+    "bytes": 2083,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-process-state.hpp",
+    "path": "source-overlays/44f123ef6cbb26e78f3d51317f5e1561fc2cdd20db4d7fc61cc143c424755c7f.txt"
+  },
+  "4895cee7db4c7174576ba1543db03ab1d7cd52399a48a2cba71594f639dc94be": {
+    "bytes": 11939,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/internal-include/darlingserver/filesystem-authority.hpp",
+    "path": "source-overlays/4895cee7db4c7174576ba1543db03ab1d7cd52399a48a2cba71594f639dc94be.txt"
+  },
+  "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5": {
+    "bytes": 18493,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+    "path": "source-overlays/4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5.txt"
+  },
+  "4c16f18e03a0ff4100865209340dbe35df852f6f76faed4483c957442aad4890": {
+    "bytes": 56500,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/src/filesystem-authority.cpp/theirs",
+    "path": "source-overlays/4c16f18e03a0ff4100865209340dbe35df852f6f76faed4483c957442aad4890.txt"
+  },
+  "539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799": {
+    "bytes": 1273,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/run-filesystem-path.sh",
+    "path": "source-overlays/539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799.txt"
+  },
+  "58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6": {
+    "bytes": 9900,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/verify-terminfo-source.py",
+    "path": "source-overlays/58b3b0c009daaae308f27f978fc2240940c203f14c423e1c0b1ff7c1d997b5a6.txt"
+  },
+  "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1": {
+    "bytes": 18867,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake",
+    "path": "source-overlays/5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1.txt"
+  },
+  "5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd": {
+    "bytes": 1639,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/run-filesystem-authority.sh",
+    "path": "source-overlays/5a9adcc0ae6380d256c61447471ec4d782d7b3e57e1215951d043f36572bb3bd.txt"
+  },
+  "5fc123d77204b275c6caa7db604b3254b06df73c1335688a2e1be7653f0df8bd": {
+    "bytes": 21862,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-filesystem.cpp",
+    "path": "source-overlays/5fc123d77204b275c6caa7db604b3254b06df73c1335688a2e1be7653f0df8bd.txt"
+  },
+  "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b": {
+    "bytes": 565281,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/terminfo-source-inventory.json",
+    "path": "source-overlays/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt"
+  },
+  "63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9": {
+    "bytes": 26384,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/CMakeLists.txt",
+    "path": "source-overlays/63111a4bef6ec51a295fe202b5e24a72e0e9240772a8f9315ede101c801447f9.txt"
+  },
+  "6370542b7e0cadff38e68a6ce59b29a148319126bad0b7e31abf60da3ba3e961": {
+    "bytes": 10053,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/process-filesystem.md",
+    "path": "source-overlays/6370542b7e0cadff38e68a6ce59b29a148319126bad0b7e31abf60da3ba3e961.txt"
+  },
+  "64b6b93c1f12048cd2e8fa2c3100afabe12a235ab2f6559e5b63cb3597a010dc": {
+    "bytes": 29964,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/run-local-checks.py",
+    "path": "source-overlays/64b6b93c1f12048cd2e8fa2c3100afabe12a235ab2f6559e5b63cb3597a010dc.txt"
+  },
+  "6966423c8eaa74adb22936c56924237b09fe916a81ad250f81d5d585fa87ec12": {
+    "bytes": 53422,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/open_file_description_test.cpp",
+    "path": "source-overlays/6966423c8eaa74adb22936c56924237b09fe916a81ad250f81d5d585fa87ec12.txt"
+  },
+  "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2": {
+    "bytes": 28742,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/src/image-generation.cpp",
+    "path": "source-overlays/6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2.txt"
+  },
+  "7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb": {
+    "bytes": 23258,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py",
+    "path": "source-overlays/7ed7f9ebf7e776b9a0e256dde60d355fcfa290f3440c9b9d70d579807e6864cb.txt"
+  },
+  "8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e": {
+    "bytes": 5306,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/mig.cmake",
+    "path": "source-overlays/8b1fc0acd6d238695589c9cc346a0d67599a07e9dbd9b7c24ee4024a90913c8e.txt"
+  },
+  "94a309ca4c744dccb67d0b58398e210a7bc730797b12f22711df7f45ab2c7f09": {
+    "bytes": 28064,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/CMakeLists.txt",
+    "path": "source-overlays/94a309ca4c744dccb67d0b58398e210a7bc730797b12f22711df7f45ab2c7f09.txt"
+  },
+  "94e25056e63e3140220b7b9f1ad65af5d51d76d659014dd8df2de73f784b1797": {
+    "bytes": 11802,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tools/install/complete-image-envelope.md",
+    "path": "source-overlays/94e25056e63e3140220b7b9f1ad65af5d51d76d659014dd8df2de73f784b1797.txt"
+  },
+  "9599b099a7429481d37ef610d1b1b05f159f11ae2c8f4dcbd02da00c8b7bd224": {
+    "bytes": 2126,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-process-filesystem.sh",
+    "path": "source-overlays/9599b099a7429481d37ef610d1b1b05f159f11ae2c8f4dcbd02da00c8b7bd224.txt"
+  },
+  "a651cb969863e738c2f3b6f7ae9ffe613d9f751fea54a3ca7570ebb5a77b0a12": {
+    "bytes": 7624,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/CMakeLists.txt",
+    "path": "source-overlays/a651cb969863e738c2f3b6f7ae9ffe613d9f751fea54a3ca7570ebb5a77b0a12.txt"
+  },
+  "ac36a236267a7bc68a8a16095faa7a237c235cf3c8b6089202776344503a0382": {
+    "bytes": 9181,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.md",
+    "path": "source-overlays/ac36a236267a7bc68a8a16095faa7a237c235cf3c8b6089202776344503a0382.txt"
+  },
+  "af947592607d985b711c49115e7931da64fbb6e50c0eab0753aee4d9060f5b16": {
+    "bytes": 2162,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-open-file-description.sh",
+    "path": "source-overlays/af947592607d985b711c49115e7931da64fbb6e50c0eab0753aee4d9060f5b16.txt"
+  },
+  "bbefe4136a542913250de112790b74cdbd42dbb0ef37ffbedc4bf86d68b58c17": {
+    "bytes": 17480,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/tests/filesystem-authority.md/ours",
+    "path": "source-overlays/bbefe4136a542913250de112790b74cdbd42dbb0ef37ffbedc4bf86d68b58c17.txt"
+  },
+  "c121dec257d66b5501f2f612bd535c3a1541f72552e2cfef5726bf5d9648db68": {
+    "bytes": 10751,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/internal-include/darlingserver/filesystem-authority.hpp/theirs",
+    "path": "source-overlays/c121dec257d66b5501f2f612bd535c3a1541f72552e2cfef5726bf5d9648db68.txt"
+  },
+  "c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b": {
+    "bytes": 4594,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/internal-include/darlingserver/filesystem-records.hpp",
+    "path": "source-overlays/c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b.txt"
+  },
+  "c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37": {
+    "bytes": 10221,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/internal-include/darlingserver/guest-metadata.hpp",
+    "path": "source-overlays/c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37.txt"
+  },
+  "d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2": {
+    "bytes": 23515,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/guest-metadata.md",
+    "path": "source-overlays/d1375a5c2b16c7f2323ec839099d7c9baae1fc90d0022d3b120bfce71c0c3fd2.txt"
+  },
+  "d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265": {
+    "bytes": 6738,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tools/install/runtime-support-metadata.md",
+    "path": "source-overlays/d38e97b459d0778946294d15db99d13f0e72538b71ed0f6dbd6fd4ba10191265.txt"
+  },
+  "d76881e4f7d486682a9cd0f0179f0a8b4820338fff342f0916c0159b2603a961": {
+    "bytes": 58203,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merge-inputs/src/filesystem-authority.cpp/ours",
+    "path": "source-overlays/d76881e4f7d486682a9cd0f0179f0a8b4820338fff342f0916c0159b2603a961.txt"
+  },
+  "e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31": {
+    "bytes": 114344,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+    "path": "source-overlays/e0ef7a7a414fc95f3dbb37925103c5f2397981ba3c92ded421c2c81fc84d1d31.txt"
+  },
+  "e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7": {
+    "bytes": 4934,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/darling_mig_metadata.cmake",
+    "path": "source-overlays/e5809b2de1916ba0cca84caafc27f6ee7536ec2b11bfeb069e04e444342e2ae7.txt"
+  },
+  "ea025a00207a19b8c7e6f82718410433a7d3151b664e49324f4a237f37dc2c45": {
+    "bytes": 17485,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/filesystem-authority.md",
+    "path": "source-overlays/ea025a00207a19b8c7e6f82718410433a7d3151b664e49324f4a237f37dc2c45.txt"
+  },
+  "ea385494068c5463ee32ad1df9e39daf0b5fbe19cc476445d326bd84fb45b7f0": {
+    "bytes": 30979,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process_filesystem_test.cpp",
+    "path": "source-overlays/ea385494068c5463ee32ad1df9e39daf0b5fbe19cc476445d326bd84fb45b7f0.txt"
+  },
+  "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974": {
+    "bytes": 16875,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/host/filesystem_records_test.cpp",
+    "path": "source-overlays/ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974.txt"
+  },
+  "eeaa83818680f70f8448b8862aebf9e1355ee29809990541f063cfa79beb469a": {
+    "bytes": 16190,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/image-generation-authority.md",
+    "path": "source-overlays/eeaa83818680f70f8448b8862aebf9e1355ee29809990541f063cfa79beb469a.txt"
+  },
+  "ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409": {
+    "bytes": 42032,
+    "original_observed_path": "/workspace/scratch/b727ada4b839/composed-open-description-capacity/merged/tests/host/image_generation_authority_test.cpp",
+    "path": "source-overlays/ef32f76b1ba64a87da28c55bed50409e14ae8d8a06952d186d3f4e15ad7c4409.txt"
+  },
+  "fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e": {
+    "bytes": 3257,
+    "original_observed_path": "/workspace/scratch/8c7f57c41726/darling/cmake/darling_terminfo_metadata.cmake",
+    "path": "source-overlays/fde992267befd6db68d89c358b9085571b44d4eb05c9d8caa73749bd569d832e.txt"
+  }
+}

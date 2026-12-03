@@ -1,0 +1,56 @@
+{
+  "time_utc": "2026-12-03T19:13:38.534085+00:00",
+  "root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "server": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+  "selected_exact_clean_repositories": 147,
+  "configure_passed": true,
+  "full_normal_cli_build_passed": true,
+  "full_build_seconds": 79.283,
+  "full_build_log_sha256": "5d41cf6eb5282f0075b430358778577eef3a12aca787c7509798c76553ff76df",
+  "private_destdir_installation_passed": true,
+  "installation_seconds": 7.9,
+  "guest_paths": 11847,
+  "native_objects_including_root": 11848,
+  "declared_paths": 678,
+  "undeclared_paths": 11169,
+  "declared_regular_payloads": 296,
+  "metadata_shape_mismatches": 0,
+  "absent_declarations": 0,
+  "duplicate_declarations": 0,
+  "old_catalog_records_unchanged": true,
+  "new_declared_paths": 155,
+  "added_guest_paths": 0,
+  "removed_guest_paths": 0,
+  "changed_guest_payload_paths": [
+    "usr/lib/dyld",
+    "usr/lib/system/libsystem_kernel.dylib"
+  ],
+  "guest_native_owner": "1000:1000",
+  "native_ownership_is_guest_policy": false,
+  "image_entry_limit": 4096,
+  "authority_object_limit": 1024,
+  "fits_existing_bounds": false,
+  "cmp0012_install_warnings": 0,
+  "complete_guest_metadata": false,
+  "system_installation": false,
+  "installed_program_execution": false,
+  "guest_execution": false,
+  "runtime_qualified": false,
+  "prior_checkpoints": [
+    {
+      "path": "../normal-cli-build-continuation/curated-evidence",
+      "index_sha256": "de76c4297e75b467d41be6445a950b6febd2c2154b65091d8d9be0348bc66b9e",
+      "scope": "Immutable historical 1d8/723 build, header recoveries, failed attempts, stage and full census."
+    },
+    {
+      "path": "../normal-cli-build-57d514c/curated-failure",
+      "scope": "Exact 57d/be08 full-build mismatched-tag failure."
+    },
+    {
+      "path": "../normal-cli-build-520b102/curated-failure-and-target-fix",
+      "index_sha256": "642734f8ce2a66aa0edf8dcb66bb33e3c12eec7fc6fa7319a09672e60a153792",
+      "scope": "Exact 520b/7bdf generated include failure and separately validated target patch."
+    }
+  ]
+}

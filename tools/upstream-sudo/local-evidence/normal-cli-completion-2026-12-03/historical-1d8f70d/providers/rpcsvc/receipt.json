@@ -1,0 +1,181 @@
+{
+  "root_pin": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "path": "src/external/librpcsvc",
+  "pin": "0cc1d42e53c61446616719597e96b29aeda51eb3",
+  "url": "https://github.com/darlinghq/darling-librpcsvc.git",
+  "evidence_directory": "normal-cli-hydration-rpcsvc",
+  "source_trigger": "full-normal-cli-1d8f70d-attempt-6: Libinfo info-nis missing rpcsvc/yp.h",
+  "sparse_patterns": [
+    "/gen/*.h",
+    "/.gitmodules",
+    "/.gitattributes",
+    "/LICENSE*",
+    "/APPLE_LICENSE*",
+    "/COPYING*",
+    "/README*"
+  ],
+  "sdk_links": [
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/nlm_prot.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/nlm_prot.h",
+      "resolved": "src/external/librpcsvc/gen/nlm_prot.h",
+      "sha256": "0b9e4f5cec342c090f30ec9381b0ac81dc5e656e856b50754c728ee633a3d26c"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/yp.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/yp.h",
+      "resolved": "src/external/librpcsvc/gen/yp.h",
+      "sha256": "57422b5901c7b6f3c3f3199e308ad6a70fe5ff87835662f8ae608147eaf65932"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/rusers.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/rusers.h",
+      "resolved": "src/external/librpcsvc/gen/rusers.h",
+      "sha256": "2fe101c125789ea6905630cb1eac5b509efc5253e12da32ddad2f5c4dd8be372"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/mount.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/mount.h",
+      "resolved": "src/external/librpcsvc/gen/mount.h",
+      "sha256": "64bbab46f4de75fef3cf2f418a36ea1f3c28f9764fe20bf5ecd36a35e3fa22a0"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/rstat.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/rstat.h",
+      "resolved": "src/external/librpcsvc/gen/rstat.h",
+      "sha256": "7f05a22e242e54ebf7d9c9621b4f6474b830171087088684f022e1b285cd8398"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/rnusers.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/rnusers.h",
+      "resolved": "src/external/librpcsvc/gen/rnusers.h",
+      "sha256": "df4893304a5e2cefad2b4ae7130c5c531e9dda460a3f8ab0010a7b6ed39b2f8b"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/sm_inter.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/sm_inter.h",
+      "resolved": "src/external/librpcsvc/gen/sm_inter.h",
+      "sha256": "b8af4ce1f83b5789a4c41faabb030ea3abf61a91d1c4a54bfe5b937cbbf68ae7"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/rwall.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/rwall.h",
+      "resolved": "src/external/librpcsvc/gen/rwall.h",
+      "sha256": "fbc3f2cea35d34cf006f1ad4deac6986b8d15667a9fbc7cba9a901f313272bdf"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/klm_prot.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/klm_prot.h",
+      "resolved": "src/external/librpcsvc/gen/klm_prot.h",
+      "sha256": "bb8e0096a927cca60c0bd033e1930e5234239f7488470d71315082802a50a088"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/rex.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/rex.h",
+      "resolved": "src/external/librpcsvc/gen/rex.h",
+      "sha256": "2e01947745f8e8ee3885ed6c7628e39a37f4a766b3eb544874c29bb571b9f758"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/yppasswd.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/yppasswd.h",
+      "resolved": "src/external/librpcsvc/gen/yppasswd.h",
+      "sha256": "25f1c2c53ec16f66f9c0f8a4c90131615e6762ccf76fd70ae3f2ade3d82213f3"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/bootparam_prot.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/bootparam_prot.h",
+      "resolved": "src/external/librpcsvc/gen/bootparam_prot.h",
+      "sha256": "a7f3724a074350a0e2fd7c313231ec484567c2161415c7840307a759618edd8b"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/nfs_prot.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/nfs_prot.h",
+      "resolved": "src/external/librpcsvc/gen/nfs_prot.h",
+      "sha256": "acb01b1116179c9c4f84e1f16d2b7737a21b49e0b22fd447315af54d7b109cc5"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/rquota.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/rquota.h",
+      "resolved": "src/external/librpcsvc/gen/rquota.h",
+      "sha256": "89dd2d51f80be2b7696748426ebb81665f8cf4e3aba36692ebe00039c2f5bcdd"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpcsvc/spray.h",
+      "target": "../../../../../../../../../src/external/librpcsvc/gen/spray.h",
+      "resolved": "src/external/librpcsvc/gen/spray.h",
+      "sha256": "fa2cb012961d74e10a6300ba852aa88801ce9335ae41b5d55323fd189640c336"
+    }
+  ],
+  "time_utc": "2026-12-03T17:53:52.305577+00:00",
+  "spec_sha256": "1df18d3ea5d1c594c37acb86406ede9fca119743ff8ebee1ca3f7db0ed46bf3c",
+  "commands": [
+    [
+      "git",
+      "init",
+      "--quiet",
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/librpcsvc"
+    ],
+    [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/darlinghq/darling-librpcsvc.git"
+    ],
+    [
+      "git",
+      "config",
+      "core.sparseCheckout",
+      "true"
+    ],
+    [
+      "git",
+      "fetch",
+      "--quiet",
+      "--filter=blob:none",
+      "--no-tags",
+      "--depth=1",
+      "origin",
+      "0cc1d42e53c61446616719597e96b29aeda51eb3"
+    ],
+    [
+      "git",
+      "checkout",
+      "--quiet",
+      "--detach",
+      "0cc1d42e53c61446616719597e96b29aeda51eb3"
+    ]
+  ],
+  "sparse": true,
+  "code_changes": false,
+  "optional_components_enabled": false,
+  "lfs_payloads_requested": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "completed": true,
+  "head": "0cc1d42e53c61446616719597e96b29aeda51eb3",
+  "tree": "ddf64c718eb03f0b0920f606efe88a4f15231b70",
+  "status": "",
+  "materialized_tracked_files": 15,
+  "materialized_paths": [
+    "gen/bootparam_prot.h",
+    "gen/klm_prot.h",
+    "gen/mount.h",
+    "gen/nfs_prot.h",
+    "gen/nlm_prot.h",
+    "gen/rex.h",
+    "gen/rnusers.h",
+    "gen/rquota.h",
+    "gen/rstat.h",
+    "gen/rusers.h",
+    "gen/rwall.h",
+    "gen/sm_inter.h",
+    "gen/spray.h",
+    "gen/yp.h",
+    "gen/yppasswd.h"
+  ],
+  "lfs_filter_paths": [],
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "seconds": 11.281
+}

@@ -1,0 +1,7 @@
+{
+  "original": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/distribute-staged-namespace.py",
+  "original_sha256": "e365774cd1dccbabd7e78b1b275866d1672293b397cbf90da4652cebc681af6b",
+  "derived": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/distribute-staged-namespace.py",
+  "derived_sha256": "840d5264432a595bd0eeba7006e6c7fe942ba04d06811f131027a137565ab002",
+  "changes": "Exact tuple, inventory filename and graph path only; attribution algorithm unchanged."
+}

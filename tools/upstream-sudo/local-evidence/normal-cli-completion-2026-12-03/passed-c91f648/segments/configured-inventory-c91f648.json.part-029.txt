@@ -1,0 +1,1215 @@
+          "file": "src/external/cctools/misc/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "core",
+      "type": "target",
+      "destination": "/usr/libexec/darling/Library/Developer/DarlingCLT/usr/bin/bitcode_strip",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools/misc/bitcode_strip",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "bitcode_strip_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "origin": [
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt",
+          "line": 29,
+          "command": "add_cctools_misc"
+        },
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "core",
+      "type": "target",
+      "destination": "/usr/libexec/darling/Library/Developer/DarlingCLT/usr/bin/nm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools/misc/nm",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "nm_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "origin": [
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt",
+          "line": 30,
+          "command": "add_cctools_misc"
+        },
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "core",
+      "type": "target",
+      "destination": "/usr/libexec/darling/Library/Developer/DarlingCLT/usr/bin/libtool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools/misc/libtool",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "libtool_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "origin": [
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt",
+          "line": 32,
+          "command": "add_cctools_misc"
+        },
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "core",
+      "type": "target",
+      "destination": "/usr/libexec/darling/Library/Developer/DarlingCLT/usr/bin/vtool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools/misc/vtool",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "vtool_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "origin": [
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt",
+          "line": 37,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cctools/misc/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "core",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/system/libmacho.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools/libmacho/libmacho.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "macho::@7aa4bd847fb87151dca6",
+      "origin": [
+        {
+          "file": "src/external/cctools/libmacho/CMakeLists.txt",
+          "line": 40,
+          "command": "install"
+        },
+        {
+          "file": "src/external/cctools/libmacho/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/PCSC.framework/Versions/A/PCSC",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/SmartCardServices/PCSC",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "PCSC::@6554bc2be82d67e55226",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/SmartCardServices/CMakeLists.txt",
+          "line": 34,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/SmartCardServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/OSX/Security",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 343,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/cssm.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_cssm/mds/cssm.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/sd_cspdl_common.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_sd_cspdl/mds/sd_cspdl_common.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/tp_primary.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_x509_tp/mds/tp_primary.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/tp_common.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_x509_tp/mds/tp_common.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/tp_policyOids.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_x509_tp/mds/tp_policyOids.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/cl_primary.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_x509_cl/mds/cl_primary.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/cl_common.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_x509_cl/mds/cl_common.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/csp_capabilities_common.mds",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_csp/mds/csp_capabilities_common.mds",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/csp_capabilities.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_csp/mds/csp_capabilities.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/csp_common.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_csp/mds/csp_common.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/csp_primary.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_csp/mds/csp_primary.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/cspdl_csp_capabilities.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_cspdl/mds/cspdl_csp_capabilities.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/cspdl_common.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_cspdl/mds/cspdl_common.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/cspdl_csp_primary.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_cspdl/mds/cspdl_csp_primary.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/cspdl_dl_primary.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_cspdl/mds/cspdl_dl_primary.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/dl_primary.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_file_dl/mds/dl_primary.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/Resources/dl_common.mdsinfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_apple_file_dl/mds/dl_common.mdsinfo",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 357,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt",
+          "line": 146,
+          "command": "add_separated_framework"
+        },
+        {
+          "file": "src/external/security/OSX/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/darling/xtrace-mig/libocspd_xtrace_mig.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/OSX/libsecurity_ocspd/libocspd_xtrace_mig.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ocspd_xtrace_mig::@77496dfc5b39f105cbfb",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurity_ocspd/CMakeLists.txt",
+          "line": 5,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurity_ocspd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/darling/xtrace-mig/libmach_notify_xtrace_mig.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/OSX/libsecurity_utilities/libmach_notify_xtrace_mig.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mach_notify_xtrace_mig::@8e81da5574a0b5301c0d",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurity_utilities/CMakeLists.txt",
+          "line": 3,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurity_utilities/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/darling/xtrace-mig/libucsp_xtrace_mig.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/OSX/libsecurityd/libucsp_xtrace_mig.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ucsp_xtrace_mig::@4930cbc80bfddf2424a1",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurityd/CMakeLists.txt",
+          "line": 7,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurityd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/darling/xtrace-mig/libucspNotify_xtrace_mig.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/OSX/libsecurityd/libucspNotify_xtrace_mig.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ucspNotify_xtrace_mig::@4930cbc80bfddf2424a1",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurityd/CMakeLists.txt",
+          "line": 19,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/security/OSX/libsecurityd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/darling/xtrace-mig/libself_xtrace_mig.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/securityd/libself_xtrace_mig.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "self_xtrace_mig::@c63cbebf9f8b0e2d60be",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/securityd/CMakeLists.txt",
+          "line": 13,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/security/securityd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/sbin/securityd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/securityd/securityd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "securityd_exe::@c63cbebf9f8b0e2d60be",
+      "origin": [
+        {
+          "file": "src/external/security/securityd/CMakeLists.txt",
+          "line": 104,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/securityd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.securityd.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/securityd/etc/com.apple.securityd.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/securityd/CMakeLists.txt",
+          "line": 105,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/securityd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/security",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/SecurityTool/macOS/security",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "securitytool_macos::@47b7d612606a1f2cf8f8",
+      "origin": [
+        {
+          "file": "src/external/security/SecurityTool/macOS/CMakeLists.txt",
+          "line": 78,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/SecurityTool/macOS/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/share/man/man1/security.1",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/SecurityTool/macOS/security.1",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/SecurityTool/macOS/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/SecurityTool/macOS/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/trustd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/trust/trustd/trustd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "trustd::@78f5e9de4a27417384c5",
+      "origin": [
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt",
+          "line": 87,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.trustd.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/trust/trustd/macOS/com.apple.trustd.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt",
+          "line": 88,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchAgents/com.apple.trustd.agent.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/trust/trustd/macOS/com.apple.trustd.agent.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt",
+          "line": 89,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/trustdFileHelper",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/trust/trustd/trustdFileHelper",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "trustdFileHelper::@78f5e9de4a27417384c5",
+      "origin": [
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt",
+          "line": 113,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.trustdFileHelper.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/trust/trustd/trustdFileHelper/com.apple.trustdFileHelper.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt",
+          "line": 114,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/trust/trustd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/secd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/keychain/securityd/secd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "secd::@162c99dba62949e181a6",
+      "origin": [
+        {
+          "file": "src/external/security/keychain/securityd/CMakeLists.txt",
+          "line": 69,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/keychain/securityd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchAgents/com.apple.secd.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/keychain/securityd/../../OSX/sec/ipc/com.apple.secd.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/keychain/securityd/CMakeLists.txt",
+          "line": 70,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/keychain/securityd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/OSX/authd/authd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "authd::@be73039a0ed1930fed39",
+      "origin": [
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt",
+          "line": 57,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/Info.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/security/OSX/authd/authd-Info.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt",
+          "line": 58,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/Security/authorization.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/authd/authorization.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt",
+          "line": 59,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/private/etc/asl/com.apple.authd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/authd/com.apple.authd",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt",
+          "line": 60,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.authd.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/authd/com.apple.authd.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt",
+          "line": 61,
+          "command": "install"
+        },
+        {
+          "file": "src/external/security/OSX/authd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/darling/xtrace-mig/libtokend_xtrace_mig.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/SecurityTokend/libtokend_xtrace_mig.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "tokend_xtrace_mig::@e726ebb0c1f0bffa59a1",
+      "origin": [
+        {
+          "file": "cmake/mig.cmake",
+          "line": 108,
+          "command": "install"
+        },
+        {
+          "file": "src/external/SecurityTokend/CMakeLists.txt",
+          "line": 23,
+          "command": "mig"
+        },
+        {
+          "file": "src/external/SecurityTokend/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/System/Library/PrivateFrameworks/SecurityTokend.framework/Versions/A/SecurityTokend",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/SecurityTokend/SecurityTokend",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "SecurityTokend::@e726ebb0c1f0bffa59a1",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/external/SecurityTokend/CMakeLists.txt",
+          "line": 46,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/external/SecurityTokend/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/libdtrace.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/dtrace/libdtrace.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "libdtrace::@588c305a06b5b835860d",
+      "origin": [
+        {
+          "file": "src/external/dtrace/CMakeLists.txt",
+          "line": 181,
+          "command": "install"
+        },
+        {
+          "file": "src/external/dtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/dtrace",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/dtrace/dtrace",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "dtrace::@588c305a06b5b835860d",
+      "origin": [
+        {
+          "file": "src/external/dtrace/CMakeLists.txt",
+          "line": 186,
+          "command": "install"
+        },
+        {
+          "file": "src/external/dtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lockstat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/dtrace/lockstat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lockstat::@588c305a06b5b835860d",
+      "origin": [
+        {
+          "file": "src/external/dtrace/CMakeLists.txt",
+          "line": 190,
+          "command": "install"
+        },
+        {
+          "file": "src/external/dtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/plockstat",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/dtrace/plockstat",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "plockstat::@588c305a06b5b835860d",
+      "origin": [
+        {
+          "file": "src/external/dtrace/CMakeLists.txt",
+          "line": 194,
+          "command": "install"
+        },
+        {
+          "file": "src/external/dtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/Library/Developer/DarlingCLT/usr/bin/usdtheadergen",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/dtrace/usdtheadergen",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "usdtheadergen::@588c305a06b5b835860d",
+      "origin": [
+        {
+          "file": "src/external/dtrace/CMakeLists.txt",
+          "line": 200,
+          "command": "install"
+        },
+        {
+          "file": "src/external/dtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/lib/libauto.dylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/libauto/libauto.dylib",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "auto::@fc3ef95a2fcf1c3825cc",
+      "origin": [
+        {
+          "file": "src/external/libauto/CMakeLists.txt",
+          "line": 15,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libauto/CMakeLists.txt"
+        }
+      ]
+    }
+  ],
+  "missing_nongenerated_compile_sources": [],
+  "system_installation": false,
+  "guest_execution": false,
+  "inventory_executes_build": false
+}

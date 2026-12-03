@@ -1,0 +1,51 @@
+{
+  "binary_artifacts_included": false,
+  "close_regression_predecessor": {
+    "failures_each": 2,
+    "image_entry_counts": [
+      607,
+      12288
+    ],
+    "total_failed_assertions": 4
+  },
+  "final_corrected_asan_ubsan_python_cases": 57,
+  "final_corrected_source_stable": true,
+  "final_run_includes_indirect_payload_helper": true,
+  "guest_execution": false,
+  "independent_review_conclusion": "No remaining production correctness issue found after the fixes and focused native-substitution control.",
+  "limitation": "Earlier source/environment scope is explicitly narrower; see evidence-scope-note.json. Source overlays preserve exact measured bytes, with unchanged files supplied by recorded Git commits.",
+  "limits": {
+    "authority_objects_including_root": 16385,
+    "image_entries": 16384,
+    "record_bytes": 33554432
+  },
+  "maximum_width_record_bytes": 19890962,
+  "predecessor_607": {
+    "cpp_failed": 1,
+    "cpp_passed": 3
+  },
+  "production_activation": false,
+  "record_bound_predecessor": {
+    "cpp_passed": 75,
+    "cpp_total": 77
+  },
+  "root_base": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "runtime_qualification_changed": false,
+  "server_base": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "static_duplicate_failure_execution_claimed": false,
+  "static_duplicate_link_finding_preserved": true,
+  "substitution_corrected": {
+    "cpp_failed": 0,
+    "cpp_passed": 6,
+    "final_capture": 13,
+    "replacement_capture": 13
+  },
+  "substitution_predecessor": {
+    "cpp_failed": 1,
+    "cpp_passed": 5,
+    "final_capture": 20,
+    "replacement_capture": 13
+  },
+  "system_installation": false,
+  "time_utc": "2026-12-03T19:30:56.360421+00:00"
+}

@@ -1,0 +1,54 @@
+{
+  "time_utc": "2026-12-03T19:13:03.329096+00:00",
+  "stage": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/stage-normal-cli-c91f648-attempt-1",
+  "scope": "Native installed usr/bin artifacts are outside guest lower census; none executed.",
+  "artifacts": [
+    {
+      "path": "usr/bin/darling",
+      "native_uid": 1000,
+      "native_gid": 1000,
+      "native_mode": "4755",
+      "size": 235664,
+      "type": "file",
+      "sha256": "f4ad3aeb1fb55734bab3f7a82f6b2bfd5255ce66a6fea55347a862511d6b0e9d"
+    },
+    {
+      "path": "usr/bin/darling-coredump",
+      "native_uid": 1000,
+      "native_gid": 1000,
+      "native_mode": "0755",
+      "size": 31968,
+      "type": "file",
+      "sha256": "0169be88e71ca6d6f61bb4fc13f3a287bad544a7de6bad4a53e22db982b6ec63"
+    },
+    {
+      "path": "usr/bin/darling-desktop",
+      "native_uid": 1000,
+      "native_gid": 1000,
+      "native_mode": "0755",
+      "size": 9243,
+      "type": "file",
+      "sha256": "d6b5014414e9ac09c62fdccab47ac9766966b0bf5c33fb28a14d7b6fa0fb51f3"
+    },
+    {
+      "path": "usr/bin/darlingserver",
+      "native_uid": 1000,
+      "native_gid": 1000,
+      "native_mode": "0755",
+      "size": 2685072,
+      "type": "file",
+      "sha256": "d1ea550adf23e5e01667fad5b1ccaf1411176d3c7d219b4f5d402160fcd635f7"
+    },
+    {
+      "path": "usr/bin/darpath",
+      "native_uid": 1000,
+      "native_gid": 1000,
+      "native_mode": "0755",
+      "size": 26872,
+      "type": "file",
+      "sha256": "323d498e7cf28eea9fabe5207ea9fb34fcbadeabfd0cfaa300667689b4b1fdf8"
+    }
+  ],
+  "installed_program_execution": false,
+  "guest_execution": false
+}

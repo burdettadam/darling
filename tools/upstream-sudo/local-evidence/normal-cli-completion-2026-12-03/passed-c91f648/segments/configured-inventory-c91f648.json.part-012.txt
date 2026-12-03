@@ -1,0 +1,5354 @@
+      "build_directory": "src/external/openssl_certificates",
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 145,
+      "component": "system",
+      "destination": "libexec/darling/System/Library/OpenSSL/certs",
+      "paths": [
+        "src/external/openssl_certificates/certs/root_chambers-2008.crt",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/certs/1eb37bdf.0"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl_certificates",
+      "build_directory": "src/external/openssl_certificates",
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 146,
+      "component": "system",
+      "destination": "libexec/darling/System/Library/OpenSSL/certs",
+      "paths": [
+        "src/external/openssl_certificates/certs/root_chambersign-2008.crt",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/certs/9f533518.0"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl_certificates",
+      "build_directory": "src/external/openssl_certificates",
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 147,
+      "component": "system",
+      "destination": "libexec/darling/System/Library/OpenSSL/certs",
+      "paths": [
+        "src/external/openssl_certificates/certs/twca-root-1.crt",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/certs/b7db1890.0"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl_certificates",
+      "build_directory": "src/external/openssl_certificates",
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 47,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 148,
+      "component": "system",
+      "destination": "libexec/darling/System/Library/Security",
+      "paths": [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/certs/Certificates.bundle"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/openssl_certificates",
+      "build_directory": "src/external/openssl_certificates",
+      "origin": [
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt",
+          "line": 68,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl_certificates/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/bash/bash"
+      ],
+      "targetId": "bash::@d41d68254607fe727254",
+      "targetIndex": 129,
+      "type": "target",
+      "source_directory": "src/external/bash",
+      "build_directory": "src/external/bash",
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 252,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "bash::@d41d68254607fe727254",
+        "index": 129
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/bash",
+      "build_directory": "src/external/bash",
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 252,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/bash",
+      "build_directory": "src/external/bash",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 255,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/private/etc",
+      "paths": [
+        "src/external/bash/bashrc",
+        "src/external/bash/profile"
+      ],
+      "type": "file",
+      "source_directory": "src/external/bash",
+      "build_directory": "src/external/bash",
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 257,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/bash/bash-3.2/doc/bash.1",
+        "src/external/bash/bash-3.2/doc/bashbug.1",
+        "src/external/bash/bash-3.2/doc/builtins.1",
+        "src/external/bash/bash-3.2/doc/rbash.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/bash",
+      "build_directory": "src/external/bash",
+      "origin": [
+        {
+          "file": "src/external/bash/CMakeLists.txt",
+          "line": 266,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bash/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/zsh/zsh"
+      ],
+      "targetId": "zsh::@daf52cefb3a2a7239688",
+      "targetIndex": 1211,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 288,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zsh::@daf52cefb3a2a7239688",
+        "index": 1211
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 288,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/zsh/gen/Doc/zsh.1",
+        "src/external/zsh/gen/Doc/zshall.1",
+        "src/external/zsh/gen/Doc/zshbuiltins.1",
+        "src/external/zsh/gen/Doc/zshcompctl.1",
+        "src/external/zsh/gen/Doc/zshcompsys.1",
+        "src/external/zsh/gen/Doc/zshcompwid.1",
+        "src/external/zsh/gen/Doc/zshcontrib.1",
+        "src/external/zsh/gen/Doc/zshexpn.1",
+        "src/external/zsh/gen/Doc/zshmisc.1",
+        "src/external/zsh/gen/Doc/zshmodules.1",
+        "src/external/zsh/gen/Doc/zshoptions.1",
+        "src/external/zsh/gen/Doc/zshparam.1",
+        "src/external/zsh/gen/Doc/zshroadmap.1",
+        "src/external/zsh/gen/Doc/zshtcpsys.1",
+        "src/external/zsh/gen/Doc/zshzftpsys.1",
+        "src/external/zsh/gen/Doc/zshzle.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 290,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/rlimits.so"
+      ],
+      "targetId": "zmod_rlimits::@daf52cefb3a2a7239688",
+      "targetIndex": 1195,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 313,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_rlimits::@daf52cefb3a2a7239688",
+        "index": 1195
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 313,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/sched.so"
+      ],
+      "targetId": "zmod_sched::@daf52cefb3a2a7239688",
+      "targetIndex": 1196,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 313,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_sched::@daf52cefb3a2a7239688",
+        "index": 1196
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 313,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/attr.so"
+      ],
+      "targetId": "zmod_attr::@daf52cefb3a2a7239688",
+      "targetIndex": 1175,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_attr::@daf52cefb3a2a7239688",
+        "index": 1175
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/cap.so"
+      ],
+      "targetId": "zmod_cap::@daf52cefb3a2a7239688",
+      "targetIndex": 1176,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_cap::@daf52cefb3a2a7239688",
+        "index": 1176
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/clone.so"
+      ],
+      "targetId": "zmod_clone::@daf52cefb3a2a7239688",
+      "targetIndex": 1177,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_clone::@daf52cefb3a2a7239688",
+        "index": 1177
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/curses.so"
+      ],
+      "targetId": "zmod_curses::@daf52cefb3a2a7239688",
+      "targetIndex": 1182,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_curses::@daf52cefb3a2a7239688",
+        "index": 1182
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/datetime.so"
+      ],
+      "targetId": "zmod_datetime::@daf52cefb3a2a7239688",
+      "targetIndex": 1183,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_datetime::@daf52cefb3a2a7239688",
+        "index": 1183
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/example.so"
+      ],
+      "targetId": "zmod_example::@daf52cefb3a2a7239688",
+      "targetIndex": 1185,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_example::@daf52cefb3a2a7239688",
+        "index": 1185
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/files.so"
+      ],
+      "targetId": "zmod_files::@daf52cefb3a2a7239688",
+      "targetIndex": 1186,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_files::@daf52cefb3a2a7239688",
+        "index": 1186
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/langinfo.so"
+      ],
+      "targetId": "zmod_langinfo::@daf52cefb3a2a7239688",
+      "targetIndex": 1187,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_langinfo::@daf52cefb3a2a7239688",
+        "index": 1187
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/mapfile.so"
+      ],
+      "targetId": "zmod_mapfile::@daf52cefb3a2a7239688",
+      "targetIndex": 1188,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_mapfile::@daf52cefb3a2a7239688",
+        "index": 1188
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/mathfunc.so"
+      ],
+      "targetId": "zmod_mathfunc::@daf52cefb3a2a7239688",
+      "targetIndex": 1189,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_mathfunc::@daf52cefb3a2a7239688",
+        "index": 1189
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/nearcolor.so"
+      ],
+      "targetId": "zmod_nearcolor::@daf52cefb3a2a7239688",
+      "targetIndex": 1190,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_nearcolor::@daf52cefb3a2a7239688",
+        "index": 1190
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/newuser.so"
+      ],
+      "targetId": "zmod_newuser::@daf52cefb3a2a7239688",
+      "targetIndex": 1191,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_newuser::@daf52cefb3a2a7239688",
+        "index": 1191
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/parameter.so"
+      ],
+      "targetId": "zmod_parameter::@daf52cefb3a2a7239688",
+      "targetIndex": 1193,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_parameter::@daf52cefb3a2a7239688",
+        "index": 1193
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/regex.so"
+      ],
+      "targetId": "zmod_regex::@daf52cefb3a2a7239688",
+      "targetIndex": 1194,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_regex::@daf52cefb3a2a7239688",
+        "index": 1194
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/stat.so"
+      ],
+      "targetId": "zmod_stat::@daf52cefb3a2a7239688",
+      "targetIndex": 1198,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_stat::@daf52cefb3a2a7239688",
+        "index": 1198
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/system.so"
+      ],
+      "targetId": "zmod_system::@daf52cefb3a2a7239688",
+      "targetIndex": 1199,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_system::@daf52cefb3a2a7239688",
+        "index": 1199
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/termcap.so"
+      ],
+      "targetId": "zmod_termcap::@daf52cefb3a2a7239688",
+      "targetIndex": 1201,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_termcap::@daf52cefb3a2a7239688",
+        "index": 1201
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/terminfo.so"
+      ],
+      "targetId": "zmod_terminfo::@daf52cefb3a2a7239688",
+      "targetIndex": 1202,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_terminfo::@daf52cefb3a2a7239688",
+        "index": 1202
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/zftp.so"
+      ],
+      "targetId": "zmod_zftp::@daf52cefb3a2a7239688",
+      "targetIndex": 1203,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_zftp::@daf52cefb3a2a7239688",
+        "index": 1203
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/zprof.so"
+      ],
+      "targetId": "zmod_zprof::@daf52cefb3a2a7239688",
+      "targetIndex": 1206,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_zprof::@daf52cefb3a2a7239688",
+        "index": 1206
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/zpty.so"
+      ],
+      "targetId": "zmod_zpty::@daf52cefb3a2a7239688",
+      "targetIndex": 1207,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_zpty::@daf52cefb3a2a7239688",
+        "index": 1207
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/zselect.so"
+      ],
+      "targetId": "zmod_zselect::@daf52cefb3a2a7239688",
+      "targetIndex": 1208,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_zselect::@daf52cefb3a2a7239688",
+        "index": 1208
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/zutil.so"
+      ],
+      "targetId": "zmod_zutil::@daf52cefb3a2a7239688",
+      "targetIndex": 1209,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_zutil::@daf52cefb3a2a7239688",
+        "index": 1209
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 320,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh/param",
+      "paths": [
+        "src/external/zsh/private.so"
+      ],
+      "targetId": "zmod_param_private::@daf52cefb3a2a7239688",
+      "targetIndex": 1192,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 348,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_param_private::@daf52cefb3a2a7239688",
+        "index": 1192
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh/param",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 348,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh/net",
+      "paths": [
+        "src/external/zsh/socket.so"
+      ],
+      "targetId": "zmod_socket::@daf52cefb3a2a7239688",
+      "targetIndex": 1197,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 354,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_socket::@daf52cefb3a2a7239688",
+        "index": 1197
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh/net",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 354,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh/net",
+      "paths": [
+        "src/external/zsh/tcp.so"
+      ],
+      "targetId": "zmod_tcp::@daf52cefb3a2a7239688",
+      "targetIndex": 1200,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 354,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_tcp::@daf52cefb3a2a7239688",
+        "index": 1200
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh/net",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 354,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/compctl.so"
+      ],
+      "targetId": "zmod_compctl::@daf52cefb3a2a7239688",
+      "targetIndex": 1178,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_compctl::@daf52cefb3a2a7239688",
+        "index": 1178
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/complete.so"
+      ],
+      "targetId": "zmod_complete::@daf52cefb3a2a7239688",
+      "targetIndex": 1179,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_complete::@daf52cefb3a2a7239688",
+        "index": 1179
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/complist.so"
+      ],
+      "targetId": "zmod_complist::@daf52cefb3a2a7239688",
+      "targetIndex": 1180,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_complist::@daf52cefb3a2a7239688",
+        "index": 1180
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/computil.so"
+      ],
+      "targetId": "zmod_computil::@daf52cefb3a2a7239688",
+      "targetIndex": 1181,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_computil::@daf52cefb3a2a7239688",
+        "index": 1181
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/deltochar.so"
+      ],
+      "targetId": "zmod_deltochar::@daf52cefb3a2a7239688",
+      "targetIndex": 1184,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_deltochar::@daf52cefb3a2a7239688",
+        "index": 1184
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/zle.so"
+      ],
+      "targetId": "zmod_zle::@daf52cefb3a2a7239688",
+      "targetIndex": 1204,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_zle::@daf52cefb3a2a7239688",
+        "index": 1204
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "paths": [
+        "src/external/zsh/zleparameter.so"
+      ],
+      "targetId": "zmod_zleparameter::@daf52cefb3a2a7239688",
+      "targetIndex": 1205,
+      "type": "target",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "zmod_zleparameter::@daf52cefb3a2a7239688",
+        "index": 1205
+      },
+      "destination": "libexec/darling/usr/lib/zsh/5.7.1/zsh",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 361,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/zsh/5.7.1",
+      "paths": [
+        "src/external/zsh/zsh/Doc/help"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 373,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 18,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 20,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 22,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 24,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 26,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 28,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 30,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 32,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 34,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 36,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 38,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 40,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 42,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 390,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 43,
+      "component": "system",
+      "destination": "libexec/darling",
+      "paths": [
+        {
+          "from": "src/external/zsh/gen/install-this",
+          "to": "."
+        }
+      ],
+      "type": "directory",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 396,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 44,
+      "component": "system",
+      "destination": "libexec/darling/private/etc",
+      "paths": [
+        "src/external/zsh/zprofile",
+        "src/external/zsh/zshrc"
+      ],
+      "type": "file",
+      "source_directory": "src/external/zsh",
+      "build_directory": "src/external/zsh",
+      "origin": [
+        {
+          "file": "src/external/zsh/CMakeLists.txt",
+          "line": 398,
+          "command": "install"
+        },
+        {
+          "file": "src/external/zsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling/bin",
+      "paths": [
+        "src/external/tcsh/tcsh"
+      ],
+      "targetId": "tcsh::@4458d4d5434d2d2bc239",
+      "targetIndex": 1051,
+      "type": "target",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 83,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "tcsh::@4458d4d5434d2d2bc239",
+        "index": 1051
+      },
+      "destination": "libexec/darling/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 83,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 84,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/private/etc",
+      "paths": [
+        "src/external/tcsh/csh.cshrc",
+        "src/external/tcsh/csh.login",
+        "src/external/tcsh/csh.logout"
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 86,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        {
+          "from": "src/external/tcsh/tcsh/tcsh.man",
+          "to": "tcsh.1"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 88,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/C/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/C.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/et/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/et.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/fi/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/finnish.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/fr/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/french.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/de/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/german.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/gr/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/greek.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/it/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/italian.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/ja/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/ja.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/pl/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/pl.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 15,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/ru/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/russian.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/es/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/spanish.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 17,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/local/ru_UA/LC_MESSAGES",
+      "paths": [
+        {
+          "from": "src/external/tcsh/gen/nls/ukrainian.cat",
+          "to": "tcsh.cat"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/tcsh",
+      "build_directory": "src/external/tcsh",
+      "origin": [
+        {
+          "file": "src/external/tcsh/CMakeLists.txt",
+          "line": 109,
+          "command": "install"
+        },
+        {
+          "file": "src/external/tcsh/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling",
+      "paths": [
+        "src/external/files/Library"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/files",
+      "build_directory": "src/external/files",
+      "origin": [
+        {
+          "file": "src/external/files/CMakeLists.txt",
+          "line": 3,
+          "command": "install"
+        },
+        {
+          "file": "src/external/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling",
+      "paths": [
+        "src/external/files/private"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/files",
+      "build_directory": "src/external/files",
+      "origin": [
+        {
+          "file": "src/external/files/CMakeLists.txt",
+          "line": 8,
+          "command": "install"
+        },
+        {
+          "file": "src/external/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "destination": "libexec/darling",
+      "paths": [
+        "src/external/files/System"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/files",
+      "build_directory": "src/external/files",
+      "origin": [
+        {
+          "file": "src/external/files/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/external/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling",
+      "paths": [
+        "src/external/files/usr"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/files",
+      "build_directory": "src/external/files",
+      "origin": [
+        {
+          "file": "src/external/files/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/external/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling/private/etc/defaults",
+      "paths": [
+        "src/external/crontabs/files/periodic.conf"
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/files",
+      "build_directory": "src/external/crontabs/files",
+      "origin": [
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt",
+          "line": 3,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/man/man5",
+      "paths": [
+        "src/external/crontabs/files/periodic.conf.5"
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/files",
+      "build_directory": "src/external/crontabs/files",
+      "origin": [
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt",
+          "line": 4,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/external/crontabs/files/LaunchDaemons/com.apple.newsyslog.plist",
+        "src/external/crontabs/files/LaunchDaemons/com.apple.periodic-daily.plist",
+        "src/external/crontabs/files/LaunchDaemons/com.apple.periodic-monthly.plist",
+        "src/external/crontabs/files/LaunchDaemons/com.apple.periodic-weekly.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/files",
+      "build_directory": "src/external/crontabs/files",
+      "origin": [
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "destination": "libexec/darling/private/etc/periodic",
+      "paths": [
+        "src/external/crontabs/files/daily",
+        "src/external/crontabs/files/weekly",
+        "src/external/crontabs/files/monthly"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/crontabs/files",
+      "build_directory": "src/external/crontabs/files",
+      "origin": [
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "system",
+      "destination": "libexec/darling/private/etc",
+      "paths": [
+        "src/external/crontabs/files/newsyslog.conf"
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/files",
+      "build_directory": "src/external/crontabs/files",
+      "origin": [
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/files/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/external/crontabs/periodic/periodic-wrapper"
+      ],
+      "targetId": "periodic-wrapper::@02818cf684cbad787956",
+      "targetIndex": 799,
+      "type": "target",
+      "source_directory": "src/external/crontabs/periodic",
+      "build_directory": "src/external/crontabs/periodic",
+      "origin": [
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt",
+          "line": 5,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "periodic-wrapper::@02818cf684cbad787956",
+        "index": 799
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/crontabs/periodic",
+      "build_directory": "src/external/crontabs/periodic",
+      "origin": [
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt",
+          "line": 5,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/man/man8",
+      "paths": [
+        "src/external/crontabs/periodic/periodic-wrapper.8",
+        "src/external/crontabs/periodic/periodic.8"
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/periodic",
+      "build_directory": "src/external/crontabs/periodic",
+      "origin": [
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        {
+          "from": "src/external/crontabs/periodic/periodic.sh",
+          "to": "periodic"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/periodic",
+      "build_directory": "src/external/crontabs/periodic",
+      "origin": [
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/periodic/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/external/crontabs/newsyslog/newsyslog"
+      ],
+      "targetId": "newsyslog::@0dea28c4714b2be08a11",
+      "targetIndex": 734,
+      "type": "target",
+      "source_directory": "src/external/crontabs/newsyslog",
+      "build_directory": "src/external/crontabs/newsyslog",
+      "origin": [
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt",
+          "line": 5,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "newsyslog::@0dea28c4714b2be08a11",
+        "index": 734
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/crontabs/newsyslog",
+      "build_directory": "src/external/crontabs/newsyslog",
+      "origin": [
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt",
+          "line": 5,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/man/man8",
+      "paths": [
+        "src/external/crontabs/newsyslog/newsyslog.8"
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/newsyslog",
+      "build_directory": "src/external/crontabs/newsyslog",
+      "origin": [
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "system",
+      "destination": "libexec/darling/usr/share/man/man5",
+      "paths": [
+        "src/external/crontabs/newsyslog/newsyslog.conf.5"
+      ],
+      "type": "file",
+      "source_directory": "src/external/crontabs/newsyslog",
+      "build_directory": "src/external/crontabs/newsyslog",
+      "origin": [
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/external/crontabs/newsyslog/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/swift",
+      "paths": [
+        "src/external/swift/libswift_errno.dylib"
+      ],
+      "targetId": "swift_errno::@5da882027582350901a7",
+      "targetIndex": 972,
+      "type": "target",
+      "source_directory": "src/external/swift",
+      "build_directory": "src/external/swift",
+      "origin": [
+        {
+          "file": "src/external/swift/CMakeLists.txt",
+          "line": 179,
+          "command": "install"
+        },
+        {
+          "file": "src/external/swift/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "swift_errno::@5da882027582350901a7",
+        "index": 972
+      },
+      "destination": "libexec/darling/usr/lib/swift",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/swift",
+      "build_directory": "src/external/swift",
+      "origin": [
+        {
+          "file": "src/external/swift/CMakeLists.txt",
+          "line": 179,
+          "command": "install"
+        },
+        {
+          "file": "src/external/swift/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/swift",
+      "paths": [
+        "src/external/swift/libswiftWebKit.dylib"
+      ],
+      "targetId": "swiftWebKit::@5da882027582350901a7",
+      "targetIndex": 971,
+      "type": "target",
+      "source_directory": "src/external/swift",
+      "build_directory": "src/external/swift",
+      "origin": [
+        {
+          "file": "src/external/swift/CMakeLists.txt",
+          "line": 190,
+          "command": "install"
+        },
+        {
+          "file": "src/external/swift/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "swiftWebKit::@5da882027582350901a7",
+        "index": 971
+      },
+      "destination": "libexec/darling/usr/lib/swift",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/swift",
+      "build_directory": "src/external/swift",
+      "origin": [
+        {
+          "file": "src/external/swift/CMakeLists.txt",
+          "line": 190,
+          "command": "install"
+        },
+        {
+          "file": "src/external/swift/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "system",
+      "destination": "libexec/darling/usr/lib/swift",
+      "paths": [
+        "src/external/swift/libswiftCompatibilitySpan.dylib",
+        "src/external/swift/libswiftCore.dylib",
+        "src/external/swift/libswiftDistributed.dylib",
+        "src/external/swift/libswiftObservation.dylib",
+        "src/external/swift/libswiftRegexBuilder.dylib",
+        "src/external/swift/libswiftRemoteMirror.dylib",
+        "src/external/swift/libswiftRuntime.dylib",
+        "src/external/swift/libswiftSwiftOnoneSupport.dylib",
+        "src/external/swift/libswiftSynchronization.dylib",
+        "src/external/swift/libswift_Concurrency.dylib",
+        "src/external/swift/libswift_Differentiation.dylib",
+        "src/external/swift/libswift_RegexParser.dylib",
+        "src/external/swift/libswift_StringProcessing.dylib",
+        "src/external/swift/libswift_Volatile.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftAVFoundation.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftAccelerate.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftCloudKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftContacts.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftCoreImage.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftCoreLocation.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftCoreMedia.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftCryptoTokenKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftGLKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftGameplayKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftIntents.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftMapKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftMetal.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftMetalKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftModelIO.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftNaturalLanguage.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftOpenCL.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftPhotos.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftQuartzCore.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftSafariServices.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftSceneKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftSpriteKit.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftVision.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftXCTest.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswift_Builtin_float.dylib",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/swift/prebuilt/libswiftsimd.dylib"
+      ],
+      "type": "file",
+      "source_directory": "src/external/swift",
+      "build_directory": "src/external/swift",
+      "origin": [
+        {
+          "file": "src/external/swift/prebuilt_install.cmake",
+          "line": 70,
+          "command": "install"
+        },
+        {
+          "file": "src/external/swift/prebuilt_install.cmake"
+        },
+        {
+          "file": "src/external/swift/CMakeLists.txt",
+          "line": 192,
+          "command": "include"
+        },
+        {
+          "file": "src/external/swift/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "cmake/wrap_elf.cmake",
+          "line": 62,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 145,
+          "command": "wrap_elf"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/native",
+      "paths": [
+        "src/external/darling-dmg/libfuse.dylib"
+      ],
+      "targetId": "fuse::@6a93cc4014171fd8d6e9",
+      "targetIndex": 401,
+      "type": "target",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "cmake/wrap_elf.cmake",
+          "line": 62,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 145,
+          "command": "wrap_elf"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/darling",
+      "paths": [
+        "src/external/darling-dmg/libdarling-dmg.dylib"
+      ],
+      "targetId": "darling-dmg::@6a93cc4014171fd8d6e9",
+      "targetIndex": 249,
+      "type": "target",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 158,
+          "command": "install"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "darling-dmg::@6a93cc4014171fd8d6e9",
+        "index": 249
+      },
+      "destination": "libexec/darling/usr/lib/darling",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 158,
+          "command": "install"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/external/darling-dmg/darling-dmg-mount"
+      ],
+      "targetId": "darling-dmg-mount::@6a93cc4014171fd8d6e9",
+      "targetIndex": 250,
+      "type": "target",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "darling-dmg-mount::@6a93cc4014171fd8d6e9",
+        "index": 250
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 165,
+          "command": "install"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/darling-dmg/hdiutil"
+      ],
+      "targetId": "hdiutil::@6a93cc4014171fd8d6e9",
+      "targetIndex": 442,
+      "type": "target",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 174,
+          "command": "install"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "hdiutil::@6a93cc4014171fd8d6e9",
+        "index": 442
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/darling-dmg",
+      "build_directory": "src/external/darling-dmg",
+      "origin": [
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt",
+          "line": 174,
+          "command": "install"
+        },
+        {
+          "file": "src/external/darling-dmg/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/bomutils/mkbom"
+      ],
+      "targetId": "mkbom::@26d6a115e9befb49f385",
+      "targetIndex": 696,
+      "type": "target",
+      "source_directory": "src/external/bomutils",
+      "build_directory": "src/external/bomutils",
+      "origin": [
+        {
+          "file": "src/external/bomutils/CMakeLists.txt",
+          "line": 15,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bomutils/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "mkbom::@26d6a115e9befb49f385",
+        "index": 696
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/bomutils",
+      "build_directory": "src/external/bomutils",
+      "origin": [
+        {
+          "file": "src/external/bomutils/CMakeLists.txt",
+          "line": 15,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bomutils/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/bomutils/lsbom"
+      ],
+      "targetId": "lsbom::@26d6a115e9befb49f385",
+      "targetIndex": 659,
+      "type": "target",
+      "source_directory": "src/external/bomutils",
+      "build_directory": "src/external/bomutils",
+      "origin": [
+        {
+          "file": "src/external/bomutils/CMakeLists.txt",
+          "line": 15,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bomutils/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "lsbom::@26d6a115e9befb49f385",
+        "index": 659
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/bomutils",
+      "build_directory": "src/external/bomutils",
+      "origin": [
+        {
+          "file": "src/external/bomutils/CMakeLists.txt",
+          "line": 15,
+          "command": "install"
+        },
+        {
+          "file": "src/external/bomutils/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libutil/libutil1.0.dylib"
+      ],
+      "targetId": "util::@441816d40fc4f475c326",
+      "targetIndex": 1113,
+      "type": "target",
+      "source_directory": "src/external/libutil",
+      "build_directory": "src/external/libutil",
+      "origin": [
+        {
+          "file": "src/external/libutil/CMakeLists.txt",
+          "line": 38,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "util::@441816d40fc4f475c326",
+        "index": 1113
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libutil",
+      "build_directory": "src/external/libutil",
+      "origin": [
+        {
+          "file": "src/external/libutil/CMakeLists.txt",
+          "line": 38,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man3",
+      "paths": [
+        "src/external/libutil/expand_number.3",
+        "src/external/libutil/getmntopts.3",
+        "src/external/libutil/humanize_number.3",
+        "src/external/libutil/pidfile.3",
+        "src/external/libutil/realhostname_sa.3",
+        "src/external/libutil/realhostname.3",
+        "src/external/libutil/reexec_to_match_kernel.3",
+        "src/external/libutil/trimdomain.3",
+        "src/external/libutil/wipefs.3"
+      ],
+      "type": "file",
+      "source_directory": "src/external/libutil",
+      "build_directory": "src/external/libutil",
+      "origin": [
+        {
+          "file": "src/external/libutil/CMakeLists.txt",
+          "line": 39,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/libutil",
+      "build_directory": "src/external/libutil",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libutil/CMakeLists.txt",
+          "line": 53,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/libutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/xtrace",
+      "build_directory": "src/xtrace",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "src/xtrace/CMakeLists.txt",
+          "line": 34,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/xtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/darling",
+      "paths": [
+        "src/xtrace/libxtrace.dylib"
+      ],
+      "targetId": "xtracelib::@bd3b11cfd1a77ea2ef62",
+      "targetIndex": 1159,
+      "type": "target",
+      "source_directory": "src/xtrace",
+      "build_directory": "src/xtrace",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "src/xtrace/CMakeLists.txt",
+          "line": 34,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/xtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/xtrace/xtrace"
+      ],
+      "type": "file",
+      "source_directory": "src/xtrace",
+      "build_directory": "src/xtrace",
+      "origin": [
+        {
+          "file": "src/xtrace/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 64,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 74,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libxslt/libxslt.1.dylib"
+      ],
+      "targetId": "xslt::@f3d9f2350dccb5c38b27",
+      "targetIndex": 1158,
+      "type": "target",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 76,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xslt::@f3d9f2350dccb5c38b27",
+        "index": 1158
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 76,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/libxslt/libexslt.0.dylib"
+      ],
+      "targetId": "exslt::@f3d9f2350dccb5c38b27",
+      "targetIndex": 386,
+      "type": "target",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 76,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "exslt::@f3d9f2350dccb5c38b27",
+        "index": 386
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 76,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/libxslt/libxslt/doc/xsltproc.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 78,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man3",
+      "paths": [
+        "src/external/libxslt/libxslt/libexslt/libexslt.3",
+        "src/external/libxslt/libxslt/libxslt/libxslt.3"
+      ],
+      "type": "file",
+      "source_directory": "src/external/libxslt",
+      "build_directory": "src/external/libxslt",
+      "origin": [
+        {
+          "file": "src/external/libxslt/CMakeLists.txt",
+          "line": 79,
+          "command": "install"
+        },
+        {
+          "file": "src/external/libxslt/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 638,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 639,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 647,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 648,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/openssl/src/libssl.0.9.8.dylib"
+      ],
+      "targetId": "ssl098::@0fcbb6a69a392907318c",
+      "targetIndex": 946,
+      "type": "target",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 650,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "ssl098::@0fcbb6a69a392907318c",
+        "index": 946
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 650,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/openssl/src/libcrypto.0.9.8.dylib"
+      ],
+      "targetId": "crypto098::@0fcbb6a69a392907318c",
+      "targetIndex": 219,
+      "type": "target",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 650,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "crypto098::@0fcbb6a69a392907318c",
+        "index": 219
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 650,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/OpenSSL",
+      "paths": [
+        "src/external/openssl/src/apps/openssl.cnf"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 654,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/OpenSSL/misc",
+      "paths": [
+        "src/external/openssl/src/apps/CA.pl"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 655,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/OpenSSL/misc",
+      "paths": [
+        "src/external/openssl/src/apps/CA.sh"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 656,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/OpenSSL/misc",
+      "paths": [
+        "src/external/openssl/src/tools/c_hash"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 657,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/OpenSSL/misc",
+      "paths": [
+        "src/external/openssl/src/tools/c_info"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 658,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 15,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/OpenSSL/misc",
+      "paths": [
+        "src/external/openssl/src/tools/c_issuer"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 659,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "cli",
+      "destination": "libexec/darling/System/Library/OpenSSL/misc",
+      "paths": [
+        "src/external/openssl/src/tools/c_name"
+      ],
+      "type": "file",
+      "source_directory": "src/external/openssl/src",
+      "build_directory": "src/external/openssl/src",
+      "origin": [
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt",
+          "line": 660,
+          "command": "install"
+        },
+        {
+          "file": "src/external/openssl/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/nghttp2/libapple_nghttp2.dylib"
+      ],
+      "targetId": "nghttp2::@801523a924248fdda631",
+      "targetIndex": 735,
+      "type": "target",
+      "source_directory": "src/external/nghttp2",
+      "build_directory": "src/external/nghttp2",
+      "origin": [
+        {
+          "file": "src/external/nghttp2/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/nghttp2/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "nghttp2::@801523a924248fdda631",
+        "index": 735
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/nghttp2",
+      "build_directory": "src/external/nghttp2",
+      "origin": [
+        {
+          "file": "src/external/nghttp2/CMakeLists.txt",
+          "line": 62,
+          "command": "install"
+        },
+        {
+          "file": "src/external/nghttp2/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/passwordserver_sasl/libsasl2.2.dylib"
+      ],
+      "targetId": "sasl::@c4afd79a1625c574b55e",
+      "targetIndex": 859,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 57,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl::@c4afd79a1625c574b55e",
+        "index": 859
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 57,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 59,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 59,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 59,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 59,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 11,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 59,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/libanonymous.2.so"
+      ],
+      "targetId": "sasl_anonymous::@c4afd79a1625c574b55e",
+      "targetIndex": 860,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 101,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_anonymous::@c4afd79a1625c574b55e",
+        "index": 860
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 101,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 15,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/libcrammd5.2.so"
+      ],
+      "targetId": "sasl_cram::@c4afd79a1625c574b55e",
+      "targetIndex": 861,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 103,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 15,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_cram::@c4afd79a1625c574b55e",
+        "index": 861
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 103,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 17,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/libdigestmd5.2.so"
+      ],
+      "targetId": "sasl_digestmd5::@c4afd79a1625c574b55e",
+      "targetIndex": 862,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 105,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 17,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_digestmd5::@c4afd79a1625c574b55e",
+        "index": 862
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 105,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 19,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/libgssapiv2.2.0.18.so"
+      ],
+      "targetId": "sasl_gssapi::@c4afd79a1625c574b55e",
+      "targetIndex": 864,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 107,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 19,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_gssapi::@c4afd79a1625c574b55e",
+        "index": 864
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 107,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 21,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/login.so"
+      ],
+      "targetId": "sasl_login::@c4afd79a1625c574b55e",
+      "targetIndex": 865,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 109,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 21,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_login::@c4afd79a1625c574b55e",
+        "index": 865
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 109,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 23,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/libntlm.so"
+      ],
+      "targetId": "sasl_ntlm::@c4afd79a1625c574b55e",
+      "targetIndex": 866,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 111,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 23,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_ntlm::@c4afd79a1625c574b55e",
+        "index": 866
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 111,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 25,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/libplain.2.so"
+      ],
+      "targetId": "sasl_plain::@c4afd79a1625c574b55e",
+      "targetIndex": 867,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 113,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 25,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_plain::@c4afd79a1625c574b55e",
+        "index": 867
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 113,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 27,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "paths": [
+        "src/external/passwordserver_sasl/libgs2.so"
+      ],
+      "targetId": "sasl_gs2::@c4afd79a1625c574b55e",
+      "targetIndex": 863,
+      "type": "target",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 118,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 27,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sasl_gs2::@c4afd79a1625c574b55e",
+        "index": 863
+      },
+      "destination": "libexec/darling/usr/lib/sasl2",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 95,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 118,
+          "command": "add_sasl_plugin"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 29,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 159,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 31,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 160,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 33,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/passwordserver_sasl",
+      "build_directory": "src/external/passwordserver_sasl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt",
+          "line": 162,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/passwordserver_sasl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/curl/curl"
+      ],
+      "targetId": "curlexe::@0c0047c1073e4022f95c",
+      "targetIndex": 235,
+      "type": "target",
+      "source_directory": "src/external/curl",
+      "build_directory": "src/external/curl",
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 250,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "curlexe::@0c0047c1073e4022f95c",
+        "index": 235
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/curl",
+      "build_directory": "src/external/curl",
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 250,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/curl/libcurl.4.dylib"
+      ],
+      "targetId": "curl::@0c0047c1073e4022f95c",
+      "targetIndex": 234,
+      "type": "target",
+      "source_directory": "src/external/curl",
+      "build_directory": "src/external/curl",
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 253,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "curl::@0c0047c1073e4022f95c",
+        "index": 234
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/curl",
+      "build_directory": "src/external/curl",
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 253,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/curl",
+      "build_directory": "src/external/curl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 254,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli",
+      "type": "code",
+      "source_directory": "src/external/curl",
+      "build_directory": "src/external/curl",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 255,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/curl/curl/docs/curl-config.1",
+        "src/external/curl/curl/docs/curl.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/curl",
+      "build_directory": "src/external/curl",
+      "origin": [
+        {
+          "file": "src/external/curl/CMakeLists.txt",
+          "line": 258,
+          "command": "install"
+        },
+        {
+          "file": "src/external/curl/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli",
+      "destination": "libexec/darling/usr/share/man/man3",
+      "paths": [
+        "src/external/curl/curl/docs/libcurl/curl_easy_cleanup.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_duphandle.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_escape.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_getinfo.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_header.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_init.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_nextheader.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_option_by_id.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_option_by_name.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_option_next.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_pause.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_perform.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_recv.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_reset.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_send.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_setopt.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_strerror.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_unescape.3",
+        "src/external/curl/curl/docs/libcurl/curl_easy_upkeep.3",
+        "src/external/curl/curl/docs/libcurl/curl_escape.3",
+        "src/external/curl/curl/docs/libcurl/curl_formadd.3",
+        "src/external/curl/curl/docs/libcurl/curl_formfree.3",
+        "src/external/curl/curl/docs/libcurl/curl_formget.3",
+        "src/external/curl/curl/docs/libcurl/curl_free.3",
+        "src/external/curl/curl/docs/libcurl/curl_getdate.3",
+        "src/external/curl/curl/docs/libcurl/curl_getenv.3",
+        "src/external/curl/curl/docs/libcurl/curl_global_cleanup.3",
+        "src/external/curl/curl/docs/libcurl/curl_global_init.3",
+        "src/external/curl/curl/docs/libcurl/curl_global_init_mem.3",
+        "src/external/curl/curl/docs/libcurl/curl_global_sslset.3",
+        "src/external/curl/curl/docs/libcurl/curl_global_trace.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_addpart.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_data.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_data_cb.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_encoder.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_filedata.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_filename.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_free.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_headers.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_init.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_name.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_subparts.3",
+        "src/external/curl/curl/docs/libcurl/curl_mime_type.3",
+        "src/external/curl/curl/docs/libcurl/curl_mprintf.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_add_handle.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_assign.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_cleanup.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_fdset.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_get_handles.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_info_read.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_init.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_perform.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_poll.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_remove_handle.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_setopt.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_socket.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_socket_action.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_socket_all.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_strerror.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_timeout.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_wait.3",
+        "src/external/curl/curl/docs/libcurl/curl_multi_wakeup.3",
+        "src/external/curl/curl/docs/libcurl/curl_pushheader_byname.3",
+        "src/external/curl/curl/docs/libcurl/curl_pushheader_bynum.3",
+        "src/external/curl/curl/docs/libcurl/curl_share_cleanup.3",
+        "src/external/curl/curl/docs/libcurl/curl_share_init.3",
+        "src/external/curl/curl/docs/libcurl/curl_share_setopt.3",
+        "src/external/curl/curl/docs/libcurl/curl_share_strerror.3",
+        "src/external/curl/curl/docs/libcurl/curl_slist_append.3",
+        "src/external/curl/curl/docs/libcurl/curl_slist_free_all.3",
+        "src/external/curl/curl/docs/libcurl/curl_strequal.3",
+        "src/external/curl/curl/docs/libcurl/curl_strnequal.3",
+        "src/external/curl/curl/docs/libcurl/curl_unescape.3",
+        "src/external/curl/curl/docs/libcurl/curl_url.3",
+        "src/external/curl/curl/docs/libcurl/curl_url_cleanup.3",
+        "src/external/curl/curl/docs/libcurl/curl_url_dup.3",
+        "src/external/curl/curl/docs/libcurl/curl_url_get.3",
+        "src/external/curl/curl/docs/libcurl/curl_url_set.3",
+        "src/external/curl/curl/docs/libcurl/curl_url_strerror.3",
+        "src/external/curl/curl/docs/libcurl/curl_version.3",
+        "src/external/curl/curl/docs/libcurl/curl_version_info.3",
+        "src/external/curl/curl/docs/libcurl/curl_ws_meta.3",
+        "src/external/curl/curl/docs/libcurl/curl_ws_recv.3",
+        "src/external/curl/curl/docs/libcurl/curl_ws_send.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-easy.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-env-dbg.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-env.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-errors.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-multi.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-security.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-share.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-symbols.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-thread.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-tutorial.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-url.3",
+        "src/external/curl/curl/docs/libcurl/libcurl-ws.3",
+        "src/external/curl/curl/docs/libcurl/libcurl.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_ACTIVESOCKET.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_APPCONNECT_TIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_APPCONNECT_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CAINFO.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CAPATH.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CERTINFO.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONDITION_UNMET.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONNECT_TIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONNECT_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONN_ID.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_DOWNLOAD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_DOWNLOAD_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_UPLOAD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_LENGTH_UPLOAD_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_CONTENT_TYPE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_COOKIELIST.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_EFFECTIVE_METHOD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_EFFECTIVE_URL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_FILETIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_FILETIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_FTP_ENTRY_PATH.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_HEADER_SIZE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_HTTPAUTH_AVAIL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_HTTP_CONNECTCODE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_HTTP_VERSION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_LASTSOCKET.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_LOCAL_IP.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_LOCAL_PORT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_NAMELOOKUP_TIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_NAMELOOKUP_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_NUM_CONNECTS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_OS_ERRNO.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRETRANSFER_TIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRETRANSFER_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRIMARY_IP.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRIMARY_PORT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PRIVATE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROTOCOL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROXYAUTH_AVAIL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROXY_ERROR.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_PROXY_SSL_VERIFYRESULT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_QUEUE_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_COUNT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_TIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_REDIRECT_URL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_REFERER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_REQUEST_SIZE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_RESPONSE_CODE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_RETRY_AFTER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_CLIENT_CSEQ.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_CSEQ_RECV.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_SERVER_CSEQ.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_RTSP_SESSION_ID.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SCHEME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_DOWNLOAD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_DOWNLOAD_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_UPLOAD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SIZE_UPLOAD_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_DOWNLOAD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_DOWNLOAD_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_UPLOAD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SPEED_UPLOAD_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SSL_ENGINES.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_SSL_VERIFYRESULT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_STARTTRANSFER_TIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_STARTTRANSFER_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_TLS_SESSION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_TLS_SSL_PTR.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_TOTAL_TIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_TOTAL_TIME_T.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLINFO_XFER_ID.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAXCONNECTS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_CONCURRENT_STREAMS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_HOST_CONNECTIONS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_PIPELINE_LENGTH.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_MAX_TOTAL_CONNECTIONS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PIPELINING.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PIPELINING_SERVER_BL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PIPELINING_SITE_BL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PUSHDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_PUSHFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_SOCKETDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_SOCKETFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_TIMERDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLMOPT_TIMERFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_ABSTRACT_UNIX_SOCKET.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_ACCEPTTIMEOUT_MS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_ACCEPT_ENCODING.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_ADDRESS_SCOPE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_ALTSVC.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_ALTSVC_CTRL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_APPEND.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_AUTOREFERER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_AWS_SIGV4.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_BUFFERSIZE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CAINFO.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CAINFO_BLOB.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CAPATH.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CA_CACHE_TIMEOUT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CERTINFO.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CHUNK_BGN_FUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CHUNK_DATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CHUNK_END_FUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CLOSESOCKETDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CLOSESOCKETFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECTTIMEOUT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECTTIMEOUT_MS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECT_ONLY.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONNECT_TO.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONV_FROM_NETWORK_FUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONV_FROM_UTF8_FUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CONV_TO_NETWORK_FUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIEFILE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIEJAR.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIELIST.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_COOKIESESSION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_COPYPOSTFIELDS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CRLF.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CRLFILE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CURLU.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_CUSTOMREQUEST.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DEBUGDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DEBUGFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DEFAULT_PROTOCOL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DIRLISTONLY.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DISALLOW_USERNAME_IN_URL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_CACHE_TIMEOUT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_INTERFACE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_LOCAL_IP4.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_LOCAL_IP6.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_SERVERS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_SHUFFLE_ADDRESSES.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DNS_USE_GLOBAL_CACHE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_SSL_VERIFYHOST.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_SSL_VERIFYPEER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_SSL_VERIFYSTATUS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_DOH_URL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_EGDSOCKET.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_ERRORBUFFER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_EXPECT_100_TIMEOUT_MS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FAILONERROR.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FILETIME.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FNMATCH_DATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FNMATCH_FUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FOLLOWLOCATION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FORBID_REUSE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FRESH_CONNECT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTPPORT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTPSSLAUTH.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_ACCOUNT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_ALTERNATIVE_TO_USER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_CREATE_MISSING_DIRS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_FILEMETHOD.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_SKIP_PASV_IP.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_SSL_CCC.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_USE_EPRT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_USE_EPSV.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_FTP_USE_PRET.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_GSSAPI_DELEGATION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HAPROXYPROTOCOL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HAPROXY_CLIENT_IP.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADERDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADERFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HEADEROPT.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTS.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSREADDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSREADFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSWRITEDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTSWRITEFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HSTS_CTRL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP09_ALLOWED.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP200ALIASES.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPAUTH.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPGET.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPHEADER.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPPOST.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTPPROXYTUNNEL.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP_CONTENT_DECODING.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP_TRANSFER_DECODING.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_HTTP_VERSION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_IGNORE_CONTENT_LENGTH.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_INFILESIZE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_INFILESIZE_LARGE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_INTERFACE.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_INTERLEAVEDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_INTERLEAVEFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_IOCTLDATA.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_IOCTLFUNCTION.3",
+        "src/external/curl/curl/docs/libcurl/opts/CURLOPT_IPRESOLVE.3",

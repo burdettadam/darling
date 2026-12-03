@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SERVER = "src/external/darlingserver"
 XNU = "src/external/xnu"
 CCTOOLS = "src/external/cctools"
+NCURSES = "src/external/ncurses"
 PROFILES = ("metadata", "filesystem", "exec", "packages")
 
 
@@ -43,7 +44,7 @@ def source_state(profiles):
     if {"metadata", "filesystem"} & set(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
                         "tests/framework-resource-metadata.py", "tests/installed-library-metadata.py",
-                        "tests/guest-cctools-metadata.py", "src/clt/CMakeLists.txt",
+                        "tests/guest-cctools-metadata.py", "tests/guest-runtime-support-metadata.py", "src/clt/CMakeLists.txt",
                         "tests/framework-install-ownership.py", "tests/image-generation-authority.py",
                         "tests/setcap-install.py", "src/bsdln/CMakeLists.txt", "src/bsdln/ln.c",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
@@ -89,6 +90,9 @@ def source_state(profiles):
         # Tiny host outputs exercise installation, not cctools implementation.
         scopes[CCTOOLS] = ["CMakeLists.txt", "misc/CMakeLists.txt", "otool/CMakeLists.txt",
                            "libmacho/CMakeLists.txt", "man"]
+        scopes[NCURSES] = ["CMakeLists.txt", "README.md", "gen/usr/share/terminfo",
+                           "ncurses/COPYING", "darling/script/gen_terminfo.sh",
+                           "ncurses/misc/terminfo.src", "ncurses/misc/run_tic.sh"]
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
                         "src/libsimple/include", "src/libsimple/src/lock.c",
@@ -189,6 +193,7 @@ def cases(profiles, tools, sanitize):
     cc = tools.get("cc", {}).get("path", "cc")
     cxx = tools.get("cxx", {}).get("path", "c++")
     cmake = tools.get("cmake", {}).get("path", "cmake")
+    clang = tools.get("clang", {}).get("path", "clang")
     selected = []
 
     def add(name, driver, *arguments, environment=None):
@@ -203,6 +208,7 @@ def cases(profiles, tools, sanitize):
         add("framework_resource_metadata", "tests/framework-resource-metadata.py")
         add("installed_library_metadata", "tests/installed-library-metadata.py", environment={"CMAKE": cmake})
         add("guest_cctools_metadata", "tests/guest-cctools-metadata.py", environment={"CMAKE": cmake})
+        add("guest_runtime_support_metadata", "tests/guest-runtime-support-metadata.py", environment={"CMAKE": cmake, "CLANG": clang})
         add("framework_install_ownership", "tests/framework-install-ownership.py", environment={"CMAKE": cmake})
         add("setcap_installation_staging", "tests/setcap-install.py", environment={"CMAKE": cmake})
         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
@@ -226,6 +232,8 @@ def cases(profiles, tools, sanitize):
             environment={"FILESYSTEM_PATH_MUTATIONS_SANITIZE": "1" if sanitize else "0"})
         add("darlingserver_process_filesystem", SERVER + "/tests/run-process-filesystem.sh",
             environment={"PROCESS_FILESYSTEM_SANITIZE": "1" if sanitize else "0"})
+        add("darlingserver_open_file_description", SERVER + "/tests/run-open-file-description.sh",
+            environment={"OPEN_DESCRIPTION_SANITIZE": "1" if sanitize else "0"})
         add("darlingserver_image_generation_authority", "tests/image-generation-authority.py",
             "--server-root", str(ROOT / SERVER),
             environment={"IMAGE_GENERATION_AUTHORITY_SANITIZE": "1" if sanitize else "0"})
@@ -335,6 +343,8 @@ def main():
     parser.add_argument("--cc", default=os.environ.get("CC_FOR_BUILD", os.environ.get("CC", "cc")))
     parser.add_argument("--cxx", default=os.environ.get("CXX_FOR_BUILD", os.environ.get("CXX", "c++")))
     parser.add_argument("--cmake", default=os.environ.get("CMAKE", "cmake"))
+    parser.add_argument("--clang", default=os.environ.get("CLANG", "clang"),
+                        help="native Clang used by the actual MIG installation fixture")
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
     parser.add_argument("--timeout", type=int, default=60, help="maximum seconds per driver (10–120)")
     parser.add_argument("--sanitize", action="store_true", help="enable the existing native sanitizer modes")
@@ -352,7 +362,7 @@ def main():
               "full_build_executed": False, "guest_executed": False,
               "runtime_qualified": False, "source_stable": False, "sanitizers": args.sanitize,
               "jobs": args.jobs, "timeout_seconds": args.timeout, "tests": [], "tools": {},
-              "requested_tools": {"cc": args.cc, "cxx": args.cxx, "cmake": args.cmake}}
+              "requested_tools": {"cc": args.cc, "cxx": args.cxx, "cmake": args.cmake, "clang": args.clang}}
     provisional = {"python": {"path": sys.executable}, "sh": {"path": "sh"}}
     report["tests"] = [dict(case, status="not_run", exit_code=None)
                        for case in cases(profiles, provisional, args.sanitize)]
@@ -368,6 +378,8 @@ def main():
         report["tools"]["cxx"] = tool("C++ compiler", args.cxx)
         if {"metadata", "filesystem", "exec"} & set(profiles):
             report["tools"]["cmake"] = tool("CMake", args.cmake)
+        if "metadata" in profiles:
+            report["tools"]["clang"] = tool("native Clang", args.clang)
         if "packages" in profiles:
             report["tools"]["dpkg"] = tool("Debian package manager", "/usr/bin/dpkg")
             report["tools"]["dpkg-deb"] = tool("Debian archive inspector", "/usr/bin/dpkg-deb")
@@ -377,8 +389,10 @@ def main():
         for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
                       "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE", "FILESYSTEM_AUTHORITY_SANITIZE",
                      "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE",
-                     "IMAGE_GENERATION_AUTHORITY_SANITIZE", "PROCESS_FILESYSTEM_SANITIZE", "SANITIZE",
-                     "DARLING_CCTOOLS_POLICY_SOURCE_ROOT"):
+                     "IMAGE_GENERATION_AUTHORITY_SANITIZE", "PROCESS_FILESYSTEM_SANITIZE", "OPEN_DESCRIPTION_SANITIZE", "SANITIZE",
+                     "DARLING_CCTOOLS_POLICY_SOURCE_ROOT", "DARLING_RUNTIME_SUPPORT_POLICY_SOURCE_ROOT",
+                     "DARLING_TERMINFO_SOURCE_ROOT", "DARLING_RUNTIME_METADATA_EVIDENCE",
+                     "DSERVER_IMAGE_PUBLISHER_ROOT"):
             environment.pop(name, None)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         for key, variable in (("cc", "CC"), ("cxx", "CXX"), ("cmake", "CMAKE")):

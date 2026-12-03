@@ -1,0 +1,36 @@
+In file included from /workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process_filesystem_test.cpp:1:
+In file included from /workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process-filesystem-stubs/darlingserver/process.hpp:9:
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process-filesystem-stubs/darlingserver/thread.hpp:5:1: error: 'Thread' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Werror,-Wmismatched-tags]
+    5 | struct Thread {
+      | ^
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/internal-include/darlingserver/filesystem-process-state.hpp:7:42: note: did you mean struct here?
+    7 | namespace DarlingServer { class Process; class Thread; }
+      |                                          ^~~~~
+      |                                          struct
+In file included from /workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process_filesystem_test.cpp:1:
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process-filesystem-stubs/darlingserver/process.hpp:27:1: error: 'Process' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Werror,-Wmismatched-tags]
+   27 | struct Process {
+      | ^
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/internal-include/darlingserver/filesystem-process-state.hpp:7:27: note: did you mean struct here?
+    7 | namespace DarlingServer { class Process; class Thread; }
+      |                           ^~~~~
+      |                           struct
+2 errors generated.
+In file included from /workspace/scratch/b727ada4b839/process-host-tag-fix/server/src/process-filesystem.cpp:1:
+In file included from /workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process-filesystem-stubs/darlingserver/process.hpp:9:
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process-filesystem-stubs/darlingserver/thread.hpp:5:1: error: 'Thread' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Werror,-Wmismatched-tags]
+    5 | struct Thread {
+      | ^
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/internal-include/darlingserver/filesystem-process-state.hpp:7:42: note: did you mean struct here?
+    7 | namespace DarlingServer { class Process; class Thread; }
+      |                                          ^~~~~
+      |                                          struct
+In file included from /workspace/scratch/b727ada4b839/process-host-tag-fix/server/src/process-filesystem.cpp:1:
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/tests/host/process-filesystem-stubs/darlingserver/process.hpp:27:1: error: 'Process' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Werror,-Wmismatched-tags]
+   27 | struct Process {
+      | ^
+/workspace/scratch/b727ada4b839/process-host-tag-fix/server/internal-include/darlingserver/filesystem-process-state.hpp:7:27: note: did you mean struct here?
+    7 | namespace DarlingServer { class Process; class Thread; }
+      |                           ^~~~~
+      |                           struct
+2 errors generated.

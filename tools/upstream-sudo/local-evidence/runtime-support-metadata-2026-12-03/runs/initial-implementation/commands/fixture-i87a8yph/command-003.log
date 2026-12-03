@@ -1,0 +1,9 @@
+-- Install configuration: ""
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/initial-implementation/fixtures/fixture-i87a8yph/project-2/prefix with spaces/share/darling/guest-metadata/core.json
+CMake Error at project-2/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake:17 (message):
+  Guest metadata declarations: generated generation.manifest is absent, a
+  directory or a symlink
+Call Stack (most recent call first):
+  project-2/build/cmake_install.cmake:45 (include)
+
+

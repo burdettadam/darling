@@ -1,0 +1,19 @@
+{
+  "files": {
+    "server/tests/CMakeLists.txt": {
+      "bytes": 40723,
+      "sha256": "0edf66598b4b05fef5d58cf72f4599204272eb204244a8d798e4a3f34b49d06a",
+      "source": "source-overlays/0edf66598b4b05fef5d58cf72f4599204272eb204244a8d798e4a3f34b49d06a.txt"
+    },
+    "server/tests/run-process-filesystem.sh": {
+      "bytes": 2110,
+      "sha256": "eb84bb1c4bfb1aa93d55ecc60b46941661a63c5d5418c414472d80b82684c33e",
+      "source": "source-overlays/eb84bb1c4bfb1aa93d55ecc60b46941661a63c5d5418c414472d80b82684c33e.txt"
+    }
+  },
+  "git_bases": {
+    "root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+    "server": "7bdf81a3d0cbd0938647a30b3c190e592275ce30"
+  },
+  "reconstruction": "For source=git, read the named repository base commit at the path after server/ or root/. Otherwise read the stored overlay bytes. Verify SHA256 and byte length before writing the logical path."
+}

@@ -1,0 +1,12 @@
+[ 12%] Building C object CMakeFiles/darling-binfmt.dir/program.c.o
+[ 25%] Building C object CMakeFiles/darpath_host.dir/program.c.o
+[ 37%] Linking C executable darling-binfmt
+[ 50%] Linking C executable darpath
+[ 50%] Built target darling-binfmt
+[ 62%] Building C object CMakeFiles/PlistBuddy.dir/program.c.o
+[ 62%] Built target darpath_host
+[ 75%] Linking C executable PlistBuddy
+[ 87%] Building C object CMakeFiles/eventmonitor.dir/program.c.o
+[100%] Linking C executable eventmonitor
+[100%] Built target PlistBuddy
+[100%] Built target eventmonitor

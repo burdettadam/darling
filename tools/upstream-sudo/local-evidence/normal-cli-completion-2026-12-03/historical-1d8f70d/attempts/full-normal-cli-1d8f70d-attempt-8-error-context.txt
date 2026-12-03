@@ -1,0 +1,36 @@
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileAttributes.h:31:1: note: method 'fileOwnerAccountNumber' declared here
+   31 | - (unsigned int)fileOwnerAccountNumber;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileAttributes.m:111:17: warning: method definition for '_attributesAtURL:partialReturn:filterResourceFork:error:' not found [-Wincomplete-implementation]
+  111 | @implementation NSFileAttributes
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileAttributes.h:23:1: note: method '_attributesAtURL:partialReturn:filterResourceFork:error:' declared here
+   23 | + (id)_attributesAtURL:(NSURL *)url partialReturn:(BOOL)partial filterResourceFork:(BOOL)filter error:(NSError **)error;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileAttributes.m:111:17: warning: method definition for '_attributesAtPath:partialReturn:filterResourceFork:error:' not found [-Wincomplete-implementation]
+  111 | @implementation NSFileAttributes
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileAttributes.h:24:1: note: method '_attributesAtPath:partialReturn:filterResourceFork:error:' declared here
+   24 | + (id)_attributesAtPath:(NSString *)path partialReturn:(BOOL)partial filterResourceFork:(BOOL)filter error:(NSError **)error;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileAttributes.m:111:17: warning: method definition for 'attributesAtPath:traverseLink:' not found [-Wincomplete-implementation]
+  111 | @implementation NSFileAttributes
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileAttributes.h:25:1: note: method 'attributesAtPath:traverseLink:' declared here
+   25 | + (id)attributesAtPath:(NSString *)path traverseLink:(BOOL)yorn;
+      | ^
+[ 25%] Building C object src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLCache.c.o
+5 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileCoordinator.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileCoordinator.m:101:10: warning: enumeration values 'DaemonPresenterNotificationItemTypeInvalid', 'DaemonPresenterNotificationItemTypeReacquireAccess', and 'DaemonPresenterNotificationItemTypeLAST' not handled in switch [-Wswitch]
+  101 |         switch (notificationType) {
+      |                 ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileCoordinator.m:214:12: warning: enumeration values 'DaemonPresenterNotificationItemTypeInvalid', 'DaemonPresenterNotificationItemTypeNewChildDidAppear', and 'DaemonPresenterNotificationItemTypeLAST' not handled in switch [-Wswitch]
+  214 |                         switch (itemType) {
+      |                                 ^~~~~~~~
+[ 25%] Building C object src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLResponse.c.o
+2 warnings generated.
+[ 25%] Building C object src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileHandle.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSFileHandle.m:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation/src/NSObjectInternal.h:5:

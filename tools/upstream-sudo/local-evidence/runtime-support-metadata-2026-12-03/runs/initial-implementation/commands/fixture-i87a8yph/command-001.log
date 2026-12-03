@@ -1,0 +1,8 @@
+-- Install configuration: ""
+CMake Error at project-1/build/CMakeFiles/guest-metadata/install-core.json.cmake:17 (message):
+  Guest metadata declarations: generated core.json is absent, a directory or
+  a symlink
+Call Stack (most recent call first):
+  project-1/build/cmake_install.cmake:41 (include)
+
+

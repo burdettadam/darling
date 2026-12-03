@@ -1,0 +1,27 @@
+{
+  "format":1,
+  "kind":"darling-guest-metadata-declarations",
+  "component":"system",
+  "coverage":"partial",
+  "runtime_admitted":false,
+  "entries":[
+    {"path":"System/Library/Frameworks/DirectoryService.framework/Versions/A/DirectoryService","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/CFOpenDirectory.framework/Versions/A","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/DirectoryService.framework/Versions/Current","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"A"},
+    {"path":"System/Library/Frameworks/DirectoryService.framework/Versions","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/PrivateFrameworks/AppleSRP.framework/AppleSRP","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/AppleSRP"},
+    {"path":"System/Library/PrivateFrameworks/AppleSRP.framework/Versions/A/AppleSRP","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/PrivateFrameworks/AppleSRP.framework/Versions","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/DirectoryService.framework/Versions/A","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/CFOpenDirectory.framework","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/CFOpenDirectory.framework/Versions/Current","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"A"},
+    {"path":"System/Library/Frameworks/DirectoryService.framework","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/PrivateFrameworks/AppleSRP.framework/Versions/Current","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"A"},
+    {"path":"System/Library/PrivateFrameworks/AppleSRP.framework/Versions/A","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/CFOpenDirectory.framework/CFOpenDirectory","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/CFOpenDirectory"},
+    {"path":"System/Library/Frameworks/DirectoryService.framework/DirectoryService","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/DirectoryService"},
+    {"path":"System/Library/Frameworks/CFOpenDirectory.framework/Versions","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/PrivateFrameworks/AppleSRP.framework","type":"directory","uid":0,"gid":0,"mode":"0755"}
+  ]
+}

@@ -311,18 +311,45 @@ class GenerationAuthority(unittest.TestCase):
         self.save_manifest()
         self.assertEqual(self.consumer(), -errno.ESTALE)
 
-    def test_tighter_authority_unique_object_bound(self):
-        for index in range(1018):
-            name = 'extra%04d' % index
-            (self.fixture.tree / name).write_bytes(b'x')
-            self.fixture.catalogs['core'].append(publication.entry(name))
+    def test_complete_namespace_count_bound(self):
+        # The reader and record capacity now cover the same complete namespace.
+        # Deliberately alter only the manifest: no oversized image is published.
+        template = self.manifest['entries'][0]
+        self.manifest['entries'] = [dict(template, path='overflow%05d' % index) for index in range(16385)]
+        self.save_manifest()
+        self.assertEqual(self.consumer(), -errno.E2BIG)
+
+    def test_large_complete_image_with_actual_publisher_and_pins(self):
+        for index in range(12281):
+            name = 'retained%05d' % index
+            (self.fixture.tree / name).write_bytes(b'fixed large-image data\n')
+            self.fixture.catalogs['core'].append(publication.entry(name, uid=124, gid=457, mode='0644'))
         self.fixture.refresh()
         self.receipt, self.generation, self.manifest = self.fixture.publish()
         self.identifier = self.receipt['generation_id']
-        self.assertEqual(self.consumer(), -errno.E2BIG)
+        self.assertEqual(len(self.manifest['entries']), 12288)
+        self.consumer('shared-pins')
+
+    def test_shared_image_pins_with_actual_descriptor_budget(self):
+        for index in range(600):
+            name = 'retained%04d' % index
+            (self.fixture.tree / name).write_bytes(b'fixed retained data\n')
+            self.fixture.catalogs['core'].append(publication.entry(name, uid=124, gid=457, mode='0644'))
+        self.fixture.refresh()
+        self.receipt, self.generation, self.manifest = self.fixture.publish()
+        self.identifier = self.receipt['generation_id']
+        self.consumer('shared-pins')
 
     def test_source_change_before_construction(self):
         self.consumer('boundary', scenario='before')
+
+    def test_actual_pin_key_substitution_during_construction(self):
+        (self.fixture.tree / 'aaa-substitution').write_bytes(b'unchanged bytes at a replaced native object\n')
+        self.fixture.catalogs['core'].append(publication.entry('aaa-substitution', uid=124, gid=457, mode='0644'))
+        self.fixture.refresh()
+        self.receipt, self.generation, self.manifest = self.fixture.publish()
+        self.identifier = self.receipt['generation_id']
+        self.consumer('substituted-pin')
 
     def test_tree_substitution_after_capture(self):
         self.consumer('boundary', scenario='tree-substitution')

@@ -1,0 +1,324 @@
+{
+  "kind": "frozen-internal-regular-file-open-description-validation",
+  "curated_utc": "2026-12-03T19:27:43.477643+00:00",
+  "parent": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "candidate_files": 16,
+  "candidate_manifest": "final-candidate-manifest.json",
+  "candidate_manifest_sha256": "7206773b185dcac19e6655b24fbdceea5ff8f66e411f10ec29f4167d43525928",
+  "scope": "Pre-composition OFD unit. Subsequent image-capacity composition requires its own source binding and combined qualification.",
+  "registration": {
+    "driver": "tests/run-open-file-description.sh",
+    "ctest": "darlingserver_open_file_description",
+    "target": "dserver_open_file_description_test",
+    "reported_component": "open_file_description"
+  },
+  "qualified_results": {
+    "ordinary": {
+      "passed": 218,
+      "total": 218,
+      "run": "focused-complete"
+    },
+    "asan_ubsan": {
+      "passed": 218,
+      "total": 218,
+      "run": "focused-asan-ubsan",
+      "leak_scanning": false
+    },
+    "existing_authority_records_account_path_bound": {
+      "passed": 232,
+      "total": 232,
+      "run": "legacy-authority-shell"
+    },
+    "clang19_actual_cmake_targets": {
+      "build": true,
+      "ctest_passed": 2,
+      "ctest_total": 2,
+      "process_controls": 146,
+      "description_controls": 218,
+      "runs": [
+        "clang-cmake-configure",
+        "clang-cmake-build",
+        "clang-cmake-ctest"
+      ]
+    },
+    "production_translation_units": {
+      "passed": 6,
+      "total": 6,
+      "non_system_dependencies": 48,
+      "all_dependencies_captured_before_compile": true,
+      "run": "production-tu-compile",
+      "no_link_or_guest_claim": true
+    }
+  },
+  "preserved_nonqualifying_results": {
+    "focused-first": "200 behavioral controls passed, but the actual publisher and payload helper changed during execution. The two source versions and source-difference log are retained; this run is not accepted as stable-input validation.",
+    "focused-sanitizers": "218 PASS checks were printed, then enabled LeakSanitizer failed fatally at exit. Exact failed source and detect_leaks=1 environment are retained. No successful leak scan is claimed.",
+    "lsan-runtime-control": "A separate minimal program with one joined thread and malloc/free reproduced the same LeakSanitizer fatal runtime error and ptrace incompatibility hint. It links no project code.",
+    "legacy-authority": "The initial direct shell-runner invocation failed before test execution because the tracked script was not executable. Its source snapshot/launch error are retained. The existing script then ran successfully through sh; no server permission or source change was made for that retry."
+  },
+  "source_preservation": {
+    "exact_candidate_deltas": {
+      "focused-first": "candidate-deltas/focused-first.json",
+      "legacy-authority": "candidate-deltas/legacy-authority.json",
+      "focused-sanitizers": "candidate-deltas/focused-sanitizers.json"
+    },
+    "full_final_candidate": "final-candidate/server",
+    "manifests": "source-manifests/<sha256>.json",
+    "native_binaries_included": false
+  },
+  "later_documentation_only_change": [
+    "tests/filesystem-authority.md"
+  ],
+  "later_documentation_binding": "The final production-TU run captured all 16 final candidate files after the authority documentation paragraph was updated; code and tests were unchanged after the ordinary/sanitizer/CMake gates.",
+  "legacy_write_body_unchanged": true,
+  "production_activation": false,
+  "guest_execution": false,
+  "fork_exec_activation": false,
+  "native_fd_export": false,
+  "held_stackpool_or_libkqueue_changes": false,
+  "tests_and_limits": "Actual production code and real filesystem operations with explicitly labelled Process/Thread lifetime adapters and native fault/short-transfer controls. Neither host controls nor production-TU compilation establish guest lifecycle or full descriptor ABI compatibility.",
+  "runs": {
+    "existing-process-first": {
+      "receipt": "executions/existing-process-first/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/002dac1e93f04e9043039a4a1ad2f9345d44acc3847386d2ad90498305171292.json",
+          "sha256": "002dac1e93f04e9043039a4a1ad2f9345d44acc3847386d2ad90498305171292"
+        },
+        "after": {
+          "path": "source-manifests/002dac1e93f04e9043039a4a1ad2f9345d44acc3847386d2ad90498305171292.json",
+          "sha256": "002dac1e93f04e9043039a4a1ad2f9345d44acc3847386d2ad90498305171292"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 146,
+      "reported_counts": [
+        "process_filesystem: 146/146 controls passed"
+      ]
+    },
+    "focused-first": {
+      "receipt": "executions/focused-first/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/b0ba9743538a832966b18aa3a59302dad8ed306222226c1ccd5fb4db06fa5be2.json",
+          "sha256": "b0ba9743538a832966b18aa3a59302dad8ed306222226c1ccd5fb4db06fa5be2"
+        },
+        "after": {
+          "path": "source-manifests/5fa96c69879da2076055202277075e6faa7c6507e3e68402a23e84ce11b6169d.json",
+          "sha256": "5fa96c69879da2076055202277075e6faa7c6507e3e68402a23e84ce11b6169d"
+        }
+      },
+      "returncode": 0,
+      "source_stable": false,
+      "pass_lines": 200,
+      "reported_counts": [
+        "open_file_description: 200/200 controls passed"
+      ]
+    },
+    "focused-complete": {
+      "receipt": "executions/focused-complete/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1.json",
+          "sha256": "9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1"
+        },
+        "after": {
+          "path": "source-manifests/9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1.json",
+          "sha256": "9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 218,
+      "reported_counts": [
+        "open_file_description: 218/218 controls passed"
+      ]
+    },
+    "legacy-authority": {
+      "receipt": "executions/legacy-authority/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1.json",
+          "sha256": "9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1"
+        }
+      },
+      "returncode": null,
+      "source_stable": null,
+      "pass_lines": 0,
+      "reported_counts": []
+    },
+    "legacy-authority-shell": {
+      "receipt": "executions/legacy-authority-shell/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1.json",
+          "sha256": "9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1"
+        },
+        "after": {
+          "path": "source-manifests/9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1.json",
+          "sha256": "9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 232,
+      "reported_counts": [
+        "filesystem records: 75/75 controls passed",
+        "filesystem account production-body control: 2/2 controls passed",
+        "filesystem independent resume: 1/1 controls passed",
+        "filesystem authority actual-native component: 124/124 controls passed",
+        "filesystem accumulated path-bound control: 30/30 controls passed"
+      ]
+    },
+    "focused-sanitizers": {
+      "receipt": "executions/focused-sanitizers/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1.json",
+          "sha256": "9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1"
+        },
+        "after": {
+          "path": "source-manifests/9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1.json",
+          "sha256": "9549c83c1fea7eeadcda56bbe114b450d27a0006c02fa4392e9c629f026176d1"
+        }
+      },
+      "returncode": 250,
+      "source_stable": true,
+      "pass_lines": 218,
+      "reported_counts": []
+    },
+    "lsan-runtime-control": {
+      "receipt": "executions/lsan-runtime-control/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/b64a5557ccac1313daee625b61a59db9db06251fed0f6a3a2192239f1520e39d.json",
+          "sha256": "b64a5557ccac1313daee625b61a59db9db06251fed0f6a3a2192239f1520e39d"
+        },
+        "after": {
+          "path": "source-manifests/b64a5557ccac1313daee625b61a59db9db06251fed0f6a3a2192239f1520e39d.json",
+          "sha256": "b64a5557ccac1313daee625b61a59db9db06251fed0f6a3a2192239f1520e39d"
+        }
+      },
+      "returncode": 250,
+      "source_stable": true,
+      "pass_lines": 0,
+      "reported_counts": []
+    },
+    "focused-asan-ubsan": {
+      "receipt": "executions/focused-asan-ubsan/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/0bf181257842350dd2533caed16c93590cbf52cc75460eb0f18232b5165c6da1.json",
+          "sha256": "0bf181257842350dd2533caed16c93590cbf52cc75460eb0f18232b5165c6da1"
+        },
+        "after": {
+          "path": "source-manifests/0bf181257842350dd2533caed16c93590cbf52cc75460eb0f18232b5165c6da1.json",
+          "sha256": "0bf181257842350dd2533caed16c93590cbf52cc75460eb0f18232b5165c6da1"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 218,
+      "reported_counts": [
+        "open_file_description: 218/218 controls passed"
+      ]
+    },
+    "clang-cmake-configure": {
+      "receipt": "executions/clang-cmake-configure/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/6dbb16bea3d4582e6a107944cf17acf8c8e64f0581f18116b2a27bf52bb74eaa.json",
+          "sha256": "6dbb16bea3d4582e6a107944cf17acf8c8e64f0581f18116b2a27bf52bb74eaa"
+        },
+        "after": {
+          "path": "source-manifests/6dbb16bea3d4582e6a107944cf17acf8c8e64f0581f18116b2a27bf52bb74eaa.json",
+          "sha256": "6dbb16bea3d4582e6a107944cf17acf8c8e64f0581f18116b2a27bf52bb74eaa"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 0,
+      "reported_counts": []
+    },
+    "clang-cmake-build": {
+      "receipt": "executions/clang-cmake-build/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/d33adf0128b21b85a1f4e0fd3b41dc0a55cea098fbc581c1257989e99b5d2105.json",
+          "sha256": "d33adf0128b21b85a1f4e0fd3b41dc0a55cea098fbc581c1257989e99b5d2105"
+        },
+        "after": {
+          "path": "source-manifests/d33adf0128b21b85a1f4e0fd3b41dc0a55cea098fbc581c1257989e99b5d2105.json",
+          "sha256": "d33adf0128b21b85a1f4e0fd3b41dc0a55cea098fbc581c1257989e99b5d2105"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 0,
+      "reported_counts": []
+    },
+    "clang-cmake-ctest": {
+      "receipt": "executions/clang-cmake-ctest/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/6c4118fe1ee2a341b7baf0e6b78262b931e17b123a7d78aa9ee0360156430025.json",
+          "sha256": "6c4118fe1ee2a341b7baf0e6b78262b931e17b123a7d78aa9ee0360156430025"
+        },
+        "after": {
+          "path": "source-manifests/6c4118fe1ee2a341b7baf0e6b78262b931e17b123a7d78aa9ee0360156430025.json",
+          "sha256": "6c4118fe1ee2a341b7baf0e6b78262b931e17b123a7d78aa9ee0360156430025"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 0,
+      "reported_counts": []
+    },
+    "production-tu-compile": {
+      "receipt": "executions/production-tu-compile/execution.json",
+      "source_manifests": {
+        "before": {
+          "path": "source-manifests/ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893.json",
+          "sha256": "ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893"
+        },
+        "after": {
+          "path": "source-manifests/ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893.json",
+          "sha256": "ad4475b9c59d31d52bee0ae8f2b186f023e49f175c88edd96a06fb4422ca9893"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "pass_lines": 0,
+      "reported_counts": []
+    }
+  },
+  "publisher_source_versions": [
+    {
+      "path": "publisher-versions/02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151.py",
+      "original_path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "publisher-versions/86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4.py",
+      "original_path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py",
+      "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+    },
+    {
+      "path": "publisher-versions/8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff.py",
+      "original_path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "publisher-versions/200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d.py",
+      "original_path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+      "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d"
+    },
+    {
+      "path": "publisher-versions/41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9.py",
+      "original_path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+      "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9"
+    }
+  ],
+  "notes": "Execution receipts were written before commands. Full identical before/after manifests are deduplicated by SHA256; each execution has source-manifest-links.json. Candidate source blobs needed for failed/nonqualifying runs are retained as UTF-8 text, while unchanged server files are bound to the recorded Git parent. CMake caches/flags/logs and production dependency files are text only."
+}

@@ -1,0 +1,9 @@
+{
+  "local_commit": "42e5772b90490dc68bbdf3cbbc5f36b6e037da95",
+  "parent": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "expected_tree": "5181ec7ee633a0550794c146b897c7cf9353608e",
+  "base_tree": "49112cd9bead122102bc1e89e78854a69f343565",
+  "message": "Mark the inherited generated RPC headers as system includes for the Process host target\n\nThe normal build exposes a second generated RPC include directory ahead of\nthe standalone host fixture directory. Mark that inherited directory SYSTEM\nfor this host target when the enclosing generator exists, preserving all\nwarning flags and the standalone fixture.\n\nThe exact 520b102/7bdf full build preserves the unused static helper diagnostic.\nThe corrected actual normal target builds with Clang 19 and its registered\nCTest passes 146 controls. This is target proof, not a whole-build claim.\n\nAI-assisted correction and validation.",
+  "chunks": 1,
+  "files": 1
+}

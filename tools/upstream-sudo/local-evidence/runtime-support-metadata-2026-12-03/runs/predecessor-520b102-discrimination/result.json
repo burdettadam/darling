@@ -1,0 +1,8 @@
+{
+  "returncode": 1,
+  "seconds": 11.170110357998055,
+  "inputs": 2706,
+  "source_unchanged": true,
+  "log_sha256": "9e38bb4ccf9ec6fd181647e475bd9635443aa313c1e92221aef7d31dd11cf47e",
+  "request": "/workspace/scratch/b727ada4b839/runtime-support-metadata/predecessor-520b102-discrimination/request.json"
+}

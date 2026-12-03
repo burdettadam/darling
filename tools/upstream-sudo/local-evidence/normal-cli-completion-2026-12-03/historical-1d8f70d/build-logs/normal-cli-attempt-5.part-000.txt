@@ -1,0 +1,1518 @@
+[  0%] Built target bsdln
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target x86_64-apple-darwin20-ar
+[  0%] Built target stuff
+[  0%] Built target stuff_edit
+[  0%] Built target getuuid
+[  0%] Built target elfdep
+[  0%] Built target iconset2icns
+[  0%] Built target adhoc-sign
+[  0%] Built target darling-coredump
+[  0%] Built target corebluetooth_wire_test
+[  0%] Built target wrapgen
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target rtsig
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target migcom
+[  0%] Built target dserver_message_recv_test
+[  0%] Built target dserver_message_recv_reuse_test
+[  0%] Built target dserver_message_send_test
+[  0%] Built target dserver_message_direct_send_test
+[  0%] Built target dserver_message_credentials_test
+[  0%] Built target dserver_workqueue_inline_test
+[  0%] Built target dserver_workqueue_prepared_test
+[  0%] Built target dserver_stack_pool_test
+[  0%] Built target dserver_registry_test
+[  0%] Built target dserver_task_credentials_test
+[  0%] Built target dserver_credential_pairs_test
+[  0%] Built target dserver_fork_reservation_test
+[  0%] Built target dserver_fork_completion_test
+[  0%] Built target dserver_task_construction_test
+[  0%] Built target dserver_fork_snapshot_test
+[  0%] Built target dserver_system_config_test
+[  1%] Built target dserver_logging_test
+[  1%] Built target dserver_platform_identity_test
+[  1%] Built target dserver_iosurface_registry_test
+[  1%] Built target dserver_prefix_setup_test
+[  1%] Built target dserver_run_mode_test
+[  1%] Built target dserver_process_memory_test
+[  1%] Built target dserver_test_rpc
+[  1%] Built target dserver_identity_readers_test
+[  1%] Built target dserver_mach_sq_attach_test
+[  1%] Built target dserver_test_call_inc
+[  1%] Built target dserver_arg_parse_test
+[  1%] Built target dserver_process_fork_architecture_test
+[  1%] Built target dserver_process_state_test
+[  1%] Built target dserver_prefix_preinit_test
+[  1%] Built target dserver_launchd_handshake_test
+[  1%] Built target dserver_guest_core_limit_test
+[  1%] Built target dserver_thread_discovery_test
+[  1%] Built target dserver_thread_registration_test
+[  1%] Built target dserver_ordinary_lifetime_test
+[  1%] Built target dserver_ordinary_lifetime_scheduler_test
+[  1%] Built target dserver_impersonation_admission_test
+[  1%] Built target dserver_machport_admission_test
+[  1%] Built target dserver_microthread_migration_test
+[  1%] Built target dserver_kernel_cleanup_test
+[  1%] Built target dserver_kernel_async_test
+[  1%] Built target dserver_process_maps_test
+[  1%] Built target dserver_pthread_cancel_test
+[  1%] Built target dserver_exception_codes_test
+[  1%] Built target dserver_rpc_reply_fd_test
+[  1%] Built target dserver_filesystem_object_test
+[  1%] Built target dserver_filesystem_records_test
+[  1%] Built target dserver_filesystem_account_test
+[  1%] Built target dserver_filesystem_authority_test
+[  1%] Built target dserver_filesystem_path_bound_test
+[  1%] Built target dserver_filesystem_path_context_test
+[  1%] Built target dserver_filesystem_path_resolver_test
+[  1%] Built target dserver_filesystem_identity_profile_test
+[  1%] Built target dserver_filesystem_path_mutations_test
+[  1%] Built target dserver_process_info_test
+[  1%] Built target dserver_image_generation_authority_test
+[  1%] Built target dserver_readable_object_test
+[  1%] Built target adhoc-sign-check
+[  1%] Built target dtc_host
+[  1%] Built target darling
+[  1%] Built target darling-binfmt
+[  1%] Built target darling-binfmt-test
+[  1%] Built target darling-binfmt-stub
+[  1%] Built target darpath_host
+[  1%] Built target shellspawn_fds_test
+[  1%] Built target shellspawn_shell_test
+[  1%] Built target od_passwd_file_test
+[  1%] Built target launcher_ids_test
+[  1%] Built target launcher_env_test
+[  1%] Built target launcher_locale_test
+[  1%] Built target launcher_hostlink_test
+[  1%] Built target launcher_pulse_test
+[  1%] Built target launcher_path_test
+[  1%] Built target launcher_openargs_test
+[  1%] Built target launcher_tmp_test
+[  1%] Built target launcher_mode_test
+[  1%] Built target launcher_rootless_ns_test
+[  1%] Built target launcher_prefix_test
+[  1%] Built target launcher_server_test
+[  1%] Built target launcher_prefix_state_test
+[  1%] Built target launcher_profile_prefix_test
+[  1%] Built target shellspawn_accept_test
+[  1%] Built target shellspawn_identity_test
+[  1%] Built target prefsd_validate_test
+[  1%] Built target mldr_socket_bitmap_test
+[  1%] Built target mldr_native_fork_test
+[  2%] Built target mldr_image_protection_test
+[  2%] Built target mldr_interpreter_path_test
+[  2%] Built target mldr_fat_slice_test
+[  2%] Built target mldr_thread_stack_test
+[  2%] Built target mldr_commpage_test
+[  2%] Built target mldr_tsd_rewrite_test
+[  2%] Built target mldr_cpu_caps_x86_test
+[  2%] Built target mldr_segment_mapping_test
+[  2%] Built target libc-x86_64
+[  2%] Built target mldr_exec_policy_test
+[  2%] Built target libc-compat_legacy
+[  2%] Built target libc-stdio_legacy
+[  2%] Built target libc-stdlib_legacy
+[  2%] Built target libc-stdtime_legacy
+[  2%] Built target libc-gen_legacy
+[  2%] Built target libc-string_legacy
+[  2%] Built target libc-regex_legacy
+[  2%] Built target libc-gdtoa_legacy
+[  2%] Built target libc-locale_legacy
+[  2%] Built target libc-net_legacy
+[  2%] Built target libc-i386
+[  2%] Built target libc-hwplat_dyld
+[  2%] Built target generate-security-exp
+[  2%] Built target icu_data
+[  2%] Built target build-security-certificates
+[  2%] Built target ranlib
+[  2%] Built target lipo
+[  2%] Built target install_name_tool_host
+[  2%] Built target rtsig_h
+[  2%] Built target migexe
+[  2%] Built target dserver_process_credentials_test
+[  2%] Built target dserver_call_peer_uid_test
+[  2%] Built target dserver_call_pid_order_test
+[  2%] Built target dserver_call_push_reply_pipe_test
+[  2%] Built target dserver_call_thread_owner_test
+[  2%] Built target dserver_call_fork_checkin_test
+[  2%] Built target dserver_call_sigprocess_legacy_test
+[  2%] Built target dserver_call_refused_pending_test
+[  2%] Built target dserver_call_body_validation_test
+[  2%] Built target test_astc_block
+[  2%] Built target test_astc_decode
+[  2%] Built target test_astc_endpoint
+[  2%] Built target test_astc_file
+[  2%] Built target test_astc_image
+[  2%] Built target test_astc_ise
+[  2%] Built target test_astc_partition
+[  2%] Built target test_fuzz
+[  2%] Built target test_vectors
+[  2%] Built target mldr_dserver_rpc
+[  2%] Built target mldr_layout_retry_test
+[  2%] Linking C static library libdarling_dbus_loader.a
+[  2%] Linking C static library libdarling_texturecodec.a
+[  2%] Built target darling_dbus_loader
+[  2%] Built target darling_texturecodec
+[  2%] Linking C static library liblibsimple_darling.a
+[  2%] Built target libsimple_darling
+[  2%] Built target libsyscall_generate_mig_internal_headers
+[  2%] Built target kqueue
+[  2%] Built target libsyscall_generate_mig_headers
+[  2%] Built target system_malloc_obj
+[  2%] Built target system_pthread_obj
+[  3%] Built target platform_obj
+[  3%] Built target platform_x86_64
+[  3%] Built target libc-db
+[  3%] Built target libc-compat
+[  3%] Built target libc-compat_cancelable
+[  5%] Built target emulation
+[  5%] Built target libc-emulated
+[  5%] Built target libc-gdtoa
+[  5%] Built target libc-gen_cancelable
+[  5%] Built target libc-gen_noinode64
+[  5%] Built target libc-gen_extsn
+[  5%] Built target libc-gen_pre1050
+[  5%] Built target libc-gmon
+[  5%] Built target libc-os
+[  6%] Built target libc-gen
+[  6%] Built target libc-uuid
+[  6%] Built target libc-util
+[  6%] Built target libc-stdtime
+[  7%] Built target libc-sys
+[  7%] Built target libc-sys_noinode64
+[  7%] Built target libc-string
+[  7%] Built target libc-stdlib_cancelable
+[  7%] Built target libc-stdlib_extsn
+[  7%] Built target libc-stdlib
+[  7%] Built target libc-stdio_extsn
+[  7%] Built target libc-secure
+[  7%] Built target libc-regex
+[  7%] Built target libc-posix1e
+[  7%] Built target libc-nls
+[  8%] Built target libc-net
+[  8%] Built target libc-net_cancelable
+[  9%] Built target libc-stdio
+[  9%] Built target libc-darwin
+[  9%] Built target libc-locale
+[  9%] Built target system_dyld_obj
+[  9%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/common/guarded/table.c.o
+[ 10%] Built target compiler_rt_x86_64
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/mach_exc_xtrace_mig.dir/src/other/signal/mach_excXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/common/base.c.o
+[ 10%] Linking C shared library libmach_exc_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/common/simple.c.o
+[ 10%] Built target mach_exc_xtrace_mig
+[ 10%] Generating src/other/signal/excUser.c, src/other/signal/exc.h, src/other/signal/excServer.c, src/other/signal/excServer.h, src/other/signal/excXtraceMig.c
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/exc_xtrace_mig.dir/src/other/signal/excXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/fcntl/open.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/cmsg.c.o
+[ 10%] Linking C shared library libexc_xtrace_mig.dylib
+[ 10%] Built target exc_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/clock_xtrace_mig.dir/mach/clockXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/duct.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/getsockopt.c.o
+[ 10%] Linking C shared library libclock_xtrace_mig.dylib
+[ 10%] Built target clock_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/network/recvmsg.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/clock_priv_xtrace_mig.dir/mach/clock_privXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/process/wait4.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/signal/duct_signals.c.o
+[ 10%] Linking C shared library libclock_priv_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/signal/sigaction.c.o
+[ 10%] Built target clock_priv_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/clock_reply_xtrace_mig.dir/mach/clock_replyXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/stat/common.c.o
+[ 10%] Linking C shared library libclock_reply_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/errno.c.o
+[ 10%] Built target clock_reply_xtrace_mig
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:59:22: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+   59 |         [LINUX_ENETRESET] = ENETRESET,
+      |                             ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:169:25: note: expanded from macro 'ENETRESET'
+  169 | #define ENETRESET       52              /* Network dropped connection on reset */
+      |                         ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:52:20: note: previous initialization is here
+   52 |         [LINUX_ENOTSUP] = ENOTSUP,
+      |                           ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:146:25: note: expanded from macro 'ENOTSUP'
+  146 | #define ENOTSUP         45              /* Operation not supported */
+      |                         ^~
+1 warning generated.
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/host_priv_xtrace_mig.dir/mach/host_privXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/clock_gettime.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/clock_nanosleep.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_create.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_create1.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_ctl.c.o
+[ 10%] Linking C shared library libhost_priv_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_wait.c.o
+[ 10%] Built target host_priv_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/eventfd.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/host_security_xtrace_mig.dir/mach/host_securityXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/eventfd_read.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/darling-nanosleep.c.o
+[ 10%] Linking C shared library libhost_security_xtrace_mig.dylib
+[ 10%] Built target host_security_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/eventfd_write.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/fanotify.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/file_handle.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-iosurface.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-libelfloader.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-libkqueue.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-platform-identity.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-sandbox.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-sysconfig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/lock_set_xtrace_mig.dir/mach/lock_setXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/host-pid.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-xtrace.c.o
+[ 10%] Linking C shared library liblock_set_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/futex.c.o
+[ 10%] Built target lock_set_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_add_watch.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_host_xtrace_mig.dir/mach/mach_hostXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_init.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_init1.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_rm_watch.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/mremap.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/nanosleep.c.o
+[ 10%] Linking C shared library libmach_host_xtrace_mig.dylib
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/nanosleep.c:8:30: warning: declaration of 'struct timespec' will not be visible outside of this function [-Wvisibility]
+    8 | int __linux_nanosleep(struct timespec* ts, struct timespec* rem)
+      |                              ^
+1 warning generated.
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/sched_yield.c.o
+[ 10%] Built target mach_host_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_port_xtrace_mig.dir/mach/mach_portXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/signalfd.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/sysinfo.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/syslog.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/timerfd_create.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/timerfd_gettime.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/timerfd_settime.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/uname.c.o
+[ 10%] Linking C shared library libmach_port_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/misc/ioctl.c.o
+[ 10%] Built target mach_port_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_voucher_xtrace_mig.dir/mach/mach_voucherXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/resources/dserver-rpc-defs.c.o
+[ 10%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/signal/sig_restorer.S.o
+[ 10%] Linking C shared library libmach_voucher_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/signal/sigexc.c.o
+[ 10%] Built target mach_voucher_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/memory_entry_xtrace_mig.dir/mach/memory_entryXtraceMig.c.o
+[ 10%] Linking C shared library libmemory_entry_xtrace_mig.dylib
+[ 10%] Built target memory_entry_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/processor_xtrace_mig.dir/mach/processorXtraceMig.c.o
+[ 10%] Linking C shared library libprocessor_xtrace_mig.dylib
+[ 10%] Built target processor_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/elfcalls_wrapper.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/processor_set_xtrace_mig.dir/mach/processor_setXtraceMig.c.o
+[ 10%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/linux-syscall.S.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/name_equivalence.c.o
+[ 10%] Linking C shared library libprocessor_set_xtrace_mig.dylib
+[ 10%] Built target processor_set_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/task_xtrace_mig.dir/mach/taskXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/vchroot_userspace.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/other/mach/lkm.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/other/signal/mach_excUser.c.o
+[ 10%] Linking C shared library libtask_xtrace_mig.dylib
+[ 10%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/xtrace-hooks.S.o
+[ 10%] Built target task_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/thread_act_xtrace_mig.dir/mach/thread_actXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/bsd_syscall_table.c.o
+[ 10%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/bsd_syscall.S.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/bpf/bpf_device.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/bpf/bpf_program.c.o
+[ 10%] Linking C shared library libthread_act_xtrace_mig.dylib
+[ 10%] Built target thread_act_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/stat/guest_mount.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/vm_map_xtrace_mig.dir/mach/vm_mapXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/stat/mount_options.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/termios.c.o
+[ 10%] Linking C shared library libvm_map_xtrace_mig.dylib
+[ 10%] Built target vm_map_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/filio.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_vm_xtrace_mig.dir/mach/mach_vmXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/socket.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/common_at.c.o
+[ 10%] Linking C shared library libmach_vm_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/readline.c.o
+[ 10%] Built target mach_vm_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_eventlink_xtrace_mig.dir/mach/mach_eventlinkXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/fdpath.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/fstore_passthrough.c.o
+[ 10%] Linking C shared library libmach_eventlink_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/nofile_limit.c.o
+[ 10%] Built target mach_eventlink_xtrace_mig
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/netname_xtrace_mig.dir/mach/servers/netnameXtraceMig.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/ownership.c.o
+[ 10%] Linking C shared library libnetname_xtrace_mig.dylib
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/file_metadata.c.o
+[ 10%] Built target netname_xtrace_mig
+[ 10%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/init.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/posix_ipc_name.c.o
+[ 10%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/force_libplatform_to_build.c.o
+[ 10%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/host_platform.c.o
+[ 10%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/atomics/init.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/platform_identity.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/atomics/init.c:73:21: warning: incompatible integer to pointer conversion assigning to 'void *' from 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+   73 |                 commpage_pfz_base = base;
+      |                                   ^ ~~~~
+1 warning generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/atomics/common/MKGetTimeBaseInfo.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/cachecontrol/generic/cache.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_hw.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/alloc_once.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/os/alloc_once.c:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/internal/os/internal.h:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/atomic.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/os/atomic.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/internal/os/internal.h:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/lock.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/os/lock.c:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/internal/os/internal.h:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/os/lock.c:352:9: warning: cast to smaller integer type 'os_lock_owner_t' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+  352 |         self = (os_lock_owner_t)_os_tsd_get_direct(__TSD_MACH_THREAD_SELF);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o
+2 warnings generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/semaphore.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/os/semaphore.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/internal/os/internal.h:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/os/wait_on_address.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/setjmp/generic/setjmperr.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_machdep.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/setjmp/generic/sigaction.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/setjmp/generic/sigtramp.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_net.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/setjmp/generic/sigtramp.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/internal/os/internal.h:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/simple/asl.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/simple/getenv.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/simple/string_io.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_proc.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/internal/os/internal.h:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:30:9: warning: 'bzero' macro redefined [-Wmacro-redefined]
+   30 | #define bzero            _platform_bzero
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_strings.h:52:9: note: previous definition is here
+   52 | #define bzero(dest, ...) \
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:33:9: warning: 'memmove' macro redefined [-Wmacro-redefined]
+   33 | #define memmove          _platform_memmove
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:69:9: note: previous definition is here
+   69 | #define memmove(dest, ...) \
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:34:9: warning: 'memccpy' macro redefined [-Wmacro-redefined]
+   34 | #define memccpy          _platform_memccpy
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:54:9: note: previous definition is here
+   54 | #define memccpy(dest, ...) \
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:35:9: warning: 'memset' macro redefined [-Wmacro-redefined]
+   35 | #define memset           _platform_memset
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:76:9: note: previous definition is here
+   76 | #define memset(dest, ...) \
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:41:9: warning: 'strcpy' macro redefined [-Wmacro-redefined]
+   41 | #define strcpy           _platform_strcpy
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:84:9: note: previous definition is here
+   84 | #define strcpy(dest, ...) \
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:42:9: warning: 'strlcat' macro redefined [-Wmacro-redefined]
+   42 | #define strlcat          _platform_strlcat
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:120:9: note: previous definition is here
+  120 | #define strlcat(dest, ...) \
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:43:9: warning: 'strlcpy' macro redefined [-Wmacro-redefined]
+   43 | #define strlcpy          _platform_strlcpy
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:113:9: note: previous definition is here
+  113 | #define strlcpy(dest, ...) \
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/simple/string_io.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/private/platform/compat.h:46:9: warning: 'strncpy' macro redefined [-Wmacro-redefined]
+   46 | #define strncpy          _platform_strncpy
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_string.h:129:9: note: previous definition is here
+  129 | #define strncpy(dest, ...) \
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_sysctl.c.o
+9 warnings generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/bzero.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_unspec.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:65:6: warning: call to undeclared function 'strcmp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   65 |         if (strcmp(end, "kB") != 0)
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:191:5: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  191 |     memcpy(old, &usage, sizeof(usage));
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:251:2: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  251 |         memcpy(old, &result, sizeof(result));
+      |         ^
+3 warnings generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/duct.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/ffsll.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/nosigpipe.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/flsll.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/sockopt_extra.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memccpy.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memchr.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_addr.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/auditon.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_join.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_port.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_self.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_create.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memcmp.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_ctl.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_register.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_terminate.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/disable_threadsignal.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_canceled.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_chdir.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memmove.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_fchdir.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_kill.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_markcancel.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/mach/impl/mach_traps.h:8:42: warning: redefinition of typedef 'voucher_mach_msg_state_t' is a C11 feature [-Wtypedef-redefinition]
+    8 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach.h:158:42: note: previous definition is here
+  158 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+1 warning generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memset_pattern.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_open.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/conf/fpathconf.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/arm64/static.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/conf/pathconf.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strchr.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/dirent/getdirentries.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strcmp.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strcpy.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/fcntl.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strlcat.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strlcpy.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/open.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strlen.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strncmp.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/openat.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strncpy.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/change_fdguard_np.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strnlen.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_close_np.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strstr.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_kqueue_np.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_open_np.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/getmcontext.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/hfs/stub.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/makecontext.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform/src/ucontext/generic/makecontext.c:51:9: warning: '_DARWIN_C_SOURCE' macro redefined [-Wmacro-redefined]
+   51 | #define _DARWIN_C_SOURCE
+      |         ^
+<command line>:6:9: note: previous definition is here
+    6 | #define _DARWIN_C_SOURCE 1
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/ioctl/ioctl.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/setcontext.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent64.c.o
+[ 11%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/swapcontext.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent_qos.c.o
+[ 11%] Linking C static library libplatform_static_x86_64.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(force_libplatform_to_build.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(MKGetTimeBaseInfo.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(atomic.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(static.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(force_libplatform_to_build.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(MKGetTimeBaseInfo.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(atomic.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(static.c.o) has no symbols
+[ 11%] Built target platform_static_x86_64
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_atfork.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kqueue.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/abort_with_payload.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_atfork.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/abort_with_payload.c:13:60: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+   12 |         __simple_printf("abort_with_payload: reason: %s; code: %lu\n",
+      |                                                                ~~~
+      |                                                                %llu
+   13 |                         reason_string ? reason_string : "(null)", reason_code);
+      |                                                                   ^~~~~~~~~~~
+1 warning generated.
+1 warning generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/mremap_encrypted.c.o
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/clonefile.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:52:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/csops.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:563:20: warning: incompatible pointer to integer conversion initializing 'mach_vm_address_t' (aka 'unsigned long long') with an expression of type 'void *' [-Wint-conversion]
+  563 |         mach_vm_address_t allocaddr = NULL;
+      |                           ^           ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:603:12: warning: incompatible pointer to integer conversion assigning to 'mach_vm_address_t' (aka 'unsigned long long') from 'void *' [-Wint-conversion]
+  603 |         allocaddr = mmap(NULL, allocsize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+      |                   ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:604:16: warning: comparison between pointer and integer ('mach_vm_address_t' (aka 'unsigned long long') and 'void *') [-Wpointer-integer-compare]
+  604 |         if (allocaddr == (void*)-1) {
+      |             ~~~~~~~~~ ^  ~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:653:16: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  653 |                 if (mprotect(allocaddr, guardsize, PROT_NONE) == -1) {
+      |                              ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/mman.h:263:24: note: passing argument to parameter here
+  263 | int     mprotect(void *, size_t, int) __DARWIN_ALIAS(mprotect);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:672:52: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  672 |         _pthread_struct_init(t, attrs, *stack, stacksize, allocaddr, allocsize);
+      |                                                           ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:205:40: note: passing argument to parameter 'freeaddr' here
+  205 |                 void *stack, size_t stacksize, void *freeaddr, size_t freesize);
+      |                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:687:46: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'mach_vm_address_t' (aka 'unsigned long long') [-Wint-conversion]
+  687 |                 ret = mach_vm_deallocate(mach_task_self(), t->freeaddr, t->freesize);
+      |                                                            ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_vm.h:117:20: note: passing argument to parameter 'address' here
+  117 |         mach_vm_address_t address,
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:776:12: warning: incompatible pointer to integer conversion assigning to 'uintptr_t' (aka 'unsigned long') from 'void *' [-Wint-conversion]
+  776 |                 freeaddr = t->stackaddr - pthread_get_stacksize_np(t);
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2164:68: warning: incompatible integer to pointer conversion passing 'pthread_priority_t' (aka 'unsigned long') to parameter of type 'void *' [-Wint-conversion]
+ 2164 |                 _pthread_setspecific_direct(_PTHREAD_TSD_SLOT_PTHREAD_QOS_CLASS, pp);
+      |                                                                                  ^~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2238:17: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'int32_t *' (aka 'int *') [-Wint-conversion]
+ 2238 |                         (void*)data, (uintptr_t)sizeof(*data), data->dispatch_queue_offset);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/imports_internal.h:66:272: note: passing argument to parameter here
+   66 | extern int      __bsdthread_register(void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), void (*)(pthread_t, mach_port_t, void *, void *, int), int,void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), int32_t *,__uint64_t);
+      |                                                                                                                                                                                                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2302:5: warning: incompatible integer to pointer conversion passing 'pthread_priority_compact_t' (aka 'unsigned int') to parameter of type 'void *' [-Wint-conversion]
+ 2302 |                                 _pthread_priority_make_from_thread_qos(THREAD_QOS_USER_INITIATED, 0, 0));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread.c:2557:15: warning: incompatible integer to pointer conversion initializing 'pthread_workqueue_function2_t' (aka 'void (*)(unsigned long)') with an expression of type 'uint64_t' (aka 'unsigned long long') [-Wint-conversion]
+ 2557 |                 .workq_cb = (uint64_t)(pthread_workqueue_function2_t)worker_func,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/csrctl.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fileport_makefd.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fileport_makeport.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fsctl.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/fsctl.c:28:9: warning: 'BSD_AT_SYMLINK_NOFOLLOW' macro redefined [-Wmacro-redefined]
+   28 | #define BSD_AT_SYMLINK_NOFOLLOW 0x0020
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/conversion/common_at.h:14:9: note: previous definition is here
+   14 | #define BSD_AT_SYMLINK_NOFOLLOW         0x20
+      |         ^
+12 warnings generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_cond.c.o
+1 warning generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/fsgetpath.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getentropy.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_cond.c:52:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/gethostuuid.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getlogin.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getrlimit.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/getrusage.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/iopolicysys.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_cwd.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/kdebug_trace.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_cwd.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/mac_syscall.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_dependency.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/proc_info.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_dependency.c:25:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_mutex.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_mutex.c:54:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_rwlock.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_rwlock.c:59:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/ptrace.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_tsd.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/reboot.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_tsd.c:54:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/setlogin.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/setrlimit.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_cancelable.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/shared_region_check_np.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/syscall.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/pthread_cancelable.c:53:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/syscall.c:21:12: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 |         return ptr(a1, a2, a3, a4, a5, a6);
+      |                   ^
+1 warning generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/sysctl.c.o
+1 warning generated.
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/sysctl.c:10:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/conversion/misc/sysctl_inc.h:44:9: warning: 'HW_MAXID' macro redefined [-Wmacro-redefined]
+   44 | #define HW_MAXID        26
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/sysctl.h:1188:9: note: previous definition is here
+ 1188 | #define HW_MAXID        28              /* number of valid hw ids */
+      |         ^
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/qos.c.o
+1 warning generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/thread_selfid.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/thread_selfusage.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/qos.c:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/internal.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/qos.c:183:5: warning: incompatible pointer to integer conversion assigning to 'pthread_priority_t' (aka 'unsigned long') from 'void *' [-Wint-conversion]
+  183 |         pp = _pthread_getspecific_direct(_PTHREAD_TSD_SLOT_PTHREAD_QOS_CLASS);
+      |            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/qos.c:259:6: warning: incompatible integer to pointer conversion passing 'pthread_priority_t' (aka 'unsigned long') to parameter of type 'void *' [-Wint-conversion]
+  259 |                                         priority);
+      |                                         ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/qos.c:306:20: warning: incompatible pointer to integer conversion initializing 'mach_vm_address_t' (aka 'unsigned long long') with an expression of type 'void *' [-Wint-conversion]
+  306 |         mach_vm_address_t vm_addr = malloc(sizeof(struct pthread_override_s));
+      |                           ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/qos.c:441:84: warning: incompatible pointer to integer conversion passing 'mach_port_t *' (aka 'unsigned int *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  441 |                 int res = __bsdthread_ctl(BSDTHREAD_CTL_QOS_OVERRIDE_DISPATCH, thread, priority, ulock_addr);
+      |                                                                                                  ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread/src/imports_internal.h:64:90: note: passing argument to parameter 'arg3' here
+   64 | extern uint32_t __bsdthread_ctl(uintptr_t cmd, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3);
+      |                                                                                          ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/madvise.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/mman.c.o
+5 warnings generated.
+[ 11%] Building C object src/external/libpthread/src/CMakeFiles/pthread_static.dir/resolver/resolver.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/mman/mman.c:118:42: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+  118 |                 ret = (void*)(long) errno_linux_to_bsd((int) ret);
+      |                                                        ^~~~~~~~~
+[ 11%] Building ASM object src/external/libpthread/src/CMakeFiles/pthread_static.dir/pthread_asm.S.o
+1 warning generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mman/msync.c.o
+[ 11%] Linking C static library libpthread_static.a
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/mount/unmount.c.o
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_atfork.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_dependency.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(resolver.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_asm.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_atfork.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_dependency.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(resolver.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_asm.S.o) has no symbols
+[ 11%] Built target pthread_static
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/libtrace_assert.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/accept.c.o
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/bind.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log.c:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log_pack.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/connect.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_pack.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log_private.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/network/connect.c:126:59: warning: passing 'const void *' to parameter of type 'struct iovec *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  126 |                 long bytes = (ret == -EINPROGRESS) ? 0 : sys_writev(fd, iov, iovcnt);
+      |                                                                         ^~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/unistd/writev.h:6:39: note: passing argument to parameter 'iovp' here
+    6 | long sys_writev(int fd, struct iovec* iovp, unsigned int len);
+      |                                       ^
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log_create.c.o
+1 warning generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getpeername.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getsockname.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_create.c:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_activity.m.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/getsockopt.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_activity.m:39:17: warning: method definition for 'init' not found [-Wincomplete-implementation]
+   39 | @implementation OS_OBJECT_CLASS(os_activity)
+      |                 ^
+   40 | OS_OBJECT_NONLAZY_CLASS_LOAD
+   41 | 
+   42 | @end
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:104:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  104 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:85:1: note: expanded from here
+   85 | OS_os_activity
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/include/os/activity_private.h:7:1: note: method 'init' declared here
+    7 | OS_OBJECT_DECL_BASE(os_activity, OS_OBJECT_CLASS(object));
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:134:3: note: expanded from macro 'OS_OBJECT_DECL_BASE'
+  134 |                 - (instancetype)init OS_SWIFT_UNAVAILABLE("Unavailable in Swift"); \
+      |                 ^
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/stubs.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/listen.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/recvfrom.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/stubs.c:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/recvmsg.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_signpost.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendmsg.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendfile.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_signpost.c:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/signpost.h:9:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/os_log_compose.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/msg_x.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/sendto.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_compose.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log_private.h:4:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/unpack_buffer.m.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/setsockopt.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/unpack_buffer.m:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/shutdown.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/socket.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/network/socketpair.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/classes.m.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/execve.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/classes.m:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace/libsystem_trace/os_log_s.h:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsystem_trace/init.c.o
+[ 11%] Building C object src/external/libtrace/CMakeFiles/system_trace_obj.dir/libsbuf/libsbuf.c.o
+[ 11%] Built target system_trace_obj
+[ 11%] Generating src/protocolUser.c, src/protocol.h, src/protocolServer.c, src/protocolServer.h, src/protocolXtraceMig.c
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/fork.c.o
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/resolver/resolver.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/getpriority.c.o
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/allocator.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/posix_spawn.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/allocator.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/posix_spawn.c:343:34: warning: passing 'char **' to parameter of type 'const char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  343 |                 ret = sys_execve((char*) path, argvp, envp);
+      |                                                ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/process/execve.h:4:49: note: passing argument to parameter 'argvp' here
+    4 | long sys_execve(const char* fname, const char** argvp, const char** envp);
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/posix_spawn.c:343:41: warning: passing 'char **' to parameter of type 'const char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  343 |                 ret = sys_execve((char*) path, argvp, envp);
+      |                                                       ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/process/execve.h:4:69: note: passing argument to parameter 'envp' here
+    4 | long sys_execve(const char* fname, const char** argvp, const char** envp);
+      |                                                                     ^
+2 warnings generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/process_policy.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/allocator.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/setpriority.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/allocator.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/task_inspect_for_pid.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/task_read_for_pid.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/vfork.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/wait4.c.o
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/apply.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/process/waitid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/apply.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvbroad.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/apply.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvclrprepost.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/apply.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvsignal.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvwait.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_inproc.c.o
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/benchmark.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/benchmark.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/benchmark.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/benchmark.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/kern_synch.c.o
+4 warnings generated.
+[ 11%] Building CXX object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/block.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/block.cpp:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_kern.c.o
+1 warning generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/data.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/data.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/data.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/data.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_jmp.S.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexdrop.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexwait.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/data.m.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_rdlock.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/data.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_unlock.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_wrlock.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/data.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/data.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wait.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wake.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/poll.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/pselect.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/select.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_epoll.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/kill.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigaction.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_epoll.c:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_epoll.c:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigaltstack.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_epoll.c:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigpending.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_kevent.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigprocmask.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_kevent.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigreturn.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigsuspend.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_kevent.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigwait.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_kevent.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstat.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstat64_extended.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstatat.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_windows.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstatfs.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/getfsstat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_windows.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/lstat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_windows.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/lstat64_extended.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/event_windows.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkdir.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/eventlink.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkdirat.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkfifo.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/eventlink.c:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkfifoat.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mount_table.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/eventlink.c:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/eventlink.c:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/rmdir.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/workqueue.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/stat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/workqueue.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/stat64_extended.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/workqueue.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/statfs.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/event/workqueue.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/synch/semwait_signal.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/init.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semctl.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/init.c:26:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semget.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semop.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/init.c:26:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/init.c:26:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/futimes.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/getitimer.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/gettimeofday.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/introspection.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/ntp_adjtime.c.o
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/io.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/ntp_gettime.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/io.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/setitimer.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/utimes.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/io.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/io.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/access.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chdir.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chflags.c.o
+4 warnings generated.
+[ 11%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/mach.c.o
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chmod.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/mach.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/mach.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chmod_extended.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/mach.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chown.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/mach.c:2133:27: warning: cast to smaller integer type 'mach_port_t' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+ 2133 |                 mach_port_t dmsr_send = (mach_port_t)dou._dc->dc_other;
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 11%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chroot.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/close.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/dup.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/dup2.c.o
+5 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/object.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/exit.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/faccessat.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/object.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchdir.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchflags.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/object.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/object.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmod.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmodat.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmod_extended.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchown.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/object.m.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchownat.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fdatasync.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/object.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/flock.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fsync.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/object.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/object.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/ftruncate.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getdtablesize.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getegid.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/once.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/geteuid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/once.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getgid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/once.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/once.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getgroups.c.o
+4 warnings generated.
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpgid.c.o
+[ 12%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/queue.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpgrp.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/queue.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/queue.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:191:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  191 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:192:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  192 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getppid.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/queue.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getsid.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/gettid.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/queue.c:782:39: warning: cast to smaller integer type 'dispatch_invoke_flags_t' from 'void *' [-Wvoid-pointer-to-enum-cast]
+  782 |         dispatch_invoke_flags_t ctxt_flags = (dispatch_invoke_flags_t)dc->dc_ctxt;
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getuid.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/initgroups.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/issetugid.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/lchown.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/link.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/linkat.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/lseek.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/mknod.c.o
+[ 12%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/mknodat.c.o
+5 warnings generated.

@@ -1,0 +1,184 @@
+{
+  "root_pin": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "path": "src/external/IOStorageFamily",
+  "pin": "33178aef923d9c99f1819db2ada253054f4dd812",
+  "url": "https://github.com/darlinghq/darling-iostoragefamily.git",
+  "evidence_directory": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/hydration-iostorage",
+  "source_trigger": "Completed historical full-normal-cli-1d8f70d-attempt-7: missing IOKit/storage/IOStorageDeviceCharacteristics.h",
+  "sparse_patterns": [
+    "/*.h",
+    "/.gitmodules",
+    "/.gitattributes",
+    "/LICENSE*",
+    "/APPLE_LICENSE*",
+    "/COPYING*",
+    "/README*"
+  ],
+  "sdk_links": [
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOAppleLabelScheme.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOAppleLabelScheme.h",
+      "resolved": "src/external/IOStorageFamily/IOAppleLabelScheme.h",
+      "sha256": "e54d33d4de6043cfddb87d10b4728566b6b6862b02f6c8ded9cfb79afef11c7a"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOApplePartitionScheme.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOApplePartitionScheme.h",
+      "resolved": "src/external/IOStorageFamily/IOApplePartitionScheme.h",
+      "sha256": "e98a25eb498070f8a75229fa061e5b9ef2383b3039e9c7974a74234688432e95"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOBlockStorageDevice.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOBlockStorageDevice.h",
+      "resolved": "src/external/IOStorageFamily/IOBlockStorageDevice.h",
+      "sha256": "afe6609327355c84a70f764c55291d41931e47dedbfb49dc9a2b3601902cdd9c"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOBlockStorageDriver.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOBlockStorageDriver.h",
+      "resolved": "src/external/IOStorageFamily/IOBlockStorageDriver.h",
+      "sha256": "7cc6f4f9e494a6f6cdee521ab1611b5ceb76c90da6dbc2e11b407d96d9d72466"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOFDiskPartitionScheme.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOFDiskPartitionScheme.h",
+      "resolved": "src/external/IOStorageFamily/IOFDiskPartitionScheme.h",
+      "sha256": "95181c1f48baa92ae8968c915e26a83efec3380d63aef65fc7d251e99b6183f8"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOFilterScheme.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOFilterScheme.h",
+      "resolved": "src/external/IOStorageFamily/IOFilterScheme.h",
+      "sha256": "c8fffe18b802827bf45487cdf913a0728bcb1d7a916c7a4ddb51470d0c3146a0"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOGUIDPartitionScheme.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOGUIDPartitionScheme.h",
+      "resolved": "src/external/IOStorageFamily/IOGUIDPartitionScheme.h",
+      "sha256": "c6587895c32a949feb4c71c1b2b98ef61396ee90dd53e0413a5727afe0fd6342"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOMedia.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOMedia.h",
+      "resolved": "src/external/IOStorageFamily/IOMedia.h",
+      "sha256": "f8d96b002ec37bdc32e8b715394b8324e399f73ede88ac5d2d9770780e7a3bab"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOMediaBSDClient.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOMediaBSDClient.h",
+      "resolved": "src/external/IOStorageFamily/IOMediaBSDClient.h",
+      "sha256": "a8937d720ff6de6f513c520aa74be0c656cece9087ff2d3cb9b0ed74b07cd798"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOPartitionScheme.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOPartitionScheme.h",
+      "resolved": "src/external/IOStorageFamily/IOPartitionScheme.h",
+      "sha256": "f7f82b8f181a23df558c17af91b382a10a1985c5fa9c19f2339cdbba674564f8"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOStorage.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOStorage.h",
+      "resolved": "src/external/IOStorageFamily/IOStorage.h",
+      "sha256": "7dad6f9412c1e2ecd65b7baf1d286e64ff9aef0c7359ebae8bc092d791f2e9ca"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOStorageCardCharacteristics.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOStorageCardCharacteristics.h",
+      "resolved": "src/external/IOStorageFamily/IOStorageCardCharacteristics.h",
+      "sha256": "d21b08bcafa21c782c7b58d3a0be09137b34669ce22f7290f4201072a7456403"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOStorageControllerCharacteristics.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOStorageControllerCharacteristics.h",
+      "resolved": "src/external/IOStorageFamily/IOStorageControllerCharacteristics.h",
+      "sha256": "5a187d3e33b5a45d1a55b798d80b2973ea5da1b55735f7a6bef5acec024fc844"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOStorageDeviceCharacteristics.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOStorageDeviceCharacteristics.h",
+      "resolved": "src/external/IOStorageFamily/IOStorageDeviceCharacteristics.h",
+      "sha256": "eb054c1ac78d6d893b1c60221aeedad4edddec735836a76924aef722469b2be4"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/IOKit.framework/Headers/storage/IOStorageProtocolCharacteristics.h",
+      "target": "../../../../darling/submodules/IOStorageFamily/IOStorageProtocolCharacteristics.h",
+      "resolved": "src/external/IOStorageFamily/IOStorageProtocolCharacteristics.h",
+      "sha256": "704a61da21588227bda6e0fdacadf24e763fe36ff2e215da47b7d922cd619649"
+    }
+  ],
+  "time_utc": "2026-12-03T18:14:18.222383+00:00",
+  "spec_sha256": "06cca08a5a33cef270035dcf793a89cc0c5af7dbe9bda9d5c696a93f61a2f723",
+  "commands": [
+    [
+      "git",
+      "init",
+      "--quiet",
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOStorageFamily"
+    ],
+    [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/darlinghq/darling-iostoragefamily.git"
+    ],
+    [
+      "git",
+      "config",
+      "core.sparseCheckout",
+      "true"
+    ],
+    [
+      "git",
+      "fetch",
+      "--quiet",
+      "--filter=blob:none",
+      "--no-tags",
+      "--depth=1",
+      "origin",
+      "33178aef923d9c99f1819db2ada253054f4dd812"
+    ],
+    [
+      "git",
+      "checkout",
+      "--quiet",
+      "--detach",
+      "33178aef923d9c99f1819db2ada253054f4dd812"
+    ]
+  ],
+  "sparse": true,
+  "code_changes": false,
+  "optional_components_enabled": false,
+  "lfs_payloads_requested": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "completed": true,
+  "head": "33178aef923d9c99f1819db2ada253054f4dd812",
+  "tree": "c2e077b254c75b2aa98296d1794cf62b1455c683",
+  "status": "",
+  "materialized_tracked_files": 18,
+  "materialized_paths": [
+    "APPLE_LICENSE",
+    "IOAppleLabelScheme.h",
+    "IOApplePartitionScheme.h",
+    "IOBlockStorageDevice.h",
+    "IOBlockStorageDriver.h",
+    "IOBlockStoragePerfControlExports.h",
+    "IOFDiskPartitionScheme.h",
+    "IOFilterScheme.h",
+    "IOGUIDPartitionScheme.h",
+    "IOMedia.h",
+    "IOMediaBSDClient.h",
+    "IOPartitionScheme.h",
+    "IOStorage.h",
+    "IOStorageCardCharacteristics.h",
+    "IOStorageControllerCharacteristics.h",
+    "IOStorageDeviceCharacteristics.h",
+    "IOStorageProtocolCharacteristics.h",
+    "README.md"
+  ],
+  "lfs_filter_paths": [],
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "seconds": 13.79
+}

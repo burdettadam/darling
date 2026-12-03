@@ -1,0 +1,49 @@
+{
+  "server_base": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "files": {
+    "root/tests/image-generation-authority.py": {
+      "bytes": 17424,
+      "sha256": "cd6374a592e1ebcef51c88e01b5f6d74bf4bf88fefe99cb62561499887fdf21b"
+    },
+    "server/internal-include/darlingserver/filesystem-authority.hpp": {
+      "bytes": 10751,
+      "sha256": "c121dec257d66b5501f2f612bd535c3a1541f72552e2cfef5726bf5d9648db68"
+    },
+    "server/src/filesystem-authority.cpp": {
+      "bytes": 56473,
+      "sha256": "85ccb4ab97de347926c231280c9d5160ec07362175f05e11e95301aeed27181d"
+    },
+    "server/src/image-generation.cpp": {
+      "bytes": 28742,
+      "sha256": "6c5b64b34cfa6a6e8b429a28045e548b28fb1474a60edbe05fb4685a77bb7cf2"
+    },
+    "server/tests/CMakeLists.txt": {
+      "bytes": 40689,
+      "sha256": "3607eb4738d1eabb7d9bc81e2446a318ec641056d442a4608b9539069114ad92"
+    },
+    "server/tests/host/image_generation_authority_test.cpp": {
+      "bytes": 36423,
+      "sha256": "98233d90fd0f0c2efdd32265eca2af5110ee64c05590a08eab9a144baa8deeb5"
+    },
+    "server/tests/run-filesystem-authority.sh": {
+      "bytes": 1605,
+      "sha256": "4c4beb7cfd32f36d4bc671a4a9db894ac8c80c346b6113778d5d6ed5a0ce0276"
+    },
+    "server/tests/run-filesystem-identity-profile.sh": {
+      "bytes": 966,
+      "sha256": "2e45a9557dd29337c799480174030337c9f07774f62ea7732dd5823c120bce46"
+    },
+    "server/tests/run-filesystem-path-mutations.sh": {
+      "bytes": 936,
+      "sha256": "427cf195003aa8a1618fdf81eec10a6fb4baca984a0542f8008bd356f4977e83"
+    },
+    "server/tests/run-filesystem-path.sh": {
+      "bytes": 1273,
+      "sha256": "539a4b85bfdf1e08462b53fea7ffd9d49350f988c3e2086070459cff6de28799"
+    },
+    "server/tests/run-process-filesystem.sh": {
+      "bytes": 2110,
+      "sha256": "eb84bb1c4bfb1aa93d55ecc60b46941661a63c5d5418c414472d80b82684c33e"
+    }
+  }
+}

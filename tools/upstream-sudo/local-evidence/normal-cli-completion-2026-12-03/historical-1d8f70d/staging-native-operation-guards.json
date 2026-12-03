@@ -1,0 +1,46 @@
+{
+  "reviewed_generated_scripts": [
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/cmake_install.cmake",
+      "sha256": "2ce17d4e4bdc4ce762df7d3082754a91104517f3ea9ee41c4276c7df7f10c2b3",
+      "line": 63,
+      "context": [
+        "endif()",
+        "",
+        "if(CMAKE_INSTALL_COMPONENT STREQUAL \"core\" OR NOT CMAKE_INSTALL_COMPONENT)",
+        "  if (\"$ENV{DESTDIR}\" STREQUAL \"\")",
+        "\t\texecute_process(COMMAND bash \"/workspace/scratch/77906fa79d60/normal-cli-source/tools/shutdown-user.sh\" \"${CMAKE_INSTALL_PREFIX}\"",
+        "\t\t\tRESULT_VARIABLE DARLING_SHUTDOWN_RESULT)",
+        "\t\tif (NOT DARLING_SHUTDOWN_RESULT STREQUAL \"0\")",
+        "\t\t\tmessage(FATAL_ERROR \"Running Darling containers could not be shut down; installation stopped\")",
+        "\t\tendif()",
+        "\tendif()",
+        "endif()",
+        "",
+        "if(CMAKE_INSTALL_COMPONENT STREQUAL \"core\" OR NOT CMAKE_INSTALL_COMPONENT)"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/frameworks/CoreServices/src/FSEvents/cmake_install.cmake",
+      "sha256": "cb1be1340fdb7486bf3d7d8bf773b8f86909e617385a8715f356fac324f2add7",
+      "line": 113,
+      "context": [
+        "",
+        "if(CMAKE_INSTALL_COMPONENT STREQUAL \"cli_gui_common\" OR NOT CMAKE_INSTALL_COMPONENT)",
+        "  if(\"$ENV{DESTDIR}\" STREQUAL \"\")",
+        "\t\texecute_process(",
+        "\t\t\tCOMMAND \"/usr/sbin/setcap\" \"cap_sys_admin+ep\" \"//usr/libexec/darling/usr/sbin/fseventsd\"",
+        "\t\t\tRESULT_VARIABLE _SETCAP_RESULT",
+        "\t\t)",
+        "\t\tif(_SETCAP_RESULT)",
+        "\t\t\tmessage(WARNING \"setcap failed (${_SETCAP_RESULT}).\")",
+        "\t\tendif()",
+        "\tendif()",
+        "endif()",
+        ""
+      ]
+    }
+  ],
+  "no_installation_executed": true,
+  "required_destdir": "Fresh absolute path within this continuation directory"
+}

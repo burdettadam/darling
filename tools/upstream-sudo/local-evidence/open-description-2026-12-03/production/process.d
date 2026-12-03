@@ -1,0 +1,35 @@
+/workspace/scratch/b727ada4b839/open-file-description/production-objects/process.o: \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process.cpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/process.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape.h \
+  /workspace/scratch/77906fa79d60/normal-cli-source/src/libsimple/include/libsimple/lock.h \
+  /workspace/scratch/77906fa79d60/normal-cli-source/src/libsimple/include/libsimple/base.h \
+  /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include/darlingserver/rpc.internal.h \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include/darlingserver/rpc-supplement.h \
+  /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include/darlingserver/rpc.h \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/hooks.h \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/csr.h \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/utility.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/kqchan.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/monitor.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/message.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/logging.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/registry.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/thread.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/stack-pool.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/prepared-kernel-work.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-process-state.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-path-resolver.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-path-context.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-records.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-open-description.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/code-signing.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/system-config.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/iosurface.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/readable-object.hpp \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp \
+  /workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/codesign-include/kern/cs_blobs.h \
+  /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/procmap-query.h

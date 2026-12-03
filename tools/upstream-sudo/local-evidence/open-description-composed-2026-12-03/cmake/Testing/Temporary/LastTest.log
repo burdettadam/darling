@@ -1,0 +1,818 @@
+Start testing: Dec 03 12:31 MST
+----------------------------------------------------------
+62/81 Testing: darlingserver_filesystem_records
+62/81 Test: darlingserver_filesystem_records
+Command: "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh" "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests/dserver_filesystem_records_test"
+Directory: /workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests
+"darlingserver_filesystem_records" start time: Dec 03 12:31 MST
+Output:
+----------------------------------------------------------
+PASS: bounded canonical record graph encodes
+PASS: full opaque bytes and explicit metadata round-trip
+PASS: opaque key length is part of identity
+PASS: opaque handle type is part of identity
+PASS: immutable generation is part of identity
+PASS: volume domain is part of identity
+PASS: all opaque handle bytes are compared
+PASS: digest failure preserves output snapshot
+PASS: noncanonical clean flag refuses even with valid digest
+PASS: noncanonical immutable read-only flag refuses
+PASS: trailing record bytes refuse
+PASS: truncated record refuses
+PASS: all-ones owner is not a persistent credential
+PASS: all-ones group is not a persistent credential
+PASS: content revision zero refuses
+PASS: record mode outside public permission bits refuses
+PASS: logical count must match managed namespace edges
+PASS: duplicate parent/name edge refuses
+PASS: edge is one component, not a guest path
+PASS: oversized key refuses
+PASS: mixed-generation records refuse
+PASS: root cannot acquire an incoming alias
+PASS: orphan directory cannot own live descendants
+PASS: clean checkpoint cannot retain an unreachable object
+PASS: active checkpoint may retain open-unlinked objects
+PASS: encode refusal preserves caller bytes
+PASS: bound development record uses V3 with explicit profile and every manifest digest byte
+PASS: bound record round-trip preserves the whole graph and manifest binding
+PASS: V3 encoding is canonical after decode
+PASS: digest binding is covered by record integrity and failed decode preserves output
+PASS: V3 zero manifest binding refuses even with matching record checksum
+PASS: V3 cannot declare a writable published generation
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: bound immutable generation records retain their original content revision
+PASS: bound publisher identifier is canonical lowercase hexadecimal ASCII
+PASS: V3 cannot omit its persisted binding
+PASS: V3 trailing bytes refuse
+PASS: unbound snapshots still use only their original V1 or V2 record format
+PASS: bound development record uses V3 with explicit profile and every manifest digest byte
+PASS: bound record round-trip preserves the whole graph and manifest binding
+PASS: V3 encoding is canonical after decode
+PASS: digest binding is covered by record integrity and failed decode preserves output
+PASS: V3 zero manifest binding refuses even with matching record checksum
+PASS: V3 cannot declare a writable published generation
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: bound immutable generation records retain their original content revision
+PASS: bound publisher identifier is canonical lowercase hexadecimal ASCII
+PASS: V3 cannot omit its persisted binding
+PASS: V3 trailing bytes refuse
+PASS: unbound snapshots still use only their original V1 or V2 record format
+PASS: finite capacity includes the root and every maximum-width record and edge
+PASS: maximum complete graph encodes beyond the historical byte bound with exact measured size
+PASS: maximum-width complete graph decodes with all edges and its original manifest binding
+PASS: maximum graph encoding remains canonical
+PASS: one record beyond the finite object limit refuses without replacing output
+PASS: one edge beyond the finite namespace limit refuses without replacing output
+PASS: oversized record bytes refuse before decode and preserve the previous output
+PASS: actual private store publishes and reads the complete maximum-width record bytes
+OBSERVATION: maximum_records=16385 maximum_edges=16384 encoded_bytes=19890962 byte_limit=33554432
+PASS: second independent owner cannot lock the active record store
+PASS: record publication has bounded private regular-file backing
+PASS: actual record file reads complete snapshot
+PASS: atomic replacement exposes the new complete active snapshot
+PASS: record snapshot survives descriptor retirement
+PASS: record file with another native name refuses
+PASS: pending publication residue is not repaired implicitly
+PASS: record file name is never followed through a symlink
+PASS: corrupt persisted bytes refuse instead of becoming defaults
+PASS: publication boundary reports failure: write
+PASS: before-rename residue refuses implicit replay: write
+PASS: publication boundary reports failure: written
+PASS: before-rename residue refuses implicit replay: written
+PASS: publication boundary reports failure: file-sync
+PASS: before-rename residue refuses implicit replay: file-sync
+PASS: publication boundary reports failure: rename
+PASS: before-rename residue refuses implicit replay: rename
+PASS: publication boundary reports failure: renamed
+PASS: after-rename failure retains complete new bytes: renamed
+PASS: publication boundary reports failure: directory-sync
+PASS: after-rename failure retains complete new bytes: directory-sync
+filesystem records: 83/83 controls passed
+<end of output>
+Test time =   1.05 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_filesystem_records" end time: Dec 03 12:31 MST
+"darlingserver_filesystem_records" time elapsed: 00:00:01
+----------------------------------------------------------
+
+63/81 Testing: darlingserver_filesystem_account
+63/81 Test: darlingserver_filesystem_account
+Command: "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests/dserver_filesystem_account_test"
+Directory: /workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests
+"darlingserver_filesystem_account" start time: Dec 03 12:31 MST
+Output:
+----------------------------------------------------------
+PASS: nested directory accounting survives opaque-key order opposite to topology
+PASS: actual accounting body agrees with independent graph validation
+filesystem account production-body control: 2/2 controls passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_filesystem_account" end time: Dec 03 12:31 MST
+"darlingserver_filesystem_account" time elapsed: 00:00:00
+----------------------------------------------------------
+
+70/81 Testing: darlingserver_image_generation_authority
+70/81 Test: darlingserver_image_generation_authority
+Command: "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3" "-B" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../../../../tests/image-generation-authority.py" "--consumer" "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests/dserver_image_generation_authority_test"
+Directory: /workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests
+"darlingserver_image_generation_authority" start time: Dec 03 12:31 MST
+Output:
+----------------------------------------------------------
+test_actual_checkpoint_and_typed_resume_across_processes (__main__.GenerationAuthority.test_actual_checkpoint_and_typed_resume_across_processes) ... ok
+test_actual_descriptor_exhaustion_preserves_output (__main__.GenerationAuthority.test_actual_descriptor_exhaustion_preserves_output) ... ok
+test_actual_pin_key_substitution_during_construction (__main__.GenerationAuthority.test_actual_pin_key_substitution_during_construction) ... ok
+test_actual_publisher_to_authority_both_profiles (__main__.GenerationAuthority.test_actual_publisher_to_authority_both_profiles) ... ok
+test_allocation_failure_after_clean_record_replacement (__main__.GenerationAuthority.test_allocation_failure_after_clean_record_replacement) ... ok
+test_complete_namespace_count_bound (__main__.GenerationAuthority.test_complete_namespace_count_bound) ... ok
+test_container_extra_name_refuses (__main__.GenerationAuthority.test_container_extra_name_refuses) ... ok
+test_declaration_metadata_cannot_disagree_with_bound_catalog (__main__.GenerationAuthority.test_declaration_metadata_cannot_disagree_with_bound_catalog) ... ok
+test_declared_alias_cannot_be_replaced_by_equal_bytes (__main__.GenerationAuthority.test_declared_alias_cannot_be_replaced_by_equal_bytes) ... ok
+test_development_native_root_claim_refuses (__main__.GenerationAuthority.test_development_native_root_claim_refuses) ... ok
+test_duplicate_nested_field (__main__.GenerationAuthority.test_duplicate_nested_field) ... ok
+test_duplicate_root_field (__main__.GenerationAuthority.test_duplicate_root_field) ... ok
+test_every_qualification_claim_refuses (__main__.GenerationAuthority.test_every_qualification_claim_refuses) ... ok
+test_exact_catalog_input_bytes_are_bound (__main__.GenerationAuthority.test_exact_catalog_input_bytes_are_bound) ... ok
+test_expected_id_mismatch (__main__.GenerationAuthority.test_expected_id_mismatch) ... ok
+test_external_regular_alias_refuses (__main__.GenerationAuthority.test_external_regular_alias_refuses) ... ok
+test_external_symlink_alias_refuses (__main__.GenerationAuthority.test_external_symlink_alias_refuses) ... ok
+test_extra_tree_object_refuses (__main__.GenerationAuthority.test_extra_tree_object_refuses) ... ok
+test_generation_manifest_byte_bound_before_allocation (__main__.GenerationAuthority.test_generation_manifest_byte_bound_before_allocation) ... ok
+test_incomplete_input_envelope_refuses_even_rehashed (__main__.GenerationAuthority.test_incomplete_input_envelope_refuses_even_rehashed) ... ok
+test_input_envelope_byte_bound_before_allocation (__main__.GenerationAuthority.test_input_envelope_byte_bound_before_allocation) ... ok
+test_large_complete_image_with_actual_publisher_and_pins (__main__.GenerationAuthority.test_large_complete_image_with_actual_publisher_and_pins) ... ok
+test_literal_symlink_text_must_match (__main__.GenerationAuthority.test_literal_symlink_text_must_match) ... ok
+test_metadata_extra_name_refuses (__main__.GenerationAuthority.test_metadata_extra_name_refuses) ... ok
+test_metadata_hard_alias_refuses (__main__.GenerationAuthority.test_metadata_hard_alias_refuses) ... ok
+test_metadata_manifest_hash_set_is_exact (__main__.GenerationAuthority.test_metadata_manifest_hash_set_is_exact) ... ok
+test_metadata_symlink_refuses (__main__.GenerationAuthority.test_metadata_symlink_refuses) ... ok
+test_missing_alias_declaration_refuses (__main__.GenerationAuthority.test_missing_alias_declaration_refuses) ... ok
+test_missing_explicit_ancestor_refuses (__main__.GenerationAuthority.test_missing_explicit_ancestor_refuses) ... ok
+test_missing_tree_object_refuses (__main__.GenerationAuthority.test_missing_tree_object_refuses) ... ok
+test_native_backing_owner_is_actual_caller (__main__.GenerationAuthority.test_native_backing_owner_is_actual_caller) ... ok
+test_nonprivate_native_tree_mode_refuses (__main__.GenerationAuthority.test_nonprivate_native_tree_mode_refuses) ... ok
+test_nonprivate_published_input_refuses (__main__.GenerationAuthority.test_nonprivate_published_input_refuses) ... ok
+test_overlapping_alias_groups_refuse (__main__.GenerationAuthority.test_overlapping_alias_groups_refuse) ... ok
+test_payload_bytes_must_match_published_manifest (__main__.GenerationAuthority.test_payload_bytes_must_match_published_manifest) ... ok
+test_payload_size_bound_even_with_consistent_input_hashes (__main__.GenerationAuthority.test_payload_size_bound_even_with_consistent_input_hashes) ... ok
+test_production_kind_and_claims_cannot_enter_development_reader (__main__.GenerationAuthority.test_production_kind_and_claims_cannot_enter_development_reader) ... ok
+test_record_error_after_publication (__main__.GenerationAuthority.test_record_error_after_publication) ... ok
+test_record_error_before_publication (__main__.GenerationAuthority.test_record_error_before_publication) ... ok
+test_resume_compares_complete_stored_metadata_and_graph (__main__.GenerationAuthority.test_resume_compares_complete_stored_metadata_and_graph) ... PASS: actual fresh publication and close persist the exact V3 image binding
+RESULT: 1 passed, 0 failed
+PASS: a new process resumes the actual clean bound checkpoint using native handles
+PASS: typed restart retains exact payload, aliases and guest metadata after wrapper release
+PASS: typed restart keeps the generation read-only
+PASS: resumed session closes through the same retained image revalidation
+PASS: resume and orderly close each advance sequence while retaining the exact manifest binding
+RESULT: 5 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+RESULT: 1 passed, 0 failed
+PASS: a new process resumes the actual clean bound checkpoint using native handles
+PASS: typed restart retains exact payload, aliases and guest metadata after wrapper release
+PASS: typed restart keeps the generation read-only
+PASS: resumed session closes through the same retained image revalidation
+PASS: resume and orderly close each advance sequence while retaining the exact manifest binding
+RESULT: 5 passed, 0 failed
+PASS: actual mid-capture descriptor exhaustion preserves prior output without incomplete fallback
+PASS: failed partial capture releases its temporary descriptors
+RESULT: 2 passed, 0 failed
+PASS: real payload substitution occurs only after all expected successful native key captures
+PASS: same-path copied payload has a distinct actual native identity while the original remains pinned
+PASS: construction stops at the substituted native key before scanning later entries
+PASS: missing retained pin key refuses without exposing or changing the Closed authority output
+PASS: key selection refusal precedes record checkpoint publication
+PASS: refused construction releases temporary descriptors and preserves the original retained input wrapper
+OBSERVATION: expected_key_captures=9 substituted_at=9 replacement_key_at=13 successful_captures=13 native_attempts=13
+RESULT: 6 passed, 0 failed
+PASS: complete input retains exact publisher ID, declarations and actual objects
+PASS: invalid expected ID preserves a prior retained output
+PASS: other explicit generation ID cannot select a lookalike input
+PASS: invalid profile refuses before record creation
+PASS: volume identity is independent, explicit and nonzero
+PASS: actual typed construction remains development-only
+PASS: explicit aliased guest metadata binds one actual opaque object
+PASS: key uses canonical 32 ASCII generation bytes and separate requested volume/profile
+PASS: retained input survives wrapper release and supplies actual published payload bytes
+PASS: native private projection remains separate from guest owner and set-ID mode
+PASS: recorded mode-zero data denies ordinary guest access and supports the internal guest-root read policy
+PASS: published symlink text is literal and grants no host export
+PASS: read-only generation never opens a writable data route
+PASS: recorded write and truncate refuse on the published tree
+PASS: recorded ownership and mode mutation refuse on the published tree
+PASS: pathname create cannot mutate the generation
+PASS: retained link, rename and remove cannot mutate the generation
+PASS: live pathname and open-object references prevent premature close
+PASS: orderly close revalidates the retained generation and publishes its checkpoint
+PASS: actual persisted snapshot retains read-only policy and exact requested identity domains
+PASS: fresh-only generation constructor cannot silently resume an existing record store
+RESULT: 21 passed, 0 failed
+PASS: complete input retains exact publisher ID, declarations and actual objects
+PASS: invalid expected ID preserves a prior retained output
+PASS: other explicit generation ID cannot select a lookalike input
+PASS: invalid profile refuses before record creation
+PASS: volume identity is independent, explicit and nonzero
+PASS: actual typed construction remains development-only
+PASS: explicit aliased guest metadata binds one actual opaque object
+PASS: key uses canonical 32 ASCII generation bytes and separate requested volume/profile
+PASS: retained input survives wrapper release and supplies actual published payload bytes
+PASS: native private projection remains separate from guest owner and set-ID mode
+PASS: recorded mode-zero data denies ordinary guest access and supports the internal guest-root read policy
+PASS: published symlink text is literal and grants no host export
+PASS: read-only generation never opens a writable data route
+PASS: recorded write and truncate refuse on the published tree
+PASS: recorded ownership and mode mutation refuse on the published tree
+PASS: pathname create cannot mutate the generation
+PASS: retained link, rename and remove cannot mutate the generation
+PASS: live pathname and open-object references prevent premature close
+PASS: orderly close revalidates the retained generation and publishes its checkpoint
+PASS: actual persisted snapshot retains read-only policy and exact requested identity domains
+PASS: fresh-only generation constructor cannot silently resume an existing record store
+RESULT: 21 passed, 0 failed
+PASS: actual clean record replacement precedes the injected verification allocation failure
+PASS: post-publication allocation failure reports ENOMEM
+PASS: post-publication allocation failure poisons the authority
+PASS: post-publication allocation failure preserves the observed close boundary
+PASS: allocation failure and destruction retain the already replaced clean snapshot
+PASS: allocation injection leaves the published generation unchanged
+RESULT: 6 passed, 0 failed
+PASS: many-object image retains actual live native descriptors
+PASS: real exhausted join refuses without exposing an authority or replacing the input
+PASS: prepublication descriptor exhaustion leaves no checkpoint and releases temporary descriptors
+PASS: typed construction shares retained image pins within a fixed 47-descriptor headroom
+PASS: successful authority retains a constant number of additional native descriptors
+PASS: shared pin ownership survives image-wrapper release and returns actual payload bytes
+PASS: limited shared-pin authority publishes an actual clean checkpoint
+PASS: confirmed close immediately releases image pins while the closed authority wrapper remains alive
+PASS: retiring authority and image releases every retained object descriptor
+PASS: typed resume shares exact live input pins under the same fixed headroom
+PASS: resumed shared-pin authority closes successfully
+PASS: confirmed resumed close retains no image pins after the caller releases its image wrapper
+PASS: typed resume retirement also releases every object descriptor
+OBSERVATION: image_entries=12288 loaded_fds=12304 initial_fds=5 headroom=47
+RESULT: 13 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: the actual selected record-publication boundary executed
+PASS: failure retains exactly the observed publication state without guessed cleanup
+PASS: post-publication failure retains an active checkpoint
+PASS: generic development resume also refuses the unfinished initial publication
+RESULT: 5 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: the actual selected record-publication boundary executed
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 3 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+ok
+test_resume_identity_and_lifecycle_refusals_before_native_capture (__main__.GenerationAuthority.test_resume_identity_and_lifecycle_refusals_before_native_capture) ... ok
+test_root_metadata_is_explicit_and_bound (__main__.GenerationAuthority.test_root_metadata_is_explicit_and_bound) ... ok
+test_shared_image_pins_with_actual_descriptor_budget (__main__.GenerationAuthority.test_shared_image_pins_with_actual_descriptor_budget) ... ok
+test_source_change_after_clean_record_replacement (__main__.GenerationAuthority.test_source_change_after_clean_record_replacement) ... ok
+test_source_change_after_record_publication (__main__.GenerationAuthority.test_source_change_after_record_publication) ... ok
+test_source_change_before_close (__main__.GenerationAuthority.test_source_change_before_close) ... ok
+test_source_change_before_construction (__main__.GenerationAuthority.test_source_change_before_construction) ... ok
+test_tree_substitution_after_capture (__main__.GenerationAuthority.test_tree_substitution_after_capture) ... ok
+test_typed_resume_allocation_failure_after_active_publication (__main__.GenerationAuthority.test_typed_resume_allocation_failure_after_active_publication) ... ok
+test_typed_resume_binds_exact_manifest_bytes_across_processes (__main__.GenerationAuthority.test_typed_resume_binds_exact_manifest_bytes_across_processes) ... ok
+test_typed_resume_input_change_after_active_publication (__main__.GenerationAuthority.test_typed_resume_input_change_after_active_publication) ... ok
+test_typed_resume_preserves_live_output (__main__.GenerationAuthority.test_typed_resume_preserves_live_output) ... ok
+test_typed_resume_record_failure_after_replacement (__main__.GenerationAuthority.test_typed_resume_record_failure_after_replacement) ... ok
+test_typed_resume_record_failure_before_replacement (__main__.GenerationAuthority.test_typed_resume_record_failure_before_replacement) ... ok
+test_typed_resume_rejects_changed_retained_input (__main__.GenerationAuthority.test_typed_resume_rejects_changed_retained_input) ... ok
+test_unknown_manifest_field (__main__.GenerationAuthority.test_unknown_manifest_field) ... ok
+test_unsupported_format_refuses (__main__.GenerationAuthority.test_unsupported_format_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 7.588s
+
+OK
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+PASS: many-object image retains actual live native descriptors
+PASS: real exhausted join refuses without exposing an authority or replacing the input
+PASS: prepublication descriptor exhaustion leaves no checkpoint and releases temporary descriptors
+PASS: typed construction shares retained image pins within a fixed 47-descriptor headroom
+PASS: successful authority retains a constant number of additional native descriptors
+PASS: shared pin ownership survives image-wrapper release and returns actual payload bytes
+PASS: limited shared-pin authority publishes an actual clean checkpoint
+PASS: confirmed close immediately releases image pins while the closed authority wrapper remains alive
+PASS: retiring authority and image releases every retained object descriptor
+PASS: typed resume shares exact live input pins under the same fixed headroom
+PASS: resumed shared-pin authority closes successfully
+PASS: confirmed resumed close retains no image pins after the caller releases its image wrapper
+PASS: typed resume retirement also releases every object descriptor
+OBSERVATION: image_entries=607 loaded_fds=623 initial_fds=5 headroom=47
+RESULT: 13 passed, 0 failed
+PASS: changed development input poisons close and preserves the observed record-publication boundary
+PASS: failure retains exactly the observed publication state without guessed cleanup
+PASS: source change executed after the actual clean record replacement
+PASS: uncertain close retains the already replaced clean snapshot without claiming typed resume
+RESULT: 4 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: the actual selected record-publication boundary executed
+PASS: failure retains exactly the observed publication state without guessed cleanup
+PASS: post-publication failure retains an active checkpoint
+PASS: generic development resume also refuses the unfinished initial publication
+RESULT: 5 passed, 0 failed
+PASS: changed development input poisons close and preserves the observed record-publication boundary
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 2 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 2 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 2 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: allocation failure after actual resume replacement exposes no authority
+PASS: post-publication resume allocation failure retains the active bound checkpoint
+PASS: interrupted resume cannot be replayed after allocation failure
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+RESULT: 1 passed, 0 failed
+PASS: same publisher ID with different valid manifest bytes refuses before native handle capture
+PASS: manifest-binding refusal preserves the previous clean checkpoint byte-for-byte
+RESULT: 2 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: failed resume publication exposes no authority and reports its actual failure
+PASS: after-replacement resume failure retains the new active bound checkpoint
+RESULT: 3 passed, 0 failed
+PASS: typed resume preserves a live output and record bytes before any native key capture
+PASS: busy output refusal leaves the original session usable and closable
+RESULT: 2 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: failed resume publication exposes no authority and reports its actual failure
+PASS: after-replacement resume failure retains the new active bound checkpoint
+PASS: unchanged input cannot implicitly replay an interrupted typed resume
+RESULT: 4 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: failed resume publication exposes no authority and reports its actual failure
+PASS: before-replacement resume failure retains the old clean record plus refusing pending-publication residue
+RESULT: 3 passed, 0 failed
+PASS: actual fresh publication and close persist the exact V3 image binding
+PASS: resume refuses the selected binding, identity, metadata or lifecycle mismatch without exposing authority
+PASS: header and retained-input mismatches refuse before native captures; graph comparisons use actual native identities
+PASS: every prepublication resume refusal preserves exact persisted record bytes
+RESULT: 4 passed, 0 failed
+<end of output>
+Test time =   7.75 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_image_generation_authority" end time: Dec 03 12:31 MST
+"darlingserver_image_generation_authority" time elapsed: 00:00:07
+----------------------------------------------------------
+
+72/81 Testing: darlingserver_process_filesystem
+72/81 Test: darlingserver_process_filesystem
+Command: "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3" "-I" "-B" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../tests/process-filesystem-generation.py" "--publisher-root" "/workspace/scratch/8c7f57c41726/darling" "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests/dserver_process_filesystem_test"
+Directory: /workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests
+"darlingserver_process_filesystem" start time: Dec 03 12:31 MST
+Output:
+----------------------------------------------------------
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: ordinary Process has no managed attachment and preserves output
+PASS: explicit caller-owned context attaches without consulting native identity
+PASS: an existing attachment is not silently replaced
+PASS: process cwd uses the actual retained directory and search rules
+PASS: another registered thread observes shared process cwd and actual bytes
+PASS: authored guest metadata stays distinct from ordinary native owner and mode
+PASS: explicit-offset write changes real data through the existing authority
+PASS: nonroot data mutation uses shared revision and set-ID clearing
+PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+PASS: in-flight selection prevents attachment retirement
+PASS: fresh lookup of a closed handle fails without changing output
+PASS: closing one entry preserves captured operation and duplicated grant
+PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+PASS: prior cwd remains usable after refusals
+PASS: relative managed dirfd selects its retained directory
+PASS: absolute open ignores an invalid relative handle
+PASS: relative selection rejects wrong-kind and unknown managed handles
+PASS: absolute chdir and create also ignore invalid relative handles
+PASS: process cwd follows its object through managed rename
+PASS: managed directory handle also survives rename
+PASS: explicit registered-thread cwd override selects its own retained object
+PASS: thread override leaves process cwd for other threads intact
+PASS: clearing an override resumes process cwd
+PASS: guest mask changes process state and reports prior mask
+PASS: exclusive creation consumes current task credentials and process mask
+PASS: creation uses explicit guest UID, parent GID and masked permissions
+PASS: exclusive duplicate-name refusal preserves the prior handle
+PASS: only nine permission bits belong to the guest creation mask
+PASS: attached retained context prevents authority close
+PASS: filesystem snapshots release task ownership without credential publication
+PASS: explicit development capacities reject zero and over-limit values
+PASS: duplicate refuses exhausted table before changing output
+PASS: create reserves a table slot before native namespace mutation
+PASS: foreign process handle and unrelated registered-thread owner both refuse
+PASS: thread override capacity has an explicit independent bound
+PASS: expired thread override slot can be reused by an exact new identity
+PASS: new attachment never revives an older opaque handle
+PASS: opaque serial exhaustion fails without wraparound
+PASS: attachment identity exhaustion also refuses instead of reusing names
+PASS: task wait retries current IDs groups and mask as one coherent selection
+PASS: the same retried snapshot retains the changed cwd with its selected credentials
+PASS: retried context selects current retained cwd
+PASS: contended selection rechecks the handle table after an intervening close
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: observed native lifetime closure refuses before delayed Process death notification
+PASS: all contended and refused selections balance task retains
+PASS: open completion refuses a replaced registered Thread and preserves output
+PASS: failed completion releases its preallocated reservation
+PASS: even a canceled intervening checkout invalidates a delayed handle publication
+PASS: actual credential-vector allocation failure happens after unlock and preserves output
+PASS: actual open preparation allocation failure retires a reserved slot without table publication
+PASS: pre-native allocation refusal leaves the authority active and creates no name
+PASS: real record-publication failure keeps existing uncertain-mutation outcome
+PASS: authority poisoning withdraws fresh and already-captured managed reads
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: actual published generation supplies data through Process-owned authority
+PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+PASS: Process development join cannot activate a production guest filesystem
+PASS: typed generation input remains unchanged
+PASS: ordinary Process has no managed attachment and preserves output
+PASS: explicit caller-owned context attaches without consulting native identity
+PASS: an existing attachment is not silently replaced
+PASS: process cwd uses the actual retained directory and search rules
+PASS: another registered thread observes shared process cwd and actual bytes
+PASS: authored guest metadata stays distinct from ordinary native owner and mode
+PASS: explicit-offset write changes real data through the existing authority
+PASS: nonroot data mutation uses shared revision and set-ID clearing
+PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+PASS: in-flight selection prevents attachment retirement
+PASS: fresh lookup of a closed handle fails without changing output
+PASS: closing one entry preserves captured operation and duplicated grant
+PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+PASS: prior cwd remains usable after refusals
+PASS: relative managed dirfd selects its retained directory
+PASS: absolute open ignores an invalid relative handle
+PASS: relative selection rejects wrong-kind and unknown managed handles
+PASS: absolute chdir and create also ignore invalid relative handles
+PASS: process cwd follows its object through managed rename
+PASS: managed directory handle also survives rename
+PASS: explicit registered-thread cwd override selects its own retained object
+PASS: thread override leaves process cwd for other threads intact
+PASS: clearing an override resumes process cwd
+PASS: guest mask changes process state and reports prior mask
+PASS: exclusive creation consumes current task credentials and process mask
+PASS: creation uses explicit guest UID, parent GID and masked permissions
+PASS: exclusive duplicate-name refusal preserves the prior handle
+PASS: only nine permission bits belong to the guest creation mask
+PASS: attached retained context prevents authority close
+PASS: filesystem snapshots release task ownership without credential publication
+PASS: explicit development capacities reject zero and over-limit values
+PASS: duplicate refuses exhausted table before changing output
+PASS: create reserves a table slot before native namespace mutation
+PASS: foreign process handle and unrelated registered-thread owner both refuse
+PASS: thread override capacity has an explicit independent bound
+PASS: expired thread override slot can be reused by an exact new identity
+PASS: new attachment never revives an older opaque handle
+PASS: opaque serial exhaustion fails without wraparound
+PASS: attachment identity exhaustion also refuses instead of reusing names
+PASS: task wait retries current IDs groups and mask as one coherent selection
+PASS: the same retried snapshot retains the changed cwd with its selected credentials
+PASS: retried context selects current retained cwd
+PASS: contended selection rechecks the handle table after an intervening close
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: observed native lifetime closure refuses before delayed Process death notification
+PASS: all contended and refused selections balance task retains
+PASS: open completion refuses a replaced registered Thread and preserves output
+PASS: failed completion releases its preallocated reservation
+PASS: even a canceled intervening checkout invalidates a delayed handle publication
+PASS: actual credential-vector allocation failure happens after unlock and preserves output
+PASS: actual open preparation allocation failure retires a reserved slot without table publication
+PASS: pre-native allocation refusal leaves the authority active and creates no name
+PASS: real record-publication failure keeps existing uncertain-mutation outcome
+PASS: authority poisoning withdraws fresh and already-captured managed reads
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: actual published generation supplies data through Process-owned authority
+PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+PASS: Process development join cannot activate a production guest filesystem
+PASS: typed generation input remains unchanged
+PASS: no C++ allocation runs with task credential lock held
+PASS: real native identity operations run outside Process and task locks
+PASS: native descriptor and task retirement happen after native locks release
+PASS: task waits occur without holding Process or task locks
+PASS: all managed and fixture native descriptors return to baseline
+process_filesystem: 146/146 controls passed
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_process_filesystem" end time: Dec 03 12:31 MST
+"darlingserver_process_filesystem" time elapsed: 00:00:00
+----------------------------------------------------------
+
+73/81 Testing: darlingserver_open_file_description
+73/81 Test: darlingserver_open_file_description
+Command: "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3" "-I" "-B" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../tests/process-filesystem-generation.py" "--publisher-root" "/workspace/scratch/8c7f57c41726/darling" "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests/dserver_open_file_description_test"
+Directory: /workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build/server-tests
+"darlingserver_open_file_description" start time: Dec 03 12:31 MST
+Output:
+----------------------------------------------------------
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: unavailable authority reports a complete no-operation counted outcome
+PASS: new regular open starts at zero with its admitted immutable access
+PASS: duplicate sequential reads consume one shared cursor
+PASS: a separate hardlink open owns an independent description cursor
+PASS: positional read leaves the shared cursor unchanged
+PASS: counted positional write reports real bytes without moving the cursor
+PASS: sequential write advances every duplicate by its actual transfer
+PASS: begin current and end seeks update the shared cursor with signed deltas
+PASS: append status is shared by duplicates but separate across independent opens
+PASS: unsupported status bits refuse without changing flags or immutable access
+PASS: duplicate starts with its own clear close-on-exec flag
+PASS: entry flag changes do not change a sibling descriptor flag
+PASS: append selects actual EOF and advances only its shared description
+PASS: zero-length append performs no write and preserves the previous cursor
+PASS: counted and legacy positional writes ignore virtual append without setting native O_APPEND
+PASS: EOF returns zero bytes without moving the cursor
+PASS: zero-size sequential read preserves the cursor
+PASS: directory anchors do not acquire regular-file cursor or data operations
+PASS: directory anchors still retain their own entry flag
+PASS: closed handle flag operations refuse without publishing output
+PASS: seek accepts the largest represented nonnegative offset
+PASS: out-of-range transfer refuses before native I/O while authority stays active
+PASS: overflow negative and unknown-origin seeks preserve cursor and result
+PASS: append ignores a large prior cursor and validates the selected EOF range
+PASS: seeking past EOF alone does not enlarge native data
+PASS: write after a distant seek creates the expected zero-filled gap
+PASS: short EOF read advances by returned bytes including the sparse gap
+PASS: read and write access remain the admitted grant and failed I/O preserves offsets
+PASS: a write-only regular grant can seek
+PASS: a real shortened native pwrite returns partial progress without writing its remainder
+PASS: a committed partial write increments one revision and applies existing set-ID clearing
+PASS: a real partial positional write reports progress while preserving the cursor
+PASS: legacy all-or-error write still completes its buffer and leaves cursor unchanged
+PASS: a real shortened native pread advances by the returned count
+PASS: no-progress EINTR control retries then preserves the first real positive short result
+PASS: empty write performs no native mutation revision or cursor change
+PASS: record preparation allocation refusal preserves active authority data and cursor
+PASS: content revision exhaustion refuses before native progress and does not wrap
+PASS: empty transfer does not consume an exhausted content revision
+PASS: counted failure preserves native progress and exact publication acknowledgement: before-native
+PASS: failure cursor follows reported bytes and never claims native rollback: before-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: before-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: native-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: native-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: native-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: after-native
+PASS: failure cursor follows reported bytes and never claims native rollback: after-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: after-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-write
+PASS: failure cursor follows reported bytes and never claims native rollback: record-write
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-write
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-written
+PASS: failure cursor follows reported bytes and never claims native rollback: record-written
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-written
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: record-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-rename
+PASS: failure cursor follows reported bytes and never claims native rollback: record-rename
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-rename
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-renamed
+PASS: failure cursor follows reported bytes and never claims native rollback: record-renamed
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-renamed
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: store-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: store-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: store-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: injected no-progress append errno preserves prior cursor and existing poison policy
+PASS: injected zero append result preserves prior cursor and existing poison policy
+PASS: actual record allocation failure after native write keeps bytes cursor and unconfirmed publication evidence
+PASS: short positional write ignores append and preserves progress after unconfirmed record rename
+PASS: poisoned partial positional write leaves both duplicate cursors unchanged
+PASS: short append preserves real EOF progress after unconfirmed record rename
+PASS: poisoned partial append updates both duplicate cursors to selected EOF plus count
+PASS: counted write retains the existing virtual-root set-ID exception
+PASS: counted write uses the current actual task identity instead of caching the open-time writer
+PASS: bounded counted transfer refuses excess size before mutation or cursor change
+PASS: unrepresentable explicit offset refuses without changing a valid shared cursor
+PASS: unknown internal counted-write placement refuses before native access
+PASS: concurrent duplicate reads consume every expected byte exactly once through a shared cursor
+PASS: independent alias appenders select nonoverlapping EOF ranges and preserve complete records
+PASS: each independent appender remembers its own last resulting offset
+PASS: managed truncate waits for an admitted append and does not clamp its completed description cursor
+PASS: description object allocation is prepared before creation mutation
+PASS: description control-block allocation is prepared before creation mutation
+PASS: successful exclusive creation publishes a usable prepared description
+PASS: exhausted Process table refuses before description allocation and native create
+PASS: close invalidates new lookup while an admitted description operation retains its session
+PASS: an admitted sequential read completes after Thread death and last-entry close
+PASS: stale attachment handle refuses before any counted authority operation
+PASS: all new Process operations reject a retained dead Thread despite unchanged map ownership
+PASS: late Thread death refuses description publication without claiming committed creation was rolled back
+PASS: pending exec still refuses development data and seek admission
+PASS: typed readonly generation supplies actual bytes through a regular description
+PASS: typed readonly description can seek against the actual installed file size
+PASS: readonly publication supplies no writable grant or creation path
+PASS: description operations preserve typed input and keep production activation unavailable
+PASS: new regular open starts at zero with its admitted immutable access
+PASS: duplicate sequential reads consume one shared cursor
+PASS: a separate hardlink open owns an independent description cursor
+PASS: positional read leaves the shared cursor unchanged
+PASS: counted positional write reports real bytes without moving the cursor
+PASS: sequential write advances every duplicate by its actual transfer
+PASS: begin current and end seeks update the shared cursor with signed deltas
+PASS: append status is shared by duplicates but separate across independent opens
+PASS: unsupported status bits refuse without changing flags or immutable access
+PASS: duplicate starts with its own clear close-on-exec flag
+PASS: entry flag changes do not change a sibling descriptor flag
+PASS: append selects actual EOF and advances only its shared description
+PASS: zero-length append performs no write and preserves the previous cursor
+PASS: counted and legacy positional writes ignore virtual append without setting native O_APPEND
+PASS: EOF returns zero bytes without moving the cursor
+PASS: zero-size sequential read preserves the cursor
+PASS: directory anchors do not acquire regular-file cursor or data operations
+PASS: directory anchors still retain their own entry flag
+PASS: closed handle flag operations refuse without publishing output
+PASS: seek accepts the largest represented nonnegative offset
+PASS: out-of-range transfer refuses before native I/O while authority stays active
+PASS: overflow negative and unknown-origin seeks preserve cursor and result
+PASS: append ignores a large prior cursor and validates the selected EOF range
+PASS: seeking past EOF alone does not enlarge native data
+PASS: write after a distant seek creates the expected zero-filled gap
+PASS: short EOF read advances by returned bytes including the sparse gap
+PASS: read and write access remain the admitted grant and failed I/O preserves offsets
+PASS: a write-only regular grant can seek
+PASS: a real shortened native pwrite returns partial progress without writing its remainder
+PASS: a committed partial write increments one revision and applies existing set-ID clearing
+PASS: a real partial positional write reports progress while preserving the cursor
+PASS: legacy all-or-error write still completes its buffer and leaves cursor unchanged
+PASS: a real shortened native pread advances by the returned count
+PASS: no-progress EINTR control retries then preserves the first real positive short result
+PASS: empty write performs no native mutation revision or cursor change
+PASS: record preparation allocation refusal preserves active authority data and cursor
+PASS: content revision exhaustion refuses before native progress and does not wrap
+PASS: empty transfer does not consume an exhausted content revision
+PASS: counted failure preserves native progress and exact publication acknowledgement: before-native
+PASS: failure cursor follows reported bytes and never claims native rollback: before-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: before-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: native-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: native-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: native-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: after-native
+PASS: failure cursor follows reported bytes and never claims native rollback: after-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: after-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-write
+PASS: failure cursor follows reported bytes and never claims native rollback: record-write
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-write
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-written
+PASS: failure cursor follows reported bytes and never claims native rollback: record-written
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-written
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: record-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-rename
+PASS: failure cursor follows reported bytes and never claims native rollback: record-rename
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-rename
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-renamed
+PASS: failure cursor follows reported bytes and never claims native rollback: record-renamed
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-renamed
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: store-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: store-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: store-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: injected no-progress append errno preserves prior cursor and existing poison policy
+PASS: injected zero append result preserves prior cursor and existing poison policy
+PASS: actual record allocation failure after native write keeps bytes cursor and unconfirmed publication evidence
+PASS: short positional write ignores append and preserves progress after unconfirmed record rename
+PASS: poisoned partial positional write leaves both duplicate cursors unchanged
+PASS: short append preserves real EOF progress after unconfirmed record rename
+PASS: poisoned partial append updates both duplicate cursors to selected EOF plus count
+PASS: counted write retains the existing virtual-root set-ID exception
+PASS: counted write uses the current actual task identity instead of caching the open-time writer
+PASS: bounded counted transfer refuses excess size before mutation or cursor change
+PASS: unrepresentable explicit offset refuses without changing a valid shared cursor
+PASS: unknown internal counted-write placement refuses before native access
+PASS: concurrent duplicate reads consume every expected byte exactly once through a shared cursor
+PASS: independent alias appenders select nonoverlapping EOF ranges and preserve complete records
+PASS: each independent appender remembers its own last resulting offset
+PASS: managed truncate waits for an admitted append and does not clamp its completed description cursor
+PASS: description object allocation is prepared before creation mutation
+PASS: description control-block allocation is prepared before creation mutation
+PASS: successful exclusive creation publishes a usable prepared description
+PASS: exhausted Process table refuses before description allocation and native create
+PASS: close invalidates new lookup while an admitted description operation retains its session
+PASS: an admitted sequential read completes after Thread death and last-entry close
+PASS: stale attachment handle refuses before any counted authority operation
+PASS: all new Process operations reject a retained dead Thread despite unchanged map ownership
+PASS: late Thread death refuses description publication without claiming committed creation was rolled back
+PASS: pending exec still refuses development data and seek admission
+PASS: typed readonly generation supplies actual bytes through a regular description
+PASS: typed readonly description can seek against the actual installed file size
+PASS: readonly publication supplies no writable grant or creation path
+PASS: description operations preserve typed input and keep production activation unavailable
+PASS: no description operation allocates under the task credential lock
+PASS: real identity and data operations run outside Process Thread and task locks
+PASS: native descriptor and task retirement remains outside native admission locks
+PASS: task credential waits retain no native admission lock
+PASS: managed append never changes retained native FD O_APPEND state
+PASS: all description and fixture descriptors return to the initial native count
+open_file_description: 218/218 controls passed
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_open_file_description" end time: Dec 03 12:31 MST
+"darlingserver_open_file_description" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 03 12:31 MST

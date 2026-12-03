@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build
+Test project /workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build
+    Start 62: darlingserver_filesystem_records
+1/5 Test #62: darlingserver_filesystem_records ...........   Passed    1.05 sec
+    Start 63: darlingserver_filesystem_account
+2/5 Test #63: darlingserver_filesystem_account ...........   Passed    0.00 sec
+    Start 70: darlingserver_image_generation_authority
+3/5 Test #70: darlingserver_image_generation_authority ...   Passed    7.75 sec
+    Start 72: darlingserver_process_filesystem
+4/5 Test #72: darlingserver_process_filesystem ...........   Passed    0.19 sec
+    Start 73: darlingserver_open_file_description
+5/5 Test #73: darlingserver_open_file_description ........   Passed    0.18 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   9.18 sec
