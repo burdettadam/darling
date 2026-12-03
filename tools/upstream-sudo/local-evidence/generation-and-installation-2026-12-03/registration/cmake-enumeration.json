@@ -1,0 +1,95 @@
+{
+  "root_source_sha256": "f4a991fe8af315dea51c0efb499905e3ca6a7df19691074b9fc164609129bc81",
+  "source_stable": true,
+  "method": "Native CMake configures a private NONE-language project containing the exact two root registration blocks; driver symlinks preserve the fixture source-root context. CTest enumerates without running either driver.",
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/source",
+        "-B",
+        "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.2596671610008343
+    },
+    {
+      "name": "enumerate",
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/build",
+        "--show-only=json-v1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.023839137000322808
+    }
+  ],
+  "tests": [
+    {
+      "backtrace": 1,
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/source/tests/installed-library-metadata.py"
+      ],
+      "name": "installed_library_metadata",
+      "properties": [
+        {
+          "name": "FAIL_REGULAR_EXPRESSION",
+          "value": [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 60.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/build"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "command": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/source/tests/framework-install-ownership.py"
+      ],
+      "name": "framework_install_ownership",
+      "properties": [
+        {
+          "name": "FAIL_REGULAR_EXPRESSION",
+          "value": [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name": "TIMEOUT",
+          "value": 60.0
+        },
+        {
+          "name": "WORKING_DIRECTORY",
+          "value": "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/build"
+        }
+      ]
+    }
+  ],
+  "root_generation_case_duplicated": false,
+  "full_darling_configure": false,
+  "tests_executed": false
+}

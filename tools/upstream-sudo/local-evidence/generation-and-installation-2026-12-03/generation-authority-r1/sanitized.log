@@ -1,0 +1,133 @@
+test_actual_descriptor_exhaustion_preserves_output (__main__.GenerationAuthority.test_actual_descriptor_exhaustion_preserves_output) ... ok
+test_actual_publisher_to_authority_both_profiles (__main__.GenerationAuthority.test_actual_publisher_to_authority_both_profiles) ... ok
+test_allocation_failure_after_clean_record_replacement (__main__.GenerationAuthority.test_allocation_failure_after_clean_record_replacement) ... ok
+test_container_extra_name_refuses (__main__.GenerationAuthority.test_container_extra_name_refuses) ... ok
+test_declaration_metadata_cannot_disagree_with_bound_catalog (__main__.GenerationAuthority.test_declaration_metadata_cannot_disagree_with_bound_catalog) ... ok
+test_declared_alias_cannot_be_replaced_by_equal_bytes (__main__.GenerationAuthority.test_declared_alias_cannot_be_replaced_by_equal_bytes) ... ok
+test_development_native_root_claim_refuses (__main__.GenerationAuthority.test_development_native_root_claim_refuses) ... ok
+test_duplicate_nested_field (__main__.GenerationAuthority.test_duplicate_nested_field) ... ok
+test_duplicate_root_field (__main__.GenerationAuthority.test_duplicate_root_field) ... ok
+test_every_qualification_claim_refuses (__main__.GenerationAuthority.test_every_qualification_claim_refuses) ... ok
+test_exact_catalog_input_bytes_are_bound (__main__.GenerationAuthority.test_exact_catalog_input_bytes_are_bound) ... ok
+test_expected_id_mismatch (__main__.GenerationAuthority.test_expected_id_mismatch) ... ok
+test_external_regular_alias_refuses (__main__.GenerationAuthority.test_external_regular_alias_refuses) ... ok
+test_external_symlink_alias_refuses (__main__.GenerationAuthority.test_external_symlink_alias_refuses) ... ok
+test_extra_tree_object_refuses (__main__.GenerationAuthority.test_extra_tree_object_refuses) ... ok
+test_generation_manifest_byte_bound_before_allocation (__main__.GenerationAuthority.test_generation_manifest_byte_bound_before_allocation) ... ok
+test_incomplete_input_envelope_refuses_even_rehashed (__main__.GenerationAuthority.test_incomplete_input_envelope_refuses_even_rehashed) ... ok
+test_input_envelope_byte_bound_before_allocation (__main__.GenerationAuthority.test_input_envelope_byte_bound_before_allocation) ... ok
+test_literal_symlink_text_must_match (__main__.GenerationAuthority.test_literal_symlink_text_must_match) ... ok
+test_metadata_extra_name_refuses (__main__.GenerationAuthority.test_metadata_extra_name_refuses) ... ok
+test_metadata_hard_alias_refuses (__main__.GenerationAuthority.test_metadata_hard_alias_refuses) ... ok
+test_metadata_manifest_hash_set_is_exact (__main__.GenerationAuthority.test_metadata_manifest_hash_set_is_exact) ... ok
+test_metadata_symlink_refuses (__main__.GenerationAuthority.test_metadata_symlink_refuses) ... ok
+test_missing_alias_declaration_refuses (__main__.GenerationAuthority.test_missing_alias_declaration_refuses) ... ok
+test_missing_explicit_ancestor_refuses (__main__.GenerationAuthority.test_missing_explicit_ancestor_refuses) ... ok
+test_missing_tree_object_refuses (__main__.GenerationAuthority.test_missing_tree_object_refuses) ... ok
+test_native_backing_owner_is_actual_caller (__main__.GenerationAuthority.test_native_backing_owner_is_actual_caller) ... ok
+test_nonprivate_native_tree_mode_refuses (__main__.GenerationAuthority.test_nonprivate_native_tree_mode_refuses) ... ok
+test_nonprivate_published_input_refuses (__main__.GenerationAuthority.test_nonprivate_published_input_refuses) ... ok
+test_overlapping_alias_groups_refuse (__main__.GenerationAuthority.test_overlapping_alias_groups_refuse) ... ok
+test_payload_bytes_must_match_published_manifest (__main__.GenerationAuthority.test_payload_bytes_must_match_published_manifest) ... ok
+test_payload_size_bound_even_with_consistent_input_hashes (__main__.GenerationAuthority.test_payload_size_bound_even_with_consistent_input_hashes) ... ok
+test_production_kind_and_claims_cannot_enter_development_reader (__main__.GenerationAuthority.test_production_kind_and_claims_cannot_enter_development_reader) ... ok
+test_record_error_after_publication (__main__.GenerationAuthority.test_record_error_after_publication) ... ok
+test_record_error_before_publication (__main__.GenerationAuthority.test_record_error_before_publication) ... ok
+test_root_metadata_is_explicit_and_bound (__main__.GenerationAuthority.test_root_metadata_is_explicit_and_bound) ... ok
+test_source_change_after_clean_record_replacement (__main__.GenerationAuthority.test_source_change_after_clean_record_replacement) ... ok
+test_source_change_after_record_publication (__main__.GenerationAuthority.test_source_change_after_record_publication) ... ok
+test_source_change_before_close (__main__.GenerationAuthority.test_source_change_before_close) ... ok
+test_source_change_before_construction (__main__.GenerationAuthority.test_source_change_before_construction) ... ok
+test_tighter_authority_unique_object_bound (__main__.GenerationAuthority.test_tighter_authority_unique_object_bound) ... ok
+test_tree_substitution_after_capture (__main__.GenerationAuthority.test_tree_substitution_after_capture) ... ok
+test_unknown_manifest_field (__main__.GenerationAuthority.test_unknown_manifest_field) ... ok
+test_unsupported_format_refuses (__main__.GenerationAuthority.test_unsupported_format_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 1.578s
+
+OK
+PASS: actual mid-capture descriptor exhaustion preserves prior output without incomplete fallback
+PASS: failed partial capture releases its temporary descriptors
+RESULT: 2 passed, 0 failed
+PASS: complete input retains exact publisher ID, declarations and actual objects
+PASS: invalid expected ID preserves a prior retained output
+PASS: other explicit generation ID cannot select a lookalike input
+PASS: invalid profile refuses before record creation
+PASS: volume identity is independent, explicit and nonzero
+PASS: actual typed construction remains development-only
+PASS: explicit aliased guest metadata binds one actual opaque object
+PASS: key uses canonical 32 ASCII generation bytes and separate requested volume/profile
+PASS: retained input survives wrapper release and supplies actual published payload bytes
+PASS: native private projection remains separate from guest owner and set-ID mode
+PASS: recorded mode-zero data denies ordinary guest access and supports the internal guest-root read policy
+PASS: published symlink text is literal and grants no host export
+PASS: read-only generation never opens a writable data route
+PASS: recorded write and truncate refuse on the published tree
+PASS: recorded ownership and mode mutation refuse on the published tree
+PASS: pathname create cannot mutate the generation
+PASS: retained link, rename and remove cannot mutate the generation
+PASS: live pathname and open-object references prevent premature close
+PASS: orderly close revalidates the retained generation and publishes its checkpoint
+PASS: actual persisted snapshot retains read-only policy and exact requested identity domains
+PASS: fresh-only generation constructor cannot silently resume an existing record store
+RESULT: 21 passed, 0 failed
+PASS: complete input retains exact publisher ID, declarations and actual objects
+PASS: invalid expected ID preserves a prior retained output
+PASS: other explicit generation ID cannot select a lookalike input
+PASS: invalid profile refuses before record creation
+PASS: volume identity is independent, explicit and nonzero
+PASS: actual typed construction remains development-only
+PASS: explicit aliased guest metadata binds one actual opaque object
+PASS: key uses canonical 32 ASCII generation bytes and separate requested volume/profile
+PASS: retained input survives wrapper release and supplies actual published payload bytes
+PASS: native private projection remains separate from guest owner and set-ID mode
+PASS: recorded mode-zero data denies ordinary guest access and supports the internal guest-root read policy
+PASS: published symlink text is literal and grants no host export
+PASS: read-only generation never opens a writable data route
+PASS: recorded write and truncate refuse on the published tree
+PASS: recorded ownership and mode mutation refuse on the published tree
+PASS: pathname create cannot mutate the generation
+PASS: retained link, rename and remove cannot mutate the generation
+PASS: live pathname and open-object references prevent premature close
+PASS: orderly close revalidates the retained generation and publishes its checkpoint
+PASS: actual persisted snapshot retains read-only policy and exact requested identity domains
+PASS: fresh-only generation constructor cannot silently resume an existing record store
+RESULT: 21 passed, 0 failed
+PASS: actual clean record replacement precedes the injected verification allocation failure
+PASS: post-publication allocation failure reports ENOMEM
+PASS: post-publication allocation failure poisons the authority
+PASS: post-publication allocation failure preserves the observed close boundary
+PASS: allocation failure and destruction retain the already replaced clean snapshot
+PASS: allocation injection leaves the published generation unchanged
+RESULT: 6 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: the actual selected record-publication boundary executed
+PASS: failure retains exactly the observed publication state without guessed cleanup
+PASS: post-publication failure retains an active checkpoint
+PASS: generic development resume also refuses the unfinished initial publication
+RESULT: 5 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: the actual selected record-publication boundary executed
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 3 passed, 0 failed
+PASS: changed development input poisons close and preserves the observed record-publication boundary
+PASS: failure retains exactly the observed publication state without guessed cleanup
+PASS: source change executed after the actual clean record replacement
+PASS: uncertain close retains the already replaced clean snapshot without claiming typed resume
+RESULT: 4 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: the actual selected record-publication boundary executed
+PASS: failure retains exactly the observed publication state without guessed cleanup
+PASS: post-publication failure retains an active checkpoint
+PASS: generic development resume also refuses the unfinished initial publication
+RESULT: 5 passed, 0 failed
+PASS: changed development input poisons close and preserves the observed record-publication boundary
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 2 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 2 passed, 0 failed
+PASS: failed binding never exposes a fresh authority
+PASS: failure retains exactly the observed publication state without guessed cleanup
+RESULT: 2 passed, 0 failed

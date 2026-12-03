@@ -9,4 +9,5 @@ add_darling_library(system_coreservices SHARED dirhelper.c NSSystemDirectories.c
 target_link_libraries(system_coreservices PRIVATE system_c system_dyld platform system_pthread system_kernel system_info)
 make_fat(system_coreservices)
 
-install(TARGETS system_coreservices DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_coreservices NAME libsystem_coreservices.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

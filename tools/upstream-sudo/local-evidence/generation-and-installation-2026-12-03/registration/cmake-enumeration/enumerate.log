@@ -1,0 +1,109 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test"
+    ],
+    "files" : 
+    [
+      "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/source/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 5,
+        "parent" : 0
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 9,
+        "parent" : 2
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 1,
+      "command" : 
+      [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/source/tests/installed-library-metadata.py"
+      ],
+      "name" : "installed_library_metadata",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 3,
+      "command" : 
+      [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/source/tests/framework-install-ownership.py"
+      ],
+      "name" : "framework_install_ownership",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/third-batch-registration-evidence/cmake-enumeration/build"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

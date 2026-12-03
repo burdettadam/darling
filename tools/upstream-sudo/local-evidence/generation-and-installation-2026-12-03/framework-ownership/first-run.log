@@ -1,0 +1,19 @@
+test_actual_system_framework_and_roots_install_only_core (__main__.FrameworkInstallOwnership.test_actual_system_framework_and_roots_install_only_core) ... ok
+test_changed_parent_alias_target_cannot_complete_the_authored_image (__main__.FrameworkInstallOwnership.test_changed_parent_alias_target_cannot_complete_the_authored_image) ... ok
+test_child_only_complete_plan_cannot_borrow_an_unselected_parent (__main__.FrameworkInstallOwnership.test_child_only_complete_plan_cannot_borrow_an_unselected_parent) ... ok
+test_component_selected_children_do_not_install_or_declare_parent_objects (__main__.FrameworkInstallOwnership.test_component_selected_children_do_not_install_or_declare_parent_objects) ... ok
+test_duplicate_shared_declarations_stay_errors_in_both_orders (__main__.FrameworkInstallOwnership.test_duplicate_shared_declarations_stay_errors_in_both_orders) ... ok
+test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources (__main__.FrameworkInstallOwnership.test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources) ... ok
+test_exact_selected_system_and_coreservices_fixture_completes_93_entries (__main__.FrameworkInstallOwnership.test_exact_selected_system_and_coreservices_fixture_completes_93_entries) ... ok
+test_legacy_children_keep_unowned_parent_install_behavior (__main__.FrameworkInstallOwnership.test_legacy_children_keep_unowned_parent_install_behavior) ... ok
+test_literal_owner_arguments_reject_omissions_duplicates_and_invalid_paths (__main__.FrameworkInstallOwnership.test_literal_owner_arguments_reject_omissions_duplicates_and_invalid_paths) ... ok
+test_managed_child_requires_explicit_parent (__main__.FrameworkInstallOwnership.test_managed_child_requires_explicit_parent) ... ok
+test_multiple_parent_versions_have_one_current_alias_owner (__main__.FrameworkInstallOwnership.test_multiple_parent_versions_have_one_current_alias_owner) ... ok
+test_no_install_child_stays_separate_from_parent_ownership (__main__.FrameworkInstallOwnership.test_no_install_child_stays_separate_from_parent_ownership) ... ok
+test_owner_defaults_to_the_child_install_component_only_when_it_matches (__main__.FrameworkInstallOwnership.test_owner_defaults_to_the_child_install_component_only_when_it_matches) ... ok
+test_owner_version_root_name_and_component_must_match (__main__.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 13.378s
+
+OK

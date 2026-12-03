@@ -1,0 +1,82 @@
+Cannot mount overlay: Operation not permitted
+Cannot mount overlay: Input/output error
+Cannot move the assembled prefix into place: Device or resource busy
+PASS: successful pair has an explicit captured state
+PASS: pair independently owns two descriptors
+PASS: successful capture retains exactly two descriptors
+PASS: both retained references identify the borrowed directories
+PASS: read-open inputs become path-only references
+PASS: both references are close-on-exec
+PASS: capture does not change or consume borrowed descriptors
+PASS: lower reference retains no read-open capability
+PASS: prefix reference retains no read-open capability
+PASS: native metadata describes directory objects
+PASS: native metadata does not project a guest owner
+PASS: pathname replacement does not redirect the retained lower
+PASS: unlinked directory remains the held object
+PASS: default state admits no references
+PASS: Root without kernel assembly reports backend unavailable
+PASS: Rootless mode admits no startup pair
+PASS: NonRoot mode admits no startup pair
+PASS: invalid mode cannot admit a pair
+PASS: failed setup binding preserves its native error
+PASS: unavailable binding cannot report a fabricated success
+PASS: invalid lower exposes neither half
+PASS: invalid prefix rolls back the captured lower
+PASS: regular-file input is not a startup directory
+PASS: symlink-object input is not followed into a directory
+PASS: native duplicate failure at either pin keeps the pair unavailable
+PASS: duplicate failure closes every temporary reference
+PASS: native duplicate failure at either pin keeps the pair unavailable
+PASS: duplicate failure closes every temporary reference
+PASS: native metadata failure at either pin preserves its error
+PASS: metadata failure retains neither half
+PASS: native metadata failure at either pin preserves its error
+PASS: metadata failure retains neither half
+PASS: unavailable statx records an error instead of admitting a pair
+PASS: missing native mount identity is explicit capture unavailability
+PASS: candidate allocation failure is nonfatal and admits neither half
+PASS: all failed captures preserve caller ownership without leaking descriptors
+PASS: independent failed captures leave an existing pair intact
+PASS: descriptor zero is a valid borrowed startup directory
+PASS: capture and reset do not consume borrowed descriptor zero
+PASS: child can release its copied references while keeping its borrowed inputs
+PASS: child cleanup leaves the parent descriptor table intact
+PASS: both retained references close on an actual native exec
+PASS: nothrow move transfers the complete pair and empties its source
+PASS: self move preserves the registration
+PASS: move assignment replaces both references together
+PASS: move assignment releases the previous pair
+PASS: reset releases the retained objects and state
+PASS: moved-from and repeated cleanup do not close a reused descriptor
+PASS: registration lifecycle leaves no native descriptor leak
+PASS: actual helper keeps one successful mount and move sequence
+PASS: mount request resolves the opened lower despite a replaced pathname
+PASS: Root registration uses a held-descriptor lower mount option
+PASS: successful assembly publishes its actual lower descriptor
+PASS: published lower is the object used by the mount request
+PASS: setup binding is path-only and close-on-exec
+PASS: successful setup can retain that exact pair
+PASS: registration outlives setup's original descriptors
+PASS: EINVAL retains the existing one-time retry sequence
+PASS: retry changes only the existing index option
+PASS: both mount attempts use the same held lower object
+PASS: successful retry publishes its held source once
+PASS: failed mount preserves existing error retry policy
+PASS: failed mount leaves output descriptor and binding status untouched
+PASS: failed mount closes its private lower binding
+PASS: failed mount preserves existing error retry policy
+PASS: failed mount leaves output descriptor and binding status untouched
+PASS: failed mount closes its private lower binding
+PASS: failed assembly move returns failure
+PASS: failed move closes both private descriptors without publishing a lower
+PASS: optional binding failure does not prevent ordinary assembly
+PASS: unavailable optional binding retains the existing pathname mount input
+PASS: failed binding never publishes a separately reopened lower
+PASS: ordinary setup can retain exact binding unavailability
+PASS: unregistered mode keeps its existing pathname source
+PASS: unregistered source is not falsely reported as descriptor-bound
+PASS: unregistered setup retains only its existing merged descriptor
+PASS: all controlled setup paths leave no descriptor leak
+PASS: native control identity is unchanged
+startup directories: 78 checks, 0 failures

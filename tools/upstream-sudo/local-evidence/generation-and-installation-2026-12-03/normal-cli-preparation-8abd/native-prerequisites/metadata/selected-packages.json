@@ -1,0 +1,343 @@
+[
+  {
+    "Package": "clang-19",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/clang-19_19.1.7-3+b1_amd64.deb",
+    "Size": "116584",
+    "SHA256": "bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4",
+    "Depends": "libc6 (>= 2.34), libclang-cpp19 (>= 1:19.1.7), libgcc-s1 (>= 3.0), libllvm19 (= 1:19.1.7-3+b1), libstdc++6 (>= 11), libstdc++-14-dev, libgcc-14-dev, libobjc-14-dev, libclang-common-19-dev (= 1:19.1.7-3+b1), llvm-19-linker-tools (= 1:19.1.7-3+b1), libclang1-19 (= 1:19.1.7-3+b1), libc6-dev, binutils"
+  },
+  {
+    "Package": "libclang-cpp19",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libclang-cpp19_19.1.7-3+b1_amd64.deb",
+    "Size": "13191148",
+    "SHA256": "a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.0), libllvm19 (= 1:19.1.7-3+b1), libstdc++6 (>= 12)"
+  },
+  {
+    "Package": "libllvm19",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libllvm19_19.1.7-3+b1_amd64.deb",
+    "Size": "25978316",
+    "SHA256": "db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57",
+    "Depends": "libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libffi8 (>= 3.4), libgcc-s1 (>= 4.3), libstdc++6 (>= 12), libxml2 (>= 2.7.4), libz3-4 (>= 4.13.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)"
+  },
+  {
+    "Package": "libclang-common-19-dev",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libclang-common-19-dev_19.1.7-3+b1_amd64.deb",
+    "Size": "739932",
+    "SHA256": "4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc"
+  },
+  {
+    "Package": "libclang1-19",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libclang1-19_19.1.7-3+b1_amd64.deb",
+    "Size": "7623496",
+    "SHA256": "4e7e2a5fe236e280d32fb529350b3c1cfd9410a964629a57ea079a314c45d7a3",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.0), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11)"
+  },
+  {
+    "Package": "llvm-19",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19_19.1.7-3+b1_amd64.deb",
+    "Size": "16385748",
+    "SHA256": "0b1b7263f4f45e261099240fdbf00fc14b42b88410fd829e041bf83ea45866cb",
+    "Depends": "llvm-19-runtime (= 1:19.1.7-3+b1), llvm-19-linker-tools (= 1:19.1.7-3+b1), libc6 (>= 2.38), libcurl4t64 (>= 7.16.2), libgcc-s1 (>= 4.3), libllvm19 (>= 1:19.1.0), libpfm4, libstdc++6 (>= 13.1), libz3-4 (>= 4.13.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)"
+  },
+  {
+    "Package": "llvm-19-runtime",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19-runtime_19.1.7-3+b1_amd64.deb",
+    "Size": "550636",
+    "SHA256": "84a9dfc277f0914cb84e6cb3d139d3eb3dfe19f06670bbdea4241e8e3d921a4e",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 12), libz3-4 (>= 4.13.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+  },
+  {
+    "Package": "llvm-19-linker-tools",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19-linker-tools_19.1.7-3+b1_amd64.deb",
+    "Size": "1263460",
+    "SHA256": "874a0a5cde797cda3e94e9310a0a9958608f526f177637414a8ce9620c804818",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.0), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11)"
+  },
+  {
+    "Package": "llvm-19-tools",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19-tools_19.1.7-3+b1_amd64.deb",
+    "Size": "510936",
+    "SHA256": "452a16286ed957c41be096624affd751ccb359de8aa80cfbb2472f6cbd16e688",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3), libstdc++6 (>= 11), libz3-4 (>= 4.13.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4), python3, python3-pygments, python3-yaml"
+  },
+  {
+    "Package": "llvm-19-dev",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19-dev_19.1.7-3+b1_amd64.deb",
+    "Size": "43120124",
+    "SHA256": "b518fad63beae8e64ec40766c634d00b64ec4ca91ed6d32b3c93efafc1b9e20d",
+    "Depends": "libc6 (>= 2.2.5), libgcc-s1 (>= 3.0), libllvm19 (= 1:19.1.7-3+b1), libstdc++6 (>= 4.1.1), libffi-dev, llvm-19 (= 1:19.1.7-3+b1), libncurses-dev, llvm-19-tools (= 1:19.1.7-3+b1), libclang-cpp19 (= 1:19.1.7-3+b1), libxml2-dev, libz3-dev"
+  },
+  {
+    "Package": "bison",
+    "Version": "2:3.8.2+dfsg-1+b2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/b/bison/bison_3.8.2+dfsg-1+b2_amd64.deb",
+    "Size": "1169636",
+    "SHA256": "ce6eb1f7aad18850e32d223a68f54bcbe756d74f138c8ec5460ad9d220f4d335",
+    "Depends": "m4, libc6 (>= 2.38)"
+  },
+  {
+    "Package": "flex",
+    "Version": "2.6.4-8.2+b4",
+    "Architecture": "amd64",
+    "Filename": "pool/main/f/flex/flex_2.6.4-8.2+b4_amd64.deb",
+    "Size": "423136",
+    "SHA256": "75f963765232c356d0a2fb70e780dfa9de2425aca036ec60eefb7fc98a2c905b",
+    "Depends": "libc6 (>= 2.38), m4"
+  },
+  {
+    "Package": "libfl2",
+    "Version": "2.6.4-8.2+b4",
+    "Architecture": "amd64",
+    "Filename": "pool/main/f/flex/libfl2_2.6.4-8.2+b4_amd64.deb",
+    "Size": "84304",
+    "SHA256": "4c6946a46df35fbf044a376f398499205d160d814806e9bec6cc7cc7cb554e77",
+    "Depends": "libc6 (>= 2.2.5)"
+  },
+  {
+    "Package": "libfl-dev",
+    "Version": "2.6.4-8.2+b4",
+    "Architecture": "amd64",
+    "Filename": "pool/main/f/flex/libfl-dev_2.6.4-8.2+b4_amd64.deb",
+    "Size": "85600",
+    "SHA256": "1b40033660656acd5c2f85d2c45a4e02bf57a0facc5e0623327474cb911b3136",
+    "Depends": "flex (= 2.6.4-8.2+b4), libfl2 (= 2.6.4-8.2+b4)"
+  },
+  {
+    "Package": "libdbus-1-3",
+    "Version": "1.16.2-2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/d/dbus/libdbus-1-3_1.16.2-2_amd64.deb",
+    "Size": "177904",
+    "SHA256": "bbcb711daff7e104b5f80f9b05475b6142674bfe65518a36a56e96a91068a3f5",
+    "Depends": "libc6 (>= 2.38), libsystemd0"
+  },
+  {
+    "Package": "libdbus-1-dev",
+    "Version": "1.16.2-2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/d/dbus/libdbus-1-dev_1.16.2-2_amd64.deb",
+    "Size": "214548",
+    "SHA256": "83767cf52f88de6d6f370cee30e717828c6fd22cb55d1fb84b38a3e911742887",
+    "Depends": "libdbus-1-3 (= 1.16.2-2), libsystemd-dev, pkgconf, xml-core (>= 0.14)"
+  },
+  {
+    "Package": "libelf1t64",
+    "Version": "0.192-4",
+    "Architecture": "amd64",
+    "Filename": "pool/main/e/elfutils/libelf1t64_0.192-4_amd64.deb",
+    "Size": "189408",
+    "SHA256": "94497b7e17b6f574a0605b380d454e20d3f01a9c63b70c2a2263f679d30053e1",
+    "Depends": "libc6 (>= 2.38), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+  },
+  {
+    "Package": "libelf-dev",
+    "Version": "0.192-4",
+    "Architecture": "amd64",
+    "Filename": "pool/main/e/elfutils/libelf-dev_0.192-4_amd64.deb",
+    "Size": "93212",
+    "SHA256": "7a67f944281523d6e3c55c1797449bab223b08665cc6ad8b51293056b65d9bd6",
+    "Depends": "libelf1t64 (= 0.192-4), zlib1g-dev, libzstd-dev"
+  },
+  {
+    "Package": "libbsd0",
+    "Version": "0.12.2-2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libb/libbsd/libbsd0_0.12.2-2_amd64.deb",
+    "Size": "130968",
+    "SHA256": "e5a85986fa6bec3307ab1bc860736b478b331882bc45e17675a7bdf88eecb43a",
+    "Depends": "libc6 (>= 2.38), libmd0 (>= 1.0.3-2)"
+  },
+  {
+    "Package": "libbsd-dev",
+    "Version": "0.12.2-2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libb/libbsd/libbsd-dev_0.12.2-2_amd64.deb",
+    "Size": "257952",
+    "SHA256": "6cd56a2ee4f5cb0cb3c97fe92f98fe263d80ba7c27c92e935a433014f1015c1d",
+    "Depends": "libbsd0 (= 0.12.2-2), libmd-dev"
+  },
+  {
+    "Package": "libmd0",
+    "Version": "1.1.0-2+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libm/libmd/libmd0_1.1.0-2+b1_amd64.deb",
+    "Size": "36272",
+    "SHA256": "7244ec3839b61fac0c1884fe08aaa040f26e8f1f35f1f5d3482eacefd30d1b44",
+    "Depends": "libc6 (>= 2.33)"
+  },
+  {
+    "Package": "libmd-dev",
+    "Version": "1.1.0-2+b1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libm/libmd/libmd-dev_1.1.0-2+b1_amd64.deb",
+    "Size": "55328",
+    "SHA256": "94904db4c531e3a7ec42a1ad0be8a2a9a2b6d2ac8c4e3b1c1d24853ea0be49c8",
+    "Depends": "libmd0 (= 1.1.0-2+b1)"
+  },
+  {
+    "Package": "libudev1",
+    "Version": "257.13-1~deb13u1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/s/systemd/libudev1_257.13-1~deb13u1_amd64.deb",
+    "Size": "152300",
+    "SHA256": "5d41c284f5a93b05bc7d648b61a02dd2bb9ff05b2261ad1a8b7d96044a0cfa88",
+    "Depends": "libc6 (>= 2.38), libcap2 (>= 1:2.10)"
+  },
+  {
+    "Package": "libudev-dev",
+    "Version": "257.13-1~deb13u1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/s/systemd/libudev-dev_257.13-1~deb13u1_amd64.deb",
+    "Size": "75256",
+    "SHA256": "73c3ed98a435ec420b327ef267d89ece81bf23c2c19391265bb4f261cbf5d558",
+    "Depends": "libcap-dev, libudev1 (= 257.13-1~deb13u1)"
+  },
+  {
+    "Package": "libfuse2t64",
+    "Version": "2.9.9-9",
+    "Architecture": "amd64",
+    "Filename": "pool/main/f/fuse/libfuse2t64_2.9.9-9_amd64.deb",
+    "Size": "120780",
+    "SHA256": "e60474070e983693ac461af291b876c2304340f75a6b8379a3ba017e4848341e",
+    "Depends": "libc6 (>= 2.38)"
+  },
+  {
+    "Package": "libfuse-dev",
+    "Version": "2.9.9-9",
+    "Architecture": "amd64",
+    "Filename": "pool/main/f/fuse/libfuse-dev_2.9.9-9_amd64.deb",
+    "Size": "1022276",
+    "SHA256": "0aba850c04c422c1fad424104c49121acd92c44f729e375ea7b0a3733c41422c",
+    "Depends": "libfuse2t64 (= 2.9.9-9), libselinux-dev"
+  },
+  {
+    "Package": "libcap2",
+    "Version": "1:2.75-10+deb13u1+b3",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libc/libcap2/libcap2_2.75-10+deb13u1+b3_amd64.deb",
+    "Size": "28988",
+    "SHA256": "89fc4d34fc7a28ad6f0fcd0c561ab253b9dedf6f77f5a000b47c276c8295bf67",
+    "Depends": "libc6 (>= 2.38)"
+  },
+  {
+    "Package": "libcap-dev",
+    "Version": "1:2.75-10+deb13u1+b3",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libc/libcap2/libcap-dev_2.75-10+deb13u1+b3_amd64.deb",
+    "Size": "545636",
+    "SHA256": "795983cf2cbc2e12e9440383d701229966c35bc40712ccbfd03e5c93d9af619d",
+    "Depends": "libcap2 (= 1:2.75-10+deb13u1+b3), libc6 (>= 2.38)"
+  },
+  {
+    "Package": "libffi-dev",
+    "Version": "3.4.8-2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libf/libffi/libffi-dev_3.4.8-2_amd64.deb",
+    "Size": "61136",
+    "SHA256": "76b2b80193a656733e1408ebec5371334be5fd48eb5f50ab99d6baf6081d0f1b",
+    "Depends": "libffi8 (= 3.4.8-2)"
+  },
+  {
+    "Package": "zlib1g-dev",
+    "Version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/z/zlib/zlib1g-dev_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+    "Size": "919568",
+    "SHA256": "88ebb839a7a54c97dceb647e2a2bfa2451d6f440801ceef3d56f654022637eb9",
+    "Depends": "zlib1g (= 1:1.3.dfsg+really1.3.1-1+deb13u1), libc6-dev | libc-dev"
+  },
+  {
+    "Package": "libzstd-dev",
+    "Version": "1.5.7+dfsg-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libz/libzstd/libzstd-dev_1.5.7+dfsg-1_amd64.deb",
+    "Size": "371112",
+    "SHA256": "de5f8aabcf4cb5cd1b441495ea4c24838e88ecbb30ae22c032a1b3b68a9d6f1e",
+    "Depends": "libzstd1 (= 1.5.7+dfsg-1)"
+  },
+  {
+    "Package": "libedit2",
+    "Version": "3.1-20250104-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libe/libedit/libedit2_3.1-20250104-1_amd64.deb",
+    "Size": "93832",
+    "SHA256": "b002ea172b9c1e34a67bc497c523c67bb74c3f0a4e98113cb083990a1f1d3bfe",
+    "Depends": "libbsd0 (>= 0.1.3), libc6 (>= 2.38), libtinfo6 (>= 6)"
+  },
+  {
+    "Package": "libxml2",
+    "Version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libx/libxml2/libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3_amd64.deb",
+    "Size": "699724",
+    "SHA256": "e0c6b63ce4602a036a526f60fe5e6c1586710688058d98fc1001b9b3147b7efd",
+    "Depends": "libc6 (>= 2.38), liblzma5 (>= 5.1.1alpha+20120614), zlib1g (>= 1:1.2.3.4)"
+  },
+  {
+    "Package": "libxml2-dev",
+    "Version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libx/libxml2/libxml2-dev_2.12.7+dfsg+really2.9.14-2.1+deb13u3_amd64.deb",
+    "Size": "794724",
+    "SHA256": "2d1a5825cabb43cf4be6848a4acc4a73c50d9c3740ab0c76e2fed80a3e5c6398",
+    "Depends": "libxml2 (= 2.12.7+dfsg+really2.9.14-2.1+deb13u3)"
+  },
+  {
+    "Package": "libz3-4",
+    "Version": "4.13.3-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/z/z3/libz3-4_4.13.3-1_amd64.deb",
+    "Size": "8560036",
+    "SHA256": "71383373523ef62d47eccf660cf6535c3febcbb3f88e54cb7a43124014b57359",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.4), libstdc++6 (>= 14)"
+  },
+  {
+    "Package": "libz3-dev",
+    "Version": "4.13.3-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/z/z3/libz3-dev_4.13.3-1_amd64.deb",
+    "Size": "106528",
+    "SHA256": "df63eae0c0b2a4d59577b2f36fe2521cb11aa2955e6fb242441603e5ae1cf757",
+    "Depends": "libz3-4 (= 4.13.3-1)"
+  },
+  {
+    "Package": "libpfm4",
+    "Version": "4.13.0+git99-gc5587f9-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libp/libpfm4/libpfm4_4.13.0+git99-gc5587f9-1_amd64.deb",
+    "Size": "371144",
+    "SHA256": "55f0d470f5bdd63061593180c5b34bcb9cefdb09b4cfc9c67b3cb170b0162525",
+    "Depends": "libc6 (>= 2.14)"
+  },
+  {
+    "Package": "ninja-build",
+    "Version": "1.12.1-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/n/ninja-build/ninja-build_1.12.1-1_amd64.deb",
+    "Size": "142132",
+    "SHA256": "bc172ce9270bd6fcd6d5335a83ff9d3c7ba0d13ec624cfdfa1b5aa06901dc453",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)"
+  }
+]

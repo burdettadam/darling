@@ -1,0 +1,396 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7b9cfec..e569d69 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -144,6 +144,11 @@ add_executable(darlingserver
+ 	src/filesystem-object.cpp
+ 	src/startup-directories.cpp
+ 	src/guest-metadata.cpp
++	src/image-generation.cpp
++	src/filesystem-records.cpp
++	src/filesystem-authority.cpp
++	src/filesystem-path-context.cpp
++	src/filesystem-path-resolver.cpp
+ 	src/protected-installation.cpp
+ 	src/readable-object.cpp
+ 	src/run-mode.cpp
+diff --git a/internal-include/darlingserver/filesystem-authority.hpp b/internal-include/darlingserver/filesystem-authority.hpp
+index 3403554..62841ef 100644
+--- a/internal-include/darlingserver/filesystem-authority.hpp
++++ b/internal-include/darlingserver/filesystem-authority.hpp
+@@ -2,12 +2,14 @@
+ #define _DARLINGSERVER_FILESYSTEM_AUTHORITY_HPP_
+ 
+ #include <darlingserver/filesystem-records.hpp>
++#include <functional>
+ #include <memory>
+ #include <optional>
+ 
+ namespace DarlingServer::Filesystem {
+ struct AuthorityState;
+ struct AuthorityReference;
++class PublishedGeneration;
+ 
+ // Internal inputs only. A later authenticated adapter must sample Process
+ // credentials before acquiring the volume lock. No RPC accepts this struct.
+@@ -57,6 +59,9 @@ public:
+ // unsupported and detected mismatches withdraw reads as well as mutations.
+ class FilesystemAuthority {
+ 	std::shared_ptr<AuthorityState> _state;
++	static int seedDevelopmentBound(int root, int stage, int store, const ComponentVolume& volume,
++		const std::vector<ExplicitSeed>& seeds, const std::vector<Records::Key>& expectedKeys,
++		std::function<int()> revalidate, std::shared_ptr<Records::Faults> faults, FilesystemAuthority& output);
+ 	int createImpl(const RecordedReference& directory, const std::string& name,
+ 		const OperationCredentials& credentials, Records::Kind kind, uint16_t mode,
+ 		const std::string& symlinkTarget, DataAccess initialAccess, RecordedReference& output, bool retained);
+@@ -77,6 +82,14 @@ public:
+ 		std::shared_ptr<Records::Faults> faults, FilesystemAuthority& output);
+ 	static int resumeDevelopment(int borrowedRoot, int borrowedPrivateStage, int borrowedStore,
+ 		const ComponentVolume& volume, std::shared_ptr<Records::Faults> faults, FilesystemAuthority& output);
++	// Fresh-only, read-only development join. The exact root and declarations
++	// come from one retained published input; no alternate root is accepted.
++	// A production generation cannot use this route. There is deliberately no
++	// typed generation resume until the exact manifest binding is persisted.
++	static int seedDevelopmentGeneration(const PublishedGeneration& generation,
++		int borrowedPrivateStage, int borrowedStore, const Records::VolumeId& volume,
++		Records::NativeHandleProfile profile, std::shared_ptr<Records::Faults> faults,
++		FilesystemAuthority& output);
+ 	static int productionActivationStatus() noexcept;
+ 	ComponentState state() const noexcept;
+ 	CloseStatus closeStatus() const noexcept;
+diff --git a/src/filesystem-authority.cpp b/src/filesystem-authority.cpp
+index cdb60e5..ccb1a40 100644
+--- a/src/filesystem-authority.cpp
++++ b/src/filesystem-authority.cpp
+@@ -166,6 +166,9 @@ struct AuthorityState : std::enable_shared_from_this<AuthorityState> {
+ 	FD rootDirectory, stagingDirectory;
+ 	uint64_t mountId = 0;
+ 	Nodes nodes;
++	// Nonempty only for the typed fresh published-generation constructor.
++	// Retains that input's read-only pins and exact content binding through close.
++	std::function<int()> revalidateImage;
+ 
+ 	template<class Function> int perform(Function function) {
+ 		std::lock_guard<std::mutex> lock(mutex);
+@@ -341,11 +344,15 @@ AuthorityReference::~AuthorityReference() { --owner->issued; }
+ 
+ namespace {
+ int construct(int root, int stage, int store, const ComponentVolume& configuration,
+-	const std::vector<ExplicitSeed>* seeds, std::shared_ptr<Faults> faults, std::shared_ptr<AuthorityState>& output) {
++	const std::vector<ExplicitSeed>* seeds, std::shared_ptr<Faults> faults, std::shared_ptr<AuthorityState>& output,
++	const std::vector<Key>* expectedKeys = nullptr, std::function<int()> revalidate = {}) {
+ 	try {
+ 		if (!validNativeHandleProfile(configuration.handleProfile)) return -EINVAL;
++		if (expectedKeys && (!seeds || !configuration.readOnly || expectedKeys->size() != seeds->size() || !revalidate)) return -EINVAL;
+ 		if (!getuid() || getuid() != geteuid() || !getgid() || getgid() != getegid()) return -EPERM;
+ 		auto state = std::make_shared<AuthorityState>(); state->configuration = configuration;
++		state->revalidateImage = std::move(revalidate);
++		if (state->revalidateImage) { int error = state->revalidateImage(); if (error) return error; }
+ 		int error = privateDirectory(root, state->rootDirectory); if (error) return error;
+ 		error = privateDirectory(stage, state->stagingDirectory); if (error) return error;
+ 		error = distinctDirectories(state->rootDirectory.fd(), state->stagingDirectory.fd(), store); if (error) return error;
+@@ -373,9 +380,12 @@ int construct(int root, int stage, int store, const ComponentVolume& configurati
+ 		if (seeds) {
+ 			if (seeds->size() != paths.size() || seeds->empty()) return -ENODATA;
+ 			std::set<std::string> declared; std::map<Key, Metadata> metadata;
++			size_t index = 0;
+ 			for (const auto& seed : *seeds) {
+ 				auto found = paths.find(seed.path);
+ 				if (found == paths.end() || !declared.insert(seed.path).second || seed.metadata.kind != state->nodes.at(found->second)->kind) return -EINVAL;
++				if (expectedKeys && (*expectedKeys)[index] != found->second) return -ESTALE;
++				++index;
+ 				auto inserted = metadata.emplace(found->second, seed.metadata);
+ 				if (!inserted.second && !(inserted.first->second == seed.metadata)) return -EINVAL;
+ 			}
+@@ -398,12 +408,27 @@ int construct(int root, int stage, int store, const ComponentVolume& configurati
+ 		}
+ 		// A persisted active session encloses every operation. Restart requires a
+ 		// later successful orderly-close checkpoint, even if no operation ran.
++		if (state->revalidateImage) { error = state->revalidateImage(); if (error) return error; }
+ 		error = state->store.publish(state->snapshot); if (error) return error;
++		// A change after publication must not expose authority. Leave the active
++		// checkpoint in place: generic resume refuses it, and no cleanup guesses
++		// remove a caller-owned record file after the publication boundary.
++		if (state->revalidateImage) { error = state->revalidateImage(); if (error) return error; }
+ 		output = std::move(state); return 0;
+ 	} catch (const std::bad_alloc&) { return -ENOMEM; }
+ }
+ }
+ 
++int FilesystemAuthority::seedDevelopmentBound(int root, int stage, int store, const ComponentVolume& volume,
++	const std::vector<ExplicitSeed>& seeds, const std::vector<Records::Key>& expectedKeys,
++	std::function<int()> revalidate, std::shared_ptr<Records::Faults> faults, FilesystemAuthority& output) {
++	if (output._state && output._state->phase != ComponentState::Closed) return -EBUSY;
++	std::shared_ptr<AuthorityState> state;
++	int error = construct(root, stage, store, volume, &seeds, std::move(faults), state, &expectedKeys, std::move(revalidate));
++	if (!error) output._state = std::move(state);
++	return error;
++}
++
+ int FilesystemAuthority::seedDevelopment(int root, int stage, int store, const ComponentVolume& volume,
+ 	const std::vector<ExplicitSeed>& seeds, std::shared_ptr<Faults> faults, FilesystemAuthority& output) {
+ 	if (output._state && output._state->phase != ComponentState::Closed) return -EBUSY;
+@@ -874,15 +899,21 @@ int FilesystemAuthority::close() {
+ 		}
+ 		std::vector<std::string> staged; error = names(_state->stagingDirectory.fd(), staged); if (error) return _state->poison(error);
+ 		if (!staged.empty()) return _state->poison(-EUCLEAN);
++		if (_state->revalidateImage) { error = _state->revalidateImage(); if (error) return _state->poison(error); }
+ 		next.clean = true; _state->mutating = true;
+ 		error = _state->store.publish(next);
+ 		if (error) {
+ 			if (_state->store.publicationRenamed()) _state->closeState = CloseStatus::IndeterminateAfterRename;
+ 			return error;
+ 		}
++		if (_state->revalidateImage) {
++			error = _state->revalidateImage();
++			if (error) { _state->closeState = CloseStatus::IndeterminateAfterRename; return _state->poison(error); }
++		}
+ 		_state->closeState = CloseStatus::Confirmed;
+ 		_state->snapshot = std::move(next); _state->phase = ComponentState::Closed;
+ 		_state->nodes.clear(); _state->rootDirectory = FD(); _state->stagingDirectory = FD(); _state->store = Store();
++		_state->revalidateImage = {};
+ 		return 0;
+ 	});
+ }
+diff --git a/src/guest-metadata.cpp b/src/guest-metadata.cpp
+index ff07a03..70a5a99 100644
+--- a/src/guest-metadata.cpp
++++ b/src/guest-metadata.cpp
+@@ -1,4 +1,5 @@
+ #include <darlingserver/guest-metadata.hpp>
++#include <darlingserver/metadata-parser.hpp>
+ #include <darlingserver/protected-installation.hpp>
+ 
+ #include <openssl/evp.h>
+@@ -37,49 +38,10 @@ ObjectIdentity objectIdentity(const NativeMetadata& native) {
+ 	return {native.mountId, native.deviceMajor, native.deviceMinor, native.inode};
+ }
+ 
+-bool decodeDigest(std::string_view text, DeclarationGeneration& output) {
+-	if (text.size() != output.size() * 2) return false;
+-	for (size_t index = 0; index < output.size(); ++index) {
+-		unsigned value = 0;
+-		for (unsigned half = 0; half < 2; ++half) {
+-			char c = text[index * 2 + half];
+-			if (c >= '0' && c <= '9') value = value * 16 + (c - '0');
+-			else if (c >= 'a' && c <= 'f') value = value * 16 + (c - 'a') + 10;
+-			else return false;
+-		}
+-		output[index] = value;
+-	}
+-	return true;
+-}
+-
+-bool componentValid(const std::string& value) {
+-	if (value.empty() || value.size() > 64) return false;
+-	auto alnum = [](unsigned char c) {
+-		return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
+-	};
+-	if (!alnum(value[0])) return false;
+-	std::string upper;
+-	for (unsigned char c : value) {
+-		if (!alnum(c) && c != '_' && c != '.' && c != '+' && c != '-') return false;
+-		upper += (c >= 'a' && c <= 'z') ? c - 'a' + 'A' : c;
+-	}
+-	return upper != "0" && upper != "OFF" && upper != "NO" && upper != "FALSE" &&
+-		upper != "N" && upper != "IGNORE" && upper != "NOTFOUND" &&
+-		!(value.size() >= 9 && value.compare(value.size() - 9, 9, "-NOTFOUND") == 0);
+-}
+-
+-bool pathValid(const std::string& path) {
+-	if (path.empty() || path.size() > 4095 || path.front() == '/' || path.back() == '/') return false;
+-	size_t start = 0, depth = 0;
+-	while (start < path.size()) {
+-		size_t end = path.find('/', start);
+-		if (end == std::string::npos) end = path.size();
+-		std::string_view part(path.data() + start, end - start);
+-		if (part.empty() || part == "." || part == ".." || ++depth > 64) return false;
+-		start = end + 1;
+-	}
+-	return true;
+-}
++using MetadataParsing::decodeDigest;
++using MetadataParsing::componentValid;
++using MetadataParsing::pathValid;
++using MetadataParsing::digest;
+ 
+ int validateSet(const std::vector<Declaration>& entries) {
+ 	std::map<std::string, Declaration::Kind> paths;
+@@ -100,107 +62,7 @@ int validateSet(const std::vector<Declaration>& entries) {
+ // Schema-directed JSON reader: no generic recursion, numeric coercion, Unicode
+ // normalization or ignored fields. This small input language matches the CMake
+ // producer's documented ASCII schema, including ordinary JSON string escapes.
+-class Parser {
+-	std::string_view _bytes;
+-	size_t _at = 0;
+-	void whitespace() {
+-		while (_at < _bytes.size() && (_bytes[_at] == ' ' || _bytes[_at] == '\n' ||
+-			_bytes[_at] == '\r' || _bytes[_at] == '\t')) ++_at;
+-	}
+-	bool take(char c) {
+-		whitespace();
+-		if (_at == _bytes.size() || _bytes[_at] != c) return false;
+-		++_at;
+-		return true;
+-	}
+-	bool word(std::string_view value) {
+-		whitespace();
+-		if (_bytes.substr(_at, value.size()) != value) return false;
+-		_at += value.size();
+-		return true;
+-	}
+-	bool number(uint32_t& result) {
+-		whitespace();
+-		size_t start = _at;
+-		uint64_t value = 0;
+-		while (_at < _bytes.size() && _bytes[_at] >= '0' && _bytes[_at] <= '9') {
+-			value = value * 10 + (_bytes[_at++] - '0');
+-			if (value > UINT32_MAX) return false;
+-		}
+-		if (start == _at || (_at - start > 1 && _bytes[start] == '0')) return false;
+-		result = static_cast<uint32_t>(value);
+-		return true;
+-	}
+-	bool string(std::string& result, size_t limit = 4095) {
+-		if (!take('"')) return false;
+-		std::string value;
+-		while (_at < _bytes.size()) {
+-			unsigned char c = _bytes[_at++];
+-			if (c == '"') { result = std::move(value); return true; }
+-			if (c == '\\') {
+-				if (_at == _bytes.size()) return false;
+-				c = _bytes[_at++];
+-				if (c == 'u') {
+-					unsigned decoded = 0;
+-					for (unsigned i = 0; i < 4; ++i) {
+-						if (_at == _bytes.size()) return false;
+-						unsigned char h = _bytes[_at++];
+-						unsigned digit;
+-						if (h >= '0' && h <= '9') digit = h - '0';
+-						else if (h >= 'a' && h <= 'f') digit = h - 'a' + 10;
+-						else if (h >= 'A' && h <= 'F') digit = h - 'A' + 10;
+-						else return false;
+-						decoded = decoded * 16 + digit;
+-					}
+-					if (decoded < 0x20 || decoded > 0x7e) return false;
+-					c = decoded;
+-				} else if (c != '"' && c != '\\' && c != '/') return false;
+-			}
+-			if (c < 0x20 || c > 0x7e || value.size() == limit) return false;
+-			value += c;
+-		}
+-		return false;
+-	}
+-	template<class Visitor> bool object(Visitor visitor, std::set<std::string>& keys) {
+-		if (!take('{')) return false;
+-		if (take('}')) return true;
+-		do {
+-			std::string key;
+-			if (!string(key, 32) || !keys.insert(key).second || !take(':') || !visitor(key)) return false;
+-			if (take('}')) return true;
+-		} while (take(','));
+-		return false;
+-	}
+-	bool entry(Declaration& entry) {
+-		std::set<std::string> keys;
+-		if (!object([&](const std::string& key) {
+-			if (key == "path") return string(entry.path) && pathValid(entry.path);
+-			if (key == "uid") return number(entry.uid) && entry.uid != UINT32_MAX;
+-			if (key == "gid") return number(entry.gid) && entry.gid != UINT32_MAX;
+-			if (key == "target") return string(entry.target) && !entry.target.empty();
+-			std::string value;
+-			if (key == "type") {
+-				if (!string(value, 9)) return false;
+-				if (value == "file") entry.kind = Declaration::Kind::File;
+-				else if (value == "directory") entry.kind = Declaration::Kind::Directory;
+-				else if (value == "symlink") entry.kind = Declaration::Kind::Symlink;
+-				else return false;
+-				return true;
+-			}
+-			if (key == "mode") {
+-				if (!string(value, 4) || value.size() != 4) return false;
+-				for (char digit : value) {
+-					if (digit < '0' || digit > '7') return false;
+-					entry.mode = (entry.mode << 3) | (digit - '0');
+-				}
+-				return true;
+-			}
+-			return false;
+-		}, keys)) return false;
+-		std::set<std::string> required{"path", "type", "uid", "gid", "mode"};
+-		if (entry.kind == Declaration::Kind::Symlink) required.insert("target");
+-		return keys == required;
+-	}
++class Parser : private MetadataParsing::Reader {
+ 	bool payload(InstallationDeclarations::PayloadDigest& entry) {
+ 		std::set<std::string> keys;
+ 		if (!object([&](const std::string& key) {
+@@ -219,7 +81,7 @@ class Parser {
+ 	}
+ 
+ public:
+-	explicit Parser(std::string_view bytes): _bytes(bytes) {}
++	explicit Parser(std::string_view bytes): Reader(bytes) {}
+ 	int parse(std::string& component, std::vector<Declaration>& entries) {
+ 		std::set<std::string> keys;
+ 		int error = -EINVAL;
+@@ -357,15 +219,6 @@ int catalogNames(int directory, std::vector<std::string>& names, bool& hasManife
+ 	return 0;
+ }
+ 
+-int digest(std::string_view bytes, DeclarationGeneration& output) {
+-	DeclarationGeneration candidate{};
+-	unsigned length = 0;
+-	if (EVP_Digest(bytes.data(), bytes.size(), candidate.data(), &length, EVP_sha256(), nullptr) != 1 ||
+-		length != candidate.size()) return -EIO;
+-	output = candidate;
+-	return 0;
+-}
+-
+ int bindObject(int lower, const Declaration& declaration, bool protect, Object& output) {
+ 	Object candidate;
+ 	int error;
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index c7a2f05..bd6b04b 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -525,6 +525,24 @@ foreach(topic filesystem_records filesystem_account filesystem_authority filesys
+ 	set_tests_properties(darlingserver_${topic} PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+ endforeach()
+ 
++# Complete Python publication consumed by the retained C++ reader and authority.
++# Requires the enclosing Darling checkout, whose actual publisher supplies input.
++add_executable(dserver_image_generation_authority_test ${host}/image_generation_authority_test.cpp
++	${root}/src/image-generation.cpp ${root}/src/guest-metadata.cpp ${root}/src/startup-directories.cpp
++	${root}/src/protected-installation.cpp ${root}/src/filesystem-object.cpp ${root}/src/readable-object.cpp
++	${root}/src/filesystem-authority.cpp ${root}/src/filesystem-records.cpp
++	${root}/src/filesystem-path-context.cpp ${root}/src/filesystem-path-resolver.cpp ${root}/src/utility.cpp)
++target_compile_options(dserver_image_generation_authority_test PRIVATE -std=c++17 -pthread -Wall -Wextra -Werror)
++target_link_options(dserver_image_generation_authority_test PRIVATE -pthread)
++target_include_directories(dserver_image_generation_authority_test PRIVATE ${root}/internal-include)
++if (NOT OPENSSL_INCLUDE_DIR STREQUAL "/usr/include")
++	target_include_directories(dserver_image_generation_authority_test PRIVATE ${OPENSSL_INCLUDE_DIR})
++endif()
++target_link_libraries(dserver_image_generation_authority_test PRIVATE ${OPENSSL_CRYPTO_LIBRARY})
++add_test(NAME darlingserver_image_generation_authority
++	COMMAND python3 -B ${root}/../../../tests/image-generation-authority.py --consumer $<TARGET_FILE:dserver_image_generation_authority_test>)
++set_tests_properties(darlingserver_image_generation_authority PROPERTIES TIMEOUT 90 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
++
+ # Current-Process credential snapshots and the basic process-info transport.
+ add_custom_command(
+ 	OUTPUT ${gen}/process_info_snapshot.inc ${gen}/process_info_call.inc
+diff --git a/tests/run-host.sh b/tests/run-host.sh
+index 8630798..58343a0 100755
+--- a/tests/run-host.sh
++++ b/tests/run-host.sh
+@@ -86,6 +86,10 @@ case $test in
+ 		sh "$here/run-filesystem-path-mutations.sh" "$root"
+ 		exit $?
+ 		;;
++	image_generation_authority)
++		sh "$here/run-image-generation-authority.sh" "$root"
++		exit $?
++		;;
+ 	registry)
+ 		registry_flags=
+ 		if grep -q 'BeforePublication' "$root/internal-include/darlingserver/registry.hpp"; then

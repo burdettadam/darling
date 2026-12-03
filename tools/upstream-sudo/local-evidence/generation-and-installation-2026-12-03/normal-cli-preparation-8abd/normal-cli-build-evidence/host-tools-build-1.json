@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--target",
+    "x86_64-apple-darwin20-ld",
+    "x86_64-apple-darwin20-ar",
+    "ranlib",
+    "lipo",
+    "adhoc-sign",
+    "--parallel",
+    "2"
+  ],
+  "source_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "exit_code": 0,
+  "seconds": 49.872,
+  "log": "host-tools-build-1.log",
+  "system_installation": false,
+  "guest_execution": false,
+  "full_build": false
+}

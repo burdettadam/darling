@@ -4,6 +4,7 @@ include(swift_dylib_map)
 include(darling_open_source_sdk)
 include(InstallSymlink)
 include(darling_guest_metadata)
+include(darling_framework_ownership)
 
 # These are authored installation values, not a translation of the native files.
 # Shared parent framework links and ancestors above the version remain outside
@@ -97,8 +98,11 @@ define_property(TARGET PROPERTY DYLIB_INSTALL_NAME BRIEF_DOCS "Stores the DYLIB_
 	FULL_DOCS "Used to make reexporting child frameworks less painful.")
 
 function(add_framework name)
-	cmake_parse_arguments(FRAMEWORK "CURRENT_VERSION;FAT;PRIVATE;IOSSUPPORT;IOSSUPPORT_ALIAS;CIRCULAR;NO_INSTALL" "VERSION;LINK_FLAGS;PARENT;PARENT_VERSION;TARGET_NAME;PARENT_COMPONENT;PARENT_DIR"
+	cmake_parse_arguments(FRAMEWORK "CURRENT_VERSION;FAT;PRIVATE;IOSSUPPORT;IOSSUPPORT_ALIAS;CIRCULAR;NO_INSTALL;PARENT_MANAGED" "VERSION;LINK_FLAGS;PARENT;PARENT_VERSION;TARGET_NAME;PARENT_COMPONENT;PARENT_DIR"
 		"SOURCES;DEPENDENCIES;CIRCULAR_DEPENDENCIES;RESOURCES;UPWARD_DEPENDENCIES;OBJECTS;STRONG_DEPENDENCIES" ${ARGN})
+	if(FRAMEWORK_PARENT_MANAGED AND NOT DEFINED FRAMEWORK_PARENT)
+		message(FATAL_ERROR "Guest framework ownership: PARENT_MANAGED requires PARENT")
+	endif()
 
 	if (FRAMEWORK_NO_INSTALL)
 		set(EXCLUDE_FROM_ALL_ARG "EXCLUDE_FROM_ALL")
@@ -146,9 +150,19 @@ function(add_framework name)
 		else()
 			set(COMPONENT_ARG "")
 		endif()
-		InstallSymlink(Versions/Current/Frameworks
-			"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${FRAMEWORK_PARENT}.framework/Frameworks"
-			${EXCLUDE_FROM_ALL_ARG} ${COMPONENT_ARG})
+		if(FRAMEWORK_PARENT_MANAGED)
+			if(DEFINED FRAMEWORK_PARENT_COMPONENT)
+				set(parent_owner_component "${FRAMEWORK_PARENT_COMPONENT}")
+			else()
+				_darling_framework_install_component(parent_owner_component)
+			endif()
+			_darling_require_framework_children_owner("${root_dir}" "${FRAMEWORK_PARENT}"
+				"${FRAMEWORK_PARENT_VERSION}" "${parent_owner_component}")
+		else()
+			InstallSymlink(Versions/Current/Frameworks
+				"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${FRAMEWORK_PARENT}.framework/Frameworks"
+				${EXCLUDE_FROM_ALL_ARG} ${COMPONENT_ARG})
+		endif()
 		set(root_dir "${root_dir}/${FRAMEWORK_PARENT}.framework/Versions/${FRAMEWORK_PARENT_VERSION}/Frameworks")
 	endif(DEFINED FRAMEWORK_PARENT)
 

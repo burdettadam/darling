@@ -11,6 +11,8 @@ add_framework(OSServices
 	CURRENT_VERSION
 	VERSION ${SUBFRAMEWORK_VERSION}
 	PARENT "CoreServices"
+	PARENT_MANAGED
+	PARENT_COMPONENT cli_gui_common
 
 	SOURCES
 		Power.c

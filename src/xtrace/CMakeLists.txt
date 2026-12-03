@@ -31,7 +31,8 @@ if (TARGET_x86_64)
 	set_target_properties(xtracelib PROPERTIES OUTPUT_NAME "xtrace")
 	target_link_libraries(xtracelib system)
 
-	install(TARGETS xtracelib DESTINATION libexec/darling/usr/lib/darling)
+	darling_install_guest_dylib(TARGET xtracelib NAME libxtrace.dylib
+		DESTINATION usr/lib/darling COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 	install(FILES xtrace DESTINATION libexec/darling/usr/bin
 	    PERMISSIONS
 	    OWNER_READ OWNER_WRITE OWNER_EXECUTE

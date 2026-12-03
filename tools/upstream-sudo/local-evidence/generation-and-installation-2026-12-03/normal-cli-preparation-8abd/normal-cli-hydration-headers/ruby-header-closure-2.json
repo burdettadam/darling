@@ -1,0 +1,18 @@
+{
+  "repository": "src/external/ruby",
+  "pin": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+  "added_patterns": [
+    "/ruby/include/",
+    "/ruby/COPYING",
+    "/ruby/BSDL",
+    "/ruby/.gitattributes"
+  ],
+  "command": [
+    "git",
+    "read-tree",
+    "-mu",
+    "HEAD"
+  ],
+  "exit_code": 0,
+  "seconds": 20.957
+}

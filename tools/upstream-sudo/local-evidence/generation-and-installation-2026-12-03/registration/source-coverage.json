@@ -1,0 +1,716 @@
+{
+  "runner_sha256": "95fb5f5253ed282ca4782c21280d349fb42c1620fbcb62f595d020747eb41841",
+  "input_manifests": [
+    {
+      "path": "/workspace/scratch/77906fa79d60/installed-library-metadata-evidence/current.json",
+      "sha256": "77becd02558af66ad47ebab2e13f1fc9ce799ecd97054f219950504890d88e91"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/framework-ownership-evidence/final-source-before.json",
+      "sha256": "9f9871eb22a92bd17ceb54174805c516ff135183c6736d535cbdb83f25d36d8d"
+    }
+  ],
+  "expected_root_inputs": [
+    "CMakeLists.txt",
+    "cmake/InstallSymlink.cmake",
+    "cmake/architecture.cmake",
+    "cmake/darling_complete_image.cmake",
+    "cmake/darling_framework.cmake",
+    "cmake/darling_framework_ownership.cmake",
+    "cmake/darling_guest_metadata.cmake",
+    "cmake/darling_install_library.cmake",
+    "cmake/darling_lib.cmake",
+    "cmake/darling_library_directories.cmake",
+    "cmake/darling_parse_components.cmake",
+    "cmake/dsym.cmake",
+    "cmake/guest-metadata-payloads.py",
+    "cmake/use_ld64.cmake",
+    "cmake/wrap_elf.cmake",
+    "src/CMakeLists.txt",
+    "src/duct/src/CMakeLists.txt",
+    "src/frameworks/CMakeLists.txt",
+    "src/frameworks/CoreServices/CMakeLists.txt",
+    "src/frameworks/CoreServices/Info.plist",
+    "src/frameworks/CoreServices/SystemVersion.plist.in",
+    "src/frameworks/CoreServices/SystemVersionCompat.plist.in",
+    "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/CarbonCore/Info.plist",
+    "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/DictionaryServices/Info.plist",
+    "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/Metadata/Info.plist",
+    "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+    "src/frameworks/CoreServices/src/SearchKit/Info.plist",
+    "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+    "src/frameworks/System/CMakeLists.txt",
+    "src/frameworks/System/Info.plist",
+    "src/launchd/liblaunch/CMakeLists.txt",
+    "src/lib/libdiskunlock/CMakeLists.txt",
+    "src/lib/system/dnssd/CMakeLists.txt",
+    "src/libDiagnosticMessagesClient/CMakeLists.txt",
+    "src/libIOReport/CMakeLists.txt",
+    "src/libLaunchServicesSupport/CMakeLists.txt",
+    "src/libMobileGestalt/CMakeLists.txt",
+    "src/libScreenReader/CMakeLists.txt",
+    "src/libcache/CMakeLists.txt",
+    "src/libcompression/CMakeLists.txt",
+    "src/libgcc/CMakeLists.txt",
+    "src/libm/CMakeLists.txt",
+    "src/libpmenergy/CMakeLists.txt",
+    "src/libquit/CMakeLists.txt",
+    "src/libsandbox/CMakeLists.txt",
+    "src/libsysmon/CMakeLists.txt",
+    "src/libsystem_coreservices/CMakeLists.txt",
+    "src/libsystem_featureflags/CMakeLists.txt",
+    "src/libsystemstats/CMakeLists.txt",
+    "src/native/CMakeLists.txt",
+    "src/networkextension/CMakeLists.txt",
+    "src/quarantine/CMakeLists.txt",
+    "src/sandbox/CMakeLists.txt",
+    "src/xcselect/CMakeLists.txt",
+    "src/xtrace/CMakeLists.txt",
+    "tests/framework-install-ownership.py",
+    "tests/guest-metadata-declarations.py",
+    "tests/image-generation-authority.py",
+    "tests/image-generation.py",
+    "tests/installed-library-metadata.py",
+    "tools/install/complete-image-envelope.py",
+    "tools/install/installed-library-metadata.md",
+    "tools/install/publish-image-generation.py"
+  ],
+  "covered_root_inputs": 70,
+  "uncovered_root_inputs": [],
+  "generation_driver": {
+    "kind": "file",
+    "mode": 420,
+    "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+  },
+  "generation_server_required_inputs": [
+    "CMakeLists.txt",
+    "tests/CMakeLists.txt",
+    "tests/run-image-generation-authority.sh",
+    "tests/host/image_generation_authority_test.cpp",
+    "src/image-generation.cpp",
+    "src/guest-metadata.cpp",
+    "src/startup-directories.cpp",
+    "src/protected-installation.cpp",
+    "src/filesystem-object.cpp",
+    "src/readable-object.cpp",
+    "src/filesystem-authority.cpp",
+    "src/filesystem-records.cpp",
+    "src/filesystem-path-context.cpp",
+    "src/filesystem-path-resolver.cpp",
+    "src/utility.cpp"
+  ],
+  "generation_server_inputs_covered": true,
+  "scoped_file_counts": {
+    ".": 178,
+    "src/external/darlingserver": 323,
+    "src/external/xnu": 558
+  },
+  "focused_cases": [
+    {
+      "name": "guest_metadata_declarations",
+      "driver": "tests/guest-metadata-declarations.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "framework_resource_metadata",
+      "driver": "tests/framework-resource-metadata.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "installed_library_metadata",
+      "driver": "tests/installed-library-metadata.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py"
+      ],
+      "environment": {
+        "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake"
+      }
+    },
+    {
+      "name": "framework_install_ownership",
+      "driver": "tests/framework-install-ownership.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py"
+      ],
+      "environment": {
+        "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake"
+      }
+    },
+    {
+      "name": "guest_metadata_payloads",
+      "driver": "tests/guest-metadata-payloads.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-payloads.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "direct_uninstall",
+      "driver": "tests/direct-uninstall.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "package_metadata",
+      "driver": "tests/package-metadata.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/package-metadata.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "package_metadata_triggers",
+      "driver": "tests/package-metadata-triggers.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/package-metadata-triggers.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "image_generation_publisher",
+      "driver": "tests/image-generation.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "complete_image_envelope",
+      "driver": "tests/complete-image-envelope.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/complete-image-envelope.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "native_image_publication_control",
+      "driver": "tools/upstream-sudo/image-generation-native/tests.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/tests.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "managed_volume_backend_host_controls",
+      "driver": "tools/upstream-sudo/managed-volume-backend/tests.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/tests.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_guest_metadata",
+      "driver": "src/external/darlingserver/tests/run-guest-metadata.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-guest-metadata.sh",
+        "c++"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_startup_directories",
+      "driver": "src/external/darlingserver/tests/run-startup-directories.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-startup-directories.sh",
+        "c++"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_filesystem_object",
+      "driver": "src/external/darlingserver/tests/run-filesystem-object.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-object.sh"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_filesystem_authority",
+      "driver": "src/external/darlingserver/tests/run-filesystem-authority.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-authority.sh"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_filesystem_path",
+      "driver": "src/external/darlingserver/tests/run-filesystem-path.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-path.sh"
+      ],
+      "environment": {
+        "FILESYSTEM_PATH_SANITIZE": "0"
+      }
+    },
+    {
+      "name": "darlingserver_filesystem_identity_profile",
+      "driver": "src/external/darlingserver/tests/run-filesystem-identity-profile.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-identity-profile.sh"
+      ],
+      "environment": {
+        "FILESYSTEM_IDENTITY_PROFILE_SANITIZE": "0"
+      }
+    },
+    {
+      "name": "darlingserver_filesystem_path_mutations",
+      "driver": "src/external/darlingserver/tests/run-filesystem-path-mutations.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-path-mutations.sh"
+      ],
+      "environment": {
+        "FILESYSTEM_PATH_MUTATIONS_SANITIZE": "0"
+      }
+    },
+    {
+      "name": "darlingserver_image_generation_authority",
+      "driver": "tests/image-generation-authority.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+        "--server-root",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver"
+      ],
+      "environment": {
+        "IMAGE_GENERATION_AUTHORITY_SANITIZE": "0"
+      }
+    },
+    {
+      "name": "xnu_vchroot_object_metadata",
+      "driver": "src/external/xnu/darling/tests/vchroot-object/run-host.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/vchroot-object/run-host.py",
+        "--cc",
+        "cc"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "xnu_vchroot_ancestor_resolution",
+      "driver": "src/external/xnu/darling/tests/vchroot-ancestors/run-host.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/vchroot-ancestors/run-host.py",
+        "--cc",
+        "cc"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "xnu_shared_path_operations",
+      "driver": "src/external/xnu/darling/tests/shared-path-operations/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/shared-path-operations/run-host.sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "cc"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "xnu_getattrlist_basic_metadata",
+      "driver": "src/external/xnu/darling/tests/getattrlist-basic-metadata/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/getattrlist-basic-metadata/run-host.sh",
+        "cc"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "xnu_metadata_mutations",
+      "driver": "src/external/xnu/darling/tests/metadata-mutations/run-host.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/metadata-mutations/run-host.py",
+        "--server",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "--cc",
+        "cc"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_exec_attempts",
+      "driver": "src/external/darlingserver/tests/run-exec-attempts.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-exec-attempts.sh",
+        "c++"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_workqueue_prepared",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "workqueue_prepared"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_kernel_cleanup",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "kernel_cleanup"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_kernel_async",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "kernel_async"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_ordinary_lifetime",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "ordinary_lifetime"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_ordinary_lifetime_scheduler",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "ordinary_lifetime_scheduler"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_impersonation_admission",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "impersonation_admission"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_machport_admission",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "machport_admission"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_stack_pool",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "stack_pool"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_logging",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "logging"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_credential_pairs",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "credential_pairs"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "xnu_credential_pairs_client",
+      "driver": "src/external/xnu/darling/tests/credential-client/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/credential-client/run-host.sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "cc",
+        "pairs"
+      ],
+      "environment": {
+        "CREDENTIAL_CLIENT_SANITIZE": "0"
+      }
+    },
+    {
+      "name": "upstream_sudo_saved_id_decision",
+      "driver": "tools/upstream-sudo/credential-saved-ids/test-decision.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/test-decision.py"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "upstream_sudo_saved_id_fixture",
+      "driver": "tools/upstream-sudo/credential-saved-ids/tests.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/tests.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "darlingserver_process_fork_architecture",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "process_fork_architecture"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_fork_snapshot",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "fork_snapshot"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_fork_reservation",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "fork_reservation"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_fork_completion",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "fork_completion"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_registry",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "registry"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_call_fork_checkin",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "call_fork_checkin"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_thread_registration",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "thread_registration"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_call_thread_owner",
+      "driver": "src/external/darlingserver/tests/run-host.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+        "call_thread_owner"
+      ],
+      "environment": {
+        "SANITIZE": "undefined"
+      }
+    },
+    {
+      "name": "darlingserver_exec_protocol_transport",
+      "driver": "src/external/darlingserver/tests/run-exec-protocol-transport.sh",
+      "command": [
+        "sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-exec-protocol-transport.sh",
+        "cc",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "c++"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "mldr_xnu_exec_transition",
+      "driver": "tests/mldr/run-xnu-exec-transition.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/mldr/run-xnu-exec-transition.py",
+        "--cc",
+        "cc"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "mldr_exec_transition",
+      "driver": "tests/mldr/run-exec-transition.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/mldr/run-exec-transition.py",
+        "--cc",
+        "cc"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "upstream_sudo_package_lifecycle",
+      "driver": "tools/upstream-sudo/tests/package-lifecycle.py",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/package-lifecycle.py"
+      ],
+      "environment": {}
+    }
+  ],
+  "focused_case_count": 51,
+  "note": "Point-in-time source coverage, not a native execution or whole-batch source-stability claim."
+}

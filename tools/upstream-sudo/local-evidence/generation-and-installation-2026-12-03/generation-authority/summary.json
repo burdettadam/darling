@@ -1,0 +1,201 @@
+{
+  "server_baseline": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "root_checkpoint": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "status": "frozen-ready-for-independent-review",
+  "published_by_author": false,
+  "source_inputs_unchanged": true,
+  "production_activation": "EOPNOTSUPP",
+  "runtime_admitted": false,
+  "guest_execution_qualified": false,
+  "typed_generation_resume": "absent; exact manifest digest not persisted",
+  "changed_files": [
+    {
+      "repository": "server",
+      "path": "CMakeLists.txt",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/CMakeLists.txt",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/CMakeLists.txt",
+      "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834",
+      "git_blob": "e569d692deef50c8d133d92214c293aeb2b82612"
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1",
+      "git_blob": "62841ef090f11b37ce6699f595ac9c8ff7ffecb8"
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/image-generation.hpp",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/image-generation.hpp",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/internal-include/darlingserver/image-generation.hpp",
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631",
+      "git_blob": "a8c8e3cd0248b80f25071437b1e547c942eeb0f8"
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/metadata-parser.hpp",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/metadata-parser.hpp",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/internal-include/darlingserver/metadata-parser.hpp",
+      "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb",
+      "git_blob": "98c979711d7bbd8378109e577fc36da5d919ffb5"
+    },
+    {
+      "repository": "server",
+      "path": "src/filesystem-authority.cpp",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/src/filesystem-authority.cpp",
+      "sha256": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd",
+      "git_blob": "ccb1a40b252ac8ab9db374265ffd7302dc815af1"
+    },
+    {
+      "repository": "server",
+      "path": "src/guest-metadata.cpp",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/src/guest-metadata.cpp",
+      "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2",
+      "git_blob": "70a5a996d0fdd98a6e50520cedc0e7967373dace"
+    },
+    {
+      "repository": "server",
+      "path": "src/image-generation.cpp",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/src/image-generation.cpp",
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+      "git_blob": "a6bff0269f27f5597e4b7b4e8ac4e826878fd982"
+    },
+    {
+      "repository": "server",
+      "path": "tests/CMakeLists.txt",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/CMakeLists.txt",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/CMakeLists.txt",
+      "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741",
+      "git_blob": "bd6b04b61f3aba3234bbf7f0d7a3ec0d5b59a02b"
+    },
+    {
+      "repository": "server",
+      "path": "tests/host/image_generation_authority_test.cpp",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/host/image_generation_authority_test.cpp",
+      "sha256": "89c8cf5a54de5c3f0e579ca53d1d86094f16d722e1864fb9f1dc35e22ce22a3f",
+      "git_blob": "a1f0c44ecb61a9837ba7575eba927a83d1d3eb9e"
+    },
+    {
+      "repository": "server",
+      "path": "tests/run-host.sh",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/run-host.sh",
+      "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9",
+      "git_blob": "58343a04c14bd9080b253d72e385053648c847e3"
+    },
+    {
+      "repository": "server",
+      "path": "tests/run-image-generation-authority.sh",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-image-generation-authority.sh",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/run-image-generation-authority.sh",
+      "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745",
+      "git_blob": "904e376ccdba8ebb85dcdb18c25e2fa29ca386cf"
+    },
+    {
+      "repository": "server",
+      "path": "tests/image-generation-authority.md",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/image-generation-authority.md",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/image-generation-authority.md",
+      "sha256": "0f469c298c1995f8b57de21767f87b8249a4f1255fb70b48bde036ace0e50098",
+      "git_blob": "300ee63de916f2845c5f45eafb7123b85680d568"
+    },
+    {
+      "repository": "root",
+      "path": "tests/image-generation-authority.py",
+      "source": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/root/tests/image-generation-authority.py",
+      "sha256": "9d1bd34aa1ab78048b6da6d1d4117d3a3ba998ce6ac0204e7fbc9d230d40b91d",
+      "git_blob": "450165bc442040d4f6fef32a3d250de9522d02c5"
+    }
+  ],
+  "validation": {
+    "final_joined_ctest": {
+      "python_cases": 43,
+      "compiled_assertions": 67,
+      "ctest_passed": 1,
+      "ctest_total": 1,
+      "log": "ctest-final.log"
+    },
+    "final_joined_asan_ubsan": {
+      "python_cases": 43,
+      "compiled_assertions": 67,
+      "leak_detection": false,
+      "log": "sanitized-final.log"
+    },
+    "shared_parser": {
+      "passed": 272,
+      "total": 272,
+      "log": "shared-parser-regression.log"
+    },
+    "authority": {
+      "passed": 204,
+      "total": 204,
+      "log": "filesystem-authority-regression.log"
+    },
+    "path": {
+      "passed": 157,
+      "total": 157,
+      "log": "filesystem-path-regression.log"
+    },
+    "profiles": {
+      "passed": 104,
+      "total": 104,
+      "log": "filesystem-identity-profile-regression.log"
+    },
+    "mutations": {
+      "passed": 143,
+      "total": 143,
+      "log": "filesystem-path-mutations-regression.log"
+    }
+  },
+  "earlier_candidates": [
+    {
+      "manifest": "first-candidate/manifest.json",
+      "log": "ordinary-first.log",
+      "python_cases": 36,
+      "compiled_assertions": 63,
+      "failed": 0
+    },
+    {
+      "before": "validation-source-before.json",
+      "after": "validation-source-after.json",
+      "python_cases": 42,
+      "compiled_assertions": 63,
+      "logs": [
+        "ctest.log",
+        "sanitized.log"
+      ],
+      "failed": 0
+    }
+  ],
+  "failed_tests": [],
+  "logs_sha256": {
+    "cmake-build-final.log": "d11656ca18f7bb69025aebb5ffb3ec925ae760395d961abf94d3d3c4010db0ba",
+    "cmake-build.log": "47fe77da0894996b62f98b02ab855d46f3ca9b610e0dddb529090ee3ef9030a2",
+    "cmake-configure.log": "882ba00b5489603f5a1171e4322c6aeb37cc1252a0ac8868278b596c25d1c206",
+    "ctest-final.log": "0fa53af150976967c0d53b85fb8992572023b8930998cf33ef9db96f963b24ce",
+    "ctest.log": "b6a707969f5dccfaa71d66f22323d5501eaf6842bcbe191fdfd033ffd7685d90",
+    "filesystem-authority-regression.log": "b91d1fa4f87a300806de10056a93aad4f9c73d9deecb86ee1f565b8dbbc9db35",
+    "filesystem-identity-profile-regression.log": "4facaa3453092911c660f23fdde3c1063f0aac3b384f61db316a21581f0fc95a",
+    "filesystem-path-mutations-regression.log": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67",
+    "filesystem-path-regression.log": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502",
+    "ordinary-first.log": "e2dfb49cd8aaacc03fc3911060e50adbcae872598686551ecc3669c8820e057c",
+    "sanitized-final.log": "ef61f6e81786446a6d09dd81585c059a801691efd4a45f050e9998689982aae4",
+    "sanitized.log": "142462b1e96b084ee0e90563cb96bc3ff62c6218f77e682d45754bc95c7f25b8",
+    "shared-parser-regression.log": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+  },
+  "notes": [
+    "Revalidation occurs at capture, explicit revalidate, construction and close; ordinary native caller changes remain possible between observations.",
+    "Fresh construction binds exact input tree and retained keys; no alternate tree parameter.",
+    "Post-initial-publication failure returns no authority and retains active checkpoint; close after clean replacement records IndeterminateAfterRename and retains already replaced snapshot.",
+    "All operations through this authority are read-only; no continuous native payload sealing is claimed.",
+    "Root CMakeLists.txt and run-local-checks.py were not edited by this agent.",
+    "No held libkqueue/native StackPool changes, CI runs, commits or pushes by this agent."
+  ]
+}

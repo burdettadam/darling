@@ -1,0 +1,23 @@
+test_allocation_failure_after_clean_record_replacement (__main__.GenerationAuthority.test_allocation_failure_after_clean_record_replacement) ... FAIL
+
+======================================================================
+FAIL: test_allocation_failure_after_clean_record_replacement (__main__.GenerationAuthority.test_allocation_failure_after_clean_record_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 301, in test_allocation_failure_after_clean_record_replacement
+    self.consumer('close-allocation')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 58, in consumer
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : PASS: actual clean record replacement precedes the injected verification allocation failure
+PASS: post-publication allocation failure reports ENOMEM
+PASS: post-publication allocation failure poisons the authority
+FAIL: post-publication allocation failure preserves the observed close boundary
+PASS: allocation failure and destruction retain the already replaced clean snapshot
+PASS: allocation injection leaves the published generation unchanged
+RESULT: 5 passed, 1 failed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+FAILED (failures=1)

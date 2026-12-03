@@ -1,0 +1,2421 @@
+{
+  "kind": "darling-generation-installation-evidence-index",
+  "format": 1,
+  "files": [
+    {
+      "path": "composition-review.json",
+      "bytes": 1612,
+      "sha256": "4970f2dd80f4b043127754df71195f84ce7c49beaa16bdd1c4060d8b7a36182a"
+    },
+    {
+      "path": "focused/complete_image_envelope.log",
+      "bytes": 4895,
+      "sha256": "805242a2a54b1dd50464d4eaecabb11e8dd7680d65896350c9550255655b6437"
+    },
+    {
+      "path": "focused/darlingserver_call_fork_checkin.log",
+      "bytes": 1377,
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e"
+    },
+    {
+      "path": "focused/darlingserver_call_thread_owner.log",
+      "bytes": 1058,
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b"
+    },
+    {
+      "path": "focused/darlingserver_credential_pairs.log",
+      "bytes": 2618,
+      "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01"
+    },
+    {
+      "path": "focused/darlingserver_exec_attempts.log",
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    {
+      "path": "focused/darlingserver_exec_protocol_transport.log",
+      "bytes": 11955,
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    {
+      "path": "focused/darlingserver_filesystem_authority.log",
+      "bytes": 13985,
+      "sha256": "9574f52ab76d8d518bf45b72b86ac2ed2a3f0f6173ac65e4cbc9abf7ee48c753"
+    },
+    {
+      "path": "focused/darlingserver_filesystem_identity_profile.log",
+      "bytes": 12534,
+      "sha256": "4facaa3453092911c660f23fdde3c1063f0aac3b384f61db316a21581f0fc95a"
+    },
+    {
+      "path": "focused/darlingserver_filesystem_object.log",
+      "bytes": 2273,
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    {
+      "path": "focused/darlingserver_filesystem_path.log",
+      "bytes": 9472,
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "path": "focused/darlingserver_filesystem_path_mutations.log",
+      "bytes": 10050,
+      "sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67"
+    },
+    {
+      "path": "focused/darlingserver_fork_completion.log",
+      "bytes": 4454,
+      "sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60"
+    },
+    {
+      "path": "focused/darlingserver_fork_reservation.log",
+      "bytes": 3512,
+      "sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689"
+    },
+    {
+      "path": "focused/darlingserver_fork_snapshot.log",
+      "bytes": 4342,
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97"
+    },
+    {
+      "path": "focused/darlingserver_guest_metadata.log",
+      "bytes": 14829,
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+    },
+    {
+      "path": "focused/darlingserver_image_generation_authority.log",
+      "bytes": 11050,
+      "sha256": "b4596ce91e854e666f68c9ef93b02eaf6e0bea6f10b52c83dcd0b07c8dc4755e"
+    },
+    {
+      "path": "focused/darlingserver_impersonation_admission.log",
+      "bytes": 5306,
+      "sha256": "1bc68346a281f2b302cd0a58cddc610c16ea7610a511ca2eb0fe161489543467"
+    },
+    {
+      "path": "focused/darlingserver_kernel_async.log",
+      "bytes": 4636,
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1"
+    },
+    {
+      "path": "focused/darlingserver_kernel_cleanup.log",
+      "bytes": 3792,
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461"
+    },
+    {
+      "path": "focused/darlingserver_logging.log",
+      "bytes": 721,
+      "sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096"
+    },
+    {
+      "path": "focused/darlingserver_machport_admission.log",
+      "bytes": 1881,
+      "sha256": "dd0b9b50fac290bff4a3dc463098714b850e7e07bb673b4e4188e1ba1368f716"
+    },
+    {
+      "path": "focused/darlingserver_ordinary_lifetime.log",
+      "bytes": 1027,
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956"
+    },
+    {
+      "path": "focused/darlingserver_ordinary_lifetime_scheduler.log",
+      "bytes": 3828,
+      "sha256": "691e0288bc63a3916e81748abe236190fe1a2184650908451f0425e8999427ec"
+    },
+    {
+      "path": "focused/darlingserver_process_fork_architecture.log",
+      "bytes": 3061,
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    {
+      "path": "focused/darlingserver_registry.log",
+      "bytes": 6249,
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39"
+    },
+    {
+      "path": "focused/darlingserver_stack_pool.log",
+      "bytes": 632,
+      "sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26"
+    },
+    {
+      "path": "focused/darlingserver_startup_directories.log",
+      "bytes": 4766,
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    {
+      "path": "focused/darlingserver_thread_registration.log",
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    {
+      "path": "focused/darlingserver_workqueue_prepared.log",
+      "bytes": 739,
+      "sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c"
+    },
+    {
+      "path": "focused/direct_uninstall.log",
+      "bytes": 132,
+      "sha256": "acc96e11cf0612dd40306925af206b601292ffa9483dccfeae15e22401bf9543"
+    },
+    {
+      "path": "focused/framework_install_ownership.log",
+      "bytes": 114,
+      "sha256": "6c15035c1054a75184a9eab9097945797b67e67b9950702858c9c13492cd6344"
+    },
+    {
+      "path": "focused/framework_resource_metadata.log",
+      "bytes": 113,
+      "sha256": "a19a56e582a010192fdfb0603b5dc4986857c9407e0b01591eb2ec625e4197bc"
+    },
+    {
+      "path": "focused/guest_metadata_declarations.log",
+      "bytes": 150,
+      "sha256": "2a9be509b617e5f32022d38faa1cd22f9b7998ee06d1dfb615be697ef8bd561b"
+    },
+    {
+      "path": "focused/guest_metadata_payloads.log",
+      "bytes": 131,
+      "sha256": "d7ac311875f9f34c6ae224b8fc8cd07510bbb154b120b708609d716816f164ab"
+    },
+    {
+      "path": "focused/image_generation_publisher.log",
+      "bytes": 6723,
+      "sha256": "c9fb19373b38d39141c0e702a5a3a7a890e507cac5ea770473937179d3de5bc6"
+    },
+    {
+      "path": "focused/installed_library_metadata.log",
+      "bytes": 117,
+      "sha256": "14747b86b17ae2f19e078aa9341be69b8edf7f273861be4f710996312936438a"
+    },
+    {
+      "path": "focused/managed_volume_backend_host_controls.log",
+      "bytes": 11249,
+      "sha256": "69e9c27984f58a64802d3a7bcfc5555ca36d898f6d5cf2771dc18223e7bac72b"
+    },
+    {
+      "path": "focused/mldr_exec_transition.log",
+      "bytes": 8838,
+      "sha256": "672f40c82d544e1897b1cf3ba3600aa8a6872e2dcab3bb378b05617c5d8ae90a"
+    },
+    {
+      "path": "focused/mldr_xnu_exec_transition.log",
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    {
+      "path": "focused/native_image_publication_control.log",
+      "bytes": 346,
+      "sha256": "5326d5b4a162de1c9170d87bbb15bcc8a079494e344a89e9b97f3083c830d26c"
+    },
+    {
+      "path": "focused/package_metadata.log",
+      "bytes": 124,
+      "sha256": "924fdd6171d47c488d87e16358ae180f1e2258e336fdbf24b2cdd0288b1dd5c3"
+    },
+    {
+      "path": "focused/package_metadata_triggers.log",
+      "bytes": 948,
+      "sha256": "3f5c1b2e0748551393e2f9fbc78bb2fbd25646dff1cc7c5542d097c1333add25"
+    },
+    {
+      "path": "focused/report.json",
+      "bytes": 34572,
+      "sha256": "87e284c019383be8f34a68e68c6a87d98a6bba5b614b4afdcd25cc446713ca1e"
+    },
+    {
+      "path": "focused/sources-after.json",
+      "bytes": 253509,
+      "sha256": "916edb3fe1ba8718e47a1857394fb22d3e2961a8c29e3094b273e3dac5a1efcb"
+    },
+    {
+      "path": "focused/sources-before.json",
+      "bytes": 253509,
+      "sha256": "916edb3fe1ba8718e47a1857394fb22d3e2961a8c29e3094b273e3dac5a1efcb"
+    },
+    {
+      "path": "focused/upstream_sudo_package_lifecycle.log",
+      "bytes": 119,
+      "sha256": "8ef0fe0757de9212ded064ec16367b5359629a23094b0fda86fb294c10b47e50"
+    },
+    {
+      "path": "focused/upstream_sudo_saved_id_decision.log",
+      "bytes": 114,
+      "sha256": "5c2420b7d29c43db9a1f99b10fed38f955268324281c1ab298b05530c985cfd5"
+    },
+    {
+      "path": "focused/upstream_sudo_saved_id_fixture.log",
+      "bytes": 3308,
+      "sha256": "580a7b551d0ce4d5ce817eed3eeb4078102c0dd83767fa2d8a925ab10e81679a"
+    },
+    {
+      "path": "focused/xnu_credential_pairs_client.log",
+      "bytes": 4463,
+      "sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d"
+    },
+    {
+      "path": "focused/xnu_getattrlist_basic_metadata.log",
+      "bytes": 188,
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    {
+      "path": "focused/xnu_metadata_mutations.log",
+      "bytes": 43,
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    {
+      "path": "focused/xnu_shared_path_operations.log",
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    {
+      "path": "focused/xnu_vchroot_ancestor_resolution.log",
+      "bytes": 2929,
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5"
+    },
+    {
+      "path": "focused/xnu_vchroot_object_metadata.log",
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    },
+    {
+      "path": "framework-ownership/baseline-helper-commands.jsonl",
+      "bytes": 9940,
+      "sha256": "b914bff7689fb12bb3487d29cd901184a0fe09dacceb3b0f800663e23c61c52e"
+    },
+    {
+      "path": "framework-ownership/baseline-helper.log",
+      "bytes": 13300,
+      "sha256": "ebf84d550b40034f8c322c067ea724ba79adbdfe04c22856cdcc264d4bdaf73b"
+    },
+    {
+      "path": "framework-ownership/baseline-source/cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "framework-ownership/baseline-source/src/frameworks/CMakeLists.txt",
+      "bytes": 7351,
+      "sha256": "0a3b9973588e609819012802b132babce5c2a32267184206565ab3fa874545c4"
+    },
+    {
+      "path": "framework-ownership/baseline-source/src/frameworks/System/CMakeLists.txt",
+      "bytes": 719,
+      "sha256": "9873b82261d4df1be26a492f33c9549b09dc96eec9ccd0bdf94c4139354dc794"
+    },
+    {
+      "path": "framework-ownership/baseline-source/src/frameworks/System/Info.plist",
+      "bytes": 594,
+      "sha256": "cb6a4f756d9e2f4e5b7b2c2f0fea7ca24c91f5c178e7034bc5a27f40d98f7dbf"
+    },
+    {
+      "path": "framework-ownership/baseline-system-commands.jsonl",
+      "bytes": 1811,
+      "sha256": "59ad9a2227b39cd802343a4a46502f74cdccf68bc8d686a0a01206464afbf872"
+    },
+    {
+      "path": "framework-ownership/baseline-system.log",
+      "bytes": 2135,
+      "sha256": "10bd055e1e1c2072828cadebca1a8867d33f968656a979f638584a62344f07b5"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/envelope-refusal.json",
+      "bytes": 1021,
+      "sha256": "495b5c6b6d51e98b9428b306adc236a1bf6b36d672d88acfa3a65b1c9f0ce2b8"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/CMakeLists.txt",
+      "bytes": 10449,
+      "sha256": "065d89445a0c5470268cd04d0dc304d102537e88da78c0e7b0c5ce4d4733bb13"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/AE/CMakeLists.txt",
+      "bytes": 306,
+      "sha256": "94bd2292c66d128259a407327e01df45612e21dc303bd3d5a626ebea50dc32ef"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/CarbonCore/CMakeLists.txt",
+      "bytes": 330,
+      "sha256": "a038f89d4d84960379c80e28673192d95f9f32e8f21acfd0cde555ec25d1ed70"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/DictionaryServices/CMakeLists.txt",
+      "bytes": 318,
+      "sha256": "61992eae293bfb40f1f1eb87e7386cbc79d108ccf6c8fa113a7678c91f0a8ce7"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/FSEvents/CMakeLists.txt",
+      "bytes": 274,
+      "sha256": "d6420af18ed9db218d2b8da082b147f55c036a5cadf38220491da6f7a0f4dd57"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/LaunchServices/CMakeLists.txt",
+      "bytes": 557,
+      "sha256": "2171204cdb0120d66af95e6e68ab2c84dcb82a0b75c20a686ac97db243a11876"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/Metadata/CMakeLists.txt",
+      "bytes": 291,
+      "sha256": "cbf84303a1b1bd219fdfc713e09d355db00e6017e70e039b4ee11b11e8cc91e2"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/OSServices/CMakeLists.txt",
+      "bytes": 245,
+      "sha256": "e5a0ca733771535e64bb01a607b0c348f7c396942fb2e7575df7a9b9908b546e"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/SearchKit/CMakeLists.txt",
+      "bytes": 310,
+      "sha256": "d4f280f277165293c7270698250dac0cd1f581cfb54f6dabba76d859dbbf2378"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_changed_parent_alias_target_cannot_complete_the_authored_image/generated-source/children/SharedFileList/CMakeLists.txt",
+      "bytes": 272,
+      "sha256": "17133b0a99fca79b7449f1fbc2673770b6722ab81736972880d9f58dbe0dd129"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/envelope-receipt.json",
+      "bytes": 1103,
+      "sha256": "fb0e65d78f9e36f4342ae783f2fac16a88381a4d083cd32be915c13aae53f5af"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/CMakeLists.txt",
+      "bytes": 10449,
+      "sha256": "065d89445a0c5470268cd04d0dc304d102537e88da78c0e7b0c5ce4d4733bb13"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/AE/CMakeLists.txt",
+      "bytes": 306,
+      "sha256": "94bd2292c66d128259a407327e01df45612e21dc303bd3d5a626ebea50dc32ef"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/CarbonCore/CMakeLists.txt",
+      "bytes": 330,
+      "sha256": "a038f89d4d84960379c80e28673192d95f9f32e8f21acfd0cde555ec25d1ed70"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/DictionaryServices/CMakeLists.txt",
+      "bytes": 318,
+      "sha256": "61992eae293bfb40f1f1eb87e7386cbc79d108ccf6c8fa113a7678c91f0a8ce7"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/FSEvents/CMakeLists.txt",
+      "bytes": 274,
+      "sha256": "d6420af18ed9db218d2b8da082b147f55c036a5cadf38220491da6f7a0f4dd57"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/LaunchServices/CMakeLists.txt",
+      "bytes": 557,
+      "sha256": "2171204cdb0120d66af95e6e68ab2c84dcb82a0b75c20a686ac97db243a11876"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/Metadata/CMakeLists.txt",
+      "bytes": 291,
+      "sha256": "cbf84303a1b1bd219fdfc713e09d355db00e6017e70e039b4ee11b11e8cc91e2"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/OSServices/CMakeLists.txt",
+      "bytes": 245,
+      "sha256": "e5a0ca733771535e64bb01a607b0c348f7c396942fb2e7575df7a9b9908b546e"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/SearchKit/CMakeLists.txt",
+      "bytes": 310,
+      "sha256": "d4f280f277165293c7270698250dac0cd1f581cfb54f6dabba76d859dbbf2378"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/generated-source/children/SharedFileList/CMakeLists.txt",
+      "bytes": 272,
+      "sha256": "17133b0a99fca79b7449f1fbc2673770b6722ab81736972880d9f58dbe0dd129"
+    },
+    {
+      "path": "framework-ownership/bounded-fixtures/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/image.json",
+      "bytes": 448,
+      "sha256": "b5c5b8a93f2ab248d4a11f87fc435c075aedbfddad3f7164418d6b682030589c"
+    },
+    {
+      "path": "framework-ownership/evidence-manifest.json",
+      "bytes": 16740,
+      "sha256": "2a75787ec4cf43cf361bff84786df58c6febbb9b851cccb20e2b59e742ee7f65"
+    },
+    {
+      "path": "framework-ownership/final-commands.jsonl",
+      "bytes": 88401,
+      "sha256": "980ab1e087ed7d554b313c0584ecdd880e084ca8ce63cd49528c4c7c25627e86"
+    },
+    {
+      "path": "framework-ownership/final-source-after.json",
+      "bytes": 4751,
+      "sha256": "9f9871eb22a92bd17ceb54174805c516ff135183c6736d535cbdb83f25d36d8d"
+    },
+    {
+      "path": "framework-ownership/final-source-before.json",
+      "bytes": 4751,
+      "sha256": "9f9871eb22a92bd17ceb54174805c516ff135183c6736d535cbdb83f25d36d8d"
+    },
+    {
+      "path": "framework-ownership/final.log",
+      "bytes": 2620,
+      "sha256": "9dbd283715e8dd008271110dde5607cef370cef050ff36f29c3918111533a371"
+    },
+    {
+      "path": "framework-ownership/first-driver.py",
+      "bytes": 23845,
+      "sha256": "f4a86bc1813b4fbb684b8c207184ed14fd2dd84d3aa241e4b36488c6cb24c9ec"
+    },
+    {
+      "path": "framework-ownership/first-run.log",
+      "bytes": 2508,
+      "sha256": "f93f05434fe0b31eff3551641998e1f6f0ea1d11d98ef3320269237b921f76f0"
+    },
+    {
+      "path": "framework-ownership/first-source.json",
+      "bytes": 4915,
+      "sha256": "9528d1658045eeb5a81570cbbdf149b53ee19433333e6cd81298954714ec8b0d"
+    },
+    {
+      "path": "framework-ownership/installs/test_actual_system_framework_and_roots_install_only_core/1-core/metadata/core.json",
+      "bytes": 1571,
+      "sha256": "c5fd517d2489ad2fe4d9aba611c6a55e979a3d577fa205573bdecc45a6c3a689"
+    },
+    {
+      "path": "framework-ownership/installs/test_actual_system_framework_and_roots_install_only_core/1-core/parent-alias-actions.json",
+      "bytes": 215,
+      "sha256": "42f5f107b6fcbe64c5d27db85e6694b59f8678ad381d13ecc7974cee85a4e722"
+    },
+    {
+      "path": "framework-ownership/installs/test_actual_system_framework_and_roots_install_only_core/2-cli_gui_common/parent-alias-actions.json",
+      "bytes": 215,
+      "sha256": "42f5f107b6fcbe64c5d27db85e6694b59f8678ad381d13ecc7974cee85a4e722"
+    },
+    {
+      "path": "framework-ownership/installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/declarations.json",
+      "bytes": 325,
+      "sha256": "3d1bbc5c6c3ef157e111d7329b4654673efc24a52bbc175cbddeb46c18de74ed"
+    },
+    {
+      "path": "framework-ownership/installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/cli_gui_common.json",
+      "bytes": 13816,
+      "sha256": "d917d88cb8516a3d08d5592559b19adfac8a9fe5ab3ed51299d53e499542b5c3"
+    },
+    {
+      "path": "framework-ownership/installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/core.json",
+      "bytes": 1723,
+      "sha256": "e3286c3e8d51e4ce5a8159bb4dc1c90e80905b39e98beafdf164246b3ab8538a"
+    },
+    {
+      "path": "framework-ownership/installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/generation.manifest",
+      "bytes": 196,
+      "sha256": "04bdfee9e2da28b416c64acc10c65fb8e44f6d4e80615a567caa3bc6cdf56db3"
+    },
+    {
+      "path": "framework-ownership/installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/metadata/payloads.manifest",
+      "bytes": 3824,
+      "sha256": "5304f92b5c3e301ae3dc763a5bb9b2147258448218413fb4a979cb1bd977821c"
+    },
+    {
+      "path": "framework-ownership/installs/test_changed_parent_alias_target_cannot_complete_the_authored_image/1-all/parent-alias-actions.json",
+      "bytes": 947,
+      "sha256": "bb5ae250e1c403da4d2d5461972c3fe8af9b0feee4d5ce491082f898395e920c"
+    },
+    {
+      "path": "framework-ownership/installs/test_component_selected_children_do_not_install_or_declare_parent_objects/1-core/metadata/core.json",
+      "bytes": 1181,
+      "sha256": "6e2e6b29c42f1dcbd70055d78f0206d737ddb16864b019fa3a980ebeb24d8b9c"
+    },
+    {
+      "path": "framework-ownership/installs/test_component_selected_children_do_not_install_or_declare_parent_objects/1-core/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    {
+      "path": "framework-ownership/installs/test_component_selected_children_do_not_install_or_declare_parent_objects/2-gui/metadata/gui.json",
+      "bytes": 1978,
+      "sha256": "a53e12d13a8f2dbc6ee03849606f7e75a5712f16223aa5a201b58ce902018a49"
+    },
+    {
+      "path": "framework-ownership/installs/test_component_selected_children_do_not_install_or_declare_parent_objects/2-gui/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources/1-cli_gui_common/metadata/cli_gui_common.json",
+      "bytes": 13816,
+      "sha256": "d917d88cb8516a3d08d5592559b19adfac8a9fe5ab3ed51299d53e499542b5c3"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources/1-cli_gui_common/parent-alias-actions.json",
+      "bytes": 796,
+      "sha256": "fedfc1e193319e2926878668a3c5571db9d6f057c6c1a69f16d5335ddabfdb6f"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources/2-core/parent-alias-actions.json",
+      "bytes": 796,
+      "sha256": "fedfc1e193319e2926878668a3c5571db9d6f057c6c1a69f16d5335ddabfdb6f"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/declarations.json",
+      "bytes": 325,
+      "sha256": "3d1bbc5c6c3ef157e111d7329b4654673efc24a52bbc175cbddeb46c18de74ed"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/cli_gui_common.json",
+      "bytes": 13816,
+      "sha256": "d917d88cb8516a3d08d5592559b19adfac8a9fe5ab3ed51299d53e499542b5c3"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/core.json",
+      "bytes": 1723,
+      "sha256": "e3286c3e8d51e4ce5a8159bb4dc1c90e80905b39e98beafdf164246b3ab8538a"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/generation.manifest",
+      "bytes": 196,
+      "sha256": "04bdfee9e2da28b416c64acc10c65fb8e44f6d4e80615a567caa3bc6cdf56db3"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/metadata/payloads.manifest",
+      "bytes": 3824,
+      "sha256": "5304f92b5c3e301ae3dc763a5bb9b2147258448218413fb4a979cb1bd977821c"
+    },
+    {
+      "path": "framework-ownership/installs/test_exact_selected_system_and_coreservices_fixture_completes_93_entries/1-all/parent-alias-actions.json",
+      "bytes": 947,
+      "sha256": "bb5ae250e1c403da4d2d5461972c3fe8af9b0feee4d5ce491082f898395e920c"
+    },
+    {
+      "path": "framework-ownership/installs/test_legacy_children_keep_unowned_parent_install_behavior/1-all/metadata/generation.manifest",
+      "bytes": 110,
+      "sha256": "c6e847bf8d372329d228ed953399a1841c7c07228eff599774454bd81dafe265"
+    },
+    {
+      "path": "framework-ownership/installs/test_legacy_children_keep_unowned_parent_install_behavior/1-all/metadata/gui.json",
+      "bytes": 1978,
+      "sha256": "a53e12d13a8f2dbc6ee03849606f7e75a5712f16223aa5a201b58ce902018a49"
+    },
+    {
+      "path": "framework-ownership/installs/test_legacy_children_keep_unowned_parent_install_behavior/1-all/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "6ee3ce78d94e433cece94142c2507c068bf6268446fa6e8343e084cc1f7db4f9"
+    },
+    {
+      "path": "framework-ownership/installs/test_legacy_children_keep_unowned_parent_install_behavior/2-core/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "6ee3ce78d94e433cece94142c2507c068bf6268446fa6e8343e084cc1f7db4f9"
+    },
+    {
+      "path": "framework-ownership/installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/metadata/core.json",
+      "bytes": 1518,
+      "sha256": "e1277ecd0dc7eb9e8b1471b0b98f414dfd3c967f23009509bedf5bb919de2dcb"
+    },
+    {
+      "path": "framework-ownership/installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/metadata/generation.manifest",
+      "bytes": 185,
+      "sha256": "0cd3a2e895372418d1608cdc347ca1710e0e0e83442215aa1c693fbb826a0c38"
+    },
+    {
+      "path": "framework-ownership/installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/metadata/gui.json",
+      "bytes": 1978,
+      "sha256": "321e967acf1440375fa4e534499dd6fba408c43b09526a0373cbdb2eb76f4410"
+    },
+    {
+      "path": "framework-ownership/installs/test_multiple_parent_versions_have_one_current_alias_owner/1-all/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    {
+      "path": "framework-ownership/installs/test_no_install_child_stays_separate_from_parent_ownership/1-all/metadata/core.json",
+      "bytes": 1181,
+      "sha256": "6e2e6b29c42f1dcbd70055d78f0206d737ddb16864b019fa3a980ebeb24d8b9c"
+    },
+    {
+      "path": "framework-ownership/installs/test_no_install_child_stays_separate_from_parent_ownership/1-all/metadata/generation.manifest",
+      "bytes": 111,
+      "sha256": "21831e2be69a1593e305a728d13afe4be602369184e27c9b3cb9addde1af750d"
+    },
+    {
+      "path": "framework-ownership/installs/test_no_install_child_stays_separate_from_parent_ownership/1-all/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    {
+      "path": "framework-ownership/installs/test_no_install_child_stays_separate_from_parent_ownership/2-gui/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    {
+      "path": "framework-ownership/installs/test_owner_defaults_to_the_child_install_component_only_when_it_matches/1-gui/metadata/gui.json",
+      "bytes": 1320,
+      "sha256": "5f9f7b7a9458630da7347a42a97ffaf257feda7cd372f0e5a2ba3a8af761f4fd"
+    },
+    {
+      "path": "framework-ownership/installs/test_owner_defaults_to_the_child_install_component_only_when_it_matches/1-gui/parent-alias-actions.json",
+      "bytes": 64,
+      "sha256": "d24b524f592abec7d0ce1b03d6d017817cfe07a10b95a6c77e76d7bc1fe20ec4"
+    },
+    {
+      "path": "framework-ownership/review.json",
+      "bytes": 7371,
+      "sha256": "4777c5da7d8e4c52da174f6ff39d4b11143451ed0372a283301b47b8c3157365"
+    },
+    {
+      "path": "framework-ownership/run-evidence.py",
+      "bytes": 7358,
+      "sha256": "254247687737adf78b6276d685e03aafe11d978530fd2719a43b01c648723e18"
+    },
+    {
+      "path": "framework-ownership/setup-error.txt",
+      "bytes": 262,
+      "sha256": "6a73de38d91f22ff987fb14d87f5ea7b309c576d4bf493fd24d29bc3cf978778"
+    },
+    {
+      "path": "framework-ownership/test-results.json",
+      "bytes": 1342,
+      "sha256": "acecfe96d540366c34b2daeb4bdafeb754bd625016f084e1944ce29eee1cf9ae"
+    },
+    {
+      "path": "generation-authority/candidate.patch",
+      "bytes": 18511,
+      "sha256": "17c6b8b53bde75eec0bcacf806a80018caaf75a1a716a120ddf75a7d0496835c"
+    },
+    {
+      "path": "generation-authority/changed-files.json",
+      "bytes": 6233,
+      "sha256": "053ffca0542d53642496b82a6269021654e5adb531d880d4ef0c125baae3fa92"
+    },
+    {
+      "path": "generation-authority/cmake-build-final.log",
+      "bytes": 268,
+      "sha256": "d11656ca18f7bb69025aebb5ffb3ec925ae760395d961abf94d3d3c4010db0ba"
+    },
+    {
+      "path": "generation-authority/cmake-build.log",
+      "bytes": 2355,
+      "sha256": "47fe77da0894996b62f98b02ab855d46f3ca9b610e0dddb529090ee3ef9030a2"
+    },
+    {
+      "path": "generation-authority/cmake-commands.json",
+      "bytes": 1029,
+      "sha256": "99f4941b6ce97bd3fad546dfab633f5d10548decd62a66e1b2c5b168f1fcbe39"
+    },
+    {
+      "path": "generation-authority/cmake-configure.log",
+      "bytes": 750,
+      "sha256": "882ba00b5489603f5a1171e4322c6aeb37cc1252a0ac8868278b596c25d1c206"
+    },
+    {
+      "path": "generation-authority/cmake-final-commands.json",
+      "bytes": 678,
+      "sha256": "83f291461ef2323d831d91241f5bcc587a0e82f15dcbd72e16c4850d3eeafbb5"
+    },
+    {
+      "path": "generation-authority/cmake-fixture/CMakeLists.txt",
+      "bytes": 493,
+      "sha256": "9caf3446870255167f600b0ba1886a6d40e3483c6ad105196f9b6948012243db"
+    },
+    {
+      "path": "generation-authority/ctest-final.log",
+      "bytes": 12139,
+      "sha256": "0fa53af150976967c0d53b85fb8992572023b8930998cf33ef9db96f963b24ce"
+    },
+    {
+      "path": "generation-authority/ctest.log",
+      "bytes": 11567,
+      "sha256": "b6a707969f5dccfaa71d66f22323d5501eaf6842bcbe191fdfd033ffd7685d90"
+    },
+    {
+      "path": "generation-authority/filesystem-authority-regression.log",
+      "bytes": 13985,
+      "sha256": "b91d1fa4f87a300806de10056a93aad4f9c73d9deecb86ee1f565b8dbbc9db35"
+    },
+    {
+      "path": "generation-authority/filesystem-identity-profile-regression.log",
+      "bytes": 12534,
+      "sha256": "4facaa3453092911c660f23fdde3c1063f0aac3b384f61db316a21581f0fc95a"
+    },
+    {
+      "path": "generation-authority/filesystem-path-mutations-regression.log",
+      "bytes": 10050,
+      "sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67"
+    },
+    {
+      "path": "generation-authority/filesystem-path-regression.log",
+      "bytes": 9472,
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "path": "generation-authority/final-candidate/root/tests/image-generation-authority.py",
+      "bytes": 14431,
+      "sha256": "9d1bd34aa1ab78048b6da6d1d4117d3a3ba998ce6ac0204e7fbc9d230d40b91d"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/CMakeLists.txt",
+      "bytes": 7525,
+      "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 10013,
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/internal-include/darlingserver/image-generation.hpp",
+      "bytes": 1708,
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/internal-include/darlingserver/metadata-parser.hpp",
+      "bytes": 6073,
+      "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/src/filesystem-authority.cpp",
+      "bytes": 54285,
+      "sha256": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/src/guest-metadata.cpp",
+      "bytes": 30051,
+      "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/src/image-generation.cpp",
+      "bytes": 27304,
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/tests/CMakeLists.txt",
+      "bytes": 37089,
+      "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/tests/host/image_generation_authority_test.cpp",
+      "bytes": 14652,
+      "sha256": "89c8cf5a54de5c3f0e579ca53d1d86094f16d722e1864fb9f1dc35e22ce22a3f"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/tests/image-generation-authority.md",
+      "bytes": 11638,
+      "sha256": "0f469c298c1995f8b57de21767f87b8249a4f1255fb70b48bde036ace0e50098"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/tests/run-host.sh",
+      "bytes": 21957,
+      "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9"
+    },
+    {
+      "path": "generation-authority/final-candidate/server/tests/run-image-generation-authority.sh",
+      "bytes": 275,
+      "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745"
+    },
+    {
+      "path": "generation-authority/final-source-after.json",
+      "bytes": 4031,
+      "sha256": "7bde3da75d655f071e405401797a037ece30e08f624938ea63a4f918544c9f89"
+    },
+    {
+      "path": "generation-authority/final-source-before.json",
+      "bytes": 4031,
+      "sha256": "7bde3da75d655f071e405401797a037ece30e08f624938ea63a4f918544c9f89"
+    },
+    {
+      "path": "generation-authority/first-candidate/manifest.json",
+      "bytes": 3783,
+      "sha256": "8d5e2e1d675ec11fbf49664594aa288b09da79b942bb05dc3c46ff8fb4cea7ae"
+    },
+    {
+      "path": "generation-authority/first-candidate/root/tests/image-generation-authority.py",
+      "bytes": 12269,
+      "sha256": "87f3126fab5913fe1d720b4d625f89e3af9afb64c3c40781a6218d8abc9ca471"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/CMakeLists.txt",
+      "bytes": 7525,
+      "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 10013,
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/internal-include/darlingserver/image-generation.hpp",
+      "bytes": 1708,
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/internal-include/darlingserver/metadata-parser.hpp",
+      "bytes": 6073,
+      "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/src/filesystem-authority.cpp",
+      "bytes": 54285,
+      "sha256": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/src/guest-metadata.cpp",
+      "bytes": 30051,
+      "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/src/image-generation.cpp",
+      "bytes": 27304,
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/tests/host/image_generation_authority_test.cpp",
+      "bytes": 13732,
+      "sha256": "1c12ef9902e9250695623f8d9d350958b9837f4403c3db953f96a63fec04da7c"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/tests/run-host.sh",
+      "bytes": 21957,
+      "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9"
+    },
+    {
+      "path": "generation-authority/first-candidate/server/tests/run-image-generation-authority.sh",
+      "bytes": 275,
+      "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745"
+    },
+    {
+      "path": "generation-authority/ordinary-first.log",
+      "bytes": 9097,
+      "sha256": "e2dfb49cd8aaacc03fc3911060e50adbcae872598686551ecc3669c8820e057c"
+    },
+    {
+      "path": "generation-authority/regression-commands.json",
+      "bytes": 572,
+      "sha256": "512e9b8f4ab7cf2d1e32989a109f12e6448ffff67680c20d3416f190e69027cf"
+    },
+    {
+      "path": "generation-authority/sanitized-final.log",
+      "bytes": 10429,
+      "sha256": "ef61f6e81786446a6d09dd81585c059a801691efd4a45f050e9998689982aae4"
+    },
+    {
+      "path": "generation-authority/sanitized.log",
+      "bytes": 9881,
+      "sha256": "142462b1e96b084ee0e90563cb96bc3ff62c6218f77e682d45754bc95c7f25b8"
+    },
+    {
+      "path": "generation-authority/shared-parser-regression.log",
+      "bytes": 14829,
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+    },
+    {
+      "path": "generation-authority/summary.json",
+      "bytes": 10391,
+      "sha256": "53a2ac1e69f957c01f4a0bb6fc51b632ceaeb767cc7520775b64e349c739f1b3"
+    },
+    {
+      "path": "generation-authority/unchanged-dependencies.json",
+      "bytes": 3243,
+      "sha256": "45e6dae06a9efd91b960b8d0835fd2c674727421af960289dbb34fdbcf21da41"
+    },
+    {
+      "path": "generation-authority/validation-source-after.json",
+      "bytes": 3823,
+      "sha256": "2b5e5a7dd82d8a4be2ec172fadf006d6cf6ed47e080f820fcf3c096cd3443f45"
+    },
+    {
+      "path": "generation-authority/validation-source-before.json",
+      "bytes": 3823,
+      "sha256": "2b5e5a7dd82d8a4be2ec172fadf006d6cf6ed47e080f820fcf3c096cd3443f45"
+    },
+    {
+      "path": "generation-authority-independent-review-initial.json",
+      "bytes": 11968,
+      "sha256": "5f75ad60fbe5212464143989bdba0bcbab550a8a82e98fef10db403313a519d6"
+    },
+    {
+      "path": "generation-authority-independent-review.json",
+      "bytes": 18026,
+      "sha256": "1f5d3748297482c7f21101fe2214654181ff60a4e0e87deceb5f5c629d46adb4"
+    },
+    {
+      "path": "generation-authority-r1/before-source/src/external/darlingserver/src/filesystem-authority.cpp",
+      "bytes": 54285,
+      "sha256": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd"
+    },
+    {
+      "path": "generation-authority-r1/before-source/src/external/darlingserver/src/image-generation.cpp",
+      "bytes": 27304,
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "path": "generation-authority-r1/before-source/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+      "bytes": 17521,
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246"
+    },
+    {
+      "path": "generation-authority-r1/before-source/src/external/darlingserver/tests/image-generation-authority.md",
+      "bytes": 11638,
+      "sha256": "0f469c298c1995f8b57de21767f87b8249a4f1255fb70b48bde036ace0e50098"
+    },
+    {
+      "path": "generation-authority-r1/before-source/tests/image-generation-authority.py",
+      "bytes": 14544,
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+    },
+    {
+      "path": "generation-authority-r1/before.json",
+      "bytes": 1944,
+      "sha256": "d5e589826262ddc719e9b6fb78ae2d762fc9463e91b7cc840580febb7b1ca5be"
+    },
+    {
+      "path": "generation-authority-r1/before.log",
+      "bytes": 1445,
+      "sha256": "a3ccdbb34694dc195225a54e36261f460304244df8ae8cd21fac356db764a94b"
+    },
+    {
+      "path": "generation-authority-r1/cmake-build-source/src/external/darlingserver/src/filesystem-authority.cpp",
+      "bytes": 54428,
+      "sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae"
+    },
+    {
+      "path": "generation-authority-r1/cmake-build-source/src/external/darlingserver/src/image-generation.cpp",
+      "bytes": 27304,
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "path": "generation-authority-r1/cmake-build-source/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+      "bytes": 17521,
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246"
+    },
+    {
+      "path": "generation-authority-r1/cmake-build-source/src/external/darlingserver/tests/image-generation-authority.md",
+      "bytes": 11937,
+      "sha256": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1"
+    },
+    {
+      "path": "generation-authority-r1/cmake-build-source/tests/image-generation-authority.py",
+      "bytes": 14544,
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+    },
+    {
+      "path": "generation-authority-r1/cmake-build.json",
+      "bytes": 1998,
+      "sha256": "5c81d7b5ac3f0d69249594ce67e8439bbf4ea666ffe0583fbcec69e239620f6c"
+    },
+    {
+      "path": "generation-authority-r1/cmake-build.log",
+      "bytes": 460,
+      "sha256": "89bde1e12b5647edf621472ed5ee0e682bf2f5dcf65cc14467fab982e7336973"
+    },
+    {
+      "path": "generation-authority-r1/ctest-source/src/external/darlingserver/src/filesystem-authority.cpp",
+      "bytes": 54428,
+      "sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae"
+    },
+    {
+      "path": "generation-authority-r1/ctest-source/src/external/darlingserver/src/image-generation.cpp",
+      "bytes": 27304,
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "path": "generation-authority-r1/ctest-source/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+      "bytes": 17521,
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246"
+    },
+    {
+      "path": "generation-authority-r1/ctest-source/src/external/darlingserver/tests/image-generation-authority.md",
+      "bytes": 11937,
+      "sha256": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1"
+    },
+    {
+      "path": "generation-authority-r1/ctest-source/tests/image-generation-authority.py",
+      "bytes": 14544,
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+    },
+    {
+      "path": "generation-authority-r1/ctest.json",
+      "bytes": 1990,
+      "sha256": "04bb1462739cf3c4e4421022ec7c13e031dddb0d616f164899758178f10d75b1"
+    },
+    {
+      "path": "generation-authority-r1/ctest.log",
+      "bytes": 12792,
+      "sha256": "00751853aebfa5e86bcced0285018c019c66a48a6f58fbaa5b3914f97cf000c6"
+    },
+    {
+      "path": "generation-authority-r1/sanitized-source/src/external/darlingserver/src/filesystem-authority.cpp",
+      "bytes": 54428,
+      "sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae"
+    },
+    {
+      "path": "generation-authority-r1/sanitized-source/src/external/darlingserver/src/image-generation.cpp",
+      "bytes": 27304,
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "path": "generation-authority-r1/sanitized-source/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+      "bytes": 17521,
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246"
+    },
+    {
+      "path": "generation-authority-r1/sanitized-source/src/external/darlingserver/tests/image-generation-authority.md",
+      "bytes": 11937,
+      "sha256": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1"
+    },
+    {
+      "path": "generation-authority-r1/sanitized-source/tests/image-generation-authority.py",
+      "bytes": 14544,
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+    },
+    {
+      "path": "generation-authority-r1/sanitized.json",
+      "bytes": 1993,
+      "sha256": "fecff835f24d6492ded209fa17de4d466fc37fe2c83bc8783a86761ca3572668"
+    },
+    {
+      "path": "generation-authority-r1/sanitized.log",
+      "bytes": 11050,
+      "sha256": "54add5b8789d3d606f6b0db6f8cbc2c86b89f8239dc11f87da4c094cb0157f64"
+    },
+    {
+      "path": "initial-normal-cli-assessment.json",
+      "bytes": 53560,
+      "sha256": "bf5a15ccbfb0c6a6c2cc09595e3d37d989ee2e2a7b439d1b4772ee995f6f0d39"
+    },
+    {
+      "path": "installed-library/baseline/CMakeLists.txt",
+      "bytes": 26428,
+      "sha256": "9b82c438efa94ab1662518336a2a5c7acc8c669db7a1d7cb1d0ac4d8507e09e2"
+    },
+    {
+      "path": "installed-library/baseline/cmake/wrap_elf.cmake",
+      "bytes": 2092,
+      "sha256": "59363ea7c1fa4bd2a979af1bac483d41ff392f1e995a170b4593cc5bed14d342"
+    },
+    {
+      "path": "installed-library/baseline/src/duct/src/CMakeLists.txt",
+      "bytes": 759,
+      "sha256": "f74a110c0f5f350e050406ab33b5fa20012cde5990b250869bb94c09bf690fed"
+    },
+    {
+      "path": "installed-library/baseline/src/launchd/liblaunch/CMakeLists.txt",
+      "bytes": 926,
+      "sha256": "ba22f2234833d1ad244414e66ad29d1d216a7bd6cc6d0baf431281f51681aefc"
+    },
+    {
+      "path": "installed-library/baseline/src/lib/libdiskunlock/CMakeLists.txt",
+      "bytes": 809,
+      "sha256": "536c7ed5f1676797109bb3b02badf5beaf6b8fff2c522ec26e0c35443e14ed47"
+    },
+    {
+      "path": "installed-library/baseline/src/lib/system/dnssd/CMakeLists.txt",
+      "bytes": 434,
+      "sha256": "efe782f3a49957f2c44ea9e45bb82a6f4cadbd27cf71cf86ef10449373040f73"
+    },
+    {
+      "path": "installed-library/baseline/src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "bytes": 347,
+      "sha256": "9da73867bab5174eb25c81a2ded5d928db5ed6437c09ecaa6da342199d7b7b0a"
+    },
+    {
+      "path": "installed-library/baseline/src/libIOReport/CMakeLists.txt",
+      "bytes": 441,
+      "sha256": "3da6f9dd7639cf07fb53dd07c6f32841d27e3289b93a2aa0a869e310ca46c438"
+    },
+    {
+      "path": "installed-library/baseline/src/libLaunchServicesSupport/CMakeLists.txt",
+      "bytes": 558,
+      "sha256": "74c1f5348c57fcb0f7c831b8438cd98044b05e6c4e66bea1ea1411356e129bf9"
+    },
+    {
+      "path": "installed-library/baseline/src/libMobileGestalt/CMakeLists.txt",
+      "bytes": 370,
+      "sha256": "d60b95a18bbe9ae62fe8a12d539563bd8574e7fb5c276405bb31482e5baf39e3"
+    },
+    {
+      "path": "installed-library/baseline/src/libScreenReader/CMakeLists.txt",
+      "bytes": 347,
+      "sha256": "f78c261e3668522ee6b673a0a261d685757e2f78244354ba50b72cc531f6208b"
+    },
+    {
+      "path": "installed-library/baseline/src/libcache/CMakeLists.txt",
+      "bytes": 435,
+      "sha256": "e8100dc17e7b0f24468bbd002e7c69058144b5aa0bff03b6a6dfccec5856661f"
+    },
+    {
+      "path": "installed-library/baseline/src/libcompression/CMakeLists.txt",
+      "bytes": 1536,
+      "sha256": "02d0869736394219ff8d260ad354841fb8c1678851671a9899e1c4ce175b7b76"
+    },
+    {
+      "path": "installed-library/baseline/src/libgcc/CMakeLists.txt",
+      "bytes": 785,
+      "sha256": "d69628cc1d93be33cf037107871a7051c6e9e201ce7742c568e96c75fdbbe69a"
+    },
+    {
+      "path": "installed-library/baseline/src/libm/CMakeLists.txt",
+      "bytes": 14056,
+      "sha256": "2771c3c1d8c88c54857909ac4f7363bdbc6ea821b5d68a1663720ef19b2493ec"
+    },
+    {
+      "path": "installed-library/baseline/src/libpmenergy/CMakeLists.txt",
+      "bytes": 664,
+      "sha256": "9c5bc2ffcd2f1c9be71acacfc40882a58e45355d6759291328e020bbf8ecac7d"
+    },
+    {
+      "path": "installed-library/baseline/src/libquit/CMakeLists.txt",
+      "bytes": 349,
+      "sha256": "c6dcbff9b5291b0747a485e73fd4cf9f01b3c6253d78557728fbac350953fc54"
+    },
+    {
+      "path": "installed-library/baseline/src/libsandbox/CMakeLists.txt",
+      "bytes": 544,
+      "sha256": "bf5a346fd362d7ae7c26550b4d2dec08c944a3becadb8dd16c058b8afaae8478"
+    },
+    {
+      "path": "installed-library/baseline/src/libsysmon/CMakeLists.txt",
+      "bytes": 362,
+      "sha256": "e17b827886152e28fb31f6b790f0ad7b776e3ec3acda42d4db184c955026d4a5"
+    },
+    {
+      "path": "installed-library/baseline/src/libsystem_coreservices/CMakeLists.txt",
+      "bytes": 539,
+      "sha256": "13a0f4d320d6ebe95ebee27dbb061c028aecf16e34276383bc33720710b2d553"
+    },
+    {
+      "path": "installed-library/baseline/src/libsystem_featureflags/CMakeLists.txt",
+      "bytes": 400,
+      "sha256": "c6276c33479193434601daad5d4bdab5cd5d28f16264b2d0442da7990d6b668f"
+    },
+    {
+      "path": "installed-library/baseline/src/libsystemstats/CMakeLists.txt",
+      "bytes": 455,
+      "sha256": "ca38518626be4cedc5f7d0e8e181bb4b1f164401437729f99c6ff9bab8f3fb3d"
+    },
+    {
+      "path": "installed-library/baseline/src/networkextension/CMakeLists.txt",
+      "bytes": 524,
+      "sha256": "68350c0aa599ba54d6eeb8d58c776408a47b59ea4af39cdda1aa737639f9c969"
+    },
+    {
+      "path": "installed-library/baseline/src/quarantine/CMakeLists.txt",
+      "bytes": 631,
+      "sha256": "f6ba7ef51a985894a50efe5df47d36894529fcb718b1e93266d6a431e1e04154"
+    },
+    {
+      "path": "installed-library/baseline/src/sandbox/CMakeLists.txt",
+      "bytes": 310,
+      "sha256": "498ee8ecb722abe81a007d6b01fce98289e8ac7f623a5608d60665a917e2cff8"
+    },
+    {
+      "path": "installed-library/baseline/src/xcselect/CMakeLists.txt",
+      "bytes": 2370,
+      "sha256": "f57c30040e6416b4609cf826f2f6fd84083686d57e1a15707fc71592975c4bcd"
+    },
+    {
+      "path": "installed-library/baseline/src/xtrace/CMakeLists.txt",
+      "bytes": 1086,
+      "sha256": "0f9fd7c793895ad6c658fb15f3d88f7e374aa4e3a215f27e6497bb0d115961dd"
+    },
+    {
+      "path": "installed-library/baseline-source.json",
+      "bytes": 5486,
+      "sha256": "9b735be00f75d375c9ad5eaa7468f725a2a81a24dfe277d230fb100e895b5cca"
+    },
+    {
+      "path": "installed-library/baseline.json",
+      "bytes": 21039,
+      "sha256": "e25e12d693750171913298866ba88851718da5a7a69aedb96adfd9073000c75d"
+    },
+    {
+      "path": "installed-library/baseline.log",
+      "bytes": 7758,
+      "sha256": "5af08f6e99cd4ab3458c6418dd2dddd31b57d7f7bb4c01a6f633dcfb51654347"
+    },
+    {
+      "path": "installed-library/candidate-first-source/CMakeLists.txt",
+      "bytes": 26542,
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/darling_install_library.cmake",
+      "bytes": 5807,
+      "sha256": "f2cb3706d42c6011be6527f1c8f1fc4916e6681dfeb8dbaec61a607b64390e25"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/darling_lib.cmake",
+      "bytes": 9634,
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/darling_library_directories.cmake",
+      "bytes": 1724,
+      "sha256": "22f42e1bc5aa1220fff8ea9ddda8cdf09386bd75b109727a5188515bb4c5457c"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/darling_parse_components.cmake",
+      "bytes": 4031,
+      "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "installed-library/candidate-first-source/cmake/wrap_elf.cmake",
+      "bytes": 2210,
+      "sha256": "beba6147fe375c9e4a29467be7ce17eb60481c0cac443f5b05933b8d63bcb71a"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/duct/src/CMakeLists.txt",
+      "bytes": 841,
+      "sha256": "0f65085cc488a8e718107a5ca9c3c5532ae632a0127aa938bb45c507f6244025"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/launchd/liblaunch/CMakeLists.txt",
+      "bytes": 1003,
+      "sha256": "14061367a1d446c294ebe4fbcfcc1704f8e679e2c40a082b2062499b8d562378"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/lib/libdiskunlock/CMakeLists.txt",
+      "bytes": 890,
+      "sha256": "4e0d181d263d191eaa8af83f8086069766b4eac99befb3e4059801a8845b9582"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/lib/system/dnssd/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "2324e8e49da866e27998cf24db9af0e2ab272a3b1bd86cc88bdb471bd599807b"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "bytes": 442,
+      "sha256": "00999e0a3809eaf7d7fae7e036757b9b5b23608915af2db4bfd5cd2cab1be3cd"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libIOReport/CMakeLists.txt",
+      "bytes": 520,
+      "sha256": "f05bc77dce3362353a17724ad3ef8aaac3ad44d3eac3c093788f351c31e1b81d"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libLaunchServicesSupport/CMakeLists.txt",
+      "bytes": 650,
+      "sha256": "9e8520e301cf9c3d166c44d6a6ef3a89314018e05e5ad5d68b37ee1d14af6d25"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libMobileGestalt/CMakeLists.txt",
+      "bytes": 454,
+      "sha256": "4cbac049dcaeb05cf3045a08a824370953857963aac71dd777861521bd333f1a"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libScreenReader/CMakeLists.txt",
+      "bytes": 430,
+      "sha256": "f628f642b0ac0d1bb0b4b9e1255820bacdfdc4373d9a83a346ab0465e6542108"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libcache/CMakeLists.txt",
+      "bytes": 511,
+      "sha256": "6305eb53951fc830542565e4a7cc4240791472ff6b37ef3a0c7903718201206c"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libcompression/CMakeLists.txt",
+      "bytes": 1618,
+      "sha256": "eea39cee03e0788de063291cb64867a6fb6f8bb5488998128b86f3ec3ec9cbd7"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libgcc/CMakeLists.txt",
+      "bytes": 1090,
+      "sha256": "cac3de2c12a939a1a92fba95004baa1a9b24fa060af444e7c4184a29abdc8567"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libm/CMakeLists.txt",
+      "bytes": 14135,
+      "sha256": "c13e892cdc08b33b010970830546a8f95cea6700a3c142622937ae280f0d923a"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libpmenergy/CMakeLists.txt",
+      "bytes": 875,
+      "sha256": "99dea82c0f3529f26bc8c0bda2214e905cc89de8626b40117eb1c274214b593a"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libquit/CMakeLists.txt",
+      "bytes": 424,
+      "sha256": "c03325e6cc6d90bc4c231a4988dd5d3b1206a90676e16d98500d38f471c486e8"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libsandbox/CMakeLists.txt",
+      "bytes": 859,
+      "sha256": "3bab156a902e3e731855e51c30cf3b26d3981d34d39b0c592725028cc3efa18c"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libsysmon/CMakeLists.txt",
+      "bytes": 439,
+      "sha256": "3c04304a00741496a9d298f54c3b966b411135b552e1b030b4904a7ceeb5892b"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libsystem_coreservices/CMakeLists.txt",
+      "bytes": 629,
+      "sha256": "0b52a15e1812ac760b2561738d1481a497e1885d00982299a7e990e32e74ffef"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libsystem_featureflags/CMakeLists.txt",
+      "bytes": 490,
+      "sha256": "8a6d5038f9a584968bdf80771b787b5af007de5e09f0a72ce017c46724b4be36"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/libsystemstats/CMakeLists.txt",
+      "bytes": 537,
+      "sha256": "0ef87b27ee16b242b7dc82f51f7544d5507b9bfc80197ffe25fcc92ca60dd946"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/native/CMakeLists.txt",
+      "bytes": 2646,
+      "sha256": "5d24ce8df2c0851ca9379d8167cca3dcf2b7f1a3651d1cd27f0483d98aaff9cb"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/networkextension/CMakeLists.txt",
+      "bytes": 618,
+      "sha256": "a5356ae908907b471bd0891bdfbb615f8434a605a97e1a90f6f92ddcc8a13dc9"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/quarantine/CMakeLists.txt",
+      "bytes": 712,
+      "sha256": "661b03608ee82a45a6910342a7f471f82b72da42a3d302a4a031e6e2baecf60d"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/sandbox/CMakeLists.txt",
+      "bytes": 395,
+      "sha256": "2b451c19bc63ca087f57345b23a90199fed22282d360fc5cf79af81472b3de7d"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/xcselect/CMakeLists.txt",
+      "bytes": 2449,
+      "sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b"
+    },
+    {
+      "path": "installed-library/candidate-first-source/src/xtrace/CMakeLists.txt",
+      "bytes": 1164,
+      "sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3"
+    },
+    {
+      "path": "installed-library/candidate-first-source/tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "installed-library/candidate-first-source/tests/installed-library-metadata.py",
+      "bytes": 31403,
+      "sha256": "72ef70e3b1d1fa2bb295ae3e1f1ff9b22df1277d8fb7d43379a5ec03e971e4b5"
+    },
+    {
+      "path": "installed-library/candidate-first-source/tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "installed-library/candidate-first-source/tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "installed-library/candidate-first.json",
+      "bytes": 13641,
+      "sha256": "52686eb237a41b6177e2c3ce0ff2ca3a7b170691c6fa3401ef21c8fe5e147358"
+    },
+    {
+      "path": "installed-library/candidate-first.log",
+      "bytes": 32141,
+      "sha256": "0d6337d9725527c919d109ec82279d8b595da9800113ae1e12cad4e882a53a89"
+    },
+    {
+      "path": "installed-library/candidate-second-source/CMakeLists.txt",
+      "bytes": 26542,
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/architecture.cmake",
+      "bytes": 12669,
+      "sha256": "2abe005fa61013eeeeb01d1abf7eb98be86b82e38fe5935df16a5b69eaa06973"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/darling_install_library.cmake",
+      "bytes": 5807,
+      "sha256": "f2cb3706d42c6011be6527f1c8f1fc4916e6681dfeb8dbaec61a607b64390e25"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/darling_lib.cmake",
+      "bytes": 9634,
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/darling_library_directories.cmake",
+      "bytes": 1724,
+      "sha256": "22f42e1bc5aa1220fff8ea9ddda8cdf09386bd75b109727a5188515bb4c5457c"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/darling_parse_components.cmake",
+      "bytes": 4031,
+      "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/dsym.cmake",
+      "bytes": 2337,
+      "sha256": "18aa087de570a60b2ec683dda4f36f3295c01c5e38e90867bd81ae036ff9c040"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/use_ld64.cmake",
+      "bytes": 23526,
+      "sha256": "84e4f48125df773500ae81efccf9b96114ed1f9117bd175102f6c8f479ac99d7"
+    },
+    {
+      "path": "installed-library/candidate-second-source/cmake/wrap_elf.cmake",
+      "bytes": 2210,
+      "sha256": "beba6147fe375c9e4a29467be7ce17eb60481c0cac443f5b05933b8d63bcb71a"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/duct/src/CMakeLists.txt",
+      "bytes": 841,
+      "sha256": "0f65085cc488a8e718107a5ca9c3c5532ae632a0127aa938bb45c507f6244025"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/launchd/liblaunch/CMakeLists.txt",
+      "bytes": 1003,
+      "sha256": "14061367a1d446c294ebe4fbcfcc1704f8e679e2c40a082b2062499b8d562378"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/lib/libdiskunlock/CMakeLists.txt",
+      "bytes": 890,
+      "sha256": "4e0d181d263d191eaa8af83f8086069766b4eac99befb3e4059801a8845b9582"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/lib/system/dnssd/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "2324e8e49da866e27998cf24db9af0e2ab272a3b1bd86cc88bdb471bd599807b"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "bytes": 442,
+      "sha256": "00999e0a3809eaf7d7fae7e036757b9b5b23608915af2db4bfd5cd2cab1be3cd"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libIOReport/CMakeLists.txt",
+      "bytes": 520,
+      "sha256": "f05bc77dce3362353a17724ad3ef8aaac3ad44d3eac3c093788f351c31e1b81d"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libLaunchServicesSupport/CMakeLists.txt",
+      "bytes": 650,
+      "sha256": "9e8520e301cf9c3d166c44d6a6ef3a89314018e05e5ad5d68b37ee1d14af6d25"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libMobileGestalt/CMakeLists.txt",
+      "bytes": 454,
+      "sha256": "4cbac049dcaeb05cf3045a08a824370953857963aac71dd777861521bd333f1a"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libScreenReader/CMakeLists.txt",
+      "bytes": 430,
+      "sha256": "f628f642b0ac0d1bb0b4b9e1255820bacdfdc4373d9a83a346ab0465e6542108"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libcache/CMakeLists.txt",
+      "bytes": 511,
+      "sha256": "6305eb53951fc830542565e4a7cc4240791472ff6b37ef3a0c7903718201206c"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libcompression/CMakeLists.txt",
+      "bytes": 1618,
+      "sha256": "eea39cee03e0788de063291cb64867a6fb6f8bb5488998128b86f3ec3ec9cbd7"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libgcc/CMakeLists.txt",
+      "bytes": 1090,
+      "sha256": "cac3de2c12a939a1a92fba95004baa1a9b24fa060af444e7c4184a29abdc8567"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libm/CMakeLists.txt",
+      "bytes": 14135,
+      "sha256": "c13e892cdc08b33b010970830546a8f95cea6700a3c142622937ae280f0d923a"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libpmenergy/CMakeLists.txt",
+      "bytes": 875,
+      "sha256": "99dea82c0f3529f26bc8c0bda2214e905cc89de8626b40117eb1c274214b593a"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libquit/CMakeLists.txt",
+      "bytes": 424,
+      "sha256": "c03325e6cc6d90bc4c231a4988dd5d3b1206a90676e16d98500d38f471c486e8"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libsandbox/CMakeLists.txt",
+      "bytes": 859,
+      "sha256": "3bab156a902e3e731855e51c30cf3b26d3981d34d39b0c592725028cc3efa18c"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libsysmon/CMakeLists.txt",
+      "bytes": 439,
+      "sha256": "3c04304a00741496a9d298f54c3b966b411135b552e1b030b4904a7ceeb5892b"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libsystem_coreservices/CMakeLists.txt",
+      "bytes": 629,
+      "sha256": "0b52a15e1812ac760b2561738d1481a497e1885d00982299a7e990e32e74ffef"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libsystem_featureflags/CMakeLists.txt",
+      "bytes": 490,
+      "sha256": "8a6d5038f9a584968bdf80771b787b5af007de5e09f0a72ce017c46724b4be36"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/libsystemstats/CMakeLists.txt",
+      "bytes": 537,
+      "sha256": "0ef87b27ee16b242b7dc82f51f7544d5507b9bfc80197ffe25fcc92ca60dd946"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/native/CMakeLists.txt",
+      "bytes": 2646,
+      "sha256": "5d24ce8df2c0851ca9379d8167cca3dcf2b7f1a3651d1cd27f0483d98aaff9cb"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/networkextension/CMakeLists.txt",
+      "bytes": 618,
+      "sha256": "a5356ae908907b471bd0891bdfbb615f8434a605a97e1a90f6f92ddcc8a13dc9"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/quarantine/CMakeLists.txt",
+      "bytes": 712,
+      "sha256": "661b03608ee82a45a6910342a7f471f82b72da42a3d302a4a031e6e2baecf60d"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/sandbox/CMakeLists.txt",
+      "bytes": 395,
+      "sha256": "2b451c19bc63ca087f57345b23a90199fed22282d360fc5cf79af81472b3de7d"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/xcselect/CMakeLists.txt",
+      "bytes": 2449,
+      "sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b"
+    },
+    {
+      "path": "installed-library/candidate-second-source/src/xtrace/CMakeLists.txt",
+      "bytes": 1164,
+      "sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3"
+    },
+    {
+      "path": "installed-library/candidate-second-source/tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "installed-library/candidate-second-source/tests/installed-library-metadata.py",
+      "bytes": 32089,
+      "sha256": "bc36ebd563855cd54a47b3ffabaf3b586efc48e134f593ddc5041a4516d3f86e"
+    },
+    {
+      "path": "installed-library/candidate-second-source/tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "installed-library/candidate-second-source/tools/install/installed-library-metadata.md",
+      "bytes": 5828,
+      "sha256": "ca4be26ef5c2098c3fd92497f62adba981cfe0bb57ad36477df9e21433e13ea0"
+    },
+    {
+      "path": "installed-library/candidate-second-source/tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "installed-library/candidate-second.json",
+      "bytes": 14931,
+      "sha256": "f4c2d3b6e817ff03bd3767cab9bbd3494082e408e2f18fa0bdc40318848067e3"
+    },
+    {
+      "path": "installed-library/candidate-second.log",
+      "bytes": 5668,
+      "sha256": "616c06a0c4e07fb8f53bdd0c9e97c10beea4bdf4230ba77581ca71c1622c2590"
+    },
+    {
+      "path": "installed-library/candidate-third-namespace.json",
+      "bytes": 197,
+      "sha256": "406d450ac84e6a3f409621fe2b6b07a71a9743fd47618386bc5980b9fb9c47ec"
+    },
+    {
+      "path": "installed-library/candidate-third-source/CMakeLists.txt",
+      "bytes": 26542,
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/architecture.cmake",
+      "bytes": 12669,
+      "sha256": "2abe005fa61013eeeeb01d1abf7eb98be86b82e38fe5935df16a5b69eaa06973"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/darling_install_library.cmake",
+      "bytes": 7702,
+      "sha256": "280850c607ad2378162768a83b24e176a5ce83dd451da391354bcd3512cda82f"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/darling_lib.cmake",
+      "bytes": 9634,
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/darling_library_directories.cmake",
+      "bytes": 1724,
+      "sha256": "22f42e1bc5aa1220fff8ea9ddda8cdf09386bd75b109727a5188515bb4c5457c"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/darling_parse_components.cmake",
+      "bytes": 4031,
+      "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/dsym.cmake",
+      "bytes": 2337,
+      "sha256": "18aa087de570a60b2ec683dda4f36f3295c01c5e38e90867bd81ae036ff9c040"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/use_ld64.cmake",
+      "bytes": 23526,
+      "sha256": "84e4f48125df773500ae81efccf9b96114ed1f9117bd175102f6c8f479ac99d7"
+    },
+    {
+      "path": "installed-library/candidate-third-source/cmake/wrap_elf.cmake",
+      "bytes": 2210,
+      "sha256": "beba6147fe375c9e4a29467be7ce17eb60481c0cac443f5b05933b8d63bcb71a"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/duct/src/CMakeLists.txt",
+      "bytes": 841,
+      "sha256": "0f65085cc488a8e718107a5ca9c3c5532ae632a0127aa938bb45c507f6244025"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/launchd/liblaunch/CMakeLists.txt",
+      "bytes": 1003,
+      "sha256": "14061367a1d446c294ebe4fbcfcc1704f8e679e2c40a082b2062499b8d562378"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/lib/libdiskunlock/CMakeLists.txt",
+      "bytes": 890,
+      "sha256": "4e0d181d263d191eaa8af83f8086069766b4eac99befb3e4059801a8845b9582"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/lib/system/dnssd/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "2324e8e49da866e27998cf24db9af0e2ab272a3b1bd86cc88bdb471bd599807b"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "bytes": 442,
+      "sha256": "00999e0a3809eaf7d7fae7e036757b9b5b23608915af2db4bfd5cd2cab1be3cd"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libIOReport/CMakeLists.txt",
+      "bytes": 520,
+      "sha256": "f05bc77dce3362353a17724ad3ef8aaac3ad44d3eac3c093788f351c31e1b81d"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libLaunchServicesSupport/CMakeLists.txt",
+      "bytes": 650,
+      "sha256": "9e8520e301cf9c3d166c44d6a6ef3a89314018e05e5ad5d68b37ee1d14af6d25"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libMobileGestalt/CMakeLists.txt",
+      "bytes": 454,
+      "sha256": "4cbac049dcaeb05cf3045a08a824370953857963aac71dd777861521bd333f1a"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libScreenReader/CMakeLists.txt",
+      "bytes": 430,
+      "sha256": "f628f642b0ac0d1bb0b4b9e1255820bacdfdc4373d9a83a346ab0465e6542108"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libcache/CMakeLists.txt",
+      "bytes": 511,
+      "sha256": "6305eb53951fc830542565e4a7cc4240791472ff6b37ef3a0c7903718201206c"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libcompression/CMakeLists.txt",
+      "bytes": 1618,
+      "sha256": "eea39cee03e0788de063291cb64867a6fb6f8bb5488998128b86f3ec3ec9cbd7"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libgcc/CMakeLists.txt",
+      "bytes": 1090,
+      "sha256": "cac3de2c12a939a1a92fba95004baa1a9b24fa060af444e7c4184a29abdc8567"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libm/CMakeLists.txt",
+      "bytes": 14135,
+      "sha256": "c13e892cdc08b33b010970830546a8f95cea6700a3c142622937ae280f0d923a"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libpmenergy/CMakeLists.txt",
+      "bytes": 875,
+      "sha256": "99dea82c0f3529f26bc8c0bda2214e905cc89de8626b40117eb1c274214b593a"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libquit/CMakeLists.txt",
+      "bytes": 424,
+      "sha256": "c03325e6cc6d90bc4c231a4988dd5d3b1206a90676e16d98500d38f471c486e8"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libsandbox/CMakeLists.txt",
+      "bytes": 859,
+      "sha256": "3bab156a902e3e731855e51c30cf3b26d3981d34d39b0c592725028cc3efa18c"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libsysmon/CMakeLists.txt",
+      "bytes": 439,
+      "sha256": "3c04304a00741496a9d298f54c3b966b411135b552e1b030b4904a7ceeb5892b"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libsystem_coreservices/CMakeLists.txt",
+      "bytes": 629,
+      "sha256": "0b52a15e1812ac760b2561738d1481a497e1885d00982299a7e990e32e74ffef"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libsystem_featureflags/CMakeLists.txt",
+      "bytes": 490,
+      "sha256": "8a6d5038f9a584968bdf80771b787b5af007de5e09f0a72ce017c46724b4be36"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/libsystemstats/CMakeLists.txt",
+      "bytes": 537,
+      "sha256": "0ef87b27ee16b242b7dc82f51f7544d5507b9bfc80197ffe25fcc92ca60dd946"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/native/CMakeLists.txt",
+      "bytes": 2646,
+      "sha256": "5d24ce8df2c0851ca9379d8167cca3dcf2b7f1a3651d1cd27f0483d98aaff9cb"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/networkextension/CMakeLists.txt",
+      "bytes": 618,
+      "sha256": "a5356ae908907b471bd0891bdfbb615f8434a605a97e1a90f6f92ddcc8a13dc9"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/quarantine/CMakeLists.txt",
+      "bytes": 712,
+      "sha256": "661b03608ee82a45a6910342a7f471f82b72da42a3d302a4a031e6e2baecf60d"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/sandbox/CMakeLists.txt",
+      "bytes": 395,
+      "sha256": "2b451c19bc63ca087f57345b23a90199fed22282d360fc5cf79af81472b3de7d"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/xcselect/CMakeLists.txt",
+      "bytes": 2449,
+      "sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b"
+    },
+    {
+      "path": "installed-library/candidate-third-source/src/xtrace/CMakeLists.txt",
+      "bytes": 1164,
+      "sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3"
+    },
+    {
+      "path": "installed-library/candidate-third-source/tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "installed-library/candidate-third-source/tests/installed-library-metadata.py",
+      "bytes": 34319,
+      "sha256": "a9350b7bf7c993d9fc6b1e9edcb072621e0accd81dfff49c2e66af042ef55211"
+    },
+    {
+      "path": "installed-library/candidate-third-source/tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "installed-library/candidate-third-source/tools/install/installed-library-metadata.md",
+      "bytes": 6365,
+      "sha256": "aaad8b296fd752ba1318f6a7d2a17b52e3780fe7909ccc7bd74490aa5380959b"
+    },
+    {
+      "path": "installed-library/candidate-third-source/tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "installed-library/candidate-third.json",
+      "bytes": 14931,
+      "sha256": "cab685b338efc2b73984ade4fb55020eee3f567e493083d8e5761f09a9971e28"
+    },
+    {
+      "path": "installed-library/candidate-third.log",
+      "bytes": 4743,
+      "sha256": "fdb3de7820251eee4fa9ebff47572ddef1ceddf5c057235318842974994f602c"
+    },
+    {
+      "path": "installed-library/current.json",
+      "bytes": 14992,
+      "sha256": "77becd02558af66ad47ebab2e13f1fc9ce799ecd97054f219950504890d88e91"
+    },
+    {
+      "path": "installed-library/current.log",
+      "bytes": 3069,
+      "sha256": "ca37aaf9f583595e5a58cf4af9107cda0c697de019df563ac7180c4f79e1ec01"
+    },
+    {
+      "path": "installed-library/final-source/CMakeLists.txt",
+      "bytes": 26542,
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f"
+    },
+    {
+      "path": "installed-library/final-source/cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "installed-library/final-source/cmake/architecture.cmake",
+      "bytes": 12669,
+      "sha256": "2abe005fa61013eeeeb01d1abf7eb98be86b82e38fe5935df16a5b69eaa06973"
+    },
+    {
+      "path": "installed-library/final-source/cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "installed-library/final-source/cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "installed-library/final-source/cmake/darling_install_library.cmake",
+      "bytes": 7702,
+      "sha256": "280850c607ad2378162768a83b24e176a5ce83dd451da391354bcd3512cda82f"
+    },
+    {
+      "path": "installed-library/final-source/cmake/darling_lib.cmake",
+      "bytes": 9634,
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+    },
+    {
+      "path": "installed-library/final-source/cmake/darling_library_directories.cmake",
+      "bytes": 1724,
+      "sha256": "22f42e1bc5aa1220fff8ea9ddda8cdf09386bd75b109727a5188515bb4c5457c"
+    },
+    {
+      "path": "installed-library/final-source/cmake/darling_parse_components.cmake",
+      "bytes": 4031,
+      "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8"
+    },
+    {
+      "path": "installed-library/final-source/cmake/dsym.cmake",
+      "bytes": 2337,
+      "sha256": "18aa087de570a60b2ec683dda4f36f3295c01c5e38e90867bd81ae036ff9c040"
+    },
+    {
+      "path": "installed-library/final-source/cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "installed-library/final-source/cmake/use_ld64.cmake",
+      "bytes": 23526,
+      "sha256": "84e4f48125df773500ae81efccf9b96114ed1f9117bd175102f6c8f479ac99d7"
+    },
+    {
+      "path": "installed-library/final-source/cmake/wrap_elf.cmake",
+      "bytes": 2210,
+      "sha256": "beba6147fe375c9e4a29467be7ce17eb60481c0cac443f5b05933b8d63bcb71a"
+    },
+    {
+      "path": "installed-library/final-source/src/duct/src/CMakeLists.txt",
+      "bytes": 841,
+      "sha256": "0f65085cc488a8e718107a5ca9c3c5532ae632a0127aa938bb45c507f6244025"
+    },
+    {
+      "path": "installed-library/final-source/src/launchd/liblaunch/CMakeLists.txt",
+      "bytes": 1003,
+      "sha256": "14061367a1d446c294ebe4fbcfcc1704f8e679e2c40a082b2062499b8d562378"
+    },
+    {
+      "path": "installed-library/final-source/src/lib/libdiskunlock/CMakeLists.txt",
+      "bytes": 890,
+      "sha256": "4e0d181d263d191eaa8af83f8086069766b4eac99befb3e4059801a8845b9582"
+    },
+    {
+      "path": "installed-library/final-source/src/lib/system/dnssd/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "2324e8e49da866e27998cf24db9af0e2ab272a3b1bd86cc88bdb471bd599807b"
+    },
+    {
+      "path": "installed-library/final-source/src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "bytes": 442,
+      "sha256": "00999e0a3809eaf7d7fae7e036757b9b5b23608915af2db4bfd5cd2cab1be3cd"
+    },
+    {
+      "path": "installed-library/final-source/src/libIOReport/CMakeLists.txt",
+      "bytes": 520,
+      "sha256": "f05bc77dce3362353a17724ad3ef8aaac3ad44d3eac3c093788f351c31e1b81d"
+    },
+    {
+      "path": "installed-library/final-source/src/libLaunchServicesSupport/CMakeLists.txt",
+      "bytes": 650,
+      "sha256": "9e8520e301cf9c3d166c44d6a6ef3a89314018e05e5ad5d68b37ee1d14af6d25"
+    },
+    {
+      "path": "installed-library/final-source/src/libMobileGestalt/CMakeLists.txt",
+      "bytes": 454,
+      "sha256": "4cbac049dcaeb05cf3045a08a824370953857963aac71dd777861521bd333f1a"
+    },
+    {
+      "path": "installed-library/final-source/src/libScreenReader/CMakeLists.txt",
+      "bytes": 430,
+      "sha256": "f628f642b0ac0d1bb0b4b9e1255820bacdfdc4373d9a83a346ab0465e6542108"
+    },
+    {
+      "path": "installed-library/final-source/src/libcache/CMakeLists.txt",
+      "bytes": 511,
+      "sha256": "6305eb53951fc830542565e4a7cc4240791472ff6b37ef3a0c7903718201206c"
+    },
+    {
+      "path": "installed-library/final-source/src/libcompression/CMakeLists.txt",
+      "bytes": 1618,
+      "sha256": "eea39cee03e0788de063291cb64867a6fb6f8bb5488998128b86f3ec3ec9cbd7"
+    },
+    {
+      "path": "installed-library/final-source/src/libgcc/CMakeLists.txt",
+      "bytes": 1090,
+      "sha256": "cac3de2c12a939a1a92fba95004baa1a9b24fa060af444e7c4184a29abdc8567"
+    },
+    {
+      "path": "installed-library/final-source/src/libm/CMakeLists.txt",
+      "bytes": 14135,
+      "sha256": "c13e892cdc08b33b010970830546a8f95cea6700a3c142622937ae280f0d923a"
+    },
+    {
+      "path": "installed-library/final-source/src/libpmenergy/CMakeLists.txt",
+      "bytes": 875,
+      "sha256": "99dea82c0f3529f26bc8c0bda2214e905cc89de8626b40117eb1c274214b593a"
+    },
+    {
+      "path": "installed-library/final-source/src/libquit/CMakeLists.txt",
+      "bytes": 424,
+      "sha256": "c03325e6cc6d90bc4c231a4988dd5d3b1206a90676e16d98500d38f471c486e8"
+    },
+    {
+      "path": "installed-library/final-source/src/libsandbox/CMakeLists.txt",
+      "bytes": 859,
+      "sha256": "3bab156a902e3e731855e51c30cf3b26d3981d34d39b0c592725028cc3efa18c"
+    },
+    {
+      "path": "installed-library/final-source/src/libsysmon/CMakeLists.txt",
+      "bytes": 439,
+      "sha256": "3c04304a00741496a9d298f54c3b966b411135b552e1b030b4904a7ceeb5892b"
+    },
+    {
+      "path": "installed-library/final-source/src/libsystem_coreservices/CMakeLists.txt",
+      "bytes": 629,
+      "sha256": "0b52a15e1812ac760b2561738d1481a497e1885d00982299a7e990e32e74ffef"
+    },
+    {
+      "path": "installed-library/final-source/src/libsystem_featureflags/CMakeLists.txt",
+      "bytes": 490,
+      "sha256": "8a6d5038f9a584968bdf80771b787b5af007de5e09f0a72ce017c46724b4be36"
+    },
+    {
+      "path": "installed-library/final-source/src/libsystemstats/CMakeLists.txt",
+      "bytes": 537,
+      "sha256": "0ef87b27ee16b242b7dc82f51f7544d5507b9bfc80197ffe25fcc92ca60dd946"
+    },
+    {
+      "path": "installed-library/final-source/src/native/CMakeLists.txt",
+      "bytes": 2646,
+      "sha256": "5d24ce8df2c0851ca9379d8167cca3dcf2b7f1a3651d1cd27f0483d98aaff9cb"
+    },
+    {
+      "path": "installed-library/final-source/src/networkextension/CMakeLists.txt",
+      "bytes": 618,
+      "sha256": "a5356ae908907b471bd0891bdfbb615f8434a605a97e1a90f6f92ddcc8a13dc9"
+    },
+    {
+      "path": "installed-library/final-source/src/quarantine/CMakeLists.txt",
+      "bytes": 712,
+      "sha256": "661b03608ee82a45a6910342a7f471f82b72da42a3d302a4a031e6e2baecf60d"
+    },
+    {
+      "path": "installed-library/final-source/src/sandbox/CMakeLists.txt",
+      "bytes": 395,
+      "sha256": "2b451c19bc63ca087f57345b23a90199fed22282d360fc5cf79af81472b3de7d"
+    },
+    {
+      "path": "installed-library/final-source/src/xcselect/CMakeLists.txt",
+      "bytes": 2449,
+      "sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b"
+    },
+    {
+      "path": "installed-library/final-source/src/xtrace/CMakeLists.txt",
+      "bytes": 1164,
+      "sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3"
+    },
+    {
+      "path": "installed-library/final-source/tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "installed-library/final-source/tests/installed-library-metadata.py",
+      "bytes": 34763,
+      "sha256": "5ae445c69285a1b0c71e913d010bd2efe75790bc539cb4eeaae8d40cde9eb4b7"
+    },
+    {
+      "path": "installed-library/final-source/tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "installed-library/final-source/tools/install/installed-library-metadata.md",
+      "bytes": 6365,
+      "sha256": "aaad8b296fd752ba1318f6a7d2a17b52e3780fe7909ccc7bd74490aa5380959b"
+    },
+    {
+      "path": "installed-library/final-source/tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "installed-library/first-run-setup-failure.json",
+      "bytes": 254,
+      "sha256": "24932fd2dcbf1dd0e6c4f9476af5cb70702f370d131b5f20f61e0e1177559231"
+    },
+    {
+      "path": "installed-library/index.json",
+      "bytes": 39279,
+      "sha256": "cd1c90f40d9a63549c0273f9f6f98964075c4fef25cef9d072cfcd77e5a71742"
+    },
+    {
+      "path": "installed-library/results.json",
+      "bytes": 8643,
+      "sha256": "07c7ad91207048d852f9af5f513da69731d75b94faa1f00dd1a175b320a3a04a"
+    },
+    {
+      "path": "installed-library/scope.json",
+      "bytes": 7499,
+      "sha256": "bdcb78676daa6e9859b3c4241dbd5d803a6e1c8457aa4605ee4771b33bf4bce2"
+    },
+    {
+      "path": "installed-library-metadata-independent-review.json",
+      "bytes": 1587,
+      "sha256": "ba49062a467474590376caf3ec733ba3f5b3c80a23697774b23eebf231fae455"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/README.txt",
+      "bytes": 1478,
+      "sha256": "07aafb7b20cd1052ce8a29486cab13e6ed34760cda6d68e9b90817f3d5420899"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/manifest.json",
+      "bytes": 6221,
+      "sha256": "d64e2ba2cd043f919607bf4dda8fd569fd27c8559d37470ca393b19314b3f91b"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/native-prerequisites/metadata/acquired-selected-extra-1.json",
+      "bytes": 2144,
+      "sha256": "d05df238f45386c17c9a779dfa9a33f84184501c725c6d240013e4abac4056f2"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/native-prerequisites/metadata/acquired.json",
+      "bytes": 9954,
+      "sha256": "0527daba38947502bf5299ae7638723397231d973286329fc48c395d7c14fcfd"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/native-prerequisites/metadata/index-verification.json",
+      "bytes": 604,
+      "sha256": "7450f5fcbf04e38b32fb7d75a89e4aa51af55abcc249096a7f56caf053b41f6d"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/native-prerequisites/metadata/selected-extra-1.json",
+      "bytes": 2660,
+      "sha256": "02dc377fcbfe2212cf275afa1686134280112b2f5f5720a2c0c83e19c6ef5e38"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/native-prerequisites/metadata/selected-packages.json",
+      "bytes": 13869,
+      "sha256": "3cfacdcb334c0c329cfefca7927f44ba8ed977286dfbfc13af7a654b51687356"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/native-prerequisites/metadata/toolchain-smoke.json",
+      "bytes": 2946,
+      "sha256": "0ccbb22cdfdf7cc1cfd52e9d5b0e89506c091ea9cebd58826f1059e1eda91cca"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-1.json",
+      "bytes": 2319,
+      "sha256": "cb75bd247be317a178c37ed28a58d2f51582584f20b84473bad2f6f3db3fc76b"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-1.log",
+      "bytes": 2586,
+      "sha256": "b80429bdff1a304804ee1240cc24b3b2a9cb5a52908994cd20044113e0d3b818"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-2.json",
+      "bytes": 2319,
+      "sha256": "3a9d843260e109d72767c28a0cad9e1a5a952e46362ca05c6f938bc085cdaab7"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-2.log",
+      "bytes": 2761,
+      "sha256": "e9bc58c45cfaa5facb8d320cdacb77e93403bc7b5dfb4cb62e56afc0f81365c5"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-3.json",
+      "bytes": 2320,
+      "sha256": "915d88f9ed27590098df57f7f6970707fa1501802cfb2108005837bd1bffb46e"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-3.log",
+      "bytes": 1150,
+      "sha256": "2217276fbe7407ec6e750b37d9297d774689bc9a5c9c118c10145a40281f17b7"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-4.json",
+      "bytes": 2319,
+      "sha256": "22fe27be3a0bebd36d509d346dfe586a5ee1ce263cb6f8ca37136c474bed3237"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configure-4.log",
+      "bytes": 1243,
+      "sha256": "3d502984bf6d541215fa5beb5986d0c9a9486e0d1186538358870b371d5dc25d"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/configured-inventory-8abd-compact.json",
+      "bytes": 1278307,
+      "sha256": "4ebc96342687059796b0cac2ff9947e0eb5c74c527d6c4d1bee3084b58e513ff"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/host-tools-build-1.json",
+      "bytes": 534,
+      "sha256": "479e8f7a40a73121f60db759475049b989640637968088e42bd2fcb167be6587"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/host-tools-build-1.log",
+      "bytes": 137466,
+      "sha256": "744a40da6481b4494ce122cd643e9c4a9c5d40ca76f2e35a4c0bbb22608decf5"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-build-evidence/source-pins-8abd.json",
+      "bytes": 51719,
+      "sha256": "4b2610a044336a58912047d1751f7094686fd25e041107b3099ec021074cf9eb"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-hydration/summary.json",
+      "bytes": 55597,
+      "sha256": "a457dcf51e387eb4179cc34b549d6abe19df0941d9f9d5eab25ff0a5116dc098"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-hydration-headers/header-closure-1.json",
+      "bytes": 2499,
+      "sha256": "75cc65b2e918388b329c82e2305f36f48ae851c065075765504a244cf2c653b1"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-hydration-headers/header-closure-final.json",
+      "bytes": 25375,
+      "sha256": "0890517443b73f1f308c1877c8f0038af48e151bd775e2f1b84e162ff95a17dd"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-hydration-headers/ruby-header-closure-2.json",
+      "bytes": 317,
+      "sha256": "99783d5aea576c73c40bc6ea19d3b49148d18b0aa3ee084a5c97e92610e9d585"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-hydration-headers/summary.json",
+      "bytes": 6939,
+      "sha256": "3d5bb96524eab27790b9e4e60ca73f24b224e82d496faacfbc23212e109fbd0f"
+    },
+    {
+      "path": "normal-cli-preparation-8abd/normal-cli-hydration-nested/summary.json",
+      "bytes": 5186,
+      "sha256": "7ae92fc8b0608085211cc61e007021341d47a1dc8f4ea5ccc42f9f35ef57a1d5"
+    },
+    {
+      "path": "preceding-published-development-decision.json",
+      "bytes": 4239,
+      "sha256": "3392c4d1f59d45858c48f432bb5362555b27d249b4c24f0a767d0b8d589793bb"
+    },
+    {
+      "path": "registration/acceptance.json",
+      "bytes": 1584,
+      "sha256": "a7a9d4a65bebc8d4918d2e9d2a3b476d7f37640cb63dd55b9dc3fb92ee91e277"
+    },
+    {
+      "path": "registration/acceptance.log",
+      "bytes": 11514,
+      "sha256": "e14ed5cb1f285ea8dc4b304420691412700f78098a19772a6a52f0f1cb013f93"
+    },
+    {
+      "path": "registration/after/CMakeLists.txt",
+      "bytes": 27145,
+      "sha256": "f4a991fe8af315dea51c0efb499905e3ca6a7df19691074b9fc164609129bc81"
+    },
+    {
+      "path": "registration/after/tools/upstream-sudo/acceptance.py",
+      "bytes": 57068,
+      "sha256": "10db6db4fd4ae10eb062d34da41288f94877b7ec61512c9ce22f1f3d2ac9aaa8"
+    },
+    {
+      "path": "registration/after/tools/upstream-sudo/run-local-checks.py",
+      "bytes": 27066,
+      "sha256": "95fb5f5253ed282ca4782c21280d349fb42c1620fbcb62f595d020747eb41841"
+    },
+    {
+      "path": "registration/after/tools/upstream-sudo/tests/acceptance.py",
+      "bytes": 68466,
+      "sha256": "132bfe2ed42b9691dfdc3cf3ecc24d801c17e99d33c0a84d241542e1c783a38e"
+    },
+    {
+      "path": "registration/before/CMakeLists.txt",
+      "bytes": 26542,
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f"
+    },
+    {
+      "path": "registration/before/tools/upstream-sudo/acceptance.py",
+      "bytes": 56951,
+      "sha256": "505bfe9b64a7d073ca5da4e0ac95b8cbd62c2990b884b99d6b51656eade21c1b"
+    },
+    {
+      "path": "registration/before/tools/upstream-sudo/run-local-checks.py",
+      "bytes": 24750,
+      "sha256": "a9b7b02a56c92d9f1a7481889750b2692104503ffb1113bca386a5912d85854c"
+    },
+    {
+      "path": "registration/before/tools/upstream-sudo/tests/acceptance.py",
+      "bytes": 65820,
+      "sha256": "6a09cf1c7a3d890dd64a793402b517b1f40379788bdefc61624ce6059c1909eb"
+    },
+    {
+      "path": "registration/before.json",
+      "bytes": 877,
+      "sha256": "90a150c17265b1a28fb122f151095e22ef634a6f216d2a0992c10233b5e42a97"
+    },
+    {
+      "path": "registration/changes.patch",
+      "bytes": 11287,
+      "sha256": "c96edeb4815b7a83505411767abe9e5e3c288ec90a20542f3063a7eaac8eda46"
+    },
+    {
+      "path": "registration/cmake-enumeration/build/CTestTestfile.cmake",
+      "bytes": 1867,
+      "sha256": "f285ab11830595e8b0734959c7c6243f7771a04cf9b3cd06843f26320644d376"
+    },
+    {
+      "path": "registration/cmake-enumeration/configure.log",
+      "bytes": 273,
+      "sha256": "2bf1373d14d0d31e063520e977227791e31cd71ce82c4dd13d9dac22ad23e571"
+    },
+    {
+      "path": "registration/cmake-enumeration/enumerate.log",
+      "bytes": 2473,
+      "sha256": "07152c967724df23edc95fabd046d0975a04dbb67e3ebba62851787f43d79ba3"
+    },
+    {
+      "path": "registration/cmake-enumeration/source/CMakeLists.txt",
+      "bytes": 750,
+      "sha256": "5186d15cf8e4284e872fbf0631e237f8db74e7af14403eb60e4842808d86fd25"
+    },
+    {
+      "path": "registration/cmake-enumeration.json",
+      "bytes": 3072,
+      "sha256": "2cd0c5e932041f8561ee78135de72f020185867f495d00f392e66adb493c9c09"
+    },
+    {
+      "path": "registration/results.json",
+      "bytes": 2905,
+      "sha256": "53c65cf4887cb8843f02a59ac9fb96ef96c12021f58a79d9b7ee4d75c87da586"
+    },
+    {
+      "path": "registration/scope.json",
+      "bytes": 2183,
+      "sha256": "7c5df9bb954f7a09bcd32b453ab90d381155f46126d7a508be0c034389752cee"
+    },
+    {
+      "path": "registration/source-coverage.json",
+      "bytes": 22784,
+      "sha256": "d6e24d4cd2f5e83e95aab03e70025fb3ed1e2e025f4cbc885954f7eec1dc595b"
+    },
+    {
+      "path": "registration/source-state.json",
+      "bytes": 228527,
+      "sha256": "a009a54fe532fddcb79c7ecd8f5da009b4893a87df2106c58298db621e6c76b5"
+    },
+    {
+      "path": "run-generation-r1.py",
+      "bytes": 2115,
+      "sha256": "7bbd477eb60a88e173da1a51227a261cddf708e3274fe2b4c4ceda04fcfca885"
+    },
+    {
+      "path": "server-publication.json",
+      "bytes": 914,
+      "sha256": "a355ecf48b4e0167fd3bbff6020c9a332a7f7c8547d8fa03f4d543658b2cc29b"
+    }
+  ],
+  "payload_files": 481,
+  "payload_bytes": 6195995,
+  "root_predecessor": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "server": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "notes": [
+    "Every indexed payload is retained byte-for-byte.",
+    "Initial generation summary is historical; finalR1 evidence and independent approval supersede its close-status result.",
+    "Registration subset retains source snapshots, raw logs, enumeration JSON and actual CTestfile; incidental generated build files are omitted.",
+    "Initial missing-toolchain assessment is historical and superseded by separately recorded actual acquisition/configuration/host-tool work."
+  ]
+}

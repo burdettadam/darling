@@ -1,0 +1,1 @@
+First evidence setup aborted before tests: FileNotFoundError for tools/install/guest-image-contract.py (not a repository path). Correct imported module is tools/install/publish-image-generation.py. No production edits or test execution occurred in that attempt.

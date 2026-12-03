@@ -1,0 +1,354 @@
+{
+  "blockers": [],
+  "current_changed_files": [
+    {
+      "bytes": 7525,
+      "path": "CMakeLists.txt",
+      "repository": "server",
+      "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/CMakeLists.txt"
+    },
+    {
+      "bytes": 10013,
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "repository": "server",
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp"
+    },
+    {
+      "bytes": 1708,
+      "path": "internal-include/darlingserver/image-generation.hpp",
+      "repository": "server",
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/image-generation.hpp"
+    },
+    {
+      "bytes": 6073,
+      "path": "internal-include/darlingserver/metadata-parser.hpp",
+      "repository": "server",
+      "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/metadata-parser.hpp"
+    },
+    {
+      "bytes": 54428,
+      "path": "src/filesystem-authority.cpp",
+      "repository": "server",
+      "sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp"
+    },
+    {
+      "bytes": 30051,
+      "path": "src/guest-metadata.cpp",
+      "repository": "server",
+      "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp"
+    },
+    {
+      "bytes": 27304,
+      "path": "src/image-generation.cpp",
+      "repository": "server",
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp"
+    },
+    {
+      "bytes": 37089,
+      "path": "tests/CMakeLists.txt",
+      "repository": "server",
+      "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/CMakeLists.txt"
+    },
+    {
+      "bytes": 17521,
+      "path": "tests/host/image_generation_authority_test.cpp",
+      "repository": "server",
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/image_generation_authority_test.cpp"
+    },
+    {
+      "bytes": 21957,
+      "path": "tests/run-host.sh",
+      "repository": "server",
+      "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh"
+    },
+    {
+      "bytes": 275,
+      "path": "tests/run-image-generation-authority.sh",
+      "repository": "server",
+      "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-image-generation-authority.sh"
+    },
+    {
+      "bytes": 11937,
+      "path": "tests/image-generation-authority.md",
+      "repository": "server",
+      "sha256": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/image-generation-authority.md"
+    },
+    {
+      "bytes": 14544,
+      "path": "tests/image-generation-authority.py",
+      "repository": "root",
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+      "source": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py"
+    }
+  ],
+  "current_selected_inputs": [
+    {
+      "bytes": 27304,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp",
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "bytes": 30051,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp",
+      "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2"
+    },
+    {
+      "bytes": 54428,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+      "sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae"
+    },
+    {
+      "bytes": 19795,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp",
+      "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382"
+    },
+    {
+      "bytes": 825,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-context.cpp",
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+    },
+    {
+      "bytes": 14893,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp",
+      "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535"
+    },
+    {
+      "bytes": 1708,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/image-generation.hpp",
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+    },
+    {
+      "bytes": 6073,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/metadata-parser.hpp",
+      "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb"
+    },
+    {
+      "bytes": 10013,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1"
+    },
+    {
+      "bytes": 4286,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+    },
+    {
+      "bytes": 17521,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246"
+    },
+    {
+      "bytes": 7525,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/CMakeLists.txt",
+      "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834"
+    },
+    {
+      "bytes": 37089,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/CMakeLists.txt",
+      "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741"
+    },
+    {
+      "bytes": 21957,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+      "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9"
+    },
+    {
+      "bytes": 275,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-image-generation-authority.sh",
+      "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745"
+    },
+    {
+      "bytes": 14544,
+      "path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+    },
+    {
+      "bytes": 31343,
+      "path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py",
+      "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+    },
+    {
+      "bytes": 49227,
+      "path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "bytes": 15160,
+      "path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "bytes": 11937,
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/image-generation-authority.md",
+      "sha256": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1"
+    }
+  ],
+  "decision": "approve-bounded-development-unit",
+  "evidence_verification": {
+    "all_positive_r1_before_after_inputs_stable": true,
+    "initial_changed_source_and_saved_copy_pairs": 13,
+    "initial_logs_rehashed": 13,
+    "initial_selected_inputs": 20,
+    "new_source_copy_sets_verified": 4,
+    "only_expected_four_inputs_changed": true,
+    "r1_receipts_and_logs_rehashed": 4,
+    "reviewer_reran_broad_tests": false,
+    "unchanged_dependencies_verified_again": 17
+  },
+  "initial_review": {
+    "path": "/workspace/scratch/77906fa79d60/generation-authority-independent-review-initial.json",
+    "preserved_unchanged": true,
+    "sha256": "5f75ad60fbe5212464143989bdba0bcbab550a8a82e98fef10db403313a519d6"
+  },
+  "intentional_changes_from_initial_review": [
+    {
+      "after": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae",
+      "before": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd",
+      "path": "src/external/darlingserver/src/filesystem-authority.cpp"
+    },
+    {
+      "after": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246",
+      "before": "89c8cf5a54de5c3f0e579ca53d1d86094f16d722e1864fb9f1dc35e22ce22a3f",
+      "path": "src/external/darlingserver/tests/host/image_generation_authority_test.cpp"
+    },
+    {
+      "after": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+      "before": "9d1bd34aa1ab78048b6da6d1d4117d3a3ba998ce6ac0204e7fbc9d230d40b91d",
+      "path": "tests/image-generation-authority.py"
+    },
+    {
+      "after": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1",
+      "before": "0f469c298c1995f8b57de21767f87b8249a4f1255fb70b48bde036ace0e50098",
+      "path": "src/external/darlingserver/tests/image-generation-authority.md"
+    }
+  ],
+  "kind": "darling-generation-authority-independent-review",
+  "production_target_review": {
+    "details": "The darlingserver target adds image-generation, filesystem-records, filesystem-authority, filesystem-path-context and filesystem-path-resolver sources; existing internal include paths, C++17, pthread and OpenSSL Crypto cover their required interfaces and linkage. The actual joined CMake target rebuilt and linked these implementation dependencies successfully.",
+    "full_normal_darlingserver_build_claimed": false,
+    "suitable_source_and_link_inputs": true
+  },
+  "qualification_limits": [
+    "Ordinary caller-owned backing remains mutable between observations; retained identity and revalidation are not atomic snapshots, native sealing or continuous payload verification.",
+    "The typed path is always read-only and fresh-only. No typed resume persists the full manifest binding; generic resume retains its previous separate caller contract.",
+    "Production activation remains EOPNOTSUPP. No startup route, authenticated RPC adapter, guest qualification, native privilege activation or complete normal CLI image claim is introduced.",
+    "Joined CTest requires the enclosing Darling checkout and actual Python publisher. Sanitizer leak scanning was disabled."
+  ],
+  "r1_runs": {
+    "before": {
+      "compiled_failed": 1,
+      "compiled_passed": 5,
+      "environment": {},
+      "log": "/workspace/scratch/77906fa79d60/generation-authority-r1/before.log",
+      "log_sha256": "a3ccdbb34694dc195225a54e36261f460304244df8ae8cd21fac356db764a94b",
+      "python_cases": 1,
+      "receipt": "/workspace/scratch/77906fa79d60/generation-authority-r1/before.json",
+      "receipt_sha256": "d5e589826262ddc719e9b6fb78ae2d762fc9463e91b7cc840580febb7b1ca5be",
+      "returncode": 1,
+      "source_count": 5,
+      "source_stable": true
+    },
+    "cmake-build": {
+      "compiled_failed": 0,
+      "compiled_passed": 0,
+      "environment": {},
+      "log": "/workspace/scratch/77906fa79d60/generation-authority-r1/cmake-build.log",
+      "log_sha256": "89bde1e12b5647edf621472ed5ee0e682bf2f5dcf65cc14467fab982e7336973",
+      "python_cases": null,
+      "receipt": "/workspace/scratch/77906fa79d60/generation-authority-r1/cmake-build.json",
+      "receipt_sha256": "5c81d7b5ac3f0d69249594ce67e8439bbf4ea666ffe0583fbcec69e239620f6c",
+      "returncode": 0,
+      "source_count": 5,
+      "source_stable": true
+    },
+    "ctest": {
+      "compiled_failed": 0,
+      "compiled_passed": 73,
+      "environment": {},
+      "log": "/workspace/scratch/77906fa79d60/generation-authority-r1/ctest.log",
+      "log_sha256": "00751853aebfa5e86bcced0285018c019c66a48a6f58fbaa5b3914f97cf000c6",
+      "python_cases": 44,
+      "receipt": "/workspace/scratch/77906fa79d60/generation-authority-r1/ctest.json",
+      "receipt_sha256": "04bb1462739cf3c4e4421022ec7c13e031dddb0d616f164899758178f10d75b1",
+      "returncode": 0,
+      "source_count": 5,
+      "source_stable": true
+    },
+    "sanitized": {
+      "compiled_failed": 0,
+      "compiled_passed": 73,
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "IMAGE_GENERATION_AUTHORITY_SANITIZE": "1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "log": "/workspace/scratch/77906fa79d60/generation-authority-r1/sanitized.log",
+      "log_sha256": "54add5b8789d3d606f6b0db6f8cbc2c86b89f8239dc11f87da4c094cb0157f64",
+      "python_cases": 44,
+      "receipt": "/workspace/scratch/77906fa79d60/generation-authority-r1/sanitized.json",
+      "receipt_sha256": "fecff835f24d6492ded209fa17de4d466fc37fe2c83bc8783a86761ca3572668",
+      "returncode": 0,
+      "source_count": 5,
+      "source_stable": true
+    }
+  },
+  "resolved_findings": [
+    {
+      "current_observation": "Both actual CTest and ASan/UBSan pass all 44 Python cases and 73 compiled assertions, including the six new allocation-boundary assertions.",
+      "exact_before_observation": "Frozen candidate production, with the new unchanged test, fails only the close-status assertion: five passes and one failure. That candidate, receipt and log remain preserved.",
+      "id": "R1",
+      "regression": "Existing RecordRenamed fault hook arms one test-only allocation failure during close. Store::publish performs no C++ allocations after the hook, so the next allocation is the retained verification. The test confirms hook consumption, ENOMEM, poisoning, correct boundary status, the retained clean read-only snapshot with exact IDs, and unchanged published generation.",
+      "resolution": "closeStatus is set to IndeterminateAfterRename immediately after successful Store::publish(next), before any allocating post-publication verification; Confirmed is assigned only after verification succeeds. Allocation exceptions caught by perform() now leave the correct status and poison the authority."
+    }
+  ],
+  "reviewer_changes": "Independent review receipts only. No production/test/index edits, commits, pushes, hosted CI, held-unit inspection, or privileged operations.",
+  "server_predecessor": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "source_review": [
+    "Strict format-1 schema matches the actual Python publisher, with explicit development-only admission, fixed false qualification claims, exact envelope/catalog/payload/root/alias binding and exact physical namespace.",
+    "The shared parser extraction preserves ten helper bodies byte-for-byte; its object reader only adds a key-length parameter retaining default32. Existing public parsing behavior is unchanged.",
+    "Pinned read-only/O_PATH objects, live native identity/mount observations, exact named leaves and retained expected authority keys bind the constructor to its captured tree; no alternate tree parameter exists.",
+    "Input and metadata byte bounds, sorted path and component bounds, non-overlapping regular aliases, exact native link counts, payload sizes and the tighter unique-object/edge caps are explicit. Partial descriptor capture is RAII-managed; actual exhaustion controls preserve the prior output.",
+    "The typed route fixes readOnly true, retains its input lifetime, preserves explicit handle profile selection without fallback, and remains fresh-only with production activation EOPNOTSUPP.",
+    "Initial publication failures expose no fresh authority and retain observed checkpoint state. Typed resume is absent because the exact manifest digest is not persisted; generic resume is explicitly outside the typed binding contract.",
+    "Production target includes the five new dependent source units and already supplies C++17, pthread, internal includes and OpenSSL Crypto. The joined CMake target compiled/linked those implementation dependencies; a complete normal server build is not claimed by this review."
+  ],
+  "unchanged_regression_evidence": {
+    "authority": {
+      "log": "filesystem-authority-regression.log",
+      "passed": 204,
+      "total": 204
+    },
+    "mutations": {
+      "log": "filesystem-path-mutations-regression.log",
+      "passed": 143,
+      "total": 143
+    },
+    "path": {
+      "log": "filesystem-path-regression.log",
+      "passed": 157,
+      "total": 157
+    },
+    "profiles": {
+      "log": "filesystem-identity-profile-regression.log",
+      "passed": 104,
+      "total": 104
+    },
+    "shared_parser": {
+      "log": "shared-parser-regression.log",
+      "passed": 272,
+      "total": 272
+    }
+  }
+}

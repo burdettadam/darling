@@ -41,7 +41,8 @@ def source_state(profiles):
     scopes = {".": ["tools/upstream-sudo/run-local-checks.py"]}
     if {"metadata", "filesystem"} & set(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
-                        "tests/framework-resource-metadata.py",
+                        "tests/framework-resource-metadata.py", "tests/installed-library-metadata.py",
+                        "tests/framework-install-ownership.py", "tests/image-generation-authority.py",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
                         "tests/package-metadata.py", "tests/package-metadata-triggers.py",
                         "tests/image-generation.py", "tests/complete-image-envelope.py", "tools/install",
@@ -55,7 +56,24 @@ def source_state(profiles):
                         "src/startup/CMakeLists.txt", "src/startup/binfmt/darling-host.conf.in",
                         "src/shellspawn/CMakeLists.txt", "src/shellspawn/org.darlinghq.shellspawn.plist",
                         "src/startup/mldr/CMakeLists.txt", "src/tools/CMakeLists.txt",
-                        "src/vchroot/CMakeLists.txt"]
+                        "src/vchroot/CMakeLists.txt", "src/CMakeLists.txt", "src/native/CMakeLists.txt"]
+        # The private install fixtures execute these actual producer rules and
+        # resource inputs. Bind them as well as the shared cmake/tools modules.
+        scopes["."] += ["src/" + name + "/CMakeLists.txt" for name in (
+            "duct/src", "launchd/liblaunch", "lib/libdiskunlock", "lib/system/dnssd",
+            "libcache", "libgcc", "libm", "libsystem_coreservices", "libsystem_featureflags",
+            "networkextension", "quarantine", "sandbox", "libScreenReader", "libquit", "libsysmon",
+            "xcselect", "xtrace", "libDiagnosticMessagesClient", "libIOReport", "libLaunchServicesSupport",
+            "libMobileGestalt", "libcompression", "libpmenergy", "libsandbox", "libsystemstats")]
+        scopes["."] += ["src/frameworks/CMakeLists.txt", "src/frameworks/System/CMakeLists.txt",
+                        "src/frameworks/System/Info.plist", "src/frameworks/CoreServices/CMakeLists.txt",
+                        "src/frameworks/CoreServices/Info.plist", "src/frameworks/CoreServices/SystemVersion.plist.in",
+                        "src/frameworks/CoreServices/SystemVersionCompat.plist.in"]
+        scopes["."] += ["src/frameworks/CoreServices/src/" + name + "/CMakeLists.txt" for name in (
+            "AE", "CarbonCore", "DictionaryServices", "FSEvents", "LaunchServices", "Metadata",
+            "OSServices", "SearchKit", "SharedFileList")]
+        scopes["."] += ["src/frameworks/CoreServices/src/" + name + "/Info.plist" for name in (
+            "CarbonCore", "DictionaryServices", "Metadata", "SearchKit")]
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
                         "src/libsimple/include", "src/libsimple/src/lock.c",
@@ -155,6 +173,7 @@ def cases(profiles, tools, sanitize):
     shell = tools["sh"]["path"]
     cc = tools.get("cc", {}).get("path", "cc")
     cxx = tools.get("cxx", {}).get("path", "c++")
+    cmake = tools.get("cmake", {}).get("path", "cmake")
     selected = []
 
     def add(name, driver, *arguments, environment=None):
@@ -167,6 +186,8 @@ def cases(profiles, tools, sanitize):
     if "metadata" in profiles:
         add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
         add("framework_resource_metadata", "tests/framework-resource-metadata.py")
+        add("installed_library_metadata", "tests/installed-library-metadata.py", environment={"CMAKE": cmake})
+        add("framework_install_ownership", "tests/framework-install-ownership.py", environment={"CMAKE": cmake})
         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
         add("direct_uninstall", "tests/direct-uninstall.py")
         add("package_metadata", "tests/package-metadata.py")
@@ -186,6 +207,9 @@ def cases(profiles, tools, sanitize):
             environment={"FILESYSTEM_IDENTITY_PROFILE_SANITIZE": "1" if sanitize else "0"})
         add("darlingserver_filesystem_path_mutations", SERVER + "/tests/run-filesystem-path-mutations.sh",
             environment={"FILESYSTEM_PATH_MUTATIONS_SANITIZE": "1" if sanitize else "0"})
+        add("darlingserver_image_generation_authority", "tests/image-generation-authority.py",
+            "--server-root", str(ROOT / SERVER),
+            environment={"IMAGE_GENERATION_AUTHORITY_SANITIZE": "1" if sanitize else "0"})
         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         add("xnu_vchroot_ancestor_resolution", XNU + "/darling/tests/vchroot-ancestors/run-host.py",
@@ -333,7 +357,8 @@ def main():
         environment = dict(os.environ)
         for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
                       "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE", "FILESYSTEM_AUTHORITY_SANITIZE",
-                     "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE", "SANITIZE"):
+                     "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE",
+                     "IMAGE_GENERATION_AUTHORITY_SANITIZE", "SANITIZE"):
             environment.pop(name, None)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         for key, variable in (("cc", "CC"), ("cxx", "CXX"), ("cmake", "CMAKE")):

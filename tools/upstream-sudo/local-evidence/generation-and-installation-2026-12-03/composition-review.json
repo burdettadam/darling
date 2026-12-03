@@ -1,0 +1,34 @@
+{
+  "kind": "darling-generation-installation-composition-review",
+  "decision": "approved-bounded-components",
+  "root_execution_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "server": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+  "focused_passed": 51,
+  "focused_total": 51,
+  "source_files": 1179,
+  "source_stable": true,
+  "acceptance_passed": 76,
+  "acceptance_total": 76,
+  "root_registration_enumeration_only": true,
+  "complete_normal_image_qualified": false,
+  "guest_qualified": false,
+  "protected_refs_last_observed": {
+    "integration/sudo-replacement": "c5a461469684328fa5fb47a4b9c9c4e192cbf0ba",
+    "fix/sudo-command-listing-path-iteration": "e90c7efd507719a14f83a31f6870991bb04a01ad"
+  },
+  "checks": [
+    "All focused source state still equals completed-run manifest",
+    "All four acceptance/registration source bytes match completed run",
+    "All14 framework production files match independent review",
+    "Server committed tree equals reviewed generation source",
+    "Library214payload evidence index and31sources independently checked",
+    "Strict host-name counts, native CMAKE paths, explicit sanitizer profile and no duplicate generation CTest reviewed"
+  ],
+  "limits": [
+    "Fresh read-only development generation only; production EOPNOTSUPP and typed resume absent",
+    "Private installation fixtures do not qualify whole normal CLI image",
+    "Separate8abd normal configure/host-tool lane does not inherit this new source identity",
+    "Held libkqueue/StackPool drafts excluded; no upstream communication"
+  ]
+}

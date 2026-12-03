@@ -1,0 +1,166 @@
+{
+  "blockers": [],
+  "bounded_fixture": {
+    "cli_gui_common_entries": 80,
+    "core_entries": 13,
+    "entries": 93,
+    "excluded": [
+      "normal dependency graph",
+      "SDK generation",
+      "adjacent daemon/executable/setcap install blocks"
+    ],
+    "guest_runtime_qualified": false,
+    "metadata_values": "explicit project policy, never inferred from native stat",
+    "native_library_stand_ins": 10,
+    "native_privilege_qualified": false,
+    "normal_cli_image_complete": false,
+    "regular_files": 18,
+    "substitutions": [
+      "native tiny shared libraries replace Mach-O compilation",
+      "unrelated dependency linking suppressed",
+      "fixed fixture kernel product/build properties"
+    ]
+  },
+  "command_counts": {
+    "all": 64,
+    "build": 8,
+    "configure": 42,
+    "install": 14
+  },
+  "decision": "approve-bounded-authoring-unit",
+  "kind": "darling-framework-install-ownership-independent-review",
+  "predecessor": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "production_review": {
+    "cmake/darling_framework.cmake": {
+      "bytes": 16689,
+      "sha256": "6cbda92b799795f3e68439360fa4f06e9729736871412b74c5b9be193fd9af21"
+    },
+    "cmake/darling_framework_ownership.cmake": {
+      "bytes": 3482,
+      "sha256": "5fd0d7978b3115b6eaedaaa3b5dae1e375a7dca85bcd5e8c4d3dfaae3a266b38"
+    },
+    "src/frameworks/CMakeLists.txt": {
+      "bytes": 7850,
+      "sha256": "194c331dd6872db01b1c05fc3bad1f0f58a11380a5504047cb1bfd2c0404e4ef"
+    },
+    "src/frameworks/CoreServices/CMakeLists.txt": {
+      "bytes": 4865,
+      "sha256": "d8e870d050e357cdc2f9c2f5a027da0e04b52a4d5ca6566dfe3e84b07a541104"
+    },
+    "src/frameworks/CoreServices/src/AE/CMakeLists.txt": {
+      "bytes": 461,
+      "sha256": "59ecb520aa3afef6340f891e735131e7740988cbe08f7880704528c713da051f"
+    },
+    "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt": {
+      "bytes": 1095,
+      "sha256": "cb81cfc3e37f370a06cf7e1417ffb6ade427118a56068a41626d5707c67f66e2"
+    },
+    "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt": {
+      "bytes": 480,
+      "sha256": "5004feb4bbc63861bad5154a5847b1c201762c541128a3b29f5d82d607367ce1"
+    },
+    "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt": {
+      "bytes": 743,
+      "sha256": "8bba713860e34fb5edbac74b0252a1763902ddc505c5f4e7906939c28aa2dc58"
+    },
+    "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt": {
+      "bytes": 976,
+      "sha256": "cadf652df29110e8d99fbd3347c519ae556001ee8ee366e3cf41bf94dbe67b56"
+    },
+    "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt": {
+      "bytes": 433,
+      "sha256": "2a6cf1d2a6c7e3d06fc7b9c88f727ad6103bd7be8bfa58a394630b42cb5efcc7"
+    },
+    "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt": {
+      "bytes": 390,
+      "sha256": "d4b1009f0791eca3bc52f9001569ba1a7428b688716afa385362bb9642690167"
+    },
+    "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt": {
+      "bytes": 453,
+      "sha256": "d31fafaaf4e17bae78074b4e9a91b36ded1e70773de0d9b2f76e48c677237226"
+    },
+    "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt": {
+      "bytes": 425,
+      "sha256": "11470d58741ca95bfeeedc08cd55c1e31a1360daa84d7212230a095b9a95cfe2"
+    },
+    "src/frameworks/System/CMakeLists.txt": {
+      "bytes": 2283,
+      "sha256": "5d452b8f961492cb19c556656c24fedb68cd16831c9c0275b0f356dfe163fd89"
+    }
+  },
+  "provenance": "Existing repository CMake contracts and explicit project guest metadata policy; no restricted implementation sources, binary inspection, or third-party code copied.",
+  "retained_observations": [
+    "setup-error.txt: incorrect evidence dependency filename aborted before any test execution; corrected to actual imported publisher path.",
+    "first-run.log: initial current driver passed 14/14; first-driver.py and first-source.json preserved unchanged.",
+    "baseline-helper.log: exact 8abd helper accepted six absent/mismatched owners and a managed child with no PARENT, then emitted three shared parent alias actions instead of one; eight expected assertion failures.",
+    "baseline-system.log: exact 8abd core/System install succeeded but produced no required core metadata catalog, yielding the expected FileNotFoundError in the new contract test."
+  ],
+  "review_conclusions": [
+    "Owner registration identifies the exact physical parent/version directory and component; every managed child must find that same owner before configuration can succeed.",
+    "The shared directory and literal parent alias have one actual installation owner; child component catalogs remain disjoint. Unmanaged calls retain their prior alias behavior.",
+    "Global declaration collisions remain fatal for duplicate owners, cross-component entries, both declaration orders, and two current versions.",
+    "A later duplicate may follow an earlier in-memory declaration/install rule, but fresh configuration aborts before an installation script or finalized catalog is generated. The tests do not claim deletion of pre-existing files in an older build directory.",
+    "Multiple versions, explicit component selection, NO_INSTALL behavior, and child-only complete-plan refusal preserve the scoped owner contract.",
+    "Actual System source and exact CoreServices authoring calls produce the selected expected objects, resource bytes, literal links, and one shared parent alias action.",
+    "No production edits by reviewer; no root registration, git index, commit, push, hosted CI, held-unit inspection, or privileged operation was performed."
+  ],
+  "reviewer_files": {
+    "tests/framework-install-ownership.py": {
+      "bytes": 23845,
+      "sha256": "f4a86bc1813b4fbb684b8c207184ed14fd2dd84d3aa241e4b36488c6cb24c9ec"
+    },
+    "tools/install/framework-install-ownership.md": {
+      "bytes": 7783,
+      "sha256": "52a42e12706bff95c3358affcdd0054ffa00f83a29941cda04779181d46d76aa"
+    }
+  },
+  "verification": {
+    "baseline_commit": "8abd51e0f474023d78476c03df3f203709f35a96",
+    "baseline_files": {
+      "cmake/darling_framework.cmake": {
+        "bytes": 16093,
+        "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+      },
+      "src/frameworks/CMakeLists.txt": {
+        "bytes": 7351,
+        "sha256": "0a3b9973588e609819012802b132babce5c2a32267184206565ab3fa874545c4"
+      },
+      "src/frameworks/System/CMakeLists.txt": {
+        "bytes": 719,
+        "sha256": "9873b82261d4df1be26a492f33c9549b09dc96eec9ccd0bdf94c4139354dc794"
+      },
+      "src/frameworks/System/Info.plist": {
+        "bytes": 594,
+        "sha256": "cb6a4f756d9e2f4e5b7b2c2f0fea7ca24c91f5c178e7034bc5a27f40d98f7dbf"
+      }
+    },
+    "bound_inputs": 30,
+    "exact_old_helper_expected_failures": {
+      "errors": 0,
+      "failures": 8,
+      "seconds": 1.754,
+      "success": false,
+      "tests": 3
+    },
+    "exact_old_system_expected_failure": {
+      "errors": 1,
+      "failures": 0,
+      "seconds": 0.428,
+      "success": false,
+      "tests": 1
+    },
+    "final": {
+      "errors": 0,
+      "failures": 0,
+      "seconds": 13.808,
+      "success": true,
+      "tests": 14
+    },
+    "sources_stable": true,
+    "tool_versions": {
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake": "cmake version 4.5.1",
+      "cc": "cc (Debian 14.2.0-19) 14.2.0",
+      "python3": "Python 3.12.16"
+    }
+  }
+}

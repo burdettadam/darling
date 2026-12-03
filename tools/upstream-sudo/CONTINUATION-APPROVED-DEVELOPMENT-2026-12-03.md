@@ -5,6 +5,18 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
+The current [generation and installation composition](GENERATION-AND-INSTALLATION-RESULTS-2026-12-03.md)
+adds server `72313679a4577ad48d40ca9fcd19a45e1035b99c`: an actual publisher-output
+reader and fresh read-only development authority, with explicit native identity
+domains and retained input lifetime. Its joined native CTest and ASan/UBSan
+drivers each pass **44 cases and 73 compiled assertions**. The root adds
+explicit library policy and shared framework ownership. The combined run
+passes **51/51 focused drivers** and **76/76 acceptance controls**, with
+**1,179 unchanged scoped source files** during the focused run. Actual
+normal CLI configuration and five host-tool builds have also succeeded in the
+separate isolated lane at the preceding `8abd51e0` source tuple; whole-image
+installation and guest execution are not inferred from those results.
+
 The recovered continuation composes the already-published server identity-profile
 unit `b78e14942b8f7701d64b3540b5edbbc8d8e594ea`, the reviewed fourteen-ancestor
 installation policy, and the previously completed native publication/FID evidence.
@@ -269,7 +281,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **178 unique host test names** and
+Future complete compositions require **181 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.
@@ -279,8 +291,8 @@ root `092e31bc8e46d751a4eddfbeb335c1da5c266bf7`, run `47006150795:1`, job
 `143911697024`: **9 passed / 10 failed / 5 not run — NOT_QUALIFIED**.
 Early registration remains distinct from managed-exec completion.
 
-The development operation/record layer and standalone image publisher are now
-implemented, but production filesystem authority still needs their coherent
+The development operation/record layer and standalone image publisher now have
+a direct fresh, read-only development join. Production filesystem authority still needs their coherent
 integration with complete authored installation input, the admitted native
 backing arrangement, authenticated server requests, public ancestor/cwd/dirfd
 resolution and all descriptor/mutation routes. The internal API's supplied
@@ -305,6 +317,12 @@ Fresh-generation publication has now executed in the bounded native-root fixture
 but complete normal-image publication, selection, full runtime admission and
 migration remain unexecuted. The two successful native jobs did not share an
 installed generation or mounted backing tree.
+The new ordinary development consumer binds the publisher's exact schema and
+retained tree, but does not combine those native-root jobs, admit production
+marker claims, prevent the native owner rewriting its own payloads, or supply
+typed generation resume. Initial publication failures retain their active
+checkpoint; failed verification after clean replacement retains its truthful
+indeterminate close status, including allocation failure.
 Actual fork-boundary activation, independent exec completion, unchanged sudo,
 policy/PAM, command/terminal controls, normal-path delivery, and real package
 fresh install/upgrade/removal/rollback still require their own observations.

@@ -1,0 +1,26 @@
+{
+  "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 26542,
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f"
+    },
+    {
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "bytes": 24750,
+      "sha256": "a9b7b02a56c92d9f1a7481889750b2692104503ffb1113bca386a5912d85854c"
+    },
+    {
+      "path": "tools/upstream-sudo/acceptance.py",
+      "bytes": 56951,
+      "sha256": "505bfe9b64a7d073ca5da4e0ac95b8cbd62c2990b884b99d6b51656eade21c1b"
+    },
+    {
+      "path": "tools/upstream-sudo/tests/acceptance.py",
+      "bytes": 65820,
+      "sha256": "6a09cf1c7a3d890dd64a793402b517b1f40379788bdefc61624ce6059c1909eb"
+    }
+  ],
+  "note": "Working source before this registration unit; root CMake already contains the separately reviewed library includes."
+}

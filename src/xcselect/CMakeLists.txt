@@ -18,7 +18,8 @@ target_link_libraries(xcrun system xcselect)
 add_darling_executable(xcode-select xcode-select.c)
 target_link_libraries(xcode-select system xcselect)
 
-install(TARGETS xcselect DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET xcselect NAME libxcselect.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 install(TARGETS xcrun xcode-select DESTINATION libexec/darling/usr/bin)
 install(PROGRAMS clt_install.py DESTINATION libexec/darling/usr/libexec/darling)
 

@@ -1,0 +1,166 @@
+--- before/CMakeLists.txt
++++ after/CMakeLists.txt
+@@ -300,6 +300,14 @@
+ 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+ 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-resource-metadata.py)
+ 	set_tests_properties(framework_resource_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
++	add_test(NAME installed_library_metadata
++		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
++			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/installed-library-metadata.py)
++	set_tests_properties(installed_library_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
++	add_test(NAME framework_install_ownership
++		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
++			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-install-ownership.py)
++	set_tests_properties(framework_install_ownership PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+ 	add_test(NAME guest_metadata_payloads
+ 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+ 			${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/guest-metadata-payloads.py)
+--- before/tools/upstream-sudo/run-local-checks.py
++++ after/tools/upstream-sudo/run-local-checks.py
+@@ -41,7 +41,8 @@
+     scopes = {".": ["tools/upstream-sudo/run-local-checks.py"]}
+     if {"metadata", "filesystem"} & set(profiles):
+         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
+-                        "tests/framework-resource-metadata.py",
++                        "tests/framework-resource-metadata.py", "tests/installed-library-metadata.py",
++                        "tests/framework-install-ownership.py", "tests/image-generation-authority.py",
+                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
+                         "tests/package-metadata.py", "tests/package-metadata-triggers.py",
+                         "tests/image-generation.py", "tests/complete-image-envelope.py", "tools/install",
+@@ -55,7 +56,24 @@
+                         "src/startup/CMakeLists.txt", "src/startup/binfmt/darling-host.conf.in",
+                         "src/shellspawn/CMakeLists.txt", "src/shellspawn/org.darlinghq.shellspawn.plist",
+                         "src/startup/mldr/CMakeLists.txt", "src/tools/CMakeLists.txt",
+-                        "src/vchroot/CMakeLists.txt"]
++                        "src/vchroot/CMakeLists.txt", "src/CMakeLists.txt", "src/native/CMakeLists.txt"]
++        # The private install fixtures execute these actual producer rules and
++        # resource inputs. Bind them as well as the shared cmake/tools modules.
++        scopes["."] += ["src/" + name + "/CMakeLists.txt" for name in (
++            "duct/src", "launchd/liblaunch", "lib/libdiskunlock", "lib/system/dnssd",
++            "libcache", "libgcc", "libm", "libsystem_coreservices", "libsystem_featureflags",
++            "networkextension", "quarantine", "sandbox", "libScreenReader", "libquit", "libsysmon",
++            "xcselect", "xtrace", "libDiagnosticMessagesClient", "libIOReport", "libLaunchServicesSupport",
++            "libMobileGestalt", "libcompression", "libpmenergy", "libsandbox", "libsystemstats")]
++        scopes["."] += ["src/frameworks/CMakeLists.txt", "src/frameworks/System/CMakeLists.txt",
++                        "src/frameworks/System/Info.plist", "src/frameworks/CoreServices/CMakeLists.txt",
++                        "src/frameworks/CoreServices/Info.plist", "src/frameworks/CoreServices/SystemVersion.plist.in",
++                        "src/frameworks/CoreServices/SystemVersionCompat.plist.in"]
++        scopes["."] += ["src/frameworks/CoreServices/src/" + name + "/CMakeLists.txt" for name in (
++            "AE", "CarbonCore", "DictionaryServices", "FSEvents", "LaunchServices", "Metadata",
++            "OSServices", "SearchKit", "SharedFileList")]
++        scopes["."] += ["src/frameworks/CoreServices/src/" + name + "/Info.plist" for name in (
++            "CarbonCore", "DictionaryServices", "Metadata", "SearchKit")]
+     if "exec" in profiles:
+         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
+                         "src/libsimple/include", "src/libsimple/src/lock.c",
+@@ -155,6 +173,7 @@
+     shell = tools["sh"]["path"]
+     cc = tools.get("cc", {}).get("path", "cc")
+     cxx = tools.get("cxx", {}).get("path", "c++")
++    cmake = tools.get("cmake", {}).get("path", "cmake")
+     selected = []
+ 
+     def add(name, driver, *arguments, environment=None):
+@@ -167,6 +186,8 @@
+     if "metadata" in profiles:
+         add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
+         add("framework_resource_metadata", "tests/framework-resource-metadata.py")
++        add("installed_library_metadata", "tests/installed-library-metadata.py", environment={"CMAKE": cmake})
++        add("framework_install_ownership", "tests/framework-install-ownership.py", environment={"CMAKE": cmake})
+         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
+         add("direct_uninstall", "tests/direct-uninstall.py")
+         add("package_metadata", "tests/package-metadata.py")
+@@ -186,6 +207,9 @@
+             environment={"FILESYSTEM_IDENTITY_PROFILE_SANITIZE": "1" if sanitize else "0"})
+         add("darlingserver_filesystem_path_mutations", SERVER + "/tests/run-filesystem-path-mutations.sh",
+             environment={"FILESYSTEM_PATH_MUTATIONS_SANITIZE": "1" if sanitize else "0"})
++        add("darlingserver_image_generation_authority", "tests/image-generation-authority.py",
++            "--server-root", str(ROOT / SERVER),
++            environment={"IMAGE_GENERATION_AUTHORITY_SANITIZE": "1" if sanitize else "0"})
+         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
+             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+         add("xnu_vchroot_ancestor_resolution", XNU + "/darling/tests/vchroot-ancestors/run-host.py",
+@@ -333,7 +357,8 @@
+         environment = dict(os.environ)
+         for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
+                       "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE", "FILESYSTEM_AUTHORITY_SANITIZE",
+-                     "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE", "SANITIZE"):
++                     "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE",
++                     "IMAGE_GENERATION_AUTHORITY_SANITIZE", "SANITIZE"):
+             environment.pop(name, None)
+         environment["PYTHONDONTWRITEBYTECODE"] = "1"
+         for key, variable in (("cc", "CC"), ("cxx", "CXX"), ("cmake", "CMAKE")):
+--- before/tools/upstream-sudo/acceptance.py
++++ after/tools/upstream-sudo/acceptance.py
+@@ -175,6 +175,8 @@
+     "darlingserver_kqchan_ordering",
+     "guest_metadata_declarations",
+     "framework_resource_metadata",
++    "installed_library_metadata",
++    "framework_install_ownership",
+     "darlingserver_guest_metadata",
+     "mldr_exec_transition",
+     "mldr_xnu_exec_transition",
+@@ -202,6 +204,7 @@
+     "darlingserver_filesystem_path_resolver",
+     "darlingserver_filesystem_identity_profile",
+     "darlingserver_filesystem_path_mutations",
++    "darlingserver_image_generation_authority",
+     "xnu_vchroot_ancestor_resolution",
+     "xnu_credential_pairs_client",
+     "package_metadata",
+--- before/tools/upstream-sudo/tests/acceptance.py
++++ after/tools/upstream-sudo/tests/acceptance.py
+@@ -151,8 +151,13 @@
+         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
+ 
+     def test_recovered_component_controls_are_required_with_baseline(self):
+-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 50)
++        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 53)
++        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 181)
++        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 181)
+         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
++        self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
++        self.assertIn('framework_install_ownership', ledger.COMPONENT_HOST_CASES)
++        self.assertIn('darlingserver_image_generation_authority', ledger.COMPONENT_HOST_CASES)
+         self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
+         self.assertIn('xnu_shared_path_operations', ledger.COMPONENT_HOST_CASES)
+         self.assertIn('xnu_metadata_mutations', ledger.COMPONENT_HOST_CASES)
+@@ -183,6 +188,37 @@
+                 self.write_cases(tuple(name for name in ledger.REQUIRED_HOST_CASES if name != missing)
+                                  + ('unrelated-control',))
+                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
++
++    def test_third_batch_focused_cases_keep_profiles_native_tools_and_sanitizer_selection(self):
++        spec = importlib.util.spec_from_file_location('focused_host_runner', Path(ledger.__file__).with_name('run-local-checks.py'))
++        runner = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(runner)
++        tools = {'python': {'path': '/native/python with spaces'}, 'sh': {'path': '/bin/sh'},
++                 'cmake': {'path': '/native/cmake with spaces'}}
++        metadata_names = {'installed_library_metadata', 'framework_install_ownership'}
++        generation_name = 'darlingserver_image_generation_authority'
++        for sanitize in (False, True):
++            with self.subTest(sanitize=sanitize):
++                cases = runner.cases(runner.PROFILES, tools, sanitize)
++                self.assertEqual(len(cases), 51)
++                self.assertEqual(len({case['name'] for case in cases}), 51)
++                by_name = {case['name']: case for case in cases}
++                for name in metadata_names | {generation_name}:
++                    case = by_name[name]
++                    self.assertEqual(case['command'][:3], ['/native/python with spaces', '-I', '-B'])
++                    self.assertIn(name, ledger.COMPONENT_HOST_CASES)
++                    if name in metadata_names:
++                        self.assertEqual(case['environment'], {'CMAKE': '/native/cmake with spaces'})
++                generation = by_name[generation_name]
++                self.assertEqual(generation['driver'], 'tests/image-generation-authority.py')
++                self.assertEqual(generation['command'][-2:], ['--server-root', str(runner.ROOT / runner.SERVER)])
++                self.assertEqual(generation['environment'], {'IMAGE_GENERATION_AUTHORITY_SANITIZE': '1' if sanitize else '0'})
++                metadata = {case['name'] for case in runner.cases(('metadata',), tools, sanitize)}
++                filesystem = {case['name'] for case in runner.cases(('filesystem',), tools, sanitize)}
++                self.assertTrue(metadata_names <= metadata)
++                self.assertNotIn(generation_name, metadata)
++                self.assertIn(generation_name, filesystem)
++                self.assertTrue(metadata_names.isdisjoint(filesystem))
+ 
+     def test_matching_receipt_passes(self):
+         self.make_receipt()

@@ -1,0 +1,27 @@
+test_actual_system_framework_and_roots_install_only_core (ownership_checks.FrameworkInstallOwnership.test_actual_system_framework_and_roots_install_only_core) ... ERROR
+
+======================================================================
+ERROR: test_actual_system_framework_and_roots_install_only_core (ownership_checks.FrameworkInstallOwnership.test_actual_system_framework_and_roots_install_only_core)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 161, in test_actual_system_framework_and_roots_install_only_core
+    entries = self.fixture.assert_declared_objects(destination, 'core')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 146, in assert_declared_objects
+    entries = self.catalog(destination, component, installed=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 172, in catalog
+    result = json.loads(path.read_text(), object_pairs_hook=unique_pairs)
+                        ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/darling-guest-metadata-h8ugjdca/stage with spaces-1/tmp/darling-guest-metadata-h8ugjdca/project-1/prefix with spaces/share/darling/guest-metadata/core.json'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.428s
+
+FAILED (errors=1)

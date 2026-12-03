@@ -48,6 +48,8 @@ add_framework(CarbonCore
 	CURRENT_VERSION
 	VERSION ${SUBFRAMEWORK_VERSION}
 	PARENT "CoreServices"
+	PARENT_MANAGED
+	PARENT_COMPONENT cli_gui_common
 
 	SOURCES 
 		${CarbonCore_SRCS}

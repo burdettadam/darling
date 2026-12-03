@@ -1,0 +1,175 @@
+{
+  "schema": "darling.normal-cli-curated-evidence/v1",
+  "time_utc": "2026-12-03T16:55:22.398949+00:00",
+  "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "server_head": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "files": [
+    {
+      "path": "normal-cli-build-evidence/configure-1.json",
+      "bytes": 2319,
+      "sha256": "cb75bd247be317a178c37ed28a58d2f51582584f20b84473bad2f6f3db3fc76b",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configure-1.log",
+      "bytes": 2586,
+      "sha256": "b80429bdff1a304804ee1240cc24b3b2a9cb5a52908994cd20044113e0d3b818",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configure-2.json",
+      "bytes": 2319,
+      "sha256": "3a9d843260e109d72767c28a0cad9e1a5a952e46362ca05c6f938bc085cdaab7",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configure-2.log",
+      "bytes": 2761,
+      "sha256": "e9bc58c45cfaa5facb8d320cdacb77e93403bc7b5dfb4cb62e56afc0f81365c5",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configure-3.json",
+      "bytes": 2320,
+      "sha256": "915d88f9ed27590098df57f7f6970707fa1501802cfb2108005837bd1bffb46e",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configure-3.log",
+      "bytes": 1150,
+      "sha256": "2217276fbe7407ec6e750b37d9297d774689bc9a5c9c118c10145a40281f17b7",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configure-4.json",
+      "bytes": 2319,
+      "sha256": "22fe27be3a0bebd36d509d346dfe586a5ee1ce263cb6f8ca37136c474bed3237",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configure-4.log",
+      "bytes": 1243,
+      "sha256": "3d502984bf6d541215fa5beb5986d0c9a9486e0d1186538358870b371d5dc25d",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/host-tools-build-1.json",
+      "bytes": 534,
+      "sha256": "479e8f7a40a73121f60db759475049b989640637968088e42bd2fcb167be6587",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/host-tools-build-1.log",
+      "bytes": 137466,
+      "sha256": "744a40da6481b4494ce122cd643e9c4a9c5d40ca76f2e35a4c0bbb22608decf5",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/source-pins-8abd.json",
+      "bytes": 51719,
+      "sha256": "4b2610a044336a58912047d1751f7094686fd25e041107b3099ec021074cf9eb",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-hydration/summary.json",
+      "bytes": 55597,
+      "sha256": "a457dcf51e387eb4179cc34b549d6abe19df0941d9f9d5eab25ff0a5116dc098",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-hydration-nested/summary.json",
+      "bytes": 5186,
+      "sha256": "7ae92fc8b0608085211cc61e007021341d47a1dc8f4ea5ccc42f9f35ef57a1d5",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-hydration-headers/summary.json",
+      "bytes": 6939,
+      "sha256": "3d5bb96524eab27790b9e4e60ca73f24b224e82d496faacfbc23212e109fbd0f",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-hydration-headers/header-closure-1.json",
+      "bytes": 2499,
+      "sha256": "75cc65b2e918388b329c82e2305f36f48ae851c065075765504a244cf2c653b1",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-hydration-headers/ruby-header-closure-2.json",
+      "bytes": 317,
+      "sha256": "99783d5aea576c73c40bc6ea19d3b49148d18b0aa3ee084a5c97e92610e9d585",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-hydration-headers/header-closure-final.json",
+      "bytes": 25375,
+      "sha256": "0890517443b73f1f308c1877c8f0038af48e151bd775e2f1b84e162ff95a17dd",
+      "copied_exactly": true
+    },
+    {
+      "path": "native-prerequisites/metadata/index-verification.json",
+      "bytes": 604,
+      "sha256": "7450f5fcbf04e38b32fb7d75a89e4aa51af55abcc249096a7f56caf053b41f6d",
+      "copied_exactly": true
+    },
+    {
+      "path": "native-prerequisites/metadata/selected-packages.json",
+      "bytes": 13869,
+      "sha256": "3cfacdcb334c0c329cfefca7927f44ba8ed977286dfbfc13af7a654b51687356",
+      "copied_exactly": true
+    },
+    {
+      "path": "native-prerequisites/metadata/acquired.json",
+      "bytes": 9954,
+      "sha256": "0527daba38947502bf5299ae7638723397231d973286329fc48c395d7c14fcfd",
+      "copied_exactly": true
+    },
+    {
+      "path": "native-prerequisites/metadata/selected-extra-1.json",
+      "bytes": 2660,
+      "sha256": "02dc377fcbfe2212cf275afa1686134280112b2f5f5720a2c0c83e19c6ef5e38",
+      "copied_exactly": true
+    },
+    {
+      "path": "native-prerequisites/metadata/acquired-selected-extra-1.json",
+      "bytes": 2144,
+      "sha256": "d05df238f45386c17c9a779dfa9a33f84184501c725c6d240013e4abac4056f2",
+      "copied_exactly": true
+    },
+    {
+      "path": "native-prerequisites/metadata/toolchain-smoke.json",
+      "bytes": 2946,
+      "sha256": "0ccbb22cdfdf7cc1cfd52e9d5b0e89506c091ea9cebd58826f1059e1eda91cca",
+      "copied_exactly": true
+    },
+    {
+      "path": "normal-cli-build-evidence/configured-inventory-8abd-compact.json",
+      "bytes": 1278307,
+      "sha256": "4ebc96342687059796b0cac2ff9947e0eb5c74c527d6c4d1bee3084b58e513ff",
+      "copied_exactly": false,
+      "source_sha256": "7e7f7ace39721f4dff260bc02e80cecba85e29866b3b940445c0504a1798a029"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1478,
+      "sha256": "07aafb7b20cd1052ce8a29486cab13e6ed34760cda6d68e9b90817f3d5420899",
+      "copied_exactly": false
+    }
+  ],
+  "total_bytes": 1614611,
+  "separately_preserved": [
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-inventory-8abd.json",
+      "bytes": 4518884,
+      "sha256": "7e7f7ace39721f4dff260bc02e80cecba85e29866b3b940445c0504a1798a029"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-file-api-8abd.tar.gz",
+      "bytes": 5220700,
+      "sha256": "da0be7b229cfde1187de1cb24a459a5b21a6522998b62fe8a6ef01a816f8746e"
+    }
+  ],
+  "utf8_text_only": true,
+  "binaries_included": false,
+  "individual_raw_target_json_files_included": false
+}

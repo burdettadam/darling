@@ -376,7 +376,8 @@ add_circular(system_m FAT
 #target_link_libraries(system_m)
 #make_fat(system_m)
 
-install(TARGETS system_m DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_m NAME libsystem_m.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 
 set(CMAKE_AR "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ar/${APPLE_TARGET_TRIPLET_PRIMARY}-ar")
 set(CMAKE_RANLIB "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ar/${APPLE_TARGET_TRIPLET_PRIMARY}-ranlib")

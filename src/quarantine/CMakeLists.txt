@@ -13,5 +13,6 @@ set_target_properties(system_quarantine PROPERTIES OUTPUT_NAME "quarantine")
 target_link_libraries(system_quarantine PRIVATE system_kernel system_c system_dyld system_malloc platform)
 make_fat(system_quarantine)
 
-install(TARGETS system_quarantine DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_quarantine NAME libquarantine.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 

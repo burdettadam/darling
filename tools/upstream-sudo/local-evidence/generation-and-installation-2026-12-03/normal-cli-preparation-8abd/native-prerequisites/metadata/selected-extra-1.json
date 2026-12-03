@@ -1,0 +1,74 @@
+[
+  {
+    "Package": "gperf",
+    "Version": "3.2.1-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/g/gperf/gperf_3.2.1-1_amd64.deb",
+    "Size": "153464",
+    "SHA256": "8a09d9ead1899a8ade3ed6205c06f1ce0b50792da8f92f6672a7060410fc226e",
+    "Depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 5)"
+  },
+  {
+    "Package": "liblz4-dev",
+    "Version": "1.10.0-4",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/lz4/liblz4-dev_1.10.0-4_amd64.deb",
+    "Size": "88404",
+    "SHA256": "b56779767ce81a4648f9b78a5ebce8264f14af2ac28dccd6896eb0402c685b2a",
+    "Depends": "liblz4-1 (= 1.10.0-4), libxxhash-dev"
+  },
+  {
+    "Package": "m4",
+    "Version": "1.4.19-8",
+    "Architecture": "amd64",
+    "Filename": "pool/main/m/m4/m4_1.4.19-8_amd64.deb",
+    "Size": "293956",
+    "SHA256": "221b3e224708c1da2a1a88b6824380593579b2254ae7d914afa14cbd5d343334",
+    "Depends": "libc6 (>= 2.38)"
+  },
+  {
+    "Package": "libncurses-dev",
+    "Version": "6.5+20250216-2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/n/ncurses/libncurses-dev_6.5+20250216-2_amd64.deb",
+    "Size": "352848",
+    "SHA256": "6bd7804e243fc08e2a2af380c341998bb6d21dd35550588ecc430d7c488a410d",
+    "Depends": "libtinfo6 (= 6.5+20250216-2), libncurses6 (= 6.5+20250216-2), libncursesw6 (= 6.5+20250216-2), libc6-dev | libc-dev"
+  },
+  {
+    "Package": "libsystemd-dev",
+    "Version": "257.13-1~deb13u1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/s/systemd/libsystemd-dev_257.13-1~deb13u1_amd64.deb",
+    "Size": "1358540",
+    "SHA256": "4db2d02ce32dfd9f2994a565a51c640b8e7a96a2e2b277484f9a2de7c0cd63e4",
+    "Depends": "libcap-dev, libsystemd0 (= 257.13-1~deb13u1)"
+  },
+  {
+    "Package": "libsystemd0",
+    "Version": "257.13-1~deb13u1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/s/systemd/libsystemd0_257.13-1~deb13u1_amd64.deb",
+    "Size": "454648",
+    "SHA256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1",
+    "Depends": "libc6 (>= 2.39), libcap2 (>= 1:2.10)"
+  },
+  {
+    "Package": "unifdef",
+    "Version": "2.12-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/u/unifdef/unifdef_2.12-1_amd64.deb",
+    "Size": "61452",
+    "SHA256": "83be6948b266df3cf5f37f0a5d66bf385b3f0c9df0c5be3c5759a0e50b978475",
+    "Depends": "libc6 (>= 2.34), cpp"
+  },
+  {
+    "Package": "liblzma-dev",
+    "Version": "5.8.1-1+deb13u2",
+    "Architecture": "amd64",
+    "Filename": "pool/main/x/xz-utils/liblzma-dev_5.8.1-1+deb13u2_amd64.deb",
+    "Size": "348376",
+    "SHA256": "7b5104b0418b2e958447f74c135841aefda555293ac7f7494cfc7a16b7180816",
+    "Depends": "liblzma5 (= 5.8.1-1+deb13u2)"
+  }
+]

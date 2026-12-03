@@ -1,0 +1,56 @@
+[
+  {
+    "repository": "src/external/openjdk",
+    "pin": "5a541c1844a9508e48b3addaf2d38775683abb38",
+    "added_paths": [
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFThread.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFAssert.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFException.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFJObjectWrapper.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFPath.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFNumber.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFAutoreleasePool.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFDate.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFTypeCoercion.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFJNI.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunLoop.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JavaNativeFoundation.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunnable.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFObject.h",
+      "apple/JavaNativeFoundation/JavaNativeFoundation/JNFString.h"
+    ],
+    "exit_code": 0
+  },
+  {
+    "repository": "src/external/WebKit",
+    "pin": "d591fe58916d3264ea699b1dab511754a1d6c448",
+    "added_paths": [
+      "Source/JavaScriptCore/API/JSValue.h",
+      "Source/JavaScriptCore/API/JSObjectRef.h",
+      "Source/JavaScriptCore/API/JSExport.h",
+      "Source/JavaScriptCore/API/JSTypedArray.h",
+      "Source/JavaScriptCore/API/JSContext.h",
+      "Source/JavaScriptCore/API/JSVirtualMachine.h",
+      "Source/JavaScriptCore/API/JavaScriptCore.h",
+      "Source/JavaScriptCore/API/WebKitAvailability.h",
+      "Source/JavaScriptCore/API/JSBase.h",
+      "Source/JavaScriptCore/API/JSStringRefCF.h",
+      "Source/JavaScriptCore/API/JSStringRef.h",
+      "Source/JavaScriptCore/API/JavaScript.h",
+      "Source/JavaScriptCore/API/JSValueRef.h",
+      "Source/JavaScriptCore/API/JSContextRef.h",
+      "Source/JavaScriptCore/API/JSManagedValue.h"
+    ],
+    "exit_code": 0
+  },
+  {
+    "repository": "src/external/ruby",
+    "pin": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+    "added_paths": [
+      "darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby.h",
+      "darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby",
+      "gen/.ext/include/universal-darwin19/ruby/config.h"
+    ],
+    "exit_code": 0
+  }
+]

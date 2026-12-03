@@ -1,0 +1,122 @@
+{
+  "cmake/InstallSymlink.cmake": {
+    "bytes": 2509,
+    "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+  },
+  "cmake/darling_complete_image.cmake": {
+    "bytes": 11149,
+    "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+  },
+  "cmake/darling_framework.cmake": {
+    "bytes": 16689,
+    "sha256": "6cbda92b799795f3e68439360fa4f06e9729736871412b74c5b9be193fd9af21"
+  },
+  "cmake/darling_framework_ownership.cmake": {
+    "bytes": 3482,
+    "sha256": "5fd0d7978b3115b6eaedaaa3b5dae1e375a7dca85bcd5e8c4d3dfaae3a266b38"
+  },
+  "cmake/darling_guest_metadata.cmake": {
+    "bytes": 18619,
+    "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+  },
+  "cmake/guest-metadata-payloads.py": {
+    "bytes": 15160,
+    "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+  },
+  "src/frameworks/CMakeLists.txt": {
+    "bytes": 7850,
+    "sha256": "194c331dd6872db01b1c05fc3bad1f0f58a11380a5504047cb1bfd2c0404e4ef"
+  },
+  "src/frameworks/CoreServices/CMakeLists.txt": {
+    "bytes": 4865,
+    "sha256": "d8e870d050e357cdc2f9c2f5a027da0e04b52a4d5ca6566dfe3e84b07a541104"
+  },
+  "src/frameworks/CoreServices/Info.plist": {
+    "bytes": 273747,
+    "sha256": "5f74d1cc4e3a26be9c53bd58440c67391aba0739c74a8aa8b05d17928bf23d82"
+  },
+  "src/frameworks/CoreServices/SystemVersion.plist.in": {
+    "bytes": 620,
+    "sha256": "bb372ed8eb6896f867d623d1d0e723ba9c45595f366567511e124eb6984d56c2"
+  },
+  "src/frameworks/CoreServices/SystemVersionCompat.plist.in": {
+    "bytes": 577,
+    "sha256": "83cb20e4cb9b4886464ff549b071ac89962a8f9cd8cb0caac0e814b575bc2ae2"
+  },
+  "src/frameworks/CoreServices/src/AE/CMakeLists.txt": {
+    "bytes": 461,
+    "sha256": "59ecb520aa3afef6340f891e735131e7740988cbe08f7880704528c713da051f"
+  },
+  "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt": {
+    "bytes": 1095,
+    "sha256": "cb81cfc3e37f370a06cf7e1417ffb6ade427118a56068a41626d5707c67f66e2"
+  },
+  "src/frameworks/CoreServices/src/CarbonCore/Info.plist": {
+    "bytes": 522,
+    "sha256": "cf4826caf361026f0371f9463a7e621b2daf33bc9ee4b207c7f50961c7176f91"
+  },
+  "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt": {
+    "bytes": 480,
+    "sha256": "5004feb4bbc63861bad5154a5847b1c201762c541128a3b29f5d82d607367ce1"
+  },
+  "src/frameworks/CoreServices/src/DictionaryServices/Info.plist": {
+    "bytes": 531,
+    "sha256": "8a35c9616ee0188d9d3745f471c2925c8b23af1c7d1da30a63d708aba70e639d"
+  },
+  "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt": {
+    "bytes": 743,
+    "sha256": "8bba713860e34fb5edbac74b0252a1763902ddc505c5f4e7906939c28aa2dc58"
+  },
+  "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt": {
+    "bytes": 976,
+    "sha256": "cadf652df29110e8d99fbd3347c519ae556001ee8ee366e3cf41bf94dbe67b56"
+  },
+  "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt": {
+    "bytes": 433,
+    "sha256": "2a6cf1d2a6c7e3d06fc7b9c88f727ad6103bd7be8bfa58a394630b42cb5efcc7"
+  },
+  "src/frameworks/CoreServices/src/Metadata/Info.plist": {
+    "bytes": 510,
+    "sha256": "9f51632d5035de12dfc2b7d56fca5595cf861056ebfc10109ad876dba3600841"
+  },
+  "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt": {
+    "bytes": 390,
+    "sha256": "d4b1009f0791eca3bc52f9001569ba1a7428b688716afa385362bb9642690167"
+  },
+  "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt": {
+    "bytes": 453,
+    "sha256": "d31fafaaf4e17bae78074b4e9a91b36ded1e70773de0d9b2f76e48c677237226"
+  },
+  "src/frameworks/CoreServices/src/SearchKit/Info.plist": {
+    "bytes": 506,
+    "sha256": "531cd5c1d2e59cbb84a2b0f2c4e45aa4b1982cca914e7632708fe47f93ab2dee"
+  },
+  "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt": {
+    "bytes": 425,
+    "sha256": "11470d58741ca95bfeeedc08cd55c1e31a1360daa84d7212230a095b9a95cfe2"
+  },
+  "src/frameworks/System/CMakeLists.txt": {
+    "bytes": 2283,
+    "sha256": "5d452b8f961492cb19c556656c24fedb68cd16831c9c0275b0f356dfe163fd89"
+  },
+  "src/frameworks/System/Info.plist": {
+    "bytes": 594,
+    "sha256": "cb6a4f756d9e2f4e5b7b2c2f0fea7ca24c91f5c178e7034bc5a27f40d98f7dbf"
+  },
+  "tests/framework-install-ownership.py": {
+    "bytes": 23845,
+    "sha256": "f4a86bc1813b4fbb684b8c207184ed14fd2dd84d3aa241e4b36488c6cb24c9ec"
+  },
+  "tests/guest-metadata-declarations.py": {
+    "bytes": 69969,
+    "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+  },
+  "tools/install/complete-image-envelope.py": {
+    "bytes": 18161,
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+  },
+  "tools/install/publish-image-generation.py": {
+    "bytes": 49227,
+    "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+  }
+}

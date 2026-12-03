@@ -13,4 +13,5 @@ make_fat(LaunchServicesSupport)
 target_link_libraries(LaunchServicesSupport system CoreFoundation)
 set_target_properties(LaunchServicesSupport PROPERTIES LINKER_LANGUAGE C OUTPUT_NAME "LaunchServicesSupport")
 
-install(TARGETS LaunchServicesSupport DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET LaunchServicesSupport NAME libLaunchServicesSupport.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

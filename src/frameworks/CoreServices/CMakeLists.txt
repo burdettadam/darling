@@ -13,6 +13,9 @@ set(DYLIB_CURRENT_VERSION "1239.200.12")
 
 set(FRAMEWORK_VERSION "A")
 
+darling_install_framework_children(ROOT System/Library/Frameworks PARENT CoreServices
+    VERSION ${FRAMEWORK_VERSION} COMPONENT cli_gui_common CURRENT_VERSION)
+
 get_path_preframework(coreservices_sdk_path)
 append_path_sdk_subframework(${coreservices_sdk_path} coreservices_sdk_path CoreServices
     VERSION ${FRAMEWORK_VERSION}
@@ -103,5 +106,14 @@ endif ()
 configure_file(SystemVersion.plist.in SystemVersion.plist @ONLY)
 configure_file(SystemVersionCompat.plist.in SystemVersionCompat.plist @ONLY)
 
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/SystemVersion.plist DESTINATION "libexec/darling/System/Library/CoreServices")
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/SystemVersionCompat.plist DESTINATION "libexec/darling/System/Library/CoreServices")
+install(DIRECTORY DESTINATION "libexec/darling/System/Library/CoreServices"
+    DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+        GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE COMPONENT cli_gui_common)
+darling_declare_guest_metadata(PATH "System/Library/CoreServices" TYPE directory
+    UID 0 GID 0 MODE 0755 COMPONENT cli_gui_common)
+foreach(plist SystemVersion.plist SystemVersionCompat.plist)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${plist}" DESTINATION "libexec/darling/System/Library/CoreServices"
+        PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ COMPONENT cli_gui_common)
+    darling_declare_guest_metadata(PATH "System/Library/CoreServices/${plist}" TYPE file
+        UID 0 GID 0 MODE 0644 COMPONENT cli_gui_common)
+endforeach()

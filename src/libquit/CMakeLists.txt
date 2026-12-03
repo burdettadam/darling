@@ -11,4 +11,5 @@ add_darling_library(quit SHARED
 )
 make_fat(quit)
 target_link_libraries(quit system)
-install(TARGETS quit DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET quit NAME libquit.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

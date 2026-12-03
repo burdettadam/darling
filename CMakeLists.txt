@@ -125,6 +125,7 @@ set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 include(clang_version_check)
 include(InstallSymlink)
 include(darling_guest_metadata)
+include(darling_install_library)
 include(darling_android)
 include(MacroEnsureOutOfSourceBuild)
 include(dsym)
@@ -299,6 +300,14 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-resource-metadata.py)
 	set_tests_properties(framework_resource_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME installed_library_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/installed-library-metadata.py)
+	set_tests_properties(installed_library_metadata PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME framework_install_ownership
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-install-ownership.py)
+	set_tests_properties(framework_install_ownership PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME guest_metadata_payloads
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/guest-metadata-payloads.py)
@@ -399,6 +408,8 @@ find_package(Setcap REQUIRED)
 cmake_policy(SET CMP0014 NEW)
 
 generate_architecture()
+include(darling_library_directories)
+darling_install_guest_library_directories()
 
 # Optional: builds the Swift SDK overlays in src/external/swift when a Swift toolchain is available
 include(swift_toolchain)

@@ -18,5 +18,8 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libpmsample.dylib")
 add_darling_library(pmsample SHARED src/pmsample.c)
 target_link_libraries(pmsample PRIVATE system)
 
-install(TARGETS pmenergy pmsample DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET pmenergy NAME libpmenergy.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
+darling_install_guest_dylib(TARGET pmsample NAME libpmsample.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 

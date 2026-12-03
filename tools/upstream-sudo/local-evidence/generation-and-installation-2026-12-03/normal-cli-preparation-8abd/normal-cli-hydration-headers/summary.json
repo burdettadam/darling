@@ -1,0 +1,282 @@
+{
+  "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "requested": 4,
+  "completed": 4,
+  "results": [
+    {
+      "path": "src/external/metal",
+      "pin": "aa0bdbcbfa4362cd32732696f67ae070485d4cbb",
+      "url": "https://github.com/darlinghq/darling-metal.git",
+      "headers": [
+        {
+          "name": "Metal",
+          "target": "include/Metal"
+        },
+        {
+          "name": "MetalKit",
+          "target": "include/MetalKit"
+        },
+        {
+          "name": "MetalPerformanceShaders",
+          "target": "include/MetalPerformanceShaders"
+        }
+      ],
+      "sparse_roots": [
+        "darling/include",
+        "include"
+      ],
+      "completed": true,
+      "sparse": true,
+      "optional_component_enabled": false,
+      "lfs_payloads_requested": false,
+      "code_changes": false,
+      "head": "aa0bdbcbfa4362cd32732696f67ae070485d4cbb",
+      "tree": "de05e962f416435cdf13ca8ffae9334980bd9226",
+      "header_directories": {
+        "Metal": true,
+        "MetalKit": true,
+        "MetalPerformanceShaders": true
+      },
+      "seconds": 25.012,
+      "commands": [
+        [
+          "git",
+          "init",
+          "--quiet",
+          "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/metal"
+        ],
+        [
+          "git",
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/darlinghq/darling-metal.git"
+        ],
+        [
+          "git",
+          "config",
+          "core.sparseCheckout",
+          "true"
+        ],
+        [
+          "git",
+          "fetch",
+          "--quiet",
+          "--filter=blob:none",
+          "--no-tags",
+          "--depth=1",
+          "origin",
+          "aa0bdbcbfa4362cd32732696f67ae070485d4cbb"
+        ],
+        [
+          "git",
+          "checkout",
+          "--quiet",
+          "--detach",
+          "aa0bdbcbfa4362cd32732696f67ae070485d4cbb"
+        ]
+      ]
+    },
+    {
+      "path": "src/external/ruby",
+      "pin": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+      "url": "https://github.com/darlinghq/darling-ruby.git",
+      "headers": [
+        {
+          "name": "Ruby",
+          "target": "darling/include/ruby"
+        }
+      ],
+      "sparse_roots": [
+        "darling/include",
+        "include"
+      ],
+      "completed": true,
+      "sparse": true,
+      "optional_component_enabled": false,
+      "lfs_payloads_requested": false,
+      "code_changes": false,
+      "head": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+      "tree": "fba00d96c9ac6059f5dd9d215acbaf12dbcedff6",
+      "header_directories": {
+        "Ruby": true
+      },
+      "seconds": 25.051,
+      "commands": [
+        [
+          "git",
+          "init",
+          "--quiet",
+          "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby"
+        ],
+        [
+          "git",
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/darlinghq/darling-ruby.git"
+        ],
+        [
+          "git",
+          "config",
+          "core.sparseCheckout",
+          "true"
+        ],
+        [
+          "git",
+          "fetch",
+          "--quiet",
+          "--filter=blob:none",
+          "--no-tags",
+          "--depth=1",
+          "origin",
+          "95af737d07d76446432bb15cbf3ec43c7ff7289f"
+        ],
+        [
+          "git",
+          "checkout",
+          "--quiet",
+          "--detach",
+          "95af737d07d76446432bb15cbf3ec43c7ff7289f"
+        ]
+      ]
+    },
+    {
+      "path": "src/external/WebKit",
+      "pin": "d591fe58916d3264ea699b1dab511754a1d6c448",
+      "url": "https://github.com/darlinghq/darling-webkit.git",
+      "headers": [
+        {
+          "name": "JavaScriptCore",
+          "target": "darling/include/JavaScriptCore"
+        },
+        {
+          "name": "WebKit",
+          "target": "darling/include/WebKit"
+        }
+      ],
+      "sparse_roots": [
+        "darling/include",
+        "include"
+      ],
+      "completed": true,
+      "sparse": true,
+      "optional_component_enabled": false,
+      "lfs_payloads_requested": false,
+      "code_changes": false,
+      "head": "d591fe58916d3264ea699b1dab511754a1d6c448",
+      "tree": "d4eb1c98718bfab66ab098c626034b0443a9eb73",
+      "header_directories": {
+        "JavaScriptCore": true,
+        "WebKit": true
+      },
+      "seconds": 25.061,
+      "commands": [
+        [
+          "git",
+          "init",
+          "--quiet",
+          "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit"
+        ],
+        [
+          "git",
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/darlinghq/darling-webkit.git"
+        ],
+        [
+          "git",
+          "config",
+          "core.sparseCheckout",
+          "true"
+        ],
+        [
+          "git",
+          "fetch",
+          "--quiet",
+          "--filter=blob:none",
+          "--no-tags",
+          "--depth=1",
+          "origin",
+          "d591fe58916d3264ea699b1dab511754a1d6c448"
+        ],
+        [
+          "git",
+          "checkout",
+          "--quiet",
+          "--detach",
+          "d591fe58916d3264ea699b1dab511754a1d6c448"
+        ]
+      ]
+    },
+    {
+      "path": "src/external/openjdk",
+      "pin": "5a541c1844a9508e48b3addaf2d38775683abb38",
+      "url": "https://github.com/darlinghq/openjdk.git",
+      "headers": [
+        {
+          "name": "JavaNativeFoundation",
+          "target": "darling/include/JavaNativeFoundation"
+        }
+      ],
+      "sparse_roots": [
+        "darling/include",
+        "include"
+      ],
+      "completed": true,
+      "sparse": true,
+      "optional_component_enabled": false,
+      "lfs_payloads_requested": false,
+      "code_changes": false,
+      "head": "5a541c1844a9508e48b3addaf2d38775683abb38",
+      "tree": "9a6a01366cec2bdd682d1010e35033cbce04964e",
+      "header_directories": {
+        "JavaNativeFoundation": true
+      },
+      "seconds": 25.118,
+      "commands": [
+        [
+          "git",
+          "init",
+          "--quiet",
+          "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk"
+        ],
+        [
+          "git",
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/darlinghq/openjdk.git"
+        ],
+        [
+          "git",
+          "config",
+          "core.sparseCheckout",
+          "true"
+        ],
+        [
+          "git",
+          "fetch",
+          "--quiet",
+          "--filter=blob:none",
+          "--no-tags",
+          "--depth=1",
+          "origin",
+          "5a541c1844a9508e48b3addaf2d38775683abb38"
+        ],
+        [
+          "git",
+          "checkout",
+          "--quiet",
+          "--detach",
+          "5a541c1844a9508e48b3addaf2d38775683abb38"
+        ]
+      ]
+    }
+  ],
+  "recursive_header_closure_established": false,
+  "lfs_closure_established": false,
+  "system_installation": false,
+  "code_changes": false
+}

@@ -1,0 +1,17 @@
+{
+  "format":1,
+  "kind":"darling-guest-metadata-declarations",
+  "component":"gui",
+  "coverage":"partial",
+  "runtime_admitted":false,
+  "entries":[
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Child.framework/Child","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/Child"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Child.framework","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Child.framework/Versions/A/Child","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Child.framework/Versions/Current","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"A"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Child.framework/Versions/A","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Frameworks","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/Frameworks"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Child.framework/Versions","type":"directory","uid":0,"gid":0,"mode":"0755"}
+  ]
+}

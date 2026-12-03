@@ -1,0 +1,13 @@
+{
+  "repository": "burdettadam/darling",
+  "branch": "work/sudo-metadata-exec-batch",
+  "previous": "b8da1e428ec46a0588d311445be9c7593b5fba38",
+  "published": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "tree": "88131080977e15212589e9a86b02f9aa3b62f8d4",
+  "exact_tree_verified": true,
+  "local_head_reconciled": true,
+  "update_method": "connector expected_sha lease; force false",
+  "source_and_tests": "tools/upstream-sudo/MUTATION-AND-AUTHORING-RESULTS-2026-12-03.md",
+  "protected_refs_changed": false,
+  "runtime_qualified": false
+}

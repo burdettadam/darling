@@ -13,4 +13,5 @@ make_fat(IOReport)
 target_link_libraries(IOReport system CoreFoundation)
 set_target_properties(IOReport PROPERTIES LINKER_LANGUAGE C OUTPUT_NAME "IOReport")
 
-install(TARGETS IOReport DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET IOReport NAME libIOReport.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

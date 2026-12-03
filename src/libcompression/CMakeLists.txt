@@ -37,4 +37,5 @@ set_source_files_properties(
 make_fat(compression)
 target_link_libraries(compression system z lzma)
 
-install(TARGETS compression DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET compression NAME libcompression.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

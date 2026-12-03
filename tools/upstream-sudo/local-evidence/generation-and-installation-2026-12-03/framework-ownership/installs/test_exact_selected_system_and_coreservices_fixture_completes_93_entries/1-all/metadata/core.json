@@ -1,0 +1,22 @@
+{
+  "format":1,
+  "kind":"darling-guest-metadata-declarations",
+  "component":"core",
+  "coverage":"partial",
+  "runtime_admitted":false,
+  "entries":[
+    {"path":"System/Library/Frameworks/System.framework/Versions/B/System","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"../../../../../../usr/lib/libSystem.B.dylib"},
+    {"path":"System/Library/Frameworks/System.framework/Versions/B/Resources","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/System.framework/Versions/Current","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"B"},
+    {"path":"System","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/System.framework/Resources","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/Resources"},
+    {"path":"System/Library/Frameworks/System.framework/System","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/System"},
+    {"path":"System/Library/Frameworks/System.framework/Versions","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/PrivateFrameworks","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/System.framework","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"System/Library/Frameworks/System.framework/Versions/B/Resources/Info.plist","type":"file","uid":0,"gid":0,"mode":"0644"},
+    {"path":"System/Library/Frameworks/System.framework/Versions/B","type":"directory","uid":0,"gid":0,"mode":"0755"}
+  ]
+}

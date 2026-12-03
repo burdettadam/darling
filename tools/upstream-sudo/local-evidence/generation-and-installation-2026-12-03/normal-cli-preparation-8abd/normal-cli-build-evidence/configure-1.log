@@ -1,0 +1,45 @@
+-- The C compiler identification is Clang 19.1.7
+-- The CXX compiler identification is Clang 19.1.7
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang
+-- Performing Test HAS_NO_OBJC_CONSTANT_LITERALS
+-- Performing Test HAS_NO_OBJC_CONSTANT_LITERALS - Failed
+-- The ASM-ATT compiler identification is GNU
+-- Found assembler: /usr/bin/as
+Including component: cli
+Including component: system
+Including component: core
+Python 2 not available; bytecode compilation is disabled
+-- Found dsymutil: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/dsymutil
+-- Found Setcap: /usr/sbin/setcap
+-- Swift toolchain: disabled by SWIFT_TOOLCHAIN=OFF; the Swift SDK overlays will not be built
+-- Performing Test DARLING_COMPILER_TARGETS_ANDROID
+-- Performing Test DARLING_COMPILER_TARGETS_ANDROID - Failed
+-- Compiler include path detected as /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include/
+-- Found BISON: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/bison (found version "3.8.2")
+-- Found FLEX: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/flex (found version "2.6.4")
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.9") found components: Crypto
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'dbus-1'
+--   Package 'libsystemd', required by 'dbus-1', not found
+CMake Error at /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/share/cmake-3.31/Modules/FindPkgConfig.cmake:645 (message):
+  The following required packages were not found:
+
+   - dbus-1
+
+Call Stack (most recent call first):
+  /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/share/cmake-3.31/Modules/FindPkgConfig.cmake:873 (_pkg_check_modules_internal)
+  src/hosttools/CMakeLists.txt:26 (pkg_check_modules)
+
+
+-- Configuring incomplete, errors occurred!

@@ -13,4 +13,5 @@ add_darling_library(sysmon
 make_fat(sysmon)
 target_link_libraries(sysmon system objc Foundation)
 
-install(TARGETS sysmon DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET sysmon NAME libsysmon.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

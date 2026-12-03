@@ -3,6 +3,7 @@ if(COMMAND cmake_policy)
 endif(COMMAND cmake_policy)
 
 include(darling_lib)
+include(darling_install_library)
 #include(CMakeParseArguments)
 
 # wrap_elf(name elfname [destination] [OPTIONAL <availability-function>])
@@ -58,6 +59,7 @@ function(wrap_elf name elfname)
 	add_darling_library(${name} SHARED ${CMAKE_CURRENT_BINARY_DIR}/${name}.c)
 	target_link_libraries(${name} PRIVATE system)
 	make_fat(${name})
-	install(TARGETS ${name} DESTINATION libexec/darling/${destination})
+	darling_install_guest_dylib(TARGET "${name}" NAME "lib${name}.dylib"
+		DESTINATION "${destination}" COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 endfunction(wrap_elf)
 

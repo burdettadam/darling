@@ -17,4 +17,5 @@ add_circular(libcache FAT
 		system_kernel
 )
 set_target_properties(libcache PROPERTIES OUTPUT_NAME "cache")
-install(TARGETS libcache DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET libcache NAME libcache.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

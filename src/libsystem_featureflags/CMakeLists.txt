@@ -9,4 +9,5 @@ set(DYLIB_CURRENT_VERSION "108.0.0")
 add_darling_library(system_featureflags SHARED feature.c)
 make_fat(system_featureflags)
 
-install(TARGETS system_featureflags DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_featureflags NAME libsystem_featureflags.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

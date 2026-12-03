@@ -1,0 +1,7 @@
+{
+  "stage": "source inventory before test execution",
+  "error": "FileNotFoundError: tools/install/image-publisher.py",
+  "correction": "Use existing tools/install/publish-image-generation.py",
+  "tests_executed": false,
+  "production_changes": false
+}

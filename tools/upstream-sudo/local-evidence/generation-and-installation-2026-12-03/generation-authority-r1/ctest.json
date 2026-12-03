@@ -1,0 +1,33 @@
+{
+  "label": "ctest",
+  "command": [
+    "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+    "--test-dir",
+    "/workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build",
+    "--verbose",
+    "-R",
+    "^darlingserver_image_generation_authority$"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "returncode": 0,
+  "seconds": 1.1836375900020357,
+  "before": {
+    "tests/image-generation-authority.py": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+    "src/external/darlingserver/src/filesystem-authority.cpp": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae",
+    "src/external/darlingserver/tests/host/image_generation_authority_test.cpp": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246",
+    "src/external/darlingserver/src/image-generation.cpp": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+    "src/external/darlingserver/tests/image-generation-authority.md": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1"
+  },
+  "after": {
+    "tests/image-generation-authority.py": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+    "src/external/darlingserver/src/filesystem-authority.cpp": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae",
+    "src/external/darlingserver/tests/host/image_generation_authority_test.cpp": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246",
+    "src/external/darlingserver/src/image-generation.cpp": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+    "src/external/darlingserver/tests/image-generation-authority.md": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1"
+  },
+  "source_stable": true,
+  "log_sha256": "00751853aebfa5e86bcced0285018c019c66a48a6f58fbaa5b3914f97cf000c6",
+  "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "server_head": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "environment": {}
+}

@@ -197,8 +197,13 @@ The [retained-mutation composition](MUTATION-AND-AUTHORING-RESULTS-2026-12-03.md
 connects internal pathname consumers to the shared authority mutation cores and
 revalidates selected source/destination identities under the mutation lock.
 Direct tools and nested framework resources now supply more explicit metadata;
-normal-image coverage remains incomplete. These components still require a
-published-generation reader, managed startup and authenticated public adapters.
+normal-image coverage remains incomplete. The subsequent
+[generation and installation composition](GENERATION-AND-INSTALLATION-RESULTS-2026-12-03.md)
+adds the actual published-generation reader and a fresh read-only development
+authority bound to its exact retained tree. It also authors selected libraries
+and explicitly owned shared framework objects. The development reader does not
+establish protected immutable backing, typed generation resume or runtime
+selection. Managed startup and authenticated public adapters remain required.
 Process default cwd, guest umask, optional Thread cwd and registered retained
 descriptor identities must join that admission; a credential snapshot alone
 cannot supply it.

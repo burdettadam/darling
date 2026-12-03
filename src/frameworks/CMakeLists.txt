@@ -3,6 +3,15 @@ project(frameworks)
 if (COMPONENT_core)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
 
+	# Ordinary public and private framework roots have one core owner.
+	foreach(guest_framework_root System/Library/Frameworks System/Library/PrivateFrameworks)
+		install(DIRECTORY DESTINATION "libexec/darling/${guest_framework_root}"
+			DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+				GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE COMPONENT core)
+		darling_declare_guest_metadata(PATH "${guest_framework_root}" TYPE directory
+			UID 0 GID 0 MODE 0755 COMPONENT core)
+	endforeach()
+
 	add_subdirectory(System)
 endif()
 

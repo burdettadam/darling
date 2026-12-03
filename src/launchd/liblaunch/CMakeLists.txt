@@ -39,5 +39,6 @@ add_circular(launch FAT
 		compiler_rt
 )
 
-install(TARGETS launch DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET launch NAME liblaunch.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
 

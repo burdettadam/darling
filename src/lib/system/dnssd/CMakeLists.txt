@@ -10,4 +10,5 @@ add_darling_library(system_dnssd src/system_dnssd.c)
 make_fat(system_dnssd)
 target_link_libraries(system_dnssd PRIVATE system_c system_dyld)
 
-install(TARGETS system_dnssd DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_dnssd NAME libsystem_dnssd.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

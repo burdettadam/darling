@@ -1,0 +1,552 @@
+#!/usr/bin/env python3
+"""Exercise explicit library policy against actual private CMake installations."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import sys
+import unittest
+
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[1]
+# A test-only source selector permits an exact archived predecessor comparison.
+# The installation harness and API controls still use the current modules.
+SOURCE_ROOT = Path(os.environ.get('DARLING_LIBRARY_INSTALL_SOURCE_ROOT', ROOT)).resolve()
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+declarations = load('installed_library_fixture', ROOT / 'tests/guest-metadata-declarations.py')
+envelope = load('installed_library_envelope', ROOT / 'tools/install/complete-image-envelope.py')
+literal = declarations.literal
+
+# Public project policy expected independently of the native install census.
+# Fields: source directory, selected component, target, installed filename, directory.
+LIBRARIES = (
+    ('duct/src', 'core', 'system_duct', 'libsystem_duct.dylib', 'usr/lib/system'),
+    ('launchd/liblaunch', 'core', 'launch', 'liblaunch.dylib', 'usr/lib/system'),
+    ('lib/libdiskunlock', 'core', 'DiskUnlock', 'libDiskUnlock.dylib', 'usr/lib'),
+    ('lib/system/dnssd', 'core', 'system_dnssd', 'libsystem_dnssd.dylib', 'usr/lib/system'),
+    ('libcache', 'core', 'libcache', 'libcache.dylib', 'usr/lib/system'),
+    ('libgcc', 'core', 'gcc_s', 'libgcc_s.1.dylib', 'usr/lib'),
+    ('libm', 'core', 'system_m', 'libsystem_m.dylib', 'usr/lib/system'),
+    ('libsystem_coreservices', 'core', 'system_coreservices', 'libsystem_coreservices.dylib', 'usr/lib/system'),
+    ('libsystem_featureflags', 'core', 'system_featureflags', 'libsystem_featureflags.dylib', 'usr/lib/system'),
+    ('networkextension', 'core', 'system_networkextension', 'libsystem_networkextension.dylib', 'usr/lib/system'),
+    ('quarantine', 'core', 'system_quarantine', 'libquarantine.dylib', 'usr/lib/system'),
+    ('sandbox', 'core', 'system_sandbox', 'libsystem_sandbox.dylib', 'usr/lib/system'),
+    ('libScreenReader', 'cli', 'ScreenReader', 'libScreenReader.dylib', 'usr/lib'),
+    ('libquit', 'cli', 'quit', 'libquit.dylib', 'usr/lib'),
+    ('libsysmon', 'cli', 'sysmon', 'libsysmon.dylib', 'usr/lib'),
+    ('xcselect', 'cli', 'xcselect', 'libxcselect.dylib', 'usr/lib'),
+    ('xtrace', 'cli', 'xtracelib', 'libxtrace.dylib', 'usr/lib/darling'),
+    ('libDiagnosticMessagesClient', 'cli_gui_common', 'DiagnosticMessagesClient', 'libDiagnosticMessagesClient.dylib', 'usr/lib'),
+    ('libIOReport', 'cli_gui_common', 'IOReport', 'libIOReport.dylib', 'usr/lib'),
+    ('libLaunchServicesSupport', 'cli_gui_common', 'LaunchServicesSupport', 'libLaunchServicesSupport.dylib', 'usr/lib'),
+    ('libMobileGestalt', 'cli_gui_common', 'MobileGestalt', 'libMobileGestalt.dylib', 'usr/lib'),
+    ('libcompression', 'cli_gui_common', 'compression', 'libcompression.dylib', 'usr/lib'),
+    ('libpmenergy', 'cli_gui_common', 'pmenergy', 'libpmenergy.dylib', 'usr/lib'),
+    ('libpmenergy', 'cli_gui_common', 'pmsample', 'libpmsample.dylib', 'usr/lib'),
+    ('libsandbox', 'cli_gui_common', 'sandbox_not_system', 'libsandbox.1.dylib', 'usr/lib'),
+    ('libsystemstats', 'cli_gui_common', 'systemstats', 'libsystemstats.dylib', 'usr/lib'),
+)
+ALIASES = {
+    'core': ('usr/lib/libgcc_s.dylib', 'libgcc_s.1.dylib'),
+    'cli_gui_common': ('usr/lib/libsandbox.dylib', 'libsandbox.1.dylib'),
+}
+
+
+def commands(source, name):
+    """Read complete literal source commands, including their actual arguments."""
+    result = []
+    for match in re.finditer(r'(?m)^[ \t]*' + re.escape(name) + r'\s*\(', source):
+        start = source.index('(', match.start())
+        depth, quoted, escaped = 1, False, False
+        end = start + 1
+        while depth:
+            char = source[end]
+            if escaped:
+                escaped = False
+            elif char == '\\' and quoted:
+                escaped = True
+            elif char == '"':
+                quoted = not quoted
+            elif not quoted:
+                if char == '(':
+                    depth += 1
+                elif char == ')':
+                    depth -= 1
+            end += 1
+        result.append(source[match.start():end].strip())
+    return result
+
+
+class InstalledLibraryMetadata(unittest.TestCase):
+    def setUp(self):
+        self.fixture = declarations.GuestMetadataDeclarations()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+
+    def prelude(self):
+        # Substitute only the Mach-O compile/link graph. Actual target installs,
+        # producer OUTPUT_NAME assignments, aliases and catalogs remain in use.
+        return ('enable_language(C)\n'
+                'set(CMAKE_MODULE_PATH ' + literal(ROOT / 'cmake') + ')\n'
+                'include(darling_install_library)\ninclude(InstallSymlink)\n'
+                'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/fixture.c" "int fixture_library(void) { return 7; }\\n")\n'
+                'function(add_darling_library target)\n'
+                'set(sources ${ARGN})\nlist(REMOVE_ITEM sources SHARED)\n'
+                'if(NOT sources)\nset(sources "${CMAKE_CURRENT_BINARY_DIR}/fixture.c")\nendif()\n'
+                'add_library(${target} SHARED ${sources})\n'
+                'set_target_properties(${target} PROPERTIES PREFIX lib SUFFIX .dylib NO_SONAME TRUE)\n'
+                'endfunction()\nfunction(make_fat)\nendfunction()\n')
+
+    def configure(self, body, **options):
+        return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+
+    def declaration(self, path, kind='directory', component='core', target=None):
+        return declarations.call(declarations.record(path, kind, component=component,
+                                                     mode='0777' if target is not None else '0755', target=target))
+
+    def install_call(self, target='sample', name='libsample.dylib', directory='usr/lib', component='core'):
+        return ('darling_install_guest_dylib(TARGET ' + literal(target) + ' NAME ' + literal(name)
+                + ' DESTINATION ' + literal(directory) + ' COMPONENT ' + literal(component) + ')\n')
+
+    def install_failure(self, project, message):
+        stage = self.fixture.root / ('failed-install-' + str(self.fixture.installs))
+        self.fixture.installs += 1
+        environment = dict(os.environ, DESTDIR=str(stage))
+        result = self.fixture.command(declarations.CMAKE, '-P', project.build / 'cmake_install.cmake', env=environment)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn(message, ' '.join(result.stdout.split()))
+        destination = stage / project.prefix.relative_to('/')
+        self.assertFalse((destination / 'share/darling/guest-metadata/payloads.manifest').exists())
+        return destination
+
+    def root_layout(self):
+        source = (SOURCE_ROOT / 'CMakeLists.txt').read_text()
+        start = source.index('install(DIRECTORY DESTINATION libexec/darling/private)\n')
+        end = source.index('\nadd_subdirectory(src)', start)
+        return 'set(DARLING_ANDROID_HOST FALSE)\n' + source[start:end] + '\n'
+
+    def directory_setup(self):
+        # Exercise the root's actual integration lines. The archived predecessor
+        # has no directory-owner include or invocation here.
+        source = (SOURCE_ROOT / 'CMakeLists.txt').read_text()
+        start = re.search(r'(?m)^generate_architecture\(\)\n', source).end()
+        end = source.index('\n# Optional:', start)
+        return source[start:end] + '\n'
+
+    def wrapper_prelude(self):
+        # Keep wrap_elf's actual generated-source command. A tiny native wrapgen
+        # writes compilable C instead of inspecting a host ELF library.
+        generator = ('#include <stdio.h>\nint main(int argc, char **argv) {\n'
+                     'if (argc < 3) return 2; FILE *f = fopen(argv[2], "w");\n'
+                     'if (!f) return 3; fputs("int fixture_wrapper(void) { return 9; }\\n", f);\n'
+                     'return fclose(f) ? 4 : 0; }\n')
+        return ('include(' + literal(SOURCE_ROOT / 'cmake/wrap_elf.cmake') + ')\n'
+                + self.prelude()  # Restore native build stand-ins after darling_lib is included.
+                + 'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/wrapgen.c" ' + literal(generator) + ')\n'
+                'add_executable(wrapgen "${CMAKE_CURRENT_BINARY_DIR}/wrapgen.c")\n'
+                'set_target_properties(wrapgen PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/src/libelfloader/wrapgen")\n'
+                'add_library(system INTERFACE)\n')
+
+    def composition(self, *, cli=True, x86=True, macho=True):
+        body = (self.wrapper_prelude()
+                + 'set(DARLING_BUILD_MACHO ' + ('ON' if macho else 'OFF') + ')\n'
+                'set(TARGET_x86_64 ' + ('TRUE' if x86 else 'FALSE') + ')\n'
+                'include(darling_parse_components)\n'
+                'darling_parse_components(' + ('cli' if cli else 'core') + ')\n'
+                + self.directory_setup() + self.root_layout())
+        for producer in dict.fromkeys(row[0] for row in LIBRARIES):
+            selected = [row for row in LIBRARIES if row[0] == producer]
+            component = selected[0][1]
+            if not macho or (component != 'core' and not cli):
+                continue
+            text = (SOURCE_ROOT / 'src' / producer / 'CMakeLists.txt').read_text()
+            targets = {row[2] for row in selected}
+            body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ' + component + ')\n'
+            if producer == 'xtrace':
+                condition = re.search(r'(?m)^if\s*\(TARGET_x86_64\)', text)
+                self.assertIsNotNone(condition)
+                body += condition.group() + '\n'
+            for target in sorted(targets):
+                body += 'add_darling_library(' + target + ')\n'
+            for command in commands(text, 'set_target_properties'):
+                if 'OUTPUT_NAME' in command and any(re.search(r'\(\s*' + re.escape(t) + r'\s', command) for t in targets):
+                    body += command + '\n'
+            found = set()
+            for command in commands(text, 'darling_install_guest_dylib'):
+                target = re.search(r'\(\s*TARGET\s+(\S+)', command).group(1)
+                self.assertIn(target, targets)
+                found.add(target)
+                body += command + '\n'
+            for command in commands(text, 'install'):
+                legacy = re.match(r'install\(TARGETS\s+(.+?)\s+DESTINATION\s+libexec/darling/usr/lib(?:[ /)]|$)', command)
+                if legacy:
+                    installed = set(legacy.group(1).split())
+                    self.assertTrue(installed <= targets, command)
+                    found |= installed
+                    body += command + '\n'
+            self.assertEqual(found, targets)
+            # Only these two producers' aliases belong to the selected library
+            # family. xcselect's neighboring compiler-shim aliases are separate
+            # outputs, just like its neighboring programs and xtrace's script.
+            if producer in ('libgcc', 'libsandbox'):
+                for name in ('InstallSymlink', 'darling_declare_guest_metadata'):
+                    for command in commands(text, name):
+                        body += command + '\n'
+            if producer == 'xtrace':
+                body += 'endif()\n'
+        if cli and macho:
+            native = (ROOT / 'src/native/CMakeLists.txt').read_text()
+            dbus_call = next(command for command in commands(native, 'wrap_elf') if command.startswith('wrap_elf(dbus '))
+            body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli_gui_common)\n' + dbus_call + '\n'
+        # An intermediate/library-only build target must not acquire a declaration.
+        body += 'add_darling_library(uninstalled_firstpass)\n'
+        return body
+
+    def expected_libraries(self):
+        result = {component: {} for component in ('core', 'cli', 'cli_gui_common')}
+        for _, component, _, name, directory in LIBRARIES:
+            path = directory + '/' + name
+            result[component][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
+        path = 'usr/lib/native/libdbus.dylib'
+        result['cli_gui_common'][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
+        for component, (path, target) in ALIASES.items():
+            result[component][path] = {'path': path, 'type': 'symlink', 'uid': 0, 'gid': 0,
+                                       'mode': '0777', 'target': target}
+        for component, paths in (('core', ('usr/lib', 'usr/lib/system', 'usr/lib/darling')),
+                                 ('cli_gui_common', ('usr/lib/native',))):
+            for path in paths:
+                result[component][path] = {'path': path, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}
+        return result
+
+    def test_actual_producer_installs_preserve_payloads_components_and_explicit_policy(self):
+        self.assertNotEqual(os.geteuid(), 0, 'this fixture requires an ordinary native installer')
+        project = self.configure(self.composition())
+        self.fixture.build(project)
+        self.assertTrue((project.build / 'dbus.c').is_file())
+        expected = self.expected_libraries()
+        file_bytes = {}
+        for rows in expected.values():
+            for path, entry in rows.items():
+                if entry['type'] == 'file':
+                    source = project.build / Path(path).name
+                    file_bytes[path] = source.read_bytes()
+                    source.chmod(0o600)  # Never a guest-mode input.
+        for component in (None, 'core', 'cli', 'cli_gui_common'):
+            with self.subTest(component=component):
+                destination = self.fixture.install(project, component)
+                lower = destination / 'libexec/darling'
+                selected = set(expected) if component is None else {component}
+                # First prove predecessor/current installation behavior itself.
+                for owner, rows in expected.items():
+                    for path, entry in rows.items():
+                        native_path = lower / path
+                        if owner not in selected:
+                            if entry['type'] in ('file', 'symlink'):
+                                self.assertFalse(native_path.exists() or native_path.is_symlink())
+                            continue
+                        observed = native_path.lstat()
+                        self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+                        self.assertEqual((observed.st_uid, observed.st_gid), (os.getuid(), os.getgid()))
+                        if entry['type'] == 'file':
+                            self.assertTrue(stat.S_ISREG(observed.st_mode))
+                            self.assertEqual(native_path.read_bytes(), file_bytes[path])
+                        elif entry['type'] == 'symlink':
+                            self.assertTrue(stat.S_ISLNK(observed.st_mode))
+                            self.assertEqual(os.readlink(native_path), entry['target'])
+                        else:
+                            self.assertTrue(stat.S_ISDIR(observed.st_mode))
+                metadata = destination / 'share/darling/guest-metadata'
+                self.assertEqual({p.stem for p in metadata.glob('*.json')}, selected)
+                counts = {'core': 58, 'cli': 5, 'cli_gui_common': 12}
+                for owner in selected:
+                    entries = self.fixture.catalog(destination, owner, installed=True)
+                    self.assertEqual(len(entries), counts[owner])
+                    for path, entry in expected[owner].items():
+                        self.assertEqual(entries.get(path), entry, path)
+                    self.assertFalse(any('firstpass' in path for path in entries))
+                self.assertEqual((metadata / 'generation.manifest').exists(), component is None)
+                self.assertFalse((metadata / 'payloads.manifest').exists())
+                self.assertFalse((lower / 'usr/lib/libuninstalled_firstpass.dylib').exists())
+                self.assertFalse((lower / 'usr/bin/xtrace').exists())  # Adjacent script is outside this fixture.
+                self.assertFalse((lower / 'usr/bin/cc').is_symlink())
+                self.assertFalse((lower / 'usr/bin/c++').is_symlink())
+
+    def test_configuration_and_late_output_name_changes_fail_before_installation(self):
+        for before in (True, False):
+            with self.subTest(before=before):
+                change = 'set_target_properties(sample PROPERTIES OUTPUT_NAME changed)\n'
+                body = 'add_darling_library(sample)\n' + (change if before else '') + self.install_call() + ('' if before else change)
+                project = self.configure(body)
+                self.fixture.build(project)
+                destination = self.install_failure(project, 'final filename differs from explicit NAME')
+                self.assertFalse((destination / 'libexec/darling/usr/lib').exists())
+        for config, success in (('Release', True), ('Debug', False)):
+            with self.subTest(config=config):
+                body = ('set(CMAKE_BUILD_TYPE ' + config + ')\nadd_darling_library(sample)\n'
+                        + self.install_call() + 'set_target_properties(sample PROPERTIES DEBUG_POSTFIX _debug)\n')
+                project = self.configure(body)
+                self.fixture.build(project)
+                if success:
+                    destination = self.fixture.install(project, 'core')
+                    self.assertTrue((destination / 'libexec/darling/usr/lib/libsample.dylib').is_file())
+                else:
+                    destination = self.install_failure(project, 'final filename differs from explicit NAME')
+                    self.assertFalse((destination / 'libexec/darling/usr/lib').exists())
+
+    def test_version_chains_are_rejected_initially_and_after_the_call(self):
+        for property_name in ('VERSION', 'SOVERSION'):
+            for value in ('1.2', '0'):
+                with self.subTest(property=property_name, value=value):
+                    self.configure('add_darling_library(sample)\nset_target_properties(sample PROPERTIES '
+                                   + property_name + ' ' + value + ')\n' + self.install_call(), expect=False,
+                                   error_prefix='Guest library installation:')
+            with self.subTest(late=property_name):
+                project = self.configure('add_darling_library(sample)\n' + self.install_call()
+                                         + 'set_target_properties(sample PROPERTIES ' + property_name + ' 1)\n')
+                self.fixture.build(project)
+                destination = self.install_failure(project, 'needs a separately authored installation')
+                self.assertFalse((destination / 'libexec/darling/usr/lib').exists())
+
+    def test_attached_files_and_bundle_or_excluded_targets_are_rejected(self):
+        for property_name in ('PUBLIC_HEADER', 'PRIVATE_HEADER', 'RESOURCE', 'FRAMEWORK', 'BUNDLE', 'EXCLUDE_FROM_ALL'):
+            with self.subTest(property=property_name):
+                value = 'TRUE' if property_name in ('FRAMEWORK', 'BUNDLE', 'EXCLUDE_FROM_ALL') else '${CMAKE_CURRENT_BINARY_DIR}/extra.h'
+                self.configure('add_darling_library(sample)\n'
+                               'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/extra.h" "extra")\n'
+                               'set_target_properties(sample PROPERTIES ' + property_name + ' "' + value + '")\n'
+                               + self.install_call(), expect=False, error_prefix='Guest library installation:')
+        for property_name in ('PUBLIC_HEADER', 'PRIVATE_HEADER', 'RESOURCE'):
+            with self.subTest(late=property_name):
+                project = self.configure('add_darling_library(sample)\n' + self.install_call()
+                                         + 'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/extra.h" "extra")\n'
+                                         'set_target_properties(sample PROPERTIES ' + property_name
+                                         + ' "${CMAKE_CURRENT_BINARY_DIR}/extra.h")\n')
+                self.fixture.build(project)
+                destination = self.install_failure(project, 'final ' + property_name)
+                self.assertFalse((destination / 'libexec/darling').exists())
+                self.assertFalse((destination / 'include').exists())
+
+    def test_only_real_shared_targets_are_accepted(self):
+        for setup, target in (
+                ('', 'absent'),
+                ('add_library(sample STATIC "${CMAKE_CURRENT_BINARY_DIR}/fixture.c")\n', 'sample'),
+                ('add_library(sample MODULE "${CMAKE_CURRENT_BINARY_DIR}/fixture.c")\n', 'sample'),
+                ('add_library(sample SHARED IMPORTED)\n', 'sample'),
+                ('add_darling_library(original)\nadd_library(sample ALIAS original)\n', 'sample')):
+            with self.subTest(setup=setup):
+                self.configure(setup + self.install_call(target=target), expect=False,
+                               error_prefix='Guest library installation:')
+
+    def test_explicit_argument_parser_and_shared_path_component_validation(self):
+        invalid = (
+            'TARGET sample NAME libsample.dylib DESTINATION usr/lib',
+            'TARGET sample NAME libsample.dylib DESTINATION usr/lib COMPONENT',
+            'TARGET sample NAME libsample.dylib DESTINATION usr/lib COMPONENT core COMPONENT cli',
+            'TARGET sample NAME libsample.dylib DESTINATION usr/lib COMPONENT core OPTIONAL TRUE',
+            'TARGET sample NAME "lib$<CONFIG>.dylib" DESTINATION usr/lib COMPONENT core',
+            'TARGET sample NAME "libbad;name.dylib" DESTINATION usr/lib COMPONENT core',
+            'TARGET sample NAME "nested/libsample.dylib" DESTINATION usr/lib COMPONENT core',
+            'TARGET sample NAME libsample.dylib DESTINATION /usr/lib COMPONENT core',
+            'TARGET sample NAME libsample.dylib DESTINATION "usr/lib/../lib" COMPONENT core',
+            'TARGET sample NAME libsample.dylib DESTINATION usr/lib/ COMPONENT core',
+            'TARGET sample NAME libsample.dylib DESTINATION usr/lib COMPONENT OFF',
+        )
+        for arguments in invalid:
+            with self.subTest(arguments=arguments):
+                self.configure('add_darling_library(sample)\ndarling_install_guest_dylib(' + arguments + ')\n',
+                               expect=False, error_prefix='Guest ')
+
+    def test_global_duplicates_and_non_directory_ancestors_remain_errors(self):
+        first = self.install_call()
+        for body in (first + first,
+                     first + self.install_call(component='cli'),
+                     self.declaration('usr/lib', 'symlink', target='elsewhere') + first,
+                     first + self.declaration('usr/lib', 'symlink', target='elsewhere'),
+                     self.declaration('usr/lib/libsample.dylib', component='cli') + first,
+                     first + self.declaration('usr/lib/libsample.dylib', component='cli')):
+            with self.subTest(body=body):
+                self.configure('add_darling_library(sample)\n' + body, expect=False)
+
+    def test_explicit_component_is_independent_of_ambient_default(self):
+        body = ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ambient)\nadd_darling_library(sample)\n'
+                + self.install_call(component='chosen'))
+        project = self.configure(body)
+        self.fixture.build(project)
+        selected = self.fixture.install(project, 'chosen')
+        entries = self.fixture.catalog(selected, 'chosen', installed=True)
+        self.assertEqual(set(entries), {'usr/lib/libsample.dylib'})
+        self.assertTrue((selected / 'libexec/darling/usr/lib/libsample.dylib').is_file())
+        unselected = self.fixture.install(project, 'ambient')
+        self.assertFalse(unselected.exists())
+
+    def test_library_subdirectory_with_313_policies_evaluates_final_guards(self):
+        # Real producers still call cmake_minimum_required(VERSION 3.13).
+        # The generated guards must work even when CMP0087 is unset there.
+        self.fixture.root = self.fixture.root / 'build fixtures with spaces'
+        self.fixture.root.mkdir()
+        for minimum, reset in (('3.13', False), ('3.14', True)):
+            for mismatch in (False, True):
+                with self.subTest(minimum=minimum, reset=reset, mismatch=mismatch):
+                    body = self.prelude() + 'add_darling_library(sample)\n' + self.install_call()
+                    if reset:
+                        body += 'cmake_minimum_required(VERSION 3.13)\n'
+                    if mismatch:
+                        body += 'set_target_properties(sample PROPERTIES OUTPUT_NAME changed)\n'
+                    project = self.fixture.configure(body, minimum=minimum)
+                    self.fixture.build(project)
+                    if mismatch:
+                        destination = self.install_failure(project, 'final filename differs from explicit NAME')
+                        self.assertFalse((destination / 'libexec/darling').exists())
+                    else:
+                        destination = self.fixture.install(project, 'core')
+                        self.assertTrue((destination / 'libexec/darling/usr/lib/libsample.dylib').is_file())
+                        self.assertEqual(set(self.fixture.catalog(destination, 'core', installed=True)), {'usr/lib/libsample.dylib'})
+
+    def test_unknown_or_path_like_install_configurations_refuse_before_copying(self):
+        project = self.configure('set(CMAKE_BUILD_TYPE Release)\nadd_darling_library(sample)\n'
+                                 + self.install_call())
+        self.fixture.build(project)
+        for configuration in ('Unknown', '../Release', 'Release;Debug', 'Release"quoted'):
+            with self.subTest(configuration=configuration):
+                self.fixture.installs += 1
+                stage = self.fixture.root / ('unknown-config-' + str(self.fixture.installs))
+                result = self.fixture.command(declarations.CMAKE, '-DCMAKE_INSTALL_CONFIG_NAME=' + configuration,
+                                              '-P', project.build / 'cmake_install.cmake',
+                                              env=dict(os.environ, DESTDIR=str(stage)))
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn('selected configuration has no authored guard', ' '.join(result.stdout.split()))
+                self.assertFalse((stage / project.prefix.relative_to('/') / 'libexec/darling').exists())
+
+    def test_directory_selection_uses_one_explicit_core_and_native_owner(self):
+        for component, macho in (('core', True), ('cli', True), ('gui', True), ('iokitd', True), ('cli', False)):
+            with self.subTest(component=component, macho=macho):
+                body = ('set(DARLING_BUILD_MACHO ' + ('ON' if macho else 'OFF') + ')\n'
+                        'include(darling_parse_components)\ndarling_parse_components(' + component + ')\n'
+                        'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ambient)\n' + self.directory_setup())
+                project = self.configure(body)
+                destination = self.fixture.install(project)
+                catalogs = {p.stem for p in (destination / 'share/darling/guest-metadata').glob('*.json')}
+                expected = set() if not macho else ({'core'} if component == 'core' else {'core', 'cli_gui_common'})
+                self.assertEqual(catalogs, expected)
+                if macho:
+                    core = self.fixture.catalog(destination, 'core', installed=True)
+                    self.assertEqual(set(core), {'usr/lib', 'usr/lib/system', 'usr/lib/darling'})
+                    if 'cli_gui_common' in catalogs:
+                        native = self.fixture.catalog(destination, 'cli_gui_common', installed=True)
+                        self.assertEqual(set(native), {'usr/lib/native'})
+                    for owner in catalogs:
+                        for path, entry in self.fixture.catalog(destination, owner, installed=True).items():
+                            self.assertEqual((entry['uid'], entry['gid'], entry['mode']), (0, 0, '0755'))
+                            self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / path).stat().st_mode), 0o755)
+
+    def test_directory_producer_does_not_deduplicate_foreign_or_repeated_owners(self):
+        setup = ('set(DARLING_BUILD_MACHO ON)\ninclude(darling_library_directories)\n')
+        call = 'darling_install_guest_library_directories()\n'
+        foreign = self.declaration('usr/lib', component='foreign')
+        for body in (call + call, foreign + call, call + foreign):
+            with self.subTest(body=body):
+                self.configure(setup + body, expect=False)
+
+    def test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries(self):
+        for cli, x86, macho, count in ((False, True, True, 58), (True, False, True, 74), (True, True, False, 42)):
+            with self.subTest(cli=cli, x86=x86, macho=macho):
+                project = self.configure(self.composition(cli=cli, x86=x86, macho=macho))
+                all_entries = {}
+                for catalog in (project.build / 'guest-metadata').glob('*.json'):
+                    all_entries.update(self.fixture.catalog(project.build, catalog.stem))
+                self.assertEqual(len(all_entries), count)
+                self.assertEqual('usr/lib/darling/libxtrace.dylib' in all_entries, cli and x86 and macho)
+                self.assertEqual('usr/lib/native/libdbus.dylib' in all_entries, cli and macho)
+
+    def test_wrapper_custom_destination_and_generated_source_keep_component(self):
+        body = (self.wrapper_prelude() + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME custom)\n'
+                'wrap_elf(guest-wrapper unused.so "System/Library/Frameworks/Example.framework/Versions/A/Libraries")\n')
+        project = self.configure(body)
+        self.fixture.build(project)
+        destination = self.fixture.install(project, 'custom')
+        entries = self.fixture.catalog(destination, 'custom', installed=True)
+        path = 'System/Library/Frameworks/Example.framework/Versions/A/Libraries/libguest-wrapper.dylib'
+        self.assertEqual(entries[path], {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        self.assertEqual((destination / 'libexec/darling' / path).read_bytes(),
+                         (project.build / 'libguest-wrapper.dylib').read_bytes())
+        self.assertTrue((project.build / 'guest-wrapper.c').is_file())
+
+    def test_same_target_at_two_distinct_paths_does_not_infer_a_hard_link(self):
+        body = ('add_darling_library(sample)\n' + self.install_call()
+                + self.install_call(directory='usr/alternate'))
+        project = self.configure(body)
+        self.fixture.build(project)
+        destination = self.fixture.install(project, 'core')
+        lower = destination / 'libexec/darling'
+        entries = self.fixture.catalog(destination, 'core', installed=True)
+        self.assertEqual(set(entries), {'usr/lib/libsample.dylib', 'usr/alternate/libsample.dylib'})
+        one, two = (lower / path for path in sorted(entries))
+        self.assertEqual(one.read_bytes(), two.read_bytes())
+        self.assertNotEqual((one.stat().st_dev, one.stat().st_ino), (two.stat().st_dev, two.stat().st_ino))
+
+    def test_complete_private_library_fixture_requires_exact_namespace(self):
+        body = (self.composition() + 'include(darling_complete_image)\n'
+                'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 '
+                'COMPONENT core COMPONENT cli COMPONENT cli_gui_common)\n'
+                'darling_install_guest_metadata_payloads()\n')
+        project = self.configure(body, finalize=False)
+        self.fixture.build(project)
+        destination = self.fixture.install(project)
+
+        def stage(name):
+            path = self.fixture.root / name
+            path.mkdir(mode=0o700)
+            shutil.copytree(destination / 'libexec/darling', path / 'tree', symlinks=True)
+            shutil.copytree(destination / 'share/darling/guest-metadata', path / 'metadata', symlinks=True)
+            (path / 'tree').chmod(0o700)
+            (path / 'metadata').chmod(0o700)
+            return path
+
+        declaration_path = project.build / 'guest-image/declarations.json'
+        plan = json.loads(declaration_path.read_bytes())
+        self.assertEqual(plan['components'], ['cli', 'cli_gui_common', 'core'])
+        self.assertEqual(plan['regular_aliases'], [])
+        positive = stage('complete-libraries')
+        receipt = envelope.complete(positive, declaration_path, '1' * 32)
+        self.assertTrue(receipt['completed'])
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (75, 27))
+        self.assertFalse(receipt['native_root_protection_observed'])
+        for flag in envelope.contract.FALSE_QUALIFICATIONS:
+            self.assertIs(receipt[flag], False)
+        unknown = stage('unknown-library')
+        (unknown / 'tree/usr/lib/extra.dylib').write_bytes(b'undeclared library')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'exactly covered'):
+            envelope.complete(unknown, declaration_path, '2' * 32)
+        self.assertFalse((unknown / 'image.json').exists())
+        changed = stage('changed-library-alias')
+        link = changed / 'tree/usr/lib/libgcc_s.dylib'
+        link.unlink()
+        link.symlink_to('./libgcc_s.1.dylib')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'symlink'):
+            envelope.complete(changed, declaration_path, '3' * 32)
+        self.assertFalse((changed / 'image.json').exists())
+
+    def test_complete_child_selection_requires_its_core_directory_owners(self):
+        body = (self.composition() + 'include(darling_complete_image)\n'
+                'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 COMPONENT cli)\n')
+        project = self.configure(body, expect=False, finalize=False, error_prefix='Complete image declarations:')
+        self.assertIn('selected path lacks an explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+
+
+if __name__ == '__main__':
+    unittest.main()

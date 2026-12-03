@@ -1,0 +1,56 @@
+{
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/tests/acceptance.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 4.354035313997883,
+  "source_before": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 27145,
+      "sha256": "f4a991fe8af315dea51c0efb499905e3ca6a7df19691074b9fc164609129bc81"
+    },
+    {
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "bytes": 27066,
+      "sha256": "95fb5f5253ed282ca4782c21280d349fb42c1620fbcb62f595d020747eb41841"
+    },
+    {
+      "path": "tools/upstream-sudo/acceptance.py",
+      "bytes": 57068,
+      "sha256": "10db6db4fd4ae10eb062d34da41288f94877b7ec61512c9ce22f1f3d2ac9aaa8"
+    },
+    {
+      "path": "tools/upstream-sudo/tests/acceptance.py",
+      "bytes": 68466,
+      "sha256": "132bfe2ed42b9691dfdc3cf3ecc24d801c17e99d33c0a84d241542e1c783a38e"
+    }
+  ],
+  "source_after": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 27145,
+      "sha256": "f4a991fe8af315dea51c0efb499905e3ca6a7df19691074b9fc164609129bc81"
+    },
+    {
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "bytes": 27066,
+      "sha256": "95fb5f5253ed282ca4782c21280d349fb42c1620fbcb62f595d020747eb41841"
+    },
+    {
+      "path": "tools/upstream-sudo/acceptance.py",
+      "bytes": 57068,
+      "sha256": "10db6db4fd4ae10eb062d34da41288f94877b7ec61512c9ce22f1f3d2ac9aaa8"
+    },
+    {
+      "path": "tools/upstream-sudo/tests/acceptance.py",
+      "bytes": 68466,
+      "sha256": "132bfe2ed42b9691dfdc3cf3ecc24d801c17e99d33c0a84d241542e1c783a38e"
+    }
+  ],
+  "source_stable": true
+}

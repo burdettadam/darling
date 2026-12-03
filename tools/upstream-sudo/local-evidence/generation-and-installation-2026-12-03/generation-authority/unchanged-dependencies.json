@@ -1,0 +1,90 @@
+{
+  "baseline": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "files": [
+    {
+      "path": "src/startup-directories.cpp",
+      "sha256": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+      "matches_baseline": true
+    },
+    {
+      "path": "src/protected-installation.cpp",
+      "sha256": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+      "matches_baseline": true
+    },
+    {
+      "path": "src/filesystem-object.cpp",
+      "sha256": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+      "matches_baseline": true
+    },
+    {
+      "path": "src/readable-object.cpp",
+      "sha256": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950",
+      "matches_baseline": true
+    },
+    {
+      "path": "src/utility.cpp",
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+      "matches_baseline": true
+    },
+    {
+      "path": "src/filesystem-records.cpp",
+      "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382",
+      "matches_baseline": true
+    },
+    {
+      "path": "src/filesystem-path-context.cpp",
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158",
+      "matches_baseline": true
+    },
+    {
+      "path": "src/filesystem-path-resolver.cpp",
+      "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/startup-directories.hpp",
+      "sha256": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/protected-installation.hpp",
+      "sha256": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-object.hpp",
+      "sha256": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/readable-object.hpp",
+      "sha256": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/utility.hpp",
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/guest-metadata.hpp",
+      "sha256": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-context.hpp",
+      "sha256": "401d95a3a274609f788a4ced518a0c07fffbb3237480b07adc61495161b7d8cb",
+      "matches_baseline": true
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "sha256": "db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc",
+      "matches_baseline": true
+    }
+  ]
+}

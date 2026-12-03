@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(image_generation_authority LANGUAGES C CXX)
+enable_testing()
+find_package(OpenSSL REQUIRED)
+include_directories("/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include")
+add_compile_definitions(DSERVER_SINGLE_THREADED=1 DSERVER_ASAN=0)
+add_subdirectory("/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests" server-tests)

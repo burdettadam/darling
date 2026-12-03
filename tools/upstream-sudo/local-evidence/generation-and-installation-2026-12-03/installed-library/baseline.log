@@ -1,0 +1,93 @@
+test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) ... 
+  test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=False, x86=True, macho=True) ... FAIL
+  test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=True, x86=False, macho=True) ... FAIL
+test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) ... 
+  test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component=None) ... FAIL
+  test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component='core') ... FAIL
+  test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component='cli') ... FAIL
+  test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component='cli_gui_common') ... FAIL
+test_complete_private_library_fixture_requires_exact_namespace (__main__.InstalledLibraryMetadata.test_complete_private_library_fixture_requires_exact_namespace) ... FAIL
+
+======================================================================
+FAIL: test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=False, x86=True, macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 470, in test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries
+    self.assertEqual(len(all_entries), count)
+AssertionError: 42 != 58
+
+======================================================================
+FAIL: test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=True, x86=False, macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 470, in test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries
+    self.assertEqual(len(all_entries), count)
+AssertionError: 42 != 74
+
+======================================================================
+FAIL: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 261, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+AssertionError: 420 != 493
+
+======================================================================
+FAIL: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 261, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+AssertionError: 420 != 493
+
+======================================================================
+FAIL: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component='cli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 261, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+AssertionError: 420 != 493
+
+======================================================================
+FAIL: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component='cli_gui_common')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 261, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+AssertionError: 420 != 493
+
+======================================================================
+FAIL: test_complete_private_library_fixture_requires_exact_namespace (__main__.InstalledLibraryMetadata.test_complete_private_library_fixture_requires_exact_namespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 506, in test_complete_private_library_fixture_requires_exact_namespace
+    project = self.configure(body, finalize=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 114, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: cli
+Including component: system
+Including component: core
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_complete_image.cmake:131 (message):
+  Complete image declarations: selected component has no generated regular
+  catalog: cli
+Call Stack (most recent call first):
+  CMakeLists.txt:263 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.098s
+
+FAILED (failures=7)
