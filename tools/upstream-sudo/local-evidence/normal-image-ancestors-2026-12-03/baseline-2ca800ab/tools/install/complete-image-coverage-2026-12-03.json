@@ -1,0 +1,5071 @@
+{
+  "date": "2026-12-03",
+  "format": 1,
+  "framework_templates": [
+    {
+      "declaration": "PATH \"${version_root}\" TYPE directory\n\t\tUID 0 GID 0 MODE 0755 COMPONENT \"${component}\"",
+      "source": {
+        "line": 13,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"${version_root}/${binary}\" TYPE file\n\t\tUID 0 GID 0 MODE 0755 COMPONENT \"${component}\"",
+      "source": {
+        "line": 15,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"${directory}\" TYPE directory\n\t\t\t\tUID 0 GID 0 MODE 0755 COMPONENT \"${component}\"",
+      "source": {
+        "line": 19,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"${root}/${name}.framework/Versions/Current\" TYPE symlink\n\t\t\tUID 0 GID 0 MODE 0777 COMPONENT \"${component}\" TARGET \"${version}\"",
+      "source": {
+        "line": 22,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"${root}/${name}.framework/${name}\" TYPE symlink\n\t\t\tUID 0 GID 0 MODE 0777 COMPONENT \"${component}\" TARGET \"Versions/Current/${name}\"",
+      "source": {
+        "line": 24,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"${version_root}/Resources\" TYPE directory\n\t\t\tUID 0 GID 0 MODE 0755 COMPONENT \"${component}\"",
+      "source": {
+        "line": 30,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"${root}/${name}.framework/Resources\" TYPE symlink\n\t\t\t\tUID 0 GID 0 MODE 0777 COMPONENT \"${component}\" TARGET \"Versions/Current/Resources\"",
+      "source": {
+        "line": 33,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"${version_root}/Resources/${resource_path}\" TYPE file\n\t\t\t\t\tUID 0 GID 0 MODE 0644 COMPONENT \"${component}\"",
+      "source": {
+        "line": 44,
+        "path": "cmake/darling_framework.cmake"
+      }
+    },
+    {
+      "declaration": "PATH \"System/iOSSupport/System/Library/${dir_name}/${name}.framework\" TYPE symlink\n\t\t\t\tUID 0 GID 0 MODE 0777 COMPONENT \"${guest_framework_component}\" TARGET \"${alias_target}\"",
+      "source": {
+        "line": 210,
+        "path": "cmake/darling_framework.cmake"
+      }
+    }
+  ],
+  "kind": "darling-authored-installation-source-coverage-review",
+  "limitations": [
+    "Matching source-call counts are not payload counts or a coverage percentage.",
+    "Inactive branches, NO_INSTALL, generator expressions, architecture, component selection and generated names are not evaluated.",
+    "Host-side installation destinations are present in raw search results but are not automatically classified as missing guest paths.",
+    "The 47 literal declarations are potential paths across branches, not one measured installed generation.",
+    "Framework templates can supply many generated declarations; they are intentionally not counted as expanded paths here.",
+    "Complete-image limits may still reject a larger selected normal image; no bounds were raised.",
+    "No native ownership/mode inference, protected publication, mount, guest run or package transaction was performed."
+  ],
+  "literal_declarations": [
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "Library/Preferences",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0644",
+      "path": "System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist",
+      "source": {
+        "line": 13,
+        "path": "src/shellspawn/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "System/Volumes/Data",
+      "source": {
+        "line": 507,
+        "path": "CMakeLists.txt"
+      },
+      "target": "../..",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "Volumes",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "Volumes/DarlingEmulatedDrive",
+      "source": {
+        "line": 508,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "Volumes/SystemRoot",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "bin/launchctl",
+      "source": {
+        "line": 30,
+        "path": "src/launchd/support/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core_native",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "bin/mldr",
+      "source": {
+        "line": 56,
+        "path": "src/startup/mldr/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core_native",
+      "condition": "BUILD_TARGET_32BIT",
+      "gid": 0,
+      "mode": "0755",
+      "path": "bin/mldr32",
+      "source": {
+        "line": 80,
+        "path": "src/startup/mldr/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "dev",
+      "source": {
+        "line": 503,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/Volumes/SystemRoot/dev",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "etc",
+      "source": {
+        "line": 500,
+        "path": "CMakeLists.txt"
+      },
+      "target": "private/etc",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "private",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "private/etc",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "private/etc/localtime",
+      "source": {
+        "line": 511,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/Volumes/SystemRoot/etc/localtime",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "private/etc/machine-id",
+      "source": {
+        "line": 505,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/Volumes/SystemRoot/etc/machine-id",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "private/etc/mtab",
+      "source": {
+        "line": 510,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/proc/self/mounts",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "private/etc/nsswitch.conf",
+      "source": {
+        "line": 506,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/Volumes/SystemRoot/etc/nsswitch.conf",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "private/etc/resolv.conf",
+      "source": {
+        "line": 504,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/Volumes/SystemRoot/etc/resolv.conf",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "1777",
+      "path": "private/tmp",
+      "source": {
+        "line": 497,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "private/var",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "private/var/db/timezone/zoneinfo",
+      "source": {
+        "line": 513,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/usr/share/zoneinfo",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "private/var/root",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "private/var/run",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "private/var/run/syslog",
+      "source": {
+        "line": 509,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/dev/log",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "1777",
+      "path": "private/var/tmp",
+      "source": {
+        "line": 497,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "proc",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "sbin/launchd",
+      "source": {
+        "line": 59,
+        "path": "src/launchd/src/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "tmp",
+      "source": {
+        "line": 502,
+        "path": "CMakeLists.txt"
+      },
+      "target": "private/tmp",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/bin/codesign",
+      "source": {
+        "line": 23,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/bin/darpath",
+      "source": {
+        "line": 23,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/bin/dsmemberutil",
+      "source": {
+        "line": 23,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "gui",
+      "condition": "COMPONENT_gui",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/bin/open",
+      "source": {
+        "line": 39,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli and DARLING_SUDO_BUILD_SHIM",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/bin/sudo",
+      "source": {
+        "line": 12,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/bin/sw_vers",
+      "source": {
+        "line": 23,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core_native",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/libexec/darling/mldr",
+      "source": {
+        "line": 55,
+        "path": "src/startup/mldr/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core_native",
+      "condition": "BUILD_TARGET_32BIT",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/libexec/darling/mldr32",
+      "source": {
+        "line": 79,
+        "path": "src/startup/mldr/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/libexec/darling/vchroot",
+      "source": {
+        "line": 9,
+        "path": "src/vchroot/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/libexec/launchproxy",
+      "source": {
+        "line": 31,
+        "path": "src/launchd/support/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/libexec/shellspawn",
+      "source": {
+        "line": 12,
+        "path": "src/shellspawn/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/local",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/local/share",
+      "source": {
+        "line": 493,
+        "path": "CMakeLists.txt"
+      },
+      "type": "directory",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/sbin/softwareupdate",
+      "source": {
+        "line": 26,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/sbin/spctl",
+      "source": {
+        "line": 26,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "cli",
+      "condition": "COMPONENT_cli",
+      "gid": 0,
+      "mode": "0755",
+      "path": "usr/sbin/system_profiler",
+      "source": {
+        "line": 26,
+        "path": "src/tools/CMakeLists.txt"
+      },
+      "type": "file",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "usr/share/zoneinfo",
+      "source": {
+        "line": 512,
+        "path": "CMakeLists.txt"
+      },
+      "target": "/Volumes/SystemRoot/usr/share/zoneinfo",
+      "type": "symlink",
+      "uid": 0
+    },
+    {
+      "component": "core",
+      "condition": "source declaration is unconditional within its included directory",
+      "gid": 0,
+      "mode": "0777",
+      "path": "var",
+      "source": {
+        "line": 501,
+        "path": "CMakeLists.txt"
+      },
+      "target": "private/var",
+      "type": "symlink",
+      "uid": 0
+    }
+  ],
+  "matching_call_starts": [
+    {
+      "call_starts": [
+        {
+          "line": 403,
+          "text": "install(CODE \"if (\\\"\\$ENV{DESTDIR}\\\" STREQUAL \\\"\\\")"
+        },
+        {
+          "line": 414,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/private)"
+        },
+        {
+          "line": 415,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/private/etc)"
+        },
+        {
+          "line": 416,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/private/var)"
+        },
+        {
+          "line": 417,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/private/tmp)"
+        },
+        {
+          "line": 418,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/private/var/tmp)"
+        },
+        {
+          "line": 421,
+          "text": "install(CODE \""
+        },
+        {
+          "line": 426,
+          "text": "InstallSymlink(private/etc ${CMAKE_INSTALL_PREFIX}/libexec/darling/etc)"
+        },
+        {
+          "line": 427,
+          "text": "InstallSymlink(private/var ${CMAKE_INSTALL_PREFIX}/libexec/darling/var)"
+        },
+        {
+          "line": 432,
+          "text": "InstallSymlink(/Volumes/SystemRoot/etc/resolv.conf ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/etc/resolv.conf)"
+        },
+        {
+          "line": 433,
+          "text": "InstallSymlink(/Volumes/SystemRoot/etc/machine-id ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/etc/machine-id)"
+        },
+        {
+          "line": 434,
+          "text": "InstallSymlink(/Volumes/SystemRoot/etc/nsswitch.conf ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/etc/nsswitch.conf)"
+        },
+        {
+          "line": 438,
+          "text": "InstallSymlink(../.. ${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Volumes/Data)"
+        },
+        {
+          "line": 440,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/Volumes)"
+        },
+        {
+          "line": 441,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/Volumes/SystemRoot)"
+        },
+        {
+          "line": 442,
+          "text": "InstallSymlink(/ ${CMAKE_INSTALL_PREFIX}/libexec/darling/Volumes/DarlingEmulatedDrive)"
+        },
+        {
+          "line": 444,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/proc)"
+        },
+        {
+          "line": 446,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/var/root)"
+        },
+        {
+          "line": 447,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/var/run)"
+        },
+        {
+          "line": 448,
+          "text": "InstallSymlink(/dev/log ${CMAKE_INSTALL_PREFIX}/libexec/darling/var/run/syslog)"
+        },
+        {
+          "line": 450,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/usr)"
+        },
+        {
+          "line": 451,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/usr/local)"
+        },
+        {
+          "line": 452,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/usr/local/share)"
+        },
+        {
+          "line": 454,
+          "text": "InstallSymlink(/Volumes/SystemRoot/dev ${CMAKE_INSTALL_PREFIX}/libexec/darling/dev)"
+        },
+        {
+          "line": 455,
+          "text": "InstallSymlink(private/tmp ${CMAKE_INSTALL_PREFIX}/libexec/darling/tmp)"
+        },
+        {
+          "line": 467,
+          "text": "InstallSymlink(/Volumes/SystemRoot/${DARLING_ANDROID_HOST_ROOT_SEGMENT} ${CMAKE_INSTALL_PREFIX}/libexec/darling/${DARLING_ANDROID_HOST_ROOT_SEGMENT})"
+        },
+        {
+          "line": 471,
+          "text": "InstallSymlink(/proc/self/mounts ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/etc/mtab)"
+        },
+        {
+          "line": 474,
+          "text": "InstallSymlink(/Volumes/SystemRoot/etc/localtime ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/etc/localtime)"
+        },
+        {
+          "line": 476,
+          "text": "InstallSymlink(/Volumes/SystemRoot/usr/share/zoneinfo ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/share/zoneinfo)"
+        },
+        {
+          "line": 480,
+          "text": "InstallSymlink(/usr/share/zoneinfo ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/var/db/timezone/zoneinfo)"
+        },
+        {
+          "line": 482,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/Library/Preferences)"
+        },
+        {
+          "line": 493,
+          "text": "darling_declare_guest_metadata(PATH \"${guest_directory}\" TYPE directory"
+        },
+        {
+          "line": 497,
+          "text": "darling_declare_guest_metadata(PATH \"${guest_directory}\" TYPE directory"
+        },
+        {
+          "line": 500,
+          "text": "darling_declare_guest_metadata(PATH etc TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/etc)"
+        },
+        {
+          "line": 501,
+          "text": "darling_declare_guest_metadata(PATH var TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/var)"
+        },
+        {
+          "line": 502,
+          "text": "darling_declare_guest_metadata(PATH tmp TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/tmp)"
+        },
+        {
+          "line": 503,
+          "text": "darling_declare_guest_metadata(PATH dev TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/dev)"
+        },
+        {
+          "line": 504,
+          "text": "darling_declare_guest_metadata(PATH private/etc/resolv.conf TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/resolv.conf)"
+        },
+        {
+          "line": 505,
+          "text": "darling_declare_guest_metadata(PATH private/etc/machine-id TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/machine-id)"
+        },
+        {
+          "line": 506,
+          "text": "darling_declare_guest_metadata(PATH private/etc/nsswitch.conf TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/nsswitch.conf)"
+        },
+        {
+          "line": 507,
+          "text": "darling_declare_guest_metadata(PATH System/Volumes/Data TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET ../..)"
+        },
+        {
+          "line": 508,
+          "text": "darling_declare_guest_metadata(PATH Volumes/DarlingEmulatedDrive TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /)"
+        },
+        {
+          "line": 509,
+          "text": "darling_declare_guest_metadata(PATH private/var/run/syslog TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /dev/log)"
+        },
+        {
+          "line": 510,
+          "text": "darling_declare_guest_metadata(PATH private/etc/mtab TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /proc/self/mounts)"
+        },
+        {
+          "line": 511,
+          "text": "darling_declare_guest_metadata(PATH private/etc/localtime TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/localtime)"
+        },
+        {
+          "line": 512,
+          "text": "darling_declare_guest_metadata(PATH usr/share/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/usr/share/zoneinfo)"
+        },
+        {
+          "line": 513,
+          "text": "darling_declare_guest_metadata(PATH private/var/db/timezone/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /usr/share/zoneinfo)"
+        }
+      ],
+      "path": "CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 55,
+          "text": "install(CODE \"${_symlink_code}\" ${EXCLUDE_FROM_ALL_ARG} ${COMPONENT_ARG})"
+        }
+      ],
+      "path": "cmake/InstallSymlink.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 13,
+          "text": "darling_declare_guest_metadata(PATH \"${version_root}\" TYPE directory"
+        },
+        {
+          "line": 15,
+          "text": "darling_declare_guest_metadata(PATH \"${version_root}/${binary}\" TYPE file"
+        },
+        {
+          "line": 19,
+          "text": "darling_declare_guest_metadata(PATH \"${directory}\" TYPE directory"
+        },
+        {
+          "line": 22,
+          "text": "darling_declare_guest_metadata(PATH \"${root}/${name}.framework/Versions/Current\" TYPE symlink"
+        },
+        {
+          "line": 24,
+          "text": "darling_declare_guest_metadata(PATH \"${root}/${name}.framework/${name}\" TYPE symlink"
+        },
+        {
+          "line": 30,
+          "text": "darling_declare_guest_metadata(PATH \"${version_root}/Resources\" TYPE directory"
+        },
+        {
+          "line": 33,
+          "text": "darling_declare_guest_metadata(PATH \"${root}/${name}.framework/Resources\" TYPE symlink"
+        },
+        {
+          "line": 44,
+          "text": "darling_declare_guest_metadata(PATH \"${version_root}/Resources/${resource_path}\" TYPE file"
+        },
+        {
+          "line": 114,
+          "text": "InstallSymlink(Versions/Current/Frameworks"
+        },
+        {
+          "line": 168,
+          "text": "install(TARGETS ${my_name} DESTINATION \"libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/\" ${EXCLUDE_FROM_ALL_ARG})"
+        },
+        {
+          "line": 178,
+          "text": "InstallSymlink(\"Versions/Current/Resources\" \"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework/Resources\" ${EXCLUDE_FROM_ALL_ARG})"
+        },
+        {
+          "line": 185,
+          "text": "install(FILES ${res_source_path}"
+        },
+        {
+          "line": 193,
+          "text": "InstallSymlink(${FRAMEWORK_VERSION} \"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework/Versions/Current\" ${EXCLUDE_FROM_ALL_ARG})"
+        },
+        {
+          "line": 194,
+          "text": "InstallSymlink(\"Versions/Current/${name}\" \"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework/${name}\" ${EXCLUDE_FROM_ALL_ARG})"
+        },
+        {
+          "line": 208,
+          "text": "InstallSymlink(\"${alias_target}\" \"${alias_dir}/${name}.framework\" ${EXCLUDE_FROM_ALL_ARG})"
+        },
+        {
+          "line": 210,
+          "text": "darling_declare_guest_metadata(PATH \"System/iOSSupport/System/Library/${dir_name}/${name}.framework\" TYPE symlink"
+        },
+        {
+          "line": 294,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${my_name} DESTINATION \"libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/\")"
+        },
+        {
+          "line": 301,
+          "text": "InstallSymlink(\"Versions/Current/Resources\" \"${CMAKE_INSTALL_PREFIX}/libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Resources\")"
+        },
+        {
+          "line": 308,
+          "text": "install(FILES ${res_source_path}"
+        },
+        {
+          "line": 316,
+          "text": "InstallSymlink(${FRAMEWORK_VERSION} \"${CMAKE_INSTALL_PREFIX}/libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/Current\")"
+        },
+        {
+          "line": 317,
+          "text": "InstallSymlink(\"Versions/Current/${name}\" \"${CMAKE_INSTALL_PREFIX}/libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/${name}\")"
+        }
+      ],
+      "path": "cmake/darling_framework.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 99,
+          "text": "install(SCRIPT \"${script_path}\")"
+        },
+        {
+          "line": 101,
+          "text": "install(SCRIPT \"${script_path}\" COMPONENT \"${component}\")"
+        },
+        {
+          "line": 355,
+          "text": "install(SCRIPT \"${script_path}\")"
+        }
+      ],
+      "path": "cmake/darling_guest_metadata.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 40,
+          "text": "install(TARGETS ${target} DESTINATION ${contents}/MacOS COMPONENT ${PANE_COMPONENT})"
+        },
+        {
+          "line": 41,
+          "text": "install(FILES ${PANE_INFO_PLIST} DESTINATION ${contents} COMPONENT ${PANE_COMPONENT})"
+        },
+        {
+          "line": 42,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${target}-PkgInfo DESTINATION ${contents} RENAME PkgInfo COMPONENT ${PANE_COMPONENT})"
+        },
+        {
+          "line": 44,
+          "text": "install(FILES ${PANE_RESOURCES} DESTINATION ${contents}/Resources COMPONENT ${PANE_COMPONENT})"
+        },
+        {
+          "line": 61,
+          "text": "install(FILES ${icns} DESTINATION ${contents}/Resources COMPONENT ${PANE_COMPONENT})"
+        }
+      ],
+      "path": "cmake/darling_prefpane.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 36,
+          "text": "install(SCRIPT \"${CMAKE_CURRENT_BINARY_DIR}/install-sudo-package.cmake\" COMPONENT cli)"
+        }
+      ],
+      "path": "cmake/darling_sudo_provider.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 358,
+          "text": "install(TARGETS swift${module} DESTINATION \"${framework_root}/Versions/A\")"
+        },
+        {
+          "line": 359,
+          "text": "InstallSymlink(A \"${CMAKE_INSTALL_PREFIX}/${framework_root}/Versions/Current\")"
+        },
+        {
+          "line": 360,
+          "text": "InstallSymlink(\"Versions/Current/${module}\" \"${CMAKE_INSTALL_PREFIX}/${framework_root}/${module}\")"
+        },
+        {
+          "line": 362,
+          "text": "install(TARGETS swift${module} DESTINATION libexec/darling/usr/lib/swift)"
+        }
+      ],
+      "path": "cmake/darling_swift.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 20,
+          "text": "install(FILES \"${CMAKE_CURRENT_BINARY_DIR}/${target}.dSYM\" DESTINATION \"${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Caches/dsym/files\" ${EXCLUDE_FROM_ALL_ARG})"
+        },
+        {
+          "line": 21,
+          "text": "install(DIRECTORY DESTINATION \"${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Caches/dsym/uuid\" ${EXCLUDE_FROM_ALL_ARG})"
+        },
+        {
+          "line": 23,
+          "text": "install(CODE \"execute_process(COMMAND \\\"${CMAKE_BINARY_DIR}/src/buildtools/getuuid\\\" \\\"${CMAKE_CURRENT_BINARY_DIR}/${target}.dSYM\\\" RESULT_VARIABLE getuuid_result OUTPUT_VARIABLE macho_uuid)"
+        }
+      ],
+      "path": "cmake/dsym.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 108,
+          "text": "install(TARGETS ${bareName}_xtrace_mig DESTINATION \"libexec/darling/usr/lib/darling/xtrace-mig/\")"
+        }
+      ],
+      "path": "cmake/mig.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 23,
+          "text": "install(FILES \"${output_name}\" DESTINATION \"${PYC_DESTINATION}\")"
+        }
+      ],
+      "path": "cmake/pyc.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 4,
+          "text": "install(CODE \"execute_process("
+        }
+      ],
+      "path": "cmake/setcap.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 21,
+          "text": "install(TARGETS ${project} DESTINATION libexec/darling/usr/bin)"
+        }
+      ],
+      "path": "cmake/versioner.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 61,
+          "text": "install(TARGETS ${name} DESTINATION libexec/darling/${destination})"
+        }
+      ],
+      "path": "cmake/wrap_elf.cmake"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 37,
+          "text": "install(TARGETS AFAVFormatComponent DESTINATION libexec/darling/System/Library/Components/AFAVFormat.component/Contents/MacOS)"
+        },
+        {
+          "line": 38,
+          "text": "install(FILES Info.plist DESTINATION libexec/darling/System/Library/Components/AFAVFormat.component/Contents)"
+        }
+      ],
+      "path": "src/CoreAudio/AFAVFormatComponent/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 57,
+          "text": "install(TARGETS afplay afrecord afinfo afconvert DESTINATION libexec/darling/usr/bin)"
+        }
+      ],
+      "path": "src/CoreAudio/AudioFileTools/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 53,
+          "text": "install(TARGETS CoreAudioComponent DESTINATION libexec/darling/System/Library/Components/CoreAudio.component/Contents/MacOS)"
+        },
+        {
+          "line": 54,
+          "text": "install(FILES Info.plist DESTINATION libexec/darling/System/Library/Components/CoreAudio.component/Contents)"
+        },
+        {
+          "line": 55,
+          "text": "install(FILES CoreAudio.rsrc DESTINATION libexec/darling/System/Library/Components/CoreAudio.component/Contents/Resources)"
+        }
+      ],
+      "path": "src/CoreAudio/CoreAudioComponent/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 36,
+          "text": "install(TARGETS DiskImageMounter DESTINATION ${DiskImageMounter_contents}/MacOS COMPONENT gui)"
+        },
+        {
+          "line": 37,
+          "text": "install(FILES Info.plist ${CMAKE_CURRENT_BINARY_DIR}/PkgInfo DESTINATION ${DiskImageMounter_contents} COMPONENT gui)"
+        },
+        {
+          "line": 38,
+          "text": "install(FILES ${DiskImageMounter_icns} DESTINATION ${DiskImageMounter_contents}/Resources COMPONENT gui)"
+        },
+        {
+          "line": 51,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${DiskImageMounter_desktop_id}.desktop DESTINATION share/applications COMPONENT gui)"
+        },
+        {
+          "line": 52,
+          "text": "install(FILES linux/${DiskImageMounter_desktop_id}.xml DESTINATION share/mime/packages COMPONENT gui)"
+        },
+        {
+          "line": 54,
+          "text": "install(FILES DiskImageMounter.iconset/icon_${size}x${size}.png DESTINATION share/icons/hicolor/${size}x${size}/apps"
+        }
+      ],
+      "path": "src/DiskImageMounter/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 46,
+          "text": "install(TARGETS Finder DESTINATION ${Finder_contents}/MacOS COMPONENT gui)"
+        },
+        {
+          "line": 47,
+          "text": "install(FILES Info.plist ${CMAKE_CURRENT_BINARY_DIR}/PkgInfo DESTINATION ${Finder_contents} COMPONENT gui)"
+        },
+        {
+          "line": 48,
+          "text": "install(FILES ${Finder_icns} DESTINATION ${Finder_contents}/Resources COMPONENT gui)"
+        }
+      ],
+      "path": "src/Finder/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 9,
+          "text": "install(TARGETS PlistBuddy DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 11,
+          "text": "install(FILES PlistBuddy.8 DESTINATION libexec/darling/usr/share/man/man8)"
+        }
+      ],
+      "path": "src/PlistBuddy/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 40,
+          "text": "install(TARGETS SystemPreferences DESTINATION ${SystemPreferences_contents}/MacOS COMPONENT gui)"
+        },
+        {
+          "line": 41,
+          "text": "install(FILES Info.plist ${CMAKE_CURRENT_BINARY_DIR}/PkgInfo DESTINATION ${SystemPreferences_contents} COMPONENT gui)"
+        },
+        {
+          "line": 42,
+          "text": "install(FILES ${SystemPreferences_icns} NSPrefPaneGroups.plist DESTINATION ${SystemPreferences_contents}/Resources COMPONENT gui)"
+        }
+      ],
+      "path": "src/SystemPreferences/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 27,
+          "text": "install(TARGETS VideoDecodeAcceleration DESTINATION ${CMAKE_INSTALL_LIBDIR}/darling)"
+        }
+      ],
+      "path": "src/VideoDecodeAcceleration/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 5,
+          "text": "install(DIRECTORY DESTINATION ${CLT_ROOT})"
+        },
+        {
+          "line": 11,
+          "text": "install(TARGETS xcrun_clt DESTINATION ${CLT_ROOT}/usr/bin)"
+        }
+      ],
+      "path": "src/clt/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 24,
+          "text": "install(TARGETS crash DESTINATION \"libexec/darling/crash.app/\")"
+        },
+        {
+          "line": 26,
+          "text": "install(FILES \"${CMAKE_CURRENT_SOURCE_DIR}/Resources/Main.gsmarkup\""
+        },
+        {
+          "line": 31,
+          "text": "install(FILES ${gorm} DESTINATION"
+        }
+      ],
+      "path": "src/crash/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 11,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${desktop_entry} DESTINATION share/applications)"
+        },
+        {
+          "line": 14,
+          "text": "install(FILES org.darlinghq.Darling.xml DESTINATION share/mime/packages)"
+        },
+        {
+          "line": 15,
+          "text": "install(PROGRAMS darling-desktop DESTINATION bin)"
+        }
+      ],
+      "path": "src/desktop-integration/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 3,
+          "text": "install(FILES diskutil DESTINATION libexec/darling/usr/sbin"
+        }
+      ],
+      "path": "src/diskutil/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 6,
+          "text": "install(TARGETS distnoted DESTINATION libexec/darling/usr/sbin)"
+        },
+        {
+          "line": 7,
+          "text": "install(FILES com.apple.distnoted.xpc.agent.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/distnoted/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 9,
+          "text": "install(TARGETS ditto DESTINATION libexec/darling/usr/bin)"
+        }
+      ],
+      "path": "src/ditto/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 29,
+          "text": "install(TARGETS system_duct DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/duct/src/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 9,
+          "text": "install(TARGETS eventmonitor DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 10,
+          "text": "install(FILES org.darlinghq.eventmonitor.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/eventmonitor/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 38,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/HelveticaNeue.ttc"
+        },
+        {
+          "line": 40,
+          "text": "install(FILES"
+        }
+      ],
+      "path": "src/fonts/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 26,
+          "text": "InstallSymlink(Accelerate.framework/Versions/A/Frameworks/vImage.framework ${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/vImage.framework)"
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vImage/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS BLAS DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 16,
+          "text": "install(TARGETS BLAS DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 17,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/BLAS/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS BNNS DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 16,
+          "text": "install(TARGETS BNNS DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 17,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/BNNS/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 59,
+          "text": "InstallSymlink(Accelerate.framework/Versions/A/Frameworks/vecLib.framework ${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/vecLib.framework)"
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS LAPACK DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 16,
+          "text": "install(TARGETS LAPACK DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 17,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/LAPACK/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 13,
+          "text": "install(TARGETS LinearAlgebra DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 17,
+          "text": "install(TARGETS LinearAlgebra DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 18,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/LinearAlgebra/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS Quadrature DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 16,
+          "text": "install(TARGETS Quadrature DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 17,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/Quadrature/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS Sparse DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 16,
+          "text": "install(TARGETS Sparse DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 17,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/Sparse/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS SparseBLAS DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 16,
+          "text": "install(TARGETS SparseBLAS DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 17,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/SparseBLAS/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 19,
+          "text": "install(TARGETS vDSP DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 23,
+          "text": "install(TARGETS vDSP DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 24,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/vDSP/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 14,
+          "text": "install(TARGETS vMisc DESTINATION libexec/darling/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A)"
+        },
+        {
+          "line": 15,
+          "text": "InstallSymlink("
+        }
+      ],
+      "path": "src/frameworks/Accelerate/vecLib/vMisc/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 70,
+          "text": "InstallSymlink(../../../../ColorSync.framework"
+        },
+        {
+          "line": 73,
+          "text": "InstallSymlink(../../../../CoreGraphics.framework"
+        },
+        {
+          "line": 76,
+          "text": "InstallSymlink(../../../../CoreText.framework"
+        },
+        {
+          "line": 79,
+          "text": "InstallSymlink(../../../../ImageIO.framework"
+        }
+      ],
+      "path": "src/frameworks/ApplicationServices/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 55,
+          "text": "install(FILES \"${colorsync_gen_dir}/genericrgb.icc\""
+        },
+        {
+          "line": 58,
+          "text": "install(FILES \"${colorsync_gen_dir}/genericgray.icc\""
+        }
+      ],
+      "path": "src/frameworks/ColorSync/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 106,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/SystemVersion.plist DESTINATION \"libexec/darling/System/Library/CoreServices\")"
+        },
+        {
+          "line": 107,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/SystemVersionCompat.plist DESTINATION \"libexec/darling/System/Library/CoreServices\")"
+        }
+      ],
+      "path": "src/frameworks/CoreServices/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 29,
+          "text": "install(TARGETS fseventsd DESTINATION libexec/darling/usr/sbin)"
+        }
+      ],
+      "path": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 11,
+          "text": "install(TARGETS launchservicesd DESTINATION libexec/darling/System/Library/CoreServices)"
+        },
+        {
+          "line": 12,
+          "text": "install(FILES schema.sql RENAME launchservicesd-schema.sql DESTINATION libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Resources)"
+        },
+        {
+          "line": 13,
+          "text": "install(FILES com.apple.coreservices.launchservicesd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        },
+        {
+          "line": 14,
+          "text": "install(FILES ../../../CoreTypes/Info.plist DESTINATION libexec/darling/System/Library/CoreServices/CoreTypes.bundle/Contents)"
+        }
+      ],
+      "path": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS diskarbitrationd DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 13,
+          "text": "install(FILES com.apple.diskarbitrationd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 24,
+          "text": "install(FILES Info.plist"
+        },
+        {
+          "line": 27,
+          "text": "InstallSymlink(\"Versions/Current/Resources\""
+        }
+      ],
+      "path": "src/frameworks/FoundationModels/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 41,
+          "text": "InstallSymlink(JavaVM.framework/Frameworks/JavaRuntimeSupport.framework"
+        }
+      ],
+      "path": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 50,
+          "text": "InstallSymlink(Versions/Current/Libraries"
+        },
+        {
+          "line": 69,
+          "text": "install(TARGETS OpenGLLibGL"
+        }
+      ],
+      "path": "src/frameworks/OpenGL/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 1,
+          "text": "InstallSymlink(../PrivateFrameworks/PubSub.framework ${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/PubSub.framework)"
+        }
+      ],
+      "path": "src/frameworks/PubSub/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 5,
+          "text": "install(FILES Info.plist"
+        },
+        {
+          "line": 9,
+          "text": "InstallSymlink(../../../../../../usr/lib/libSystem.B.dylib \"${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/System.framework/Versions/B/System\")"
+        },
+        {
+          "line": 10,
+          "text": "InstallSymlink(B \"${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/System.framework/Versions/Current\")"
+        },
+        {
+          "line": 11,
+          "text": "InstallSymlink(Versions/Current/System \"${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/System.framework/System\")"
+        },
+        {
+          "line": 12,
+          "text": "InstallSymlink(Versions/Current/Resources \"${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/System.framework/Resources\")"
+        }
+      ],
+      "path": "src/frameworks/System/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 8,
+          "text": "install(TARGETS darling-hostcerts-import DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 9,
+          "text": "install(FILES org.darlinghq.hostcerts.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        },
+        {
+          "line": 15,
+          "text": "install(FILES"
+        },
+        {
+          "line": 23,
+          "text": "install(FILES"
+        }
+      ],
+      "path": "src/hostcerts/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 23,
+          "text": "install(TARGETS darling-coredump DESTINATION bin)"
+        }
+      ],
+      "path": "src/hosttools/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 11,
+          "text": "install(FILES man/launchctl.1 DESTINATION libexec/darling/usr/share/man/man1)"
+        },
+        {
+          "line": 12,
+          "text": "install(FILES man/launchd.8 DESTINATION libexec/darling/usr/share/man/man8)"
+        },
+        {
+          "line": 14,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/Library/LaunchDaemons)"
+        },
+        {
+          "line": 15,
+          "text": "install(DIRECTORY DESTINATION libexec/darling/Library/LaunchAgents)"
+        }
+      ],
+      "path": "src/launchd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 42,
+          "text": "install(TARGETS launch DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/launchd/liblaunch/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 58,
+          "text": "install(TARGETS launchd DESTINATION libexec/darling/sbin)"
+        },
+        {
+          "line": 59,
+          "text": "darling_declare_guest_metadata(PATH sbin/launchd TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)"
+        }
+      ],
+      "path": "src/launchd/src/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 28,
+          "text": "install(TARGETS launchctl DESTINATION libexec/darling/bin)"
+        },
+        {
+          "line": 29,
+          "text": "install(TARGETS launchproxy DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 30,
+          "text": "darling_declare_guest_metadata(PATH bin/launchctl TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)"
+        },
+        {
+          "line": 31,
+          "text": "darling_declare_guest_metadata(PATH usr/libexec/launchproxy TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)"
+        }
+      ],
+      "path": "src/launchd/support/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 20,
+          "text": "install(TARGETS DiskUnlock DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/lib/libdiskunlock/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 13,
+          "text": "install(TARGETS system_dnssd DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/lib/system/dnssd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 10,
+          "text": "install(TARGETS DiagnosticMessagesClient DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libDiagnosticMessagesClient/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 16,
+          "text": "install(TARGETS IOReport DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libIOReport/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 16,
+          "text": "install(TARGETS LaunchServicesSupport DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libLaunchServicesSupport/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS MobileGestalt DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libMobileGestalt/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS ScreenReader DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libScreenReader/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 17,
+          "text": "install(TARGETS Accessibility DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libaccessibility/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 20,
+          "text": "install(TARGETS libcache DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/libcache/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 40,
+          "text": "install(TARGETS compression DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libcompression/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 19,
+          "text": "install(TARGETS crashhandler DESTINATION \"${CMAKE_INSTALL_LIBDIR}/darling\")"
+        }
+      ],
+      "path": "src/libcrashhandler/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 24,
+          "text": "InstallSymlink(\"libgcc_s.1.dylib\" \"${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libgcc_s.dylib\")"
+        },
+        {
+          "line": 26,
+          "text": "install(TARGETS gcc_s DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libgcc/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 11,
+          "text": "install(TARGETS gmalloc DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libgmalloc/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 379,
+          "text": "install(TARGETS system_m DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/libm/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 21,
+          "text": "install(TARGETS pmenergy pmsample DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libpmenergy/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 14,
+          "text": "install(TARGETS quit DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libquit/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 13,
+          "text": "install(TARGETS sandbox_not_system DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 14,
+          "text": "InstallSymlink(libsandbox.1.dylib ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libsandbox.dylib)"
+        }
+      ],
+      "path": "src/libsandbox/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 16,
+          "text": "install(TARGETS sysmon DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libsysmon/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS system_coreservices DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/libsystem_coreservices/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 12,
+          "text": "install(TARGETS system_featureflags DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/libsystem_featureflags/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 16,
+          "text": "install(TARGETS systemstats DESTINATION libexec/darling/usr/lib)"
+        }
+      ],
+      "path": "src/libsystemstats/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 15,
+          "text": "install(TARGETS locationd DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 16,
+          "text": "install(FILES com.apple.locationd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/locationd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 16,
+          "text": "install(TARGETS mediaremoted DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 17,
+          "text": "install(FILES com.apple.mediaremoted.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/mediaremoted/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 20,
+          "text": "install(TARGETS system_networkextension DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/networkextension/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 11,
+          "text": "install(TARGETS pbcopy pbpaste DESTINATION libexec/darling/usr/bin)"
+        },
+        {
+          "line": 16,
+          "text": "install(TARGETS pboard DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 17,
+          "text": "install(FILES com.apple.pboard.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/pboard/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 21,
+          "text": "install(TARGETS darling-prefsd DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 22,
+          "text": "install(FILES org.darlinghq.prefsd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/prefsd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 33,
+          "text": "install("
+        },
+        {
+          "line": 40,
+          "text": "install("
+        }
+      ],
+      "path": "src/private-frameworks/CoreSymbolication/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 16,
+          "text": "install(TARGETS system_quarantine DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/quarantine/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 6,
+          "text": "install(TARGETS runningboardd DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 7,
+          "text": "install(FILES com.apple.runningboard.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/runningboardd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 17,
+          "text": "install(TARGETS system_sandbox DESTINATION libexec/darling/usr/lib/system)"
+        }
+      ],
+      "path": "src/sandbox/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 15,
+          "text": "install(TARGETS settingsd DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 16,
+          "text": "install(FILES com.darlinghq.settingsd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/settingsd/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 10,
+          "text": "install(TARGETS shellspawn DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 11,
+          "text": "install(FILES org.darlinghq.shellspawn.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        },
+        {
+          "line": 12,
+          "text": "darling_declare_guest_metadata(PATH usr/libexec/shellspawn TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)"
+        },
+        {
+          "line": 13,
+          "text": "darling_declare_guest_metadata(PATH System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist TYPE file"
+        }
+      ],
+      "path": "src/shellspawn/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 4,
+          "text": "install(FILES ${system_sounds}"
+        },
+        {
+          "line": 6,
+          "text": "install(FILES"
+        }
+      ],
+      "path": "src/sounds/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 32,
+          "text": "install(TARGETS darling DESTINATION bin"
+        },
+        {
+          "line": 42,
+          "text": "install(TARGETS darling-binfmt DESTINATION libexec/darling/bin)"
+        },
+        {
+          "line": 44,
+          "text": "install(FILES ${CMAKE_CURRENT_BINARY_DIR}/darling.conf DESTINATION share/darling/binfmt)"
+        },
+        {
+          "line": 58,
+          "text": "install(TARGETS darpath_host DESTINATION bin)"
+        }
+      ],
+      "path": "src/startup/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 53,
+          "text": "install(TARGETS mldr DESTINATION libexec/darling/usr/libexec/darling)"
+        },
+        {
+          "line": 54,
+          "text": "install(PROGRAMS $<TARGET_FILE:mldr> DESTINATION libexec/darling/bin)"
+        },
+        {
+          "line": 55,
+          "text": "darling_declare_guest_metadata(PATH usr/libexec/darling/mldr TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)"
+        },
+        {
+          "line": 56,
+          "text": "darling_declare_guest_metadata(PATH bin/mldr TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)"
+        },
+        {
+          "line": 59,
+          "text": "install(FILES \"${CMAKE_CURRENT_BINARY_DIR}/darling.conf\" DESTINATION lib/binfmt.d)"
+        },
+        {
+          "line": 77,
+          "text": "install(TARGETS mldr32 DESTINATION libexec/darling/usr/libexec/darling)"
+        },
+        {
+          "line": 78,
+          "text": "install(PROGRAMS $<TARGET_FILE:mldr32> DESTINATION libexec/darling/bin)"
+        },
+        {
+          "line": 79,
+          "text": "darling_declare_guest_metadata(PATH usr/libexec/darling/mldr32 TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)"
+        },
+        {
+          "line": 80,
+          "text": "darling_declare_guest_metadata(PATH bin/mldr32 TYPE file UID 0 GID 0 MODE 0755 COMPONENT core_native)"
+        }
+      ],
+      "path": "src/startup/mldr/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 11,
+          "text": "install(TARGETS sudo DESTINATION libexec/darling/usr/bin)"
+        },
+        {
+          "line": 12,
+          "text": "darling_declare_guest_metadata(PATH usr/bin/sudo TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)"
+        },
+        {
+          "line": 20,
+          "text": "install(TARGETS sw_vers codesign dsmemberutil darpath DESTINATION libexec/darling/usr/bin)"
+        },
+        {
+          "line": 21,
+          "text": "install(TARGETS softwareupdate spctl system_profiler DESTINATION libexec/darling/usr/sbin)"
+        },
+        {
+          "line": 23,
+          "text": "darling_declare_guest_metadata(PATH \"usr/bin/${program}\" TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)"
+        },
+        {
+          "line": 26,
+          "text": "darling_declare_guest_metadata(PATH \"usr/sbin/${program}\" TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)"
+        },
+        {
+          "line": 38,
+          "text": "install(TARGETS open DESTINATION libexec/darling/usr/bin)"
+        },
+        {
+          "line": 39,
+          "text": "darling_declare_guest_metadata(PATH usr/bin/open TYPE file UID 0 GID 0 MODE 0755 COMPONENT gui)"
+        }
+      ],
+      "path": "src/tools/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 8,
+          "text": "install(TARGETS xip_extract_cpio DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 9,
+          "text": "install(PROGRAMS unxip DESTINATION libexec/darling/usr/bin)"
+        }
+      ],
+      "path": "src/unxip/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 16,
+          "text": "install(TARGETS usernoted DESTINATION libexec/darling/usr/libexec)"
+        },
+        {
+          "line": 17,
+          "text": "install(FILES com.apple.usernoted.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)"
+        }
+      ],
+      "path": "src/usernoted/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 8,
+          "text": "install(TARGETS vchroot DESTINATION libexec/darling/usr/libexec/darling)"
+        },
+        {
+          "line": 9,
+          "text": "darling_declare_guest_metadata(PATH usr/libexec/darling/vchroot TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)"
+        }
+      ],
+      "path": "src/vchroot/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 21,
+          "text": "install(TARGETS xcselect DESTINATION libexec/darling/usr/lib)"
+        },
+        {
+          "line": 22,
+          "text": "install(TARGETS xcrun xcode-select DESTINATION libexec/darling/usr/bin)"
+        },
+        {
+          "line": 23,
+          "text": "install(PROGRAMS clt_install.py DESTINATION libexec/darling/usr/libexec/darling)"
+        },
+        {
+          "line": 35,
+          "text": "install(TARGETS \"${name}_shim\" DESTINATION libexec/darling/usr/bin)"
+        },
+        {
+          "line": 66,
+          "text": "InstallSymlink(clang ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/cc)"
+        },
+        {
+          "line": 67,
+          "text": "InstallSymlink(clang++ ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/c++)"
+        }
+      ],
+      "path": "src/xcselect/CMakeLists.txt"
+    },
+    {
+      "call_starts": [
+        {
+          "line": 34,
+          "text": "install(TARGETS xtracelib DESTINATION libexec/darling/usr/lib/darling)"
+        },
+        {
+          "line": 35,
+          "text": "install(FILES xtrace DESTINATION libexec/darling/usr/bin"
+        }
+      ],
+      "path": "src/xtrace/CMakeLists.txt"
+    }
+  ],
+  "method": "line-start installation/declaration search plus explicit expansion of fixed foreach lists at the seven literal declaration callsites; no whole-image configure/install or namespace census",
+  "missing_literal_ancestors": [
+    {
+      "path": "Library",
+      "required_by": [
+        "Library/Preferences"
+      ]
+    },
+    {
+      "path": "System",
+      "required_by": [
+        "System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist",
+        "System/Volumes/Data"
+      ]
+    },
+    {
+      "path": "System/Library",
+      "required_by": [
+        "System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist"
+      ]
+    },
+    {
+      "path": "System/Library/LaunchDaemons",
+      "required_by": [
+        "System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist"
+      ]
+    },
+    {
+      "path": "System/Volumes",
+      "required_by": [
+        "System/Volumes/Data"
+      ]
+    },
+    {
+      "path": "bin",
+      "required_by": [
+        "bin/launchctl",
+        "bin/mldr",
+        "bin/mldr32"
+      ]
+    },
+    {
+      "path": "private/var/db",
+      "required_by": [
+        "private/var/db/timezone/zoneinfo"
+      ]
+    },
+    {
+      "path": "private/var/db/timezone",
+      "required_by": [
+        "private/var/db/timezone/zoneinfo"
+      ]
+    },
+    {
+      "path": "sbin",
+      "required_by": [
+        "sbin/launchd"
+      ]
+    },
+    {
+      "path": "usr/bin",
+      "required_by": [
+        "usr/bin/codesign",
+        "usr/bin/darpath",
+        "usr/bin/dsmemberutil",
+        "usr/bin/open",
+        "usr/bin/sudo",
+        "usr/bin/sw_vers"
+      ]
+    },
+    {
+      "path": "usr/libexec",
+      "required_by": [
+        "usr/libexec/darling/mldr",
+        "usr/libexec/darling/mldr32",
+        "usr/libexec/darling/vchroot",
+        "usr/libexec/launchproxy",
+        "usr/libexec/shellspawn"
+      ]
+    },
+    {
+      "path": "usr/libexec/darling",
+      "required_by": [
+        "usr/libexec/darling/mldr",
+        "usr/libexec/darling/mldr32",
+        "usr/libexec/darling/vchroot"
+      ]
+    },
+    {
+      "path": "usr/sbin",
+      "required_by": [
+        "usr/sbin/softwareupdate",
+        "usr/sbin/spctl",
+        "usr/sbin/system_profiler"
+      ]
+    },
+    {
+      "path": "usr/share",
+      "required_by": [
+        "usr/share/zoneinfo"
+      ]
+    }
+  ],
+  "scanned_sources_modified_from_commit": [],
+  "scope": "tracked root repository CMake sources; submodule source contents are not recursively scanned",
+  "source_files": [
+    {
+      "bytes": 24766,
+      "path": "CMakeLists.txt",
+      "sha256": "02d7333d5156dcefa9cf13f5aca37f4a8067f009e8d986c1783116c9ddc4c01b"
+    },
+    {
+      "bytes": 2501,
+      "path": "cmake/FindFFmpeg.cmake",
+      "sha256": "55b4dfd2c108711be143c77d7196b1ffc383f139bcacd285a4cded73ccb912da"
+    },
+    {
+      "bytes": 460,
+      "path": "cmake/FindPulseAudio.cmake",
+      "sha256": "2a6f839aa5eada78f870ffebf491ed75143fb7577939d9f213408cdf0d575b4b"
+    },
+    {
+      "bytes": 235,
+      "path": "cmake/FindSetcap.cmake",
+      "sha256": "72b83d0daed3a940eb3cf58e50a43a9cedaab21f6b0e0fc42c1893d983eb012b"
+    },
+    {
+      "bytes": 2509,
+      "path": "cmake/InstallSymlink.cmake",
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "bytes": 539,
+      "path": "cmake/MacroEnsureOutOfSourceBuild.cmake",
+      "sha256": "127a9c177f1b592ed7678c829b8d726dba88e1c6c5f677021fe8ffe90ee45386"
+    },
+    {
+      "bytes": 2588,
+      "path": "cmake/PipeWire.cmake",
+      "sha256": "d3b98d13b008dac331ef41824d0e4fc78c4acace77c2441d593f56d80e1e4361"
+    },
+    {
+      "bytes": 12669,
+      "path": "cmake/architecture.cmake",
+      "sha256": "2abe005fa61013eeeeb01d1abf7eb98be86b82e38fe5935df16a5b69eaa06973"
+    },
+    {
+      "bytes": 1945,
+      "path": "cmake/clang_version_check.cmake",
+      "sha256": "abfd9d28ee7ffa760e96dca923eeceb2f5ff7f94a9397a9f9a32d5db3721d30a"
+    },
+    {
+      "bytes": 1115,
+      "path": "cmake/compiler_include.cmake",
+      "sha256": "961a05e8f24df02b386204d4d7a7334e667ba3d591eac3a55286da6665312303"
+    },
+    {
+      "bytes": 370,
+      "path": "cmake/create_symlink.cmake",
+      "sha256": "a6d4b43b0a28257aa56dfc75cf0be16cfc47660d7f8812dd14b8f3c67fd3cd52"
+    },
+    {
+      "bytes": 1716,
+      "path": "cmake/darling_android.cmake",
+      "sha256": "34955b61a65eee884f5868e5ef7b5d7e43887e89b1fcaa4e284fe44abc38e8b7"
+    },
+    {
+      "bytes": 326,
+      "path": "cmake/darling_bundle.cmake",
+      "sha256": "5a57e8eacd7d42e8f77f28e080ac153ce3379ddb671aab8f84882dcdcf5a552e"
+    },
+    {
+      "bytes": 1695,
+      "path": "cmake/darling_exe.cmake",
+      "sha256": "39162f311ba7f569531981470eae7bf5291e8eda7dc39fec0bbc7e411e144adb"
+    },
+    {
+      "bytes": 14191,
+      "path": "cmake/darling_framework.cmake",
+      "sha256": "8ed9a2f0772451e90b3ad24dd16c7f17cb9c080ad5d0e4f4918b2e773857808e"
+    },
+    {
+      "bytes": 18619,
+      "path": "cmake/darling_guest_metadata.cmake",
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "bytes": 9634,
+      "path": "cmake/darling_lib.cmake",
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+    },
+    {
+      "bytes": 8968,
+      "path": "cmake/darling_open_source_sdk.cmake",
+      "sha256": "7da0f2ac71d6fa5292a6354457d89fa86ff2f4603b13fa95c01095936ebaff65"
+    },
+    {
+      "bytes": 4031,
+      "path": "cmake/darling_parse_components.cmake",
+      "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8"
+    },
+    {
+      "bytes": 3220,
+      "path": "cmake/darling_prefpane.cmake",
+      "sha256": "bccad57ceaae964dd8a432995956cc2415edb2a50c77a3262fad01587fa417b4"
+    },
+    {
+      "bytes": 2548,
+      "path": "cmake/darling_static_lib.cmake",
+      "sha256": "08bb09ccaa3afebf92b6d381b6b3003bb08b8a8e0a8596162cbc3ad8f3b707cf"
+    },
+    {
+      "bytes": 2594,
+      "path": "cmake/darling_sudo_provider.cmake",
+      "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e"
+    },
+    {
+      "bytes": 18068,
+      "path": "cmake/darling_swift.cmake",
+      "sha256": "aa40217a4988fb84cc4c1202ec90de6751b96b9a5ca820ad3399eb893fc283b2"
+    },
+    {
+      "bytes": 2337,
+      "path": "cmake/dsym.cmake",
+      "sha256": "18aa087de570a60b2ec683dda4f36f3295c01c5e38e90867bd81ae036ff9c040"
+    },
+    {
+      "bytes": 5112,
+      "path": "cmake/mig.cmake",
+      "sha256": "d935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb"
+    },
+    {
+      "bytes": 1083,
+      "path": "cmake/pyc.cmake",
+      "sha256": "0e2d4eb170efb533d82450a3b5c02b1d60be5433917531e56a2d92889b678fd5"
+    },
+    {
+      "bytes": 342,
+      "path": "cmake/setcap.cmake",
+      "sha256": "38218d414dbdb52f997a38ee876cbca7340b53b0dccdab7a3146553cb0216892"
+    },
+    {
+      "bytes": 6300,
+      "path": "cmake/swift_dylib_map.cmake",
+      "sha256": "bcb024e4572d39384ea982d1478cae46a277900182bedbfadfe9d738009bbd4a"
+    },
+    {
+      "bytes": 5869,
+      "path": "cmake/swift_toolchain.cmake",
+      "sha256": "cc0ef789bcdb37101705943ff4e588f84c3411f8fd87c08c9acc93415619c635"
+    },
+    {
+      "bytes": 23526,
+      "path": "cmake/use_ld64.cmake",
+      "sha256": "84e4f48125df773500ae81efccf9b96114ed1f9117bd175102f6c8f479ac99d7"
+    },
+    {
+      "bytes": 744,
+      "path": "cmake/versioner.cmake",
+      "sha256": "26c21e43f37bb39a4a928965af17bd7b2042339029b1e861277bc5aa986e83ae"
+    },
+    {
+      "bytes": 2092,
+      "path": "cmake/wrap_elf.cmake",
+      "sha256": "59363ea7c1fa4bd2a979af1bac483d41ff392f1e995a170b4593cc5bed14d342"
+    },
+    {
+      "bytes": 1434,
+      "path": "cmake/xcproj.cmake",
+      "sha256": "cfa5250d2e426fd69ab08f575592b2acad4f28440760663c24fcd7191eb84af6"
+    },
+    {
+      "bytes": 26089,
+      "path": "src/CMakeLists.txt",
+      "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322"
+    },
+    {
+      "bytes": 1165,
+      "path": "src/CoreAudio/AFAVFormatComponent/CMakeLists.txt",
+      "sha256": "cde5fcf706151f8bd83a63c98fa26467d7edc1c2b35acd814cef92133218e1e0"
+    },
+    {
+      "bytes": 3074,
+      "path": "src/CoreAudio/AudioFileTools/CMakeLists.txt",
+      "sha256": "23a88c7356f11b67d95afdfe5f8dac079371588195428333b5ae267958ce7e41"
+    },
+    {
+      "bytes": 1477,
+      "path": "src/CoreAudio/AudioToolbox/CMakeLists.txt",
+      "sha256": "e5fad2c8c7e2e16b282530be1c5e35476b3aa2f2edc6f6ff597bb10fd037e343"
+    },
+    {
+      "bytes": 1378,
+      "path": "src/CoreAudio/CMakeLists.txt",
+      "sha256": "b6aca1de8f5afd7a9ca32a3be69b8d7d488230e95fcfb9af01e63c34a81e4acc"
+    },
+    {
+      "bytes": 1734,
+      "path": "src/CoreAudio/CoreAudio/CMakeLists.txt",
+      "sha256": "0c4b9ecae2c53da6c06cb93322348238c446938633dc757b8ecefa9ac0090e22"
+    },
+    {
+      "bytes": 1810,
+      "path": "src/CoreAudio/CoreAudioComponent/CMakeLists.txt",
+      "sha256": "4efdfcd14970a4840fd2e60ffbbe2e7a71d999df07dfe35ed21d362707190efc"
+    },
+    {
+      "bytes": 3153,
+      "path": "src/DiskImageMounter/CMakeLists.txt",
+      "sha256": "95db2140d64ac20fa1c30cde9bcf15469fabd3903593056f9df766e92519b643"
+    },
+    {
+      "bytes": 1840,
+      "path": "src/Finder/CMakeLists.txt",
+      "sha256": "aa0129e2cf969b0645ece4a3823fe0a1a42d68dc4f0702d890d03273d9ab9ff9"
+    },
+    {
+      "bytes": 154,
+      "path": "src/MobileKeyBag/CMakeLists.txt",
+      "sha256": "275685f73b7c2fd4c6cc22091f57cffcc328e34b3038176baef6befe386f7c56"
+    },
+    {
+      "bytes": 266,
+      "path": "src/PlistBuddy/CMakeLists.txt",
+      "sha256": "52027d539edcbd9bd5712fef7aad981de8faba43521cecf1c9165bbc521a9673"
+    },
+    {
+      "bytes": 1973,
+      "path": "src/SystemPreferences/CMakeLists.txt",
+      "sha256": "efbcc9e01da6fefc8fab1a84d02059063ddb7fc67a6fe20a7ef612e3a0b6e100"
+    },
+    {
+      "bytes": 824,
+      "path": "src/VideoDecodeAcceleration/CMakeLists.txt",
+      "sha256": "0e01ae316d56b5cd173f5bde047675b5b566ec8fd05a1cca573a5f183bf23f65"
+    },
+    {
+      "bytes": 162,
+      "path": "src/bsdln/CMakeLists.txt",
+      "sha256": "a3d36eb1b79bf63c9d906ba9bd520addd04c35f928e45493ea2f3138bf99e9d2"
+    },
+    {
+      "bytes": 525,
+      "path": "src/buildtools/CMakeLists.txt",
+      "sha256": "5def2ccfd483e94445093ddec1c446b0d2b93702409fb058fa656d2a74272ced"
+    },
+    {
+      "bytes": 1444,
+      "path": "src/buildtools/Rez/CMakeLists.txt",
+      "sha256": "50053635d350aa5b01bcfc0bdf488c79b254dc4358ffc50c98fcec24e9cb1a19"
+    },
+    {
+      "bytes": 877,
+      "path": "src/buildtools/Rez/ResourceFiles/CMakeLists.txt",
+      "sha256": "11f24d481c58b5ff0fcd637775a8a78e8491ad3ddafc8ba6e0abb63aee79e246"
+    },
+    {
+      "bytes": 307,
+      "path": "src/clt/CMakeLists.txt",
+      "sha256": "5f2094aa8eef647a69221c0b2af58db91f36a6f1b2f423f62508d87d62175942"
+    },
+    {
+      "bytes": 1036,
+      "path": "src/crash/CMakeLists.txt",
+      "sha256": "94c4603992c4f90cb4dcebd89bffded97d0870c3ae9437e6b2eb1b34081c7368"
+    },
+    {
+      "bytes": 1204,
+      "path": "src/desktop-integration/CMakeLists.txt",
+      "sha256": "cedc829157863e0f12ebb73c5f6cb5e5f771b413f7d7979a633d581ca2f944e9"
+    },
+    {
+      "bytes": 187,
+      "path": "src/diskutil/CMakeLists.txt",
+      "sha256": "d145f66569752d7ceb3ed0b76719c9c4d62c93bd738ddc2af3344d0ab4fab6d5"
+    },
+    {
+      "bytes": 287,
+      "path": "src/distnoted/CMakeLists.txt",
+      "sha256": "274195d1fa47968561428998621298a846e56aed82bccc5de809503b81d849e0"
+    },
+    {
+      "bytes": 261,
+      "path": "src/ditto/CMakeLists.txt",
+      "sha256": "f117b6c8c24b8a3f605a9fe16b61ca6edb661afc1f50621699b7b74fa63307fa"
+    },
+    {
+      "bytes": 759,
+      "path": "src/duct/src/CMakeLists.txt",
+      "sha256": "f74a110c0f5f350e050406ab33b5fa20012cde5990b250869bb94c09bf690fed"
+    },
+    {
+      "bytes": 373,
+      "path": "src/eventmonitor/CMakeLists.txt",
+      "sha256": "edaca68e0df9220bc33755794e07c96cbec8f3d9c528a636285f5a837f7e9b18"
+    },
+    {
+      "bytes": 1521,
+      "path": "src/external/libpthread_workqueue-0.8.2/testing/CMakeLists.txt",
+      "sha256": "4db5986f364666ea2ebf10f8a1ba94348816c2ebdb0b3b745fcadf184287a393"
+    },
+    {
+      "bytes": 2037,
+      "path": "src/fonts/CMakeLists.txt",
+      "sha256": "c7aab1b8233337f8c8791e3a57cb696d92c653d2e32579eb8741b1766d61f378"
+    },
+    {
+      "bytes": 473,
+      "path": "src/frameworks/AGL/CMakeLists.txt",
+      "sha256": "0473817cd678236c7edfc2eddd3a36d09a7d14195393606ab62cc23eb696991f"
+    },
+    {
+      "bytes": 2261,
+      "path": "src/frameworks/AVFAudio/CMakeLists.txt",
+      "sha256": "0f181c6a4cf7780313e0220be7fae72f27e4c2dcae7817f77d8878ca2ba7c120"
+    },
+    {
+      "bytes": 23813,
+      "path": "src/frameworks/AVFoundation/CMakeLists.txt",
+      "sha256": "e66aa702f15fdce8a6b3433d55df0531553e627a314fb6e013040cb4bb7cc28a"
+    },
+    {
+      "bytes": 7414,
+      "path": "src/frameworks/AVKit/CMakeLists.txt",
+      "sha256": "5e91984efd1ca5c9e3ae29b67cf2140cbe6e4b1d920813acbc1811a41671ba28"
+    },
+    {
+      "bytes": 636,
+      "path": "src/frameworks/Accelerate/CMakeLists.txt",
+      "sha256": "4e8bf14f0c338db18b8bd18b3a0ab81f0d934c31ad7051e079afddf0e2c296e2"
+    },
+    {
+      "bytes": 632,
+      "path": "src/frameworks/Accelerate/vImage/CMakeLists.txt",
+      "sha256": "80ed9d0123601f75cfd7e31740d35d3fcd464ad29030828f440450abb523a7b0"
+    },
+    {
+      "bytes": 855,
+      "path": "src/frameworks/Accelerate/vecLib/BLAS/CMakeLists.txt",
+      "sha256": "467a50b714a7418d65a3af6ea2a8044106cd037bb05343688d21ec4e046a97ca"
+    },
+    {
+      "bytes": 855,
+      "path": "src/frameworks/Accelerate/vecLib/BNNS/CMakeLists.txt",
+      "sha256": "ebc72dcc8b8e1a49b16748fa67d6872da1dc5585685e3b50c72312fa3c69a8fe"
+    },
+    {
+      "bytes": 2053,
+      "path": "src/frameworks/Accelerate/vecLib/CMakeLists.txt",
+      "sha256": "5271a3c418caa2de0d7cbc118dc4bd8ff392ac633aa172455d4ef70aa126022c"
+    },
+    {
+      "bytes": 881,
+      "path": "src/frameworks/Accelerate/vecLib/LAPACK/CMakeLists.txt",
+      "sha256": "732bb9109890bf29cf069a09149e9583b484aac73378cc62c802c6ed09c0383e"
+    },
+    {
+      "bytes": 1011,
+      "path": "src/frameworks/Accelerate/vecLib/LinearAlgebra/CMakeLists.txt",
+      "sha256": "a74ede4b97a3704f3a3a3b6ebf6f3acc1377688f5e229c31d0b3d233d0bbfac5"
+    },
+    {
+      "bytes": 933,
+      "path": "src/frameworks/Accelerate/vecLib/Quadrature/CMakeLists.txt",
+      "sha256": "3df4dcda0fcc61e7e051d284b1d3a7570b79d43bae1a1e419a99d8c800924124"
+    },
+    {
+      "bytes": 881,
+      "path": "src/frameworks/Accelerate/vecLib/Sparse/CMakeLists.txt",
+      "sha256": "fb8d2266e6dd4b1bc8408111431ede56a625f82d82c1da12158287e927f20992"
+    },
+    {
+      "bytes": 933,
+      "path": "src/frameworks/Accelerate/vecLib/SparseBLAS/CMakeLists.txt",
+      "sha256": "593d3f1dfab7e028f5e0211e583c4ce816948fa6317e18758e657487e646aa83"
+    },
+    {
+      "bytes": 1011,
+      "path": "src/frameworks/Accelerate/vecLib/vDSP/CMakeLists.txt",
+      "sha256": "75d232e2943e898b5bf95a2231490913a61a4cec8a454cc22626d600e4db0678"
+    },
+    {
+      "bytes": 818,
+      "path": "src/frameworks/Accelerate/vecLib/vMisc/CMakeLists.txt",
+      "sha256": "ce215e8c8e4989995a9f6a80be6ec3514d57366cf65ea98f679ad8f5b36b434f"
+    },
+    {
+      "bytes": 1918,
+      "path": "src/frameworks/Accounts/CMakeLists.txt",
+      "sha256": "a90deccc2c8a6d3dbeda52113cbb1fb94c18f0eb3f98cbf2d2d88954d59b9200"
+    },
+    {
+      "bytes": 19185,
+      "path": "src/frameworks/AddressBook/CMakeLists.txt",
+      "sha256": "cd1c56e1b48a5708d40338df8d16790fe455141e1e815f3a89a07ec1c69bd06b"
+    },
+    {
+      "bytes": 418,
+      "path": "src/frameworks/ApplicationServices/ATS/CMakeLists.txt",
+      "sha256": "1c35216565ba13240d523a6e50a5536f29c7304e4178d69ae18907879674f998"
+    },
+    {
+      "bytes": 3529,
+      "path": "src/frameworks/ApplicationServices/CMakeLists.txt",
+      "sha256": "b91c993e1762237fb6946adc11b83210306bdebe6a6814d3fa8de6ee1e53b74c"
+    },
+    {
+      "bytes": 537,
+      "path": "src/frameworks/ApplicationServices/ColorSyncLegacy/CMakeLists.txt",
+      "sha256": "76c5b72ed991e25d25636e2257a0cd7c01086673bd4236c658bd58109498a464"
+    },
+    {
+      "bytes": 619,
+      "path": "src/frameworks/ApplicationServices/HIServices/CMakeLists.txt",
+      "sha256": "52bf29e5546fd800c9d2400015208c1383e2573d28b213713ccf4526e6bd5e13"
+    },
+    {
+      "bytes": 457,
+      "path": "src/frameworks/ApplicationServices/LangAnalysis/CMakeLists.txt",
+      "sha256": "314baa22707bd422a6312ef661b52cf11dfa62dfe94fc9285ca4e923dd202400"
+    },
+    {
+      "bytes": 668,
+      "path": "src/frameworks/ApplicationServices/PrintCore/CMakeLists.txt",
+      "sha256": "2311c9a8963bc736db2c20a88ebc60dd0fa0d2006ca5f049fa4b039826c3d8c5"
+    },
+    {
+      "bytes": 595,
+      "path": "src/frameworks/ApplicationServices/QD/CMakeLists.txt",
+      "sha256": "1da0d8edbaed17623b1bd530497aedb58e7bed091ae7d6454d0ec71756424141"
+    },
+    {
+      "bytes": 475,
+      "path": "src/frameworks/ApplicationServices/SpeechSynthesis/CMakeLists.txt",
+      "sha256": "ac2a414f27b0b718c6b275ce9cecc2b7a2af807e6a654da6fecc938ee4c13db8"
+    },
+    {
+      "bytes": 6977,
+      "path": "src/frameworks/AudioVideoBridging/CMakeLists.txt",
+      "sha256": "37d1de142dbbf05317aa615e0b34e7c8028bb6590df786b562c1e2d532045eaa"
+    },
+    {
+      "bytes": 5377,
+      "path": "src/frameworks/AuthenticationServices/CMakeLists.txt",
+      "sha256": "c3cd471246478d0087bee4a1931740c3a0ad0656b6f8443b2673651c7e3145ca"
+    },
+    {
+      "bytes": 23146,
+      "path": "src/frameworks/Automator/CMakeLists.txt",
+      "sha256": "198f743728aef4c448d55c1a9c25c6c76970db765109b16ec194d345e36488ac"
+    },
+    {
+      "bytes": 1088,
+      "path": "src/frameworks/BackgroundAssets/CMakeLists.txt",
+      "sha256": "91e901dbd3c2198222017b1bc8fa189865eb52c04d2b96509679dc970bdd2f92"
+    },
+    {
+      "bytes": 7351,
+      "path": "src/frameworks/CMakeLists.txt",
+      "sha256": "0a3b9973588e609819012802b132babce5c2a32267184206565ab3fa874545c4"
+    },
+    {
+      "bytes": 891,
+      "path": "src/frameworks/CalendarStore/CMakeLists.txt",
+      "sha256": "ba2d7e1816faa2ae0228f8334a271cd8b754da7ca02ddb5ee725c101a3fc14c4"
+    },
+    {
+      "bytes": 2626,
+      "path": "src/frameworks/Carbon/CMakeLists.txt",
+      "sha256": "c5d0707042ffa62c3edd03fc7c0a2d9ce5cf1d5ee4366da5fe86cb60873ba9a9"
+    },
+    {
+      "bytes": 464,
+      "path": "src/frameworks/Carbon/CarbonSound/CMakeLists.txt",
+      "sha256": "de5925e969b5ced57784a2963b8aa3e74f6423f80db89578fe768f9502454600"
+    },
+    {
+      "bytes": 438,
+      "path": "src/frameworks/Carbon/CommonPanels/CMakeLists.txt",
+      "sha256": "1c3a03023b4ae8237c759ee8a3cad6096b069176a18cda0d9cbf1f8764367271"
+    },
+    {
+      "bytes": 1010,
+      "path": "src/frameworks/Carbon/HIToolbox/CMakeLists.txt",
+      "sha256": "da3771e9bd2564af1983a0ebff80da22c7e33750f232a3cf1b7f8a0c0c91753a"
+    },
+    {
+      "bytes": 377,
+      "path": "src/frameworks/Carbon/Help/CMakeLists.txt",
+      "sha256": "dce456a17754ef541541ba1dbf17244b0e9dd1e743edeacfdb444fbd98f676d4"
+    },
+    {
+      "bytes": 436,
+      "path": "src/frameworks/Carbon/ImageCapture/CMakeLists.txt",
+      "sha256": "f270a4cb79556337d99d54970b09ca907b71ff0c0cbc947384ba375101c9c168"
+    },
+    {
+      "bytes": 373,
+      "path": "src/frameworks/Carbon/Ink/CMakeLists.txt",
+      "sha256": "6b3132b8f7f8e38b44a28d245475dc1b344526c29cd575c35e7d0aa2aa10c390"
+    },
+    {
+      "bytes": 504,
+      "path": "src/frameworks/Carbon/NavigationServices/CMakeLists.txt",
+      "sha256": "f190c0dc361f402097582458830b42bbd479c848ae1359138aae11c6dea76da6"
+    },
+    {
+      "bytes": 441,
+      "path": "src/frameworks/Carbon/OpenScripting/CMakeLists.txt",
+      "sha256": "92401f60b77b3648bb3c9aaa3f6aaa8d810d58329dcc63dfb4921bf5963e7885"
+    },
+    {
+      "bytes": 482,
+      "path": "src/frameworks/Carbon/Print/CMakeLists.txt",
+      "sha256": "00c88d182de387651c7889d281cae0fa756ccd922d621f5d74d45f308e7c8414"
+    },
+    {
+      "bytes": 410,
+      "path": "src/frameworks/Carbon/SecurityHI/CMakeLists.txt",
+      "sha256": "8754cd2bfc12d3ea3b955a353f7ec2526bfd382da6c86db3ebc42ff50f7180d7"
+    },
+    {
+      "bytes": 441,
+      "path": "src/frameworks/Carbon/SpeechRecognition/CMakeLists.txt",
+      "sha256": "ee4b79e0672403cae71f71ea9bed6ef00def78d44aa7a2ed9e5f9bcbd7ecbb59"
+    },
+    {
+      "bytes": 10616,
+      "path": "src/frameworks/CloudKit/CMakeLists.txt",
+      "sha256": "5edbad1a2d3b528b780a6a6e66df5cd39574d819af025a3841bf5f292b5f49ed"
+    },
+    {
+      "bytes": 771,
+      "path": "src/frameworks/Collaboration/CMakeLists.txt",
+      "sha256": "533405c34c50b0a3ef5b2edcdec87ddd463bc14113a130f5fb1aba491159a7dd"
+    },
+    {
+      "bytes": 2377,
+      "path": "src/frameworks/ColorSync/CMakeLists.txt",
+      "sha256": "1395dd68c1c341282a78450863c941e1662a48950b0ef58ef261c84fb8629fb5"
+    },
+    {
+      "bytes": 9854,
+      "path": "src/frameworks/Contacts/CMakeLists.txt",
+      "sha256": "7a49324652d4d07d7eda3559b529a2f50dee860b22165cda8fdf5513fde733c1"
+    },
+    {
+      "bytes": 9823,
+      "path": "src/frameworks/ContactsUI/CMakeLists.txt",
+      "sha256": "9bec2067c2dddfb06c66f1df2120d42f32908d0c6d8965b035b11c7b9ff0dd29"
+    },
+    {
+      "bytes": 2589,
+      "path": "src/frameworks/CoreAudioKit/CMakeLists.txt",
+      "sha256": "4159dd33f1f94d5b153b0f284e50a84b92e3d1044793627f2390e4054f175d5f"
+    },
+    {
+      "bytes": 2016,
+      "path": "src/frameworks/CoreBluetooth/CMakeLists.txt",
+      "sha256": "a22d050ec27eaf1b298bb2aed67b3c3042f614ee5d4d46cfc1755e884cbe4e34"
+    },
+    {
+      "bytes": 271,
+      "path": "src/frameworks/CoreDisplay/CMakeLists.txt",
+      "sha256": "653a5e4aa24c7756a8fab782d6ee30a959cfb2c642e444d11859ca540b9f5b1f"
+    },
+    {
+      "bytes": 566,
+      "path": "src/frameworks/CoreHaptics/CMakeLists.txt",
+      "sha256": "3117d28045509365568cc7c2d745b76ac52b407033c720890455adcea9c821f8"
+    },
+    {
+      "bytes": 14197,
+      "path": "src/frameworks/CoreImage/CMakeLists.txt",
+      "sha256": "a08f4d3598cb89a5a061d9b5356acc99f9cc1d848b2b2bb09b8499d550beb812"
+    },
+    {
+      "bytes": 1579,
+      "path": "src/frameworks/CoreLocation/CMakeLists.txt",
+      "sha256": "5c66c7f886e11fde1848a9560d7019952124054c6399ddb6bd15256f11bb4a0e"
+    },
+    {
+      "bytes": 680,
+      "path": "src/frameworks/CoreMIDI/CMakeLists.txt",
+      "sha256": "75ef5a41e34abd7ba61d1b1dcd0c02862b992ade405206e8f440b5a44b2e85a5"
+    },
+    {
+      "bytes": 536,
+      "path": "src/frameworks/CoreML/CMakeLists.txt",
+      "sha256": "05e8d9ef779c06fc649c3e80e5540c72a7810b67685dbe08e00c1978c1163a81"
+    },
+    {
+      "bytes": 677,
+      "path": "src/frameworks/CoreMedia/CMakeLists.txt",
+      "sha256": "5109d74d4b4bb10858eb2d53589ad45cf178497858c0ef0edf7e5fa2a17168a9"
+    },
+    {
+      "bytes": 452,
+      "path": "src/frameworks/CoreMediaIO/CMakeLists.txt",
+      "sha256": "f69c7e414cf772d62a3b07cbc9254bf1951dbb2a28bca31885e4bd7d9dab435c"
+    },
+    {
+      "bytes": 4169,
+      "path": "src/frameworks/CoreServices/CMakeLists.txt",
+      "sha256": "6850bf1de86907a98cfe282336a74f6a507b85667f1441ef028cdb3868e7a472"
+    },
+    {
+      "bytes": 412,
+      "path": "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+      "sha256": "99040b44a24d0d625731f893008920d6950ab39417d9a1fe65c20b7b5d005328"
+    },
+    {
+      "bytes": 1046,
+      "path": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+      "sha256": "ac4c229e065db1e2a733b1cadfba1ba211f8500f657bf1f0dc943c02be59be37"
+    },
+    {
+      "bytes": 431,
+      "path": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+      "sha256": "dbaa9a1f1c4a958e9ced392870ca771ffd8993dd94996224884c8ee08b9295c6"
+    },
+    {
+      "bytes": 694,
+      "path": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+      "sha256": "ee5a9c5816dd3b50e4d902a5490e84bea27a1a8b9f003bcfc370b4233f3e27e3"
+    },
+    {
+      "bytes": 927,
+      "path": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+      "sha256": "461528190dbd1a7d0a6b4d5d244258af2ca863e266a37f875d0e752edc857c1f"
+    },
+    {
+      "bytes": 715,
+      "path": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+      "sha256": "24e830c2f88762e438a9c2bed697950c8a1e45a21f3d77a2ce9faef43a545eb6"
+    },
+    {
+      "bytes": 384,
+      "path": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+      "sha256": "6159e2ddc419fbaedf57ce0308884053997bc7ae8538fd4ee3bbfeab4b310067"
+    },
+    {
+      "bytes": 341,
+      "path": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+      "sha256": "892e49bfc133622d1f52a3a8e79cde58fafa994beae0bf16097d40e29bf3d4a8"
+    },
+    {
+      "bytes": 404,
+      "path": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+      "sha256": "194328236f155f10354b5e899213a5da3ebdd29241c144b56dbfdc24ff8db7af"
+    },
+    {
+      "bytes": 376,
+      "path": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+      "sha256": "3452d09a914d0a16cab239c227168a1d3813d93fd06d6f2302459ad85738941d"
+    },
+    {
+      "bytes": 3245,
+      "path": "src/frameworks/CoreTelephony/CMakeLists.txt",
+      "sha256": "006b293739d2518127720e5ade236dab2ec59daf8197421bc19f0816178a8065"
+    },
+    {
+      "bytes": 875,
+      "path": "src/frameworks/CoreVideo/CMakeLists.txt",
+      "sha256": "54d81281ae216754052b993ed29322925863451b5b1b9087d0dc4fa0ffa429b9"
+    },
+    {
+      "bytes": 1954,
+      "path": "src/frameworks/CoreWLAN/CMakeLists.txt",
+      "sha256": "74643ba798c8887070d767cb0d7dec3bd5014004a6cf26c302d53d8a2e2994fa"
+    },
+    {
+      "bytes": 686,
+      "path": "src/frameworks/CryptoTokenKit/CMakeLists.txt",
+      "sha256": "7f5df24da3084c84455015c96e8ec1f32df614dd3265f806d8ddfe00e305b5b9"
+    },
+    {
+      "bytes": 485,
+      "path": "src/frameworks/DeviceCheck/CMakeLists.txt",
+      "sha256": "ea5286f5bd9dedce66eaccee25935c30fd69b81659d6b06967cffa603288b044"
+    },
+    {
+      "bytes": 753,
+      "path": "src/frameworks/DirectoryServices/CMakeLists.txt",
+      "sha256": "9a3729891ab224db2e516562bfc6a715e06dc01e9d99472dfa77274a8faa6be6"
+    },
+    {
+      "bytes": 1293,
+      "path": "src/frameworks/DiscRecording/CMakeLists.txt",
+      "sha256": "2e59ee7c2e15091e8187cba508e9e62678a035d25235a40da449b50261e85874"
+    },
+    {
+      "bytes": 1455,
+      "path": "src/frameworks/DiscRecordingUI/CMakeLists.txt",
+      "sha256": "ba8508b01a16eb99e09bc4999324e73d7fc00be496d8aa12ab2939924a56c137"
+    },
+    {
+      "bytes": 591,
+      "path": "src/frameworks/DiskArbitration/CMakeLists.txt",
+      "sha256": "ac9c577541862395686908876a13fa9b9a3dcaeee03089360bd0c397a0acafed"
+    },
+    {
+      "bytes": 450,
+      "path": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt",
+      "sha256": "6adaef17b6d3f1b503a55f6c80ecb6f49556b3c558bde67622ae56792ce65d3c"
+    },
+    {
+      "bytes": 458,
+      "path": "src/frameworks/DrawSprocket/CMakeLists.txt",
+      "sha256": "9a921217e1e3c89bdc4df69b3d7e909735be5cc87fa49cd998046554baf41bac"
+    },
+    {
+      "bytes": 6149,
+      "path": "src/frameworks/EventKit/CMakeLists.txt",
+      "sha256": "3575c9b066c24986e04076b63ff72d4f21451aef30e4598f7b6880f9c78c8fcb"
+    },
+    {
+      "bytes": 488,
+      "path": "src/frameworks/ExceptionHandling/CMakeLists.txt",
+      "sha256": "bf0aefd040552a9e4f016048a262b2c0675a1f3a5901904d6dc63540fa464c85"
+    },
+    {
+      "bytes": 519,
+      "path": "src/frameworks/FinderSync/CMakeLists.txt",
+      "sha256": "3143b0db6d4b1d75b4167c3a338488ea17fc45d2ee9370b5c1df3a845540726a"
+    },
+    {
+      "bytes": 432,
+      "path": "src/frameworks/ForceFeedback/CMakeLists.txt",
+      "sha256": "bfa69548c77b6f6561694b6ff6cee7d8a45bded0f295749e36dda9183bc68d90"
+    },
+    {
+      "bytes": 1055,
+      "path": "src/frameworks/FoundationModels/CMakeLists.txt",
+      "sha256": "6099c1bd91303cdabbea157c4a93088a0f212326089d6bb438a1055c6d4c503d"
+    },
+    {
+      "bytes": 1058,
+      "path": "src/frameworks/GLKit/CMakeLists.txt",
+      "sha256": "b4158f0bd4e3a92a83487489f5a9e5a364465cceacd057e9f818df4173573e3c"
+    },
+    {
+      "bytes": 646,
+      "path": "src/frameworks/GLUT/CMakeLists.txt",
+      "sha256": "06999685bc0db10f8f0db2777c3a313f5466684f525586d352465f123e7b438e"
+    },
+    {
+      "bytes": 2273,
+      "path": "src/frameworks/GameController/CMakeLists.txt",
+      "sha256": "dba5ba4b0a907b3485975e80b5b3bd775e134c8ad8325f13d83891763a8afec5"
+    },
+    {
+      "bytes": 446,
+      "path": "src/frameworks/GameKit/CMakeLists.txt",
+      "sha256": "a1c890a1bb37cc54b04f9c334df1184e59729e5d72d8826142d8fa408f50ab80"
+    },
+    {
+      "bytes": 446,
+      "path": "src/frameworks/ICADevices/CMakeLists.txt",
+      "sha256": "ae589ed3f302b7744dac2538a809531d25cefca82df3640188afac66adcdc074"
+    },
+    {
+      "bytes": 3210,
+      "path": "src/frameworks/IOBluetooth/CMakeLists.txt",
+      "sha256": "a9313a0eaafec5377b6f029276d248ca41697812af2cbcaeaa4587cee7f3421b"
+    },
+    {
+      "bytes": 2666,
+      "path": "src/frameworks/IOBluetoothUI/CMakeLists.txt",
+      "sha256": "10a5f2aead7866445ef3ff613246b817579ca9e09024a6c9a362822ca8313e98"
+    },
+    {
+      "bytes": 857,
+      "path": "src/frameworks/IOSurface/CMakeLists.txt",
+      "sha256": "6b5b2adcd1315a6dad5b24011529aff170c1ec33bccb2c10a2653ed1ff57d296"
+    },
+    {
+      "bytes": 1907,
+      "path": "src/frameworks/ImageCaptureCore/CMakeLists.txt",
+      "sha256": "3ec68b8e6482c1018c69cc4d04a1b4cccaee1308040c96ee3dfcf5156821e922"
+    },
+    {
+      "bytes": 640,
+      "path": "src/frameworks/ImageIO/CMakeLists.txt",
+      "sha256": "86168db5ce8e85230ff474609c8ddea3a923b473ebe75721001a4b2fb0a50afe"
+    },
+    {
+      "bytes": 6886,
+      "path": "src/frameworks/InputMethodKit/CMakeLists.txt",
+      "sha256": "bd04b66277112f0adac1a0356d40940d708b2e835c04db4908504f8ff3c7fa21"
+    },
+    {
+      "bytes": 930,
+      "path": "src/frameworks/InstantMessage/CMakeLists.txt",
+      "sha256": "3a3511c303b56d6d891fda59044b372134e41f67cb1235ead1b67f5dff44f049"
+    },
+    {
+      "bytes": 942,
+      "path": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt",
+      "sha256": "ff1d17a89224b07cac91bafc64c485940ee9f095f14b4cdc3bfdc08103d6b4cc"
+    },
+    {
+      "bytes": 491,
+      "path": "src/frameworks/JavaVM/CMakeLists.txt",
+      "sha256": "ddec62b762973eabeee88155156a759c5dda6ffe814fbbe37e86432039e54be8"
+    },
+    {
+      "bytes": 585,
+      "path": "src/frameworks/LinkPresentation/CMakeLists.txt",
+      "sha256": "8f9c3cb11a4d783ead87ec2dc3a1196b8899934f320fe31dede8694a23511912"
+    },
+    {
+      "bytes": 578,
+      "path": "src/frameworks/LocalAuthentication/CMakeLists.txt",
+      "sha256": "3742c937de66849c1d63795cd971bc3bfb309f6b1082911e3172bd0579145322"
+    },
+    {
+      "bytes": 14594,
+      "path": "src/frameworks/MapKit/CMakeLists.txt",
+      "sha256": "67d0c95b1241fa26fdba7ecacf75d3e84ab159e83028e171f640d62c62eb5ac6"
+    },
+    {
+      "bytes": 592,
+      "path": "src/frameworks/MediaAccessibility/CMakeLists.txt",
+      "sha256": "120430046d0a5c321e7db7746a30988753a6de31600e515dc373d713d8151626"
+    },
+    {
+      "bytes": 778,
+      "path": "src/frameworks/MediaLibrary/CMakeLists.txt",
+      "sha256": "a112416457a46d9ce6d7c3566ad5b0c639147185163c1a4894ec659149577c8d"
+    },
+    {
+      "bytes": 560,
+      "path": "src/frameworks/MediaPlayer/CMakeLists.txt",
+      "sha256": "58566a224b9d267549ff9efff37e0bb7869b444cd8d4eae233094a14ff218806"
+    },
+    {
+      "bytes": 1580,
+      "path": "src/frameworks/MediaToolbox/CMakeLists.txt",
+      "sha256": "cf1673f8df46e027d64cdc06ec79e7217374ab57daa6a85e469d6bcb954e8bb8"
+    },
+    {
+      "bytes": 431,
+      "path": "src/frameworks/Message/CMakeLists.txt",
+      "sha256": "0385f824644036f2495ae4efd7bfd5a2617a0afb0685c337cdc359990e3ed084"
+    },
+    {
+      "bytes": 2959,
+      "path": "src/frameworks/ModelIO/CMakeLists.txt",
+      "sha256": "84a322470b3721f68842155225e46c86677e7d7fbcf910c9a0852c02c5d713fe"
+    },
+    {
+      "bytes": 1141,
+      "path": "src/frameworks/MultipeerConnectivity/CMakeLists.txt",
+      "sha256": "918498df38b2df7584f57f90cff5eccdaa5e804c82026cac8d6a82563d019f07"
+    },
+    {
+      "bytes": 607,
+      "path": "src/frameworks/NaturalLanguage/CMakeLists.txt",
+      "sha256": "062b136b7e21cf149432bcd73db4c5eb6270bd00ddc9a79adf8f7af46b1680d8"
+    },
+    {
+      "bytes": 377,
+      "path": "src/frameworks/NetFS/CMakeLists.txt",
+      "sha256": "7a97b2767a8951a396719f1ce657345776b292856aee7614f9696d4919babf26"
+    },
+    {
+      "bytes": 3789,
+      "path": "src/frameworks/Network/CMakeLists.txt",
+      "sha256": "de800833116adccf326dbc7bbdc18f2a3a2f9047f338e77215b41f8ff3de6feb"
+    },
+    {
+      "bytes": 465,
+      "path": "src/frameworks/NotificationCenter/CMakeLists.txt",
+      "sha256": "350f964294cdb1b012fd0fed76894c7b5316d5a601dec035b148b694a9b24f16"
+    },
+    {
+      "bytes": 3673,
+      "path": "src/frameworks/OSAKit/CMakeLists.txt",
+      "sha256": "02b0e8b2b69512fc06a4c13109401172ff4640986c759f33546af81c508460fe"
+    },
+    {
+      "bytes": 3572,
+      "path": "src/frameworks/OpenAL/CMakeLists.txt",
+      "sha256": "41859276d44cadc886d9d8b4c60eb2a8c8bf8ee0ae7f033e5dab2b06119b27b6"
+    },
+    {
+      "bytes": 1477,
+      "path": "src/frameworks/OpenCL/CMakeLists.txt",
+      "sha256": "14ac2e942a44a15212e6df191f40c266cf8bfcd218a72ea85bddd98ec5d8a788"
+    },
+    {
+      "bytes": 839,
+      "path": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt",
+      "sha256": "0609097de8632a24e164bea7938fe9b5ccaf514a9d2ce799298d7404ae83fbda"
+    },
+    {
+      "bytes": 1246,
+      "path": "src/frameworks/OpenDirectory/CMakeLists.txt",
+      "sha256": "a0f3283d05785ade0bf06511fa668f93e0af04fb0c7e590c1ef3068626b36e8a"
+    },
+    {
+      "bytes": 2469,
+      "path": "src/frameworks/OpenGL/CMakeLists.txt",
+      "sha256": "28846ea5c6db6ab87b68ab02ac67073f6018b8c9fff66bda8fc9ca52e7aaac05"
+    },
+    {
+      "bytes": 868,
+      "path": "src/frameworks/OpenGLES/CMakeLists.txt",
+      "sha256": "934281c8cd5db0807ddddc15a10b83ee0dc3f53df65881412cdbd7c4181bbbcd"
+    },
+    {
+      "bytes": 6412,
+      "path": "src/frameworks/PDFKit/CMakeLists.txt",
+      "sha256": "24dc9e576d8d59ed88bef66f8fcbee679965cae7f8f240fe46ccb7cb8f5c731c"
+    },
+    {
+      "bytes": 10191,
+      "path": "src/frameworks/Photos/CMakeLists.txt",
+      "sha256": "6a0a81fa0ffe717e5edee15a15732f3a684c96525a5bfdef9935ece742c87c05"
+    },
+    {
+      "bytes": 553,
+      "path": "src/frameworks/PreferencePanes/CMakeLists.txt",
+      "sha256": "621d428934873c4f78a4276602438329801cd28aba3f1fda02494fa4a5d94626"
+    },
+    {
+      "bytes": 137,
+      "path": "src/frameworks/PubSub/CMakeLists.txt",
+      "sha256": "527c69257a61d1fc94cac4e6b3330cb0431faa7331c4f032b194b4fc8112c20b"
+    },
+    {
+      "bytes": 8346,
+      "path": "src/frameworks/QTKit/CMakeLists.txt",
+      "sha256": "c0518620d61bd47a75d342f5997ab592971539cfa07cbe86ead9ff9e8ec392a9"
+    },
+    {
+      "bytes": 1870,
+      "path": "src/frameworks/Quartz/CMakeLists.txt",
+      "sha256": "b0b0737a387df2db9dc8cc62195c2578e5867649e7018046e8c725bc609b1e61"
+    },
+    {
+      "bytes": 12712,
+      "path": "src/frameworks/Quartz/ImageKit/CMakeLists.txt",
+      "sha256": "f3f38713515cba66f7fe197865ae66fb1bd16a1911775c7bb6012c60fd91a608"
+    },
+    {
+      "bytes": 13861,
+      "path": "src/frameworks/Quartz/QuartzComposer/CMakeLists.txt",
+      "sha256": "75c2aae9cd2b844cfa2d1222e35360e1425fe70b1b6055c77a8e6ad0a1d68c59"
+    },
+    {
+      "bytes": 2314,
+      "path": "src/frameworks/Quartz/QuartzFilters/CMakeLists.txt",
+      "sha256": "9c087c674b75b05c335eb6bfa3ddbe0c8caa98c05f108f2d403c96700e2c6298"
+    },
+    {
+      "bytes": 656,
+      "path": "src/frameworks/Quartz/QuickLookUI/CMakeLists.txt",
+      "sha256": "7344586645ac298af88b2a1d99762ae1ee335f5c9ef2b9724fb72600b9d609e8"
+    },
+    {
+      "bytes": 685,
+      "path": "src/frameworks/QuickLook/CMakeLists.txt",
+      "sha256": "8b87cf0dbdb8926146517211a9322a11494d330b09b0cc6dc8438d4e8215eab4"
+    },
+    {
+      "bytes": 679,
+      "path": "src/frameworks/QuickLookThumbnailing/CMakeLists.txt",
+      "sha256": "0afde357f207cbd7309148838ea9b8783d77ca6ca0de49efc50b34172f435e63"
+    },
+    {
+      "bytes": 653,
+      "path": "src/frameworks/QuickTime/CMakeLists.txt",
+      "sha256": "aa74a1dbd614c206f39f1c850955cf97728bd73c7702993a931e78138e7f9ad5"
+    },
+    {
+      "bytes": 471,
+      "path": "src/frameworks/SafariServices/CMakeLists.txt",
+      "sha256": "b8cd6285058b0363f702f056b8ff87dcfefb1cbb89f37394f6b96b36182782a6"
+    },
+    {
+      "bytes": 7521,
+      "path": "src/frameworks/SceneKit/CMakeLists.txt",
+      "sha256": "6b856cca64e70f604af90b2fe643305fd9e8590d4cae8c733c913e26a1e0ef3a"
+    },
+    {
+      "bytes": 670,
+      "path": "src/frameworks/ScreenCaptureKit/CMakeLists.txt",
+      "sha256": "1367867dcf6b1777142a538ce803f6ab9cfa5bbd2d4b7f865a38a7c98d45217f"
+    },
+    {
+      "bytes": 1156,
+      "path": "src/frameworks/ScreenSaver/CMakeLists.txt",
+      "sha256": "4c8a32e07249e567d950402a9ac80492c2ae07d4f21abe9119809b49c2b89078"
+    },
+    {
+      "bytes": 481,
+      "path": "src/frameworks/ScriptingBridge/CMakeLists.txt",
+      "sha256": "80a9596bc771829f11aad5e181899dd4ee25df9b8525f9d277379f62581d4e4f"
+    },
+    {
+      "bytes": 6381,
+      "path": "src/frameworks/SecurityFoundation/CMakeLists.txt",
+      "sha256": "a12e6339af844b0a443174f327731e165226dd23d7860c823e4b254fca2516e4"
+    },
+    {
+      "bytes": 2283,
+      "path": "src/frameworks/SecurityInterface/CMakeLists.txt",
+      "sha256": "ea98ca3af9498ff0b2c2e2344674db069fd688b52fba1228410f19bc71208d44"
+    },
+    {
+      "bytes": 524,
+      "path": "src/frameworks/ServiceManagement/CMakeLists.txt",
+      "sha256": "63ee4a6652b25c250245093c23702959b9b83614bd8aa8ea98dee541bbe970e4"
+    },
+    {
+      "bytes": 2624,
+      "path": "src/frameworks/ShazamKit/CMakeLists.txt",
+      "sha256": "5c9366169a4c363b224fe9b15a7555efc8880f192b42152cc1a6a6a259526326"
+    },
+    {
+      "bytes": 3528,
+      "path": "src/frameworks/Speech/CMakeLists.txt",
+      "sha256": "f27f70a07a277e7e09136047f6e2e33e5f1d7d5fc4ed992db56e3d0877078d0c"
+    },
+    {
+      "bytes": 3997,
+      "path": "src/frameworks/SpriteKit/CMakeLists.txt",
+      "sha256": "c81a2d5baa33be5a01a19780b5673b73fe37eb7612173f6bc0014a5bc2e134ff"
+    },
+    {
+      "bytes": 1518,
+      "path": "src/frameworks/StoreKit/CMakeLists.txt",
+      "sha256": "4a9ac138d518dbf1200462a4665d83414fa96664f483bb03b123f9b75624abb7"
+    },
+    {
+      "bytes": 3142,
+      "path": "src/frameworks/SyncServices/CMakeLists.txt",
+      "sha256": "89454186d5c8f0b56fe254a0f60caa65458b9dd4fb6982dd7e8da65854723383"
+    },
+    {
+      "bytes": 719,
+      "path": "src/frameworks/System/CMakeLists.txt",
+      "sha256": "9873b82261d4df1be26a492f33c9549b09dc96eec9ccd0bdf94c4139354dc794"
+    },
+    {
+      "bytes": 956,
+      "path": "src/frameworks/UIKit/CMakeLists.txt",
+      "sha256": "74f4653da819e9492069416aab59e4d74cbe7a3f975376d154ffd6d8228ef070"
+    },
+    {
+      "bytes": 721,
+      "path": "src/frameworks/UniformTypeIdentifiers/CMakeLists.txt",
+      "sha256": "3323dfb0b84be7908d065f9ad1f1f10ab8a6c295d5d7aa0f751115894af1cd7e"
+    },
+    {
+      "bytes": 2019,
+      "path": "src/frameworks/UserNotifications/CMakeLists.txt",
+      "sha256": "98bdb99982569444c6066babd3859a2d17898d3cd507bf849f2b8d24c3056992"
+    },
+    {
+      "bytes": 468,
+      "path": "src/frameworks/UserNotificationsUI/CMakeLists.txt",
+      "sha256": "c1a3a5492cf32c75fc16fe086998fbd445f24b8e2d696a6856b0fdf00db1a1f3"
+    },
+    {
+      "bytes": 492,
+      "path": "src/frameworks/VideoDecodeAcceleration/CMakeLists.txt",
+      "sha256": "0b7ba1080ffba88be1af37cda158f7234f03dbb13b89b7e9b7054dbf0efa31a7"
+    },
+    {
+      "bytes": 928,
+      "path": "src/frameworks/VideoToolbox/CMakeLists.txt",
+      "sha256": "01a7003209947430539799d79c173974757bde2006a304563443a2f86c595346"
+    },
+    {
+      "bytes": 12839,
+      "path": "src/frameworks/Vision/CMakeLists.txt",
+      "sha256": "4e83a6184348daca8e1f80f76dc20cd4d2693e16ca9a586e5ece4cac2a513959"
+    },
+    {
+      "bytes": 408,
+      "path": "src/frameworks/VisionKit/CMakeLists.txt",
+      "sha256": "b0d894f5271b7cef387b8afbd4661e6944be16f40200386b2cfef5e7a052b458"
+    },
+    {
+      "bytes": 7203,
+      "path": "src/frameworks/WebKit/CMakeLists.txt",
+      "sha256": "24019a2e6cfbd52a53358439f73ec1f7214559ba75eec408ae79c15ad4430024"
+    },
+    {
+      "bytes": 397,
+      "path": "src/frameworks/dev-stubs/AppKit/CMakeLists.txt",
+      "sha256": "4badbb74ce5dfde1ad4dbe7ea405353356c149e178ffbfe1a1ae1ff8b3f41370"
+    },
+    {
+      "bytes": 421,
+      "path": "src/frameworks/dev-stubs/AudioToolbox/CMakeLists.txt",
+      "sha256": "c9219e9de7a7323e5a1c3861b5a787a2cf1a1d35e146569309cb74c0ceea6536"
+    },
+    {
+      "bytes": 393,
+      "path": "src/frameworks/dev-stubs/Cocoa/CMakeLists.txt",
+      "sha256": "8cfb9a3daecbf086833060a0961a68142fcc5357849ca5c53b4f19276621bc55"
+    },
+    {
+      "bytes": 405,
+      "path": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt",
+      "sha256": "d044e32c121a294083bd951e3b7b24692faa2ac75a3ff0d4833837b362ae2d9e"
+    },
+    {
+      "bytes": 421,
+      "path": "src/frameworks/dev-stubs/CoreGraphics/CMakeLists.txt",
+      "sha256": "6fb0d8590c6cab3cc0d0c985019fc9075edd17d81685745fe4922393429fcf6e"
+    },
+    {
+      "bytes": 405,
+      "path": "src/frameworks/dev-stubs/CoreText/CMakeLists.txt",
+      "sha256": "5d8d9e851e5ae29e46069b2b13d932cf926539dc9ccb016bee3ede22c2709324"
+    },
+    {
+      "bytes": 401,
+      "path": "src/frameworks/dev-stubs/ImageIO/CMakeLists.txt",
+      "sha256": "1d581dc4358764d67e6542b2d33be98f4fbd83486c42ca077530db70d3305153"
+    },
+    {
+      "bytes": 397,
+      "path": "src/frameworks/dev-stubs/OpenGL/CMakeLists.txt",
+      "sha256": "c583a9ab32fd6d65f2bc21e824574b68f91ab5b8f020a67ba54c19f186dfb093"
+    },
+    {
+      "bytes": 413,
+      "path": "src/frameworks/dev-stubs/QuartzCore/CMakeLists.txt",
+      "sha256": "da0450c0525fc1d4919a1c34bcbfd62563a175969556dc51b1ea39c62ad24c60"
+    },
+    {
+      "bytes": 378,
+      "path": "src/frameworks/vmnet/CMakeLists.txt",
+      "sha256": "4ac492103926674e1921bc6f8bc1f33748334cd616a472326cdd1f72598970d0"
+    },
+    {
+      "bytes": 1268,
+      "path": "src/hostcerts/CMakeLists.txt",
+      "sha256": "e11e895a627aa2aa7180b41945aa7e34f8600eee9ae6a3edebcff64259be7c6b"
+    },
+    {
+      "bytes": 1644,
+      "path": "src/hosttools/CMakeLists.txt",
+      "sha256": "f15292b4742d30cea8039c8a1aeb828550a7fdb2580ea3794a3654c50737beca"
+    },
+    {
+      "bytes": 448,
+      "path": "src/launchd/CMakeLists.txt",
+      "sha256": "b763bb1a4d06db5526b134053b46f8134c91846461817357b1f8dbaa1c87d151"
+    },
+    {
+      "bytes": 926,
+      "path": "src/launchd/liblaunch/CMakeLists.txt",
+      "sha256": "ba22f2234833d1ad244414e66ad29d1d216a7bd6cc6d0baf431281f51681aefc"
+    },
+    {
+      "bytes": 1529,
+      "path": "src/launchd/src/CMakeLists.txt",
+      "sha256": "9f199f9be51af8d8f3d833fe01b21d6799ed3387caa819f2754424d4156911ea"
+    },
+    {
+      "bytes": 1095,
+      "path": "src/launchd/support/CMakeLists.txt",
+      "sha256": "1d106d3ee738f88aa7f650a3021b1d902ecc5f81430645056ef9c1b3eb01ffff"
+    },
+    {
+      "bytes": 57,
+      "path": "src/lib/CMakeLists.txt",
+      "sha256": "fec371b633958409ac484a2a249806e7d3c32504629e5f16a1bb6d108d423b8a"
+    },
+    {
+      "bytes": 809,
+      "path": "src/lib/libdiskunlock/CMakeLists.txt",
+      "sha256": "536c7ed5f1676797109bb3b02badf5beaf6b8fff2c522ec26e0c35443e14ed47"
+    },
+    {
+      "bytes": 24,
+      "path": "src/lib/system/CMakeLists.txt",
+      "sha256": "af8a49340de04cff66395894332892968fd23fca5a6415e35b21fc2ef5e63401"
+    },
+    {
+      "bytes": 434,
+      "path": "src/lib/system/dnssd/CMakeLists.txt",
+      "sha256": "efe782f3a49957f2c44ea9e45bb82a6f4cadbd27cf71cf86ef10449373040f73"
+    },
+    {
+      "bytes": 347,
+      "path": "src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "sha256": "9da73867bab5174eb25c81a2ded5d928db5ed6437c09ecaa6da342199d7b7b0a"
+    },
+    {
+      "bytes": 441,
+      "path": "src/libIOReport/CMakeLists.txt",
+      "sha256": "3da6f9dd7639cf07fb53dd07c6f32841d27e3289b93a2aa0a869e310ca46c438"
+    },
+    {
+      "bytes": 558,
+      "path": "src/libLaunchServicesSupport/CMakeLists.txt",
+      "sha256": "74c1f5348c57fcb0f7c831b8438cd98044b05e6c4e66bea1ea1411356e129bf9"
+    },
+    {
+      "bytes": 370,
+      "path": "src/libMobileGestalt/CMakeLists.txt",
+      "sha256": "d60b95a18bbe9ae62fe8a12d539563bd8574e7fb5c276405bb31482e5baf39e3"
+    },
+    {
+      "bytes": 347,
+      "path": "src/libScreenReader/CMakeLists.txt",
+      "sha256": "f78c261e3668522ee6b673a0a261d685757e2f78244354ba50b72cc531f6208b"
+    },
+    {
+      "bytes": 581,
+      "path": "src/libaccessibility/CMakeLists.txt",
+      "sha256": "91844973e637676b919a48daee73341d326f95cccf3ed7ea5ea791a7ec795229"
+    },
+    {
+      "bytes": 124,
+      "path": "src/libacm/CMakeLists.txt",
+      "sha256": "be73ba4cc36f7395e50b15acdd98d4ff1988ff6175c9f7053eb56410241f53f0"
+    },
+    {
+      "bytes": 124,
+      "path": "src/libaks/CMakeLists.txt",
+      "sha256": "bb254860f8ffb3a64cdc55f6dced0d0ec389e06f6dc6f042d4ef67ca599134fd"
+    },
+    {
+      "bytes": 435,
+      "path": "src/libcache/CMakeLists.txt",
+      "sha256": "e8100dc17e7b0f24468bbd002e7c69058144b5aa0bff03b6a6dfccec5856661f"
+    },
+    {
+      "bytes": 1536,
+      "path": "src/libcompression/CMakeLists.txt",
+      "sha256": "02d0869736394219ff8d260ad354841fb8c1678851671a9899e1c4ce175b7b76"
+    },
+    {
+      "bytes": 551,
+      "path": "src/libcrashhandler/CMakeLists.txt",
+      "sha256": "0e789369af0cec5d43bd346ce7fa1845ba5a13f07b65c67c1498d3d56a4be43f"
+    },
+    {
+      "bytes": 847,
+      "path": "src/libdarlingdbus/CMakeLists.txt",
+      "sha256": "df03034f76485fc907177646c3675aa2cf2f9fb6255b7381cc929bde91016e64"
+    },
+    {
+      "bytes": 1154,
+      "path": "src/libelfloader/wrapgen/CMakeLists.txt",
+      "sha256": "efa48184c9a7ab2c98233503cea24c84d1a9c341638ea60ad92af2862cbaaa8c"
+    },
+    {
+      "bytes": 785,
+      "path": "src/libgcc/CMakeLists.txt",
+      "sha256": "d69628cc1d93be33cf037107871a7051c6e9e201ce7742c568e96c75fdbbe69a"
+    },
+    {
+      "bytes": 269,
+      "path": "src/libgmalloc/CMakeLists.txt",
+      "sha256": "f989fb2a3884af652e86d25f6bcea31c6fec5142c6af5faf4460157aa8f30a0a"
+    },
+    {
+      "bytes": 14056,
+      "path": "src/libm/CMakeLists.txt",
+      "sha256": "2771c3c1d8c88c54857909ac4f7363bdbc6ea821b5d68a1663720ef19b2493ec"
+    },
+    {
+      "bytes": 2004,
+      "path": "src/libpipewire/CMakeLists.txt",
+      "sha256": "4cad37bcb4bf57c5febfdfb14269ef91184c7c47e6ad3b2f9229a20f43b32ef4"
+    },
+    {
+      "bytes": 664,
+      "path": "src/libpmenergy/CMakeLists.txt",
+      "sha256": "9c5bc2ffcd2f1c9be71acacfc40882a58e45355d6759291328e020bbf8ecac7d"
+    },
+    {
+      "bytes": 349,
+      "path": "src/libquit/CMakeLists.txt",
+      "sha256": "c6dcbff9b5291b0747a485e73fd4cf9f01b3c6253d78557728fbac350953fc54"
+    },
+    {
+      "bytes": 544,
+      "path": "src/libsandbox/CMakeLists.txt",
+      "sha256": "bf5a346fd362d7ae7c26550b4d2dec08c944a3becadb8dd16c058b8afaae8478"
+    },
+    {
+      "bytes": 618,
+      "path": "src/libsimple/CMakeLists.txt",
+      "sha256": "b82bf9d1c5708732b471a962873aea799538fe751e042e60d5d5cfd984e74cd9"
+    },
+    {
+      "bytes": 362,
+      "path": "src/libsysmon/CMakeLists.txt",
+      "sha256": "e17b827886152e28fb31f6b790f0ad7b776e3ec3acda42d4db184c955026d4a5"
+    },
+    {
+      "bytes": 539,
+      "path": "src/libsystem_coreservices/CMakeLists.txt",
+      "sha256": "13a0f4d320d6ebe95ebee27dbb061c028aecf16e34276383bc33720710b2d553"
+    },
+    {
+      "bytes": 400,
+      "path": "src/libsystem_featureflags/CMakeLists.txt",
+      "sha256": "c6276c33479193434601daad5d4bdab5cd5d28f16264b2d0442da7990d6b668f"
+    },
+    {
+      "bytes": 455,
+      "path": "src/libsystemstats/CMakeLists.txt",
+      "sha256": "ca38518626be4cedc5f7d0e8e181bb4b1f164401437729f99c6ff9bab8f3fb3d"
+    },
+    {
+      "bytes": 943,
+      "path": "src/libtexturecodec/CMakeLists.txt",
+      "sha256": "10ead398b7feb7e97db8603188a86662be488163651b32ba5097a774a5e1a841"
+    },
+    {
+      "bytes": 1309,
+      "path": "src/libtexturecodec/tests/CMakeLists.txt",
+      "sha256": "820dd5defbcf0443c56981e434bcd32bc6ebbc9cfe2e6d671aafd21594a801c8"
+    },
+    {
+      "bytes": 528,
+      "path": "src/locationd/CMakeLists.txt",
+      "sha256": "6e9eed3ca23d1728ce7b46d6b222e1f5240e1787a8411064e8b11a3d5fd69efc"
+    },
+    {
+      "bytes": 616,
+      "path": "src/mediaremoted/CMakeLists.txt",
+      "sha256": "6d31b188414dbf1d8fb1ec02905524d608704b81864326e91ab910ea35632362"
+    },
+    {
+      "bytes": 2646,
+      "path": "src/native/CMakeLists.txt",
+      "sha256": "5d24ce8df2c0851ca9379d8167cca3dcf2b7f1a3651d1cd27f0483d98aaff9cb"
+    },
+    {
+      "bytes": 524,
+      "path": "src/networkextension/CMakeLists.txt",
+      "sha256": "68350c0aa599ba54d6eeb8d58c776408a47b59ea4af39cdda1aa737639f9c969"
+    },
+    {
+      "bytes": 124,
+      "path": "src/opendirectory_internal/CMakeLists.txt",
+      "sha256": "dbe50ef66099c99a967cda40211f0d25dcd0d28f7da96c8b1f26d99ca7127920"
+    },
+    {
+      "bytes": 550,
+      "path": "src/pboard/CMakeLists.txt",
+      "sha256": "790b7adca0bcce4c061b70c6656a5c0eaa64a7d0c380256d746ce8b1254d2caf"
+    },
+    {
+      "bytes": 342,
+      "path": "src/prefpanes/CMakeLists.txt",
+      "sha256": "4ae04bee46afc3db6d24de66e606f3a68d6f9dc98267becd6aeebce0ccf118cb"
+    },
+    {
+      "bytes": 527,
+      "path": "src/prefpanes/Darling/CMakeLists.txt",
+      "sha256": "d49dacff699fcb01ab603c6c709e8ff6b03a04328cbce8e70abd573097d0a15d"
+    },
+    {
+      "bytes": 505,
+      "path": "src/prefpanes/DateTime/CMakeLists.txt",
+      "sha256": "b9e18728294c265761efa69f848820b0a4422339d160721cff5a5308d3b8073e"
+    },
+    {
+      "bytes": 579,
+      "path": "src/prefpanes/General/CMakeLists.txt",
+      "sha256": "12c784b2d7254927fa941dd7fd381f07e1152c15dae1118007d39ef1d1d4c33b"
+    },
+    {
+      "bytes": 496,
+      "path": "src/prefpanes/Keyboard/CMakeLists.txt",
+      "sha256": "1f087d0a62326bdee19d801a48d0853ba3b86f322a303ad343c01c3d9472375f"
+    },
+    {
+      "bytes": 533,
+      "path": "src/prefpanes/Localization/CMakeLists.txt",
+      "sha256": "cbed98dba228fda12819c83ed57053f6afbbc0ed33ab04936a330d7a22fd72b7"
+    },
+    {
+      "bytes": 1066,
+      "path": "src/prefsd/CMakeLists.txt",
+      "sha256": "e03b16b12680f22fd0bbbdbaa913036f96fa5737743ad7e4c887e6ff7c34293f"
+    },
+    {
+      "bytes": 458,
+      "path": "src/private-frameworks/AOSAccounts/CMakeLists.txt",
+      "sha256": "e8e2fd2256f7967eb224071190e6bb84fe693d79048e557a8f81cce9ade90fc8"
+    },
+    {
+      "bytes": 450,
+      "path": "src/private-frameworks/AOSKit/CMakeLists.txt",
+      "sha256": "a3ba294d2cf585356845d08bbf46bad503e544e12c3733df152735e3dff5ca94"
+    },
+    {
+      "bytes": 463,
+      "path": "src/private-frameworks/AVConference/CMakeLists.txt",
+      "sha256": "069d338072f5f930f1f06710aa970bd99781146a89d6f82a56079f6b664822a1"
+    },
+    {
+      "bytes": 559,
+      "path": "src/private-frameworks/AccessibilitySharedUISupport/CMakeLists.txt",
+      "sha256": "a961222d5b18ce9b0a4c9178e45377b7d6da679ae092eb5a30601f34e60ae35d"
+    },
+    {
+      "bytes": 511,
+      "path": "src/private-frameworks/AccessibilitySupport/CMakeLists.txt",
+      "sha256": "11bcdf842903cba6597def9713f1b3e66e1f170c3f79cc070775a94e93476a9c"
+    },
+    {
+      "bytes": 445,
+      "path": "src/private-frameworks/ActionKit/CMakeLists.txt",
+      "sha256": "fa9d68a103bef4e873764b19fd9d4c199d735c722904dbf02c6982b21edc8f3c"
+    },
+    {
+      "bytes": 457,
+      "path": "src/private-frameworks/ActionKitUI/CMakeLists.txt",
+      "sha256": "f60cc0591b0420d1b91182fc04a4a64dd8bba62de29a52c3db5d65d31f9eb28d"
+    },
+    {
+      "bytes": 457,
+      "path": "src/private-frameworks/AdPlatforms/CMakeLists.txt",
+      "sha256": "675574e3f5a18a65c7ec58256a9a977bf492b1974ae252f305300523175a0c02"
+    },
+    {
+      "bytes": 493,
+      "path": "src/private-frameworks/AdPlatformsCommon/CMakeLists.txt",
+      "sha256": "836a109a0362088671088b80499167e8f91795e95932a447129660f9d02cd0f2"
+    },
+    {
+      "bytes": 505,
+      "path": "src/private-frameworks/AggregateDictionary/CMakeLists.txt",
+      "sha256": "c7d84c1020e320d02cbc90ae862157b6b97087eac24135a46d5e6b8adc6d66ab"
+    },
+    {
+      "bytes": 456,
+      "path": "src/private-frameworks/AppSSOCore/CMakeLists.txt",
+      "sha256": "0ba16f8a3122b0e5dd1269468d66e21b603638f12941ffee0a0098976e373a46"
+    },
+    {
+      "bytes": 451,
+      "path": "src/private-frameworks/AppStoreUI/CMakeLists.txt",
+      "sha256": "14c14c8c2782ffbb9544b5736fea69fc1c0020811ed4cb50baf76cd0bff693f2"
+    },
+    {
+      "bytes": 345,
+      "path": "src/private-frameworks/AppSupport/CMakeLists.txt",
+      "sha256": "1f77aa9ae7722a559e81f64ef8179105ce1b8f66f024a888c7a9f55e1985047e"
+    },
+    {
+      "bytes": 8345,
+      "path": "src/private-frameworks/AppleAccount/CMakeLists.txt",
+      "sha256": "6dcb57af1b0720f761722f017c9d8443d9a4c10bf4e10c35a986080f51af3120"
+    },
+    {
+      "bytes": 503,
+      "path": "src/private-frameworks/AppleFSCompression/CMakeLists.txt",
+      "sha256": "e0cc7a3fc27f130b82e7a1dee8f4b3d9678f527986344c6698572a3c35fb6461"
+    },
+    {
+      "bytes": 1744,
+      "path": "src/private-frameworks/AppleSRP/CMakeLists.txt",
+      "sha256": "3da4715232fe3eaaf52877bdddb3665c817164d353db71e9c3a713d760f7cc41"
+    },
+    {
+      "bytes": 429,
+      "path": "src/private-frameworks/AppleSauce/CMakeLists.txt",
+      "sha256": "a65372fc9cd16b01e74c2ef811316e2ff5b53e0be61695719a316a7da5bd26ca"
+    },
+    {
+      "bytes": 520,
+      "path": "src/private-frameworks/AppleSystemInfo/CMakeLists.txt",
+      "sha256": "ddfe78068c0d0a463bee276ada723680ae94e6530b864db725a06710c8162fd2"
+    },
+    {
+      "bytes": 887,
+      "path": "src/private-frameworks/AssertionServices/CMakeLists.txt",
+      "sha256": "bf60c0d5abb8746cbe0c769b353033540eb6e6e2fede730cb9d8ef1a37264187"
+    },
+    {
+      "bytes": 707,
+      "path": "src/private-frameworks/AssetCacheServices/CMakeLists.txt",
+      "sha256": "14c371a4eecc0c44a7c4b883d1c0f6df1bcfb649d8206a10c638776bf4ffbb96"
+    },
+    {
+      "bytes": 591,
+      "path": "src/private-frameworks/AssetCacheServicesExtensions/CMakeLists.txt",
+      "sha256": "1966ea3099ddd0a6de49aac3222ce92444717cdacfe44be8355254fc28cc7194"
+    },
+    {
+      "bytes": 8128,
+      "path": "src/private-frameworks/AssistantServices/CMakeLists.txt",
+      "sha256": "f65b42cb184979783133673bc0c1550f6a88a353ab439f524e2f2ee7e4b58332"
+    },
+    {
+      "bytes": 479,
+      "path": "src/private-frameworks/AuthKit/CMakeLists.txt",
+      "sha256": "ad7ff9596b48dadf5368268c04b392358c47959e4b9ed35dfd4512f86b106d96"
+    },
+    {
+      "bytes": 3919,
+      "path": "src/private-frameworks/AuthKitUI/CMakeLists.txt",
+      "sha256": "a1cff65928a26da5e319b785b90478ba019892094cf08516fc756ddf57821f68"
+    },
+    {
+      "bytes": 493,
+      "path": "src/private-frameworks/BackBoardServices/CMakeLists.txt",
+      "sha256": "757e6c145af023b49faf992a3c60dc158e2fb54842337d71cd51edbebc4fb506"
+    },
+    {
+      "bytes": 410,
+      "path": "src/private-frameworks/Bom/CMakeLists.txt",
+      "sha256": "074ea34bf7a9a8dd9f89d272a18252cd5eec27e452f8216c2dd1e8e82f27e038"
+    },
+    {
+      "bytes": 5461,
+      "path": "src/private-frameworks/CMakeLists.txt",
+      "sha256": "fa601342eca17ee3e6c74940d6ba176463b68eac2f6a914e351b5a03a04c0755"
+    },
+    {
+      "bytes": 344,
+      "path": "src/private-frameworks/CPAnalytics/CMakeLists.txt",
+      "sha256": "9e8d4e1f0c67437478bb92db854e88c91e22c7aaf8f836c2ce80bd4612e1d0e8"
+    },
+    {
+      "bytes": 309,
+      "path": "src/private-frameworks/Calculate/CMakeLists.txt",
+      "sha256": "9753fcecf748b5aea4e9200285eea4658ea5504eaf6e6048574c02de165e3f25"
+    },
+    {
+      "bytes": 433,
+      "path": "src/private-frameworks/CardKit/CMakeLists.txt",
+      "sha256": "94f5ec0887717db441111caf3dbc31e9f2e099796ab3d57ba3755b53efd49029"
+    },
+    {
+      "bytes": 463,
+      "path": "src/private-frameworks/ClassroomKit/CMakeLists.txt",
+      "sha256": "cbe666e44e91982bd910c1cb31c84e738cd42bfbf2cb86fd2974b6fed170d7d5"
+    },
+    {
+      "bytes": 516,
+      "path": "src/private-frameworks/CloudKitCodeProtobuf/CMakeLists.txt",
+      "sha256": "625b6f020482a311aab1eef40e7b68f599891a81f3e54c4d0b5dfb69475bdcfe"
+    },
+    {
+      "bytes": 1076,
+      "path": "src/private-frameworks/ConfigurationProfiles/CMakeLists.txt",
+      "sha256": "6c0b78b057b0a7689e54722c10ba3913012dabe4f538367e5290db50fbe25c9c"
+    },
+    {
+      "bytes": 788,
+      "path": "src/private-frameworks/ConsoleKit/CMakeLists.txt",
+      "sha256": "6ac1f9677068845151c17d636b0b2a28ccfa1e44a7497e37b0fa9838d2bfc348"
+    },
+    {
+      "bytes": 481,
+      "path": "src/private-frameworks/ContactsMetrics/CMakeLists.txt",
+      "sha256": "383d23d35220ddf9d7e449efa03b854773fb493906261f683ec26be47d50d2f6"
+    },
+    {
+      "bytes": 543,
+      "path": "src/private-frameworks/CoreAnalytics/CMakeLists.txt",
+      "sha256": "ecd5d0be86a4436d6f069b62deb9bcbe43336a3a93faa1b147f3892731ffd989"
+    },
+    {
+      "bytes": 433,
+      "path": "src/private-frameworks/CoreCDP/CMakeLists.txt",
+      "sha256": "fafb480ba41e0eae680778e7ea9c5b410d8eabe1e6a24a18788999c47da4075a"
+    },
+    {
+      "bytes": 465,
+      "path": "src/private-frameworks/CoreFollowUp/CMakeLists.txt",
+      "sha256": "3da5ac5d8ccc0d8d0ad61e5f3cf1f6391931279d067a336fd0a58463f57a84a1"
+    },
+    {
+      "bytes": 451,
+      "path": "src/private-frameworks/CoreParsec/CMakeLists.txt",
+      "sha256": "6121cd5668c2b214ea824ab2d7e9fe16c493254ae8c1298fbdf906cd9bcfd258"
+    },
+    {
+      "bytes": 2434,
+      "path": "src/private-frameworks/CoreSimulator/CMakeLists.txt",
+      "sha256": "5bce324c56327a7aff1b2ac608b21a9954ab2b675a5932cf68388b78df76d184"
+    },
+    {
+      "bytes": 721,
+      "path": "src/private-frameworks/CoreSymbolication/CMakeLists.txt",
+      "sha256": "59435658a8aeceae68bfb80884c3dfda76da4678b753b36517b2ec356851b31c"
+    },
+    {
+      "bytes": 5894,
+      "path": "src/private-frameworks/CoreUI/CMakeLists.txt",
+      "sha256": "61ce5fdeb12408e8d29f87c1463d49226b0d7ebe95729eab1b8e3390a5e0369e"
+    },
+    {
+      "bytes": 3720,
+      "path": "src/private-frameworks/CoreUtils/CMakeLists.txt",
+      "sha256": "9e8e8df6e9df330458a1d06f00dcb6c034220ad98f659ab2db65105f0df56cf0"
+    },
+    {
+      "bytes": 547,
+      "path": "src/private-frameworks/CrashReporterSupport/CMakeLists.txt",
+      "sha256": "b6b5ac49722e7a648ecedd00e5b9da6b25a4f520a08595682d28de7420f4b33b"
+    },
+    {
+      "bytes": 2248,
+      "path": "src/private-frameworks/DataDetectors/CMakeLists.txt",
+      "sha256": "f918aa1914673f17bfcef547b90f6f3dbca1d9da11661d27b61c439f068141c8"
+    },
+    {
+      "bytes": 1846,
+      "path": "src/private-frameworks/DataDetectorsCore/CMakeLists.txt",
+      "sha256": "3fd01a852872aced9587228babfef5a5b5a4b1706632238ea59065d431ce38ab"
+    },
+    {
+      "bytes": 1350,
+      "path": "src/private-frameworks/DataDetectorsNaturalLanguage/CMakeLists.txt",
+      "sha256": "9257f10bdeec4b6a853bc71fb6c7a1371c17113e1caa110abf5e147855780f05"
+    },
+    {
+      "bytes": 499,
+      "path": "src/private-frameworks/DeauthorizationKit/CMakeLists.txt",
+      "sha256": "a46c93d1aa17dbcd5eed5f55ad8027f023e81b87027f18dc6e0be3b163d95343"
+    },
+    {
+      "bytes": 552,
+      "path": "src/private-frameworks/DebugSymbols/CMakeLists.txt",
+      "sha256": "8be7ae66cc82222a953aab94ee7f4d0e91d6a3d00bd6e05fa5ef423467f2cebc"
+    },
+    {
+      "bytes": 475,
+      "path": "src/private-frameworks/DeviceIdentity/CMakeLists.txt",
+      "sha256": "084b53ee69ff7e55b4f9e064e9e807ec509b945b14d0632552d885f51279637d"
+    },
+    {
+      "bytes": 449,
+      "path": "src/private-frameworks/DeviceLink/CMakeLists.txt",
+      "sha256": "24977ecc4abcdb077a39f7b84e9296f9377f0cb2deefa40df84b0f4cc8d9f84d"
+    },
+    {
+      "bytes": 480,
+      "path": "src/private-frameworks/DiskImages/CMakeLists.txt",
+      "sha256": "edf8472fb219297ceb4effa07487b2d9cd20fae94c582797287c3702c1b8f4fb"
+    },
+    {
+      "bytes": 511,
+      "path": "src/private-frameworks/DiskManagement/CMakeLists.txt",
+      "sha256": "a911512fb40d2535285c568ed630eb7082d4f391f31d64574adfd6911f859277"
+    },
+    {
+      "bytes": 454,
+      "path": "src/private-frameworks/DisplayServices/CMakeLists.txt",
+      "sha256": "04cce64a8a875860675ce75d342ee9d2c2284b753ca24b2f64f8f7b9158f1f84"
+    },
+    {
+      "bytes": 517,
+      "path": "src/private-frameworks/DistributedEvaluation/CMakeLists.txt",
+      "sha256": "538602b5ace89cf9713bea834564e94a6716581b2be2cc9c14ab321c4f51344f"
+    },
+    {
+      "bytes": 2899,
+      "path": "src/private-frameworks/Espresso/CMakeLists.txt",
+      "sha256": "8ff9899cc40c11cb6e335d728ccc2476a8120ecc276818f2305e83fba57b901d"
+    },
+    {
+      "bytes": 541,
+      "path": "src/private-frameworks/FaceTimeTouchBarProtocols/CMakeLists.txt",
+      "sha256": "0941202821e500ea099f5ba2523430ee5f0d94e6240edfcb3db302b7b6fff774"
+    },
+    {
+      "bytes": 463,
+      "path": "src/private-frameworks/FontServices/CMakeLists.txt",
+      "sha256": "5e3953aaa023c1566af84f344f47d0fec7915871b9eb98f87a83f4e03fdbdaac"
+    },
+    {
+      "bytes": 556,
+      "path": "src/private-frameworks/GenerativeAssistantSettings/CMakeLists.txt",
+      "sha256": "767ae321476220c7aa0a5a08e52453ca5fdd58b67160310baedd5f2513c2694c"
+    },
+    {
+      "bytes": 553,
+      "path": "src/private-frameworks/GeoKit/CMakeLists.txt",
+      "sha256": "66a4968907b2bd01a68c71037a2c1615bd302114b3ae57b58fb2475dd9cae941"
+    },
+    {
+      "bytes": 481,
+      "path": "src/private-frameworks/HomeKitFeatures/CMakeLists.txt",
+      "sha256": "1d95068750f7e596e82e8f203184be1d9b9fd645b0a8b45c17ae29fc53d1f691"
+    },
+    {
+      "bytes": 465,
+      "path": "src/private-frameworks/IASUtilities/CMakeLists.txt",
+      "sha256": "5deb3a52f57bfa3cc82a64d4046d101b8162438f8d1f125eb3d56f9b3efe14ce"
+    },
+    {
+      "bytes": 493,
+      "path": "src/private-frameworks/IOPlatformPluginFamily/CMakeLists.txt",
+      "sha256": "392de32894cecb932e5435b9855cf17168621d8691f3264cd6ed5fb3552c27bb"
+    },
+    {
+      "bytes": 4535,
+      "path": "src/private-frameworks/IconServices/CMakeLists.txt",
+      "sha256": "f317ebbe6dfaea89f1fdcd7cf48ca7945936ac7db806783b8ed13a4076d0c4d6"
+    },
+    {
+      "bytes": 493,
+      "path": "src/private-frameworks/IdleTimerServices/CMakeLists.txt",
+      "sha256": "b44b022cf26e96846bf4d478920ded8ea33eeb07caa24f396d9fcb5bf75869f9"
+    },
+    {
+      "bytes": 493,
+      "path": "src/private-frameworks/IntentsFoundation/CMakeLists.txt",
+      "sha256": "dda768f6b95ce6cf4fe24128c23d6c28ad397fae60383f65e0d6f8b1b0d24065"
+    },
+    {
+      "bytes": 577,
+      "path": "src/private-frameworks/InternationalSupport/CMakeLists.txt",
+      "sha256": "51b8d2a2cac98ed82f2f866bbeb55fb4c9b87cfaf4d9c7b370ee726b2e25f5eb"
+    },
+    {
+      "bytes": 475,
+      "path": "src/private-frameworks/KerberosHelper/CMakeLists.txt",
+      "sha256": "37a78a17a958d65105d4f8e6ab68924a501bc333d2cade8f25f3cb54b63d93f3"
+    },
+    {
+      "bytes": 465,
+      "path": "src/private-frameworks/LinkServices/CMakeLists.txt",
+      "sha256": "f7f62149772354c8f16224eea245d0ebde9edc745faa0eca39510ef7f990800d"
+    },
+    {
+      "bytes": 570,
+      "path": "src/private-frameworks/LocalAuthenticationRecoveryUI/CMakeLists.txt",
+      "sha256": "0d586bd30a1b53d828e97a34418c4871975f61eebf8238b06c04ce5b16ba144a"
+    },
+    {
+      "bytes": 2549,
+      "path": "src/private-frameworks/LoggingSupport/CMakeLists.txt",
+      "sha256": "e1b7c91f1d398cdc47b72fae790ae6cff9c9b34f7c49e9b1c000ecccf8875aaa"
+    },
+    {
+      "bytes": 423,
+      "path": "src/private-frameworks/Marco/CMakeLists.txt",
+      "sha256": "55839b08f87bc1058fe7be3a722a981e3fbe2e3277de65ee9c01507d82edf383"
+    },
+    {
+      "bytes": 481,
+      "path": "src/private-frameworks/MediaExperience/CMakeLists.txt",
+      "sha256": "c2d314189bc68590900341ae84f552b76415700a6e0cec19f9041ec238822dff"
+    },
+    {
+      "bytes": 459,
+      "path": "src/private-frameworks/MessagesKit/CMakeLists.txt",
+      "sha256": "3b6005c5e35613d3d3d0f98795d5acec227bffedcca6dc13416623584eaa2a51"
+    },
+    {
+      "bytes": 837,
+      "path": "src/private-frameworks/MobileAsset/CMakeLists.txt",
+      "sha256": "be0c0bb262c99f6cf16c33bf3b0c24db54fab79e45f9a9794867ac4f123af71a"
+    },
+    {
+      "bytes": 623,
+      "path": "src/private-frameworks/MobileDevice/CMakeLists.txt",
+      "sha256": "8f384f999de7150fec035132753a32032c0649bdc94bf7fb101fc47b5e05dd6e"
+    },
+    {
+      "bytes": 436,
+      "path": "src/private-frameworks/MonitorPanel/CMakeLists.txt",
+      "sha256": "85ff4adccda0924e96df87281c77447afd051713e96ea45f0ccf425651feadec"
+    },
+    {
+      "bytes": 411,
+      "path": "src/private-frameworks/NLP/CMakeLists.txt",
+      "sha256": "c1ea30b06084d96e2eaa4e97f357b0c5b398c323609ec8a76db56d6a4ed9db46"
+    },
+    {
+      "bytes": 861,
+      "path": "src/private-frameworks/NetworkStatistics/CMakeLists.txt",
+      "sha256": "81395a7e49a12477a6652159e88c70ba8dbe04ea9c0e152396d816efd6727789"
+    },
+    {
+      "bytes": 523,
+      "path": "src/private-frameworks/NewDeviceOutreachMacUI/CMakeLists.txt",
+      "sha256": "48d9c13cedf8733d16985506c592fc98b141af1c00052c128e10e0a1fa37c727"
+    },
+    {
+      "bytes": 505,
+      "path": "src/private-frameworks/NewsAnalyticsUpload/CMakeLists.txt",
+      "sha256": "aac1edd999d166181d7a0b78c80b7a55af9478dd4178d95becb561a6ff18b242"
+    },
+    {
+      "bytes": 385,
+      "path": "src/private-frameworks/OSD/CMakeLists.txt",
+      "sha256": "b5cd1d49531a558c44d9f0675ee4febaaa860c1d6fc5eee9b712ee1629ebfa43"
+    },
+    {
+      "bytes": 486,
+      "path": "src/private-frameworks/OnBoardingKit/CMakeLists.txt",
+      "sha256": "ee085a97c0c1a7e2a864ca12aff00b78a1791e7bffc649345e2a51d06b1318af"
+    },
+    {
+      "bytes": 3981,
+      "path": "src/private-frameworks/PackageKit/CMakeLists.txt",
+      "sha256": "224c8883f8bde533a86011057d3e8f8be220fcba9b9e0d2745de926a51c9b4e7"
+    },
+    {
+      "bytes": 538,
+      "path": "src/private-frameworks/PerformanceAnalysis/CMakeLists.txt",
+      "sha256": "1aceb9c2506272c7bba30f99657d77b5fb485a48d0fc9c405f9b8787ff4fc3ae"
+    },
+    {
+      "bytes": 463,
+      "path": "src/private-frameworks/PhoneNumbers/CMakeLists.txt",
+      "sha256": "bbf2ce35c96681c40b057ae5b241369e39df4c9c4100a8b70b62688571112310"
+    },
+    {
+      "bytes": 830,
+      "path": "src/private-frameworks/PlugInKit/CMakeLists.txt",
+      "sha256": "fc4bd322dec7d1b8a166ef4f20ee33e30272c9932527dc9ef30d0d3fcb9dcf6a"
+    },
+    {
+      "bytes": 777,
+      "path": "src/private-frameworks/PowerLog/CMakeLists.txt",
+      "sha256": "ce74773bf26267df6a1b0c3ba59f7b7eda8fab61345402f4eda32bc1f3c95d76"
+    },
+    {
+      "bytes": 483,
+      "path": "src/private-frameworks/PrintingPrivate/CMakeLists.txt",
+      "sha256": "ebfdb56ffccc7b6056ba318adb2cf62dcba38a75b66be06982a28caec2041255"
+    },
+    {
+      "bytes": 907,
+      "path": "src/private-frameworks/ProtocolBuffer/CMakeLists.txt",
+      "sha256": "6cf4f2da84c5f1aa7731181b6f4da57d3c3551111f78f106807d0481b5d99870"
+    },
+    {
+      "bytes": 1490,
+      "path": "src/private-frameworks/PubSub/CMakeLists.txt",
+      "sha256": "41ae04aaa1c1633e488b16af010427bc3782bffea8add919ab4e31ca4f73c812"
+    },
+    {
+      "bytes": 460,
+      "path": "src/private-frameworks/QueryParser/CMakeLists.txt",
+      "sha256": "bf17ceeb0709a19667773341b9a1a290a7c864bbb077500ad51cf59bbcdc163d"
+    },
+    {
+      "bytes": 447,
+      "path": "src/private-frameworks/RTTUtilities/CMakeLists.txt",
+      "sha256": "545383180269cc35edf2c2f864441997c8eb341ced6923c7aa15f2066ed0af66"
+    },
+    {
+      "bytes": 663,
+      "path": "src/private-frameworks/RecapPerformanceTesting/CMakeLists.txt",
+      "sha256": "aad692979e224602b4a7b01454fd002d0b3ef9d002d310145a0c1c5888b617f5"
+    },
+    {
+      "bytes": 523,
+      "path": "src/private-frameworks/RemoteServiceDiscovery/CMakeLists.txt",
+      "sha256": "176635d9c56908a7b38cb6e504d1c3622205781767863ac4d83468e2f770748f"
+    },
+    {
+      "bytes": 495,
+      "path": "src/private-frameworks/SafeEjectGPU/CMakeLists.txt",
+      "sha256": "e6de1ea9fb55831330412878d367d0b7dfcaf31a2b21fcfcba6269acf6be71b8"
+    },
+    {
+      "bytes": 520,
+      "path": "src/private-frameworks/ServerInformation/CMakeLists.txt",
+      "sha256": "2352c22c75c548cc258b5eb3585cb2406d0a32b9901986606a975fb00891f05d"
+    },
+    {
+      "bytes": 1057,
+      "path": "src/private-frameworks/ShazamCore/CMakeLists.txt",
+      "sha256": "5b4a6daf4ea5c7c6145916d93619bc0e2739672e425447d4253ed49cf25a9cfb"
+    },
+    {
+      "bytes": 774,
+      "path": "src/private-frameworks/ShazamEvents/CMakeLists.txt",
+      "sha256": "b95d3ccb4a3bae705663379fa8f10e7a7626d4915f96ba92a2a30d7a4511895b"
+    },
+    {
+      "bytes": 1345,
+      "path": "src/private-frameworks/ShazamInsights/CMakeLists.txt",
+      "sha256": "b6aabf079e035fb8686c649e59ed6e0ecf6cdd69da4b11df8c4c19402943646f"
+    },
+    {
+      "bytes": 1124,
+      "path": "src/private-frameworks/ShazamKitUI/CMakeLists.txt",
+      "sha256": "36f0e971be84249b380dc815c9fd5d00965b5800122d8d1b8c695e588083b566"
+    },
+    {
+      "bytes": 878,
+      "path": "src/private-frameworks/SkyLight/CMakeLists.txt",
+      "sha256": "f13d6dde33148eec9a1f58ecbc4f623a9a2131e8b85b9e65c0527712493817de"
+    },
+    {
+      "bytes": 349,
+      "path": "src/private-frameworks/SoftLinking/CMakeLists.txt",
+      "sha256": "6c6d43ae961354d058cdbda900d687242efa3ecd8b690c56f918c234e9b66109"
+    },
+    {
+      "bytes": 452,
+      "path": "src/private-frameworks/SoftwareUpdate/CMakeLists.txt",
+      "sha256": "b59cff0757ffe5a0285e5e0228cb7fed0535b8eee71497de7cf0fae5adc9a4c8"
+    },
+    {
+      "bytes": 369,
+      "path": "src/private-frameworks/SpeechDictionary/CMakeLists.txt",
+      "sha256": "c45d7e2535a880cff5a287886eb8880c9dd0590a67dac1835c4d3b0dc6cca6db"
+    },
+    {
+      "bytes": 357,
+      "path": "src/private-frameworks/SpeechObjects/CMakeLists.txt",
+      "sha256": "bbaadeb2309a267e227c0c122e5b60b318282e5dbfa67ba666a287ddd909889d"
+    },
+    {
+      "bytes": 2101,
+      "path": "src/private-frameworks/Spotlight/CMakeLists.txt",
+      "sha256": "84759400cffe3659d4b43ef4cfd881904e90d31f749754ffe9afd24bdf4c460b"
+    },
+    {
+      "bytes": 1282,
+      "path": "src/private-frameworks/SpotlightDaemon/CMakeLists.txt",
+      "sha256": "149a363076c0d6d9ddc8bb09fbf883b9cd44bbd1704b173a1f5c400ba41a69da"
+    },
+    {
+      "bytes": 504,
+      "path": "src/private-frameworks/SpotlightIndex/CMakeLists.txt",
+      "sha256": "a29462f87b05de9e158a8b270685fdb286bbcdd29772c9eb2a46eb91a8900dc5"
+    },
+    {
+      "bytes": 554,
+      "path": "src/private-frameworks/SpotlightReceiver/CMakeLists.txt",
+      "sha256": "a1d14126da512fed8bfbfa7b94528af298283c086ed2eda413ebe5108ad13787"
+    },
+    {
+      "bytes": 890,
+      "path": "src/private-frameworks/SpotlightServerKit/CMakeLists.txt",
+      "sha256": "159e1b66c01e9bf9257da00b86b4c642534f125d6d0b4629798f3504ef07bdd7"
+    },
+    {
+      "bytes": 3509,
+      "path": "src/private-frameworks/SpotlightServices/CMakeLists.txt",
+      "sha256": "622d7597b95d1df82603c21bd70f13e5c1a820cdd76bc8aade9bd52bc6872380"
+    },
+    {
+      "bytes": 445,
+      "path": "src/private-frameworks/StocksKit/CMakeLists.txt",
+      "sha256": "a43a2f1fa69d5b392f0e2a0f1669809928954ae624ba0d0da0e3a36bb85acc59"
+    },
+    {
+      "bytes": 613,
+      "path": "src/private-frameworks/StreamingZip/CMakeLists.txt",
+      "sha256": "bb835f8a6b7b8a15900ca714c09bd81a222bb01df24d2839363d130fbae20297"
+    },
+    {
+      "bytes": 457,
+      "path": "src/private-frameworks/Suggestions/CMakeLists.txt",
+      "sha256": "2ca2b97481b1bb5f78d5394954e3dc5133097ca88335f6908467c149bf96ef7f"
+    },
+    {
+      "bytes": 475,
+      "path": "src/private-frameworks/SyncedDefaults/CMakeLists.txt",
+      "sha256": "0e39d41c27638f8c27c1a4bdad750e57fcaf8c2d8580dc98e5a5a269b259e482"
+    },
+    {
+      "bytes": 495,
+      "path": "src/private-frameworks/SystemAdministration/CMakeLists.txt",
+      "sha256": "7b4ab48df0c2cb5fe61e0d12e451e1f0f4acff795fa06f05494734c62836f1f4"
+    },
+    {
+      "bytes": 476,
+      "path": "src/private-frameworks/SystemUIPlugin/CMakeLists.txt",
+      "sha256": "6ddec423f3009c2aa61689b68e844e22af830414bfb98eab748f3fb03dcd26bb"
+    },
+    {
+      "bytes": 747,
+      "path": "src/private-frameworks/TCC/CMakeLists.txt",
+      "sha256": "1c0d5d745a5a4ce36a0bc3f9ac3bb50329d733be302c62999afa7d348864e837"
+    },
+    {
+      "bytes": 463,
+      "path": "src/private-frameworks/TextComposer/CMakeLists.txt",
+      "sha256": "268b3d57e1209bd4eab66cbc4ebad547659f6e937e9b2eee697b35dd3144d714"
+    },
+    {
+      "bytes": 457,
+      "path": "src/private-frameworks/TextInputUI/CMakeLists.txt",
+      "sha256": "5ddb5be5effce4408a622e94cb02979e2356ff872456fcd971c1024b4262a252"
+    },
+    {
+      "bytes": 547,
+      "path": "src/private-frameworks/TextToSpeechVoiceBankingUI/CMakeLists.txt",
+      "sha256": "f686d4f899052d49ada248e304e0e785067749ff8ab3e7cbf38e1d9788951c72"
+    },
+    {
+      "bytes": 457,
+      "path": "src/private-frameworks/TimeMachine/CMakeLists.txt",
+      "sha256": "e2c83a34f16e134ec2452fae701fb0dc91672f2b36aa8355e060ad156a9fee8f"
+    },
+    {
+      "bytes": 439,
+      "path": "src/private-frameworks/TimeSync/CMakeLists.txt",
+      "sha256": "80d477ba201a9a499947148aa3b8bd50aea8c5037e52fed3a04e626f003990d2"
+    },
+    {
+      "bytes": 439,
+      "path": "src/private-frameworks/Timeline/CMakeLists.txt",
+      "sha256": "70660a5f300eb6efcd7a5623bc4b3009baeac85d25dd2ea65991279de8946d10"
+    },
+    {
+      "bytes": 1824,
+      "path": "src/private-frameworks/TrustedPeers/CMakeLists.txt",
+      "sha256": "585e190d8025d23c1124a4cbe309c0fd478cf98b4f50f5b6fab59f9a36e553bf"
+    },
+    {
+      "bytes": 4836,
+      "path": "src/private-frameworks/UIFoundation/CMakeLists.txt",
+      "sha256": "9279ecdc81a8b4939281a94d23ad89baf68c009232fc41a71150f6cc3e78cacd"
+    },
+    {
+      "bytes": 465,
+      "path": "src/private-frameworks/UserActivity/CMakeLists.txt",
+      "sha256": "90fa8968d5bbe2ab3d81ea44e943478a1901f97a23508845748eeb17db31ad10"
+    },
+    {
+      "bytes": 3721,
+      "path": "src/private-frameworks/ViewBridge/CMakeLists.txt",
+      "sha256": "7c8c6c9e1be331002e00117df6a1227c71bf23cd25358fe874fdeb102d5616b7"
+    },
+    {
+      "bytes": 555,
+      "path": "src/private-frameworks/iLifeMediaBrowser/CMakeLists.txt",
+      "sha256": "dbb8381e458752a06017864da9ba41a9189a01b1509beccfd527a3f012b51ccf"
+    },
+    {
+      "bytes": 463,
+      "path": "src/private-frameworks/icloudMCCKit/CMakeLists.txt",
+      "sha256": "af0efb6612ed6acca282a8137b975e0a388b43f0eb40b0c1f6204f0091063a44"
+    },
+    {
+      "bytes": 385,
+      "path": "src/private-frameworks/kperf/CMakeLists.txt",
+      "sha256": "0462376b9edb36fce7d0b23ac550c36fd7674231073861148f777d6a4f4c29cf"
+    },
+    {
+      "bytes": 475,
+      "path": "src/private-frameworks/login/CMakeLists.txt",
+      "sha256": "559180d508efda28d2c7d5b7be6508244e7a4f5a19d7f0a5031ff13e0c2c32d0"
+    },
+    {
+      "bytes": 631,
+      "path": "src/quarantine/CMakeLists.txt",
+      "sha256": "f6ba7ef51a985894a50efe5df47d36894529fcb718b1e93266d6a431e1e04154"
+    },
+    {
+      "bytes": 331,
+      "path": "src/runningboardd/CMakeLists.txt",
+      "sha256": "2dc48574846ab1a118ab2bd2eabffadd3798781ff9998cddfa9e661f28cc1fed"
+    },
+    {
+      "bytes": 310,
+      "path": "src/sandbox/CMakeLists.txt",
+      "sha256": "498ee8ecb722abe81a007d6b01fce98289e8ac7f623a5608d60665a917e2cff8"
+    },
+    {
+      "bytes": 532,
+      "path": "src/settingsd/CMakeLists.txt",
+      "sha256": "82e589b2e747d0ddf13d3143099fbf07c58fc401388bea6a7856eafb2f1e51af"
+    },
+    {
+      "bytes": 717,
+      "path": "src/shellspawn/CMakeLists.txt",
+      "sha256": "14ed7eef185e1d0a03a22689229e322e6cff0752731db2b6dc2b9a4adffd6e31"
+    },
+    {
+      "bytes": 433,
+      "path": "src/sounds/CMakeLists.txt",
+      "sha256": "4b2310e914f03b0f93b3a1e1ced93545389ffbb5a17a55e6b7a16858512de251"
+    },
+    {
+      "bytes": 13451,
+      "path": "src/startup/CMakeLists.txt",
+      "sha256": "25267da1ecba7bd153c8916b57a10a3e23db66b0f3a6b1372882df80b470866e"
+    },
+    {
+      "bytes": 9811,
+      "path": "src/startup/mldr/CMakeLists.txt",
+      "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b"
+    },
+    {
+      "bytes": 1721,
+      "path": "src/tools/CMakeLists.txt",
+      "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd"
+    },
+    {
+      "bytes": 296,
+      "path": "src/unxip/CMakeLists.txt",
+      "sha256": "a9e1bcb24ab2cf1c297d3426a66e230f3d6e966dab152a925f713d7663cdb596"
+    },
+    {
+      "bytes": 595,
+      "path": "src/usernoted/CMakeLists.txt",
+      "sha256": "ed5151a7bc3beab81ff9e19f898075a0b5e576c6d14dc676f278fa71d2947ed0"
+    },
+    {
+      "bytes": 333,
+      "path": "src/vchroot/CMakeLists.txt",
+      "sha256": "1dd1f79d58bf1426ff0496ef1452d9107f1a7026cf3fdd3f628dc180a88a8b2d"
+    },
+    {
+      "bytes": 2370,
+      "path": "src/xcselect/CMakeLists.txt",
+      "sha256": "f57c30040e6416b4609cf826f2f6fd84083686d57e1a15707fc71592975c4bcd"
+    },
+    {
+      "bytes": 1086,
+      "path": "src/xtrace/CMakeLists.txt",
+      "sha256": "0f9fd7c793895ad6c658fb15f3d88f7e374aa4e3a215f27e6497bb0d115961dd"
+    },
+    {
+      "bytes": 2098,
+      "path": "tests/adhoc-sign/CMakeLists.txt",
+      "sha256": "0364f5afd8ca83304688bf8847fd0c8144bb709ee16d8587cc29a099b6dbbf52"
+    },
+    {
+      "bytes": 3199,
+      "path": "tests/adhoc-sign/fixtures.cmake",
+      "sha256": "72a9a81214571617e685eb59acc14b30ea64d6f6440056c3877ff13157eb5123"
+    },
+    {
+      "bytes": 1541,
+      "path": "tests/android-layout.cmake",
+      "sha256": "26888ca86ce2756659dfb39df67a1ef42fcd0c2d2a8ac00291f195621620ed51"
+    },
+    {
+      "bytes": 7174,
+      "path": "tests/architecture.cmake",
+      "sha256": "cd0bde49c040c4941231caaf3fcb9a6c1a5f5026bd4806abcd27b6dadf03cdc4"
+    },
+    {
+      "bytes": 1928,
+      "path": "tests/cmake/swift-compiler-selection.cmake",
+      "sha256": "5dd02824012c0c26cec003c8e1594293c36962e4a24efec13630c8d728734874"
+    },
+    {
+      "bytes": 460,
+      "path": "tests/cmake/swift-cpu-flags.cmake",
+      "sha256": "71bfac68aaae4ff97637073813a17442477c3311dd2ea63c7b3ff0bc38cac1eb"
+    },
+    {
+      "bytes": 1789,
+      "path": "tests/libm/signbit_header.cmake",
+      "sha256": "df5b049c4476aea628a926529d0d744c9338af9795d78d53f3521beb04aa43aa"
+    },
+    {
+      "bytes": 1314,
+      "path": "tools/darwin-credential-contracts/CMakeLists.txt",
+      "sha256": "31dfde668ef7008cfa318939d4e75bf789886d3328dca8d178fc6e74e3b81613"
+    },
+    {
+      "bytes": 7480,
+      "path": "tools/upstream-sudo/CMakeLists.txt",
+      "sha256": "753d4ed546f3ba049bd82e74695fc1ba29e30252c1b24adaad280cf62336134b"
+    },
+    {
+      "bytes": 1987,
+      "path": "tools/upstream-sudo/account-contracts/CMakeLists.txt",
+      "sha256": "1754fc3753172d10cfec6f453769ac95986e04ddd34f22776467c802c51e0a87"
+    },
+    {
+      "bytes": 1958,
+      "path": "tools/upstream-sudo/command-contracts/CMakeLists.txt",
+      "sha256": "8438f52143bc37e661c07962adc816d619f2f905b54164f8cea0ff1bbb7a13ba"
+    },
+    {
+      "bytes": 2611,
+      "path": "tools/upstream-sudo/contracts/CMakeLists.txt",
+      "sha256": "059bd3bdb2875df03c44b153571d5dcf47564785465142d0f48fcfa5d836bb8b"
+    },
+    {
+      "bytes": 1491,
+      "path": "tools/upstream-sudo/credential-completion/CMakeLists.txt",
+      "sha256": "8cc15d6b53a49e083df68c51142b335039012afe784d8767da72b564d17c4050"
+    },
+    {
+      "bytes": 1497,
+      "path": "tools/upstream-sudo/credential-pairs/CMakeLists.txt",
+      "sha256": "4c3b651e3f235a466d4dc830606c52998079f3408f25a73ec7b74a7742d31c60"
+    },
+    {
+      "bytes": 1628,
+      "path": "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt",
+      "sha256": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194"
+    },
+    {
+      "bytes": 1668,
+      "path": "tools/upstream-sudo/delivery-runtime/CMakeLists.txt",
+      "sha256": "6f7e3a304ee72d442885d3426a5cbd46f9968bcfa9c7a01b88069fade8944162"
+    },
+    {
+      "bytes": 1072,
+      "path": "tools/upstream-sudo/file-attributes/CMakeLists.txt",
+      "sha256": "b2692c4ac04a340b7ad7d6d31c43b67bf7870513c00f669467587dd875c12fc5"
+    },
+    {
+      "bytes": 1234,
+      "path": "tools/upstream-sudo/file-identity/CMakeLists.txt",
+      "sha256": "380eef944a2c0e00807c0e442d4e606f21df70a298d51837bcef4759917c6f81"
+    },
+    {
+      "bytes": 2312,
+      "path": "tools/upstream-sudo/groups/CMakeLists.txt",
+      "sha256": "fe819e580dbd620181fa5df6359187dab976a6fe60e8c51c5d2bcd8d3ab9f0d0"
+    },
+    {
+      "bytes": 237,
+      "path": "tools/upstream-sudo/local-evidence/image-generation-2026-12-03/registration/source/CMakeLists.txt",
+      "sha256": "b07e2d3f79a3bb3b1e0f833e4f4d8538cb2e9d34d10b4cd50e2fefd36cb5ab24"
+    },
+    {
+      "bytes": 238,
+      "path": "tools/upstream-sudo/local-evidence/image-generation-2026-12-03/registration/source/image-generation-registration.cmake",
+      "sha256": "0d034ab3c6e01012f7338b8964e5f83ed5ba7807eb551079f9036fe1ff97faa2"
+    },
+    {
+      "bytes": 32751,
+      "path": "tools/upstream-sudo/local-evidence/impersonation-admission-2026-12-03/snapshots/final/tests/CMakeLists.txt",
+      "sha256": "ea54946fadc5208970f9b84882f6d1294bb0a352d6317e65fcf079f8d4e23df4"
+    },
+    {
+      "bytes": 32751,
+      "path": "tools/upstream-sudo/local-evidence/impersonation-admission-2026-12-03/snapshots/pre-review/tests/CMakeLists.txt",
+      "sha256": "ea54946fadc5208970f9b84882f6d1294bb0a352d6317e65fcf079f8d4e23df4"
+    },
+    {
+      "bytes": 1391,
+      "path": "tools/upstream-sudo/ordinary-ipc/CMakeLists.txt",
+      "sha256": "365a5a9b5f4f32f3f8c254b816c8215577daa5ea41f52bbb38a1d9598d10be31"
+    },
+    {
+      "bytes": 1583,
+      "path": "tools/upstream-sudo/ownership-persistence/CMakeLists.txt",
+      "sha256": "dbb573ae36494eabe0fce0dd8ce1202acd34eefedacf7af5a4b1b2fa0837e71e"
+    },
+    {
+      "bytes": 2478,
+      "path": "tools/upstream-sudo/pam-contracts/CMakeLists.txt",
+      "sha256": "995a4784c08c50d259227d8c18aebfdcbf65790bf21873f4378b24be3a014e71"
+    },
+    {
+      "bytes": 2656,
+      "path": "tools/upstream-sudo/policy/CMakeLists.txt",
+      "sha256": "140bf162b1330ade2f04ed4754c1e0f7ea708f84ecdad339ae1dce90001308a6"
+    },
+    {
+      "bytes": 2773,
+      "path": "tools/upstream-sudo/sudo-authentication/CMakeLists.txt",
+      "sha256": "c32cfc155ab9f108194489310fede65517ea847efea1874dcd489db7eff8fbf1"
+    },
+    {
+      "bytes": 789,
+      "path": "tools/upstream-sudo/install-package.cmake.in",
+      "sha256": "43dcab91e1c9f437a4e0cb8da92015bb20f3a9015147b7c0b6c06b77707cca6f"
+    },
+    {
+      "bytes": 14555,
+      "path": "tools/upstream-sudo/package_producer.py",
+      "sha256": "20add7afe8defd9e9ddf0656840fe58dd84086505e778da895a7d0ee77192e22"
+    }
+  ],
+  "source_root_commit": "791ed6fc6d407308c826287540df94df95e9fdd3",
+  "summary": {
+    "actual_normal_image_staged": false,
+    "framework_template_declarations": 9,
+    "literal_declaration_source_files": 7,
+    "literal_declarations": 47,
+    "matching_call_starts": 280,
+    "missing_literal_ancestors": 14,
+    "normal_image_complete": false,
+    "runtime_admitted": false,
+    "scanned_cmake_sources": 452,
+    "sources_with_matching_call_starts": 99
+  },
+  "uncovered_or_unresolved_install_mechanisms": [
+    {
+      "assessment": "No existing literal directory declaration or framework-template shape covers these parents. The new complete-plan generator rejects a selected child until each required parent has explicit authored values.",
+      "id": "implicit-parent-directories",
+      "paths_or_templates": [
+        "Library",
+        "System",
+        "System/Volumes",
+        "System/Library",
+        "System/Library/LaunchDaemons",
+        "bin",
+        "sbin",
+        "usr/bin",
+        "usr/sbin",
+        "usr/libexec",
+        "usr/libexec/darling",
+        "usr/share",
+        "private/var/db",
+        "private/var/db/timezone"
+      ],
+      "sources": [
+        {
+          "anchor": "foreach(guest_directory IN ITEMS",
+          "line": 490,
+          "path": "CMakeLists.txt"
+        },
+        {
+          "anchor": "COMMAND \"@CMAKE_COMMAND@\" -E make_directory",
+          "line": 42,
+          "path": "cmake/InstallSymlink.cmake"
+        }
+      ]
+    },
+    {
+      "assessment": "Both add_framework and add_separated_framework use the partial helper for selected framework entries. Shared parent links, implicit ancestor/resource directories, and source-symlink resources remain outside that helper. Its nine template declarations are not expanded by this static review.",
+      "id": "framework-helper-limits",
+      "paths_or_templates": [
+        "System/Library/Frameworks/<name>.framework/...",
+        "<parent>.framework/Frameworks",
+        "<version>/Resources/<nested parents>"
+      ],
+      "sources": [
+        {
+          "anchor": "function(_darling_declare_framework_metadata",
+          "line": 11,
+          "path": "cmake/darling_framework.cmake"
+        },
+        {
+          "anchor": "InstallSymlink(Versions/Current/Frameworks",
+          "line": 114,
+          "path": "cmake/darling_framework.cmake"
+        },
+        {
+          "anchor": "if(NOT IS_SYMLINK",
+          "line": 43,
+          "path": "cmake/darling_framework.cmake"
+        },
+        {
+          "anchor": "function(add_separated_framework",
+          "line": 216,
+          "path": "cmake/darling_framework.cmake"
+        }
+      ]
+    },
+    {
+      "assessment": "Direct library installs and additional symlinks do not call the declaration helper. Exact output names and aliases must be resolved from the selected build, then explicitly authored; bytes alone do not imply hard links.",
+      "id": "independent-libraries",
+      "paths_or_templates": [
+        "usr/lib/libgmalloc.dylib",
+        "usr/lib/system/<system_dnssd output>",
+        "usr/lib/libgcc_s.dylib"
+      ],
+      "sources": [
+        {
+          "anchor": "install(TARGETS",
+          "line": 11,
+          "path": "src/libgmalloc/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(TARGETS",
+          "line": 13,
+          "path": "src/lib/system/dnssd/CMakeLists.txt"
+        },
+        {
+          "anchor": "InstallSymlink",
+          "line": 24,
+          "path": "src/libgcc/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "assessment": "These direct target/file installs have no corresponding declaration in the scanned callsites.",
+      "id": "tools-and-daemons",
+      "paths_or_templates": [
+        "bin/darling-binfmt",
+        "usr/libexec/PlistBuddy",
+        "usr/libexec/eventmonitor",
+        "System/Library/LaunchDaemons/org.darlinghq.eventmonitor.plist"
+      ],
+      "sources": [
+        {
+          "anchor": "install(TARGETS darling-binfmt",
+          "line": 42,
+          "path": "src/startup/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(TARGETS",
+          "line": 9,
+          "path": "src/PlistBuddy/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(TARGETS",
+          "line": 9,
+          "path": "src/eventmonitor/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(FILES",
+          "line": 10,
+          "path": "src/eventmonitor/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "assessment": "The launchd executable declarations do not cover these neighboring install rules or their parents.",
+      "id": "manual-pages-and-launch-directories",
+      "paths_or_templates": [
+        "usr/share/man/man1/launchctl.1",
+        "usr/share/man/man8/launchd.8",
+        "Library/LaunchDaemons",
+        "Library/LaunchAgents"
+      ],
+      "sources": [
+        {
+          "anchor": "install(FILES",
+          "line": 11,
+          "path": "src/launchd/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(DIRECTORY",
+          "line": 14,
+          "path": "src/launchd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "assessment": "Direct application installs and the preference-pane helper install executables, plist/PkgInfo, resources and generated icons without complete per-entry metadata declarations.",
+      "id": "application-and-preference-bundles",
+      "paths_or_templates": [
+        "System/Library/CoreServices/Finder.app/Contents/...",
+        "System/Library/PreferencePanes/<pane>.prefPane/Contents/..."
+      ],
+      "sources": [
+        {
+          "anchor": "set(Finder_contents",
+          "line": 32,
+          "path": "src/Finder/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(TARGETS",
+          "line": 46,
+          "path": "src/Finder/CMakeLists.txt"
+        },
+        {
+          "anchor": "function(add_darling_prefpane",
+          "line": 19,
+          "path": "cmake/darling_prefpane.cmake"
+        },
+        {
+          "anchor": "install(TARGETS",
+          "line": 40,
+          "path": "cmake/darling_prefpane.cmake"
+        }
+      ]
+    },
+    {
+      "assessment": "Availability-dependent generated files, globbed sounds, notice/license files and certificate resources need explicit enumeration and declarations for the selected build. Native modes are not an authoring source.",
+      "id": "generated-and-globbed-resources",
+      "paths_or_templates": [
+        "System/Library/Fonts/HelveticaNeue.ttc",
+        "System/Library/Sounds/<selected name>.aiff",
+        "usr/share/licenses/...",
+        "usr/libexec/darling-hostcerts/{certsIndex.data,certsTable.data,cert.pem}"
+      ],
+      "sources": [
+        {
+          "anchor": "if (HELVETICA_NEUE_CAN_BUILD)",
+          "line": 22,
+          "path": "src/fonts/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(FILES",
+          "line": 38,
+          "path": "src/fonts/CMakeLists.txt"
+        },
+        {
+          "anchor": "file(GLOB",
+          "line": 3,
+          "path": "src/sounds/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(FILES\n",
+          "line": 15,
+          "path": "src/hostcerts/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "assessment": "These helper install paths are configuration/target-dependent and do not feed the existing partial-declaration API.",
+      "id": "generated-wrapper-and-runtime-helpers",
+      "paths_or_templates": [
+        "usr/lib/native/<wrapper>.dylib",
+        "usr/lib/swift/<runtime output>",
+        "usr/lib/darling/xtrace-mig/<output>",
+        "<PYC_DESTINATION>/<bytecode>"
+      ],
+      "sources": [
+        {
+          "anchor": "install(TARGETS",
+          "line": 61,
+          "path": "cmake/wrap_elf.cmake"
+        },
+        {
+          "anchor": "install(TARGETS swift${module}",
+          "line": 358,
+          "path": "cmake/darling_swift.cmake"
+        },
+        {
+          "anchor": "install(TARGETS ${bareName}_xtrace_mig",
+          "line": 108,
+          "path": "cmake/mig.cmake"
+        },
+        {
+          "anchor": "install(FILES",
+          "line": 23,
+          "path": "cmake/pyc.cmake"
+        }
+      ]
+    },
+    {
+      "assessment": "Debug-only generated content and install-time UUID-derived links need explicit completed-build declarations; the source template does not enumerate the names.",
+      "id": "debug-uuid-derived-links",
+      "paths_or_templates": [
+        "System/Library/Caches/dsym/files/<target>.dSYM",
+        "System/Library/Caches/dsym/uuid/<observed UUID>.dSYM"
+      ],
+      "sources": [
+        {
+          "anchor": "if (DSYMUTIL_EXE",
+          "line": 12,
+          "path": "cmake/dsym.cmake"
+        },
+        {
+          "anchor": "install(CODE",
+          "line": 23,
+          "path": "cmake/dsym.cmake"
+        }
+      ]
+    },
+    {
+      "assessment": "The add_shim family, two additional symlinks and installed Python helper lack declarations in the scanned callsites.",
+      "id": "xcselect-shim-family",
+      "paths_or_templates": [
+        "usr/bin/<listed developer shim>",
+        "usr/bin/cc",
+        "usr/bin/c++",
+        "usr/libexec/darling/clt_install.py"
+      ],
+      "sources": [
+        {
+          "anchor": "function(add_shim",
+          "line": 25,
+          "path": "src/xcselect/CMakeLists.txt"
+        },
+        {
+          "anchor": "InstallSymlink(clang",
+          "line": 66,
+          "path": "src/xcselect/CMakeLists.txt"
+        },
+        {
+          "anchor": "install(PROGRAMS",
+          "line": 23,
+          "path": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "assessment": "The root install explicitly excludes this dynamically named link from its partial catalog. Its intended link metadata and exact selected name require authoring.",
+      "id": "android-only-host-root-link",
+      "paths_or_templates": [
+        "<configured host-root segment>"
+      ],
+      "sources": [
+        {
+          "anchor": "if (DARLING_ANDROID_HOST)\n\t# Host paths",
+          "line": 462,
+          "path": "CMakeLists.txt"
+        },
+        {
+          "anchor": "outside this partial declaration catalog",
+          "line": 489,
+          "path": "CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "assessment": "The alternative provider invokes install-package.cmake.in and package_producer.py. It does not produce this new complete-image authored plan; its independent prerequisite and package restrictions remain unchanged.",
+      "id": "qualified-sudo-stage-installer",
+      "paths_or_templates": [
+        "<selected sealed sudo package payload>"
+      ],
+      "sources": [
+        {
+          "anchor": "if(DARLING_SUDO_PROVIDER STREQUAL \"qualified-stage\")",
+          "line": 6,
+          "path": "cmake/darling_sudo_provider.cmake"
+        },
+        {
+          "anchor": "execute_process(COMMAND",
+          "line": 6,
+          "path": "tools/upstream-sudo/install-package.cmake.in"
+        },
+        {
+          "anchor": "def install_package",
+          "line": 192,
+          "path": "tools/upstream-sudo/package_producer.py"
+        }
+      ]
+    },
+    {
+      "assessment": "src/CMakeLists.txt includes external producers across many selected components. This root-tracked-source inventory does not recursively inspect or certify their contents. Their selected install outputs and any declarations require a separate source-bound inventory. Held libkqueue and StackPool work was not inspected.",
+      "id": "external-subdirectories",
+      "paths_or_templates": [
+        "external/dyld",
+        "external/libc",
+        "external/files",
+        "external/shell_cmds",
+        "external/file_cmds",
+        "external/libsystem"
+      ],
+      "sources": [
+        {
+          "anchor": "add_subdirectory(external/dyld)",
+          "line": 385,
+          "path": "src/CMakeLists.txt"
+        },
+        {
+          "anchor": "add_subdirectory(external/files)",
+          "line": 454,
+          "path": "src/CMakeLists.txt"
+        },
+        {
+          "anchor": "add_subdirectory(external/shell_cmds)",
+          "line": 482,
+          "path": "src/CMakeLists.txt"
+        }
+      ]
+    }
+  ]
+}

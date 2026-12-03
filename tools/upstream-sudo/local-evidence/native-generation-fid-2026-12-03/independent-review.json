@@ -1,0 +1,75 @@
+{
+  "attempt": 1,
+  "broader_qualification_promoted": false,
+  "fid": {
+    "cleanup_verified": true,
+    "features_passed": 27,
+    "features_required": 27,
+    "flags": 4608,
+    "handle_bytes": 32,
+    "handle_type": 248,
+    "job_id": 144351094392,
+    "optional_held_unlinked_reencodings_passed": 2,
+    "profile": "indexed-fid",
+    "records": 61,
+    "required_handle_observations": 29,
+    "source_tools_lower_outer_unchanged": true,
+    "successful_captures": 31,
+    "symlink_link_counts": [
+      1,
+      1,
+      1
+    ]
+  },
+  "format": 1,
+  "historical_export": {
+    "failed": 2,
+    "failed_features": [
+      "native_modes_and_owners_preserved_across_remount",
+      "native_object_metadata_matches_fixed_operations"
+    ],
+    "passed": 25,
+    "unchanged_files": 24
+  },
+  "kind": "independent-hosted-native-results-review",
+  "limits": [
+    "Two bounded native fixtures; no published-generation to managed-mount to guest join",
+    "Publisher access denials cover protected ancestors including /root",
+    "FID identity comparison only, no open-by-handle or inode-number reuse qualification",
+    "No arbitrary kernels/backends, reboot/power loss, guest root, package lifecycle or runtime admission"
+  ],
+  "new_native_execution_by_review": false,
+  "next_profile_binding_prerequisite_satisfied": true,
+  "output_groups_verified": {
+    "fid_identity": 9,
+    "publisher": 7
+  },
+  "publisher": {
+    "actual_denials": "EACCES",
+    "cleanup_reaping_verified": true,
+    "features_passed": 18,
+    "features_required": 18,
+    "generations": 2,
+    "job_id": 144351093111,
+    "ordinary_actor_capabilities_zero": true,
+    "ordinary_actor_uid_gid": 1001,
+    "source_tools_stable": true
+  },
+  "reviewer": "/root/fid_candidate_review",
+  "run_id": 47134019353,
+  "source_commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "source_tree": "ce8499991a3900c8fbf8bca5a819bc1265f58b8e",
+  "verdict": "both-native-controls-verified",
+  "workers": {
+    "fid_identity": {
+      "decoded_log_sha256": "0863af9e0f4b8c3e768d3e038fdb9e4b6f42a87d2447f0c584227a80aaa8c1b0",
+      "region": "eastus",
+      "worker_id": "{2ae924c2-0452-4375-8716-910bfa93d4ef}"
+    },
+    "publisher": {
+      "decoded_log_sha256": "a4b16031e69479c5c460fdcd7ee5502dad73b3d591b7b1fc2c07a84747dbff3c",
+      "region": "northcentralus",
+      "worker_id": "{49aac0a8-60f2-4db7-b5df-5c6cc53250df}"
+    }
+  }
+}

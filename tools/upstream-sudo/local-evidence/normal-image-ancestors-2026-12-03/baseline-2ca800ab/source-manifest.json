@@ -1,0 +1,70 @@
+{
+  "commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "files": [
+    {
+      "bytes": 25334,
+      "path": "CMakeLists.txt",
+      "sha256": "f7e892962b4323a7e08f3ae231eeb21dce50d8a459c4092b190c9d36dc93493d"
+    },
+    {
+      "bytes": 46922,
+      "path": "tests/guest-metadata-declarations.py",
+      "sha256": "e101b08cd32ea8cb280860eb05fd8b3090c56a7e94d6f8092db00a9f5b9170d2"
+    },
+    {
+      "bytes": 18619,
+      "path": "cmake/darling_guest_metadata.cmake",
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "bytes": 11149,
+      "path": "cmake/darling_complete_image.cmake",
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "bytes": 15160,
+      "path": "cmake/guest-metadata-payloads.py",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "bytes": 2509,
+      "path": "cmake/InstallSymlink.cmake",
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "bytes": 2594,
+      "path": "cmake/darling_sudo_provider.cmake",
+      "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e"
+    },
+    {
+      "bytes": 1721,
+      "path": "src/tools/CMakeLists.txt",
+      "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd"
+    },
+    {
+      "bytes": 9811,
+      "path": "src/startup/mldr/CMakeLists.txt",
+      "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b"
+    },
+    {
+      "bytes": 18161,
+      "path": "tools/install/complete-image-envelope.py",
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "bytes": 49227,
+      "path": "tools/install/publish-image-generation.py",
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "bytes": 164851,
+      "path": "tools/install/complete-image-coverage-2026-12-03.json",
+      "sha256": "165951bf54a872aa18b0cd6fe48d5edaba86a7d55a5f925b3ceb758cadee4be8"
+    },
+    {
+      "bytes": 19230,
+      "path": "tools/install/complete-image-coverage-2026-12-03.md",
+      "sha256": "bc31e10d206e6b27075b05bab9c12c06d0e60381f5b635bcbc35545482f06c9c"
+    }
+  ]
+}

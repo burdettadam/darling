@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the actual ordinary-install declaration API with private CMake projects."""
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,11 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = ROOT / 'cmake/darling_guest_metadata.cmake'
 CMAKE = os.environ.get('CMAKE', 'cmake')
+ANCESTOR_DIRECTORIES = {
+    'Library', 'System', 'System/Library', 'System/Library/LaunchDaemons', 'System/Volumes',
+    'bin', 'private/var/db', 'private/var/db/timezone', 'sbin',
+    'usr/bin', 'usr/libexec', 'usr/libexec/darling', 'usr/sbin', 'usr/share',
+}
 
 
 def literal(value):
@@ -55,14 +61,14 @@ class GuestMetadataDeclarations(unittest.TestCase):
         self.projects = 0
         self.installs = 0
 
-    def configure(self, body, *, finalize=True, expect=True):
+    def configure(self, body, *, finalize=True, expect=True, error_prefix='Guest metadata declarations:', minimum='3.13'):
         self.projects += 1
         base = self.root / ('project-' + str(self.projects))
         source = base / 'source'
         source.mkdir(parents=True)
         build = base / 'build'
         prefix = base / 'prefix with spaces'
-        header = ('cmake_minimum_required(VERSION 3.13)\n'
+        header = ('cmake_minimum_required(VERSION ' + minimum + ')\n'
                   'project(guest_metadata_fixture NONE)\n'
                   'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME core)\n'
                   'include(' + literal(MODULE) + ')\n')
@@ -75,7 +81,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout)
         else:
             self.assertNotEqual(result.returncode, 0, result.stdout)
-            self.assertIn('Guest metadata declarations:', result.stdout)
+            self.assertIn(error_prefix, result.stdout)
         return project
 
     def command(self, *arguments, env=None):
@@ -179,18 +185,30 @@ class GuestMetadataDeclarations(unittest.TestCase):
             self.assertEqual(set(entry), expected)
         return {entry['path']: entry for entry in result['entries']}
 
-    def test_actual_core_layout_installs_28_partial_declarations(self):
+    def core_layout(self):
         source = (ROOT / 'CMakeLists.txt').read_text()
         start = source.index('install(DIRECTORY DESTINATION libexec/darling/private)\n')
         end = source.index('\nadd_subdirectory(src)', start)
-        body = ('include(' + literal(ROOT / 'cmake/InstallSymlink.cmake') + ')\n'
-                'set(DARLING_ANDROID_HOST FALSE)\n' + source[start:end]
-                + '\ndarling_install_guest_metadata_declarations()\n')
+        return ('include(' + literal(ROOT / 'cmake/InstallSymlink.cmake') + ')\n'
+                'set(DARLING_ANDROID_HOST FALSE)\n' + source[start:end] + '\n')
+
+    def test_actual_core_layout_installs_42_partial_declarations(self):
+        body = self.core_layout() + 'darling_install_guest_metadata_declarations()\n'
         project = self.configure(body, finalize=False)
         destination = self.install(project, 'core')
         entries = self.catalog(destination, installed=True)
-        self.assertEqual(len(entries), 28)
-        self.assertEqual(sum(entry['type'] == 'directory' for entry in entries.values()), 14)
+        original_paths = {
+            'private', 'private/etc', 'private/var', 'Volumes', 'Volumes/SystemRoot', 'proc',
+            'private/var/root', 'private/var/run', 'usr', 'usr/local', 'usr/local/share',
+            'Library/Preferences', 'private/tmp', 'private/var/tmp', 'etc', 'var', 'tmp', 'dev',
+            'private/etc/resolv.conf', 'private/etc/machine-id', 'private/etc/nsswitch.conf',
+            'System/Volumes/Data', 'Volumes/DarlingEmulatedDrive', 'private/var/run/syslog',
+            'private/etc/mtab', 'private/etc/localtime', 'usr/share/zoneinfo',
+            'private/var/db/timezone/zoneinfo',
+        }
+        self.assertEqual(set(entries), original_paths | ANCESTOR_DIRECTORIES)
+        self.assertEqual(len(entries), 42)
+        self.assertEqual(sum(entry['type'] == 'directory' for entry in entries.values()), 28)
         self.assertEqual(sum(entry['type'] == 'symlink' for entry in entries.values()), 14)
         lower = destination / 'libexec/darling'
         for path, entry in entries.items():
@@ -199,6 +217,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 self.assertEqual((entry['uid'], entry['gid']), (0, 0))
                 if entry['type'] == 'directory':
                     self.assertTrue(stat.S_ISDIR(observed.st_mode))
+                    self.assertEqual((observed.st_uid, observed.st_gid), (os.getuid(), os.getgid()))
                     wanted = '1777' if path in ('private/tmp', 'private/var/tmp') else '0755'
                     self.assertEqual(entry['mode'], wanted)
                     self.assertEqual(stat.S_IMODE(observed.st_mode), int(wanted, 8))
@@ -211,11 +230,138 @@ class GuestMetadataDeclarations(unittest.TestCase):
         self.assertIn('private/var/run', entries)
         self.assertNotIn('var/root', entries)
         self.assertNotIn('var/run', entries)
-        self.assertNotIn('System', entries)  # Implicitly installed parent; not implicitly declared.
-        self.assertNotIn('Library', entries)
+        for path in ANCESTOR_DIRECTORIES:
+            self.assertEqual(entries[path], {'path': path, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        self.assertNotIn('System/Library/Frameworks', entries)  # Other producers' undeclared parents remain partial.
         self.assertNotIn('usr/bin/sudo', entries)
         self.assertEqual(entries['dev']['target'], '/Volumes/SystemRoot/dev')
         self.assertFalse((self.install(project, 'core_native') / 'share/darling/guest-metadata').exists())
+
+    def ancestor_composition(self):
+        # Use the real base/tools/loader install and declaration bodies. Only
+        # compilation/linking is replaced by tiny native C executables; none is
+        # a guest qualification artifact or executed by this control.
+        source = (ROOT / 'src/startup/mldr/CMakeLists.txt').read_text()
+        start = source.index('install(TARGETS mldr DESTINATION')
+        native_loader = source[start:source.index('\nconfigure_file(', start)]
+        return (self.core_layout() + self.program_prelude()
+                + 'file(MAKE_DIRECTORY "${CMAKE_SOURCE_DIR}/cmake")\n'
+                'configure_file(' + literal(ROOT / 'cmake/darling_sudo_provider.cmake')
+                + ' "${CMAKE_SOURCE_DIR}/cmake/darling_sudo_provider.cmake" COPYONLY)\n'
+                'function(target_link_libraries)\nendfunction()\n'
+                'set(COMPONENT_cli TRUE)\nset(COMPONENT_gui TRUE)\n'
+                'include(' + literal(ROOT / 'src/tools/CMakeLists.txt') + ')\n'
+                'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME core_native)\n'
+                'add_darling_executable(mldr)\n' + native_loader + '\n')
+
+    def test_shared_ancestor_composition_preserves_component_selection(self):
+        project = self.configure(self.ancestor_composition())
+        self.build(project)
+        expected = {'core': 42, 'cli': 8, 'gui': 1, 'core_native': 2}
+        catalogs = {component: self.catalog(project.build, component) for component in expected}
+        self.assertEqual({name: len(rows) for name, rows in catalogs.items()}, expected)
+        seen = set()
+        for component, entries in catalogs.items():
+            self.assertFalse(seen & entries.keys(), 'a shared ancestor was declared by two components')
+            seen.update(entries)
+            self.assertEqual(ANCESTOR_DIRECTORIES & entries.keys(), ANCESTOR_DIRECTORIES if component == 'core' else set())
+        for component in (None, 'core', 'cli', 'gui', 'core_native'):
+            with self.subTest(component=component):
+                destination = self.install(project, component)
+                metadata = destination / 'share/darling/guest-metadata'
+                selected = set(expected) if component is None else {component}
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, selected)
+                for name in selected:
+                    self.assertEqual(self.catalog(destination, name, installed=True), catalogs[name])
+                self.assertEqual((metadata / 'generation.manifest').exists(), component is None)
+                self.assertFalse((metadata / 'payloads.manifest').exists())
+                self.assertFalse((destination / 'image.json').exists())
+                if component in ('cli', 'gui', 'core_native'):
+                    self.assertFalse((metadata / 'core.json').exists())
+                    for path in ('usr/bin',) if component != 'core_native' else ('bin', 'usr/libexec/darling'):
+                        self.assertTrue((destination / 'libexec/darling' / path).is_dir())
+
+    def test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse(self):
+        for fields in (record('usr/bin', component='cli'),
+                       record('usr/bin', uid='7', mode='0700', component='gui'),
+                       record('usr/bin', kind='symlink', component='core_native', target='elsewhere')):
+            with self.subTest(fields=fields):
+                project = self.configure(self.core_layout() + call(fields), expect=False)
+                self.assertIn('duplicate physical PATH usr/bin', ' '.join(project.result.stdout.split()))
+        for path in ('var/db', 'System/Volumes/Data/usr/bin'):
+            with self.subTest(path=path):
+                project = self.configure(self.core_layout() + call(record(path)), expect=False)
+                self.assertIn('non-directory ancestor', ' '.join(project.result.stdout.split()))
+
+    def complete_ancestor_fixture(self, components):
+        return ('include(' + literal(ROOT / 'cmake/darling_complete_image.cmake') + ')\n'
+                + self.ancestor_composition() + 'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 '
+                + ' '.join('COMPONENT ' + component for component in components) + ')\n'
+                'darling_install_guest_metadata_payloads()\n')
+
+    def test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths(self):
+        self.assertNotEqual(os.geteuid(), 0, 'this control requires an ordinary installer, not native root')
+        project = self.configure(self.complete_ancestor_fixture(('core', 'cli', 'gui', 'core_native')),
+                                 finalize=False, minimum='3.14')
+        self.build(project)
+        destination = self.install(project)
+        module_spec = importlib.util.spec_from_file_location('actual_ancestor_envelope', ROOT / 'tools/install/complete-image-envelope.py')
+        envelope = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(envelope)
+
+        def staged(name):
+            stage = self.root / name
+            stage.mkdir(mode=0o700)
+            copied = {}
+            def independent_copy(source, target):
+                observed = os.stat(source, follow_symlinks=False)
+                identity = observed.st_dev, observed.st_ino
+                if identity in copied:
+                    os.link(copied[identity], target)
+                    return target
+                result = shutil.copy2(source, target, follow_symlinks=False)
+                copied[identity] = target
+                return result
+            shutil.copytree(destination / 'libexec/darling', stage / 'tree', symlinks=True, copy_function=independent_copy)
+            shutil.copytree(destination / 'share/darling/guest-metadata', stage / 'metadata', symlinks=True)
+            for path in (stage / 'tree', stage / 'metadata'):
+                path.chmod(0o700)
+            return stage
+
+        declarations = project.build / 'guest-image/declarations.json'
+        plan = json.loads(declarations.read_bytes())
+        self.assertEqual(plan['components'], ['cli', 'core', 'core_native', 'gui'])
+        self.assertEqual(plan['regular_aliases'], [])
+        self.assertFalse(plan['installation_complete'])
+        positive = staged('complete-ancestor-fixture')
+        receipt = envelope.complete(positive, declarations, 'c' * 32)
+        self.assertTrue(receipt['completed'])
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (53, 11))
+        self.assertFalse(receipt['native_root_protection_observed'])
+        for flag in envelope.contract.FALSE_QUALIFICATIONS:
+            self.assertIs(receipt[flag], False)
+        core = json.loads((positive / 'metadata/core.json').read_bytes())
+        self.assertEqual(core['coverage'], 'partial')
+        self.assertFalse(core['runtime_admitted'])
+        for entry in core['entries']:
+            if entry['path'] in ANCESTOR_DIRECTORIES:
+                observed = (positive / 'tree' / entry['path']).stat()
+                self.assertEqual(observed.st_uid, os.geteuid())
+                self.assertEqual(entry['uid'], 0)
+                self.assertNotEqual(observed.st_uid, entry['uid'])
+        unknown = staged('unknown-path-fixture')
+        (unknown / 'tree/unknown-payload').write_bytes(b'not declared by the selected producers')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'exactly covered'):
+            envelope.complete(unknown, declarations, 'd' * 32)
+        self.assertFalse((unknown / 'image.json').exists())
+
+    def test_complete_child_component_selection_requires_explicit_core_ancestors(self):
+        for component in ('cli', 'gui', 'core_native'):
+            with self.subTest(component=component):
+                project = self.configure(self.complete_ancestor_fixture((component,)), finalize=False,
+                                         expect=False, error_prefix='Complete image declarations:', minimum='3.14')
+                self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
 
     def test_explicit_values_are_independent_of_native_ownership_and_modes(self):
         body = ('file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/payload" "ordinary data")\n'

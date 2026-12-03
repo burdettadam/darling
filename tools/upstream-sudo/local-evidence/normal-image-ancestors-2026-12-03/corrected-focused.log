@@ -1,0 +1,10 @@
+test_actual_core_layout_installs_42_partial_declarations (__main__.GuestMetadataDeclarations.test_actual_core_layout_installs_42_partial_declarations) ... ok
+test_shared_ancestor_composition_preserves_component_selection (__main__.GuestMetadataDeclarations.test_shared_ancestor_composition_preserves_component_selection) ... ok
+test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (__main__.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) ... ok
+test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths (__main__.GuestMetadataDeclarations.test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths) ... ok
+test_complete_child_component_selection_requires_explicit_core_ancestors (__main__.GuestMetadataDeclarations.test_complete_child_component_selection_requires_explicit_core_ancestors) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.919s
+
+OK

@@ -423,6 +423,22 @@ install(DIRECTORY DESTINATION libexec/darling/private/etc)
 install(DIRECTORY DESTINATION libexec/darling/private/var)
 install(DIRECTORY DESTINATION libexec/darling/private/tmp)
 install(DIRECTORY DESTINATION libexec/darling/private/var/tmp)
+
+# Shared physical ancestors have one explicit owner in the core catalog, even
+# when their children are installed by cli, gui or core_native. These are
+# authored guest values; native creation/ownership never supplies metadata.
+foreach(guest_directory IN ITEMS
+	Library System System/Library System/Library/LaunchDaemons System/Volumes
+	bin private/var/db private/var/db/timezone sbin
+	usr/bin usr/libexec usr/libexec/darling usr/sbin usr/share)
+	install(DIRECTORY DESTINATION "libexec/darling/${guest_directory}"
+		DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+			GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+		COMPONENT core)
+	darling_declare_guest_metadata(PATH "${guest_directory}" TYPE directory
+		UID 0 GID 0 MODE 0755 COMPONENT core)
+endforeach()
+
 # As on macOS, the shared temporary directories are world-writable with the sticky bit (the install
 # command has no way to name the sticky bit, so it is set afterwards).
 install(CODE "
@@ -492,7 +508,7 @@ install(DIRECTORY DESTINATION libexec/darling/Library/Preferences)
 # These are physical names in the lower image, not guest aliases: installation
 # through var/root and var/run reaches private/var/root and private/var/run.
 # No metadata is inferred from native ownership, modes, host exports, or names.
-# Unlisted objects (including implicit parents and the Android-only link) remain
+# Unlisted objects (including other producers' implicit parents and the Android-only link) remain
 # outside this partial declaration catalog. Nothing consumes it as authority yet.
 foreach(guest_directory IN ITEMS
 	private private/etc private/var Volumes Volumes/SystemRoot proc

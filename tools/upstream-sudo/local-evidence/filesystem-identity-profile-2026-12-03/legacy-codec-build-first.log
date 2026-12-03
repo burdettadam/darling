@@ -1,0 +1,8 @@
+/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/legacy-codec-fixture.cpp: In function ‘int main()’:
+/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/legacy-codec-fixture.cpp:13:2: error: this ‘for’ clause does not guard... [-Werror=misleading-indentation]
+   13 |  for(auto byte:bytes)std::printf("%02x",byte);std::putchar('\n');
+      |  ^~~
+/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/legacy-codec-fixture.cpp:13:47: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   13 |  for(auto byte:bytes)std::printf("%02x",byte);std::putchar('\n');
+      |                                               ^~~
+cc1plus: all warnings being treated as errors

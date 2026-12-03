@@ -1,0 +1,23 @@
+{
+  "delta_from_superseded_candidate": {
+    "added_evidence_files": 33,
+    "gitlink_updates": 1,
+    "prose_updates": 2,
+    "removals": 0
+  },
+  "entries_verified": 223,
+  "held_unit_included": false,
+  "kind": "independent-root-composition-review",
+  "manifest_sha256": "6f846496d83dba3d8e55f2c3c9a442b01fe788bb088c49d17440c4bb27d332ea",
+  "native_source_freezes_unchanged": true,
+  "new_header_correction_independently_verified": true,
+  "old_cohort_attributed_to_original_c5": true,
+  "ordinary_files_verified": 222,
+  "parent": "791ed6fc6d407308c826287540df94df95e9fdd3",
+  "prepared_tree": "ce8499991a3900c8fbf8bca5a819bc1265f58b8e",
+  "reviewer": "/root/fid_candidate_review",
+  "server_commit": "d1862bba016dc796f13343f98f78fb45390ae612",
+  "server_tree": "ff0ab5893f9addb81d5d78d10438de62a3f2b9a1",
+  "tests_rerun_by_review": 0,
+  "verdict": "approved"
+}

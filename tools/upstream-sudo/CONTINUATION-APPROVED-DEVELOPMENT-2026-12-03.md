@@ -5,15 +5,26 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
-The latest development composition adds retained pathname operations, authored
-complete-image envelopes and separately reviewed native publication/FID
-candidates. Its [results and exact evidence](PATH-AND-IMAGE-DEVELOPMENT-RESULTS-2026-12-03.md)
-record **45/45 focused drivers**, **1,096 unchanged source files**, **75/75
-acceptance controls**, and the expanded **175-name** future host requirement.
-The server is now `d1862bba016dc796f13343f98f78fb45390ae612`; XNU remains
-`59c72a5cbc6a9e666aa321ad0177ed15878c06eb`. Native execution of the two new
-candidates is pending at this source checkpoint. Production activation remains
-unavailable and all broader qualification fields remain false.
+The recovered continuation composes the already-published server identity-profile
+unit `b78e14942b8f7701d64b3540b5edbbc8d8e594ea`, the reviewed fourteen-ancestor
+installation policy, and the previously completed native publication/FID evidence.
+The [recovery checkpoint](RECOVERED-COMPOSITION-2026-12-03.md) records a new
+**46/46 focused host run** with all scoped source bytes unchanged. It does not
+supply a new full build or guest result.
+
+Published root `2ca800ab181e1a83ee18d3f817f53e11f1acf917` adds retained
+pathname operations, authored complete-image envelopes and reviewed native
+publication/FID controls. The subsequent [actual native results](NATIVE-PUBLICATION-AND-FID-RESULTS-2026-12-03.md)
+passed **18/18 production-publication observations** and **27/27 identity-only
+FID requirements** in run `47134019353:1`. The jobs used separate hosted workers
+and do not form a complete publication-to-guest execution result. The historical
+export-profile result remains 25 passed / 2 failed.
+
+The [preceding composed source evidence](PATH-AND-IMAGE-DEVELOPMENT-RESULTS-2026-12-03.md)
+records **45/45 focused drivers**, **1,096 unchanged source files** and **75/75
+acceptance controls** at its stated source inputs. Production activation remains
+unavailable and all broader qualification fields remain false. XNU remains
+`59c72a5cbc6a9e666aa321ad0177ed15878c06eb`.
 
 A subsequent combined-header audit identified and corrected a duplicate enum
 name that the 45-driver cohort did not cover. The current server pin includes
@@ -49,16 +60,18 @@ It is not a passing runtime observation.
 | Scoped Thread admission and MachPort refusal | Server `5fe02e1f8ee25f76b2b8cd4d40672e728da06459` | 20/20 admission controls in both worker modes, 27/27 caller controls and nine focused CTests passed; exact unpublished candidate fails two added controls |
 | Development filesystem operation and record component | Server `46ca29cc770a4b3866ac5b885e122ad2891343f2`; [source and results](FILESYSTEM-AUTHORITY-RESULTS-2026-12-03.md) | 204/204 ordinary and ASan/UBSan controls; exact unpublished path-bound candidate passes 9/30 versus corrected 30/30; production activation remains unavailable |
 | Source-bound development decision and independent guest fixture | Root `af466d6467f551fd0074f92577d1b589128c550d` | 15 decision/input tests, 26 host fixture tests and 75 acceptance tests passed; actual published development decision validated; no guest result supplied |
-| Native managed-volume discriminator and API correction | Root `9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`, then `9729c2a19a191e4065b97828339d4b5dbf9f03db` | Corrected native execution measured all 27 requirements: 25 passed, two metadata requirements failed; all qualification fields remain false |
-| Independent installation-generation publisher | Root `08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc`; [frozen source and results](IMAGE-GENERATION-RESULTS-2026-12-03.md) | 38 ordinary controls, exact root CTest registration and 75 acceptance controls passed; actual native-root publication and runtime admission remain unqualified |
+| Native managed-volume discriminator and API correction | Root `9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`, then `9729c2a19a191e4065b97828339d4b5dbf9f03db` | Historical corrected Export execution measured all 27 requirements: 25 passed, two metadata requirements failed; that result remains unchanged |
+| Independent installation-generation publisher | Root `08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc`; [frozen source and results](IMAGE-GENERATION-RESULTS-2026-12-03.md) | 38 ordinary controls and exact registration passed; later root `2ca800a` supplies the separate 18/18 real native production-publication fixture; full installation/runtime admission remains unqualified |
+| Native production publication and identity-only FID | Root `2ca800ab181e1a83ee18d3f817f53e11f1acf917`; [actual execution and independent replay](NATIVE-PUBLICATION-AND-FID-RESULTS-2026-12-03.md) | Publisher 18/18 and FID 27/27 passed; all 31 actual FID captures succeeded; two unselected generations were protected and then removed with the private fixture; wider qualifications remain false |
 
 The matching component branches are `work/sudo-runtime-foundations` in
 `burdettadam/darlingserver` and `work/sudo-owner-denial` in
 `burdettadam/darling-xnu`. Root composition remains on
 `burdettadam/darling:work/sudo-metadata-exec-batch`. All publication remains on
 the user's forks. No upstream communication or new full Darling CI run was
-performed for these units. Two bounded native managed-volume jobs used the
-existing approved public runner workflow; their failures remain recorded.
+performed for these units. The earlier bounded native managed-volume failures
+remain recorded. The later publication/FID workflow used the existing approved
+environment and two standard public workers; both jobs passed.
 
 ## Saved-ID rule and runtime evidence
 
@@ -78,10 +91,10 @@ and after execution, exact component/source inputs, and the separate guest
 status/XML. A development approval cannot fill that gate.
 
 The actual saved-ID decision command was re-executed against published root
-`42e8b558cad6c8a32184427d1b812282d0101a6d` and its matching component pins. It
+`2ca800ab181e1a83ee18d3f817f53e11f1acf917` and its matching component pins. It
 returned exit **0** with `development_rule_approved=true`; both
 `runtime_qualified` and `native_target_qualified` remain **false**. The
-[exact decision receipt](local-evidence/approved-composition-2026-12-03/42e8b55-decision.json)
+[exact decision receipt](local-evidence/native-generation-fid-2026-12-03/published-development-decision.json)
 binds the root, server and XNU source files and retains the historical native
 review identity.
 
@@ -97,11 +110,20 @@ mutation routes remain unjoined.
 The complete-envelope input producer now consumes authored root, component and
 alias declarations and verifies an actual completed stage. It does not infer
 intended guest metadata or make existing normal-image authoring complete. The
-[source inventory](../install/complete-image-coverage-2026-12-03.md) records the
-remaining fourteen ancestor declarations and thirteen installation mechanisms.
-Its 34 controls include actual CMake installation and downstream development
-publication. Real native-root publication is the separate reviewed candidate in
-the new bounded workflow.
+[historical source inventory](../install/complete-image-coverage-2026-12-03.md)
+records the original fourteen missing literal ancestors and thirteen unresolved
+installation mechanisms. The [new explicit ancestor policy](../install/normal-image-ancestor-policy.md)
+now authors those fourteen physical directories in `core` as guest 0:0/0755,
+with matching real install rules. Its 45 declaration controls passed, including
+a real 53-entry bounded installation/envelope fixture and preserved child-only
+refusals. Normal-image authoring still has the broader inventory's unresolved
+mechanisms and no normal-root complete-image hook. The inventory remains a
+historical source snapshot.
+
+The envelope producer's 34 controls include actual CMake installation and
+downstream development publication. The separate native production fixture
+now supplies 18 passing publication observations; it does not make the normal
+installation complete or select a generation.
 
 The resolver now holds each existing ancestor, symlink and final object during
 walking. Relative cwd/dirfd inputs are duplicated before obtaining a display
@@ -238,7 +260,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **175 unique host test names** and
+Future complete compositions require **176 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.
@@ -259,16 +281,21 @@ The [source-backed filesystem assessment](FILESYSTEM-AUTHORITY-ASSESSMENT-2026-1
 selects a fresh managed-volume engine for development and identifies a
 candidate indexed OverlayFS configuration with an immutable lower generation.
 The [native discriminator results](MANAGED-VOLUME-BACKEND-RESULTS-2026-12-03.md)
-now establish the specified opaque-handle and data relationships on the observed
-configuration. The first run's invalid 256-byte API request remains preserved;
-the corrected run made all required handles available and passed 25 requirements.
-Both original metadata requirements still fail because a symlink's native link
-count changes from one to two across remount. The new internal operation/record
-component owns logical namespace accounting along with explicit guest metadata;
-that design does not waive either failed native requirement. It cannot activate
-a partial stat view. The current production backend and its older alias-divergence
-result are unchanged. Fresh-generation publication in an actual trusted native
-context, selection, full runtime admission and migration have not been executed.
+establish the historical corrected Export profile's 25 passing requirements and
+two native metadata failures. The first run's invalid 256-byte request is also
+preserved. The later [identity-only execution](NATIVE-PUBLICATION-AND-FID-RESULTS-2026-12-03.md)
+passed the same 27 requirements with one fixed `index=on,nfs_export=off` recipe
+and `AT_EMPTY_PATH | AT_HANDLE_FID` requests. Its symlink link count stays one
+across the observed rename and remount. That new profile does not retroactively
+pass either historical Export failure.
+
+The internal operation/record component owns logical namespace accounting along
+with explicit guest metadata. It cannot activate a partial stat view. The
+current production backend and its older alias-divergence result are unchanged.
+Fresh-generation publication has now executed in the bounded native-root fixture,
+but complete normal-image publication, selection, full runtime admission and
+migration remain unexecuted. The two successful native jobs did not share an
+installed generation or mounted backing tree.
 Actual fork-boundary activation, independent exec completion, unchanged sudo,
 policy/PAM, command/terminal controls, normal-path delivery, and real package
 fresh install/upgrade/removal/rollback still require their own observations.

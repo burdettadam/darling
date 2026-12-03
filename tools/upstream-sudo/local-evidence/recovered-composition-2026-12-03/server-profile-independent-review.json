@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "reviewer": "/root/native_backend_independent_review",
+  "reviewed_at_utc": "2026-12-03T15:41:32Z",
+  "component": "Explicit NativeHandleProfile binding in development filesystem records and authority",
+  "decision": "approved_for_bounded_component_publication",
+  "blocking_findings": [],
+  "repository": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "baseline_server_commit": "d1862bba016dc796f13343f98f78fb45390ae612",
+  "prepared_tree": "3f8eb96a29de3e0a233e81c6f623fbb0840273ee",
+  "prepared_tree_verification": "Exact changed-path set is the ten manifest files; every prepared-tree blob matches the frozen file size and SHA256.",
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/frozen-manifest.json",
+      "sha256": "467fab6167da570504f1e86b9d9c4283d1cf3378767ef6880f669497b590361e"
+    },
+    {
+      "path": "/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/index.json",
+      "sha256": "ba0a2be38731ff2135ff8fe0d6d2c7212b322978d353d0b589b0ec9951faf49d"
+    },
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/filesystem-identity-profile-results.json",
+      "sha256": "5f8cc3e50a5ebd662acec1898c20cad1ddce4b4726203657504e7df59eb4e316"
+    }
+  ],
+  "production_sources": [
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "00c3708e34a46c7a2a5727fd13fe475faf87f410b3b42d0d21b39da9df6a6f40"
+    },
+    {
+      "path": "src/filesystem-records.cpp",
+      "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "sha256": "a5f852f3a77af45101fc2fe188b9566a5502d6efdd277792de4e5730fb2066a5"
+    }
+  ],
+  "source_findings": [
+    "The closed Export=1 / IdentityOnly=2 enum is appended with Export defaults in Key, Snapshot and ComponentVolume; existing aggregate initializers keep their meaning.",
+    "Key equality and ordering include the profile. Validation rejects unknown profiles and mixed domains in the snapshot root, records and edge endpoints.",
+    "The existing captureKey overload delegates to Export. The explicit overload maps to a single bounded request with AT_EMPTY_PATH or AT_EMPTY_PATH|AT_HANDLE_FID; no retry or fallback exists.",
+    "All five authority capture sites use the selected profile copied into the internal configuration. No authority capture site silently uses the default overload.",
+    "Resume opens and reads the store, rejects an unclean checkpoint and checks profile equality before any handle capture. Mismatch returns ESTALE without native capture or publication.",
+    "Export serialization remains DLMREC01. Canonical DLMREC02 requires explicit profile 2 at byte offset 18; the decoder applies that domain to all keys and rejects V2/Export or unknown combinations.",
+    "The new profile control compiles the actual production translation units and both existing Object and retained-path headers. The standalone dispatcher and single new CTest are coherent.",
+    "The raw Store serializer remains ordinary-owner writable and is not an authorization boundary. The documentation correctly limits cross-profile reuse refusal to authority admission/resume.",
+    "Production activation remains EOPNOTSUPP; no startup, guest adapter, descriptor adoption, mount policy, trusted admission or held-unit changes occur."
+  ],
+  "evidence_verification": {
+    "manifest_current_and_candidate_files": 10,
+    "complete_index_files": 56,
+    "complete_index_total_bytes": 637552,
+    "index_file_set_complete_except_self": true,
+    "receipt_source_rows": 9,
+    "receipt_unchanged_support_rows": 18,
+    "support_files_match_baseline_git_objects": true,
+    "baseline_production_files_match_exact_git_objects": 6,
+    "final_run_source_capture_counts": {
+      "profile-current": 14,
+      "profile-sanitized": 14,
+      "authority-current": 19,
+      "path-current": 17,
+      "cmake-configure": 14,
+      "cmake-build": 14,
+      "ctest": 14
+    },
+    "all_captured_before_after_rows_stable_and_match_current_source": true,
+    "receipt_raw_logs_commands_additional_receipts_and_cmake_fixture_hashes_verified": true,
+    "actual_cmake_fixture_matches_frozen_copy": true,
+    "public_header_hashes_match_frozen_abi_receipt": true,
+    "initial_and_final_production_sources_identical": true,
+    "initial_to_final_test_delta": "Only two actual forwarded EBADF controls and the accepted-to-component_success observation label clarification.",
+    "baseline_fixture_first_failure": "Preserved fixture-only misleading-indentation compile failure; not a product runtime defect.",
+    "legacy_golden": {
+      "bytes": 449,
+      "sha256": "54cd490dc76cf64458070776710cf40d5f74d758b1f603ba306cab2141ae9a1b",
+      "embedded_test_bytes_match_archived_baseline_output": true,
+      "embedded_record_digest_verified": true
+    }
+  },
+  "observed_validation_results": {
+    "initial_profile": {
+      "passed": 102,
+      "total": 102
+    },
+    "current_profile": {
+      "passed": 104,
+      "total": 104,
+      "distinct_pass_labels": 104
+    },
+    "current_profile_asan_ubsan": {
+      "passed": 104,
+      "total": 104,
+      "leak_scanning": false
+    },
+    "preserved_authority": {
+      "passed": 204,
+      "total": 204,
+      "records": 47,
+      "account": 2,
+      "authority": 124,
+      "fresh_exec": 1,
+      "path_bound": 30
+    },
+    "preserved_path": {
+      "passed": 157,
+      "total": 157,
+      "context": 50,
+      "resolver": 107
+    },
+    "actual_cmake_ctest": {
+      "passed": 1,
+      "total": 1,
+      "constituent_controls": 104
+    },
+    "checks": [
+      "All reported totals reconcile with raw PASS lines and suite summaries; no failing or blocked final control is concealed.",
+      "Positive wrapper paths forward actual name_to_handle_at calls. The wrapper never fabricates a successful handle.",
+      "Actual forwarded EBADF errors are distinguished from one-call injected EINVAL/EOPNOTSUPP/EOVERFLOW refusals.",
+      "Both stored/requested profile mismatch directions observe zero calls and forwards, unchanged closed output/status, byte-identical store and no pending record, followed by successful correct-profile resume.",
+      "Actual directory, regular and literal-symlink captures, data mutation, alias/rename, clean close and fresh-executable resume are exercised for each profile."
+    ]
+  },
+  "limitations": [
+    "This review approves the bounded development component, not production activation or complete guest/package qualification.",
+    "Local ordinary-filesystem observations do not certify the separate hosted indexed OverlayFS recipe.",
+    "No opening-by-handle guarantee, new privilege or native-owner protection is introduced.",
+    "The absent-AT_HANDLE_FID branch was reviewed in source but not executed; it makes no tested compatibility claim.",
+    "Internal C++ layouts change and require consumer rebuilds; DLMREC01 wire/source compatibility is not a binary ABI promise.",
+    "ASan/UBSan evidence excludes leak scanning.",
+    "Existing authority/path assumptions and limits, including no concurrent external native writer and no crash-recovery claim, remain."
+  ],
+  "reviewer_actions": {
+    "source_and_evidence_read_only": true,
+    "tests_rerun": false,
+    "privileged_operations": false,
+    "held_units_inspected": false,
+    "commits_or_publication": false,
+    "only_artifact_written": "/workspace/scratch/4f20db6481f9/filesystem-profile-independent-review.json"
+  }
+}

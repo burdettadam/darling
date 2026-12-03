@@ -1,0 +1,30 @@
+{
+  "git": {
+    "path": "/usr/bin/git",
+    "sha256": "8fb7c4c2a0e5ec847626098c2a375ff01d6a9e5f81352e3ae56f30b41ec850cd",
+    "target": "/usr/bin/git"
+  },
+  "kernel": {
+    "machine": "x86_64",
+    "node": "runnervm5g69j",
+    "processor": "",
+    "release": "7.0.0-1020-azure",
+    "system": "Linux",
+    "version": "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026"
+  },
+  "python3": {
+    "path": "/usr/bin/python3",
+    "sha256": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd",
+    "target": "/usr/bin/python3.14"
+  },
+  "sudo": {
+    "path": "/usr/bin/sudo",
+    "sha256": "cae93ae43f5e0917a86ca2524d9b53e6d24c7ff02d67057aec862f9de1150cff",
+    "target": "/usr/lib/cargo/bin/sudo"
+  },
+  "timeout": {
+    "path": "/usr/bin/timeout",
+    "sha256": "27a7d8f6a005702618e92c88f20b829d38247ad3369e0c35b1ff219d15194bd1",
+    "target": "/usr/lib/cargo/bin/coreutils/timeout"
+  }
+}

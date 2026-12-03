@@ -1,0 +1,93 @@
+{
+  "all_broader_qualifications_false": true,
+  "fid": {
+    "handle_count": 31,
+    "handle_errors": 0,
+    "handle_flags": 4608,
+    "handle_shapes": [
+      [
+        248,
+        32
+      ]
+    ],
+    "job_id": 144351094392,
+    "lower_unchanged": true,
+    "native_cleanup_verified": true,
+    "outer_inputs_unchanged": true,
+    "passed_features": 27,
+    "private_root_removed": true,
+    "profile": "indexed-fid",
+    "records": 61,
+    "required_features": 27,
+    "source_and_tools_stable": true,
+    "source_files": 6,
+    "symlink_observations": [
+      {
+        "data_hex": "736f75726365",
+        "gid": 0,
+        "mode": 511,
+        "nlink": 1,
+        "object": "symlink",
+        "phase": "initial",
+        "uid": 0
+      },
+      {
+        "data_hex": "736f75726365",
+        "gid": 0,
+        "mode": 511,
+        "nlink": 1,
+        "object": "symlink",
+        "phase": "symlink-renamed",
+        "uid": 0
+      },
+      {
+        "data_hex": "736f75726365",
+        "gid": 0,
+        "mode": 511,
+        "nlink": 1,
+        "object": "symlink",
+        "phase": "remounted",
+        "uid": 0
+      }
+    ]
+  },
+  "guest_or_full_build_executed": false,
+  "kind": "root-independent-replay-of-hosted-native-receipts",
+  "new_native_execution_by_replay": false,
+  "publisher": {
+    "all_children_reaped": true,
+    "generations_published": 2,
+    "job_id": 144351093111,
+    "native_fixture_removed": true,
+    "native_payload_hash_verified": true,
+    "ordinary_actor": {
+      "capabilities": {
+        "CapAmb": 0,
+        "CapEff": 0,
+        "CapInh": 0,
+        "CapPrm": 0
+      },
+      "gids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ],
+      "groups": [],
+      "no_new_privileges": 1,
+      "uids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ]
+    },
+    "passed_features": 18,
+    "required_features": 18,
+    "source_and_tools_stable": true,
+    "source_files": 9
+  },
+  "run_attempt": 1,
+  "run_id": 47134019353,
+  "source_commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917"
+}

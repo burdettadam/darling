@@ -1,0 +1,153 @@
+UpdateCTestConfiguration  from :/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/DartConfiguration.tcl
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 68
+    Start 68: darlingserver_filesystem_identity_profile
+
+68: Test command: /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_filesystem_identity_profile_test"
+68: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+68: Test timeout computed to be: 60
+68: PASS: default Export reproduces exact published DLMREC01 bytes
+68: PASS: legacy bytes decode into Export for every key and re-encode unchanged
+68: PASS: omitted profile fields preserve Export source defaults
+68: PASS: closed enum accepts its two named domains
+68: PASS: identical synthetic handle bytes in different profiles remain distinct ordered identities
+68: PASS: profile participates in map identity
+68: PASS: IdentityOnly uses explicit canonical V2 profile byte
+68: PASS: V2 binds root, records and edges to the declared identity-only profile
+68: PASS: V2 refuses noncanonical profile 0 without output publication
+68: PASS: V2 refuses noncanonical profile 1 without output publication
+68: PASS: V2 refuses noncanonical profile 3 without output publication
+68: PASS: V2 refuses noncanonical profile 255 without output publication
+68: PASS: unknown enum cannot become a valid key: 0
+68: PASS: unknown snapshot enum refuses without overwriting bytes: 0
+68: PASS: unknown enum cannot become a valid key: 3
+68: PASS: unknown snapshot enum refuses without overwriting bytes: 3
+68: PASS: unknown enum cannot become a valid key: 255
+68: PASS: unknown snapshot enum refuses without overwriting bytes: 255
+68: PASS: Export: mixed-profile graph refuses at location 0
+68: PASS: Export: mixed-profile graph refuses at location 1
+68: PASS: Export: mixed-profile graph refuses at location 2
+68: PASS: Export: mixed-profile graph refuses at location 3
+68: PASS: IdentityOnly: mixed-profile graph refuses at location 0
+68: PASS: IdentityOnly: mixed-profile graph refuses at location 1
+68: PASS: IdentityOnly: mixed-profile graph refuses at location 2
+68: PASS: IdentityOnly: mixed-profile graph refuses at location 3
+68: PASS: unknown record version does not infer a capture domain
+68: PASS: profile byte participates in existing integrity digest
+68: PASS: V2 trailing bytes refuse
+68: PASS: V2 truncation refuses
+68: OBSERVE profile=Export phase=directory flags=4096 calls=1 forwarded=1 native_success=1 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: Export: directory
+68: OBSERVE profile=Export phase=regular flags=4096 calls=1 forwarded=1 native_success=1 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: Export: regular
+68: OBSERVE profile=Export phase=literal-symlink flags=4096 calls=1 forwarded=1 native_success=1 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: Export: literal-symlink
+68: PASS: Export: retained symlink has its own native identity
+68: OBSERVE profile=Export phase=native-bad-descriptor flags=4096 calls=1 forwarded=1 native_success=0 native_failure=1 injected_failure=0 component_success=0 last_type=0 last_bytes=0 last_errno=9
+68: PASS: Export: actual native failure remains distinct from successful capture and injected failure
+68: OBSERVE profile=Export phase=injected-single-failure flags=4096 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=22
+68: PASS: Export: one failed request never retries, changes profile or publishes output: 22
+68: PASS: Export: negative wrapper restores actual implementation: 22
+68: OBSERVE profile=Export phase=injected-single-failure flags=4096 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=95
+68: PASS: Export: one failed request never retries, changes profile or publishes output: 95
+68: PASS: Export: negative wrapper restores actual implementation: 95
+68: OBSERVE profile=Export phase=injected-single-failure flags=4096 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=75
+68: PASS: Export: one failed request never retries, changes profile or publishes output: 75
+68: PASS: Export: negative wrapper restores actual implementation: 75
+68: OBSERVE profile=IdentityOnly phase=directory flags=4608 calls=1 forwarded=1 native_success=1 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: IdentityOnly: directory
+68: OBSERVE profile=IdentityOnly phase=regular flags=4608 calls=1 forwarded=1 native_success=1 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: IdentityOnly: regular
+68: OBSERVE profile=IdentityOnly phase=literal-symlink flags=4608 calls=1 forwarded=1 native_success=1 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: IdentityOnly: literal-symlink
+68: PASS: IdentityOnly: retained symlink has its own native identity
+68: OBSERVE profile=IdentityOnly phase=native-bad-descriptor flags=4608 calls=1 forwarded=1 native_success=0 native_failure=1 injected_failure=0 component_success=0 last_type=0 last_bytes=0 last_errno=9
+68: PASS: IdentityOnly: actual native failure remains distinct from successful capture and injected failure
+68: OBSERVE profile=IdentityOnly phase=injected-single-failure flags=4608 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=22
+68: PASS: IdentityOnly: one failed request never retries, changes profile or publishes output: 22
+68: PASS: IdentityOnly: negative wrapper restores actual implementation: 22
+68: OBSERVE profile=IdentityOnly phase=injected-single-failure flags=4608 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=95
+68: PASS: IdentityOnly: one failed request never retries, changes profile or publishes output: 95
+68: PASS: IdentityOnly: negative wrapper restores actual implementation: 95
+68: OBSERVE profile=IdentityOnly phase=injected-single-failure flags=4608 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=75
+68: PASS: IdentityOnly: one failed request never retries, changes profile or publishes output: 75
+68: PASS: IdentityOnly: negative wrapper restores actual implementation: 75
+68: PASS: legacy capture overload remains the exact Export request
+68: PASS: invalid requested profile refuses before native call: 0
+68: PASS: invalid requested profile refuses before native call: 3
+68: PASS: invalid requested profile refuses before native call: 255
+68: PASS: unknown admission profile fails before native calls or publication: 0
+68: PASS: unknown resume profile fails before native calls: 0
+68: PASS: unknown admission profile fails before native calls or publication: 3
+68: PASS: unknown resume profile fails before native calls: 3
+68: PASS: unknown admission profile fails before native calls or publication: 255
+68: PASS: unknown resume profile fails before native calls: 255
+68: PASS: Export: admission uses one configured native request domain
+68: OBSERVE profile=Export phase=seed flags=4096 calls=9 forwarded=9 native_success=9 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: Export: active store binds all actual captured objects to the selected wire domain
+68: PASS: Export: occupied output refusal preserves its active authority and bytes
+68: PASS: Export: actual hardlinks share the complete profile-bound key
+68: PASS: Export: actual writes and truncate retain shared identity and revision accounting
+68: PASS: Export: retained parent and pathname data opening use the configured capture domain
+68: PASS: Export: staged regular and symlink captures survive named verification and actual follow
+68: PASS: Export: native rename and hardlink preserve profile-bound data identity
+68: PASS: Export: profile addition preserves retained-reference close refusal
+68: PASS: Export: every lookup, parent, open and creation capture retains fixed flags
+68: OBSERVE profile=Export phase=operations flags=4096 calls=22 forwarded=22 native_success=22 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: Export: clean close revalidates through the selected domain
+68: PASS: Export: clean persisted checkpoint retains explicit profile
+68: OBSERVE profile=IdentityOnly phase=stored-profile-mismatch flags=4608 calls=0 forwarded=0 native_success=0 native_failure=0 injected_failure=0 component_success=0 last_type=0 last_bytes=0 last_errno=0
+68: PASS: Export: opposite requested profile refuses before any handle call and preserves closed output
+68: PASS: Export: opposite-profile resume leaves exact store bytes and publication state unchanged
+68: PASS: Export: correct profile resumes after the rejected mismatch
+68: PASS: Export: correct resume retains actual bytes, aliases and declared domain
+68: OBSERVE profile=Export phase=fresh-exec-resume-open-close flags=4096 calls=23 forwarded=23 native_success=23 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: OBSERVE profile=Export phase=resume-open-close flags=4096 calls=23 forwarded=23 native_success=23 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: Export: fresh executable reopens explicit profile with no inherited authority state
+68: PASS: Export: profile declaration does not activate production authority
+68: OBSERVE profile=Export phase=admission-negative flags=4096 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=95
+68: PASS: Export: failed native admission does not try another profile or publish authority
+68: PASS: Export: actual native admission succeeds after negative seam is disarmed
+68: PASS: Export: unclean persisted profile refuses before any capture without implicit repair
+68: PASS: IdentityOnly: admission uses one configured native request domain
+68: OBSERVE profile=IdentityOnly phase=seed flags=4608 calls=9 forwarded=9 native_success=9 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: IdentityOnly: active store binds all actual captured objects to the selected wire domain
+68: PASS: IdentityOnly: occupied output refusal preserves its active authority and bytes
+68: PASS: IdentityOnly: actual hardlinks share the complete profile-bound key
+68: PASS: IdentityOnly: actual writes and truncate retain shared identity and revision accounting
+68: PASS: IdentityOnly: retained parent and pathname data opening use the configured capture domain
+68: PASS: IdentityOnly: staged regular and symlink captures survive named verification and actual follow
+68: PASS: IdentityOnly: native rename and hardlink preserve profile-bound data identity
+68: PASS: IdentityOnly: profile addition preserves retained-reference close refusal
+68: PASS: IdentityOnly: every lookup, parent, open and creation capture retains fixed flags
+68: OBSERVE profile=IdentityOnly phase=operations flags=4608 calls=22 forwarded=22 native_success=22 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: IdentityOnly: clean close revalidates through the selected domain
+68: PASS: IdentityOnly: clean persisted checkpoint retains explicit profile
+68: OBSERVE profile=Export phase=stored-profile-mismatch flags=4096 calls=0 forwarded=0 native_success=0 native_failure=0 injected_failure=0 component_success=0 last_type=0 last_bytes=0 last_errno=0
+68: PASS: IdentityOnly: opposite requested profile refuses before any handle call and preserves closed output
+68: PASS: IdentityOnly: opposite-profile resume leaves exact store bytes and publication state unchanged
+68: PASS: IdentityOnly: correct profile resumes after the rejected mismatch
+68: PASS: IdentityOnly: correct resume retains actual bytes, aliases and declared domain
+68: OBSERVE profile=IdentityOnly phase=fresh-exec-resume-open-close flags=4608 calls=23 forwarded=23 native_success=23 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: OBSERVE profile=IdentityOnly phase=resume-open-close flags=4608 calls=23 forwarded=23 native_success=23 native_failure=0 injected_failure=0 component_success=1 last_type=1 last_bytes=12 last_errno=0
+68: PASS: IdentityOnly: fresh executable reopens explicit profile with no inherited authority state
+68: PASS: IdentityOnly: profile declaration does not activate production authority
+68: OBSERVE profile=IdentityOnly phase=admission-negative flags=4608 calls=1 forwarded=0 native_success=0 native_failure=0 injected_failure=1 component_success=0 last_type=0 last_bytes=0 last_errno=95
+68: PASS: IdentityOnly: failed native admission does not try another profile or publish authority
+68: PASS: IdentityOnly: actual native admission succeeds after negative seam is disarmed
+68: PASS: IdentityOnly: unclean persisted profile refuses before any capture without implicit repair
+68: filesystem explicit native identity profiles: 104/104 controls passed
+1/1 Test #68: darlingserver_filesystem_identity_profile ...   Passed    0.04 sec
+
+The following tests passed:
+	darlingserver_filesystem_identity_profile
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.04 sec

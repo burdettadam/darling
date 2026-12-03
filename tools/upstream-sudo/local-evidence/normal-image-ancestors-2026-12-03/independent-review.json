@@ -1,0 +1,219 @@
+{
+  "authored_files": [
+    {
+      "bytes": 26125,
+      "path": "CMakeLists.txt",
+      "role": "authored",
+      "sha256": "d0d990949e827a52b3c01a2f3ddf501db9fed536324bd26d6b6f9b9c8c3222b7"
+    },
+    {
+      "bytes": 56455,
+      "path": "tests/guest-metadata-declarations.py",
+      "role": "authored",
+      "sha256": "d5e580801a135389d868c86ea15cabefde05ae0289264dcb84908878d1dc2bda"
+    },
+    {
+      "bytes": 8267,
+      "path": "tools/install/normal-image-ancestor-policy.md",
+      "role": "authored",
+      "sha256": "b09cbd524b0d3559f374c2b3eec020ccbf379828fb3c86a61ed3b4965ec4b702"
+    }
+  ],
+  "baseline_commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "baseline_comparison": {
+    "commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+    "current_policy_methods_on_baseline": {
+      "child_only_complete_plan_negative_passed": true,
+      "detail": {
+        "bytes": 1066,
+        "path": "baseline-discrimination-detail.json",
+        "sha256": "25b6940a1424af3e6a930019e6bdda0a7093ae5033c96ff1d38c02c402e38811"
+      },
+      "error_events": 0,
+      "expected_discrimination_observed": true,
+      "failed_methods": [
+        "test_actual_core_layout_installs_42_partial_declarations",
+        "test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths",
+        "test_shared_ancestor_composition_preserves_component_selection",
+        "test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse"
+      ],
+      "failure_events": 6,
+      "log": {
+        "bytes": 9134,
+        "path": "baseline-discrimination.log",
+        "sha256": "d4b934681cb4ec158a25516a5c2e6af81ca77b4792aec4de1a94a7367bfc27d6"
+      },
+      "methods_run": 5,
+      "skipped": 0
+    },
+    "original_core_control": {
+      "entries": 28,
+      "log": {
+        "bytes": 255,
+        "path": "baseline-original-core-layout.log",
+        "sha256": "c84ad6886058e433343e98b544d9ab333969b9894c75348af74a22383feca9a3"
+      },
+      "passed": true
+    }
+  },
+  "baseline_tree": "ce8499991a3900c8fbf8bca5a819bc1265f58b8e",
+  "blockers": [],
+  "evidence_claim_limits": {
+    "tool_hashes_are_after_run_observations_only": true,
+    "tool_stability_proven": false
+  },
+  "evidence_directory": "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence",
+  "evidence_index": {
+    "bytes": 5801,
+    "path": "index.json",
+    "sha256": "8a531cfcc747c231a2baaec029a4c649303fa5e8965160bc5ef448e0511b1f2f"
+  },
+  "format": 1,
+  "frozen_manifest": {
+    "bytes": 3043,
+    "path": "frozen-files.json",
+    "sha256": "f92e6357959b18fcb36858eb32d02e18687d4d6ed464d3cedb6df7d6d8d510e2"
+  },
+  "initial_fixture_failure": {
+    "corrected_log": {
+      "bytes": 978,
+      "path": "corrected-focused.log",
+      "sha256": "b1f70278fb55682353883cdf0110552caeaf7e4eb55efbb4b9f56093ef6aed4a"
+    },
+    "correction": "Set CMake 3.14 minimum before inclusion for complete fixtures; generic fixture minimum stays 3.13",
+    "initial_failure": "CMP0082 NEW was set after initial metadata-module inclusion",
+    "initial_log": {
+      "bytes": 2797,
+      "path": "initial-focused.log",
+      "sha256": "cdf182faaaf55681fa94b35407476ab2346dc7020f3bba5dcf9c43428c3ce9e8"
+    },
+    "preserved": true,
+    "production_cmake_unchanged_between_initial_and_final": true,
+    "production_guard_correctly_refused": true,
+    "production_guard_unchanged": true
+  },
+  "integrity": {
+    "archived_baseline_files_match_git_objects": 13,
+    "authored_files_verified": 3,
+    "dependencies_match_baseline_git_objects": 11,
+    "frozen_files_verified": 14,
+    "frozen_total_bytes": 403879,
+    "historical_coverage_files_unchanged": true,
+    "indexed_payload_bytes": 511925,
+    "indexed_payloads_verified": 33,
+    "no_unindexed_evidence_payloads": true,
+    "source_before_after_equal": true,
+    "source_manifest_sha256": "29ade1d68d30cdb7bbf909988e2abbde1618248466a9c55189d29c2e73d4da50",
+    "source_manifests_equal_frozen_files": true,
+    "unchanged_dependencies_verified": 11
+  },
+  "kind": "independent-normal-image-ancestor-authoring-review",
+  "policy": {
+    "base_catalog_directories": 28,
+    "base_catalog_entries": 42,
+    "base_catalog_symlinks": 14,
+    "catalog_coverage": "partial",
+    "component": "core",
+    "existing_base_declarations_preserved": 28,
+    "existing_literal_targets_and_temporary_1777_policy_preserved": true,
+    "explicit_directories": 14,
+    "guest_gid": 0,
+    "guest_mode": "0755",
+    "guest_uid": 0,
+    "native_ownership_not_guest_authority": true,
+    "paired_actual_directory_install_rules": true,
+    "runtime_admitted": false
+  },
+  "recorded_controls": {
+    "actual_composition": {
+      "cli_entries": 8,
+      "component_catalog_selection_verified": true,
+      "core_entries": 42,
+      "core_native_entries": 2,
+      "gui_entries": 1,
+      "native_compilation_standins_disclosed": true,
+      "real_install_rules_used": true
+    },
+    "bounded_complete_fixture": {
+      "actual_install_output": true,
+      "child_only_complete_selections_refused": true,
+      "declared_regular_files": 11,
+      "duplicate_paths_refused": true,
+      "entry_count": 53,
+      "existing_envelope_producer": true,
+      "guest_alias_traversal_refused": true,
+      "native_root_protection_observed": false,
+      "native_uid_distinct_from_guest_zero": true,
+      "ordinary_installer_uid_gid": [
+        1000,
+        1000
+      ],
+      "runtime_admitted": false,
+      "unknown_payload_refused": true
+    },
+    "full_driver": {
+      "baseline_method_count": 41,
+      "failed": 0,
+      "log": {
+        "bytes": 7396,
+        "path": "current-declaration-driver.log",
+        "sha256": "eb5aa67cc9ace08bda124e73b6d4043c38f7dc8d317a013557f27d0234b94ac7"
+      },
+      "methods": 45,
+      "new_methods": 4,
+      "passed": 45,
+      "skipped": 0,
+      "source_method_names_equal_unique_passing_log_names": true,
+      "updated_original_method": true
+    },
+    "review_did_not_rerun_controls": true
+  },
+  "repository": "/workspace/scratch/8c7f57c41726/darling",
+  "review_actions": {
+    "ci_rerun": false,
+    "held_units_inspected": false,
+    "new_native_execution": false,
+    "new_tests_executed": false,
+    "publication_performed": false,
+    "read_only_repository_review": true,
+    "repository_edits": false
+  },
+  "reviewed_at_utc": "2026-12-03T15:33:46.296334+00:00",
+  "reviewer": "/root/fid_candidate_review",
+  "scope_limits": [
+    "Approval is for the exact frozen three-file explicit-ancestor unit.",
+    "The 53-entry complete composition is a private fixture and is not the normal Darling image.",
+    "Normal-image catalog coverage remains partial; other producer gaps and explicit authoring remain outstanding.",
+    "No normal-root complete-image declaration, finalization, publication, selection, filesystem-authority activation or guest execution was added.",
+    "These controls do not qualify native package lifecycle, full CI, guest root authority, or runtime admission.",
+    "Source and evidence integrity checks do not replace a whole-image build or a broader composition gate."
+  ],
+  "supporting_evidence": [
+    {
+      "bytes": 2971,
+      "path": "receipt.json",
+      "sha256": "06188f34e99d7bf463bef05e820c27329e43ca53e9d248d45f4c06e4eb92fbe9"
+    },
+    {
+      "bytes": 440,
+      "path": "current-declaration-driver.json",
+      "sha256": "56fe10d5aecb8af76fd20e122b696e9ee240c8b5815294092d695ac0a62dc533"
+    },
+    {
+      "bytes": 622,
+      "path": "baseline-original-core-layout.json",
+      "sha256": "0bd8450b404042de1d333afd4ae742a76343951c85654397d3e540ea836edf99"
+    },
+    {
+      "bytes": 1855,
+      "path": "run-baseline-comparison.py",
+      "sha256": "f46480bdffd4845e5798a541528909129f7bf576ddd538b0c46985b8b6f834fd"
+    },
+    {
+      "bytes": 1426,
+      "path": "tool-observations-after.json",
+      "sha256": "06e155df21bbef7a28e62abc8a1bd0018bbaff0e888b020c9f65bef8fcf9e7d0"
+    }
+  ],
+  "verdict": "approved-frozen-three-file-unit"
+}

@@ -1,0 +1,41 @@
+test_actual_core_layout_installs_42_partial_declarations (__main__.GuestMetadataDeclarations.test_actual_core_layout_installs_42_partial_declarations) ... ok
+test_shared_ancestor_composition_preserves_component_selection (__main__.GuestMetadataDeclarations.test_shared_ancestor_composition_preserves_component_selection) ... ok
+test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (__main__.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) ... ok
+test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths (__main__.GuestMetadataDeclarations.test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths) ... FAIL
+test_complete_child_component_selection_requires_explicit_core_ancestors (__main__.GuestMetadataDeclarations.test_complete_child_component_selection_requires_explicit_core_ancestors) ... ok
+
+======================================================================
+FAIL: test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths (__main__.GuestMetadataDeclarations.test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 306, in test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths
+    project = self.configure(self.complete_ancestor_fixture(('core', 'cli', 'gui', 'core_native')), finalize=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:320 (message):
+  Guest metadata payloads: CMP0082 NEW must be set before including this
+  module
+Call Stack (most recent call first):
+  CMakeLists.txt:147 (darling_install_guest_metadata_payloads)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.453s
+
+FAILED (failures=1)

@@ -199,6 +199,7 @@ COMPONENT_HOST_CASES = (
     "darlingserver_filesystem_path_bound",
     "darlingserver_filesystem_path_context",
     "darlingserver_filesystem_path_resolver",
+    "darlingserver_filesystem_identity_profile",
     "xnu_vchroot_ancestor_resolution",
     "xnu_credential_pairs_client",
     "package_metadata",

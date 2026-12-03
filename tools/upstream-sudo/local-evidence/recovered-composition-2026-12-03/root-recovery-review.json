@@ -1,0 +1,95 @@
+{
+  "kind": "recovered-root-composition-independent-review",
+  "format": 1,
+  "reviewer": "/root/review_recovered_composition",
+  "reviewed_at_utc": "2026-12-03T15:55:33.875405+00:00",
+  "baseline_root": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "verdict": "ready-to-compose-recovered-root-units",
+  "blockers": [],
+  "source_files": [
+    {
+      "bytes": 26125,
+      "path": "CMakeLists.txt",
+      "role": "authored",
+      "sha256": "d0d990949e827a52b3c01a2f3ddf501db9fed536324bd26d6b6f9b9c8c3222b7"
+    },
+    {
+      "bytes": 56455,
+      "path": "tests/guest-metadata-declarations.py",
+      "role": "authored",
+      "sha256": "d5e580801a135389d868c86ea15cabefde05ae0289264dcb84908878d1dc2bda"
+    },
+    {
+      "bytes": 8267,
+      "path": "tools/install/normal-image-ancestor-policy.md",
+      "role": "authored",
+      "sha256": "b09cbd524b0d3559f374c2b3eec020ccbf379828fb3c86a61ed3b4965ec4b702"
+    }
+  ],
+  "ancestor_review": {
+    "frozen_source_integrity": {
+      "files": 14,
+      "bytes": 403879
+    },
+    "evidence_integrity": {
+      "files": 35,
+      "bytes": 525674
+    },
+    "archived_git_baseline_files": 13,
+    "prior_review_still_applicable": true,
+    "current_frozen_test_methods": 45,
+    "historical_discriminating_methods": 4,
+    "explicit_core_directories": 14,
+    "guest_tuple": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "catalog_entries": 42,
+    "complete_private_fixture_entries": 53,
+    "regular_file_records": 11,
+    "normal_complete_image_hook_enabled": false,
+    "native_owner_inferred": false,
+    "native_package_lifecycle_observed": false,
+    "new_test_execution": false
+  },
+  "native_review": {
+    "evidence_integrity": {
+      "files": 28,
+      "bytes": 655260
+    },
+    "archived_output_groups_verified": {
+      "publisher": 7,
+      "fid_identity": 9
+    },
+    "exact_committed_sources": {
+      "publisher": 9,
+      "fid_identity": 6
+    },
+    "run": 47134019353,
+    "attempt": 1,
+    "publisher_observations": 18,
+    "fid_requirements": 27,
+    "pure_receipt_validators_replayed": true,
+    "new_native_execution": false,
+    "shared_installed_generation_between_jobs": false,
+    "broader_qualifications_promoted": false
+  },
+  "manual_findings": [
+    "The new fixed physical ancestor list pairs real directory install rules with explicit guest 0:0/0755 declarations in core.",
+    "Existing 28 base entries, literal symlink targets and temporary 1777 policies are preserved; a 42-entry catalog follows from adding fourteen directories.",
+    "Core remains the single owner of shared guest ancestor declarations. Child-only installs remain partial and selected catalog emission does not leak core metadata.",
+    "Negative coverage preserves duplicate-path, symlink-ancestor, undeclared-payload and child-only-complete-plan refusal.",
+    "The source inventory and reports explicitly distinguish the bounded 53-entry composition from the normal Darling image.",
+    "Native run evidence records two separate workers and does not claim a shared generation-to-mount-to-guest result.",
+    "No production debugger probes, additional dependencies, Apple restricted material, application-specific behavior or privilege activation are introduced by this root unit."
+  ],
+  "scope_limits": [
+    "Ready for fork composition/publication of these exact reviewed units; publication itself not performed by this reviewer.",
+    "Root acceptance registration changes and server gitlink reconciliation remain parent responsibilities.",
+    "No fresh full Darling build, guest execution, native root operation, mount, package transaction or test rerun was performed.",
+    "Filesystem authority activation, complete image authoring and runtime sudo qualification remain unfinished.",
+    "Held libkqueue and native StackPool units were neither inspected nor retried."
+  ],
+  "verification_checks_passed": 164
+}

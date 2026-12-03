@@ -1,0 +1,47 @@
+{
+  "remote_head": "b78e14942b8f7701d64b3540b5edbbc8d8e594ea",
+  "previous_local_head": "d1862bba016dc796f13343f98f78fb45390ae612",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "00c3708e34a46c7a2a5727fd13fe475faf87f410b3b42d0d21b39da9df6a6f40"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "sha256": "a5f852f3a77af45101fc2fe188b9566a5502d6efdd277792de4e5730fb2066a5"
+    },
+    {
+      "path": "src/filesystem-records.cpp",
+      "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "2655dd2e9875758b8a73b44a00caa1207423adf010f56e1fdd1aec0da4fe8e59"
+    },
+    {
+      "path": "tests/filesystem-identity-profile-results.json",
+      "sha256": "5f8cc3e50a5ebd662acec1898c20cad1ddce4b4726203657504e7df59eb4e316"
+    },
+    {
+      "path": "tests/filesystem-identity-profile.md",
+      "sha256": "c9169b775bfd443dbff0db88bb949082e9296fcb6b87857c07e11c294bca7fc1"
+    },
+    {
+      "path": "tests/host/filesystem_identity_profile_test.cpp",
+      "sha256": "cf894f7d712524b1bb7a524411740fbf746727eb0c4517858530d209ac3aa6c8"
+    },
+    {
+      "path": "tests/run-filesystem-identity-profile.sh",
+      "sha256": "1f7b91903ec59b41e60cb585d24aefed72740936e88475ea54a0bb732a4db454"
+    },
+    {
+      "path": "tests/run-host.sh",
+      "sha256": "d9bc72e6cdf71fe8d3ce8e6842f21f8a095bb80e22d96edcb585aa713f97cc5c"
+    }
+  ],
+  "result": "exact published contents recovered; local index reconciliation only"
+}

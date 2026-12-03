@@ -176,6 +176,8 @@ def cases(profiles, tools, sanitize):
         add("darlingserver_filesystem_authority", SERVER + "/tests/run-filesystem-authority.sh")
         add("darlingserver_filesystem_path", SERVER + "/tests/run-filesystem-path.sh",
             environment={"FILESYSTEM_PATH_SANITIZE": "1" if sanitize else "0"})
+        add("darlingserver_filesystem_identity_profile", SERVER + "/tests/run-filesystem-identity-profile.sh",
+            environment={"FILESYSTEM_IDENTITY_PROFILE_SANITIZE": "1" if sanitize else "0"})
         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         add("xnu_vchroot_ancestor_resolution", XNU + "/darling/tests/vchroot-ancestors/run-host.py",

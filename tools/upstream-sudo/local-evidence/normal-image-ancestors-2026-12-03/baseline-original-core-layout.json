@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-2ca800ab/tests/guest-metadata-declarations.py",
+    "GuestMetadataDeclarations.test_actual_core_layout_installs_28_partial_declarations",
+    "-v"
+  ],
+  "commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "expected_records": 28,
+  "kind": "preserved-original-base-layout-expectation",
+  "log_sha256": "c84ad6886058e433343e98b544d9ab333969b9894c75348af74a22383feca9a3",
+  "native_root_executed": false,
+  "returncode": 0
+}

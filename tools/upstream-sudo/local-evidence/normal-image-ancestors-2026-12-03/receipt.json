@@ -1,0 +1,77 @@
+{
+  "authored_file_count": 3,
+  "baseline_commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "baseline_comparison": {
+    "baseline": "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-2ca800ab",
+    "current_test_source": "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+    "error_events": 0,
+    "expected_discrimination_observed": true,
+    "expected_failed_methods": [
+      "test_actual_core_layout_installs_42_partial_declarations",
+      "test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths",
+      "test_shared_ancestor_composition_preserves_component_selection",
+      "test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse"
+    ],
+    "failed_methods": [
+      "test_actual_core_layout_installs_42_partial_declarations",
+      "test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths",
+      "test_shared_ancestor_composition_preserves_component_selection",
+      "test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse"
+    ],
+    "failure_events": 6,
+    "kind": "current-ancestor-controls-against-exact-committed-baseline",
+    "methods_run": 5,
+    "native_root_executed": false,
+    "skipped": 0
+  },
+  "current_methods_failed": 0,
+  "current_methods_passed": 45,
+  "current_methods_skipped": 0,
+  "egid": 1000,
+  "euid": 1000,
+  "format": 1,
+  "full_ci_executed": false,
+  "gid": 1000,
+  "kind": "normal-image-ancestor-authoring-source-bound-controls",
+  "native_root_executed": false,
+  "normal_image_complete": false,
+  "runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/run-baseline-comparison.py",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+        "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-2ca800ab",
+        "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-discrimination-detail.json"
+      ],
+      "label": "baseline-discrimination",
+      "log_bytes": 9134,
+      "log_sha256": "d4b934681cb4ec158a25516a5c2e6af81ca77b4792aec4de1a94a7367bfc27d6",
+      "methods_run": 5,
+      "returncode": 0,
+      "seconds": 2.918489,
+      "started_utc": "2026-12-03T15:15:23.569738+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "tests/guest-metadata-declarations.py",
+        "-v"
+      ],
+      "label": "current-declaration-driver",
+      "log_bytes": 7396,
+      "log_sha256": "eb5aa67cc9ace08bda124e73b6d4043c38f7dc8d317a013557f27d0234b94ac7",
+      "methods_run": 45,
+      "returncode": 0,
+      "seconds": 12.656563,
+      "started_utc": "2026-12-03T15:15:26.490706+00:00"
+    }
+  ],
+  "runtime_admitted": false,
+  "source_stable": true,
+  "uid": 1000
+}

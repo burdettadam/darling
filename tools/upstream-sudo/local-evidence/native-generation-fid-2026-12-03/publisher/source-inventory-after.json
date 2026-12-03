@@ -1,0 +1,14 @@
+{
+  "commit": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "files": {
+    ".github/workflows/native-generation-fid.yaml": "edd033e401df8d6ee12dced46b4b8736faa2040038d3dfcadc832dde6aebed4e",
+    "cmake/guest-metadata-payloads.py": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+    "tools/install/complete-image-envelope.py": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "tools/install/publish-image-generation.py": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff",
+    "tools/upstream-sudo/image-generation-native/README.md": "ad8f5da7bf0c5b989d3b329689d0517255ee7c36b75698f904270d59e5e035aa",
+    "tools/upstream-sudo/image-generation-native/native.py": "6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10",
+    "tools/upstream-sudo/image-generation-native/run.py": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac",
+    "tools/upstream-sudo/image-generation-native/spec.py": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892",
+    "tools/upstream-sudo/image-generation-native/tests.py": "2819994b0287a1dfcaa35b1a03ebfbe05f6422aa8026bb1ac353e7c3dd38441b"
+  }
+}

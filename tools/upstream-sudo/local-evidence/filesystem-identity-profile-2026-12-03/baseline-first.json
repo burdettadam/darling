@@ -1,0 +1,50 @@
+{
+  "revision": "d1862bba016dc796f13343f98f78fb45390ae612",
+  "production_files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 3624,
+      "sha256": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071"
+    },
+    {
+      "path": "src/filesystem-records.cpp",
+      "bytes": 17947,
+      "sha256": "583bb6e78b149ae26a7fcf23124e6bf43767a697486a39294b839f26ef915005"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 6540,
+      "sha256": "f023db193ece5916d0a6ea829a3cad4754393a67d1f9d6b94889c4d0725100a0"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 46543,
+      "sha256": "b6faf02ca9728c75c47662475df188e27bfa82f716c6d7260e4d33533d99b9f6"
+    },
+    {
+      "path": "internal-include/darlingserver/utility.hpp",
+      "bytes": 452,
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+    },
+    {
+      "path": "src/utility.cpp",
+      "bytes": 625,
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+    }
+  ],
+  "command": [
+    "c++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/baseline-production/internal-include",
+    "/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/legacy-codec-fixture.cpp",
+    "/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/baseline-production/src/filesystem-records.cpp",
+    "/workspace/scratch/4f20db6481f9/filesystem-profile-evidence/baseline-production/src/utility.cpp",
+    "-lcrypto",
+    "-o",
+    "/tmp/darling-profile-v1-hxwh37pw/codec"
+  ],
+  "build_exit": 1
+}
