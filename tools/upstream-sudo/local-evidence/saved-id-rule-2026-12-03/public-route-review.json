@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "kind": "public-paired-id-build-route-review",
+  "guest_executed": false,
+  "runtime_qualified": false,
+  "libc_revision": "9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+  "libc_paths": [
+    "CMakeLists.txt",
+    "gen/CMakeLists.txt",
+    "sys/CMakeLists.txt",
+    "emulated/CMakeLists.txt"
+  ],
+  "observations": [
+    "The pinned Libc top-level build declares system_kernel as a sibling.",
+    "The inspected gen, sys and emulated source lists do not select a setreuid or setregid scalar wrapper.",
+    "The matching XNU libsyscall build explicitly selects both generated paired-ID assembly entries.",
+    "The existing generated entries bind conforming public aliases to their paired syscall entries."
+  ],
+  "limit": "Build/source metadata inspection only, not a full transitive symbol audit or proof of a linked or loaded guest image. No external API implementation bodies were inspected for behavioral inference.",
+  "urls": [
+    "https://github.com/darlinghq/darling-Libc/tree/9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+    "https://github.com/burdettadam/darling-xnu/blob/59c72a5cbc6a9e666aa321ad0177ed15878c06eb/libsyscall/CMakeLists.txt"
+  ],
+  "xnu_libsyscall_build_sha256": "8136b4b6c9c4c3522920ebc804aa1ef563792016893483a3f22d6928dd820091"
+}

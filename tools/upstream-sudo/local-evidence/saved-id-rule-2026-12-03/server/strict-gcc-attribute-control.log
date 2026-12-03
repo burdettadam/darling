@@ -1,0 +1,13 @@
+In file included from duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from duct-tape/src/task-credentials.c:1:
+duct-tape/include/darlingserver/duct-tape/types.h:79:1: error: ‘flag_enum’ attribute directive ignored [-Werror=attributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+cc1: all warnings being treated as errors
+In file included from duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from tests/host/credential_pairs_test.c:4:
+duct-tape/include/darlingserver/duct-tape/types.h:79:1: error: ‘flag_enum’ attribute directive ignored [-Werror=attributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+cc1: all warnings being treated as errors

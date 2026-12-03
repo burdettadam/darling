@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-03T09:21:49.888550+00:00",
+  "finished_utc": "2026-12-03T09:21:52.430674+00:00",
+  "scope": "Bounded ordinary-native host controls for held ancestor/object resolution; no guest, privileged native control, or full composition executed.",
+  "component_revisions_at_start": {
+    "root": "2103ce3b214f213363c10517c035d946f527bba0",
+    "xnu": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+    "server": "f438fce97030a159570f04374c728dbf2ecfd498"
+  },
+  "component_revisions_at_finish": {
+    "root": "2103ce3b214f213363c10517c035d946f527bba0",
+    "xnu": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+    "server": "f438fce97030a159570f04374c728dbf2ecfd498"
+  },
+  "xnu_baseline": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+  "owned_files": [
+    "darling/src/libsystem_kernel/emulation/CMakeLists.txt",
+    "darling/src/libsystem_kernel/emulation/include/linux_premigration/vchroot_expand.h",
+    "darling/src/libsystem_kernel/emulation/src/linux_premigration/vchroot_userspace.c",
+    "darling/tests/metadata-mutations/host.c",
+    "darling/tests/vchroot-object/README.md",
+    "darling/tests/vchroot-ancestors/CMakeLists.txt",
+    "darling/tests/vchroot-ancestors/README.md",
+    "darling/tests/vchroot-ancestors/host.c",
+    "darling/tests/vchroot-ancestors/run-host.py"
+  ],
+  "source_stable": true,
+  "source_inventory_file": "sources.json",
+  "parallel_drivers": 4,
+  "total_driver_wall_seconds": 2.516564,
+  "results": [
+    {
+      "name": "baseline",
+      "argv": [
+        "python3",
+        "darling/tests/vchroot-ancestors/run-host.py",
+        "--baseline",
+        "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "matched_expected_exit_code": true,
+      "seconds": 0.821609,
+      "log": "baseline.log",
+      "summaries": [
+        "RESULT 45 checks, 20 failures; ordinary host controls only"
+      ]
+    },
+    {
+      "name": "ancestors",
+      "argv": [
+        "python3",
+        "darling/tests/vchroot-ancestors/run-host.py"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit_code": true,
+      "seconds": 0.57017,
+      "log": "ancestors.log",
+      "summaries": [
+        "RESULT 45 checks, 0 failures; ordinary host controls only"
+      ]
+    },
+    {
+      "name": "ancestors-sanitize",
+      "argv": [
+        "python3",
+        "darling/tests/vchroot-ancestors/run-host.py",
+        "--sanitize"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit_code": true,
+      "seconds": 2.022751,
+      "log": "ancestors-sanitize.log",
+      "summaries": [
+        "RESULT 45 checks, 0 failures; ordinary host controls only"
+      ]
+    },
+    {
+      "name": "object-metadata",
+      "argv": [
+        "python3",
+        "darling/tests/vchroot-object/run-host.py"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit_code": true,
+      "seconds": 1.169637,
+      "log": "object-metadata.log",
+      "summaries": [
+        "RESULT 335 checks, 0 failures"
+      ]
+    },
+    {
+      "name": "paths",
+      "argv": [
+        "sh",
+        "darling/tests/vchroot/run-host.sh"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit_code": true,
+      "seconds": 0.620059,
+      "log": "paths.log",
+      "summaries": [
+        "DIRFD_CONTRACT_RESULT checks=52 failures=0",
+        "[plain] compared 1105 cases: fast path used for 242, walk for 863; 3 documented symlink-depth differences",
+        "PASS vchroot fast path equivalence [plain]"
+      ]
+    },
+    {
+      "name": "ownership-inputs",
+      "argv": [
+        "sh",
+        "darling/tests/ownership-inputs/run-host.sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit_code": true,
+      "seconds": 0.874479,
+      "log": "ownership-inputs.log",
+      "summaries": [
+        "OWNERSHIP_INPUT_RESULT checks=71 failures=0"
+      ]
+    },
+    {
+      "name": "shared-path",
+      "argv": [
+        "sh",
+        "darling/tests/shared-path-operations/run-host.sh",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit_code": true,
+      "seconds": 0.919438,
+      "log": "shared-path.log",
+      "summaries": [
+        "shared pathname operations: 110 checks, 0 failures",
+        "held statfs: 6 checks, 0 failures"
+      ]
+    },
+    {
+      "name": "metadata-mutations",
+      "argv": [
+        "python3",
+        "darling/tests/metadata-mutations/run-host.py",
+        "--server",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver"
+      ],
+      "working_directory": "/workspace/scratch/8c7f57c41726/darling/src/external/xnu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit_code": true,
+      "seconds": 1.31862,
+      "log": "metadata-mutations.log",
+      "summaries": [
+        "metadata mutations: 149 checks, 0 failures"
+      ]
+    }
+  ],
+  "all_expected_results_observed": true,
+  "current_drivers_passed": 7,
+  "current_drivers_total": 7,
+  "baseline_assertions": {
+    "checks": 45,
+    "failures": 20,
+    "interpretation": "Expected observed regression failures with the unchanged current fixture and pinned production sources."
+  },
+  "qualification": {
+    "guest_runtime_qualified": false,
+    "guest_permissions_qualified": false,
+    "installation_ownership_qualified": false,
+    "privileged_exec_qualified": false,
+    "sudo_pam_qualified": false,
+    "package_delivery_qualified": false,
+    "full_composition_qualified": false,
+    "native_privileged_control_executed": false
+  },
+  "historical_guest_ledger": {
+    "candidate": 18,
+    "passed": 9,
+    "failed": 10,
+    "not_run": 5,
+    "status": "NOT_QUALIFIED",
+    "changed_by_this_control": false
+  },
+  "reviewed_limitations": [
+    "No atomic namespace snapshot or guest-managed classification. Native parent relationships remain mutable.",
+    "No guest UID/GID/mode authority or stat-only mapping added. Explicit protected installation records and trusted-lower ownership remain prerequisite.",
+    "Existing pathname-only creation/open/access paths remain outside owned resolver authority migration.",
+    "Existing native host-export, proc and nofollow-prefix semantics are preserved; actual guest runtime behavior remains unqualified."
+  ],
+  "registration_check": {
+    "scope": "Standalone configure and enumerate only; no CTest execution",
+    "log": "cmake-registration.log",
+    "registered_tests": [
+      "xnu_vchroot_ancestor_resolution"
+    ],
+    "total_tests": 1,
+    "cmake_binary": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "ctest_binary": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+    "passed": true
+  }
+}

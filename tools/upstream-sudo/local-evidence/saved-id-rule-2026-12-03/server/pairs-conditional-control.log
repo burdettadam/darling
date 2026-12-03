@@ -1,0 +1,82 @@
+In file included from /workspace/scratch/4f20db6481f9/saved-id-evidence/conditional-model/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credential_pairs_test.c:4:
+/workspace/scratch/4f20db6481f9/saved-id-evidence/conditional-model/duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/4f20db6481f9/saved-id-evidence/conditional-model/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/4f20db6481f9/saved-id-evidence/conditional-model/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/4f20db6481f9/saved-id-evidence/conditional-model/duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+CASE domain=uid name=root-no-op
+CASE domain=uid name=root-effective-to-real
+FAIL root-effective-to-real
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=root-explicit-current-real
+CASE domain=uid name=root-real-only
+CASE domain=uid name=root-effective-only
+CASE domain=uid name=root-both-different
+CASE domain=uid name=root-both-same
+CASE domain=uid name=unprivileged-no-op
+FAIL unprivileged-no-op
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=unprivileged-swap
+CASE domain=uid name=unprivileged-real-to-effective
+CASE domain=uid name=unprivileged-effective-to-real
+FAIL unprivileged-effective-to-real
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=unprivileged-unrelated-real
+CASE domain=uid name=unprivileged-unrelated-effective
+CASE domain=uid name=unprivileged-partial-rejection
+CASE domain=uid name=unprivileged-saved-only-effective
+CASE domain=gid name=root-no-op
+CASE domain=gid name=root-effective-to-real
+FAIL root-effective-to-real
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=root-explicit-current-real
+CASE domain=gid name=root-real-only
+CASE domain=gid name=root-effective-only
+CASE domain=gid name=root-both-different
+CASE domain=gid name=root-both-same
+CASE domain=gid name=unprivileged-no-op
+FAIL unprivileged-no-op
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=unprivileged-swap
+CASE domain=gid name=unprivileged-real-to-effective
+CASE domain=gid name=unprivileged-effective-to-real
+FAIL unprivileged-effective-to-real
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=unprivileged-unrelated-real
+CASE domain=gid name=unprivileged-unrelated-effective
+CASE domain=gid name=unprivileged-partial-rejection
+CASE domain=gid name=unprivileged-saved-only-effective
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL fork initialization inherits the saved-only transition, coherent tokens and taint
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL fork initialization inherits the saved-only transition, coherent tokens and taint
+CREDENTIAL_PAIRS_RESULT checks=650 failures=40

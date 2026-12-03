@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scope": "Current owned-ancestor host controls and explicit historical baseline comparison; older receipts not replaced.",
+  "file_count": 11,
+  "files": [
+    {
+      "path": "ancestors-sanitize.log",
+      "role": "current-control-log",
+      "bytes": 2929,
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5"
+    },
+    {
+      "path": "ancestors.log",
+      "role": "current-control-log",
+      "bytes": 2929,
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5"
+    },
+    {
+      "path": "baseline.log",
+      "role": "expected-baseline-regression-log",
+      "bytes": 2930,
+      "sha256": "ea434a1a182c625d5858218d1deea0602dd3504fd9b4ab10edce56510a8160fc"
+    },
+    {
+      "path": "cmake-registration.log",
+      "role": "standalone-registration-log",
+      "bytes": 375,
+      "sha256": "41da1a8076a9199f2e184aaf12e862c10502182f94fb7be9cdaf4bc71b86f6a5"
+    },
+    {
+      "path": "metadata-mutations.log",
+      "role": "current-control-log",
+      "bytes": 43,
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    {
+      "path": "object-metadata.log",
+      "role": "current-control-log",
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    },
+    {
+      "path": "ownership-inputs.log",
+      "role": "current-control-log",
+      "bytes": 3884,
+      "sha256": "ac04b1f081cde5ade9658345af6db24bb72f17297c5dfb8f664507ad6406aea1"
+    },
+    {
+      "path": "paths.log",
+      "role": "current-control-log",
+      "bytes": 192,
+      "sha256": "c154d5c4cfea4d3fb9dbf6a575059f9482251b66c31d89721640e7508f56c73c"
+    },
+    {
+      "path": "report.json",
+      "role": "current-batch-report",
+      "bytes": 7602,
+      "sha256": "8e5e7c489ac1bae278b833c07c46c7fb0286640ba00f7dbff3dc5eb78978bd8d"
+    },
+    {
+      "path": "shared-path.log",
+      "role": "current-control-log",
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    {
+      "path": "sources.json",
+      "role": "source-inventory",
+      "bytes": 19226,
+      "sha256": "a4f6aecb603664024a9c0c5cd38b923eacb6fa2b03a173f8cda4e475e215475b"
+    }
+  ],
+  "index_self_hash_included": false
+}

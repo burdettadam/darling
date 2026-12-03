@@ -1,0 +1,3 @@
+DIRFD_CONTRACT_RESULT checks=52 failures=0
+[plain] compared 1105 cases: fast path used for 242, walk for 863; 3 documented symlink-depth differences
+PASS vchroot fast path equivalence [plain]

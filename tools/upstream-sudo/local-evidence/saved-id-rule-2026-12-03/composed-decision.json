@@ -1,0 +1,11 @@
+{
+  "name": "composed-decision",
+  "command": [
+    "python3",
+    "-I",
+    "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/test-decision.py"
+  ],
+  "exit_code": 0,
+  "seconds": 2.1774702229995455,
+  "sha256": "d16396e460f482d68f6484bf20de9c7943ab897fd1f9bf929329fcfc93e495b6"
+}

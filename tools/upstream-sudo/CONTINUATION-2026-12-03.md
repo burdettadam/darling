@@ -1,5 +1,10 @@
 # Recovered continuation and completed development batches — 3 December 2026
 
+**Historical checkpoint:** the subsequent user approval and development work
+are recorded in the [approved development continuation](CONTINUATION-APPROVED-DEVELOPMENT-2026-12-03.md).
+The approval requirements and component versions below describe this earlier
+checkpoint; they are not a request to repeat the later authorization.
+
 **Replacement remains NOT_QUALIFIED.** The interrupted work has been recovered,
 checked and published on the user's public forks. This checkpoint adds ordinary
 Thread registration rollback, fixed native payload observations, and package

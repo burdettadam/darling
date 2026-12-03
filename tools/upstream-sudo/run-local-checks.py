@@ -42,6 +42,8 @@ def source_state(profiles):
     if {"metadata", "filesystem"} & set(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
+                        "tests/package-metadata.py", "tests/package-metadata-triggers.py",
+                        "tools/debian", "debian",
                         "tests/shutdown-user-bounded.py", "tools/uninstall", "tools/shutdown-user.sh",
                         "src/launchd/src/CMakeLists.txt", "src/launchd/support/CMakeLists.txt",
                         "src/shellspawn/CMakeLists.txt", "src/shellspawn/org.darlinghq.shellspawn.plist",
@@ -49,7 +51,11 @@ def source_state(profiles):
                         "src/vchroot/CMakeLists.txt"]
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
-                        "src/libsimple/include", "src/libsimple/src/lock.c"]
+                        "src/libsimple/include", "src/libsimple/src/lock.c",
+                        "tools/upstream-sudo/credential-saved-ids", "tools/upstream-sudo/credential-pairs",
+                        "tools/darwin-credential-contracts", "tools/upstream-sudo/darling-clang",
+                        "tools/upstream-sudo/run-privilege-contracts.sh",
+                        "tools/upstream-sudo/contracts/run-contract.sh"]
     if "packages" in profiles:
         scopes["."] += ["tools/upstream-sudo/" + name for name in (
             "CMakeLists.txt", "package_lifecycle.py", "prepare-package-lifecycle.py",
@@ -74,6 +80,8 @@ def source_state(profiles):
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chmod.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chflags.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchflags.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/bsd_syscall_table.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/common_at.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/file_metadata.c",
@@ -84,9 +92,11 @@ def source_state(profiles):
                        "darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
                        "darling/tests/vchroot-object", "darling/tests/ownership-inputs/include",
                        "darling/tests/shared-path-operations", "darling/tests/getattrlist-basic-metadata",
-                       "darling/tests/metadata-mutations",
+                       "darling/tests/metadata-mutations", "darling/tests/vchroot-ancestors",
+                       "darling/tests/credential-client", "bsd/kern/syscalls.master",
+                       "gen/bsdsyscalls/___setreuid.S", "gen/bsdsyscalls/___setregid.S",
                        "darling/tests/getattrlist-basic-metadata.c",
-                       "bsd/sys/errno.h"]
+                       "bsd/sys/errno.h", "bsd/sys/syslimits.h"]
     result = {}
     for relative, selected in scopes.items():
         repository = ROOT / relative
@@ -147,11 +157,15 @@ def cases(profiles, tools, sanitize):
         add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
         add("direct_uninstall", "tests/direct-uninstall.py")
+        add("package_metadata", "tests/package-metadata.py")
+        add("package_metadata_triggers", "tests/package-metadata-triggers.py")
     if "filesystem" in profiles:
         add("darlingserver_guest_metadata", SERVER + "/tests/run-guest-metadata.sh", cxx)
         add("darlingserver_startup_directories", SERVER + "/tests/run-startup-directories.sh", cxx)
         add("darlingserver_filesystem_object", SERVER + "/tests/run-filesystem-object.sh")
         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
+            "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+        add("xnu_vchroot_ancestor_resolution", XNU + "/darling/tests/vchroot-ancestors/run-host.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         add("xnu_shared_path_operations", XNU + "/darling/tests/shared-path-operations/run-host.sh",
             str(ROOT / SERVER), cc)
@@ -164,6 +178,21 @@ def cases(profiles, tools, sanitize):
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_kernel_cleanup", SERVER + "/tests/run-host.sh", "kernel_cleanup",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_kernel_async", SERVER + "/tests/run-host.sh", "kernel_async",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_stack_pool", SERVER + "/tests/run-host.sh", "stack_pool",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_logging", SERVER + "/tests/run-host.sh", "logging",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_credential_pairs", SERVER + "/tests/run-host.sh", "credential_pairs",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("xnu_credential_pairs_client", XNU + "/darling/tests/credential-client/run-host.sh",
+            str(ROOT / SERVER), cc, "pairs",
+            environment={"CREDENTIAL_CLIENT_SANITIZE": "1" if sanitize else "0"})
+        add("upstream_sudo_saved_id_decision", "tools/upstream-sudo/credential-saved-ids/test-decision.py")
+        add("upstream_sudo_saved_id_fixture", "tools/upstream-sudo/credential-saved-ids/tests.py",
+            tools.get("cmake", {}).get("path", "cmake"),
+            str(Path(tools.get("cmake", {}).get("path", "cmake")).with_name("ctest")))
         add("darlingserver_process_fork_architecture", SERVER + "/tests/run-host.sh", "process_fork_architecture",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_registry", SERVER + "/tests/run-host.sh", "registry",
@@ -257,7 +286,7 @@ def main():
         # through the actual CMake installation graph.
         report["tools"]["cc"] = tool("C compiler", args.cc)
         report["tools"]["cxx"] = tool("C++ compiler", args.cxx)
-        if {"metadata", "filesystem"} & set(profiles):
+        if {"metadata", "filesystem", "exec"} & set(profiles):
             report["tools"]["cmake"] = tool("CMake", args.cmake)
         if "packages" in profiles:
             report["tools"]["dpkg"] = tool("Debian package manager", "/usr/bin/dpkg")
@@ -267,7 +296,7 @@ def main():
         environment = dict(os.environ)
         for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
                      "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE",
-                     "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "SANITIZE"):
+                     "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE", "SANITIZE"):
             environment.pop(name, None)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         for key, variable in (("cc", "CC"), ("cxx", "CXX"), ("cmake", "CMAKE")):

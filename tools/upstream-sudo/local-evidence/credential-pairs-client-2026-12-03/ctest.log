@@ -1,0 +1,161 @@
+UpdateCTestConfiguration  from :/workspace/scratch/4f20db6481f9/pairs-client-cmake/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/4f20db6481f9/pairs-client-cmake/DartConfiguration.tcl
+Test project /workspace/scratch/4f20db6481f9/pairs-client-cmake
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: xnu_credential_client
+
+1: Test command: /usr/bin/sh "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/credential-client/run-host.sh" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver" "/usr/bin/gcc"
+1: Working Directory: /workspace/scratch/4f20db6481f9/pairs-client-cmake
+1: Test timeout computed to be: 60
+1: PASS: getuid selects the real UID
+1: PASS: geteuid selects the effective UID
+1: PASS: getgid selects the real GID
+1: PASS: getegid selects the effective GID
+1: PASS: getters query the typed server interface
+1: PASS: getters observe changed server state without a client setter
+1: PASS: the legacy pair reader gets effective IDs in one server snapshot
+1: PASS: the real pair reader selects both real IDs
+1: PASS: optional pair outputs remain supported
+1: PASS: all getters preserve unsigned ID bit patterns
+1: PASS: each setter selects its operation and preserves an unsigned ID
+1: PASS: a single-ID -1 is sent for validation, never treated as unchanged
+1: PASS: setter failures use the real Linux-to-Darwin errno conversion
+1: PASS: a failed typed setter never falls back to the permissive interface
+1: PASS: each setter selects its operation and preserves an unsigned ID
+1: PASS: a single-ID -1 is sent for validation, never treated as unchanged
+1: PASS: setter failures use the real Linux-to-Darwin errno conversion
+1: PASS: a failed typed setter never falls back to the permissive interface
+1: PASS: each setter selects its operation and preserves an unsigned ID
+1: PASS: a single-ID -1 is sent for validation, never treated as unchanged
+1: PASS: setter failures use the real Linux-to-Darwin errno conversion
+1: PASS: a failed typed setter never falls back to the permissive interface
+1: PASS: each setter selects its operation and preserves an unsigned ID
+1: PASS: a single-ID -1 is sent for validation, never treated as unchanged
+1: PASS: setter failures use the real Linux-to-Darwin errno conversion
+1: PASS: a failed typed setter never falls back to the permissive interface
+1: PASS: setters do not fabricate cached server state
+1: PASS: a fork child reads its server reply instead of an inherited client cache
+1: PASS: a getter transport failure takes the existing fatal path
+1: PASS: public getters and single-ID setters never use the collapsed-ID RPC
+1: PASS: thread identity is explicitly unsupported, including query-shaped operands
+1: PASS: thread identity is explicitly unsupported, including query-shaped operands
+1: PASS: thread identity is explicitly unsupported, including query-shaped operands
+1: PASS: thread identity is explicitly unsupported, including query-shaped operands
+1: PASS: thread identity is explicitly unsupported, including query-shaped operands
+1: PASS: thread identity is explicitly unsupported, including query-shaped operands
+1: PASS: unsupported thread identity performs neither a typed process update nor a legacy RPC
+1: PASS: issetugid returns a known clean server snapshot
+1: PASS: equal IDs do not hide the server's stored sticky taint
+1: PASS: each issetugid reads one taint reply without comparing or caching IDs
+1: PASS: a forked client reads its own reply rather than an inherited taint cache
+1: PASS: the parent continues to read its own server-selected taint
+1: PASS: an unavailable or malformed taint query uses the fatal getter path
+1: PASS: an unavailable or malformed taint query uses the fatal getter path
+1: PASS: an unavailable or malformed taint query uses the fatal getter path
+1: PASS: an unavailable or malformed taint query uses the fatal getter path
+1: PASS: an unavailable or malformed taint query uses the fatal getter path
+1: CREDENTIAL_CLIENT_RESULT checks=47 failures=0
+1/3 Test #1: xnu_credential_client .............   Passed    0.66 sec
+test 2
+    Start 2: xnu_supplementary_groups_client
+
+2: Test command: /usr/bin/sh "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/credential-client/run-host.sh" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver" "/usr/bin/gcc" "groups"
+2: Working Directory: /workspace/scratch/4f20db6481f9/pairs-client-cmake
+2: Test timeout computed to be: 60
+2: PASS: zero-capacity query uses the server count without accessing its buffer
+2: PASS: getgroups returns the complete server list
+2: PASS: a subsequent getter observes changed server state without a client setter
+2: PASS: negative public capacity returns EINVAL before transport
+2: PASS: a nonzero getter with a null buffer returns EFAULT
+2: PASS: oversized group list returns EINVAL before transport
+2: PASS: negative public group count returns EINVAL before transport
+2: PASS: a nonzero setter with a null buffer returns EFAULT
+2: PASS: small capacity is sent for server validation instead of fetching into a hidden cache
+2: PASS: setgroups zero uses a non-null private marker and clears server state
+2: PASS: empty group state is a valid result
+2: PASS: an empty setter does not expose or dereference the caller's unused address
+2: PASS: the documented maximum group count reaches the server unchanged
+2: PASS: a large valid capacity is not a larger group count or a reason to truncate the list
+2: PASS: ordinary setgroups sends the caller's exact list
+2: PASS: readback comes from the resulting server state
+2: PASS: spoof-variable fixture is installed
+2: PASS: the former environment override cannot fabricate group zero
+2: PASS: a denied clear returns EPERM without aborting or fabricating local state
+2: PASS: initgroups uses the same server-validated setter and propagates denial
+2: PASS: getgroups and setgroups both convert Linux EAGAIN to Darwin EAGAIN
+2: PASS: invalid non-null output address is passed to the server and returns EFAULT
+2: PASS: invalid non-null input address returns EFAULT without a local dereference
+2: PASS: RPC group ID bit patterns are not interpreted as a cache terminator
+2: PASS: a fork child queries fresh group state without an inherited client cache lock
+2: GROUPS_CLIENT_RESULT checks=25 failures=0
+2/3 Test #2: xnu_supplementary_groups_client ...   Passed    0.57 sec
+test 3
+    Start 3: xnu_credential_pairs_client
+
+3: Test command: /usr/bin/sh "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/credential-client/run-host.sh" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver" "/usr/bin/gcc" "pairs"
+3: Working Directory: /workspace/scratch/4f20db6481f9/pairs-client-cmake
+3: Test timeout computed to be: 60
+3: CREDENTIAL_PAIRS_ROUTE_RESULT entries=2 source_bound=1 guest_executed=0
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: a paired setter does not synthesize a local credential cache
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: one paired syscall sends exactly one credentials RPC, including both KEEP operands
+3: PASS: both pair operands retain all 32 bits in the correct wire positions
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: denial, retry, invalid, unavailable and transport errors use the actual Darwin errno converter
+3: PASS: a failed paired setter never retries through legacy or separate scalar RPCs
+3: PASS: a paired setter does not synthesize a local credential cache
+3: PASS: paired setters neither emulate groups/taint locally nor use the collapsed-ID interface
+3: CREDENTIAL_PAIRS_CLIENT_RESULT checks=51 failures=0
+3/3 Test #3: xnu_credential_pairs_client .......   Passed    0.55 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   1.78 sec

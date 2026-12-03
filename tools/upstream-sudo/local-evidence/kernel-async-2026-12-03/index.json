@@ -1,0 +1,172 @@
+{
+  "component_commit": "b8384ae6cbc60706966b5862264fa66e253b8901",
+  "files": {
+    "baseline.log": {
+      "sha256": "ff7490cf1a29599c1113874d6b24d23cff687b882747514e373f1ba44940c4a1",
+      "size": 4256
+    },
+    "cleanup-current.log": {
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "size": 3792
+    },
+    "cleanup-multi.log": {
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "size": 3792
+    },
+    "cmake-build-final.log": {
+      "sha256": "e837ecbfd743999e7d2ab880d82bce30cc2f171420dc5f5c0035581eaf4e5f5b",
+      "size": 1945
+    },
+    "cmake-build.log": {
+      "sha256": "7316d84e6ea6d498588886cf4e17941440808a316c0fab4fda9e0cb9b90c93a5",
+      "size": 7952
+    },
+    "cmake-configure.log": {
+      "sha256": "58e288ceed44ec5dfce8a5d7e7e41a1ea42735067b3afa93e18644dc1faf5874",
+      "size": 733
+    },
+    "component-receipt.json": {
+      "sha256": "a8d67f743670562200c3c57998559af4c7b9d3b805c35c14506b65155c66fddb",
+      "size": 39978
+    },
+    "ctest-final.log": {
+      "sha256": "1cf6243db13445be89782acbb21f7fc5bf00b822a21db776eee0ab577734d709",
+      "size": 486
+    },
+    "ctest.log": {
+      "sha256": "839a02dff7108f029e0149018b6c1403a39de388b312eafc087c544362e2fd90",
+      "size": 486
+    },
+    "current-initial.log": {
+      "sha256": "8b158e3f3f87fe79fca83606129c9bd39510c7e26eb0931a9a85ac6218eda6cb",
+      "size": 4257
+    },
+    "current-multi.log": {
+      "sha256": "8b158e3f3f87fe79fca83606129c9bd39510c7e26eb0931a9a85ac6218eda6cb",
+      "size": 4257
+    },
+    "final-baseline.log": {
+      "sha256": "76341ab1d6695b2a18a56be31afaa49b11e6ebe887c1968248c4ab8dcc60e6fd",
+      "size": 4342
+    },
+    "final-multi.log": {
+      "sha256": "e39095e3942806cd482ea11f56576d2d852b00f8b5f0cd04295406cc1ad1ce3a",
+      "size": 4343
+    },
+    "final-single.log": {
+      "sha256": "e39095e3942806cd482ea11f56576d2d852b00f8b5f0cd04295406cc1ad1ce3a",
+      "size": 4343
+    },
+    "frozen-files.json": {
+      "sha256": "644cd5c5ac1f885210713ef70a28ba891622ff6a24d2acb3e99ab64f4361c3cf",
+      "size": 2274
+    },
+    "pre-review-baseline-receipt.json": {
+      "sha256": "583f90028e939857f1f6f971dfdaedec510d5a25ae4492fc141514d56fa95ac1",
+      "size": 21874
+    },
+    "publication.json": {
+      "sha256": "047b41ad3731d3b7216c6d1cac30e969377e408da1ac42637a75ee1747d3fb59",
+      "size": 262
+    },
+    "registration-current.log": {
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572",
+      "size": 2859
+    },
+    "review-baseline.log": {
+      "sha256": "da48e490e86ec3338b1383bda5d0896f7e852969361c2da6b2eefb778ae1ffd7",
+      "size": 4710
+    },
+    "review-cleanup-multi.log": {
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "size": 3792
+    },
+    "review-cleanup-single.log": {
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "size": 3792
+    },
+    "review-cmake-added-targets.log": {
+      "sha256": "8dfe2cf427c4e7c7353d7624d7eb70d6453345f7f191674c9556e19fec5c39fe",
+      "size": 1186
+    },
+    "review-cmake-build.log": {
+      "sha256": "4c29ee78e2336889edb6f0454ade2fc72dc3b40520dba90782897592b2e067cb",
+      "size": 6385
+    },
+    "review-cmake-configure.log": {
+      "sha256": "798941a2d9b958dfb7b62ee194729099bcb902f8b89ed5aefc596b8dd2ca3ff2",
+      "size": 147
+    },
+    "review-ctest-complete.log": {
+      "sha256": "05293dd7cab9bc2eca76d250c312ceb7a4c46d72fa1247de613306d2f78ea318",
+      "size": 945
+    },
+    "review-ctest.log": {
+      "sha256": "7187a289e1145248ef9234b6864b7c58337ec425939d5f145cac48f89129d11f",
+      "size": 11168
+    },
+    "review-inline.log": {
+      "sha256": "97073d26214853c54615dc3d05e2ac3ce99982b2693769bdc415990bbdd8a068",
+      "size": 720
+    },
+    "review-logging-baseline.log": {
+      "sha256": "4209686446f261b35a7cf55f0492cb749374d9872598017c33a978ba9a74eaa5",
+      "size": 725
+    },
+    "review-logging-current.log": {
+      "sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096",
+      "size": 721
+    },
+    "review-multi.log": {
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1",
+      "size": 4636
+    },
+    "review-pool-baseline.log": {
+      "sha256": "6c3998fb5f18da6463cdc947489a7fd898d4fc86e6127e4218df003643fb606a",
+      "size": 632
+    },
+    "review-pool-current.log": {
+      "sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26",
+      "size": 632
+    },
+    "review-queue-baseline.log": {
+      "sha256": "a51ded71121b998d4ffb089bbc8c15af0629d527502c13a7967e0bf2ca3c37ab",
+      "size": 743
+    },
+    "review-queue-current.log": {
+      "sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c",
+      "size": 739
+    },
+    "review-queue-multi.log": {
+      "sha256": "5222e802e2a9c4b3bc91b4397f42ed14da28974061b1db087a2b081ee7267e56",
+      "size": 535
+    },
+    "review-registration.log": {
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572",
+      "size": 2859
+    },
+    "review-single-first.log": {
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1",
+      "size": 4636
+    },
+    "review-syntax.json": {
+      "sha256": "463036e49698c710b6a2fb3cd9c3c9cbdfb6f8105863209f00698c2189bbfff8",
+      "size": 3260
+    },
+    "review-syntax.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "syntax.json": {
+      "sha256": "194884046d675aa131e54cced4105670da52a3c9d162134828443928c7b209b1",
+      "size": 3258
+    },
+    "syntax.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "format": 1,
+  "runtime_qualified": false,
+  "scope": "Reviewed general kernel-work admission/retirement, native production StackPool cache, logging and queue controls; historical and superseded failures preserved. No guest run."
+}

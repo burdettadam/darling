@@ -1,0 +1,120 @@
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+    Start  6: darlingserver_workqueue_inline
+Could not find executable /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_inline_test
+Looked in the following places:
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_inline_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_inline_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_inline_test
+Unable to find executable: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_inline_test
+1/7 Test  #6: darlingserver_workqueue_inline ......***Not Run   0.00 sec
+    Start  7: darlingserver_workqueue_prepared
+Could not find executable /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_prepared_test
+Looked in the following places:
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_prepared_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_prepared_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_workqueue_prepared_test
+Unable to find executable: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_workqueue_prepared_test
+2/7 Test  #7: darlingserver_workqueue_prepared ....***Not Run   0.00 sec
+    Start  8: darlingserver_stack_pool
+Could not find executable /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_stack_pool_test
+Looked in the following places:
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_stack_pool_test
+/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Release/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Debug/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/MinSizeRel/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/RelWithDebInfo/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Deployment/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_stack_pool_test
+workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/Development/dserver_stack_pool_test
+Unable to find executable: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_stack_pool_test
+3/7 Test  #8: darlingserver_stack_pool ............***Not Run   0.00 sec
+    Start 19: darlingserver_logging
+Unable to find build dependency: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_logging_test
+4/7 Test #19: darlingserver_logging ...............***Not Run   0.00 sec
+    Start 48: darlingserver_thread_registration
+5/7 Test #48: darlingserver_thread_registration ...   Passed    0.00 sec
+    Start 50: darlingserver_kernel_cleanup
+6/7 Test #50: darlingserver_kernel_cleanup ........   Passed    0.02 sec
+    Start 51: darlingserver_kernel_async
+7/7 Test #51: darlingserver_kernel_async ..........   Passed    0.11 sec
+
+43% tests passed, 4 tests failed out of 7
+
+Total Test time (real) =   0.14 sec
+
+The following tests FAILED:
+	  6 - darlingserver_workqueue_inline (Not Run)
+	  7 - darlingserver_workqueue_prepared (Not Run)
+	  8 - darlingserver_stack_pool (Not Run)
+	 19 - darlingserver_logging (Not Run)
+Errors while running CTest

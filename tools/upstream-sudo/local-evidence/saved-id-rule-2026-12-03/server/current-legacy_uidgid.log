@@ -1,0 +1,47 @@
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process_credentials_test.cpp:4:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process_credentials_test.cpp:5:
+/tmp/tmp.ig4WKcZfyO/include/darlingserver/rpc.h:218:51: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+  218 | __attribute__((always_inline)) static const char* dserver_callnum_to_string(dserver_callnum_t callnum) {
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+PASS a legacy query returns the effective pair from the current task
+PASS a legacy query preserves all six IDs and releases its task reference
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS a legacy query returns the effective pair from the current task
+PASS a legacy query preserves all six IDs and releases its task reference
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS every legacy mutation is rejected, including root and unchanged effective IDs
+PASS a rejected legacy write preserves IDs, both tokens and notification state
+PASS legacy query replies preserve high unsigned ID bit patterns
+PASS a legacy query uses the Process liveness check instead of a raw task pointer
+PASS a missing process is rejected
+PASS an expired thread is rejected
+PASS legacy requests leave no retained task reference
+PASS token notification runs after releasing task and Process locks
+PASS final task release runs after releasing the Process lock
+OK (0 failures)

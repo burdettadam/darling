@@ -1,0 +1,45 @@
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/src/lock.c:75:10: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   75 | uint32_t cmpxchg_wrapper_u32(_Atomic uint32_t* atom, uint32_t expected, uint32_t desired) {
+      |          ^~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/libsimple/src/lock.c:5:
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/microthread_stubs.hpp:26,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/kernel_async_test.cpp:10:
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+FAIL submission before cleanup readiness rejects without native context acquisition
+admission allocation refusals exercised: 1
+FAIL every admission allocation refusal releases owners and locks, accepts no job, and permits retry
+FAIL NULL native creation leaves no accepted job or resource and later submission recovers
+FAIL native acquisition, accepted startup and idle reuse need no further C++ allocation
+FAIL submission and dispatch move a callback whose copy constructor would throw
+PASS last callback-capture destruction can submit new work outside the admission lock
+PASS a suspended general job can depend on another general job without blocking the cleanup lane
+PASS concurrent native submitters execute each accepted callback exactly once
+FAIL temporary workers retire without allocation or self-cycles and extra native retention delays exact final disposal
+FAIL kernelSync signals completion, rethrows the original callback exception, and permits subsequent work
+FAIL kernelSync refuses a microthread caller before a native blocking wait
+PASS an unhandled async callback exception reaches the explicit fatal boundary
+FAIL empty async callbacks are rejected before admission
+KERNEL_ASYNC_RESULT checks=13 failures=9

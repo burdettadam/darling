@@ -1,0 +1,270 @@
+In file included from /workspace/scratch/4f20db6481f9/saved-id-evidence/baseline/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credential_pairs_test.c:4:
+/workspace/scratch/4f20db6481f9/saved-id-evidence/baseline/duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/4f20db6481f9/saved-id-evidence/baseline/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/4f20db6481f9/saved-id-evidence/baseline/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/4f20db6481f9/saved-id-evidence/baseline/duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+CASE domain=uid name=root-no-op
+FAIL root-no-op
+CASE domain=uid name=root-effective-to-real
+FAIL root-effective-to-real
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=root-explicit-current-real
+FAIL root-explicit-current-real
+CASE domain=uid name=root-real-only
+FAIL root-real-only
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=root-effective-only
+FAIL root-effective-only
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=root-both-different
+FAIL root-both-different
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=root-both-same
+FAIL root-both-same
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=unprivileged-no-op
+FAIL unprivileged-no-op
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=unprivileged-swap
+FAIL unprivileged-swap
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=unprivileged-real-to-effective
+FAIL unprivileged-real-to-effective
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=unprivileged-effective-to-real
+FAIL unprivileged-effective-to-real
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=uid name=unprivileged-unrelated-real
+FAIL unprivileged-unrelated-real
+CASE domain=uid name=unprivileged-unrelated-effective
+FAIL unprivileged-unrelated-effective
+CASE domain=uid name=unprivileged-partial-rejection
+FAIL unprivileged-partial-rejection
+CASE domain=uid name=unprivileged-saved-only-effective
+FAIL unprivileged-saved-only-effective
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=root-no-op
+FAIL root-no-op
+CASE domain=gid name=root-effective-to-real
+FAIL root-effective-to-real
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=root-explicit-current-real
+FAIL root-explicit-current-real
+CASE domain=gid name=root-real-only
+FAIL root-real-only
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=root-effective-only
+FAIL root-effective-only
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=root-both-different
+FAIL root-both-different
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=root-both-same
+FAIL root-both-same
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL each saved-ID challenge independently normalizes to a nonprivileged real ID
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=unprivileged-no-op
+FAIL unprivileged-no-op
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=unprivileged-swap
+FAIL unprivileged-swap
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=unprivileged-real-to-effective
+FAIL unprivileged-real-to-effective
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=unprivileged-effective-to-real
+FAIL unprivileged-effective-to-real
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL independent restoration challenge matches the recorded native acceptance matrix
+FAIL restoration changes only an accepted effective ID; refusal preserves every observed field
+FAIL restoration challenges cannot modify their parent task
+CASE domain=gid name=unprivileged-unrelated-real
+FAIL unprivileged-unrelated-real
+CASE domain=gid name=unprivileged-unrelated-effective
+FAIL unprivileged-unrelated-effective
+CASE domain=gid name=unprivileged-partial-rejection
+FAIL unprivileged-partial-rejection
+CASE domain=gid name=unprivileged-saved-only-effective
+FAIL unprivileged-saved-only-effective
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL restoration challenges cannot modify their parent task
+FAIL nonzero saved UID authorizes an effective-only pair operand
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL nonzero saved GID authorizes an effective-only pair operand
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL saved-only real UID remains conservatively denied
+FAIL saved-only real GID remains conservatively denied
+FAIL a rejected real UID prevents an otherwise permitted effective change
+FAIL a rejected real GID prevents an otherwise permitted effective change
+FAIL UID swap authorizes both operands from the pre-call tuple
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL GID swap authorizes both operands from the pre-call tuple
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL explicit current UID pair still commits saved to effective
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL explicit current GID pair still commits saved to effective
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL root pair preserves high unsigned UID bit patterns
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL root pair preserves high unsigned GID bit patterns
+FAIL pair aligns all token identity fields and preserves unrelated audit words
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL pair publishes once for changed token IDs and never for saved-only or rejected changes
+FAIL group zero never grants privilege to change unrelated group IDs
+FAIL saved UID zero never grants privilege to change unrelated user IDs
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL fork initialization inherits the saved-only transition, coherent tokens and taint
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL QUIRK: repeated unchanged pair saves effective ID without extra token publication
+FAIL pair taint tracks all six IDs, including a saved-only change
+FAIL fork initialization inherits the saved-only transition, coherent tokens and taint
+FAIL concurrent unprivileged swaps and fork snapshots never expose a partial pair or stale token
+FAIL concurrent unprivileged swaps and fork snapshots never expose a partial pair or stale token
+CREDENTIAL_PAIRS_RESULT checks=650 failures=228

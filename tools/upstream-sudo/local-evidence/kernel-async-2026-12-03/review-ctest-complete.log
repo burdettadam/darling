@@ -1,0 +1,19 @@
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+    Start  6: darlingserver_workqueue_inline
+1/7 Test  #6: darlingserver_workqueue_inline ......   Passed    0.16 sec
+    Start  7: darlingserver_workqueue_prepared
+2/7 Test  #7: darlingserver_workqueue_prepared ....   Passed    0.00 sec
+    Start  8: darlingserver_stack_pool
+3/7 Test  #8: darlingserver_stack_pool ............   Passed    0.01 sec
+    Start 19: darlingserver_logging
+4/7 Test #19: darlingserver_logging ...............   Passed    0.01 sec
+    Start 48: darlingserver_thread_registration
+5/7 Test #48: darlingserver_thread_registration ...   Passed    0.00 sec
+    Start 50: darlingserver_kernel_cleanup
+6/7 Test #50: darlingserver_kernel_cleanup ........   Passed    0.02 sec
+    Start 51: darlingserver_kernel_async
+7/7 Test #51: darlingserver_kernel_async ..........   Passed    0.12 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =   0.32 sec

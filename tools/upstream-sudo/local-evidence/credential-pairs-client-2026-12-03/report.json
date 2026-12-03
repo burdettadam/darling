@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "existing_credentials": 47,
+    "existing_groups": 25,
+    "pairs": 51
+  },
+  "duration_seconds": 2.535,
+  "format": 1,
+  "guest_executed": false,
+  "kind": "paired-id-client-controls",
+  "leak_sanitizer_enabled": false,
+  "results": [
+    {
+      "exit_code": 0,
+      "log": "configure.log",
+      "log_sha256": "2e2bca065caf0aeb9e69cc4bb4203f9f38a1d9126c57b9e8281476cebb0cf3b7",
+      "name": "configure"
+    },
+    {
+      "exit_code": 0,
+      "log": "ctest.log",
+      "log_sha256": "a0bbff52632ab5ba9323f54f83ed08e5669c2cb45145b489f633df75d3086006",
+      "name": "ctest"
+    },
+    {
+      "exit_code": 0,
+      "log": "pairs-sanitize.log",
+      "log_sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d",
+      "name": "pairs-sanitize"
+    }
+  ],
+  "runtime_qualified": false,
+  "scope": "Actual adapters with mocked transport, real errno converter, source route binding and CMake registration. No linked guest route, actual transport or server semantics are qualified.",
+  "server_saved_id_commit": "f438fce97030a159570f04374c728dbf2ecfd498",
+  "source_count": 45,
+  "source_stable": true,
+  "xnu_parent": "5f2258d27228a8e447c15b16fc89395b20019627"
+}

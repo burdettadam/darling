@@ -1,0 +1,16 @@
+{
+  "tools/upstream-sudo/CMakeLists.txt": "753d4ed546f3ba049bd82e74695fc1ba29e30252c1b24adaad280cf62336134b",
+  "tools/upstream-sudo/acceptance.py": "04add39a4f28719f7a31b46abd9b55e232ab4594bc0197dbc86c09690afb26bb",
+  "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "1f288dbe7d4264b4b01cf38fcb1fd9c932c339b9026b0446a61cb0b46d39a6c7",
+  "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
+  "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
+  "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
+  "tools/upstream-sudo/credential-saved-ids/decision.py": "a5f441caa73f556a6de7764ccaa50b26283894154dc1ad862d4d9aacf912e2ab",
+  "tools/upstream-sudo/credential-saved-ids/development-decision.json": "e2ed79c504a4d5df8d0b6a2e8d255883ce02e821da5c8a36a7658a8c2c9a792a",
+  "tools/upstream-sudo/credential-saved-ids/inputs.py": "a8e0a46ec916633727f4abc54f866d7bb3fd2951d49d403d5ef0e3698d7628e8",
+  "tools/upstream-sudo/credential-saved-ids/test-decision.py": "377cdc24bbb43c88adeebee084e4e81fbf24738d7159532602f8264fd5bb17cd",
+  "tools/upstream-sudo/credential-saved-ids/tests.py": "5fb6ff89dd996ed513ae56b5dbaeaee0309bf18b674bc01fe93bb48f4fc089af",
+  "tools/upstream-sudo/run-local-checks.py": "40f46d93c221a81cfc54e1e1eb379e3ccd03bb0cd3a877be9c3d946875cc2f15",
+  "tools/upstream-sudo/run-privilege-contracts.sh": "2595f23e27d62ceda891a5d5208ad4b371b1c77360ed7de295e26aaba6a556c6",
+  "tools/upstream-sudo/tests/acceptance.py": "10b4d1840cd0c216373f4ecf3c0d9e5c2d5c35c3baf82beb3c0021a07cdc23bc"
+}

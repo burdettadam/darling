@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import tempfile
@@ -150,7 +151,7 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 27)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 34)
         self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_shared_path_operations', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_metadata_mutations', ledger.COMPONENT_HOST_CASES)
@@ -160,6 +161,10 @@ class LedgerControls(unittest.TestCase):
         self.assertIn('darlingserver_workqueue_prepared', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_kernel_cleanup', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_thread_registration', ledger.COMPONENT_HOST_CASES)
+        for name in ('darlingserver_credential_pairs', 'darlingserver_kernel_async', 'darlingserver_stack_pool',
+                     'xnu_vchroot_ancestor_resolution', 'xnu_credential_pairs_client',
+                     'package_metadata', 'package_metadata_triggers'):
+            self.assertIn(name, ledger.COMPONENT_HOST_CASES)
         required = ledger.REQUIREMENTS[0]
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
         self.write_cases(ledger.REQUIRED_HOST_CASES)
@@ -175,13 +180,13 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 33)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 35)
         self.assertIn('upstream_sudo_lifecycle', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_credential_boundaries', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
         for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer',
                      'package_artifacts', 'package_baseline', 'package_isolation', 'package_lifecycle',
-                     'account_contracts', 'saved_id_review'):
+                     'account_contracts', 'saved_id_review', 'saved_id_decision', 'saved_id_fixture'):
             self.assertIn('upstream_sudo_' + name, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
         labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
@@ -944,6 +949,96 @@ class AdditionalEvidenceControls(unittest.TestCase):
         self.write('privilege-contracts/results/credential-saved-id-review.json',
                    {'status': 'unresolved', 'review_qualified': False, 'runtime_qualified': False})
         self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'not_run')
+
+    def saved_id_inputs(self):
+        """Synthetic source/image metadata only; no image or guest is executed."""
+        LedgerControls.make_receipt(self)
+        runtime = ledger.source_receipt(self.work, SOURCE)
+        approved_path = Path(ledger.__file__).with_name('credential-saved-ids') / 'development-decision.json'
+        approved = json.loads(approved_path.read_text())
+        old = json.loads((approved_path.parent.parent / 'credential-pairs/saved-id-review.json').read_text())
+        native = {key: old['native_observation'][key] for key in
+                  ('source_sha', 'run_id', 'job_id', 'decoded_log_sha256', 'fixture_sha256')}
+        decision = {'format': 1, 'kind': 'paired-id-development-decision', 'source_sha': SOURCE,
+            'review_status': 'approved-development', 'development_rule_approved': True,
+            'runtime_qualified': False, 'native_target_qualified': False,
+            'decision_sha256': ledger.digest(approved_path), 'bound_sources': approved['bound_sources'],
+            'component_bound_sources': approved['component_bound_sources'],
+            'component_heads': {name: runtime['components'][name] for name in approved['component_bound_sources']},
+            'historical_review_sha256': approved['historical_review_sha256'], 'native_evidence': native,
+            'required_guest_test': 'guest-credentials.saved-ids',
+            'required_gate': 'Reviewed saved-ID transition rules'}
+        prefix = 'privilege-contracts/results/'
+        self.write(prefix + 'credential-saved-id-decision.json', decision)
+        self.write(prefix + 'credential-saved-id-review.json', {
+            'format': 1, 'kind': 'paired-id-review', 'source_sha': SOURCE, 'review_status': 'unresolved',
+            'review_qualified': False, 'runtime_qualified': False,
+            'review_ledger_sha256': approved['historical_review_sha256'], 'native_evidence': native})
+        self.write('results/credential-saved-id-review.status', '2\n')
+        self.write('results/credential-saved-ids-build.status', '0\n')
+        built = str(self.work / 'privilege-contracts/bin/credential-saved-ids')
+        identity = {'dev': 1, 'ino': 1, 'mode': stat.S_IFREG | 0o755, 'uid': 1000, 'gid': 1000,
+                    'size': 100, 'mtime_ns': 1, 'ctime_ns': 1}
+        image = '/opt/darling-privilege-contracts/credential-saved-ids'
+        inputs = {'format': 1, 'kind': 'saved-id-probe-inputs', 'source_sha': SOURCE,
+            'runtime_inputs_sha256': runtime['sha256'],
+            'decision_receipt_sha256': ledger.digest(self.work / (prefix + 'credential-saved-id-decision.json')),
+            'guest_image': image, 'built_path': built, 'installed_path': '/usr/libexec/darling' + image,
+            'built_identity': identity, 'installed_identity': dict(identity, ino=2, uid=0, gid=0, mode=stat.S_IFREG | 0o6755),
+            'image_sha256': 'c' * 64, 'guest_executed': False, 'runtime_qualified': False}
+        for suffix in ('before', 'after'):
+            self.write(prefix + 'credential-saved-ids-' + suffix + '.json', inputs)
+        self.write(prefix + 'probes.sha256', inputs['image_sha256'] + '  ' + built + '\n')
+        return runtime, decision, inputs
+
+    def test_approved_decision_and_inputs_still_require_independent_guest_xml(self):
+        runtime, decision, inputs = self.saved_id_inputs()
+        self.assertEqual(len(ledger.saved_id_evidence(self.work, SOURCE, runtime)), 7)
+        requirement = next(row for row in ledger.REQUIREMENTS if row[0] == 'Reviewed saved-ID transition rules')
+        self.write('results/credential-saved-id-decision.status', '0\n')
+        self.write('results/credential-saved-ids.status', '0\n')
+        self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'not_run')
+        xml = '<testsuite tests="1"><testcase name="guest-credentials.pairs"/></testsuite>'
+        self.write(requirement[3], xml)
+        self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'failed')
+
+    def test_saved_id_decision_source_component_and_qualification_drift_fail(self):
+        runtime, original, inputs = self.saved_id_inputs()
+        name = 'privilege-contracts/results/credential-saved-id-decision.json'
+        for key, value in (('source_sha', 'f' * 40), ('decision_sha256', '0' * 64),
+                           ('component_heads', {}), ('component_bound_sources', {}),
+                           ('development_rule_approved', False), ('runtime_qualified', True),
+                           ('native_target_qualified', True)):
+            self.write(name, dict(original, **{key: value}))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                ledger.saved_id_evidence(self.work, SOURCE, runtime)
+
+    def test_saved_id_changed_missing_and_unprotected_probe_inputs_fail(self):
+        runtime, decision, original = self.saved_id_inputs()
+        prefix = 'privilege-contracts/results/credential-saved-ids-'
+        after = dict(original, image_sha256='d' * 64)
+        self.write(prefix + 'after.json', after)
+        with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
+        for key, value in (('runtime_inputs_sha256', 'd' * 64), ('built_path', '/other/image'),
+                           ('guest_executed', True), ('runtime_qualified', True),
+                           ('installed_identity', dict(original['installed_identity'], uid=1000))):
+            changed = dict(original, **{key: value})
+            for suffix in ('before', 'after'): self.write(prefix + suffix + '.json', changed)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                ledger.saved_id_evidence(self.work, SOURCE, runtime)
+        (self.work / (prefix + 'after.json')).unlink()
+        with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
+
+    def test_saved_id_signed_probe_inventory_and_build_status_are_required(self):
+        runtime, decision, inputs = self.saved_id_inputs()
+        inventory = 'privilege-contracts/results/probes.sha256'
+        valid = (self.work / inventory).read_text()
+        for value in ('', valid + valid, valid.replace('c' * 64, 'd' * 64)):
+            self.write(inventory, value)
+            with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
+        self.write(inventory, valid)
+        self.write('results/credential-saved-ids-build.status', '1\n')
+        with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
 
     def test_existing_credential_cases_cannot_fill_transition_boundaries(self):
         original = next(row for row in ledger.REQUIREMENTS if 'credential-completion' in row[2])

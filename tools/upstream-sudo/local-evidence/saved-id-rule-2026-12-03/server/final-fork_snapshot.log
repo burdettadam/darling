@@ -1,0 +1,38 @@
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-fork-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork-stubs/darlingserver/process.hpp:2,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork_snapshot_test.cpp:3:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork-stubs/darlingserver/process.hpp:2,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-fork.cpp:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+PASS a busy task returns without suspension or a retained task leak
+PASS contention does not retain the Process lock
+PASS capture retains the exact selected task
+PASS capture preserves six IDs, both tokens and supplementary groups together
+PASS a real setter changes IDs and sticky taint immediately after capture unlocks
+PASS capture keeps the old ID and known untainted state from the same lock epoch
+PASS a later capture gets the new ID, both updated tokens and known tainted state
+PASS later credential, taint, group and task replacement cannot alter the captured state
+PASS an already-dead parent cannot issue another snapshot
+PASS captured state outlives its parent's registry lifetime
+PASS dropping the snapshot queues final release and retains Process context
+PASS kernel work releases the retained task before its Process context
+OK (0 failures)

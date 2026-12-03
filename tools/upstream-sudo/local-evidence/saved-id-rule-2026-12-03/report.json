@@ -1,0 +1,54 @@
+{
+  "acceptance_tests": 75,
+  "composed_controls": {
+    "composed-acceptance": {
+      "command": [
+        "python3",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/acceptance.py"
+      ],
+      "exit_code": 0,
+      "name": "composed-acceptance",
+      "seconds": 3.8891017749992898,
+      "sha256": "59f26df99462732d5f93b3fb5aa368c731ff6d558fbdd667c49c0a225ec5f15c"
+    },
+    "composed-decision": {
+      "command": [
+        "python3",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/test-decision.py"
+      ],
+      "exit_code": 0,
+      "name": "composed-decision",
+      "seconds": 2.1774702229995455,
+      "sha256": "d16396e460f482d68f6484bf20de9c7943ab897fd1f9bf929329fcfc93e495b6"
+    },
+    "composed-fixture": {
+      "command": [
+        "python3",
+        "-I",
+        "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/tests.py",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+      ],
+      "exit_code": 0,
+      "name": "composed-fixture",
+      "seconds": 11.715937765002309,
+      "sha256": "94d7d8eaea9d83e83d5b3456a6497b526f6d5d5c50366a189c6886974338c489"
+    }
+  },
+  "decision_and_input_tests": 15,
+  "format": 1,
+  "guest_executed": false,
+  "guest_fixture_host_tests": 26,
+  "kind": "saved-id-development-verification",
+  "native_fixture_changed": false,
+  "native_target_qualified": false,
+  "registered_standalone_recipe_names": 33,
+  "required_host_names": 162,
+  "required_recipe_names_per_layout": 35,
+  "runtime_qualified": false,
+  "scope": "Source-binding/input controls and explicitly synthetic public-API fixture model. No Darling/Darwin guest result. Composed rerun includes the current 162-host/35-recipe requirement and registers33 standalone recipe names with opt-in input/build disabled.",
+  "synthetic_fixture_cases": 18,
+  "synthetic_fixture_checks": 262
+}
