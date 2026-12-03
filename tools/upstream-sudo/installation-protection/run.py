@@ -21,6 +21,7 @@ WORKFLOW = 'Native installation protection'
 WORKFLOW_PATH = '.github/workflows/installation-protection.yaml'
 ROOT_INPUTS = (
     '.gitmodules', WORKFLOW_PATH, 'cmake/darling_guest_metadata.cmake',
+    'cmake/guest-metadata-payloads.py',
     'tools/upstream-sudo/installation-protection/probe.cpp',
     'tools/upstream-sudo/installation-protection/run.py',
     'tools/upstream-sudo/installation-protection/README.md',
@@ -181,9 +182,13 @@ def build(work, cmake='/usr/bin/cmake'):
     module = str(ROOT / 'cmake/darling_guest_metadata.cmake')
     if ']====]' in module:
         raise ValueError('Unexpected source path')
-    (producer / 'CMakeLists.txt').write_text('''cmake_minimum_required(VERSION 3.13)
+    (producer / 'CMakeLists.txt').write_text('''cmake_minimum_required(VERSION 3.14)
 project(fixed_installation_protection NONE)
 include([====[''' + module + ''']====])
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/fixture-bytes" "fixed native installation control\\n")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/fixture-bytes" DESTINATION libexec/darling/private RENAME file)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/fixture-bytes" DESTINATION libexec/darling RENAME alias)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/fixture-bytes" DESTINATION libexec/darling/private/tmp RENAME child)
 darling_declare_guest_metadata(PATH private TYPE directory UID 0 GID 0 MODE 0755 COMPONENT core)
 darling_declare_guest_metadata(PATH private/file TYPE file UID 123 GID 456 MODE 0600 COMPONENT core)
 set(alias_uid 123)
@@ -197,18 +202,36 @@ if(FIXTURE_CASE STREQUAL "descendant")
     darling_declare_guest_metadata(PATH private/tmp/child TYPE file UID 0 GID 0 MODE 0644 COMPONENT core)
 endif()
 darling_install_guest_metadata_declarations()
+darling_install_guest_metadata_payloads()
 ''')
     arrays = []
+    installed_files = {}
     with (work / 'producer.log').open('xb') as log:
         for case in ('fixture', 'descendant', 'conflict'):
             destination = work / ('producer-' + case)
-            subprocess.run([cmake, '-S', str(producer), '-B', str(destination), '-DFIXTURE_CASE=' + case],
+            prefix = destination / 'installed'
+            subprocess.run([cmake, '-S', str(producer), '-B', str(destination), '-DFIXTURE_CASE=' + case,
+                            '-DCMAKE_INSTALL_PREFIX=' + str(prefix), '-DPython3_EXECUTABLE=' + sys.executable],
                            env=ENV, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                            timeout=15, check=True)
-            for suffix, filename in (('catalog', 'core.json'), ('manifest', 'generation.manifest')):
-                data = (destination / 'guest-metadata' / filename).read_bytes()
-                arrays.append('static const unsigned char ' + case + '_' + suffix + '[] = {' +
+            subprocess.run([cmake, '--install', str(destination)],
+                           env=ENV, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                           timeout=15, check=True)
+            catalogs = prefix / 'share/darling/guest-metadata'
+            for suffix, filename in (('catalog', 'core.json'), ('manifest', 'generation.manifest'),
+                                     ('payloads', 'payloads.manifest')):
+                data = (catalogs / filename).read_bytes()
+                if case != 'conflict' or suffix != 'payloads':
+                    arrays.append('static const unsigned char ' + case + '_' + suffix + '[] = {' +
+                                  ','.join(str(byte) for byte in data) + '};\n')
+                installed_files[case + '/' + filename] = hashlib.sha256(data).hexdigest()
+            data = (prefix / 'libexec/darling/private/file').read_bytes()
+            if data != b'fixed native installation control\n':
+                raise ValueError('The fixed installed payload bytes differ')
+            if case == 'fixture':
+                arrays.append('static const unsigned char fixed_payload_bytes[] = {' +
                               ','.join(str(byte) for byte in data) + '};\n')
+            installed_files[case + '/private/file'] = hashlib.sha256(data).hexdigest()
     (work / 'fixture.inc').write_text(''.join(arrays))
     with (work / 'startup.inc').open('xb') as output:
         subprocess.run(['/bin/sh', str(SERVER / 'tests/host/extract-static.sh'), str(SERVER / 'src/darlingserver.cpp'),
@@ -226,7 +249,8 @@ darling_install_guest_metadata_declarations()
         subprocess.run(command, env=ENV, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                        timeout=45, check=True)
     return {'command': command, 'binary_sha256': digest(work / 'probe'),
-            'fixture_bytes_sha256': digest(work / 'fixture.inc'), 'startup_helpers_sha256': digest(work / 'startup.inc')}
+            'fixture_bytes_sha256': digest(work / 'fixture.inc'), 'startup_helpers_sha256': digest(work / 'startup.inc'),
+            'ordinary_installed_fixture_sha256': installed_files}
 
 
 def main():
@@ -295,6 +319,9 @@ def main():
                 'ordinary-owned-payload-node', 'writable-intermediate-parent', 'writable-lower-root',
                 'writable-catalog-directory', 'declared-child-through-writable-directory',
                 'conflicting-held-hardlink-declarations', 'all-native-children-reaped', 'cleanup',
+                'protected-payload-sealed-copy', 'ordinary-owned-payload-record', 'writable-payload-record',
+                'malformed-payload-record', 'mismatched-payload-generation', 'native-payload-byte-change',
+                'changed-native-payload-refused', 'restored-protected-payload-sealed-copy',
                 'native-installation-protection'}
     for name, value in (
             ('source-inventory.json', {'before': before, 'after': after}),
@@ -322,6 +349,7 @@ def main():
               'cleanup_established': {'cleanup', 'all-native-children-reaped'} <= successful,
               'result': 'PASS' if passed else 'FAIL', 'observations': observations,
               'production_protected_snapshot_observed': passed,
+              'production_protected_payload_capture_observed': passed,
               'qualification': QUALIFICATION, 'missing_required_receipts': sorted(required - successful),
               'log_sha256': log_hashes}
     write_json(work / 'report.json', report)

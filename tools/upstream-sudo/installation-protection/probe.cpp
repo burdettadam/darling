@@ -70,6 +70,12 @@ static void writeAll(int fd, const void* memory, size_t length) {
         bytes += count; length -= count;
     }
 }
+static bool fixedBytes(int fd, const unsigned char* expected, size_t length) {
+    std::vector<unsigned char> observed(length + 1);
+    ssize_t count;
+    do { count = pread(fd, observed.data(), observed.size(), 0); } while (count < 0 && errno == EINTR);
+    return count == static_cast<ssize_t>(length) && !std::memcmp(observed.data(), expected, length);
+}
 static FD newFile(const std::string& path, const void* bytes, size_t length) {
     FD fd(open(path.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0644));
     require(fd.fd() >= 0 && fchmod(fd.fd(), 0644) == 0, "create fixed root file");
@@ -145,8 +151,9 @@ static void ordinary(uid_t uid, gid_t gid, pid_t parent) {
 }
 
 struct Fixture {
+    enum class PayloadCheck { Absent, Matching, ChangedSource };
     std::string base, staging;
-    FD lower, prefix, work, catalogs, directory, temporary, file, catalog, manifest, merged, mountedLower;
+    FD lower, prefix, work, catalogs, directory, temporary, file, catalog, manifest, payloads, merged, mountedLower;
     StartupDirectories startup;
     bool mounted = false, idmapped = false;
     Fixture(uid_t uid, gid_t gid) {
@@ -179,9 +186,8 @@ struct Fixture {
         directory = newDirectory(base + "/lower/private");
         temporary = newDirectory(base + "/lower/private/tmp", 01777);
         newDirectory(base + "/idmapped");
-        static const char payload[] = "fixed native installation control\n";
-        file = newFile(base + "/lower/private/file", payload, sizeof(payload) - 1);
-        newFile(base + "/lower/private/tmp/child", payload, sizeof(payload) - 1);
+        file = newFile(base + "/lower/private/file", fixed_payload_bytes, sizeof(fixed_payload_bytes));
+        newFile(base + "/lower/private/tmp/child", fixed_payload_bytes, sizeof(fixed_payload_bytes));
         require(link((base + "/lower/private/file").c_str(), (base + "/lower/alias").c_str()) == 0 &&
             symlink("private/file", (base + "/lower/link").c_str()) == 0, "fixed alias/link");
         catalog = newFile(base + "/catalogs/core.json", fixture_catalog, sizeof(fixture_catalog));
@@ -211,7 +217,80 @@ struct Fixture {
         writeAll(catalog.fd(), bytes, length); writeAll(manifest.fd(), manifestBytes, manifestLength);
         require(fsync(catalog.fd()) == 0 && fsync(manifest.fd()) == 0, "finish fixed catalog update");
     }
-    bool reader(const char* name, uid_t uid, gid_t gid, int expectedError = 0, int extra = -1) {
+    void payloadRecord(const unsigned char* bytes, size_t length) {
+        if (payloads.fd() < 0) {
+            payloads = newFile(base + "/catalogs/payloads.manifest", bytes, length);
+        } else {
+            require(lseek(payloads.fd(), 0, SEEK_SET) == 0 && ftruncate(payloads.fd(), 0) == 0,
+                "replace held payload record bytes");
+            writeAll(payloads.fd(), bytes, length);
+        }
+        require(fsync(payloads.fd()) == 0, "finish fixed payload record update");
+    }
+    void sourceByte(unsigned char byte) {
+        struct stat before{}, after{};
+        require(fstat(file.fd(), &before) == 0 && pwrite(file.fd(), &byte, 1, 0) == 1 &&
+            fsync(file.fd()) == 0 && fstat(file.fd(), &after) == 0 &&
+            before.st_dev == after.st_dev && before.st_ino == after.st_ino && before.st_size == after.st_size,
+            "change only the held native source byte");
+    }
+    bool payloadCheck(InstallationDeclarations& declarations, const DeclaredObject& held, PayloadCheck expected) {
+        if (expected == PayloadCheck::Absent) return !declarations.payloadGeneration();
+        require(declarations.payloadGeneration() != nullptr, "protected payload record available");
+        // Open after permanent privilege dropping. No privileged read-open
+        // descriptor survives into this caller, and capture must match this
+        // ordinary description to the already retained declared object.
+        FD readable(openat(startup.installedLower()->descriptor(), "private/file",
+            O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK));
+        require(readable.fd() >= 0, "ordinary native payload open");
+        auto snapshot = declarations.snapshot();
+        CapturedPayload copy;
+        if (expected == PayloadCheck::ChangedSource) {
+            std::vector<unsigned char> changed(fixed_payload_bytes, fixed_payload_bytes + sizeof(fixed_payload_bytes));
+            changed[0] = '!';
+            return fixedBytes(readable.fd(), changed.data(), changed.size()) &&
+                declarations.capturePayload(readable.fd(), snapshot, copy) == -ESTALE &&
+                copy.bytes().descriptor() < 0 && !copy.source().snapshot() && !copy.payloadGeneration();
+        }
+        require(lseek(readable.fd(), 3, SEEK_SET) == 3, "set ordinary source offset");
+        require(declarations.capturePayload(readable.fd(), snapshot, copy) == 0,
+            "capture protected installer-matching payload");
+        bool same = false;
+        require(copy.source().protectedInput() && copy.source().snapshot() == snapshot &&
+            copy.source().matches(held.object().descriptor(), same) == 0 && same &&
+            copy.payloadGeneration() && *copy.payloadGeneration() == *declarations.payloadGeneration() &&
+            copy.contentDigest() && copy.size() == sizeof(fixed_payload_bytes) &&
+            lseek(readable.fd(), 0, SEEK_CUR) == 3, "retain exact protected source and content binding");
+        int descriptor = copy.bytes().descriptor();
+        require((fcntl(descriptor, F_GETFL) & O_ACCMODE) == O_RDONLY &&
+            copy.bytes().matches(readable.fd(), same) == 0 && !same &&
+            fixedBytes(descriptor, fixed_payload_bytes, sizeof(fixed_payload_bytes)),
+            "separate read-only copied bytes from mutable native source");
+        constexpr int requiredSeals = F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL;
+        int seals = fcntl(descriptor, F_GET_SEALS);
+        require(seals >= 0 && (seals & requiredSeals) == requiredSeals, "all immutable-copy seals present");
+        // This reopen is only the ordinary caller's newly created sealed copy,
+        // never the original installation object. A writable description must
+        // still be unable to change bytes or length because of the seals.
+        FD writeCopy(open(("/proc/self/fd/" + std::to_string(descriptor)).c_str(), O_RDWR | O_CLOEXEC));
+        require(writeCopy.fd() >= 0 && copy.bytes().matches(writeCopy.fd(), same) == 0 && same,
+            "open writable description of the same sealed copy");
+        const unsigned char changed = '!';
+        errno = 0;
+        require(pwrite(writeCopy.fd(), &changed, 1, 0) == -1 && errno == EPERM, "sealed copy rejects byte write");
+        errno = 0;
+        require(ftruncate(writeCopy.fd(), sizeof(fixed_payload_bytes) + 1) == -1 && errno == EPERM,
+            "sealed copy rejects growth");
+        errno = 0;
+        require(ftruncate(writeCopy.fd(), sizeof(fixed_payload_bytes) - 1) == -1 && errno == EPERM,
+            "sealed copy rejects shrinkage");
+        declarations = InstallationDeclarations{};
+        return copy.source().snapshot() == snapshot && copy.source().protectedInput() &&
+            fixedBytes(descriptor, fixed_payload_bytes, sizeof(fixed_payload_bytes)) &&
+            fixedBytes(readable.fd(), fixed_payload_bytes, sizeof(fixed_payload_bytes));
+    }
+    bool reader(const char* name, uid_t uid, gid_t gid, int expectedError = 0, int extra = -1,
+            PayloadCheck payload = PayloadCheck::Absent) {
         std::fflush(nullptr);
         pid_t parent = getpid(), child = fork();
         require(child >= 0, "fork ordinary native reader");
@@ -227,7 +306,7 @@ struct Fixture {
                 }
                 auto result = InstallationDeclarations::load(startup, (base + "/catalogs").c_str());
                 bool okay = expectedError ? result.state() == InstallationDeclarations::State::Unavailable &&
-                    result.nativeError() == expectedError && !result.generation() :
+                    result.nativeError() == expectedError && !result.generation() && !result.payloadGeneration() :
                     result.state() == InstallationDeclarations::State::ProtectedSnapshot && result.nativeError() == 0 &&
                     result.generation() && result.size() == 5;
                 if (!expectedError && okay) {
@@ -248,6 +327,7 @@ struct Fixture {
                         ProtectedInstallation::directoryHierarchy(temporaryNode.object().descriptor()) == -EPERM &&
                         ProtectedInstallation::openObject(startup.installedLower()->descriptor(), "private/tmp/child", childObject) == -EPERM &&
                         ProtectedInstallation::object(startup.assembledPrefix()->descriptor()) == -ENOTSUP;
+                    okay = okay && payloadCheck(result, held, payload);
                 }
                 record(name, okay ? "PASS" : "FAIL", result.nativeError());
                 _exit(okay ? 0 : 1);
@@ -269,7 +349,7 @@ struct Fixture {
         // Fixed entries only. Unexpected data makes cleanup fail; no recursion,
         // wildcard, lazy unmount, shell, or broader fallback is available.
         for (const char* entry : {"lower/private/file", "lower/private/tmp/child", "lower/alias", "lower/link",
-                "catalogs/core.json", "catalogs/generation.manifest"})
+                "catalogs/core.json", "catalogs/generation.manifest", "catalogs/payloads.manifest"})
             if (unlink((base + "/" + entry).c_str()) && errno != ENOENT) okay = false;
         for (const char* entry : {"lower/private/tmp", "lower/private", "lower", "catalogs", "prefix", "work/work", "work/index",
                 "work", "staging/merged", "staging", "idmapped"})
@@ -396,6 +476,28 @@ int main(int argc, char** argv) {
         fixture.inputs(conflict_catalog, sizeof(conflict_catalog), conflict_manifest, sizeof(conflict_manifest));
         okay = fixture.reader("conflicting-held-hardlink-declarations", uid, gid, -EINVAL) && okay;
         fixture.inputs(fixture_catalog, sizeof(fixture_catalog), fixture_manifest, sizeof(fixture_manifest));
+        fixture.payloadRecord(fixture_payloads, sizeof(fixture_payloads));
+        okay = fixture.reader("protected-payload-sealed-copy", uid, gid, 0, -1,
+            Fixture::PayloadCheck::Matching) && okay;
+        require(fchown(fixture.payloads.fd(), uid, gid) == 0, "ordinary-owned payload record case");
+        okay = fixture.reader("ordinary-owned-payload-record", uid, gid, -EPERM) && okay;
+        require(fchown(fixture.payloads.fd(), 0, 0) == 0, "restore payload record owner");
+        require(fchmod(fixture.payloads.fd(), 0666) == 0, "writable payload record case");
+        okay = fixture.reader("writable-payload-record", uid, gid, -EPERM) && okay;
+        require(fchmod(fixture.payloads.fd(), 0644) == 0, "restore payload record mode");
+        static const unsigned char malformed[] = "{}\n";
+        fixture.payloadRecord(malformed, sizeof(malformed) - 1);
+        okay = fixture.reader("malformed-payload-record", uid, gid, -EINVAL) && okay;
+        fixture.payloadRecord(descendant_payloads, sizeof(descendant_payloads));
+        okay = fixture.reader("mismatched-payload-generation", uid, gid, -ESTALE) && okay;
+        fixture.payloadRecord(fixture_payloads, sizeof(fixture_payloads));
+        fixture.sourceByte('!');
+        record("native-payload-byte-change", "PASS");
+        okay = fixture.reader("changed-native-payload-refused", uid, gid, 0, -1,
+            Fixture::PayloadCheck::ChangedSource) && okay;
+        fixture.sourceByte(fixed_payload_bytes[0]);
+        okay = fixture.reader("restored-protected-payload-sealed-copy", uid, gid, 0, -1,
+            Fixture::PayloadCheck::Matching) && okay;
         int mapped = idmappedClone(fixture, uid);
         if (mapped >= 0) {
             FD map(mapped);
