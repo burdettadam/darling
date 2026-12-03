@@ -1,0 +1,84 @@
+FFFFFFFF
+======================================================================
+FAIL: test_path_selection_is_used_for_shutdown_and_every_removal (__main__.DirectUninstall.test_path_selection_is_used_for_shutdown_and_every_removal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 160, in test_path_selection_is_used_for_shutdown_and_every_removal
+    self.assert_removed(f.prefix)
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 154, in assert_removed
+    self.assertFalse((prefix / path).exists(), path)
+AssertionError: True is not false : bin/darling
+
+======================================================================
+FAIL: test_no_launcher_does_not_guess_current_directory (__main__.DirectUninstall.test_no_launcher_does_not_guess_current_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 196, in test_no_launcher_does_not_guess_current_directory
+    self.assert_failed_before_actions(result)
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 146, in assert_failed_before_actions
+    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 0 == 0 : Uninstall complete
+
+
+======================================================================
+FAIL: test_each_attempted_removal_failure_stops_without_success (__main__.DirectUninstall.test_each_attempted_removal_failure_stops_without_success) (path='libexec/darling')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 246, in test_each_attempted_removal_failure_stops_without_success
+    self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+AssertionError: 0 != 41 : /tmp/darling-direct-uninstall-kv__7mtn/selected/bin/darling
+Uninstall complete
+
+
+======================================================================
+FAIL: test_each_attempted_removal_failure_stops_without_success (__main__.DirectUninstall.test_each_attempted_removal_failure_stops_without_success) (path='share/darling/guest-metadata/core.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 246, in test_each_attempted_removal_failure_stops_without_success
+    self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+AssertionError: 0 != 42 : /tmp/darling-direct-uninstall-yywrq1dw/selected/bin/darling
+Uninstall complete
+
+
+======================================================================
+FAIL: test_each_attempted_removal_failure_stops_without_success (__main__.DirectUninstall.test_each_attempted_removal_failure_stops_without_success) (path='share/darling/guest-metadata')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 246, in test_each_attempted_removal_failure_stops_without_success
+    self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+AssertionError: 0 != 43 : /tmp/darling-direct-uninstall-c5r4luw6/selected/bin/darling
+Uninstall complete
+
+
+======================================================================
+FAIL: test_each_attempted_removal_failure_stops_without_success (__main__.DirectUninstall.test_each_attempted_removal_failure_stops_without_success) (path='bin/darlingserver')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 246, in test_each_attempted_removal_failure_stops_without_success
+    self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+AssertionError: 0 != 45 : /tmp/darling-direct-uninstall-j0e76pdc/selected/bin/darling
+Uninstall complete
+
+
+======================================================================
+FAIL: test_each_attempted_removal_failure_stops_without_success (__main__.DirectUninstall.test_each_attempted_removal_failure_stops_without_success) (path='bin/darling')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 246, in test_each_attempted_removal_failure_stops_without_success
+    self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+AssertionError: 0 != 46 : /tmp/darling-direct-uninstall-ayrj7blb/selected/bin/darling
+Uninstall complete
+
+
+======================================================================
+FAIL: test_payload_file_paths_never_drive_removal (__main__.DirectUninstall.test_payload_file_paths_never_drive_removal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/direct-uninstall.py", line 396, in test_payload_file_paths_never_drive_removal
+    self.assertFalse(payload.exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.918s
+
+FAILED (failures=8)

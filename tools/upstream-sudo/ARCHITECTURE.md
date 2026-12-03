@@ -97,6 +97,16 @@ attribute mutations now retain one native target through the operation; their
 native checks remain in force, and the compatibility ancestor walk is still
 pathname-based.
 
+The [payload and lifecycle batch](PAYLOAD-LIFECYCLE-BATCH-2026-12-03.md) adds an
+optional full-install content record tied to the declaration generation. A
+caller-supplied read-only member descriptor and the exact snapshot token can
+produce an installer-matching sealed copy. Verification hashes that copy after
+sealing; the original native inode stays mutable. This supplies retained bytes
+for a later authorized operation, not current permission authority, freshness,
+persistent prefix origin or set-ID eligibility. The install graph now explicitly
+orders shutdown, base aliases, component files, catalogs and payload recording
+under CMake 3.14's `CMP0082 NEW` policy.
+
 The proposed host-owner projection is caller-independent and alias-independent.
 The architecture proposal maps the invoking native owner to the prefix account
 and other native owners to guest root. Its group projection and unmapped cases
@@ -139,6 +149,16 @@ Its task credential fields and Process group storage form one logical state;
 physical relocation of every field is not a prerequisite. Libc, syscall
 adapters and the loader consume this authority rather than maintaining separate
 authoritative copies.
+
+The [pending-registration cleanup increment](PAYLOAD-LIFECYCLE-BATCH-2026-12-03.md)
+creates the shared Process owner and cleanup dispatch before native task
+acquisition. Registry reserves all index slots first, hands out a non-reused
+identity before task creation, and publishes only after initialization and
+monitor installation. An unpublished task retains its Process context until
+actual final disposal. A prestarted, narrowly scoped kernel cleanup worker uses
+prepared jobs and a reusable native queue slot; rollback posting does not depend
+on general `kernelAsync` allocation. This ownership repair changes no fork-time
+snapshot rule or credential transition formula.
 
 Fork inheritance must be a coherent snapshot tied to the actual fork boundary,
 installed before the child's first guest-visible operation. Reuse native_fork,

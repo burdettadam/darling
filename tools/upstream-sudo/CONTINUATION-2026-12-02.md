@@ -35,6 +35,18 @@ native installation control's separate attempts and evidence are preserved;
 these local changes do not supply guest ownership, native-fork authentication
 or ordinary-caller sudo qualification.
 
+The [3 December payload and Process-cleanup batch](PAYLOAD-LIFECYCLE-BATCH-2026-12-03.md)
+then adds full-install content observations, retained installer-matching sealed
+copies, shared-owner-first Process registration with prepared kernel cleanup,
+and bounded direct-uninstall selection/metadata cleanup. CMake 3.14 explicitly
+orders shutdown, base aliases, component payloads and both metadata finalizers.
+The ordinary ownership source remains the user's explicit guest UID/GID/mode
+declarations. Future full compositions require **154 unique host names**. The
+recovered composed local run passed all **19 focused drivers in 39.983 seconds**,
+with identical before/after inventories covering **865 source objects**. Its
+exact report, inventories and logs are retained in the batch evidence. These
+local controls do not change candidate 18's guest ledger.
+
 The [native installation protection control](NATIVE-INSTALLATION-PROTECTION-RESULTS-2026-12-02.md)
 then passed on exact root `11c9d069a30a6fcc364b5cbef4974bfd1331ff64` in run
 `47049643523` (34-second workflow timestamp span). Ordinary native readers
@@ -935,6 +947,13 @@ regression has reproduced the consequence. An automated review stopped the
 delegated repair/control work; its isolated, untested draft is unpublished and
 outside the composed candidate. The native server ordering result cannot close
 this client boundary.
+
+The 3 December delegated XNU ancestor-resolution implementation was also stopped
+by automatic approval review, with the stated reason “flagged for possible
+cybersecurity risk.” It remains paused; this batch changes no XNU source and
+does not retry the previously blocked libkqueue work. The independent payload,
+Process ownership and direct-uninstall changes are recorded in the
+[new batch report](PAYLOAD-LIFECYCLE-BATCH-2026-12-03.md).
 
 1. Integrate the complete shared filesystem operation authority. Establish
    trusted lower-image ownership through the general interface, preserve the

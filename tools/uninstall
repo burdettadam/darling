@@ -1,7 +1,13 @@
 #!/bin/sh
-set +e
 
-# The launcher treats a setting starting with 1, t or T as enabled.
+# Remove one direct installation. An explicit prefix also keeps selection
+# stable when sudo starts a shell with a different PATH.
+# Usage: uninstall [INSTALL_PREFIX]
+fail() {
+	printf '%s\n' "$*" >&2
+	exit 1
+}
+
 setting_enabled() {
 	case "${1:-}" in
 	1*|[tT]*) return 0 ;;
@@ -9,38 +15,208 @@ setting_enabled() {
 	return 1
 }
 
-CURRENT_USER=$(whoami)
-nonroot=0
-if [ "$CURRENT_USER" != "root" ]
+[ "$#" -le 1 ] || fail "Usage: $0 [INSTALL_PREFIX]"
+SCRIPT_PATH=$(readlink -f -- "$0") || fail "Cannot resolve uninstall script: $0"
+[ -f "$SCRIPT_PATH" ] || fail "Cannot locate uninstall script: $0"
+SCRIPT_DIR=${SCRIPT_PATH%/*}
+
+if [ "$#" -eq 1 ]
 then
-	# A rootless Darling is installed under the user's own prefix, so it can
-	# be removed without root privileges.
-	if setting_enabled "$DARLING_NONROOT" || setting_enabled "$DARLING_ROOTLESS"
+	case "$1" in
+	/*) INSTALL_PREFIX=$(readlink -f -- "$1") || fail "Cannot resolve installation prefix: $1" ;;
+	*) fail "Installation prefix must be a nonempty absolute path" ;;
+	esac
+else
+	DARLING_BIN=$(command -v darling) || fail "No Darling installation found in PATH; supply its absolute installation prefix"
+	[ -n "$DARLING_BIN" ] || fail "No Darling installation found in PATH"
+	DARLING_BIN=$(readlink -f -- "$DARLING_BIN") || fail "Cannot resolve the selected Darling launcher"
+	[ "${DARLING_BIN##*/}" = darling ] || fail "Selected launcher is not an installed bin/darling"
+	BIN_DIR=${DARLING_BIN%/*}
+	[ "${BIN_DIR##*/}" = bin ] || fail "Selected launcher is not an installed bin/darling"
+	INSTALL_PREFIX=${BIN_DIR%/*}
+fi
+case "$INSTALL_PREFIX" in
+""|/) fail "Refusing an empty or filesystem-root installation prefix" ;;
+/*) ;;
+*) fail "Installation prefix did not resolve to an absolute directory" ;;
+esac
+[ -d "$INSTALL_PREFIX" ] || fail "Installation prefix does not exist: $INSTALL_PREFIX"
+[ -f "$INSTALL_PREFIX/bin/darling" ] && [ -x "$INSTALL_PREFIX/bin/darling" ] ||
+	fail "No installed launcher at $INSTALL_PREFIX/bin/darling"
+SELECTED_LAUNCHER=$(readlink -f -- "$INSTALL_PREFIX/bin/darling") || fail "Cannot resolve installed launcher"
+[ "$SELECTED_LAUNCHER" = "$INSTALL_PREFIX/bin/darling" ] ||
+	fail "Selected prefix redirects its launcher to another location"
+
+CURRENT_USER=$(whoami) || fail "Cannot identify the uninstall caller"
+[ -n "$CURRENT_USER" ] || fail "Cannot identify the uninstall caller"
+nonroot=0
+if [ "$CURRENT_USER" != root ]
+then
+	if setting_enabled "${DARLING_NONROOT:-}" || setting_enabled "${DARLING_ROOTLESS:-}"
 	then
 		nonroot=1
 	else
-		echo "Uninstall must be run as root, invoking sudo"
-		exec sudo su -c "$0" "$@"
+		printf '%s\n' "Uninstall must be run as root, invoking sudo"
+		exec sudo sh "$SCRIPT_PATH" "$INSTALL_PREFIX"
 	fi
 fi
 
-if command -v darling
+# The final payload tree may itself be a link (rm removes that link), but
+# deletion must never walk a link in one of these shared parent directories.
+for directory in "$INSTALL_PREFIX/bin" "$INSTALL_PREFIX/libexec" "$INSTALL_PREFIX/share" \
+	"$INSTALL_PREFIX/share/darling" "$INSTALL_PREFIX/share/darling/guest-metadata"
+do
+	[ ! -L "$directory" ] || fail "Refusing redirected installation directory: $directory"
+	if [ -e "$directory" ] && [ ! -d "$directory" ]
+	then
+		fail "Installation directory has an unexpected type: $directory"
+	fi
+done
+
+METADATA_DIR=$INSTALL_PREFIX/share/darling/guest-metadata
+GENERATION=$METADATA_DIR/generation.manifest
+CATALOGS=
+if [ -e "$GENERATION" ] || [ -L "$GENERATION" ]
 then
-	$(dirname "$0")/shutdown-user.sh "$(dirname "$(dirname "$(command -v darling)")")" || exit 1
+	[ -f "$GENERATION" ] && [ ! -L "$GENERATION" ] || fail "Generation manifest is not an ordinary file"
+	GENERATION_SIZE=$(LC_ALL=C wc -c < "$GENERATION") || fail "Cannot read guest metadata generation manifest"
+	[ "$GENERATION_SIZE" -le 32768 ] || fail "Guest metadata generation manifest exceeds 32 KiB; nothing removed"
+	# Use only the exact producer's bounded basename inventory, never paths
+	# from catalog contents or arbitrary *.json matches in a shared directory.
+	CATALOGS=$(LC_ALL=C awk -v expected_size="$GENERATION_SIZE" '
+		NR == 1 { bytes = length($0) + 1; if ($0 != "darling-guest-metadata-generation 1") exit 1; next }
+		{
+			bytes += length($0) + 1
+			if (NF != 2 || $0 != $1 " " $2 || length($1) != 64 || $1 ~ /[^0-9a-f]/ ||
+				$2 !~ /^[A-Za-z0-9][A-Za-z0-9_.+-]*[.]json$/ || length($2) > 69 ||
+				(seen && $2 <= previous) || ++count > 128) exit 1
+			component = substr($2, 1, length($2) - 5)
+			if (component == "0" || toupper(component) ~ /^(OFF|NO|FALSE|N|IGNORE|NOTFOUND)$/ ||
+				component ~ /-NOTFOUND$/) exit 1
+			previous = $2; seen = 1; print $2
+		}
+		END { if (NR < 2 || bytes != expected_size) exit 1 }
+	' "$GENERATION") || fail "Invalid guest metadata generation manifest; nothing removed"
+fi
+for catalog in $CATALOGS
+do
+	if [ -d "$METADATA_DIR/$catalog" ] && [ ! -L "$METADATA_DIR/$catalog" ]
+	then
+		fail "Listed catalog is a directory: $catalog; nothing removed"
+	fi
+done
+
+REMOVE_PAYLOAD_MANIFEST=0
+PAYLOAD_MANIFEST=$METADATA_DIR/payloads.manifest
+if [ -e "$PAYLOAD_MANIFEST" ] || [ -L "$PAYLOAD_MANIFEST" ]
+then
+	# Python is optional for direct uninstall. It is used only to recognize
+	# this reserved ordinary manifest, never to select payload paths to remove.
+	if [ -z "$CATALOGS" ]
+	then
+		printf '%s\n' "Retaining payloads.manifest: no validated declaration generation" >&2
+	elif [ ! -f "$PAYLOAD_MANIFEST" ] || [ -L "$PAYLOAD_MANIFEST" ]
+	then
+		printf '%s\n' "Retaining payloads.manifest: not an ordinary file" >&2
+	elif ! command -v python3 >/dev/null 2>&1
+	then
+		printf '%s\n' "Retaining payloads.manifest: Python3 is unavailable for validation" >&2
+	elif python3 -I - "$GENERATION" "$PAYLOAD_MANIFEST" <<'PY'
+import hashlib
+import json
+import sys
+
+
+def unique(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError("duplicate key")
+        value[key] = item
+    return value
+
+
+def reject_constant(value):
+    raise ValueError("non-JSON constant")
+
+
+try:
+    with open(sys.argv[1], "rb") as source:
+        data = source.read(32768 + 1)
+    if len(data) > 32768:
+        raise ValueError("oversized generation")
+    generation = hashlib.sha256(data).hexdigest()
+    with open(sys.argv[2], "rb") as source:
+        data = source.read(64 * 1024 * 1024 + 1)
+    if len(data) > 64 * 1024 * 1024:
+        raise ValueError("oversized payload manifest")
+    value = json.loads(data.decode("utf-8"), object_pairs_hook=unique, parse_constant=reject_constant)
+    valid = (isinstance(value, dict) and set(value) == {"format", "kind", "declarations", "files"}
+             and type(value["format"]) is int and value["format"] == 1
+             and value["kind"] == "darling-guest-payloads"
+             and value["declarations"] == generation and isinstance(value["files"], list))
+except (OSError, ValueError, TypeError, RecursionError, MemoryError):
+    valid = False
+sys.exit(0 if valid else 1)
+PY
+	then
+		REMOVE_PAYLOAD_MANIFEST=1
+	else
+		printf '%s\n' "Retaining payloads.manifest: validation did not match the declaration generation" >&2
+	fi
 fi
 
-INSTALL_PREFIX="$(dirname "$(dirname "$(which darling)")")"
-if [ -d "${INSTALL_PREFIX}/libexec" ]
+"$SCRIPT_DIR/shutdown-user.sh" "$INSTALL_PREFIX" || {
+	status=$?
+	printf '%s\n' "Cannot stop the selected installation; nothing removed" >&2
+	exit "$status"
+}
+
+checked_remove() {
+	"$@" || {
+		status=$?
+		printf '%s\n' "Uninstall removal failed: $*" >&2
+		exit "$status"
+	}
+}
+
+checked_remove rm -rf -- "$INSTALL_PREFIX/libexec/darling"
+if [ -d "$INSTALL_PREFIX/libexec" ]
 then
-	rm -rf "${INSTALL_PREFIX}/libexec/darling"
-	rmdir --ignore-fail-on-non-empty "${INSTALL_PREFIX}/libexec"
+	checked_remove rmdir --ignore-fail-on-non-empty -- "$INSTALL_PREFIX/libexec"
 fi
-rm -f "${INSTALL_PREFIX}/bin/darling"
-rm -f "${INSTALL_PREFIX}/bin/darlingserver"
-rm -f "${INSTALL_PREFIX}/bin/darling-coredump"
-# The kernel module is loaded by root; a rootless uninstall cannot remove it.
+for catalog in $CATALOGS
+do
+	checked_remove rm -f -- "$METADATA_DIR/$catalog"
+done
+if [ "$REMOVE_PAYLOAD_MANIFEST" = 1 ]
+then
+	checked_remove rm -f -- "$PAYLOAD_MANIFEST"
+fi
+if [ -n "$CATALOGS" ]
+then
+	checked_remove rm -f -- "$GENERATION"
+fi
+for directory in "$METADATA_DIR" "$INSTALL_PREFIX/share/darling" "$INSTALL_PREFIX/share"
+do
+	if [ -d "$directory" ]
+	then
+		checked_remove rmdir --ignore-fail-on-non-empty -- "$directory"
+	fi
+done
+
+# Preserve the existing root-only kernel-module cleanup. Its failure is real,
+# and the launcher stays available until all other removal steps succeed.
 if [ "$nonroot" != 1 ]
 then
-	find /lib/modules -name darling-mach.ko -delete
+	checked_remove find /lib/modules -name darling-mach.ko -delete
 fi
-echo "Uninstall complete"
+checked_remove rm -f -- "$INSTALL_PREFIX/bin/darlingserver"
+checked_remove rm -f -- "$INSTALL_PREFIX/bin/darling-coredump"
+checked_remove rm -f -- "$INSTALL_PREFIX/bin/darling"
+if [ -d "$METADATA_DIR" ]
+then
+	printf '%s\n' "Installation removed; unlisted or unvalidated guest metadata retained at $METADATA_DIR"
+else
+	printf '%s\n' "Uninstall complete"
+fi

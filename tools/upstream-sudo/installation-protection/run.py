@@ -27,12 +27,13 @@ ROOT_INPUTS = (
 )
 SERVER_INPUTS = (
     'src/guest-metadata.cpp', 'src/protected-installation.cpp',
-    'src/startup-directories.cpp', 'src/filesystem-object.cpp', 'src/utility.cpp',
+    'src/startup-directories.cpp', 'src/filesystem-object.cpp', 'src/readable-object.cpp', 'src/utility.cpp',
     'src/prefix-setup.cpp', 'src/darlingserver.cpp',
     'internal-include/darlingserver/guest-metadata.hpp',
     'internal-include/darlingserver/protected-installation.hpp',
     'internal-include/darlingserver/startup-directories.hpp',
     'internal-include/darlingserver/filesystem-object.hpp',
+    'internal-include/darlingserver/readable-object.hpp',
     'internal-include/darlingserver/utility.hpp',
     'internal-include/darlingserver/prefix-setup.hpp',
     'internal-include/darlingserver/run-mode.hpp',
@@ -219,7 +220,7 @@ darling_install_guest_metadata_declarations()
                '-DSTARTUP_HELPERS_INC="' + str(work / 'startup.inc') + '"', str(HERE / 'probe.cpp')]
     command += [str(SERVER / 'src' / name) for name in
                 ('guest-metadata.cpp', 'protected-installation.cpp', 'startup-directories.cpp',
-                 'filesystem-object.cpp', 'utility.cpp', 'prefix-setup.cpp')]
+                 'filesystem-object.cpp', 'readable-object.cpp', 'utility.cpp', 'prefix-setup.cpp')]
     command += ['-lcrypto', '-o', str(work / 'probe')]
     with (work / 'build.log').open('xb') as log:
         subprocess.run(command, env=ENV, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,

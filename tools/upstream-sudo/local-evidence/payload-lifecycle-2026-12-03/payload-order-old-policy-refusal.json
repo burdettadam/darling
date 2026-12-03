@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "-S",
+    "/workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/source",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/guard-build",
+    "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/guard-prefix"
+  ],
+  "returncode": 1,
+  "stdout": "-- Configuring incomplete, errors occurred!\n",
+  "stderr": "CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:320 (message):\n  Guest metadata payloads: CMP0082 NEW must be set before including this\n  module\nCall Stack (most recent call first):\n  CMakeLists.txt:6 (darling_install_guest_metadata_payloads)\n\n\n"
+}
