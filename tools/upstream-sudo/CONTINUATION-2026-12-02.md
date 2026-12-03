@@ -35,6 +35,14 @@ native installation control's separate attempts and evidence are preserved;
 these local changes do not supply guest ownership, native-fork authentication
 or ordinary-caller sudo qualification.
 
+The [native installation protection control](NATIVE-INSTALLATION-PROTECTION-RESULTS-2026-12-02.md)
+then passed on exact root `11c9d069a30a6fcc364b5cbef4974bfd1331ff64` in run
+`47049643523` (34-second workflow timestamp span). Ordinary native readers
+loaded the protected snapshot and held membership, rejected unsafe inputs and
+an actual ID-mapped mount, and completed child/fixture cleanup. The FUSE-specific
+fixture remains not run. All guest/runtime qualification flags remain false;
+the four earlier native-control failures are retained separately.
+
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
 eighteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
 compilation and installation succeeded; all 146 required host tests and both

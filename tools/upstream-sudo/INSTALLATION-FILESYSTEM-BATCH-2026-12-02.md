@@ -254,6 +254,12 @@ normal system-library parent `/usr/lib`, records its observed native facts,
 and retains all original protection requirements. It cannot produce a positive
 result if the new parent or any held ancestor fails those requirements.
 
+The later composed root `11c9d069a30a6fcc364b5cbef4974bfd1331ff64` supplied the
+first [successful bounded native execution](NATIVE-INSTALLATION-PROTECTION-RESULTS-2026-12-02.md):
+protected snapshot/membership, mandatory refusals, actual ID-mapped detection
+and cleanup passed. That result belongs to the later server `50b8925b` and root
+composition, not retroactively to this batch's original `22e354ef` source.
+
 ## Remaining work and qualification
 
 No full Darling build or guest CI was launched for this local increment.

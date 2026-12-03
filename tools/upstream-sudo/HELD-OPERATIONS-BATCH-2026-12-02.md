@@ -138,6 +138,14 @@ guest execution. A local compile or refusal result cannot fill its positive
 native gate. Every hosted result must identify its exact commit, component pin,
 tool/runtime inventory, receipts and cleanup outcome.
 
+That [fifth native execution](NATIVE-INSTALLATION-PROTECTION-RESULTS-2026-12-02.md)
+passed on root `11c9d069a30a6fcc364b5cbef4974bfd1331ff64` and server `50b8925b`.
+It observed the actual protected production snapshot, retained-instance
+membership, all mandatory rejection paths, real ID-mapped mount refusal,
+all-child reaping and verified fixture removal. The FUSE-specific fixture was
+not run. Workflow timestamps span 34 seconds; no full Darling build or guest
+ran. The native result does not activate guest owners or set-ID policy.
+
 ## Local validation
 
 The composed `filesystem` and `exec` profiles passed **14/14 direct drivers in
