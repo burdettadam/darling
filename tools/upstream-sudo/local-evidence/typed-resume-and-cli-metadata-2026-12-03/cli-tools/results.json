@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "unit": "five CLI tool guest metadata declarations",
+  "predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "scope_receipt": "scope.json",
+  "source_bindings_receipt": "configured-bindings.json",
+  "production_diff": "production.patch",
+  "full_unit_diff": "changes.patch",
+  "current": {
+    "tests": 60,
+    "passed": 60,
+    "unittest_seconds": 25.738,
+    "outer_seconds": 25.888562339998316,
+    "source_stable": true,
+    "source_count": 51,
+    "receipt": "current.json",
+    "log": "current.log",
+    "candidate_attempts": 1,
+    "candidate_failures": []
+  },
+  "predecessor_discrimination": {
+    "tests": 3,
+    "failures": 3,
+    "errors": 0,
+    "unittest_seconds": 1.457,
+    "outer_seconds": 1.5566571059971466,
+    "source_stable": true,
+    "receipt": "predecessor.json",
+    "log": "predecessor.log",
+    "meaning": "The exact predecessor emits no cli catalog for the five selected tools or four non-x86 tool outputs, so explicit complete selection cannot proceed."
+  },
+  "native_predecessor_observation": {
+    "status": "PASS",
+    "source_stable": true,
+    "receipt": "predecessor-native.json",
+    "outer_seconds": 1.1435649120030575,
+    "full_private_install_physical_entries": 47,
+    "full_private_install_catalog_entries": 42,
+    "exact_undeclared_tool_files": 5,
+    "without_x86_64_physical_entries": 46,
+    "without_x86_64_undeclared_tool_files": 4,
+    "native_modes": [
+      "0755"
+    ],
+    "native_ids": [
+      1000,
+      1000
+    ],
+    "fixture_source_modes": "0600",
+    "mode_change_in_new_unit": false
+  },
+  "new_controls": [
+    "Actual full/core/cli private installs retain exact native binary and repository script bytes, native mode 0755 and ordinary IDs while intended guest 0:0 remains explicit.",
+    "Unselected cli_gui_common/core_native installs produce none of the five tools; omitted CLI selection leaves only the core base.",
+    "The real xtrace guard excludes both its script installation and metadata when TARGET_x86_64 is false.",
+    "Duplicate tool paths and existing core-owned ancestors remain errors.",
+    "A bounded 47-entry fixture combines the 42-entry base and five tools, retains false qualification flags, and rejects unknown files and changed script content.",
+    "Complete cli-only selection refuses missing explicit core ancestors."
+  ],
+  "historical_controls_unchanged": 55,
+  "runner_bindings": "Seven exact producer/script inputs were sent to parent; one xtrace CMake input was already bound. Parent owns integration.",
+  "git_diff_check": "PASS",
+  "limits": [
+    "Two tiny native executables replace tool compilation; no installed tool or script is executed.",
+    "The xtrace script fixture uses the actual guard/install tail; the previously authored dylib is outside this five-tool fixture and unchanged.",
+    "No full normal-image closure, guest execution, sudo qualification, native privilege or held-unit claim.",
+    "Parent owns subsequent source binding integration, affected composition and publication."
+  ]
+}

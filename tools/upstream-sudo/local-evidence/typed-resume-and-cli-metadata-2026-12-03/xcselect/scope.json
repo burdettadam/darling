@@ -1,0 +1,89 @@
+{
+  "unit": "xcselect shims, tools, installer payload and literal link metadata",
+  "root_predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "working_predecessor_receipt": "baseline-source.json",
+  "baseline_input_count": 52,
+  "baseline_exact_git_blobs": 47,
+  "baseline_candidate_overlay_inputs": [
+    "src/diskutil/CMakeLists.txt",
+    "src/ditto/CMakeLists.txt",
+    "src/unxip/CMakeLists.txt",
+    "src/xtrace/CMakeLists.txt",
+    "tests/guest-metadata-declarations.py"
+  ],
+  "files": [
+    {
+      "path": "src/xcselect/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 2449,
+      "before_sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b",
+      "after_bytes": 3475,
+      "after_sha256": "bccd9e91e23a762c3c95f19607b70a97b1db384855ed4adcc13d4a9570e59d16",
+      "added_lines": 23,
+      "removed_lines": 5
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "status": "modified",
+      "before_bytes": 90450,
+      "before_sha256": "fe3e5726477800b87720b8c81be9fead1b672038b315114f9d00321c1eea5c83",
+      "after_bytes": 101715,
+      "after_sha256": "7c1353b72fa91de332d4be244282f7725ab99fbf3e764cf81f4d5878df016cb9",
+      "added_lines": 172,
+      "removed_lines": 0
+    },
+    {
+      "path": "tools/install/xcselect-tool-metadata.md",
+      "status": "new",
+      "before_bytes": 0,
+      "before_sha256": null,
+      "after_bytes": 2437,
+      "after_sha256": "9687cd59d4bdb5f47d8424ecf71bfbfa1972be539090b3ab886c440e0947d728",
+      "added_lines": 41,
+      "removed_lines": 0
+    }
+  ],
+  "existing_files_changed": 2,
+  "new_files": 1,
+  "total_after_bytes": 107627,
+  "added_lines": 236,
+  "removed_lines": 5,
+  "production_file": "src/xcselect/CMakeLists.txt",
+  "unchanged_library_and_target_definition_prefix": true,
+  "unchanged_shim_lists_and_output_name_properties": true,
+  "shim_groups": {
+    "ordinary": 86,
+    "requires_xcode": 14
+  },
+  "all_historical_test_and_harness_functions_unchanged": true,
+  "historical_methods": 60,
+  "added_methods": [
+    "test_xcselect_complete_cli_selection_requires_explicit_core_ancestors",
+    "test_xcselect_complete_fixture_rejects_unknown_payloads_and_equivalent_link_rewrites",
+    "test_xcselect_duplicate_shims_links_and_core_parents_refuse",
+    "test_xcselect_install_rules_preserve_output_names_payloads_components_and_literal_links",
+    "test_xcselect_unselected_cli_emits_no_tool_or_link_declarations"
+  ],
+  "current_source_input_count": 53,
+  "new_guest_records": 105,
+  "regular_files": 103,
+  "literal_symlinks": 2,
+  "component": "cli",
+  "guest_policy": {
+    "uid": 0,
+    "gid": 0,
+    "regular_mode": "0755",
+    "symlink_mode": "0777"
+  },
+  "literal_links": {
+    "usr/bin/cc": "clang",
+    "usr/bin/c++": "clang++"
+  },
+  "native_mode_changes": [],
+  "new_ancestors": [],
+  "developer_clt_changes": false,
+  "runner_and_registries_edited_by_this_unit": false,
+  "runner_binding_request": "requested-runner-inputs.json",
+  "git_index_modified_by_this_agent": false,
+  "committed_or_pushed_by_this_agent": false
+}

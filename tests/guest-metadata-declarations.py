@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import stat
 import subprocess
@@ -26,6 +27,13 @@ DAEMON_RESOURCE_PRODUCERS = (
     ('runningboardd', 'runningboardd', 'com.apple.runningboard.plist', 'cli_gui_common'),
     ('usernoted', 'usernoted', 'com.apple.usernoted.plist', 'cli_gui_common'),
     ('mediaremoted', 'mediaremoted', 'com.apple.mediaremoted.plist', 'cli_gui_common'),
+)
+CLI_TOOL_FILES = (
+    ('diskutil', 'diskutil', 'usr/sbin/diskutil', 'script'),
+    ('ditto', 'ditto', 'usr/bin/ditto', 'target'),
+    ('unxip', 'unxip', 'usr/bin/unxip', 'script'),
+    ('unxip', 'xip_extract_cpio', 'usr/libexec/xip_extract_cpio', 'target'),
+    ('xtrace', 'xtrace', 'usr/bin/xtrace', 'script'),
 )
 
 
@@ -964,6 +972,320 @@ class GuestMetadataDeclarations(unittest.TestCase):
     def test_daemon_resource_complete_common_selection_requires_core_ancestors(self):
         project = self.configure(self.complete_daemon_install_fixture(('cli_gui_common',)), finalize=False,
                                  expect=False, error_prefix='Complete image declarations:', minimum='3.14')
+        self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+
+    def cli_tool_install_composition(self, *, cli=True, x86_64=True):
+        # Retain the real install clauses, scripts and xtrace architecture guard.
+        # Only the two executable compilation graphs become native stand-ins;
+        # the already-authored xtrace dylib has its own installation controls.
+        body = self.core_layout() + self.program_prelude()
+        if not cli:
+            return body
+        body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli)\n'
+        for directory, name, _, kind in CLI_TOOL_FILES:
+            if kind == 'target':
+                body += 'add_darling_executable(' + name + ')\n'
+            else:
+                source = ROOT / 'src' / directory / name
+                self.assertTrue(stat.S_ISREG(source.lstat().st_mode), 'fixture script input must be a regular file')
+                body += ('configure_file(' + literal(source) + ' "${CMAKE_CURRENT_SOURCE_DIR}/'
+                         + name + '" COPYONLY)\n')
+        for directory, start in (('diskutil', 'install(FILES diskutil'),
+                                 ('ditto', 'install(TARGETS ditto'),
+                                 ('unxip', 'install(TARGETS xip_extract_cpio')):
+            source = (ROOT / 'src' / directory / 'CMakeLists.txt').read_text()
+            body += source[source.index(start):] + '\n'
+        source = (ROOT / 'src/xtrace/CMakeLists.txt').read_text()
+        guard = source.index('\nif (TARGET_x86_64)\n') + 1
+        script = source.index('\tinstall(FILES xtrace DESTINATION', guard)
+        body += ('set(TARGET_x86_64 ' + ('TRUE' if x86_64 else 'FALSE') + ')\n'
+                 + source[guard:source.index('\n', guard) + 1] + source[script:] + '\n')
+        return body
+
+    def test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy(self):
+        self.assertNotEqual(os.geteuid(), 0, 'this control requires an ordinary native installer')
+        project = self.configure(self.cli_tool_install_composition())
+        self.build(project)
+        for _, name, _, kind in CLI_TOOL_FILES:
+            ((project.build if kind == 'target' else project.source) / name).chmod(0o600)
+        expected = {path for _, _, path, _ in CLI_TOOL_FILES}
+        self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, {'core', 'cli'})
+        catalogs = {component: self.catalog(project.build, component) for component in ('core', 'cli')}
+        self.assertEqual({name: len(entries) for name, entries in catalogs.items()}, {'core': 42, 'cli': 5})
+        self.assertEqual(set(catalogs['cli']), expected)
+        self.assertFalse(catalogs['core'].keys() & catalogs['cli'].keys())
+        self.assertTrue(ANCESTOR_DIRECTORIES <= catalogs['core'].keys())
+        for path in expected:
+            self.assertEqual(catalogs['cli'][path],
+                             {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        for component in (None, 'core', 'cli', 'cli_gui_common', 'core_native'):
+            with self.subTest(component=component):
+                destination = self.install(project, component)
+                metadata = destination / 'share/darling/guest-metadata'
+                selected = {'core', 'cli'} if component is None else {'core', 'cli'} & {component}
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, selected)
+                for owner in selected:
+                    self.assertEqual(self.catalog(destination, owner, installed=True), catalogs[owner])
+                for directory, name, path, kind in CLI_TOOL_FILES:
+                    installed = destination / 'libexec/darling' / path
+                    if 'cli' not in selected:
+                        self.assertFalse(installed.exists())
+                        continue
+                    observed = installed.lstat()
+                    self.assertTrue(stat.S_ISREG(observed.st_mode))
+                    self.assertEqual(stat.S_IMODE(observed.st_mode), 0o755)
+                    self.assertEqual((observed.st_uid, observed.st_gid), (os.getuid(), os.getgid()))
+                    self.assertNotEqual(observed.st_uid, 0)
+                    source = project.build / name if kind == 'target' else ROOT / 'src' / directory / name
+                    self.assertEqual(installed.read_bytes(), source.read_bytes())
+                self.assertEqual((metadata / 'generation.manifest').exists(), component is None)
+                self.assertFalse((metadata / 'payloads.manifest').exists())
+                self.assertFalse((destination / 'image.json').exists())
+
+    def test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries(self):
+        for cli, x86_64 in ((False, True), (True, False)):
+            with self.subTest(cli=cli, x86_64=x86_64):
+                project = self.configure(self.cli_tool_install_composition(cli=cli, x86_64=x86_64))
+                self.build(project)
+                destination = self.install(project)
+                metadata = destination / 'share/darling/guest-metadata'
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, {'core', 'cli'} if cli else {'core'})
+                self.assertEqual(len(self.catalog(destination, installed=True)), 42)
+                expected = {path for _, name, path, _ in CLI_TOOL_FILES if cli and (name != 'xtrace' or x86_64)}
+                if cli:
+                    self.assertEqual(set(self.catalog(destination, 'cli', installed=True)), expected)
+                for _, _, path, _ in CLI_TOOL_FILES:
+                    self.assertEqual((destination / 'libexec/darling' / path).exists(), path in expected)
+
+    def test_cli_tool_duplicate_files_and_shared_ancestors_refuse(self):
+        for fields in (record('usr/bin/unxip', kind='file', component='gui'),
+                       record('usr/sbin', component='cli')):
+            with self.subTest(fields=fields):
+                project = self.configure(self.cli_tool_install_composition() + call(fields), expect=False)
+                self.assertIn('duplicate physical PATH ' + dict(fields)['PATH'],
+                              ' '.join(project.result.stdout.split()))
+
+    def complete_cli_tool_fixture(self, components):
+        return ('include(' + literal(ROOT / 'cmake/darling_complete_image.cmake') + ')\n'
+                + self.cli_tool_install_composition() + 'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 '
+                + ' '.join('COMPONENT ' + component for component in components) + ')\n'
+                'darling_install_guest_metadata_payloads()\n')
+
+    def test_cli_tool_complete_fixture_rejects_unknown_and_changed_scripts(self):
+        project = self.configure(self.complete_cli_tool_fixture(('core', 'cli')), finalize=False, minimum='3.14')
+        self.build(project)
+        destination = self.install(project)
+        module_spec = importlib.util.spec_from_file_location('cli_tool_envelope', ROOT / 'tools/install/complete-image-envelope.py')
+        envelope = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(envelope)
+
+        def staged(name):
+            stage = self.root / name
+            stage.mkdir(mode=0o700)
+            shutil.copytree(destination / 'libexec/darling', stage / 'tree', symlinks=True)
+            shutil.copytree(destination / 'share/darling/guest-metadata', stage / 'metadata', symlinks=True)
+            for path in (stage / 'tree', stage / 'metadata'):
+                path.chmod(0o700)
+            return stage
+
+        declarations = project.build / 'guest-image/declarations.json'
+        plan = json.loads(declarations.read_bytes())
+        self.assertEqual(plan['components'], ['cli', 'core'])
+        self.assertEqual(plan['regular_aliases'], [])
+        self.assertFalse(plan['installation_complete'])
+        receipt = envelope.complete(staged('complete-cli-tools'), declarations, 'a' * 32)
+        self.assertTrue(receipt['completed'])
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (47, 5))
+        self.assertFalse(receipt['native_root_protection_observed'])
+        for flag in envelope.contract.FALSE_QUALIFICATIONS:
+            self.assertIs(receipt[flag], False)
+        unknown = staged('unknown-cli-tool')
+        (unknown / 'tree/usr/sbin/unlisted-tool').write_bytes(b'unlisted tool')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'exactly covered'):
+            envelope.complete(unknown, declarations, 'b' * 32)
+        self.assertFalse((unknown / 'image.json').exists())
+        changed = staged('changed-cli-script')
+        script = changed / 'tree/usr/bin/unxip'
+        script.write_bytes(script.read_bytes() + b'\n# changed after payload recording\n')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'content binding'):
+            envelope.complete(changed, declarations, 'c' * 32)
+        self.assertFalse((changed / 'image.json').exists())
+
+    def test_cli_tool_complete_selection_requires_core_ancestors(self):
+        project = self.configure(self.complete_cli_tool_fixture(('cli',)), finalize=False, expect=False,
+                                 error_prefix='Complete image declarations:', minimum='3.14')
+        self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+
+    def xcselect_shim_names(self):
+        source = (ROOT / 'src/xcselect/CMakeLists.txt').read_text()
+        groups = [(kind, names.split()) for kind, names in
+                  re.findall(r'(?m)^add_shims\(([01])\s+([^)]*)\)', source)]
+        self.assertEqual([(kind, len(names)) for kind, names in groups], [('0', 86), ('1', 14)])
+        names = [name for _, group in groups for name in group]
+        self.assertEqual(len(set(names)), 100)
+        return names
+
+    def xcselect_install_composition(self, *, cli=True):
+        body = self.core_layout()
+        if not cli:
+            return body
+        # Keep the actual add_shim function, OUTPUT_NAME settings, both named
+        # lists, install clauses and aliases. Replace only compilation/linking
+        # with one native object linked into independent executable artifacts.
+        body += ('enable_language(C)\n'
+                 'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/xcselect-standin.c" "int main(void) { return 0; }\\n")\n'
+                 'add_library(xcselect_install_standin OBJECT "${CMAKE_CURRENT_BINARY_DIR}/xcselect-standin.c")\n'
+                 'function(add_darling_executable target)\n'
+                 'add_executable(${target} $<TARGET_OBJECTS:xcselect_install_standin>)\n'
+                 'endfunction()\n'
+                 'function(target_link_libraries)\nendfunction()\n'
+                 'add_darling_executable(xcrun)\n'
+                 'add_darling_executable(xcode-select)\n'
+                 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli)\n')
+        installer = ROOT / 'src/xcselect/clt_install.py'
+        self.assertTrue(stat.S_ISREG(installer.lstat().st_mode), 'installer fixture input must be a regular file')
+        body += 'configure_file(' + literal(installer) + ' "${CMAKE_CURRENT_SOURCE_DIR}/clt_install.py" COPYONLY)\n'
+        source = (ROOT / 'src/xcselect/CMakeLists.txt').read_text()
+        return body + source[source.index('install(TARGETS xcrun xcode-select DESTINATION'):] + '\n'
+
+    def xcselect_regular_paths(self):
+        return ({'usr/bin/' + name for name in self.xcselect_shim_names()}
+                | {'usr/bin/xcrun', 'usr/bin/xcode-select', 'usr/libexec/darling/clt_install.py'})
+
+    def test_xcselect_install_rules_preserve_output_names_payloads_components_and_literal_links(self):
+        self.assertNotEqual(os.geteuid(), 0, 'this control requires an ordinary native installer')
+        project = self.configure(self.xcselect_install_composition())
+        self.build(project)
+        regular = self.xcselect_regular_paths()
+        aliases = {'usr/bin/cc': 'clang', 'usr/bin/c++': 'clang++'}
+        for path in regular:
+            source = project.source / 'clt_install.py' if path.endswith('/clt_install.py') else project.build / Path(path).name
+            source.chmod(0o600)
+        self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, {'core', 'cli'})
+        catalogs = {component: self.catalog(project.build, component) for component in ('core', 'cli')}
+        self.assertEqual({name: len(entries) for name, entries in catalogs.items()}, {'core': 42, 'cli': 105})
+        self.assertEqual(set(catalogs['cli']), regular | aliases.keys())
+        self.assertFalse(catalogs['core'].keys() & catalogs['cli'].keys())
+        for path in regular:
+            self.assertEqual(catalogs['cli'][path],
+                             {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        for path, target in aliases.items():
+            self.assertEqual(catalogs['cli'][path],
+                             {'path': path, 'type': 'symlink', 'uid': 0, 'gid': 0, 'mode': '0777', 'target': target})
+        for component in (None, 'cli', 'core', 'cli_gui_common', 'core_native'):
+            with self.subTest(component=component):
+                destination = self.install(project, component)
+                lower = destination / 'libexec/darling'
+                metadata = destination / 'share/darling/guest-metadata'
+                selected = {'core', 'cli'} if component is None else {'core', 'cli'} & {component}
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, selected)
+                for owner in selected:
+                    self.assertEqual(self.catalog(destination, owner, installed=True), catalogs[owner])
+                identities = set()
+                for path in regular | aliases.keys():
+                    installed = lower / path
+                    if 'cli' not in selected:
+                        self.assertFalse(installed.exists() or installed.is_symlink())
+                        continue
+                    observed = installed.lstat()
+                    self.assertEqual((observed.st_uid, observed.st_gid), (os.getuid(), os.getgid()))
+                    self.assertNotEqual(observed.st_uid, 0)
+                    if path in aliases:
+                        self.assertTrue(stat.S_ISLNK(observed.st_mode))
+                        self.assertEqual(stat.S_IMODE(observed.st_mode), 0o777)
+                        self.assertEqual(os.readlink(installed), aliases[path])
+                    else:
+                        self.assertTrue(stat.S_ISREG(observed.st_mode))
+                        self.assertEqual(stat.S_IMODE(observed.st_mode), 0o755)
+                        identities.add((observed.st_dev, observed.st_ino))
+                        source = ROOT / 'src/xcselect/clt_install.py' if path.endswith('/clt_install.py') else project.build / Path(path).name
+                        self.assertEqual(installed.read_bytes(), source.read_bytes())
+                if 'cli' in selected:
+                    self.assertEqual(len(identities), 103, 'equal bytes must not become invented file aliases')
+                    for name in self.xcselect_shim_names():
+                        self.assertFalse((lower / 'usr/bin' / (name + '_shim')).exists())
+                    for name in ('llvm-g++', 'llvm-gcc'):
+                        self.assertTrue(stat.S_ISREG((lower / 'usr/bin' / name).lstat().st_mode))
+                self.assertEqual((metadata / 'generation.manifest').exists(), component is None)
+                self.assertFalse((metadata / 'payloads.manifest').exists())
+                self.assertFalse((destination / 'image.json').exists())
+
+    def test_xcselect_unselected_cli_emits_no_tool_or_link_declarations(self):
+        project = self.configure(self.xcselect_install_composition(cli=False))
+        destination = self.install(project)
+        metadata = destination / 'share/darling/guest-metadata'
+        self.assertEqual({path.stem for path in metadata.glob('*.json')}, {'core'})
+        self.assertEqual(len(self.catalog(destination, installed=True)), 42)
+        for path in self.xcselect_regular_paths() | {'usr/bin/cc', 'usr/bin/c++'}:
+            installed = destination / 'libexec/darling' / path
+            self.assertFalse(installed.exists() or installed.is_symlink())
+
+    def test_xcselect_duplicate_shims_links_and_core_parents_refuse(self):
+        for fields in (record('usr/bin/clang', kind='file', component='gui'),
+                       record('usr/bin/cc', kind='file', component='core'),
+                       record('usr/libexec/darling', component='cli')):
+            with self.subTest(fields=fields):
+                project = self.configure(self.xcselect_install_composition() + call(fields), expect=False)
+                self.assertIn('duplicate physical PATH ' + dict(fields)['PATH'],
+                              ' '.join(project.result.stdout.split()))
+
+    def complete_xcselect_fixture(self, components):
+        return ('include(' + literal(ROOT / 'cmake/darling_complete_image.cmake') + ')\n'
+                + self.xcselect_install_composition() + 'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 '
+                + ' '.join('COMPONENT ' + component for component in components) + ')\n'
+                'darling_install_guest_metadata_payloads()\n')
+
+    def test_xcselect_complete_fixture_rejects_unknown_payloads_and_equivalent_link_rewrites(self):
+        project = self.configure(self.complete_xcselect_fixture(('core', 'cli')), finalize=False, minimum='3.14')
+        self.build(project)
+        destination = self.install(project)
+        module_spec = importlib.util.spec_from_file_location('xcselect_envelope', ROOT / 'tools/install/complete-image-envelope.py')
+        envelope = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(envelope)
+
+        def staged(name):
+            stage = self.root / name
+            stage.mkdir(mode=0o700)
+            shutil.copytree(destination / 'libexec/darling', stage / 'tree', symlinks=True)
+            shutil.copytree(destination / 'share/darling/guest-metadata', stage / 'metadata', symlinks=True)
+            for path in (stage / 'tree', stage / 'metadata'):
+                path.chmod(0o700)
+            return stage
+
+        declarations = project.build / 'guest-image/declarations.json'
+        plan = json.loads(declarations.read_bytes())
+        self.assertEqual(plan['components'], ['cli', 'core'])
+        self.assertEqual(plan['regular_aliases'], [])
+        self.assertFalse(plan['installation_complete'])
+        receipt = envelope.complete(staged('complete-xcselect'), declarations, '1' * 32)
+        self.assertTrue(receipt['completed'])
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (147, 103))
+        self.assertFalse(receipt['native_root_protection_observed'])
+        for flag in envelope.contract.FALSE_QUALIFICATIONS:
+            self.assertIs(receipt[flag], False)
+        unknown = staged('unknown-xcselect-tool')
+        (unknown / 'tree/usr/bin/unlisted-shim').write_bytes(b'unknown shim')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'exactly covered'):
+            envelope.complete(unknown, declarations, '2' * 32)
+        self.assertFalse((unknown / 'image.json').exists())
+        equivalent = staged('equivalent-xcselect-link')
+        (equivalent / 'tree/usr/bin/cc').unlink()
+        (equivalent / 'tree/usr/bin/cc').symlink_to('./clang')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'symlink text'):
+            envelope.complete(equivalent, declarations, '3' * 32)
+        self.assertFalse((equivalent / 'image.json').exists())
+        changed = staged('changed-xcselect-installer')
+        installer = changed / 'tree/usr/libexec/darling/clt_install.py'
+        installer.write_bytes(installer.read_bytes() + b'\n# changed after payload recording\n')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'content binding'):
+            envelope.complete(changed, declarations, '4' * 32)
+        self.assertFalse((changed / 'image.json').exists())
+
+    def test_xcselect_complete_cli_selection_requires_explicit_core_ancestors(self):
+        project = self.configure(self.complete_xcselect_fixture(('cli',)), finalize=False, expect=False,
+                                 error_prefix='Complete image declarations:', minimum='3.14')
         self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
 
     def test_component_selection_and_default_install(self):

@@ -1,0 +1,46 @@
+{
+  "environment_overrides": {},
+  "runs": [
+    {
+      "command": [
+        "sh",
+        "src/external/darlingserver/tests/run-filesystem-authority.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 28.378,
+      "log": "final-regressions-1.log",
+      "sha256": "846a16e327e6fe38b9e55a55c70d77a69e12843859e14079320f69852c561875"
+    },
+    {
+      "command": [
+        "sh",
+        "src/external/darlingserver/tests/run-filesystem-identity-profile.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 10.155,
+      "log": "final-regressions-2.log",
+      "sha256": "5b6f6f0c667f7056bb771408078bbb113b17c909785eb79f39532207ebca6e02"
+    },
+    {
+      "command": [
+        "sh",
+        "src/external/darlingserver/tests/run-filesystem-path.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 16.881,
+      "log": "final-regressions-3.log",
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "command": [
+        "sh",
+        "src/external/darlingserver/tests/run-filesystem-path-mutations.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 11.903,
+      "log": "final-regressions-4.log",
+      "sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67"
+    }
+  ],
+  "passed": true
+}

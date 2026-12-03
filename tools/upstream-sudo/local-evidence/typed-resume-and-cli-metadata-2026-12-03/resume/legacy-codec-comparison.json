@@ -1,0 +1,63 @@
+{
+  "equal": true,
+  "runs": [
+    {
+      "label": "predecessor",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O1",
+        "-I/workspace/scratch/77906fa79d60/generation-resume-evidence/predecessor/internal-include",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "/workspace/scratch/77906fa79d60/generation-resume-evidence/legacy-codec-fixture.cpp",
+        "/workspace/scratch/77906fa79d60/generation-resume-evidence/predecessor/src/filesystem-records.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/77906fa79d60/generation-resume-evidence/predecessor-legacy-codec"
+      ],
+      "seconds": 2.055,
+      "records": [
+        {
+          "version": 1,
+          "bytes": 449,
+          "sha256": "54cd490dc76cf64458070776710cf40d5f74d758b1f603ba306cab2141ae9a1b"
+        },
+        {
+          "version": 2,
+          "bytes": 450,
+          "sha256": "f7b0d56021404db3b7bb4dc167a141c87109533496422b9a69403b2de167e70a"
+        }
+      ]
+    },
+    {
+      "label": "candidate-1",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O1",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "/workspace/scratch/77906fa79d60/generation-resume-evidence/legacy-codec-fixture.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/77906fa79d60/generation-resume-evidence/candidate-1-legacy-codec"
+      ],
+      "seconds": 2.396,
+      "records": [
+        {
+          "version": 1,
+          "bytes": 449,
+          "sha256": "54cd490dc76cf64458070776710cf40d5f74d758b1f603ba306cab2141ae9a1b"
+        },
+        {
+          "version": 2,
+          "bytes": 450,
+          "sha256": "f7b0d56021404db3b7bb4dc167a141c87109533496422b9a69403b2de167e70a"
+        }
+      ]
+    }
+  ]
+}

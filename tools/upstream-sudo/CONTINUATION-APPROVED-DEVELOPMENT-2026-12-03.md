@@ -5,7 +5,19 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
-The latest [native-build and staging continuation](NATIVE-BUILD-AND-STAGING-RESULTS-2026-12-03.md)
+The latest [typed-resume and CLI composition](TYPED-RESUME-AND-CLI-RESULTS-2026-12-03.md)
+adds server `269a47bd37216f9e657ecfa5159e15486fccb546`: a persisted exact
+development image binding and an explicit typed clean-checkpoint resume.
+Legacy V1/V2 bytes remain identical. Actual CTest and ASan/UBSan each pass
+**54 cases and 151 compiled assertions**. The root authors **110 additional
+CLI entries**, including the existing xcselect shim outputs and literal links;
+the declaration driver passes **65 methods**. The complete composition passes
+**52/52 focused drivers** with **1,200 unchanged scoped source files**, plus
+**76/76 acceptance controls**. The separate normal-build lane has restored
+additional declared headers, relocated tool data and verified selected LFS
+payloads; whole-image build/install and guest runtime gates remain open.
+
+The preceding [native-build and staging continuation](NATIVE-BUILD-AND-STAGING-RESULTS-2026-12-03.md)
 records the actual normal configuration at published `a42a3dd`, the first full
 build's missing libbsd header failure, and its validated target-scoped dependency
 correction. It also makes native capability assignment skip packaging stages and
@@ -15,7 +27,7 @@ authors eight selected daemon/plist entries. The affected metadata profile passe
 staging passes **9**. Whole-image build/install and guest runtime qualification
 remain separate requirements.
 
-The current [generation and installation composition](GENERATION-AND-INSTALLATION-RESULTS-2026-12-03.md)
+The preceding [generation and installation composition](GENERATION-AND-INSTALLATION-RESULTS-2026-12-03.md)
 adds server `72313679a4577ad48d40ca9fcd19a45e1035b99c`: an actual publisher-output
 reader and fresh read-only development authority, with explicit native identity
 domains and retained input lifetime. Its joined native CTest and ASan/UBSan
@@ -302,7 +314,8 @@ root `092e31bc8e46d751a4eddfbeb335c1da5c266bf7`, run `47006150795:1`, job
 Early registration remains distinct from managed-exec completion.
 
 The development operation/record layer and standalone image publisher now have
-a direct fresh, read-only development join. Production filesystem authority still needs their coherent
+a direct read-only development join with fresh construction and typed resume
+of the same clean bound generation. Production filesystem authority still needs their coherent
 integration with complete authored installation input, the admitted native
 backing arrangement, authenticated server requests, public ancestor/cwd/dirfd
 resolution and all descriptor/mutation routes. The internal API's supplied
@@ -327,11 +340,14 @@ Fresh-generation publication has now executed in the bounded native-root fixture
 but complete normal-image publication, selection, full runtime admission and
 migration remain unexecuted. The two successful native jobs did not share an
 installed generation or mounted backing tree.
-The new ordinary development consumer binds the publisher's exact schema and
-retained tree, but does not combine those native-root jobs, admit production
-marker claims, prevent the native owner rewriting its own payloads, or supply
-typed generation resume. Initial publication failures retain their active
-checkpoint; failed verification after clean replacement retains its truthful
+The ordinary development consumer binds the publisher's exact schema and
+retained tree, and now persists that binding for typed resume. It does not
+combine those native-root jobs, admit production marker claims, or prevent the
+native owner rewriting its own payloads or records. Typed resume cannot promote
+unbound legacy records, and generic resume cannot downgrade a matching bound
+checkpoint. Failures after active-record replacement retain that active
+checkpoint; earlier failures preserve the prior on-disk state and any observed
+pending residue. Failed verification after clean replacement retains its truthful
 indeterminate close status, including allocation failure.
 Actual fork-boundary activation, independent exec completion, unchanged sudo,
 policy/PAM, command/terminal controls, normal-path delivery, and real package

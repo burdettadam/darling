@@ -1,0 +1,173 @@
+{
+  "blocking_findings": [],
+  "evidence": {
+    "baseline-source.json": {
+      "bytes": 11476,
+      "sha256": "cfd3deabc0fd3e3f2a10ab3fd6058213e4762fb0f7bbc0fa36d68e09db939f23"
+    },
+    "changes.patch": {
+      "bytes": 15106,
+      "sha256": "da034006e9be2212401810a0827ca16ae29d4280a0eb7b84afa412437cf40932"
+    },
+    "configured-bindings.json": {
+      "bytes": 7980,
+      "sha256": "90ea0bb52c691a822e68f88008e60ce2141320d05fc0410e5d13a6bdfa4bdcf4"
+    },
+    "current.json": {
+      "bytes": 17522,
+      "sha256": "c0f5b1216acf5e8375e0ffa76896f2fde58c12b0ce0fac43aa13c45c129f0524"
+    },
+    "current.log": {
+      "bytes": 10118,
+      "sha256": "3eedbbf34d7b370ebbc3b61173fbd9735b122b4f585e81e9bab9f16de6b5fd67"
+    },
+    "index.json": {
+      "bytes": 36232,
+      "sha256": "69cb9800c4caa182d88d54634ff8f042e38661b99eeb44ed4b687b09af858107"
+    },
+    "predecessor-native.json": {
+      "bytes": 26621,
+      "sha256": "1041faac5ce24b5c49f82624702e46264c96bf8912e42a0b6bd96418bed0697b"
+    },
+    "predecessor.json": {
+      "bytes": 17617,
+      "sha256": "60d198dad680b3011556a36faa49dbe3e2a68a00c319785e5bfe0f691bbe80bf"
+    },
+    "predecessor.log": {
+      "bytes": 4143,
+      "sha256": "076732c9f4602bc5f8e63c180122c3b393f9d7d6bddb40b69631960361b6a282"
+    },
+    "production.patch": {
+      "bytes": 2020,
+      "sha256": "740ccb93d63dc779fd02a445e5f4e13d00248b24adffa3e957e7f28f4a846139"
+    },
+    "requested-runner-inputs.json": {
+      "bytes": 359,
+      "sha256": "dbe96b2beedb8499bf7e36ad97993d1e283fb2a1558003cac48d7e964f88f38c"
+    },
+    "results.json": {
+      "bytes": 3040,
+      "sha256": "0de40009b8359df22136e9e1b4929895bddff53fa98cb1040d4ec2cdee0c6123"
+    },
+    "scope.json": {
+      "bytes": 3697,
+      "sha256": "23f4acdda0b59e65cfac7ef9b233e8fa432cdbcc17b57cfea0897bf54eb76c1e"
+    }
+  },
+  "findings": [
+    "Exactly five cli regular-file declarations use explicit guest0:0/0755 at the actual install producers: usr/sbin/diskutil, usr/bin/ditto, usr/bin/unxip, usr/libexec/xip_extract_cpio and usr/bin/xtrace.",
+    "Installation forms remain FILES with explicit execute permissions for diskutil/xtrace, PROGRAMS for unxip, and executable TARGETS for ditto/xip_extract_cpio; explicit native0755 matches the exact predecessor observations.",
+    "All four producers remain under the real COMPONENT_cli selection. The actual TARGET_x86_64 guard encloses xtrace install and declaration; its complete preceding target/library helper prefix is byte-identical to1d8.",
+    "Existing core usr/usr/bin/usr/sbin/usr/libexec ancestors remain sole owners. No aliases, directory owners or DeveloperCLT policy were added; complete cli-only selection and duplicate paths/ancestors still refuse.",
+    "Five new methods preserve real install clauses, the real xtrace guard and exact three repository scripts. Only two executable build graphs are replaced; no tool or script is executed.",
+    "All73 historical test/harness functions, including55 historical test methods, are unchanged by AST comparison.",
+    "The bounded47entry/5file envelope fixture retains all false qualification flags and refuses unknown outputs and changed script bytes. Selection omission and false xtrace guard controls leave only intended files.",
+    "Parent runner additions cover the six previously missing producer/script paths; xtrace CMake was already covered by the installed-library producer list. All seven requested inputs are now bound by that source scope."
+  ],
+  "kind": "independent-five-cli-tools-metadata-review",
+  "limits": [
+    "Read-only source and evidence review; no tests rerun or repository edits.",
+    "The reviewed driver is the frozen60-method candidate, not the later live xcselect extension.",
+    "No full image, guest tool behavior, sudo qualification, native privilege or held-unit claim."
+  ],
+  "owned_sources": [
+    {
+      "bytes": 304,
+      "path": "src/diskutil/CMakeLists.txt",
+      "sha256": "95e29692f808af2a44b1d46113e131ee3f251422d8b3316d2568df84c6164969"
+    },
+    {
+      "bytes": 474,
+      "path": "src/ditto/CMakeLists.txt",
+      "sha256": "4b61eff1f92af22a6381165a5802b437b1efc9d174e5e422a98b59932f9abadd"
+    },
+    {
+      "bytes": 737,
+      "path": "src/unxip/CMakeLists.txt",
+      "sha256": "8f15b50e28b7594e4eb082d0ba53a395b6ac1ba2a7b57f14419a5306ff016be0"
+    },
+    {
+      "bytes": 1284,
+      "path": "src/xtrace/CMakeLists.txt",
+      "sha256": "84561bda198141305765afabcc903d23245f8167df34845712cd9a1f94f7b6d7"
+    },
+    {
+      "bytes": 90450,
+      "path": "tests/guest-metadata-declarations.py",
+      "sha256": "fe3e5726477800b87720b8c81be9fead1b672038b315114f9d00321c1eea5c83"
+    },
+    {
+      "bytes": 2283,
+      "path": "tools/install/cli-tool-metadata.md",
+      "sha256": "14438f8a98579a05afcabd9d04f6ab9d78951a3c4fba08f00e68bd83b927f75f"
+    }
+  ],
+  "predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "scope": "Frozen current-source candidate only; subsequent xcselect additions to the live shared driver are outside this review.",
+  "status": "APPROVED",
+  "verified_evidence": {
+    "baseline_all_saved_bytes_match_published_git": true,
+    "baseline_exact_git_blobs": 50,
+    "current_production_and_doc_match_frozen": true,
+    "current_run": {
+      "all_saved_hashes_match": true,
+      "methods": 60,
+      "passed": 60,
+      "seconds": 25.738,
+      "source_before_equals_after": true,
+      "source_inputs": 51
+    },
+    "index_all_file_sizes_and_sha256_match": true,
+    "indexed_payloads": 178,
+    "inventory": {
+      "also_independently_checked_against_new_exact_1d8_inventory": true,
+      "generated_script_hashes_verified": 4,
+      "historical_rows_reconciled": 5
+    },
+    "predecessor_native": {
+      "command_logs_bound": true,
+      "declared_entries": 42,
+      "exact_missing_files": 5,
+      "input_modes_before_install": "0600",
+      "native_ids": [
+        1000,
+        1000
+      ],
+      "native_modes": [
+        "0755"
+      ],
+      "physical_entries": 47,
+      "source_stable": true,
+      "without_xtrace_missing_files": 4,
+      "without_xtrace_physical_entries": 46
+    },
+    "predecessor_regressions": {
+      "errors": 0,
+      "expected_failures": 3,
+      "methods": 3,
+      "only_overlay": "expanded current declaration driver",
+      "production_and_helpers_exact_predecessor": true,
+      "seconds": 1.457,
+      "source_inputs": 50
+    },
+    "source_bindings": {
+      "later_parent_registration_changes_remain_separate": true,
+      "parent_runner_at_review": {
+        "bytes": 27874,
+        "sha256": "d1854b2c82a959ecdded903a68904f46a01840431eeff6599c9276d591730ce9"
+      },
+      "previously_bound": [
+        "src/xtrace/CMakeLists.txt"
+      ],
+      "required_inputs": [
+        "src/diskutil/CMakeLists.txt",
+        "src/diskutil/diskutil",
+        "src/ditto/CMakeLists.txt",
+        "src/unxip/CMakeLists.txt",
+        "src/unxip/unxip",
+        "src/xtrace/CMakeLists.txt",
+        "src/xtrace/xtrace"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "sdk_link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/dyld/VersionMap.h",
+  "link_target": "../../../../../../../../../src/external/AvailabilityVersions/gen/usr/local/include/dyld/VersionMap.h",
+  "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/AvailabilityVersions/gen/usr/local/include/dyld/VersionMap.h",
+  "header_exists": true,
+  "header_sha256": "28086cb430412d2882ee07c62d8c8d6e6a4b223e30b94f6105ff814684bd74f1",
+  "tracked_provider_files": 12,
+  "lfs_filter_paths": [],
+  "nested_gitmodules": false
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--target",
+    "darling-coredump",
+    "--verbose",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 1.829,
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "hydration_receipt": "receipt.json",
+  "log": "coredump-build-after-hydration.log",
+  "log_sha256": "52134015dbcfb27aab2e8e015f585212c77a5a45223c4d5ed67beb594792a530",
+  "code_changes": false,
+  "full_build_retry": false,
+  "system_installation": false,
+  "guest_execution": false
+}

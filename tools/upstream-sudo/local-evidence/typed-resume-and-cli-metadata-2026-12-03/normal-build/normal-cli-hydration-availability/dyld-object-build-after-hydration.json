@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--target",
+    "system_dyld_obj",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 11.446,
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "hydration_receipt": "receipt.json",
+  "log": "dyld-object-build-after-hydration.log",
+  "log_sha256": "d6e11c37b69356dd3daca6eab30f563458dcadc8b96be3c81da1eb96e39dbbe0",
+  "code_changes": false,
+  "full_build_retry": false,
+  "system_installation": false,
+  "guest_execution": false
+}

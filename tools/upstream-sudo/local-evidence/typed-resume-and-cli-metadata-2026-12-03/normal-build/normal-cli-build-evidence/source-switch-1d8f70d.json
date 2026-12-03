@@ -1,0 +1,76 @@
+{
+  "time_utc": "2026-12-03T17:18:52.600382+00:00",
+  "expected_root": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_code": 0,
+      "stdout": " M src/bsdln/CMakeLists.txt\n",
+      "stderr": "",
+      "seconds": 1.484
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "a42a3ddc9310b538eb83234e76d61830bbd91387\n",
+      "stderr": "",
+      "seconds": 0.002
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6:src/bsdln/CMakeLists.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "project(bsdln)\n\nadd_executable(bsdln\n\tln.c\n)\n# Bionic has strlcpy() in libc and no libbsd\nif (NOT DARLING_ANDROID_HOST)\n\tfind_package(PkgConfig REQUIRED)\n\tpkg_check_modules(BSDLN_LIBBSD REQUIRED IMPORTED_TARGET libbsd)\n\ttarget_link_libraries(bsdln PRIVATE PkgConfig::BSDLN_LIBBSD)\nendif()\n",
+      "stderr": "",
+      "seconds": 0.004
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6"
+      ],
+      "exit_code": 0,
+      "stdout": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6 1bbf27eb8490d478af8a8d458d451794f3d86694 a42a3ddc9310b538eb83234e76d61830bbd91387\n",
+      "stderr": "",
+      "seconds": 0.015
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "submodule.recurse=false",
+        "checkout",
+        "--detach",
+        "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: Your local changes to the following files would be overwritten by checkout:\n\tsrc/bsdln/CMakeLists.txt\nPlease commit your changes or stash them before you switch branches.\nAborting\n",
+      "seconds": 0.086
+    }
+  ],
+  "code_changes": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "previous_root": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "overlay_file": "src/bsdln/CMakeLists.txt",
+  "overlay_sha256": "c42e088d556ece7cfae12947db91f5fd6279b8a6c8ee11735f8240a52aed610b",
+  "overlay_matches_published": true,
+  "commit_metadata": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6 1bbf27eb8490d478af8a8d458d451794f3d86694 a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "completed": false,
+  "error": "RuntimeError('{\"argv\": [\"git\", \"-c\", \"submodule.recurse=false\", \"checkout\", \"--detach\", \"1d8f70db98ef1e72ac9ec40d46254a84f951a5f6\"], \"exit_code\": 1, \"stdout\": \"\", \"stderr\": \"error: Your local changes to the following files would be overwritten by checkout:\\\\n\\\\tsrc/bsdln/CMakeLists.txt\\\\nPlease commit your changes or stash them before you switch branches.\\\\nAborting\\\\n\", \"seconds\": 0.086}')"
+}

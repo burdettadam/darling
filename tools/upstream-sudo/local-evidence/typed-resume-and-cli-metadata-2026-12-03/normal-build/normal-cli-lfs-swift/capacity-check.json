@@ -1,0 +1,12 @@
+{
+  "time_utc": "2026-12-03T17:37:41.089438+00:00",
+  "selected_payloads": 39,
+  "total_payload_bytes": 36031552,
+  "download_object_store_plus_worktree_bytes": 72063104,
+  "including_one_future_staging_copy_bytes": 108094656,
+  "current_available_bytes": 11448111104,
+  "required_reserve_bytes": 3221225472,
+  "conservative_headroom_after_all_three_copies_and_reserve_bytes": 8118790976,
+  "measurement_phase": "Hydration was already launched when the explicit capacity follow-up arrived; this live check conservatively subtracts all three full copies even if some bytes are already allocated. Full build and final staged image total remain unmeasured.",
+  "safe_for_this_payload_batch": true
+}

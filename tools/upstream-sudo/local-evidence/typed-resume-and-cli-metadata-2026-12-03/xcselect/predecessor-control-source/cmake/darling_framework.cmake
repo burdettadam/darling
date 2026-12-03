@@ -1,0 +1,368 @@
+include(CMakeParseArguments)
+include(darling_lib)
+include(swift_dylib_map)
+include(darling_open_source_sdk)
+include(InstallSymlink)
+include(darling_guest_metadata)
+include(darling_framework_ownership)
+
+# These are authored installation values, not a translation of the native files.
+# Shared parent framework links and ancestors above the version remain outside
+# this partial catalog: children cannot declare their parent's objects alone.
+function(_darling_declare_framework_metadata root name version binary component current)
+	set(version_root "${root}/${name}.framework/Versions/${version}")
+	darling_declare_guest_metadata(PATH "${version_root}" TYPE directory
+		UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+	darling_declare_guest_metadata(PATH "${version_root}/${binary}" TYPE file
+		UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+	if(current)
+		foreach(directory IN ITEMS "${root}/${name}.framework" "${root}/${name}.framework/Versions")
+			darling_declare_guest_metadata(PATH "${directory}" TYPE directory
+				UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+		endforeach()
+		darling_declare_guest_metadata(PATH "${root}/${name}.framework/Versions/Current" TYPE symlink
+			UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "${version}")
+		darling_declare_guest_metadata(PATH "${root}/${name}.framework/${name}" TYPE symlink
+			UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "Versions/Current/${name}")
+	endif()
+
+	set(resources "${ARGN}")
+	if(resources)
+		list(LENGTH resources resource_arguments)
+		math(EXPR unpaired "${resource_arguments} % 2")
+		if(unpaired)
+			message(FATAL_ERROR "Guest metadata declarations: framework resources require destination/source pairs")
+		endif()
+		set(resource_root "${version_root}/Resources")
+		darling_declare_guest_metadata(PATH "${resource_root}" TYPE directory
+			UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+		if(current)
+			darling_declare_guest_metadata(PATH "${root}/${name}.framework/Resources" TYPE symlink
+				UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "Versions/Current/Resources")
+		endif()
+		# A resource list owns its shared lexical parents once. This local list
+		# never suppresses duplicate declarations from a different producer.
+		set(resource_directories "${resource_root}")
+		while(resources)
+			list(GET resources 0 resource_path)
+			list(GET resources 1 resource_source)
+			get_filename_component(resource_source "${resource_source}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+			set(resource_destination "${resource_root}/${resource_path}")
+			if(IS_SYMLINK "${resource_source}")
+				# install(FILES) copies the link itself, including dangling links.
+				# READ_SYMLINK returns literal text; do not resolve its destination.
+				file(READ_SYMLINK "${resource_source}" resource_target)
+				darling_declare_guest_metadata(PATH "${resource_destination}" TYPE symlink
+					UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "${resource_target}")
+			else()
+				# Generated inputs absent at configure time have the same explicit
+				# data-file policy. A later symlink cannot pass payload validation.
+				darling_declare_guest_metadata(PATH "${resource_destination}" TYPE file
+					UID 0 GID 0 MODE 0644 COMPONENT "${component}")
+			endif()
+			# The declaration above validates the original leaf before deriving
+			# lexical parents. No realpath, guest alias or native mode is consulted.
+			set(resource_parents)
+			string(REGEX REPLACE "/[^/]*$" "" resource_directory "${resource_destination}")
+			while(NOT "${resource_directory}" STREQUAL "${resource_root}")
+				list(INSERT resource_parents 0 "${resource_directory}")
+				string(REGEX REPLACE "/[^/]*$" "" resource_directory "${resource_directory}")
+			endwhile()
+			foreach(resource_directory IN LISTS resource_parents)
+				list(FIND resource_directories "${resource_directory}" declared_here)
+				if(declared_here EQUAL -1)
+					darling_declare_guest_metadata(PATH "${resource_directory}" TYPE directory
+						UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+					install(DIRECTORY DESTINATION "libexec/darling/${resource_directory}"
+						DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+							GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+						COMPONENT "${component}")
+					list(APPEND resource_directories "${resource_directory}")
+				endif()
+			endforeach()
+			list(REMOVE_AT resources 0 1)
+		endwhile()
+	endif()
+endfunction()
+
+# Match CMake's install component selection; this supplies no guest ID or mode.
+function(_darling_framework_install_component output)
+	if(DEFINED CMAKE_INSTALL_DEFAULT_COMPONENT_NAME)
+		set(${output} "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}" PARENT_SCOPE)
+	else()
+		set(${output} Unspecified PARENT_SCOPE)
+	endif()
+endfunction()
+
+define_property(TARGET PROPERTY DYLIB_INSTALL_NAME BRIEF_DOCS "Stores the DYLIB_INSTALL_NAME of the framework's main binary"
+	FULL_DOCS "Used to make reexporting child frameworks less painful.")
+
+function(add_framework name)
+	cmake_parse_arguments(FRAMEWORK "CURRENT_VERSION;FAT;PRIVATE;IOSSUPPORT;IOSSUPPORT_ALIAS;CIRCULAR;NO_INSTALL;PARENT_MANAGED" "VERSION;LINK_FLAGS;PARENT;PARENT_VERSION;TARGET_NAME;PARENT_COMPONENT;PARENT_DIR"
+		"SOURCES;DEPENDENCIES;CIRCULAR_DEPENDENCIES;RESOURCES;UPWARD_DEPENDENCIES;OBJECTS;STRONG_DEPENDENCIES" ${ARGN})
+	if(FRAMEWORK_PARENT_MANAGED AND NOT DEFINED FRAMEWORK_PARENT)
+		message(FATAL_ERROR "Guest framework ownership: PARENT_MANAGED requires PARENT")
+	endif()
+
+	if (FRAMEWORK_NO_INSTALL)
+		set(EXCLUDE_FROM_ALL_ARG "EXCLUDE_FROM_ALL")
+	else()
+		set(EXCLUDE_FROM_ALL_ARG "")
+	endif()
+
+	if (DEFINED FRAMEWORK_TARGET_NAME)
+		set(my_name "${FRAMEWORK_TARGET_NAME}")
+	elseif (FRAMEWORK_CURRENT_VERSION)
+		set(my_name "${name}")
+	else()
+		set(my_name "${name}_${FRAMEWORK_VERSION}")
+	endif()
+
+	if (FRAMEWORK_PRIVATE)
+		set(dir_name "PrivateFrameworks")
+	else (FRAMEWORK_PRIVATE)
+		set(dir_name "Frameworks")
+	endif (FRAMEWORK_PRIVATE)
+
+	if (FRAMEWORK_IOSSUPPORT)
+		set(sys_library_dir "System/iOSSupport/System/Library")
+	else (FRAMEWORK_IOSSUPPORT)
+		set(sys_library_dir "System/Library")
+	endif (FRAMEWORK_IOSSUPPORT)
+
+	set(root_dir "/${sys_library_dir}/${dir_name}")
+
+	if (FRAMEWORK_PARENT_DIR)
+		set(root_dir "${FRAMEWORK_PARENT_DIR}")
+	endif()
+
+	if (NOT (root_dir MATCHES "^/"))
+		set(root_dir "/${root_dir}")
+	endif()
+
+	if(DEFINED FRAMEWORK_PARENT)
+		if(NOT DEFINED FRAMEWORK_PARENT_VERSION)
+			# 99% of the time it's version A
+			set(FRAMEWORK_PARENT_VERSION "A")
+		endif(NOT DEFINED FRAMEWORK_PARENT_VERSION)
+		if (DEFINED FRAMEWORK_PARENT_COMPONENT)
+			set(COMPONENT_ARG COMPONENT "${FRAMEWORK_PARENT_COMPONENT}")
+		else()
+			set(COMPONENT_ARG "")
+		endif()
+		if(FRAMEWORK_PARENT_MANAGED)
+			if(DEFINED FRAMEWORK_PARENT_COMPONENT)
+				set(parent_owner_component "${FRAMEWORK_PARENT_COMPONENT}")
+			else()
+				_darling_framework_install_component(parent_owner_component)
+			endif()
+			_darling_require_framework_children_owner("${root_dir}" "${FRAMEWORK_PARENT}"
+				"${FRAMEWORK_PARENT_VERSION}" "${parent_owner_component}")
+		else()
+			InstallSymlink(Versions/Current/Frameworks
+				"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${FRAMEWORK_PARENT}.framework/Frameworks"
+				${EXCLUDE_FROM_ALL_ARG} ${COMPONENT_ARG})
+		endif()
+		set(root_dir "${root_dir}/${FRAMEWORK_PARENT}.framework/Versions/${FRAMEWORK_PARENT_VERSION}/Frameworks")
+	endif(DEFINED FRAMEWORK_PARENT)
+
+	set(DYLIB_INSTALL_NAME "${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/${name}")
+
+	if (FRAMEWORK_CIRCULAR OR FRAMEWORK_CIRCULAR_DEPENDENCIES OR FRAMEWORK_UPWARD_DEPENDENCIES)
+		if (FRAMEWORK_FAT)
+			set (FRAMEWORK_FAT_ARG FAT)
+		else (FRAMEWORK_FAT)
+			set (FRAMEWORK_FAT_ARG)
+		endif (FRAMEWORK_FAT)
+		add_circular(${my_name}
+			${FRAMEWORK_FAT_ARG}
+			SOURCES ${FRAMEWORK_SOURCES}
+			SIBLINGS ${FRAMEWORK_CIRCULAR_DEPENDENCIES}
+			UPWARD ${FRAMEWORK_UPWARD_DEPENDENCIES}
+			OBJECTS ${FRAMEWORK_OBJECTS}
+			STRONG_DEPENDENCIES ${FRAMEWORK_STRONG_DEPENDENCIES}
+		)
+
+	else (FRAMEWORK_CIRCULAR OR FRAMEWORK_CIRCULAR_DEPENDENCIES OR FRAMEWORK_UPWARD_DEPENDENCIES)
+		add_darling_library(${my_name} SHARED ${FRAMEWORK_SOURCES} ${FRAMEWORK_OBJECTS})
+		target_link_libraries(${my_name} PRIVATE ${FRAMEWORK_STRONG_DEPENDENCIES})
+
+		if (FRAMEWORK_FAT)
+			make_fat(${my_name})
+		endif (FRAMEWORK_FAT)
+
+	endif (FRAMEWORK_CIRCULAR OR FRAMEWORK_CIRCULAR_DEPENDENCIES OR FRAMEWORK_UPWARD_DEPENDENCIES)
+	
+	set_property(TARGET ${my_name} PROPERTY DYLIB_INSTALL_NAME ${DYLIB_INSTALL_NAME})
+
+	if (FRAMEWORK_CURRENT_VERSION AND NOT DEFINED FRAMEWORK_TARGET_NAME)
+		add_library("${name}_${FRAMEWORK_VERSION}" ALIAS "${name}")
+	endif()
+
+	set_target_properties(${my_name} PROPERTIES
+				OUTPUT_NAME "${name}"
+		        SUFFIX ""
+				PREFIX "")
+
+	if (FRAMEWORK_DEPENDENCIES)
+		target_link_libraries(${my_name} PRIVATE ${FRAMEWORK_DEPENDENCIES})
+	endif (FRAMEWORK_DEPENDENCIES)
+
+	if (FRAMEWORK_LINK_FLAGS)
+		set_property(TARGET ${my_name} APPEND_STRING PROPERTY LINK_FLAGS " ${FRAMEWORK_LINK_FLAGS}")
+	endif (FRAMEWORK_LINK_FLAGS)
+
+	add_swift_dylib_map(${my_name})
+
+	install(TARGETS ${my_name} DESTINATION "libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/" ${EXCLUDE_FROM_ALL_ARG})
+	if(NOT FRAMEWORK_NO_INSTALL)
+		string(REGEX REPLACE "^/" "" guest_framework_root "${root_dir}")
+		_darling_framework_install_component(guest_framework_component)
+		_darling_declare_framework_metadata("${guest_framework_root}" "${name}" "${FRAMEWORK_VERSION}" "${name}"
+			"${guest_framework_component}" "${FRAMEWORK_CURRENT_VERSION}" ${FRAMEWORK_RESOURCES})
+	endif()
+
+	if (FRAMEWORK_RESOURCES)
+		if (FRAMEWORK_CURRENT_VERSION)
+			InstallSymlink("Versions/Current/Resources" "${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework/Resources" ${EXCLUDE_FROM_ALL_ARG})
+		endif (FRAMEWORK_CURRENT_VERSION)
+		while (FRAMEWORK_RESOURCES)
+			list(GET FRAMEWORK_RESOURCES 0 res_install_path)
+			list(GET FRAMEWORK_RESOURCES 1 res_source_path)
+			get_filename_component(res_install_dir "${res_install_path}" DIRECTORY)
+			get_filename_component(res_install_name "${res_install_path}" NAME)
+			install(FILES "${res_source_path}"
+				DESTINATION "libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/Resources/${res_install_dir}"
+				RENAME "${res_install_name}" ${EXCLUDE_FROM_ALL_ARG})
+			list(REMOVE_AT FRAMEWORK_RESOURCES 0 1)
+		endwhile (FRAMEWORK_RESOURCES)
+	endif()
+
+	if (FRAMEWORK_CURRENT_VERSION)
+		InstallSymlink(${FRAMEWORK_VERSION} "${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework/Versions/Current" ${EXCLUDE_FROM_ALL_ARG})
+		InstallSymlink("Versions/Current/${name}" "${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework/${name}" ${EXCLUDE_FROM_ALL_ARG})
+	endif()
+
+	# Catalyst binaries hardcode /System/iOSSupport/... in their load commands, so
+	# a framework shared with AppKit apps must be reachable at both paths.
+	# IOSSUPPORT above *moves* the install; this aliases it, leaving it in place.
+	if (FRAMEWORK_IOSSUPPORT_ALIAS)
+		if (FRAMEWORK_IOSSUPPORT)
+			message(FATAL_ERROR "${name}: IOSSUPPORT_ALIAS aliases the default install root into /System/iOSSupport, so it is meaningless with IOSSUPPORT, which moves the install there instead")
+		endif()
+		set(alias_dir "${CMAKE_INSTALL_PREFIX}/libexec/darling/System/iOSSupport/System/Library/${dir_name}")
+		file(RELATIVE_PATH alias_target
+			"${alias_dir}"
+			"${CMAKE_INSTALL_PREFIX}/libexec/darling${root_dir}/${name}.framework")
+		InstallSymlink("${alias_target}" "${alias_dir}/${name}.framework" ${EXCLUDE_FROM_ALL_ARG})
+		if(NOT FRAMEWORK_NO_INSTALL)
+			darling_declare_guest_metadata(PATH "System/iOSSupport/System/Library/${dir_name}/${name}.framework" TYPE symlink
+				UID 0 GID 0 MODE 0777 COMPONENT "${guest_framework_component}" TARGET "${alias_target}")
+		endif()
+	endif()
+endfunction(add_framework)
+
+function(add_separated_framework name)
+	cmake_parse_arguments(FRAMEWORK "CURRENT_VERSION;PRIVATE;IOSSUPPORT" "VERSION;LINK_FLAGS" "SOURCES;ARCHS;DEPENDENCIES;CIRCULAR_DEPENDENCIES;UPWARD_DEPENDENCIES;OBJECTS;STRONG_DEPENDENCIES;RESOURCES" ${ARGN})
+	if (FRAMEWORK_CURRENT_VERSION)
+		set(my_name "${name}")
+	else (FRAMEWORK_CURRENT_VERSION)
+		set(my_name "${name}_${FRAMEWORK_VERSION}")
+	endif (FRAMEWORK_CURRENT_VERSION)
+
+	if (FRAMEWORK_PRIVATE)
+		set(dir_name "PrivateFrameworks")
+	else (FRAMEWORK_PRIVATE)
+		set(dir_name "Frameworks")
+	endif (FRAMEWORK_PRIVATE)
+
+	if (FRAMEWORK_IOSSUPPORT)
+		set(sys_library_dir "System/iOSSupport/System/Library")
+	else (FRAMEWORK_IOSSUPPORT)
+		set(sys_library_dir "System/Library")
+	endif (FRAMEWORK_IOSSUPPORT)
+
+	set(DYLIB_INSTALL_NAME "/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/${name}")
+
+	# reduce unnecessary recompilation by creating a single object library
+	# `add_darling_object_library` automatically adds arch flags based on the same variables we use, so this works fine
+	add_darling_object_library(${my_name}_obj ${FRAMEWORK_SOURCES})
+
+	# One library per slice, named ${my_name}_<arch>, joined with lipo into ${my_name} (and, with
+	# circular dependencies, the firstpass libraries into ${my_name}_firstpass).
+	set(slice_targets "")
+	set(firstpass_targets "")
+	foreach (arch IN LISTS DARLING_ARCHS)
+		set(slice ${my_name}_${arch})
+		set(DARLING_LIB_ARCHS ${arch})
+		if (FRAMEWORK_CIRCULAR_DEPENDENCIES OR FRAMEWORK_UPWARD_DEPENDENCIES)
+			add_circular(${slice}
+				SIBLINGS ${FRAMEWORK_CIRCULAR_DEPENDENCIES}
+				UPWARD ${FRAMEWORK_UPWARD_DEPENDENCIES}
+				OBJECTS $<TARGET_OBJECTS:${my_name}_obj> ${FRAMEWORK_OBJECTS}
+				STRONG_DEPENDENCIES ${FRAMEWORK_STRONG_DEPENDENCIES}
+			)
+		else (FRAMEWORK_CIRCULAR_DEPENDENCIES OR FRAMEWORK_UPWARD_DEPENDENCIES)
+			add_darling_library(${slice} $<TARGET_OBJECTS:${my_name}_obj> ${FRAMEWORK_OBJECTS})
+			target_link_libraries(${slice} PRIVATE ${FRAMEWORK_STRONG_DEPENDENCIES})
+		endif (FRAMEWORK_CIRCULAR_DEPENDENCIES OR FRAMEWORK_UPWARD_DEPENDENCIES)
+		unset(DARLING_LIB_ARCHS)
+		set_target_properties(${slice} PROPERTIES
+			OUTPUT_NAME "${name}_${arch}"
+			SUFFIX ""
+			PREFIX ""
+			ADHOC_CODESIGN_IDENTIFIER "${name}")
+		if (NOT FRAMEWORK_CURRENT_VERSION)
+			add_library("${slice}" ALIAS "${name}_${arch}")
+		endif (NOT FRAMEWORK_CURRENT_VERSION)
+
+		if (FRAMEWORK_DEPENDENCIES)
+			target_link_libraries(${slice} PRIVATE ${FRAMEWORK_DEPENDENCIES})
+		endif (FRAMEWORK_DEPENDENCIES)
+
+		if (FRAMEWORK_LINK_FLAGS)
+			set_property(TARGET ${slice} APPEND_STRING PROPERTY LINK_FLAGS " ${FRAMEWORK_LINK_FLAGS}")
+		endif (FRAMEWORK_LINK_FLAGS)
+		add_swift_dylib_map(${slice})
+
+		list(APPEND slice_targets ${slice})
+		if (FRAMEWORK_CIRCULAR_DEPENDENCIES)
+			list(APPEND firstpass_targets ${slice}_firstpass)
+		endif (FRAMEWORK_CIRCULAR_DEPENDENCIES)
+	endforeach ()
+
+	if (FRAMEWORK_CIRCULAR_DEPENDENCIES)
+		darling_lipo(${my_name}_firstpass IMPORTED SHARED
+			OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${my_name}_firstpass
+			SLICES ${firstpass_targets})
+	endif (FRAMEWORK_CIRCULAR_DEPENDENCIES)
+	darling_lipo(${my_name} IMPORTED SHARED
+		OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${my_name}
+		SLICES ${slice_targets})
+
+	install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${my_name} DESTINATION "libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/")
+	_darling_framework_install_component(guest_framework_component)
+	_darling_declare_framework_metadata("${sys_library_dir}/${dir_name}" "${name}" "${FRAMEWORK_VERSION}" "${my_name}"
+		"${guest_framework_component}" "${FRAMEWORK_CURRENT_VERSION}" ${FRAMEWORK_RESOURCES})
+
+	if (FRAMEWORK_RESOURCES)
+		if (FRAMEWORK_CURRENT_VERSION)
+			InstallSymlink("Versions/Current/Resources" "${CMAKE_INSTALL_PREFIX}/libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Resources")
+		endif (FRAMEWORK_CURRENT_VERSION)
+		while (FRAMEWORK_RESOURCES)
+			list(GET FRAMEWORK_RESOURCES 0 res_install_path)
+			list(GET FRAMEWORK_RESOURCES 1 res_source_path)
+			get_filename_component(res_install_dir "${res_install_path}" DIRECTORY)
+			get_filename_component(res_install_name "${res_install_path}" NAME)
+			install(FILES "${res_source_path}"
+				DESTINATION "libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/Resources/${res_install_dir}"
+				RENAME "${res_install_name}")
+			list(REMOVE_AT FRAMEWORK_RESOURCES 0 1)
+		endwhile (FRAMEWORK_RESOURCES)
+	endif (FRAMEWORK_RESOURCES)
+
+	if (FRAMEWORK_CURRENT_VERSION)
+		InstallSymlink(${FRAMEWORK_VERSION} "${CMAKE_INSTALL_PREFIX}/libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/Current")
+		InstallSymlink("Versions/Current/${name}" "${CMAKE_INSTALL_PREFIX}/libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/${name}")
+	endif (FRAMEWORK_CURRENT_VERSION)
+endfunction(add_separated_framework)

@@ -1,0 +1,67 @@
+{
+  "server_head": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8",
+      "bytes": 4286
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1",
+      "bytes": 10013
+    },
+    {
+      "path": "internal-include/darlingserver/image-generation.hpp",
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631",
+      "bytes": 1708
+    },
+    {
+      "path": "src/filesystem-records.cpp",
+      "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382",
+      "bytes": 19795
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae",
+      "bytes": 54428
+    },
+    {
+      "path": "src/image-generation.cpp",
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+      "bytes": 27304
+    },
+    {
+      "path": "tests/host/filesystem_records_test.cpp",
+      "sha256": "7a7e9a144c33b05d885fdc64155617eedab1eed20ddfbfa809df707563e57b58",
+      "bytes": 9871
+    },
+    {
+      "path": "tests/host/image_generation_authority_test.cpp",
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246",
+      "bytes": 17521
+    },
+    {
+      "path": "tests/image-generation-authority.md",
+      "sha256": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1",
+      "bytes": 11937
+    },
+    {
+      "path": "tests/host/filesystem_identity_profile_test.cpp",
+      "sha256": "cf894f7d712524b1bb7a524411740fbf746727eb0c4517858530d209ac3aa6c8",
+      "bytes": 26060
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741",
+      "bytes": 37089
+    }
+  ],
+  "root_files": [
+    {
+      "path": "tests/image-generation-authority.py",
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf",
+      "bytes": 14544
+    }
+  ]
+}

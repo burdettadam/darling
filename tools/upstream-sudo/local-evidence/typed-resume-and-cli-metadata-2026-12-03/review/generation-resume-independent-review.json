@@ -1,0 +1,288 @@
+{
+  "kind": "independent-typed-generation-resume-final-review",
+  "status": "APPROVED",
+  "blocking_findings": [],
+  "root_baseline": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "server_baseline": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "initial_review": {
+    "path": "/workspace/scratch/77906fa79d60/generation-resume-independent-review-initial.json",
+    "sha256": "98160bd0a699a5fb9bbee2c9baf5ef25cd80c5e432b7e31ece3a2cd4d6f6866e",
+    "preserved": true
+  },
+  "frozen_evidence": {
+    "path": "/workspace/scratch/77906fa79d60/generation-resume-evidence/summary.json",
+    "sha256": "a797a29c7996f2a94f9aaa7f734010bd55b8d3dcc3694557b5f1f02eb407cf77",
+    "before_after_manifests_equal": true,
+    "manifested_inputs": 363,
+    "independently_verified_current_inputs": 360,
+    "excluded_held_paths": [
+      {
+        "repository": "server",
+        "path": "internal-include/darlingserver/stack-pool.hpp"
+      },
+      {
+        "repository": "server",
+        "path": "src/stack-pool.cpp"
+      },
+      {
+        "repository": "server",
+        "path": "tests/host/stack_pool_test.cpp"
+      }
+    ],
+    "exclusion_reason": "The three named held StackPool implementation/test inputs were neither opened nor hashed; their entries were only compared as part of the already supplied before/after JSON manifests. They are outside this unit and this approval.",
+    "all_11_candidate_copies_match_live_and_manifest": true,
+    "all_five_production_files_match_initial_review": true
+  },
+  "candidate_files": [
+    {
+      "repository": "root",
+      "path": "tests/image-generation-authority.py",
+      "bytes": 16896,
+      "sha256": "f5586a247292516bac59aa0c5e3097fd425c4a3b527aab7858e5d7a52f5e9bcc",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 10692,
+      "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 4591,
+      "sha256": "f40f9b3a6a56b630c4d7de17f0e912efd63c423c204ef5ebbcce76133533520c",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 55541,
+      "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "src/filesystem-records.cpp",
+      "bytes": 20771,
+      "sha256": "08a44971f622908a0ab7748d5c45f56f97cae18246401ddb7e133c56bd607457",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "src/image-generation.cpp",
+      "bytes": 28545,
+      "sha256": "64079dd1a2146624f9930c94c5f1decb1ca23458a42948f845efb3eaa3b87f4a",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/CMakeLists.txt",
+      "bytes": 37118,
+      "sha256": "ff45bc9337bd83fdd30c27509b912a1a7ce2cab6c352b6c863d78cb5b7b25ed7",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/host/filesystem_identity_profile_test.cpp",
+      "bytes": 26705,
+      "sha256": "d210c8d6e41f6f24fcbd4b234619a63d17fa5cef81a9a577bc19add532bc219c",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/host/filesystem_records_test.cpp",
+      "bytes": 13140,
+      "sha256": "5a816a8e7a7e164ebd6e1ae14f5b313a2a4b51456e442caa19429266ff5291fc",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/host/image_generation_authority_test.cpp",
+      "bytes": 31638,
+      "sha256": "7ea8497d8c75ccf12201361452385846556df29a3112e11d62cfaa50dc947d45",
+      "matches_manifest": true,
+      "matches_live": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/image-generation-authority.md",
+      "bytes": 14345,
+      "sha256": "39614a0514281ca82e800f84d847980838c32e7e4321d0be762f2f9b1a5f7915",
+      "matches_manifest": true,
+      "matches_live": true
+    }
+  ],
+  "reviewed_contracts": [
+    "Unbound Export V1 and IdentityOnly V2 select the same magic/profile bytes and retain prior validation behavior. Only a present optional digest selects V3.",
+    "V3 carries explicit valid native profile and exact raw manifest SHA256; validation requires readonly, nonzero digest, canonical32ASCII-hex generation, revision1 for every record, and no unlinked records even in active snapshots.",
+    "Generic resume refuses a matching clean bound checkpoint with EOPNOTSUPP; active records retain EUCLEAN precedence. Typed resume does not promote or migrate an unbound legacy checkpoint.",
+    "With valid private input directories, resume reads and checks clean/profile/volume/generation/readonly/binding and sequence overflow before the private lazy capture callback or any other captureKey call.",
+    "Typed construction takes its sole root, declarations, expected keys and retained revalidation closure from one PublishedGeneration; there is no separate root/policy override.",
+    "Seed order and lazy capture order both follow root then the same immutable manifest entry vector; key-vector length is checked. Each declared path, captured key, kind and full metadata tuple is compared to the native scan. Resume also requires the exact stored root, edge vector and record/key set.",
+    "The state is published to the caller only after active record publication and final retained-input verification. Prepublication mismatch leaves caller output unchanged; postpublication errors leave the active checkpoint and return no authority.",
+    "Copies of Snapshot retain the optional binding through resume sequence increments and close. All bound operations remain readonly. The existing IndeterminateAfterRename-before-allocating-close-revalidation correction is preserved.",
+    "std::bad_alloc during seed creation, callback materialization/capture, graph validation or retained revalidation is caught by surrounding constructor code; intermediate descriptors and store lock remain RAII-owned.",
+    "Record checksum and manifest digest are integrity/binding checks, not authentication. The ordinary native owner can forge or alter its own development inputs/store; production activation and startup selection remain absent."
+  ],
+  "final_test_review": [
+    "The 44 preexisting Python test method ASTs are unchanged; ten methods add separately invoked typed checkpoint/restart, header and graph metadata refusals, retained-input drift, publication failures, busy output and allocation-failure controls.",
+    "Both native profiles use actual native handle calls. The added name_to_handle_at linker wrapper counts and always forwards to __real_name_to_handle_at; it does not fabricate a captured identity. Actual CMake and standalone sanitized link paths both include the wrapper.",
+    "Separate checkpoint/restart processes demonstrate clean V3 binding persistence, sequence progression, retained-reader lifetime, file contents, full guest metadata, logical hard links and readonly writes. Exact manifest whitespace changes retain valid JSON but are rejected against the old persisted digest.",
+    "Header/domain/active/legacy/overflow/generic refusals occur with zero actual native captures; graph and metadata refusals use actual captures and preserve exact old record bytes. Busy output stays usable and is not reset.",
+    "RecordWrite failure leaves the old clean record and refusing pending residue. RecordRenamed failure, changed input after replacement, and injected allocation failure leave the new active bound checkpoint with no returned authority; typed replay refuses EUCLEAN.",
+    "V3 codec controls cover both profiles, canonical round-trip, integrity of all binding bytes, nonzero digest, readonly, explicit profile validity, canonical generation identifier, revision1, missing/trailing data and unchanged output on failed decode.",
+    "The actual server tests/CMakeLists.txt target compiled all joined sources, linked successfully with the real-call observer, and ran the root publisher/consumer driver through CTest. No standalone replacement for the production target was used."
+  ],
+  "test_evidence": {
+    "actual_cmake_target_build_exit": 0,
+    "ctest": {
+      "tests": 1,
+      "python_cases": 54,
+      "compiled_assertions": 151,
+      "passed": true
+    },
+    "asan_ubsan": {
+      "python_cases": 54,
+      "compiled_assertions": 151,
+      "passed": true,
+      "leak_scanning": false
+    },
+    "regressions": {
+      "authority": 232,
+      "identity_profiles": 105,
+      "path": 157,
+      "path_mutations": 143
+    },
+    "earlier_candidate_observations_preserved": {
+      "ordinary_python": 49,
+      "ordinary_compiled": 135,
+      "authority": 232,
+      "failed_cases_observed": 0
+    },
+    "all_recorded_log_hashes_verified": true,
+    "reviewer_reran_tests": false
+  },
+  "legacy_wire_compatibility": {
+    "exact_predecessor_codec_sources_verified_against_git": [
+      {
+        "path": "internal-include/darlingserver/filesystem-records.hpp",
+        "equal": true,
+        "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+      },
+      {
+        "path": "src/filesystem-records.cpp",
+        "equal": true,
+        "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382"
+      }
+    ],
+    "selected_unchanged_linked_dependencies": [
+      {
+        "path": "src/utility.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+      },
+      {
+        "path": "internal-include/darlingserver/utility.hpp",
+        "matches_exact_baseline": true,
+        "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+      },
+      {
+        "path": "internal-include/darlingserver/image-generation.hpp",
+        "matches_exact_baseline": true,
+        "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+      },
+      {
+        "path": "src/guest-metadata.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2"
+      },
+      {
+        "path": "internal-include/darlingserver/guest-metadata.hpp",
+        "matches_exact_baseline": true,
+        "sha256": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340"
+      },
+      {
+        "path": "src/startup-directories.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795"
+      },
+      {
+        "path": "src/protected-installation.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816"
+      },
+      {
+        "path": "src/filesystem-object.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce"
+      },
+      {
+        "path": "src/readable-object.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950"
+      },
+      {
+        "path": "src/filesystem-path-context.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+      },
+      {
+        "path": "src/filesystem-path-resolver.cpp",
+        "matches_exact_baseline": true,
+        "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535"
+      }
+    ],
+    "old_and_current_encoded_bytes_equal": true,
+    "records": [
+      {
+        "bytes": 449,
+        "sha256": "54cd490dc76cf64458070776710cf40d5f74d758b1f603ba306cab2141ae9a1b",
+        "magic": "DLMREC01"
+      },
+      {
+        "bytes": 450,
+        "sha256": "f7b0d56021404db3b7bb4dc167a141c87109533496422b9a69403b2de167e70a",
+        "magic": "DLMREC02"
+      }
+    ],
+    "candidate_codec_production_still_matches_initial_review": true
+  },
+  "diff_check": [
+    {
+      "repository": "server",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "repository": "root",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "nuances_and_limits": [
+    "As in existing constructors, invalid/private-stage checks may fail before the persisted-header checks; the no-native-key-capture ordering is nevertheless preserved.",
+    "Generic resume with a mismatched explicit profile/volume/generation/readonly request returns ESTALE before the bound-route EOPNOTSUPP check. This preserves refusal without doing native capture and does not expose a downgrade.",
+    "No claim is made that retaining/revalidating a generation prevents an ordinary native owner from mutating it between bounded observations.",
+    "The record and manifest hashes bind ordinary development inputs; they are not authentication against their native owner.",
+    "No legacy unbound record is migrated or promoted into typed bound resume. No production activation, startup selection, guest execution, normal-image closure or runtime qualification is supplied by this unit.",
+    "This approval relies on byte-verified frozen execution receipts and source inspection; it did not rerun a broad test suite or execute native privilege operations."
+  ],
+  "verification_receipt": {
+    "path": "/workspace/scratch/77906fa79d60/generation-resume-independent-verification.json",
+    "sha256": "565629f1ae64541336ad716b63a4d86ebe6d0af0f7ff2e97a4e87c7120c934b7"
+  },
+  "repository_mutations": false,
+  "held_units_inspected": false,
+  "test_execution": false
+}

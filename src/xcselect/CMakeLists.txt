@@ -20,8 +20,18 @@ target_link_libraries(xcode-select system xcselect)
 
 darling_install_guest_dylib(TARGET xcselect NAME libxcselect.dylib
 	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
-install(TARGETS xcrun xcode-select DESTINATION libexec/darling/usr/bin)
-install(PROGRAMS clt_install.py DESTINATION libexec/darling/usr/libexec/darling)
+install(TARGETS xcrun xcode-select DESTINATION libexec/darling/usr/bin
+	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+	COMPONENT cli)
+darling_declare_guest_metadata(PATH usr/bin/xcrun TYPE file
+	UID 0 GID 0 MODE 0755 COMPONENT cli)
+darling_declare_guest_metadata(PATH usr/bin/xcode-select TYPE file
+	UID 0 GID 0 MODE 0755 COMPONENT cli)
+install(PROGRAMS clt_install.py DESTINATION libexec/darling/usr/libexec/darling
+	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+	COMPONENT cli)
+darling_declare_guest_metadata(PATH usr/libexec/darling/clt_install.py TYPE file
+	UID 0 GID 0 MODE 0755 COMPONENT cli)
 
 function(add_shim name require_xc)
 	add_darling_executable("${name}_shim" xcrun-shim.c)
@@ -33,7 +43,11 @@ function(add_shim name require_xc)
 	)
 
 	target_link_libraries("${name}_shim" system xcselect)
-	install(TARGETS "${name}_shim" DESTINATION libexec/darling/usr/bin)
+	install(TARGETS "${name}_shim" DESTINATION libexec/darling/usr/bin
+		PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+		COMPONENT cli)
+	darling_declare_guest_metadata(PATH "usr/bin/${name}" TYPE file
+		UID 0 GID 0 MODE 0755 COMPONENT cli)
 endfunction(add_shim)
 
 function(add_shims require_xc) 
@@ -64,5 +78,9 @@ add_shims(1
 	iprofiler opendiff sdef sdp xcodebuild xcscontrol
 	xcsdiagnose xed)
 
-InstallSymlink(clang ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/cc)
-InstallSymlink(clang++ ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/c++)
+InstallSymlink(clang ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/cc COMPONENT cli)
+darling_declare_guest_metadata(PATH usr/bin/cc TYPE symlink
+	UID 0 GID 0 MODE 0777 COMPONENT cli TARGET clang)
+InstallSymlink(clang++ ${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/c++ COMPONENT cli)
+darling_declare_guest_metadata(PATH usr/bin/c++ TYPE symlink
+	UID 0 GID 0 MODE 0777 COMPONENT cli TARGET clang++)

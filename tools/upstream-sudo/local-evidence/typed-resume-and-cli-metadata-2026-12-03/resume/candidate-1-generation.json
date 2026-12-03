@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tests/image-generation-authority.py"
+  ],
+  "exit_code": 0,
+  "seconds": 19.764,
+  "log_sha256": "18d9897f1690fe8a905f8804f108755fbc9cf6f1ef5c6882f37c06c5adadb9c9"
+}

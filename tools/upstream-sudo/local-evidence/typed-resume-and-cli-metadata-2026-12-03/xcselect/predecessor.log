@@ -1,0 +1,84 @@
+test_xcselect_install_rules_preserve_output_names_payloads_components_and_literal_links (__main__.GuestMetadataDeclarations.test_xcselect_install_rules_preserve_output_names_payloads_components_and_literal_links) ... FAIL
+test_xcselect_duplicate_shims_links_and_core_parents_refuse (__main__.GuestMetadataDeclarations.test_xcselect_duplicate_shims_links_and_core_parents_refuse) ... 
+  test_xcselect_duplicate_shims_links_and_core_parents_refuse (__main__.GuestMetadataDeclarations.test_xcselect_duplicate_shims_links_and_core_parents_refuse) (fields=[('PATH', 'usr/bin/clang'), ('TYPE', 'file'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'gui')]) ... FAIL
+  test_xcselect_duplicate_shims_links_and_core_parents_refuse (__main__.GuestMetadataDeclarations.test_xcselect_duplicate_shims_links_and_core_parents_refuse) (fields=[('PATH', 'usr/bin/cc'), ('TYPE', 'file'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'core')]) ... FAIL
+test_xcselect_complete_fixture_rejects_unknown_payloads_and_equivalent_link_rewrites (__main__.GuestMetadataDeclarations.test_xcselect_complete_fixture_rejects_unknown_payloads_and_equivalent_link_rewrites) ... FAIL
+
+======================================================================
+FAIL: test_xcselect_install_rules_preserve_output_names_payloads_components_and_literal_links (__main__.GuestMetadataDeclarations.test_xcselect_install_rules_preserve_output_names_payloads_components_and_literal_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 1165, in test_xcselect_install_rules_preserve_output_names_payloads_components_and_literal_links
+    self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, {'core', 'cli'})
+AssertionError: Items in the second set but not the first:
+'cli'
+
+======================================================================
+FAIL: test_xcselect_duplicate_shims_links_and_core_parents_refuse (__main__.GuestMetadataDeclarations.test_xcselect_duplicate_shims_links_and_core_parents_refuse) (fields=[('PATH', 'usr/bin/clang'), ('TYPE', 'file'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'gui')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 1229, in test_xcselect_duplicate_shims_links_and_core_parents_refuse
+    project = self.configure(self.xcselect_install_composition() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 98, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/darling-guest-metadata-tcorq89t/project-1/build
+
+
+======================================================================
+FAIL: test_xcselect_duplicate_shims_links_and_core_parents_refuse (__main__.GuestMetadataDeclarations.test_xcselect_duplicate_shims_links_and_core_parents_refuse) (fields=[('PATH', 'usr/bin/cc'), ('TYPE', 'file'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'core')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 1229, in test_xcselect_duplicate_shims_links_and_core_parents_refuse
+    project = self.configure(self.xcselect_install_composition() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 98, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/darling-guest-metadata-tcorq89t/project-2/build
+
+
+======================================================================
+FAIL: test_xcselect_complete_fixture_rejects_unknown_payloads_and_equivalent_link_rewrites (__main__.GuestMetadataDeclarations.test_xcselect_complete_fixture_rejects_unknown_payloads_and_equivalent_link_rewrites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 1241, in test_xcselect_complete_fixture_rejects_unknown_payloads_and_equivalent_link_rewrites
+    project = self.configure(self.complete_xcselect_fixture(('core', 'cli')), finalize=False, minimum='3.14')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/tests/guest-metadata-declarations.py", line 96, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/77906fa79d60/xcselect-tool-metadata-evidence/predecessor-control-source/cmake/darling_complete_image.cmake:131 (message):
+  Complete image declarations: selected component has no generated regular
+  catalog: cli
+Call Stack (most recent call first):
+  CMakeLists.txt:185 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.979s
+
+FAILED (failures=4)

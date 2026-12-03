@@ -1,0 +1,74 @@
+{
+  "baseline": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "blocking_findings": [],
+  "diff_check": {
+    "output": "",
+    "returncode": 0
+  },
+  "held_units_inspected": false,
+  "kind": "independent-typed-generation-resume-production-review",
+  "nuances": [
+    "As in existing constructors, invalid/private-stage checks may fail before the persisted-header checks; the no-native-key-capture ordering is nevertheless preserved.",
+    "Generic resume with a mismatched explicit profile/volume/generation/readonly request returns ESTALE before the bound-route EOPNOTSUPP check. This preserves refusal without doing native capture and does not expose a downgrade.",
+    "No claim is made that retaining/revalidating a generation prevents an ordinary native owner from mutating it between bounded observations."
+  ],
+  "patch": {
+    "bytes": 23045,
+    "path": "/workspace/scratch/77906fa79d60/generation-resume-independent-review-evidence/initial-production.patch",
+    "sha256": "c02207a27179a5dbd33875c07ce0f0505805f57ecabf46c1a0b0e1580d623a72"
+  },
+  "remaining_review": [
+    "Frozen final changed-input hashes and actual target compilation/link results.",
+    "Golden V1/V2 preservation plus strict V3 malformed/canonical cases and failed-output preservation.",
+    "Fresh/clean typed resume sequence and graph/metadata/binding mismatch controls, with native-capture ordering evidence.",
+    "Active/legacy/generic downgrade refusal and pre/post-publication fault or allocation failure observations.",
+    "Targeted existing record/profile/authority/image regressions chosen by parent; no new tests were executed by this review."
+  ],
+  "repository_mutations": false,
+  "reviewed_contracts": [
+    "Unbound Export V1 and IdentityOnly V2 select the same magic/profile bytes and retain prior validation behavior. Only a present optional digest selects V3.",
+    "V3 carries explicit valid native profile and exact raw manifest SHA256; validation requires readonly, nonzero digest, canonical32ASCII-hex generation, revision1 for every record, and no unlinked records even in active snapshots.",
+    "Generic resume refuses a matching clean bound checkpoint with EOPNOTSUPP; active records retain EUCLEAN precedence. Typed resume does not promote or migrate an unbound legacy checkpoint.",
+    "With valid private input directories, resume reads and checks clean/profile/volume/generation/readonly/binding and sequence overflow before the private lazy capture callback or any other captureKey call.",
+    "Typed construction takes its sole root, declarations, expected keys and retained revalidation closure from one PublishedGeneration; there is no separate root/policy override.",
+    "Seed order and lazy capture order both follow root then the same immutable manifest entry vector; key-vector length is checked. Each declared path, captured key, kind and full metadata tuple is compared to the native scan. Resume also requires the exact stored root, edge vector and record/key set.",
+    "The state is published to the caller only after active record publication and final retained-input verification. Prepublication mismatch leaves caller output unchanged; postpublication errors leave the active checkpoint and return no authority.",
+    "Copies of Snapshot retain the optional binding through resume sequence increments and close. All bound operations remain readonly. The existing IndeterminateAfterRename-before-allocating-close-revalidation correction is preserved.",
+    "std::bad_alloc during seed creation, callback materialization/capture, graph validation or retained revalidation is caught by surrounding constructor code; intermediate descriptors and store lock remain RAII-owned.",
+    "Record checksum and manifest digest are integrity/binding checks, not authentication. The ordinary native owner can forge or alter its own development inputs/store; production activation and startup selection remain absent."
+  ],
+  "source_files": [
+    {
+      "baseline_sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8",
+      "bytes": 4591,
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "f40f9b3a6a56b630c4d7de17f0e912efd63c423c204ef5ebbcce76133533520c"
+    },
+    {
+      "baseline_sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382",
+      "bytes": 20771,
+      "path": "src/filesystem-records.cpp",
+      "sha256": "08a44971f622908a0ab7748d5c45f56f97cae18246401ddb7e133c56bd607457"
+    },
+    {
+      "baseline_sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1",
+      "bytes": 10692,
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e"
+    },
+    {
+      "baseline_sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae",
+      "bytes": 55541,
+      "path": "src/filesystem-authority.cpp",
+      "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc"
+    },
+    {
+      "baseline_sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+      "bytes": 28545,
+      "path": "src/image-generation.cpp",
+      "sha256": "64079dd1a2146624f9930c94c5f1decb1ca23458a42948f845efb3eaa3b87f4a"
+    }
+  ],
+  "status": "NO_PRODUCTION_BLOCKER_PENDING_FROZEN_TEST_EVIDENCE",
+  "test_execution": false
+}

@@ -1,0 +1,9 @@
+{
+  "command": [
+    "sh",
+    "tests/run-filesystem-authority.sh"
+  ],
+  "exit_code": 0,
+  "seconds": 27.441,
+  "log_sha256": "b4b13ee8e80d3c0bc6d4b22bd81b559f2a3527919f5ba177d233d125074bfd3a"
+}

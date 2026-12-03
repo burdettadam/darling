@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Verify a completed authored stage and add its unadmitted image envelope.
+
+This installer input producer does not publish a generation or establish native
+root protection. The existing publisher independently applies its own rules.
+"""
+import argparse
+import fcntl
+import importlib.util
+import os
+from pathlib import Path
+import secrets
+import stat
+import sys
+
+
+PUBLISHER = Path(__file__).with_name('publish-image-generation.py')
+SPEC = importlib.util.spec_from_file_location('darling_envelope_contract', PUBLISHER)
+contract = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(contract)
+
+
+class EnvelopeError(ValueError):
+    def __init__(self, message, receipt):
+        super().__init__(message)
+        self.receipt = receipt
+
+
+def authored(data, parser):
+    value = contract.json_input(data)
+    fields = {'format', 'kind', 'coverage', 'installation_complete', 'runtime_admitted',
+              'root', 'components', 'declarations_sha256', 'regular_aliases'}
+    contract.require(isinstance(value, dict) and set(value) == fields and type(value['format']) is int and
+                     value['format'] == 1 and value['kind'] == 'darling-complete-image-declarations' and
+                     value['coverage'] == 'unverified' and value['installation_complete'] is False and
+                     value['runtime_admitted'] is False, 'invalid authored complete-image declarations')
+    contract.guest_tuple(value['root'])
+    components = value['components']
+    contract.require(isinstance(components, list) and 1 <= len(components) <= parser.MAX_CATALOGS and
+                     all(parser.component_valid(name) for name in components) and
+                     components == sorted(set(components)), 'exact sorted authored components are required')
+    contract.require(isinstance(value['declarations_sha256'], str) and contract.HEX.fullmatch(value['declarations_sha256']),
+                     'authored catalog-generation digest is required')
+    contract.require(isinstance(value['regular_aliases'], list) and len(value['regular_aliases']) <= contract.MAX_ENTRIES,
+                     'explicit regular alias groups are required')
+    return value
+
+
+def metadata_bundle(directory, owner, mount, plan, parser):
+    expected = sorted([name + '.json' for name in plan['components']] + ['generation.manifest', 'payloads.manifest'])
+    contract.require(contract.bounded_names(directory, parser.MAX_CATALOGS + 3) == expected,
+                     'stage metadata differs from exact authored component selection')
+    files, budget = {}, contract.MAX_METADATA
+    for name in expected:
+        limit = min(budget, contract.MAX_MANIFEST) if name == 'generation.manifest' else budget
+        data = contract.read_regular(directory, name, limit, mount, owner)
+        files[name] = data
+        budget -= len(data)
+    contract.require(contract.digest(files['generation.manifest']) == plan['declarations_sha256'],
+                     'staged catalog generation differs from authored declarations')
+    catalogs = parser.manifest_entries(files['generation.manifest'])
+    contract.require(set(catalogs) == {name + '.json' for name in plan['components']}, 'manifest component selection differs')
+    entries = parser.declarations(catalogs, directory)
+    contract.require(0 < len(entries) <= contract.MAX_ENTRIES, 'complete image entry bound exceeded')
+    for path in entries:
+        parts = path.split('/')
+        for index in range(1, len(parts)):
+            parent = '/'.join(parts[:index])
+            contract.require(parent in entries and entries[parent]['type'] == 'directory',
+                             'missing explicitly declared directory ancestor: ' + parent)
+
+    payload = contract.json_input(files['payloads.manifest'])
+    contract.require(isinstance(payload, dict) and set(payload) == {'format', 'kind', 'declarations', 'files'} and
+                     type(payload['format']) is int and payload['format'] == 1 and
+                     payload['kind'] == 'darling-guest-payloads' and payload['declarations'] == plan['declarations_sha256'] and
+                     isinstance(payload['files'], list), 'invalid staged payload manifest')
+    records, total = {}, 0
+    for row in payload['files']:
+        contract.require(isinstance(row, dict) and set(row) == {'path', 'size', 'sha256'} and
+                         isinstance(row['path'], str) and row['path'] not in records and
+                         isinstance(row['size'], str) and contract.re.fullmatch(r'0|[1-9][0-9]{0,19}', row['size']) and
+                         isinstance(row['sha256'], str) and contract.HEX.fullmatch(row['sha256']), 'invalid staged payload record')
+        size = int(row['size'])
+        total += size
+        contract.require(size <= contract.MAX_FILE and total <= contract.MAX_TOTAL, 'staged payload byte bound exceeded')
+        records[row['path']] = row
+    contract.require(set(records) == {path for path, entry in entries.items() if entry['type'] == 'file'},
+                     'payload manifest does not exactly cover authored regular files')
+
+    aliases, used = {}, set()
+    for group in plan['regular_aliases']:
+        contract.require(isinstance(group, list) and 2 <= len(group) <= contract.MAX_ENTRIES and
+                         all(isinstance(path, str) for path in group) and group == sorted(set(group)),
+                         'regular aliases must have distinct sorted authored members')
+        reference = None
+        for path in group:
+            contract.require(path not in used and path in records, 'alias member is overlapping or not an authored regular file')
+            used.add(path)
+            entry = entries[path]
+            current = (entry['uid'], entry['gid'], entry['mode'], records[path]['size'], records[path]['sha256'])
+            contract.require(reference is None or current == reference, 'conflicting explicit metadata or payload in aliases')
+            reference = current
+            aliases[path] = tuple(group)
+    contract.require(plan['regular_aliases'] == sorted(plan['regular_aliases']), 'regular alias groups must be sorted')
+    # Re-read exact membership and bytes after the shared parser has opened the
+    # catalogs. Catalog formats remain partial; this function never rewrites them.
+    contract.require(contract.bounded_names(directory, parser.MAX_CATALOGS + 3) == expected, 'metadata membership changed')
+    for name, data in files.items():
+        contract.require(contract.read_regular(directory, name, len(data), mount, owner) == data, 'metadata changed while parsing: ' + name)
+    return {'metadata': files, 'entries': entries, 'payloads': records, 'aliases': aliases,
+            'total_declared_bytes': total}
+
+
+def private_directory(descriptor, owner, mount):
+    value = os.fstat(descriptor)
+    contract.require(stat.S_ISDIR(value.st_mode) and (value.st_uid, value.st_gid, stat.S_IMODE(value.st_mode)) == (*owner, 0o700) and
+                     contract.mount_id(descriptor) == mount, 'stage directories must be private, same-mount and owned by the installer')
+
+
+def complete(stage_path, declaration_path, staging_id, *, fault=None):
+    """Complete one fixed-layout stage; fault is a per-invocation test hook.
+
+    There is no trust/mode switch. Native fields only bind observed objects and
+    topology. Intended root and entry UID/GID/mode come from authored inputs.
+    """
+    receipt = {'format': 1, 'kind': 'darling-complete-image-envelope-result', 'status': 'failed',
+               'completed': False, 'publication_attempted': False, 'envelope_written': False,
+               'pending_cleanup': 'not-created', 'native_root_protection_observed': False,
+               'selected': False, **contract.FALSE_QUALIFICATIONS}
+    def point(name):
+        if fault is not None:
+            fault(name)
+    try:
+        contract.require(os.getuid() == os.geteuid() and os.getgid() == os.getegid(), 'installer IDs must be equal')
+        contract.require(isinstance(staging_id, str) and contract.ID.fullmatch(staging_id), 'explicit staging ID must be 32 lowercase hexadecimal digits')
+        owner = os.geteuid(), os.getegid()
+        parser = contract.producer()
+        declaration_path = str(declaration_path)
+        contract.require(os.path.isabs(declaration_path) and os.path.normpath(declaration_path) == declaration_path and
+                         len(declaration_path) <= contract.MAX_PATH, 'authored declaration path must be canonical and absolute')
+        plan_parent, plan_leaf = os.path.split(declaration_path)
+        contract.require(plan_leaf not in ('', '.', '..'), 'authored declaration leaf is required')
+        with contract.BoundDirectory(stage_path, private=True) as stage, contract.BoundDirectory(plan_parent) as author:
+            fcntl.flock(stage.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            contract.require(contract.bounded_names(stage.fd, 3) == ['metadata', 'tree'],
+                             'fresh stage must contain exactly metadata and tree, without an old envelope or residue')
+            mount = contract.mount_id(stage.fd)
+            with contract.opened(plan_leaf, contract.READ, author.fd) as plan_fd:
+                plan_state = os.fstat(plan_fd)
+                plan_bytes = contract.read_regular(author.fd, plan_leaf, contract.MAX_METADATA, contract.mount_id(author.fd), owner)
+                contract.same_named(author.fd, plan_leaf, plan_fd, plan_state)
+                plan = authored(plan_bytes, parser)
+                receipt.update(staging_id=staging_id, authored_declarations_sha256=contract.digest(plan_bytes))
+                with contract.opened('metadata', contract.DIRECTORY, stage.fd) as metadata, contract.opened('tree', contract.DIRECTORY, stage.fd) as tree:
+                    private_directory(stage.fd, owner, mount)
+                    private_directory(metadata, owner, mount)
+                    private_directory(tree, owner, mount)
+                    metadata_state, tree_state = os.fstat(metadata), os.fstat(tree)
+                    bundle = metadata_bundle(metadata, owner, mount, plan, parser)
+                    before = contract.inventory(tree, owner, mount, contents=True)
+                    contract.check_inventory(before, bundle, owner)
+                    envelope = {'format': 1, 'kind': 'darling-complete-image-input', 'coverage': 'complete',
+                                'installation_complete': True, 'runtime_admitted': False, 'staging_id': staging_id,
+                                'root': plan['root'], 'components': plan['components'], 'regular_aliases': plan['regular_aliases'],
+                                'declarations_sha256': plan['declarations_sha256'],
+                                'payloads_sha256': contract.digest(bundle['metadata']['payloads.manifest'])}
+                    raw = contract.encoded(envelope)
+                    receipt.update(image_sha256=contract.digest(raw), entry_count=len(bundle['entries']),
+                                   declared_regular_files=len(bundle['payloads']),
+                                   declarations_sha256=envelope['declarations_sha256'], payloads_sha256=envelope['payloads_sha256'])
+                    point('verified')
+
+                    def recheck(expected_names):
+                        stage.revalidate()
+                        author.revalidate()
+                        private_directory(stage.fd, owner, mount)
+                        private_directory(metadata, owner, mount)
+                        private_directory(tree, owner, mount)
+                        contract.same_named(stage.fd, 'metadata', metadata, metadata_state)
+                        contract.same_named(stage.fd, 'tree', tree, tree_state)
+                        contract.same_named(author.fd, plan_leaf, plan_fd, plan_state)
+                        contract.require(contract.read_regular(author.fd, plan_leaf, len(plan_bytes), contract.mount_id(author.fd), owner) == plan_bytes,
+                                         'authored declarations changed')
+                        contract.require(contract.bounded_names(stage.fd, 4) == sorted(expected_names), 'stage membership changed')
+                        contract.require(metadata_bundle(metadata, owner, mount, plan, parser) == bundle, 'staged metadata changed')
+                        after = contract.inventory(tree, owner, mount, contents=True)
+                        contract.check_inventory(after, bundle, owner)
+                        contract.require(after == before, 'completed source tree changed during envelope construction')
+
+                    pending = '.image-pending-' + secrets.token_hex(16)
+                    receipt['pending_name'] = pending
+                    with contract.opened(pending, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                                         stage.fd, 0o600) as owned:
+                        receipt['pending_cleanup'] = 'owned'
+                        try:
+                            os.fchmod(owned, 0o600)
+                            point('before-write')
+                            contract.write_all(owned, raw)
+                            point('written')
+                            os.fsync(owned)
+                            point('file-synced')
+                            recheck(['metadata', 'tree', pending])
+                            state = os.fstat(owned)
+                            contract.same_named(stage.fd, pending, owned, state)
+                            contract.require(stat.S_ISREG(state.st_mode) and state.st_nlink == 1 and
+                                             (state.st_uid, state.st_gid, stat.S_IMODE(state.st_mode)) == (*owner, 0o600),
+                                             'owned envelope publication object changed')
+                            point('before-publication')
+                            # The final hook is also inside the recheck boundary.
+                            recheck(['metadata', 'tree', pending])
+                            contract.same_named(stage.fd, pending, owned, state)
+                            contract.require(contract.read_regular(stage.fd, pending, len(raw), mount, owner) == raw,
+                                             'pending envelope bytes differ before publication')
+                            receipt['publication_attempted'] = True
+                            receipt['envelope_written'] = None
+                            receipt['pending_cleanup'] = 'publication-attempted-retained'
+                            contract.rename_no_replace(stage.fd, pending, 'image.json')
+                            receipt['envelope_written'] = True
+                            receipt['pending_cleanup'] = 'published-retained'
+                            point('published')
+                            os.fsync(stage.fd)
+                            point('directory-synced')
+                            recheck(['image.json', 'metadata', 'tree'])
+                            contract.same_named(stage.fd, 'image.json', owned, os.fstat(owned))
+                            contract.require(contract.read_regular(stage.fd, 'image.json', len(raw), mount, owner) == raw,
+                                             'published envelope readback differs')
+                            # Use the unchanged downstream parser on the actual
+                            # resulting input, in addition to prepublication checks.
+                            parsed = contract.input_bundle(stage.fd, owner, parser)
+                            contract.require(parsed['envelope_bytes'] == raw and parsed['entries'] == bundle['entries'] and
+                                             parsed['payloads'] == bundle['payloads'] and parsed['aliases'] == bundle['aliases'],
+                                             'downstream publisher contract differs from completed input')
+                            receipt['completed'] = True
+                            receipt['status'] = 'completed-unadmitted'
+                        except BaseException:
+                            if not receipt['publication_attempted']:
+                                try:
+                                    current = os.stat(pending, dir_fd=stage.fd, follow_symlinks=False)
+                                    held = os.fstat(owned)
+                                    contract.require(stat.S_ISREG(current.st_mode) and contract.identity(current) == contract.identity(held),
+                                                     'pending envelope name no longer belongs to this writer')
+                                    os.unlink(pending, dir_fd=stage.fd)
+                                    os.fsync(stage.fd)
+                                    receipt['pending_cleanup'] = 'removed-owned'
+                                except (OSError, ValueError):
+                                    receipt['pending_cleanup'] = 'retained-unverified'
+                            raise
+        return receipt
+    except (OSError, ValueError, UnicodeError, RecursionError) as error:
+        receipt['reason'] = str(error)
+        if isinstance(error, contract.Unavailable):
+            receipt['status'] = 'blocked'
+        raise EnvelopeError(str(error), receipt) from error
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--staging', required=True)
+    parser.add_argument('--declarations', required=True)
+    parser.add_argument('--staging-id', required=True)
+    args = parser.parse_args()
+    if not sys.flags.isolated or not sys.dont_write_bytecode:
+        print(contract.encoded({'status': 'blocked', 'completed': False, 'reason': 'invoke with python3 -I -B'}).decode('ascii'), end='')
+        return 2
+    try:
+        receipt = complete(args.staging, args.declarations, args.staging_id)
+    except EnvelopeError as error:
+        print(contract.encoded(error.receipt).decode('ascii'), end='')
+        return 2 if error.receipt['status'] == 'blocked' else 1
+    print(contract.encoded(receipt).decode('ascii'), end='')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,35 @@
+{
+  "sha": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "node_id": "C_kwDOV8t0ANoAKDFkOGY3MGRiOThlZjFlNzJhYzllYzQwZDQ2MjU0YTg0Zjk1MWE1ZjY",
+  "url": "https://api.github.com/repos/burdettadam/darling/git/commits/1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "html_url": "https://github.com/burdettadam/darling/commit/1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "author": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T17:15:36Z"
+  },
+  "committer": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T17:15:36Z"
+  },
+  "tree": {
+    "sha": "1bbf27eb8490d478af8a8d458d451794f3d86694",
+    "url": "https://api.github.com/repos/burdettadam/darling/git/trees/1bbf27eb8490d478af8a8d458d451794f3d86694"
+  },
+  "message": "Fix native dependency discovery and stage capability installation\n\nUse libbsd package usage requirements only for the native bsdln target,\nwhich failed in the actual normal CLI build without its include path.\nSkip capability assignment for every nonempty DESTDIR while retaining\nlater installer actions and final-path warning behavior.\n\nAuthor the eight selected daemon and launch-plist outputs with explicit\nguest metadata and unchanged native installation modes. Record the real\nbuild failure/correction, preserved predecessor controls, independent\nreviews, 12 affected metadata drivers and 76 acceptance controls.",
+  "parents": [
+    {
+      "sha": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+      "url": "https://api.github.com/repos/burdettadam/darling/git/commits/a42a3ddc9310b538eb83234e76d61830bbd91387",
+      "html_url": "https://github.com/burdettadam/darling/commit/a42a3ddc9310b538eb83234e76d61830bbd91387"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

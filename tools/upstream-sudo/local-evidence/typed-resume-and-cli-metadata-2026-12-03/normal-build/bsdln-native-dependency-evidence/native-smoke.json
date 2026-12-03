@@ -1,0 +1,32 @@
+{
+  "binary": "/workspace/scratch/77906fa79d60/normal-cli-build/src/bsdln/bsdln",
+  "binary_sha256": "af3e838484ca40d10c6004a8493e9aedd19779bf7cc0267b66dcd0cb53e62a25",
+  "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=bbf64ab33b2b3eaad5205da8904489df63b097eb, for GNU/Linux 3.2.0, not stripped",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/bsdln/bsdln",
+        "source",
+        "hard-link"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/bsdln/bsdln",
+        "-s",
+        "source",
+        "symbolic-link"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "hard_link_identity": true,
+  "symbolic_link_target": "source",
+  "system_installation": false,
+  "guest_execution": false
+}

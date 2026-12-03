@@ -1,0 +1,61 @@
+{
+  "time_utc": "2026-12-03T17:30:20.142035+00:00",
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "repository": "src/external/icu",
+  "pin": "a1fc7b7e2ee72122da752f291b6932a90d08b1ef",
+  "path": "darling/data/icudt78l.dat.xz",
+  "expected_sha256": "6b9d60d5e7a6868928c36e3a4ef07456cce1cf2f4c851710db5b49122bc6aec5",
+  "expected_bytes": 8351200,
+  "endpoint_from_pinned_lfsconfig": "https://git-lfs.darlinghq.org/lubos/darling-icu",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "lfs",
+        "install",
+        "--local",
+        "--skip-repo",
+        "--skip-smudge"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "lfs",
+        "fetch",
+        "--include=darling/data/icudt78l.dat.xz",
+        "--exclude=",
+        "origin",
+        "a1fc7b7e2ee72122da752f291b6932a90d08b1ef"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "lfs",
+        "checkout",
+        "darling/data/icudt78l.dat.xz"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "global_git_config_changed": false,
+  "hooks_changed": false,
+  "code_changes": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "actual_sha256": "6b9d60d5e7a6868928c36e3a4ef07456cce1cf2f4c851710db5b49122bc6aec5",
+  "actual_bytes": 8351200,
+  "xz_test": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "head": "a1fc7b7e2ee72122da752f291b6932a90d08b1ef",
+  "status": "",
+  "root_status": "",
+  "completed": true,
+  "seconds": 17.58
+}

@@ -35,7 +35,7 @@ def compile_consumer(server, destination):
         command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
     command += [str(server / 'tests/host/image_generation_authority_test.cpp')]
     command += [str(server / ('src/' + name + '.cpp')) for name in sources]
-    command += ['-lcrypto', '-o', str(destination)]
+    command += ['-lcrypto', '-Wl,--wrap=name_to_handle_at', '-o', str(destination)]
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
     if result.returncode:
         raise RuntimeError(result.stdout)
@@ -49,10 +49,10 @@ class GenerationAuthority(unittest.TestCase):
         self.receipt, self.generation, self.manifest = self.fixture.publish()
         self.identifier = self.receipt['generation_id']
 
-    def consumer(self, command='read', identifier=None, scenario=None):
+    def consumer(self, command='read', identifier=None, scenario=None, work=None):
         args = [str(CONSUMER), command, str(self.generation), identifier or self.identifier]
         if command != 'read':
-            work = Path(tempfile.mkdtemp(prefix='consumer-', dir=self.fixture.base))
+            work = work or Path(tempfile.mkdtemp(prefix='consumer-', dir=self.fixture.base))
             args += [str(work), str(scenario)]
         result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=20)
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -91,6 +91,51 @@ class GenerationAuthority(unittest.TestCase):
             with self.subTest(profile=profile):
                 self.consumer('run', scenario=profile)
         self.assertEqual(publication.snapshot(self.generation), before)
+
+    def test_actual_checkpoint_and_typed_resume_across_processes(self):
+        before = publication.snapshot(self.generation)
+        for profile in (1, 2):
+            with self.subTest(profile=profile):
+                work = Path(tempfile.mkdtemp(prefix='restart-', dir=self.fixture.base))
+                self.consumer('checkpoint', scenario=profile, work=work)
+                self.consumer('restart', scenario=profile, work=work)
+        self.assertEqual(publication.snapshot(self.generation), before)
+
+    def test_resume_identity_and_lifecycle_refusals_before_native_capture(self):
+        for scenario in ('binding', 'unbound', 'profile', 'volume', 'generation', 'active', 'overflow', 'generic'):
+            with self.subTest(scenario=scenario):
+                self.consumer('resume-negative', scenario=scenario)
+
+    def test_resume_compares_complete_stored_metadata_and_graph(self):
+        for scenario in ('metadata-owner', 'metadata-mode', 'graph'):
+            with self.subTest(scenario=scenario):
+                self.consumer('resume-negative', scenario=scenario)
+
+    def test_typed_resume_rejects_changed_retained_input(self):
+        self.consumer('resume-negative', scenario='changed-input')
+
+    def test_typed_resume_binds_exact_manifest_bytes_across_processes(self):
+        work = Path(tempfile.mkdtemp(prefix='manifest-restart-', dir=self.fixture.base))
+        self.consumer('checkpoint', scenario=2, work=work)
+        path = self.generation / 'generation.json'
+        path.write_bytes(path.read_bytes() + b' ')
+        self.assertEqual(self.consumer(), 0)
+        self.consumer('restart-refusal', scenario=2, work=work)
+
+    def test_typed_resume_record_failure_before_replacement(self):
+        self.consumer('resume-boundary', scenario='record-write-error')
+
+    def test_typed_resume_record_failure_after_replacement(self):
+        self.consumer('resume-boundary', scenario='record-renamed-error')
+
+    def test_typed_resume_input_change_after_active_publication(self):
+        self.consumer('resume-boundary', scenario='changed-after-publication')
+
+    def test_typed_resume_preserves_live_output(self):
+        self.consumer('resume-busy')
+
+    def test_typed_resume_allocation_failure_after_active_publication(self):
+        self.consumer('resume-allocation')
 
     def test_expected_id_mismatch(self):
         wrong = ('a' if self.identifier[0] != 'a' else 'b') + self.identifier[1:]

@@ -1,0 +1,240 @@
+PASS: bounded canonical record graph encodes
+PASS: full opaque bytes and explicit metadata round-trip
+PASS: opaque key length is part of identity
+PASS: opaque handle type is part of identity
+PASS: immutable generation is part of identity
+PASS: volume domain is part of identity
+PASS: all opaque handle bytes are compared
+PASS: digest failure preserves output snapshot
+PASS: noncanonical clean flag refuses even with valid digest
+PASS: noncanonical immutable read-only flag refuses
+PASS: trailing record bytes refuse
+PASS: truncated record refuses
+PASS: all-ones owner is not a persistent credential
+PASS: all-ones group is not a persistent credential
+PASS: content revision zero refuses
+PASS: record mode outside public permission bits refuses
+PASS: logical count must match managed namespace edges
+PASS: duplicate parent/name edge refuses
+PASS: edge is one component, not a guest path
+PASS: oversized key refuses
+PASS: mixed-generation records refuse
+PASS: root cannot acquire an incoming alias
+PASS: orphan directory cannot own live descendants
+PASS: clean checkpoint cannot retain an unreachable object
+PASS: active checkpoint may retain open-unlinked objects
+PASS: encode refusal preserves caller bytes
+PASS: bound development record uses V3 with explicit profile and every manifest digest byte
+PASS: bound record round-trip preserves the whole graph and manifest binding
+PASS: V3 encoding is canonical after decode
+PASS: digest binding is covered by record integrity and failed decode preserves output
+PASS: V3 zero manifest binding refuses even with matching record checksum
+PASS: V3 cannot declare a writable published generation
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: bound immutable generation records retain their original content revision
+PASS: bound publisher identifier is canonical lowercase hexadecimal ASCII
+PASS: V3 cannot omit its persisted binding
+PASS: V3 trailing bytes refuse
+PASS: unbound snapshots still use only their original V1 or V2 record format
+PASS: bound development record uses V3 with explicit profile and every manifest digest byte
+PASS: bound record round-trip preserves the whole graph and manifest binding
+PASS: V3 encoding is canonical after decode
+PASS: digest binding is covered by record integrity and failed decode preserves output
+PASS: V3 zero manifest binding refuses even with matching record checksum
+PASS: V3 cannot declare a writable published generation
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: V3 unknown native capture profile refuses
+PASS: bound immutable generation records retain their original content revision
+PASS: bound publisher identifier is canonical lowercase hexadecimal ASCII
+PASS: V3 cannot omit its persisted binding
+PASS: V3 trailing bytes refuse
+PASS: unbound snapshots still use only their original V1 or V2 record format
+PASS: second independent owner cannot lock the active record store
+PASS: record publication has bounded private regular-file backing
+PASS: actual record file reads complete snapshot
+PASS: atomic replacement exposes the new complete active snapshot
+PASS: record snapshot survives descriptor retirement
+PASS: record file with another native name refuses
+PASS: pending publication residue is not repaired implicitly
+PASS: record file name is never followed through a symlink
+PASS: corrupt persisted bytes refuse instead of becoming defaults
+PASS: publication boundary reports failure: write
+PASS: before-rename residue refuses implicit replay: write
+PASS: publication boundary reports failure: written
+PASS: before-rename residue refuses implicit replay: written
+PASS: publication boundary reports failure: file-sync
+PASS: before-rename residue refuses implicit replay: file-sync
+PASS: publication boundary reports failure: rename
+PASS: before-rename residue refuses implicit replay: rename
+PASS: publication boundary reports failure: renamed
+PASS: after-rename failure retains complete new bytes: renamed
+PASS: publication boundary reports failure: directory-sync
+PASS: after-rename failure retains complete new bytes: directory-sync
+filesystem records: 75/75 controls passed
+PASS: nested directory accounting survives opaque-key order opposite to topology
+PASS: actual accounting body agrees with independent graph validation
+filesystem account production-body control: 2/2 controls passed
+NATIVE_HANDLE: subject=. type=1 bytes=12 live_mount=202
+PASS: actual native handle available: .
+NATIVE_HANDLE: subject=regular type=1 bytes=12 live_mount=202
+PASS: actual native handle available: regular
+NATIVE_HANDLE: subject=symlink type=1 bytes=12 live_mount=202
+PASS: actual native handle available: symlink
+PASS: production activation remains unavailable
+PASS: undeclared native object cannot acquire inferred metadata
+PASS: root metadata is a required explicit declaration
+PASS: conflicting explicit metadata for native hard aliases refuses
+PASS: duplicate declaration cannot substitute for another object
+PASS: declaration kind must agree with retained native object
+PASS: seed owner sentinel cannot become persistent metadata
+PASS: staging directory cannot be inside managed data
+PASS: record store cannot be inside managed data
+PASS: ordinary store protection is required even for development
+PASS: staging residue blocks admission without cleanup guesses
+PASS: declared guest root/set-ID metadata stays separate from ordinary native owner and mode
+PASS: active component retains exclusive store ownership
+PASS: factory cannot replace an active component output
+PASS: orderly close requires every issued reference retired
+PASS: confirmed close reports its disposition
+PASS: owner class takes precedence over a more permissive matching group
+PASS: effective group permission opens actual bytes
+PASS: supplementary group participates in real-ID access
+PASS: access uses real IDs while regular open uses effective IDs
+PASS: public Darwin privileged X_OK policy does not require a recorded execute bit
+PASS: recorded permission cannot bypass native access denial
+PASS: symlink target interpretation is explicitly unavailable
+PASS: component API rejects path expressions
+PASS: development ancestor recheck is conservative and not public dirfd compatibility
+PASS: ordinary record owner cannot assign another UID or an unheld group
+PASS: optional unchanged is distinct from invalid all-ones IDs
+PASS: malformed credential snapshot refuses
+PASS: QUIRK: special creation bits refuse, including a nonmember parent group
+PASS: QUIRK: nonmember set-GID chmod refuses instead of granting group authority
+PASS: unqualified symlink chmod remains unavailable
+PASS: readlink returns actual retained literal bytes
+PASS: actual aliases share complete native key and one explicit record
+PASS: logical symlink count uses only managed edges despite actual native nlink divergence
+PASS: ordinary write changes actual aliases, revision and both recorded set-ID bits
+PASS: public Darwin root write exception preserves recorded set-ID bits
+PASS: truncate participates in content and privilege revision accounting
+PASS: ordinary ownership call clears set-ID without fabricating a data change
+PASS: root ownership policy changes shared record without native-owner remap
+PASS: nonroot regular-file sticky chmod refuses
+PASS: hardlinking a symlink adjusts managed accounting independently of hidden native alias
+PASS: rename preserves retained object and data reference
+PASS: rename between hard aliases is a successful no-op
+PASS: open-unlinked lifetime uses admitted retained object without handle re-encoding
+PASS: unlinked retained writes stay within revision accounting
+PASS: name reuse creates a distinct native object while the retired object remains readable
+PASS: copied internal reference retains the same open object
+PASS: orderly restart preserves complete symlink identity and logical accounting
+PASS: actual directory creation uses explicit parent GID, umask and logical subdirectory counts
+PASS: creation grant remains usable while recorded mode zero does not change native backing
+PASS: subsequent opens enforce recorded creation mode
+PASS: QUIRK: literal symlink creation has explicit fixed mode and never follows target
+PASS: unsupported symlink creation mode refuses explicitly
+PASS: atomic native replacement preserves separately retained old target
+PASS: directory cannot be renamed beneath itself
+PASS: nonempty rmdir and directory hard links refuse before mutation
+PASS: directory replacement changes both parents and retires old directory record
+PASS: sticky protection checks recorded directory and target owners
+PASS: sticky target owner can retire its own link
+PASS: immutable read-only configuration bounds access and data opening
+PASS: read-only component refuses every record/namespace mutation class
+PASS: references cannot cross component authority despite equal configured volume IDs
+PASS: restart cannot change immutable read-only mount-generation policy
+PASS: actual write failure withdraws authority: before-native
+PASS: poisoned instance refuses reads, mutations and clean close: before-native
+PASS: native side effect receipt is preserved without rollback claims: before-native
+PASS: active or partial checkpoint cannot resume after write failure: before-native
+PASS: actual write failure withdraws authority: native-sync
+PASS: poisoned instance refuses reads, mutations and clean close: native-sync
+PASS: native side effect receipt is preserved without rollback claims: native-sync
+PASS: active or partial checkpoint cannot resume after write failure: native-sync
+PASS: actual write failure withdraws authority: after-native
+PASS: poisoned instance refuses reads, mutations and clean close: after-native
+PASS: native side effect receipt is preserved without rollback claims: after-native
+PASS: active or partial checkpoint cannot resume after write failure: after-native
+PASS: actual write failure withdraws authority: record-write
+PASS: poisoned instance refuses reads, mutations and clean close: record-write
+PASS: native side effect receipt is preserved without rollback claims: record-write
+PASS: active or partial checkpoint cannot resume after write failure: record-write
+PASS: actual write failure withdraws authority: record-written
+PASS: poisoned instance refuses reads, mutations and clean close: record-written
+PASS: native side effect receipt is preserved without rollback claims: record-written
+PASS: active or partial checkpoint cannot resume after write failure: record-written
+PASS: actual write failure withdraws authority: record-sync
+PASS: poisoned instance refuses reads, mutations and clean close: record-sync
+PASS: native side effect receipt is preserved without rollback claims: record-sync
+PASS: active or partial checkpoint cannot resume after write failure: record-sync
+PASS: actual write failure withdraws authority: record-rename
+PASS: poisoned instance refuses reads, mutations and clean close: record-rename
+PASS: native side effect receipt is preserved without rollback claims: record-rename
+PASS: active or partial checkpoint cannot resume after write failure: record-rename
+PASS: actual write failure withdraws authority: record-renamed
+PASS: poisoned instance refuses reads, mutations and clean close: record-renamed
+PASS: native side effect receipt is preserved without rollback claims: record-renamed
+PASS: active or partial checkpoint cannot resume after write failure: record-renamed
+PASS: actual write failure withdraws authority: store-sync
+PASS: poisoned instance refuses reads, mutations and clean close: store-sync
+PASS: native side effect receipt is preserved without rollback claims: store-sync
+PASS: active or partial checkpoint cannot resume after write failure: store-sync
+PASS: failed creation withdraws component and preserves publication residue
+PASS: staged object remains owned and unpublished on early failure
+PASS: per-instance failure injection does not affect another component
+PASS: before-clean-rename failure reports unavailable checkpoint
+PASS: failed close withdraws all live authoritative operations
+PASS: failed pre-rename close cannot be reinterpreted as an orderly checkpoint
+PASS: after-clean-rename failure reports indeterminate acknowledgement, never confirmed close
+PASS: failed close withdraws all live authoritative operations
+PASS: explicit development resume may revalidate observed coherent clean checkpoint after lost acknowledgement
+PASS: previous successful data synchronization matches observed clean record
+PASS: after-clean-rename failure reports indeterminate acknowledgement, never confirmed close
+PASS: failed close withdraws all live authoritative operations
+PASS: explicit development resume may revalidate observed coherent clean checkpoint after lost acknowledgement
+PASS: previous successful data synchronization matches observed clean record
+PASS: fresh executable revalidates native keys and persistent data/metadata/edges
+filesystem independent resume: 1/1 controls passed
+PASS: orderly restart works without prior process memory or descriptors
+PASS: different generation cannot reuse persisted authority
+PASS: ordinary destruction never fabricates a clean shutdown
+PASS: observed out-of-band name replacement withdraws authority rather than relabeling new object
+PASS: mismatch also withdraws retained-record reads
+PASS: restart scans every native name instead of validating only recorded names
+PASS: same path and empty graph cannot substitute for persisted full root identity
+PASS: volume lock serializes actual writes with record revisions
+filesystem authority actual-native component: 124/124 controls passed
+PASS: record codec accepts exact 4096-byte graph paths
+PASS: independent record validation rejects a 4097-byte graph path
+PASS: encoding overlong graph refuses without replacing caller bytes
+PASS: decoding valid-digest overlong graph refuses without output mutation
+PASS: create rejects 4097-byte relative path before native staging
+PASS: overlong create leaves namespace, staging and persistent records unchanged
+PASS: overlong create keeps component usable and preserves caller output
+PASS: create: refusal permits confirmed orderly close
+PASS: create: complete graph resumes after valid refusal
+PASS: hardlink rejects 4097-byte relative alias before native linkat
+PASS: overlong hardlink leaves namespace, staging and records unchanged
+PASS: overlong hardlink preserves actual source identity, bytes and managed count
+PASS: existing data reference remains writable after path refusal
+PASS: link: refusal permits confirmed orderly close
+PASS: link: complete graph resumes after valid refusal
+PASS: rename rejects overlong descendants even when moved directory's own 4095-byte path fits
+PASS: refused subtree rename leaves both parents, staging and records unchanged
+PASS: subtree refusal retains usable original objects
+PASS: subtree rename: refusal permits confirmed orderly close
+PASS: subtree rename: complete graph resumes after valid refusal
+PASS: create accepts exactly 4096 relative-path bytes using component-native calls
+PASS: hardlink accepts exactly 4096 relative-path bytes
+PASS: rename accepts exactly 4096 relative-path bytes
+PASS: exact-limit aliases and retained data use real native identities
+PASS: exact limit: refusal permits confirmed orderly close
+PASS: exact limit: complete graph resumes after valid refusal
+PASS: directory depth65 refuses before staging and keeps component active
+PASS: over-depth refusal has no staging or record side effects
+PASS: directory depth: refusal permits confirmed orderly close
+PASS: directory depth: complete graph resumes after valid refusal
+filesystem accumulated path-bound control: 30/30 controls passed

@@ -1,0 +1,454 @@
+Built target stuff
+Built target lipo
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/APIs.cpp.o
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/APIs_macOS.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/APIs.cpp:56:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/APIs.cpp:1098:52: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1098 |     BLOCK_ACCCESSIBLE_ARRAY(char, underscoredName, strlen(symbolName)+2);
+      |                                                    ^~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/APIs.cpp:1098:59: note: function parameter 'symbolName' with unknown value cannot be used in a constant expression
+ 1098 |     BLOCK_ACCCESSIBLE_ARRAY(char, underscoredName, strlen(symbolName)+2);
+      |                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/APIs.cpp:1086:48: note: declared here
+ 1086 | void* dlsym_internal(void* handle, const char* symbolName, void* callerAddress)
+      |                                                ^
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/ClosureBuilder.cpp.o
+2 warnings generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Closure.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Closure.cpp:37:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:32:33: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   32 | } ccdigest_ctx_t __attribute__((transparent_union));
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:54:35: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   54 | } ccdigest_state_t __attribute__((transparent_union));
+      |                                   ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:846:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  846 |                 char msgCopy[strlen(msg)+4];
+      |                              ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:846:37: note: read of non-constexpr variable 'msg' is not allowed in a constant expression
+  846 |                 char msgCopy[strlen(msg)+4];
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:844:29: note: declared here
+  844 |                 const char* msg = _diag.errorMessage();
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1088:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1088 |             BLOCK_ACCCESSIBLE_ARRAY(uint32_t, initOffsets, initCount);
+      |                                                            ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1088:60: note: read of non-const variable 'initCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1081:22: note: declared here
+ 1081 |     __block unsigned initCount = 0;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1113:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1113 |             BLOCK_ACCCESSIBLE_ARRAY(uint32_t, termOffsets, termCount);
+      |                                                            ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1113:60: note: read of non-const variable 'termCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1108:26: note: declared here
+ 1108 |         __block unsigned termCount = 0;
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1138:64: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1138 |         BLOCK_ACCCESSIBLE_ARRAY(Image::DyldCacheSegment, segs, segCount);
+      |                                                                ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1138:64: note: initializer of 'segCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1135:20: note: declared here
+ 1135 |     const uint32_t segCount = mh->segmentCount();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1150:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1150 |         BLOCK_ACCCESSIBLE_ARRAY(Image::DiskSegment, dsegs, segCount*3); // room for padding
+      |                                                            ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1150:60: note: initializer of 'segCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1135:20: note: declared here
+ 1135 |     const uint32_t segCount = mh->segmentCount();
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1208:67: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1208 |         BLOCK_ACCCESSIBLE_ARRAY(InterposingTuple, resolvedTuples, tupleCount);
+      |                                                                   ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1208:67: note: initializer of 'tupleCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1206:24: note: declared here
+ 1206 |         const uint32_t tupleCount = (uint32_t)(sectVmSize/entrySize);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1276:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1276 |         STACK_ALLOC_ARRAY(InterposingTuple, goodTuples, tupleCount);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1276:9: note: initializer of 'tupleCount' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:59: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1206:24: note: declared here
+ 1206 |         const uint32_t tupleCount = (uint32_t)(sectVmSize/entrySize);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1286:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1286 |         STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, goodTuples.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1286:68: note: non-constexpr function 'count' cannot be used in a constant expression
+ 1286 |         STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, goodTuples.count());
+      |                                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:63:21: note: declared here
+   63 |     uintptr_t       count() const                { return _usedCount; }
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1793:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1793 |     InitInfo initInfos[_loadedImages.count()];
+      |                        ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1793:24: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1818:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1818 |     STACK_ALLOC_ARRAY(uint32_t, indexOfImagesWithInits, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1818:57: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 1818 |     STACK_ALLOC_ARRAY(uint32_t, indexOfImagesWithInits, _loadedImages.count());
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1841:23: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1841 |     ImageNum initNums[indexOfImagesWithInits.count()];
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:1841:46: note: non-constexpr function 'count' cannot be used in a constant expression
+ 1841 |     ImageNum initNums[indexOfImagesWithInits.count()];
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:63:21: note: declared here
+   63 |     uintptr_t       count() const                { return _usedCount; }
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2815:31: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2815 |                 void *clslist[count];
+      |                               ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2815:31: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2795:22: note: declared here
+ 2795 |             uint32_t count = objcClassOpt->getClassHeaderAndIndex(className, cls, hi, index);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2816:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2816 |                 void *hilist[count];
+      |                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2816:30: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2795:22: note: declared here
+ 2795 |             uint32_t count = objcClassOpt->getClassHeaderAndIndex(className, cls, hi, index);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2965:31: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2965 |                 void *clslist[count];
+      |                               ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2965:31: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2957:22: note: declared here
+ 2957 |             uint32_t count = objcProtocolOpt->getClassAndHeader(protocolName, cls, hi);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2966:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2966 |                 void *hilist[count];
+      |                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2966:30: note: read of non-const variable 'count' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2957:22: note: declared here
+ 2957 |             uint32_t count = objcProtocolOpt->getClassAndHeader(protocolName, cls, hi);
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3206:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3206 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3206:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3206 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3269:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3269 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3269:65: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3269 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3504:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3504 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3504:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3504 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3568:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3568 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3568:65: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3568 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3679:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3679 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:3679:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3679 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.cpp:2010:20: note: in instantiation of member function 'dyld3::MultiMap<const char *, dyld3::closure::Image::ObjCClassImageOffset, dyld3::closure::ClosureBuilder::HashCString, dyld3::closure::ClosureBuilder::EqualCString>::forEachEntry' requested here
+ 2010 |     seenClassesMap.forEachEntry(^(const char *const &key, const Image::ObjCClassImageOffset **values,
+      |                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+2 warnings generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/ClosureFileSystemPhysical.cpp.o
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/ClosureWriter.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureWriter.cpp:617:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  617 |     char temp[len+8];
+      |               ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureWriter.cpp:617:15: note: read of non-const variable 'len' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureWriter.cpp:616:14: note: declared here
+  616 |     unsigned len = (unsigned)strlen(envVar);
+      |              ^
+1 warning generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Diagnostics.cpp.o
+22 warnings generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/shared-cache/DyldSharedCache.cpp.o
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/libdyldEntryVector.cpp.o
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Loading.cpp.o
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Logging.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Logging.cpp:148:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  148 |             char key[keyLen+1];
+      |                      ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Logging.cpp:148:22: note: initializer of 'keyLen' is not a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Logging.cpp:147:26: note: declared here
+  147 |             const size_t keyLen = equals-keyEqualsValue;
+      |                          ^
+1 warning generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOAnalyzer.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1454:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1454 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1454:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1449:18: note: declared here
+ 1449 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1932:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1932 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1932:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:1927:18: note: declared here
+ 1927 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2311:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2311 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2311:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2306:18: note: declared here
+ 2306 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2574:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2574 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2574:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2569:18: note: declared here
+ 2569 |     LinkEditInfo leInfo;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2680:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2680 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2680:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOAnalyzer.cpp:2675:18: note: declared here
+ 2675 |     LinkEditInfo leInfo;
+      |                  ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:57:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/dyld2.h:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/src/ImageLoader.h:54:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:196:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  196 |     STACK_ALLOC_ARRAY(ImageOverride, overrides, _existingImages.maxCount() + _newImages.maxCount() + 512);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:196:49: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  196 |     STACK_ALLOC_ARRAY(ImageOverride, overrides, _existingImages.maxCount() + _newImages.maxCount() + 512);
+      |                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:368:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  368 |         STACK_ALLOC_OVERFLOW_SAFE_ARRAY(DOFInfo, dofImages, _newImages.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Array.h:309:39: note: expanded from macro 'STACK_ALLOC_OVERFLOW_SAFE_ARRAY'
+  309 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:368:61: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  368 |         STACK_ALLOC_OVERFLOW_SAFE_ARRAY(DOFInfo, dofImages, _newImages.count());
+      |                                                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:722:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  722 |         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofs.count()*sizeof(dof_helper_t)];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:722:51: note: function parameter 'dofs' with unknown value cannot be used in a constant expression
+  722 |         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofs.count()*sizeof(dof_helper_t)];
+      |                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Loading.cpp:711:49: note: declared here
+  711 | void Loader::registerDOFs(const Array<DOFInfo>& dofs)
+      |                                                 ^
+4 warnings generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOAnalyzerSet.cpp.o
+5 warnings generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOFile.cpp.o
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOLoaded.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/MachOLoaded.cpp:38:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:32:33: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   32 | } ccdigest_ctx_t __attribute__((transparent_union));
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:54:35: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   54 | } ccdigest_state_t __attribute__((transparent_union));
+      |                                   ^
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/PathOverrides.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:109:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  109 |     char buffer[allocSize];
+      |                 ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:109:17: note: read of non-const variable 'allocSize' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:108:12: note: declared here
+  108 |     size_t allocSize = strlen(key) + strlen(value) + 2;
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:151:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  151 |     char tmp[strlen(var)+strlen(value)+2];
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:151:21: note: function parameter 'var' with unknown value cannot be used in a constant expression
+  151 |     char tmp[strlen(var)+strlen(value)+2];
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:144:44: note: declared here
+  144 | void PathOverrides::setString(const char*& var, const char* value)
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:194:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  194 |         char buffer[strlen(list)+1];
+      |                     ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:194:28: note: read of non-constexpr variable 'list' is not allowed in a constant expression
+  194 |         char buffer[strlen(list)+1];
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:191:22: note: declared here
+  191 |     for (const char* list : { list1, list2 }) {
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:350:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  350 |             char npath[strlen(path)+strlen(suffix)+8];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:350:31: note: function parameter 'path' with unknown value cannot be used in a constant expression
+  350 |             char npath[strlen(path)+strlen(suffix)+8];
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:343:52: note: declared here
+  343 | void PathOverrides::forEachImageSuffix(const char* path, bool isFallbackPath, bool pathIsInDyldCacheWhichCannotBeOverridden, bool& stop, void (^handler)(const char* possiblePath, bool isFallbackPath, bool& stop)) const
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:374:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  374 |                     char npath[strlen(frDir)+frameworkPartialPathLen+8];
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:374:39: note: function parameter 'frDir' with unknown value cannot be used in a constant expression
+  374 |                     char npath[strlen(frDir)+frameworkPartialPathLen+8];
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:373:108: note: declared here
+  373 |                 forEachInColonList(_frameworkPathOverridesEnv, _frameworkPathOverridesExeLC, ^(const char* frDir, bool &innerStop) {
+      |                                                                                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:390:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  390 |                     char npath[strlen(libDir)+libraryLeafNameLen+8];
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:390:39: note: function parameter 'libDir' with unknown value cannot be used in a constant expression
+  390 |                     char npath[strlen(libDir)+libraryLeafNameLen+8];
+      |                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:389:100: note: declared here
+  389 |                 forEachInColonList(_dylibPathOverridesEnv, _dylibPathOverridesExeLC, ^(const char* libDir, bool &innerStop) {
+      |                                                                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:415:21: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  415 |         char rtpath[strlen("/System/iOSSupport")+strlen(initialPath)+8];
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:415:57: note: function parameter 'initialPath' with unknown value cannot be used in a constant expression
+  415 |         char rtpath[strlen("/System/iOSSupport")+strlen(initialPath)+8];
+      |                                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:361:52: note: declared here
+  361 | void PathOverrides::forEachPathVariant(const char* initialPath, bool pathIsInDyldCacheWhichCannotBeOverridden, void (^handler)(const char* possiblePath, bool isFallbackPath, bool& stop), Platform platform) const
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:434:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  434 |             char npath[strlen(dir)+frameworkPartialPathLen+8];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:434:31: note: function parameter 'dir' with unknown value cannot be used in a constant expression
+  434 |             char npath[strlen(dir)+frameworkPartialPathLen+8];
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:433:58: note: declared here
+  433 |         forEachFrameworkFallback(platform, ^(const char* dir, bool& innerStop) {
+      |                                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:450:26: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  450 |             char libpath[strlen(dir)+libraryLeafNameLen+8];
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:450:33: note: function parameter 'dir' with unknown value cannot be used in a constant expression
+  450 |             char libpath[strlen(dir)+libraryLeafNameLen+8];
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:449:54: note: declared here
+  449 |         forEachDylibFallback(platform, ^(const char* dir, bool& innerStop) {
+      |                                                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:484:32: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  484 |                 char framework[len+1];
+      |                                ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:484:32: note: read of non-const variable 'len' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/PathOverrides.cpp:483:24: note: declared here
+  483 |                 size_t len = dirDot - frameworkStart;
+      |                        ^
+10 warnings generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/RootsChecker.cpp.o
+2 warnings generated.
+Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Tracing.cpp.o
+Built target system_dyld_obj

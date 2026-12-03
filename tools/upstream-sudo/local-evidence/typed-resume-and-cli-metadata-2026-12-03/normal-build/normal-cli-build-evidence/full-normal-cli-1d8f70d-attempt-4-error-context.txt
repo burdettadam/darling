@@ -1,0 +1,36 @@
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld/dyld3/APIs.cpp:59:10: fatal error: 'dyld/VersionMap.h' file not found
+   59 | #include <dyld/VersionMap.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+1 warning and 1 error generated.
+gmake[2]: *** [src/external/dyld/CMakeFiles/system_dyld_obj.dir/build.make:230: src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/APIs.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:22143: src/external/dyld/CMakeFiles/system_dyld_obj.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/mulxc3.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negdf2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negdi2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negsf2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negti2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negvdi2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negvsi2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/negvti2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/paritydi2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/paritysi2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/parityti2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/popcountdi2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/popcountsi2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/popcountti2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powidf2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powisf2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powitf2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powixf2.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subdf3.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subsf3.c.o
+[  9%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subvdi3.c.o

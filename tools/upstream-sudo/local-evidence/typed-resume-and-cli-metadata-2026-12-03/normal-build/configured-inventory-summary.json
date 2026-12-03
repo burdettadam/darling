@@ -1,0 +1,87 @@
+{
+  "schema": "darling.normal-cli-configured-inventory/v1",
+  "time_utc": "2026-12-03T17:20:35.800874+00:00",
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "profile": {
+    "COMPONENTS": "cli",
+    "selected_families": [
+      "cli",
+      "system",
+      "core"
+    ],
+    "architecture": "x86_64",
+    "build_type": "Release",
+    "install_prefix": "/usr",
+    "SWIFT_TOOLCHAIN": false,
+    "ENABLE_METAL": false
+  },
+  "summary": {
+    "configured_targets": 1210,
+    "default_all_targets": 1208,
+    "target_types": {
+      "SHARED_LIBRARY": 317,
+      "EXECUTABLE": 611,
+      "OBJECT_LIBRARY": 127,
+      "UTILITY": 22,
+      "STATIC_LIBRARY": 133
+    },
+    "nondefault_targets": [
+      "uninstall",
+      "xcproj_symlinks"
+    ],
+    "artifact_entries": 4674,
+    "unique_artifact_paths": 4674,
+    "present_artifact_paths": 27,
+    "compile_entries": 15128,
+    "generated_compile_entries": 143,
+    "unique_nongenerated_compile_paths": 13984,
+    "missing_nongenerated_compile_paths": 0,
+    "install_rules": 2297,
+    "installer_types": {
+      "code": 324,
+      "script": 7,
+      "file": 446,
+      "target": 765,
+      "cxxModuleBmi": 736,
+      "directory": 19
+    },
+    "installer_components": {
+      "core": 346,
+      "cli": 1110,
+      "cli_gui_common": 428,
+      "core_native": 21,
+      "system": 360,
+      "cli_python_common": 32
+    },
+    "explicit_file_target_install_entries": 2321,
+    "unique_explicit_file_target_destinations": 2319,
+    "present_explicit_install_sources": 1400,
+    "install_directory_rules": 19,
+    "opaque_install_code_rules": 324,
+    "opaque_install_script_rules": 7,
+    "complete_installed_tree_inventory": false,
+    "actual_installed_files": 0
+  },
+  "limits": [
+    "This is a configured graph and explicit installer plan, not a completed normal build or installed image.",
+    "Directory install contents, install(CODE), install(SCRIPT), and module-BMI rules are not expanded into claimed installed files.",
+    "The source-path availability check uses filesystem metadata only and is not full recursive include or LFS payload qualification.",
+    "No source implementation inspection was used for this inventory; no system installation or guest execution occurred.",
+    "The old native environment resolves OpenSSL Crypto to the existing host libcrypto.so; not every native dependency is private."
+  ],
+  "system_installation": false,
+  "guest_execution": false,
+  "full_build_attempted": false,
+  "full_inventory_preserved": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-inventory-1d8f70d.json",
+    "sha256": "0893b172639e612e64bb9b76c2c3309f7722bad2286e8f07662d5ec2141041a9",
+    "bytes": 4521662
+  },
+  "file_api_preserved": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-file-api-1d8f70d.tar.gz",
+    "sha256": "db507262187d12a99b6930f5176a884701c4a1ebe958ac9afd18bbc74825697a",
+    "bytes": 5223923
+  },
+  "observation_scope": "Frozen configure-time graph and source availability on 1d8 before later payload/header hydration and build attempts. Present artifact counts are historical, not cutoff completion counts."
+}

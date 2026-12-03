@@ -1,0 +1,54 @@
+{
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "observed_host_m4_present": false,
+  "environment_added": {
+    "BISON_PKGDATADIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/bison",
+    "M4": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/m4"
+  },
+  "commands": [
+    {
+      "case": "baseline_datadir",
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/bison",
+        "--print-datadir"
+      ],
+      "exit_code": 0,
+      "stdout": "/usr/share/bison\n",
+      "stderr": ""
+    },
+    {
+      "case": "relocated_datadir",
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/bison",
+        "--print-datadir"
+      ],
+      "exit_code": 0,
+      "stdout": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/bison\n",
+      "stderr": ""
+    },
+    {
+      "case": "private_m4",
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/m4",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "m4 (GNU M4) 1.4.19\nCopyright (C) 2021 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Ren\u00e9 Seindal.\n",
+      "stderr": ""
+    }
+  ],
+  "native_input_sha256": {
+    "usr/bin/bison": "39fc36c38e29481dc3be2d08652e0564b9ea9aa297e38ed21ff0da0ff36967e8",
+    "usr/bin/m4": "24066e3ebc4b7a0eeb33b3d50e108afcfd384f1f01dd1797fa0423d5494cce16",
+    "usr/share/bison/m4sugar/m4sugar.m4": "8fdb20cf13d61b98037c710a9d962c067db115cd54868b6bfa1d6457536074bf"
+  },
+  "configure_runner_sha256": "15441931dadad744d130f8d191eb83d27bfde92309aef96d297da0156f5b0c7f",
+  "documentation": [
+    "https://www.gnu.org/software/bison/manual/bison.html",
+    "https://gnu.googlesource.com/bison/+/refs/tags/v3.7.4/src/files.c"
+  ],
+  "code_changes": false,
+  "system_installation": false,
+  "guest_execution": false
+}

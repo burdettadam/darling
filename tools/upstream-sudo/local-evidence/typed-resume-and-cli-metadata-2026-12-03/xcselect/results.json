@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "unit": "xcselect shims, tools, installer payload and literal link metadata",
+  "root_predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "working_predecessor": "52 inputs: 47 exact published blobs and five source overlays from the separately reviewed five-tool candidate. The xcselect producer and installer payload themselves match the published predecessor exactly.",
+  "scope_receipt": "scope.json",
+  "source_binding_receipt": "configured-bindings.json",
+  "production_diff": "production.patch",
+  "unit_diff": "changes.patch",
+  "current": {
+    "tests": 65,
+    "passed": 65,
+    "unittest_seconds": 34.232,
+    "outer_seconds": 34.379666684995755,
+    "source_stable": true,
+    "source_count": 53,
+    "receipt": "current.json",
+    "log": "current.log",
+    "candidate_attempts": 1,
+    "candidate_failures": []
+  },
+  "predecessor_discrimination": {
+    "methods": 3,
+    "unsuccessful_methods": 3,
+    "assertion_failures": 4,
+    "errors": 0,
+    "unittest_seconds": 3.979,
+    "outer_seconds": 4.110764333003317,
+    "source_stable": true,
+    "receipt": "predecessor.json",
+    "log": "predecessor.log",
+    "meaning": "The predecessor has no CLI catalog for this fixture and no prior shim or cc-link declaration to conflict with added records. Two duplicate-control subtests therefore yield separate assertion failures; the existing core-ancestor refusal still succeeds."
+  },
+  "native_predecessor_observation": {
+    "status": "PASS",
+    "source_stable": true,
+    "receipt": "predecessor-native.json",
+    "outer_seconds": 3.3962058140023146,
+    "physical_entries": 147,
+    "declared_entries": 42,
+    "exact_missing_records": 105,
+    "regular_file_identities": 103,
+    "native_ids": [
+      1000,
+      1000
+    ],
+    "native_regular_mode": "0755",
+    "native_link_mode": "0777",
+    "fixture_regular_input_modes": "0600 before installation",
+    "mode_changes": []
+  },
+  "new_controls": [
+    "Actual producer shim function, target output-name properties, both fixed name lists, install forms and literal alias calls are retained.",
+    "A tiny shared native object is linked into 102 independent executable artifacts; all 103 installed regular files have independent native identities, exact bytes and mode 0755.",
+    "Both literal aliases preserve their exact text and native mode 0777; llvm-g++ and llvm-gcc remain regular executable shims.",
+    "Full and selected component installs verify all 105 records and exclude files and dangling links from unselected components.",
+    "Duplicate shim/link/ancestor declarations remain errors; no shared parent or DeveloperCLT owner is added.",
+    "The bounded 147-entry complete fixture rejects an unknown shim, changed installer bytes, and cc link text rewritten from clang to ./clang, while retaining all false qualification flags.",
+    "Complete CLI-only selection requires existing core ancestor declarations."
+  ],
+  "historical_controls_unchanged": 60,
+  "git_diff_check": "PASS",
+  "runner_bindings": "The existing producer CMake input and new clt_install.py input were sent to parent; parent owns integration.",
+  "limits": [
+    "Only native installation contracts and metadata are exercised; no installed shim, tool, or installer payload is executed.",
+    "The existing xcselect dylib remains separately authored and outside this bounded tool fixture.",
+    "No DeveloperCLT producer, normal-image capacity, full-image closure, runtime admission or sudo qualification is claimed.",
+    "Parent owns the combined 52-driver composition run, integration review and publication."
+  ]
+}

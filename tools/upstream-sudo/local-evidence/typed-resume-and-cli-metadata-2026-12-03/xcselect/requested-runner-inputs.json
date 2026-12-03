@@ -1,0 +1,10 @@
+{
+  "inputs": [
+    "src/xcselect/CMakeLists.txt",
+    "src/xcselect/clt_install.py"
+  ],
+  "already_bound": [
+    "src/xcselect/CMakeLists.txt"
+  ],
+  "owner": "parent; no runner or registry edits by this unit"
+}

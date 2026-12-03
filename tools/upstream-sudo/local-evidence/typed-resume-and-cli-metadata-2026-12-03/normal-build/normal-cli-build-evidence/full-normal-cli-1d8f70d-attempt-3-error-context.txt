@@ -1,0 +1,15 @@
+[  1%] Built target libc-net_legacy
+[  1%] Building ASM object src/external/libc/x86_64/CMakeFiles/libc-hwplat_dyld.dir/gen/mcount.S.o
+[  1%] Built target libc-i386
+[  1%] Generating Security.x86_64.exp
+[  1%] Built target generate-security-exp
+[  1%] Built target libc-hwplat_dyld
+[  1%] Unpacking ICU data icudt78l
+/usr/bin/xz: /workspace/scratch/77906fa79d60/normal-cli-source/src/external/icu/darling/data/icudt78l.dat.xz: File format not recognized
+gmake[2]: *** [src/external/icu/darling/CMakeFiles/icu_data.dir/build.make:73: src/external/icu/darling/icudt78l.dat] Error 1
+gmake[2]: *** Deleting file 'src/external/icu/darling/icudt78l.dat'
+gmake[1]: *** [CMakeFiles/Makefile2:26070: src/external/icu/darling/CMakeFiles/icu_data.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[  1%] Generating ../../../certs/Certificates.bundle
+[  1%] Built target build-security-certificates
+gmake: *** [Makefile:146: all] Error 2

@@ -1,0 +1,252 @@
+{
+  "predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "inventory": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-inventory-8abd.json",
+    "sha256": "7e7f7ace39721f4dff260bc02e80cecba85e29866b3b940445c0504a1798a029",
+    "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+    "profile": {
+      "COMPONENTS": "cli",
+      "selected_families": [
+        "cli",
+        "system",
+        "core"
+      ],
+      "architecture": "x86_64",
+      "build_type": "Release",
+      "install_prefix": "/usr",
+      "SWIFT_TOOLCHAIN": false,
+      "ENABLE_METAL": false
+    }
+  },
+  "selected_paths": [
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/bin/xtrace",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/xtrace/xtrace",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/xtrace/CMakeLists.txt",
+          "line": 35,
+          "command": "install"
+        },
+        {
+          "file": "src/xtrace/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/xip_extract_cpio",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/unxip/xip_extract_cpio",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xip_extract_cpio::@4b7d5e7306dfed09d29e",
+      "origin": [
+        {
+          "file": "src/unxip/CMakeLists.txt",
+          "line": 8,
+          "command": "install"
+        },
+        {
+          "file": "src/unxip/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/bin/unxip",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/unxip/unxip",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/unxip/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/unxip/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/sbin/diskutil",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/diskutil/diskutil",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/diskutil/CMakeLists.txt",
+          "line": 3,
+          "command": "install"
+        },
+        {
+          "file": "src/diskutil/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ditto",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/ditto/ditto",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ditto::@b79f91be2a44d8557fcc",
+      "origin": [
+        {
+          "file": "src/ditto/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/ditto/CMakeLists.txt"
+        }
+      ]
+    }
+  ],
+  "selected_executable_targets": [
+    {
+      "name": "ditto",
+      "id": "ditto::@b79f91be2a44d8557fcc",
+      "type": "EXECUTABLE",
+      "source_directory": "src/ditto",
+      "build_directory": "src/ditto",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/ditto/ditto",
+          "exists": false,
+          "bytes": null
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "xip_extract_cpio",
+      "id": "xip_extract_cpio::@4b7d5e7306dfed09d29e",
+      "type": "EXECUTABLE",
+      "source_directory": "src/unxip",
+      "build_directory": "src/unxip",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/unxip/xip_extract_cpio",
+          "exists": false,
+          "bytes": null
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "src/diskutil/CMakeLists.txt",
+      "unchanged_from_inventory_source": true,
+      "sha256": "d145f66569752d7ceb3ed0b76719c9c4d62c93bd738ddc2af3344d0ab4fab6d5"
+    },
+    {
+      "path": "src/diskutil/diskutil",
+      "unchanged_from_inventory_source": true,
+      "sha256": "209644cf35c25fd53246ab077b7c12e7751e301c08864b66ef64e87eaa80bed8"
+    },
+    {
+      "path": "src/ditto/CMakeLists.txt",
+      "unchanged_from_inventory_source": true,
+      "sha256": "f117b6c8c24b8a3f605a9fe16b61ca6edb661afc1f50621699b7b74fa63307fa"
+    },
+    {
+      "path": "src/unxip/CMakeLists.txt",
+      "unchanged_from_inventory_source": true,
+      "sha256": "a9e1bcb24ab2cf1c297d3426a66e230f3d6e966dab152a925f713d7663cdb596"
+    },
+    {
+      "path": "src/unxip/unxip",
+      "unchanged_from_inventory_source": true,
+      "sha256": "3658816e17cc15c3d204311060d90758ecd0bb4a6a255943193c5845a86ae199"
+    },
+    {
+      "path": "src/xtrace/CMakeLists.txt",
+      "comparison": "The actual xtrace script install tail and TARGET_x86_64 guard are unchanged; the preceding library installation was separately authored after the historical inventory.",
+      "current_sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3",
+      "inventory_source_sha256": "0f9fd7c793895ad6c658fb15f3d88f7e374aa4e3a215f27e6497bb0d115961dd"
+    },
+    {
+      "path": "src/xtrace/xtrace",
+      "unchanged_from_inventory_source": true,
+      "sha256": "fbcfc4cc7131a34f7b22e781d9bb08011ce819fe834423a56b81e609034ec6d3"
+    }
+  ],
+  "generated_install_scripts": [
+    {
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/diskutil/cmake_install.cmake",
+      "saved": "configured-generated/src/diskutil/cmake_install.cmake",
+      "bytes": 1991,
+      "sha256": "a1acfc429a99c54978419281c1311aead30013e43105040445d11e559dc4fb55"
+    },
+    {
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/ditto/cmake_install.cmake",
+      "saved": "configured-generated/src/ditto/cmake_install.cmake",
+      "bytes": 2525,
+      "sha256": "1a0782cc5a3f47bb85908633f5ca8258fe5b92e8efd93d1cf09411ede1f5bfc7"
+    },
+    {
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/unxip/cmake_install.cmake",
+      "saved": "configured-generated/src/unxip/cmake_install.cmake",
+      "bytes": 2844,
+      "sha256": "a55f2e3a6c5041b105f400874532c9d79cf32c4e3c4bf811dabf30f5fef92fc0"
+    },
+    {
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xtrace/cmake_install.cmake",
+      "saved": "configured-generated/src/xtrace/cmake_install.cmake",
+      "bytes": 3346,
+      "sha256": "1c8335e1732c29b189010d1e2cd7846bca113a0d2e0d3a8d0e14e0ee34ca1575"
+    }
+  ],
+  "existing_ancestor_policy": "Existing core owns usr, usr/bin, usr/sbin and usr/libexec; no new ancestor is authored.",
+  "installation_forms": {
+    "diskutil": "FILES with explicit 0755",
+    "ditto": "TARGETS executable default 0755",
+    "unxip": "PROGRAMS default 0755",
+    "xip_extract_cpio": "TARGETS executable default 0755",
+    "xtrace": "FILES with explicit 0755 inside TARGET_x86_64"
+  },
+  "limits": "Historical configured inventory is reconciled to these exact current install clauses. It is not a statement about current full-build artifact availability or guest execution."
+}

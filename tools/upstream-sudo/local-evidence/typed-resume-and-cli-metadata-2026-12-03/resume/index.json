@@ -1,0 +1,256 @@
+{
+  "format": 1,
+  "description": "Typed development-generation resume: source snapshots, actual tests, and byte-preserving legacy comparison. No compiled binaries or generated build tree included.",
+  "files": [
+    {
+      "path": "candidate-1-generation.json",
+      "bytes": 213,
+      "sha256": "2dd4e6b805d03bc150f165b6ad697359757f8dd9b35d92b972eaf78185ce333b"
+    },
+    {
+      "path": "candidate-1-generation.log",
+      "bytes": 18176,
+      "sha256": "18d9897f1690fe8a905f8804f108755fbc9cf6f1ef5c6882f37c06c5adadb9c9"
+    },
+    {
+      "path": "candidate-1-legacy-codec-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate-1-legacy-codec.hex",
+      "bytes": 1800,
+      "sha256": "504d467460997fb8c88221d31931d440c7929f1bfd5157c20f8cd05dda85ca5c"
+    },
+    {
+      "path": "candidate-1-record-authority.json",
+      "bytes": 196,
+      "sha256": "bfbfab685512fac1bd8eec90c25d06f048be6b1021d732791c9ad4e052884b40"
+    },
+    {
+      "path": "candidate-1-record-authority.log",
+      "bytes": 15743,
+      "sha256": "b4b13ee8e80d3c0bc6d4b22bd81b559f2a3527919f5ba177d233d125074bfd3a"
+    },
+    {
+      "path": "cmake-fixture/CMakeLists.txt",
+      "bytes": 484,
+      "sha256": "e3e054cfe1cb9f6a8e72a6bdbcf0a549b0e671c517051987991b110e321694de"
+    },
+    {
+      "path": "final-candidate/root/tests/image-generation-authority.py",
+      "bytes": 16896,
+      "sha256": "f5586a247292516bac59aa0c5e3097fd425c4a3b527aab7858e5d7a52f5e9bcc"
+    },
+    {
+      "path": "final-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 10692,
+      "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e"
+    },
+    {
+      "path": "final-candidate/server/internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 4591,
+      "sha256": "f40f9b3a6a56b630c4d7de17f0e912efd63c423c204ef5ebbcce76133533520c"
+    },
+    {
+      "path": "final-candidate/server/src/filesystem-authority.cpp",
+      "bytes": 55541,
+      "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc"
+    },
+    {
+      "path": "final-candidate/server/src/filesystem-records.cpp",
+      "bytes": 20771,
+      "sha256": "08a44971f622908a0ab7748d5c45f56f97cae18246401ddb7e133c56bd607457"
+    },
+    {
+      "path": "final-candidate/server/src/image-generation.cpp",
+      "bytes": 28545,
+      "sha256": "64079dd1a2146624f9930c94c5f1decb1ca23458a42948f845efb3eaa3b87f4a"
+    },
+    {
+      "path": "final-candidate/server/tests/CMakeLists.txt",
+      "bytes": 37118,
+      "sha256": "ff45bc9337bd83fdd30c27509b912a1a7ce2cab6c352b6c863d78cb5b7b25ed7"
+    },
+    {
+      "path": "final-candidate/server/tests/host/filesystem_identity_profile_test.cpp",
+      "bytes": 26705,
+      "sha256": "d210c8d6e41f6f24fcbd4b234619a63d17fa5cef81a9a577bc19add532bc219c"
+    },
+    {
+      "path": "final-candidate/server/tests/host/filesystem_records_test.cpp",
+      "bytes": 13140,
+      "sha256": "5a816a8e7a7e164ebd6e1ae14f5b313a2a4b51456e442caa19429266ff5291fc"
+    },
+    {
+      "path": "final-candidate/server/tests/host/image_generation_authority_test.cpp",
+      "bytes": 31638,
+      "sha256": "7ea8497d8c75ccf12201361452385846556df29a3112e11d62cfaa50dc947d45"
+    },
+    {
+      "path": "final-candidate/server/tests/image-generation-authority.md",
+      "bytes": 14345,
+      "sha256": "39614a0514281ca82e800f84d847980838c32e7e4321d0be762f2f9b1a5f7915"
+    },
+    {
+      "path": "final-cmake-1.log",
+      "bytes": 747,
+      "sha256": "063ce4e9cf2456c25f44147ceef6c624b0ec8f8b5edf10075a20d4e5fbc25143"
+    },
+    {
+      "path": "final-cmake-2.log",
+      "bytes": 2355,
+      "sha256": "94a361b7ad933553710e01ebfb056dbc25ca1aa7069c8fce36d34a53893a4aeb"
+    },
+    {
+      "path": "final-cmake-3.log",
+      "bytes": 22497,
+      "sha256": "913602ee6a54cfd63b863a55c1c722589098758438c9e9a7208df70b8be09690"
+    },
+    {
+      "path": "final-cmake.json",
+      "bytes": 1468,
+      "sha256": "867aa98963eef69d6f20a66739c83d89f46686921a2bb8cce14f625455e28c76"
+    },
+    {
+      "path": "final-regressions-1.log",
+      "bytes": 15743,
+      "sha256": "846a16e327e6fe38b9e55a55c70d77a69e12843859e14079320f69852c561875"
+    },
+    {
+      "path": "final-regressions-2.log",
+      "bytes": 12603,
+      "sha256": "5b6f6f0c667f7056bb771408078bbb113b17c909785eb79f39532207ebca6e02"
+    },
+    {
+      "path": "final-regressions-3.log",
+      "bytes": 9472,
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "path": "final-regressions-4.log",
+      "bytes": 10050,
+      "sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67"
+    },
+    {
+      "path": "final-regressions.json",
+      "bytes": 1259,
+      "sha256": "ce23272083baab099db2ebe327f085d5ec81193f22f7c5a9fb2d116c2ddd42a1"
+    },
+    {
+      "path": "final-sanitized-1.log",
+      "bytes": 20319,
+      "sha256": "5fcae7cb8991f896975381eb6eb570921fdf1a14a5e090ab2adda9983163710a"
+    },
+    {
+      "path": "final-sanitized.json",
+      "bytes": 444,
+      "sha256": "767a51ba9557ec30e3ce1e58fe6ff874222c55839077a0841330320ee83fd5a5"
+    },
+    {
+      "path": "final-source-after.json",
+      "bytes": 71940,
+      "sha256": "096ed590925dc2376990027a1de706cd33ccc0769b091e74ab9b358a6944c906"
+    },
+    {
+      "path": "final-source-before.json",
+      "bytes": 71940,
+      "sha256": "096ed590925dc2376990027a1de706cd33ccc0769b091e74ab9b358a6944c906"
+    },
+    {
+      "path": "legacy-codec-comparison.json",
+      "bytes": 2246,
+      "sha256": "a853763a44cd4f53e0303263fc6834ede9fbb20d564427746984ac8f5e8c19e3"
+    },
+    {
+      "path": "legacy-codec-fixture.cpp",
+      "bytes": 941,
+      "sha256": "92413f11ca6dd0f90dc7440936a399a94bd59157055ebbe045e21aa1782c33a6"
+    },
+    {
+      "path": "predecessor/internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 10013,
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1"
+    },
+    {
+      "path": "predecessor/internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 4286,
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+    },
+    {
+      "path": "predecessor/internal-include/darlingserver/image-generation.hpp",
+      "bytes": 1708,
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+    },
+    {
+      "path": "predecessor/src/filesystem-authority.cpp",
+      "bytes": 54428,
+      "sha256": "453fcf3077b715c93cfddc38184f41f25e81eecbca00a84cd734ce178fa2d5ae"
+    },
+    {
+      "path": "predecessor/src/filesystem-records.cpp",
+      "bytes": 19795,
+      "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382"
+    },
+    {
+      "path": "predecessor/src/image-generation.cpp",
+      "bytes": 27304,
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    },
+    {
+      "path": "predecessor/tests/CMakeLists.txt",
+      "bytes": 37089,
+      "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741"
+    },
+    {
+      "path": "predecessor/tests/host/filesystem_identity_profile_test.cpp",
+      "bytes": 26060,
+      "sha256": "cf894f7d712524b1bb7a524411740fbf746727eb0c4517858530d209ac3aa6c8"
+    },
+    {
+      "path": "predecessor/tests/host/filesystem_records_test.cpp",
+      "bytes": 9871,
+      "sha256": "7a7e9a144c33b05d885fdc64155617eedab1eed20ddfbfa809df707563e57b58"
+    },
+    {
+      "path": "predecessor/tests/host/image_generation_authority_test.cpp",
+      "bytes": 17521,
+      "sha256": "2685c6b163c36909c0c2c1e7355a939e9ef75714a35c028c2fa8f40f62c05246"
+    },
+    {
+      "path": "predecessor/tests/image-generation-authority.md",
+      "bytes": 11937,
+      "sha256": "ebcd0635b05ad00e21638e99f591b8e9e7ce0139b8cb8dab04acfe7bae6a7ca1"
+    },
+    {
+      "path": "predecessor-legacy-codec-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "predecessor-legacy-codec.hex",
+      "bytes": 1800,
+      "sha256": "504d467460997fb8c88221d31931d440c7929f1bfd5157c20f8cd05dda85ca5c"
+    },
+    {
+      "path": "predecessor-manifest.json",
+      "bytes": 2190,
+      "sha256": "bc36ae11469dd273cfa86980cf0282bbf5f1ce9543491c49bb6a9a2d8f2f193e"
+    },
+    {
+      "path": "predecessor-root/tests/image-generation-authority.py",
+      "bytes": 14544,
+      "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 7317,
+      "sha256": "a797a29c7996f2a94f9aaa7f734010bd55b8d3dcc3694557b5f1f02eb407cf77"
+    },
+    {
+      "path": "tools-observed-after-validation.json",
+      "bytes": 1702,
+      "sha256": "29c5168bf6c434e77f3ebc8f5a5126f999c0890af66e6f4b7f69c7953db7b646"
+    }
+  ]
+}
