@@ -1,0 +1,3 @@
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/host/ordinary_lifetime_test.cpp.o
+[  0%] Linking CXX executable dserver_ordinary_lifetime_test
+[100%] Built target dserver_ordinary_lifetime_test

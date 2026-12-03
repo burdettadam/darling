@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build
+Test project /workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build
+    Start 49: darlingserver_ordinary_lifetime
+1/1 Test #49: darlingserver_ordinary_lifetime ...   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec

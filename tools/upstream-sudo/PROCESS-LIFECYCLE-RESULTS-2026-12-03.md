@@ -94,3 +94,28 @@ Provenance: existing public Darling component contracts and Apple's public
 [execve manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html).
 No restricted Apple implementation or binary inspection was used. Implementation,
 source review and validation were AI-assisted.
+
+## Enclosing normal-build fixture correction
+
+The subsequent exact root `8b6bd96` / server `39f22ce6` normal build failed after
+10.904 seconds at `dserver_ordinary_lifetime_test`. Its older stand-in compiled
+the real updated Process death body but lacked the new `ProcessState` forward
+declaration and `_developmentFilesystem` shared-pointer member. This was a real
+registered-target compile failure that the earlier six focused targets did not
+exercise. No stage or CTest ran in that failed lane.
+
+Server commit
+[`851ce5df`](https://github.com/burdettadam/darlingserver/commit/851ce5df2307289d3b3b0cf3a71e359110e6017e)
+adds only those fixture declarations. Production files, extraction rules and
+all existing assertions remain unchanged. Its tree is
+`353c55ec99f716c942bdbbd9b22d63165f6e8309`. The exact parent target failure
+reproduced in 1.194 seconds; the corrected target built in 2.195 seconds, its
+registered CTest passed, and all nine existing ASan/UBSan controls passed with
+leak scanning disabled. Normal-build Clang flags also passed syntax checking.
+
+The [correction receipt](local-evidence/ordinary-lifetime-fixture-2026-12-03/fixture-results.json)
+and complete [native build failure](local-evidence/ordinary-lifetime-fixture-2026-12-03/normal-build-failure.log)
+are preserved along with the reproduced target failure and successful focused
+outputs. A complete normal build and stage for the corrected source tuple are
+still pending at this checkpoint; earlier native and host results keep their
+original source identities.

@@ -1,0 +1,76 @@
+{
+  "schema": "darling.normal-cli-integration-failure/v1",
+  "source": {
+    "root_head": "8b6bd96cd5c6d9024bc7ce11aee82f3d00243784",
+    "server_head": "39f22ce6af250c0d472cb68c26cae3b26670d8d3",
+    "root_status": "",
+    "server_status": ""
+  },
+  "root_tree": "dfe3ea74df88366f57b7293e51e1b2696f5f63a0",
+  "configured": true,
+  "build_status": "build_failed",
+  "exit_code": 2,
+  "seconds": 10.904,
+  "jobs": 2,
+  "reserve_bytes": 3221225472,
+  "max_seconds": 1200,
+  "source_unchanged": true,
+  "failed_target": "dserver_ordinary_lifetime_test",
+  "diagnostic": [
+    "ordinary_lifetime.inc:75: no member named ProcessState in namespace DarlingServer::Filesystem",
+    "ordinary_lifetime.inc:98: use of undeclared identifier _developmentFilesystem"
+  ],
+  "classification": "Host stand-in fixture no longer models the filesystem attachment referenced by the extracted real Process::notifyDead body.",
+  "stage_executed": false,
+  "ctest_executed": false,
+  "production_or_source_edits": false,
+  "complete_failure_evidence": [
+    {
+      "file": "configure-1.json",
+      "bytes": 2502,
+      "sha256": "c5f8878de2187c9766ae7413b04d55b50fcb55dfeadad6539a7cc24894c9b88b"
+    },
+    {
+      "file": "configure-1.log",
+      "bytes": 1244,
+      "sha256": "3bcbadccb0e2c96a0591777e2eec38badb33a6bbf257789fc3031f3df88bd988"
+    },
+    {
+      "file": "source-pins-8b6bd96.json",
+      "bytes": 39465,
+      "sha256": "a128e18d8be5690b20de1b5250424d868c4566be3899eead03152c737d92cbd6"
+    },
+    {
+      "file": "full-normal-cli-8b6bd96-attempt-1.json",
+      "bytes": 2984,
+      "sha256": "6a273a4b39034a831e1c937b726699605d76acb065684c774b281fbadeaa4709"
+    },
+    {
+      "file": "full-normal-cli-8b6bd96-attempt-1.log",
+      "bytes": 6004,
+      "sha256": "0999ea1733c14717d49213c0e97bd3b6faa69b090190ca8d30f9087714adb842"
+    },
+    {
+      "file": "full-normal-cli-8b6bd96-attempt-1-error-context.txt",
+      "bytes": 1823,
+      "sha256": "d1ae5501cba59d3e4efbc8963de029721398e5989e2a91a2296e81ce2b649f5c"
+    },
+    {
+      "file": "full-normal-cli-8b6bd96-attempt-1-progress.jsonl",
+      "bytes": 446,
+      "sha256": "a21f54fa07ffe137942453c1b8c850c9b74e36101204953cae9fe08d4b7fc0d7"
+    },
+    {
+      "file": "affected-ctest-registration.json",
+      "bytes": 7573,
+      "sha256": "b7abd0c107449b287042ba700e07b16a17ca5c3232bee3e7020bf5051cb99a6a"
+    },
+    {
+      "file": "previous-a7-preservation.json",
+      "bytes": 8835,
+      "sha256": "9b70f4f05fe8b7c989c6ff33929ee397ca3d1002d645b883bc372f1d46ac2656"
+    }
+  ],
+  "prior_success_stage_preserved": "/workspace/scratch/79e0bb195ad2/normal-cli-a7eac2a/stage-normal-cli-a7eac2a-attempt-1",
+  "runtime_qualified": false
+}

@@ -1,0 +1,127 @@
+{
+  "parent": "39f22ce6af250c0d472cb68c26cae3b26670d8d3",
+  "commit": "1b5e7a85faf5f3acba38eb28fe57dd414999a919",
+  "tree": "353c55ec99f716c942bdbbd9b22d63165f6e8309",
+  "branch": "work/ordinary-lifetime-filesystem-fixture",
+  "changed_files": [
+    {
+      "path": "tests/host/ordinary_lifetime_test.cpp",
+      "bytes": 21123,
+      "sha256": "817b8c21069918e4dea2b33e9e7e432e5c4d81b58242d41246d674c66351eb48"
+    }
+  ],
+  "production_changes": false,
+  "assertion_changes": false,
+  "original_normal_build_failure": {
+    "path": "/workspace/scratch/79e0bb195ad2/normal-cli-8b6bd96/full-normal-cli-8b6bd96-attempt-1.log",
+    "bytes": 6004,
+    "sha256": "0999ea1733c14717d49213c0e97bd3b6faa69b090190ca8d30f9087714adb842"
+  },
+  "before": {
+    "base": "39f22ce6af250c0d472cb68c26cae3b26670d8d3",
+    "fixture_sha256": "27e0bcbd76c07890fa050ea68303c3b8be0bac9bfd2c605cb90901a03788141e",
+    "build_command": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build",
+      "--target",
+      "dserver_ordinary_lifetime_test",
+      "-j2"
+    ],
+    "returncode": 2,
+    "seconds": 1.194,
+    "log_sha256": "d94cec435093fe8501629cd067155633a8de082cf25aa8996817850ea5c2a736"
+  },
+  "after": [
+    {
+      "name": "after-cmake-build",
+      "command": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build",
+        "--target",
+        "dserver_ordinary_lifetime_test",
+        "-j2"
+      ],
+      "returncode": 0,
+      "seconds": 2.195,
+      "sha256": "a7fa250c6891924d77d350d1c30a4b4ca884e08e9963ca5adae6136b5153a6d0",
+      "bytes": 232
+    },
+    {
+      "name": "after-ctest",
+      "command": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build",
+        "--output-on-failure",
+        "-R",
+        "^darlingserver_ordinary_lifetime$"
+      ],
+      "returncode": 0,
+      "seconds": 0.019,
+      "sha256": "87634bef36469d0b90acc4d16f545dedf0d094cac321a4998f50b67dc0a36939",
+      "bytes": 409
+    },
+    {
+      "name": "after-asan-ubsan",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "ordinary_lifetime"
+      ],
+      "returncode": 0,
+      "seconds": 4.498,
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956",
+      "bytes": 1027
+    }
+  ],
+  "normal_build_compiler": {
+    "command": [
+      "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "-DDARLING",
+      "-DDSERVER_ASAN=0",
+      "-DDSERVER_EXTENDED_DEBUG=0",
+      "-DDSERVER_SINGLE_THREADED=1",
+      "-DDSERVER_UBSAN=0",
+      "-DORDINARY_LIFETIME_INC=\"/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/generated/ordinary_lifetime.inc\"",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/host/registry-stubs",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/include",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/internal-include",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+      "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/startup",
+      "-isystem",
+      "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include",
+      "-Wno-nullability-completeness",
+      "-Wno-deprecated-declarations",
+      "-Wno-availability",
+      "-Wno-expansion-to-defined",
+      "-Wno-elaborated-enum-base",
+      "-Wno-undef-prefix",
+      "-Wno-error=implicit-function-declaration",
+      "-Wno-error=implicit-int",
+      "-Wno-error=int-conversion",
+      "-Wno-error=incompatible-function-pointer-types",
+      "-O3",
+      "-pthread",
+      "-std=c++17",
+      "-fsyntax-only",
+      "/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-worktree/tests/host/ordinary_lifetime_test.cpp"
+    ],
+    "returncode": 0,
+    "seconds": 1.254,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "related_review": [
+    "exec_attempts_test.cpp already has ProcessState and _developmentFilesystem",
+    "process-filesystem fixture shares production state declarations",
+    "ordinary-lifetime-scheduler and kernel-async extract Thread lifecycle rather than the changed Process body"
+  ],
+  "qualification": "HOST_FIXTURE_BUILD_AND_CONTROLS_ONLY",
+  "published_commit": "851ce5df2307289d3b3b0cf3a71e359110e6017e",
+  "complete_local_evidence_directory": "/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence"
+}
