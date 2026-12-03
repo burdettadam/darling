@@ -1,0 +1,4 @@
+# Catalog installation, replacement and removal require a new installed set.
+interest-noawait /usr/share/darling/guest-metadata
+# Payload-only updates can leave the catalog bytes unchanged.
+interest-noawait /usr/libexec/darling

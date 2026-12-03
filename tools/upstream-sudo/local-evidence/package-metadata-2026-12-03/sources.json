@@ -1,0 +1,17 @@
+{
+  "CMakeLists.txt": "a3a9e770f30f8e2261520f16837ba2e0e9b57f35873b98226b39a6cab94c823f",
+  "cmake/guest-metadata-payloads.py": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+  "debian/control": "eefa02954a3281c04f86df8e4e9fc520a20428bd9a2573633a6a610065f5536f",
+  "debian/darling-core.install": "58f00b2eca009cda207a4bcc3e7366667821a49e5f87075de544afa901d24e7b",
+  "debian/darling-core.postinst": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+  "debian/darling-core.postrm": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+  "debian/darling-core.prerm": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+  "debian/darling-core.triggers": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622",
+  "debian/rules": "cdb3dc296dd5a4b12eefd4072c67368284f9161a5d98c18469a1f792dcdc93e9",
+  "tests/debian-packaging.py": "3f7ee610335434e215b07f26818f053c6e4589493811a57bc8c798be672daef1",
+  "tests/guest-metadata-payloads.py": "1e0b034c69347e9109af81e594f2430028f8ed1591420b1ad90cb37dab751759",
+  "tests/package-metadata-triggers.py": "698f11138a6b987ee250d5378fe6b57798ec4a35a1b728d453e4a4068a8965b2",
+  "tests/package-metadata.py": "182cd7f3e599c1ffdcdc3e64f692565d590eef7df8a2729651626fbdcecf0189",
+  "tools/debian/finalize-guest-metadata.py": "7ec37fdbca9a03e1b0041b89eb60b5e610495d6e96f6a867a68db5534b2f4bb9",
+  "tools/debian/guest-metadata.md": "7f0ca656d6a9faf4c9226d5fd46f3462236acdb78a4e96656576a67c9d63a033"
+}

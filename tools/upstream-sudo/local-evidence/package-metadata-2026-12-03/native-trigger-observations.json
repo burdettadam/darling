@@ -1,0 +1,1335 @@
+{
+  "scope": "ordinary-user test-owned dpkg trigger ordering and metadata composition",
+  "uid": 1000,
+  "gid": 1000,
+  "qualification": {
+    "root_ownership": false,
+    "native_package_isolation": false,
+    "target_dependencies": false,
+    "real_darling_package": false,
+    "guest_runtime": false
+  },
+  "sources": {
+    "cmake/guest-metadata-payloads.py": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+    "tools/debian/finalize-guest-metadata.py": "7ec37fdbca9a03e1b0041b89eb60b5e610495d6e96f6a867a68db5534b2f4bb9",
+    "debian/darling-core.postinst": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+    "debian/darling-core.prerm": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+    "debian/darling-core.postrm": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+    "debian/darling-core.triggers": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622",
+    "tests/package-metadata-triggers.py": "698f11138a6b987ee250d5378fe6b57798ec4a35a1b728d453e4a4068a8965b2"
+  },
+  "tests": [
+    {
+      "name": "test_awaited_dependency_control_retains_pending_state_despite_exit_zero",
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-7arh6yma/root",
+            "--admindir=/tmp/darling-metadata-dpkg-7arh6yma/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-7arh6yma/dpkg.log",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Debian 'dpkg' package management program version 1.22.22 (amd64).\nThis is free software; see the GNU General Public License version 2 or\nlater for copying conditions. There is NO warranty.\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-7arh6yma/source-1",
+            "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-1.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-native' in '/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-1.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-7arh6yma/source-1 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-7arh6yma/source-2",
+            "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-core' in '/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-core-2.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-7arh6yma/source-2 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-7arh6yma/root",
+            "--admindir=/tmp/darling-metadata-dpkg-7arh6yma/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-7arh6yma/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-1.deb",
+            "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "Selecting previously unselected package darling-metadata-test-native.\n(Reading database ... 0 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-native-1.deb ...\nUnpacking darling-metadata-test-native (1) ...\nSelecting previously unselected package darling-metadata-test-core.\nPreparing to unpack .../darling-metadata-test-core-2.deb ...\nUnpacking darling-metadata-test-core (1) ...\nSetting up darling-metadata-test-native (1) ...\nSetting up darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 2 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-7arh6yma/root",
+            "--admindir=/tmp/darling-metadata-dpkg-7arh6yma/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-7arh6yma/source-3",
+            "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-native' in '/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-3.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-7arh6yma/source-3 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-7arh6yma/root",
+            "--admindir=/tmp/darling-metadata-dpkg-7arh6yma/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-7arh6yma/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "(Reading database ... 17 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-native-3.deb ...\nUnpacking darling-metadata-test-native (1) over (1) ...\nSetting up darling-metadata-test-native (1) ...\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-7arh6yma/root",
+            "--admindir=/tmp/darling-metadata-dpkg-7arh6yma/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok triggers-pending\t1\t\t /usr/libexec/darling /usr/share/darling/guest-metadata\ndarling-metadata-test-native\tinstall ok triggers-awaited\t1\t darling-metadata-test-core\t\n",
+          "stderr": ""
+        }
+      ],
+      "packages": [
+        {
+          "name": "darling-metadata-test-native",
+          "version": "1",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-1.deb",
+          "sha256": "e92a36417969741d41376d3247b99af30dee591725041e4de312e9e3181a3627",
+          "files": [
+            "usr/libexec/darling/data/native",
+            "usr/share/darling/guest-metadata/native.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-core",
+          "version": "1",
+          "depends": "darling-metadata-test-native (= 1)",
+          "archive": "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-core-2.deb",
+          "sha256": "37c92072c2503c48cb4a26e9d03d060535dd8f8b4a5805387a917d831fa73dc2",
+          "files": [
+            "usr/lib/darling/finalize-guest-metadata.py",
+            "usr/lib/darling/guest-metadata-payloads.py",
+            "usr/lib/darling/shutdown-user.sh",
+            "usr/libexec/darling/data/core",
+            "usr/share/darling/guest-metadata/core.json"
+          ],
+          "controls": {
+            "postinst": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+            "prerm": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+            "postrm": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+            "triggers": "460acf53ce77fa653a498ec01930f887744f1ad179d00f98e5b962dbdb862c2e"
+          },
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-native",
+          "version": "1",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-7arh6yma/darling-metadata-test-native-3.deb",
+          "sha256": "bf641b8227d7d6e617f17128d49b8bddb92df306e057782469ce631480135c96",
+          "files": [
+            "usr/libexec/darling/data/native",
+            "usr/share/darling/guest-metadata/native.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "observations": [
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "770e8255c71a55a5d7f586cc5651038a8ca4ad0ddaef9e4b014201d4e384f54c",
+          "payloads_sha256": "cddee5e95e040679533add28f01ae3111d42153d6d2164c453ee59a3799dd043",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        },
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok triggers-pending",
+              "version": "1",
+              "awaited": "",
+              "pending": " /usr/libexec/darling /usr/share/darling/guest-metadata"
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok triggers-awaited",
+              "version": "1",
+              "awaited": " darling-metadata-test-core",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "diagnostic_control": "awaited dependency reinstall returned zero without completion",
+          "exit": 0,
+          "old_records_retained": true,
+          "production_directives": false
+        }
+      ]
+    },
+    {
+      "name": "test_production_component_addition_and_removal_refresh_exact_set",
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-ufmvhyjb/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ufmvhyjb/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-ufmvhyjb/dpkg.log",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Debian 'dpkg' package management program version 1.22.22 (amd64).\nThis is free software; see the GNU General Public License version 2 or\nlater for copying conditions. There is NO warranty.\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/source-1",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-native-1.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-native' in '/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-native-1.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-ufmvhyjb/source-1 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/source-2",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-core' in '/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-core-2.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-ufmvhyjb/source-2 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-ufmvhyjb/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ufmvhyjb/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-ufmvhyjb/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-native-1.deb",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "Selecting previously unselected package darling-metadata-test-native.\n(Reading database ... 0 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-native-1.deb ...\nUnpacking darling-metadata-test-native (1) ...\nSelecting previously unselected package darling-metadata-test-core.\nPreparing to unpack .../darling-metadata-test-core-2.deb ...\nUnpacking darling-metadata-test-core (1) ...\nSetting up darling-metadata-test-native (1) ...\nSetting up darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 2 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-ufmvhyjb/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ufmvhyjb/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/source-3",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-addon-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-addon' in '/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-addon-3.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-ufmvhyjb/source-3 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-ufmvhyjb/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ufmvhyjb/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-ufmvhyjb/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-addon-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "Selecting previously unselected package darling-metadata-test-addon.\n(Reading database ... 17 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-addon-3.deb ...\nUnpacking darling-metadata-test-addon (1) ...\nSetting up darling-metadata-test-addon (1) ...\nProcessing triggers for darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 3 catalogs and 3 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-ufmvhyjb/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ufmvhyjb/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-addon\tinstall ok installed\t1\t\t\ndarling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-ufmvhyjb/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ufmvhyjb/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-ufmvhyjb/dpkg.log",
+            "--remove",
+            "darling-metadata-test-addon"
+          ],
+          "exit": 0,
+          "stdout": "(Reading database ... 19 files and directories currently installed.)\nRemoving darling-metadata-test-addon (1) ...\nProcessing triggers for darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 2 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-ufmvhyjb/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ufmvhyjb/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        }
+      ],
+      "packages": [
+        {
+          "name": "darling-metadata-test-native",
+          "version": "1",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-native-1.deb",
+          "sha256": "e92a36417969741d41376d3247b99af30dee591725041e4de312e9e3181a3627",
+          "files": [
+            "usr/libexec/darling/data/native",
+            "usr/share/darling/guest-metadata/native.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-core",
+          "version": "1",
+          "depends": "darling-metadata-test-native (= 1)",
+          "archive": "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-core-2.deb",
+          "sha256": "bff36fd74e7186c24ebe9208dc97153f71210672c411e5a102defa4f4d1a79a1",
+          "files": [
+            "usr/lib/darling/finalize-guest-metadata.py",
+            "usr/lib/darling/guest-metadata-payloads.py",
+            "usr/lib/darling/shutdown-user.sh",
+            "usr/libexec/darling/data/core",
+            "usr/share/darling/guest-metadata/core.json"
+          ],
+          "controls": {
+            "postinst": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+            "prerm": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+            "postrm": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+            "triggers": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622"
+          },
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-addon",
+          "version": "1",
+          "depends": "darling-metadata-test-core (= 1)",
+          "archive": "/tmp/darling-metadata-dpkg-ufmvhyjb/darling-metadata-test-addon-3.deb",
+          "sha256": "95a3cf5f8ea274d0be394eae840fc45ffa01cd6fe57502e8d29dca4cf46bdecf",
+          "files": [
+            "usr/libexec/darling/data/addon",
+            "usr/share/darling/guest-metadata/addon.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "observations": [
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "770e8255c71a55a5d7f586cc5651038a8ca4ad0ddaef9e4b014201d4e384f54c",
+          "payloads_sha256": "cddee5e95e040679533add28f01ae3111d42153d6d2164c453ee59a3799dd043",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        },
+        {
+          "package_states": {
+            "darling-metadata-test-addon": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "f7594d09b353e4426a61825519da9b357821eb5bc2c81fc94026e0e790d89ebf",
+          "payloads_sha256": "381d3c05dcf8287c958d5d8b5cee09157ae577928f8ad30c967efdfa6ef9de68",
+          "catalogs": [
+            "addon.json",
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/addon",
+              "size": "30",
+              "sha256": "1434bb646231262da26f05fb60d9ae59a99c3e7f6cb01a79383600ac7eaa75c9"
+            },
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        },
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "770e8255c71a55a5d7f586cc5651038a8ca4ad0ddaef9e4b014201d4e384f54c",
+          "payloads_sha256": "cddee5e95e040679533add28f01ae3111d42153d6d2164c453ee59a3799dd043",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test_production_core_remove_and_purge_withdraw_records",
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-91s3v7k8/root",
+            "--admindir=/tmp/darling-metadata-dpkg-91s3v7k8/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-91s3v7k8/dpkg.log",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Debian 'dpkg' package management program version 1.22.22 (amd64).\nThis is free software; see the GNU General Public License version 2 or\nlater for copying conditions. There is NO warranty.\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-91s3v7k8/source-1",
+            "/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-native-1.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-native' in '/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-native-1.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-91s3v7k8/source-1 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-91s3v7k8/source-2",
+            "/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-core' in '/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-core-2.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-91s3v7k8/source-2 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-91s3v7k8/root",
+            "--admindir=/tmp/darling-metadata-dpkg-91s3v7k8/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-91s3v7k8/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-native-1.deb",
+            "/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "Selecting previously unselected package darling-metadata-test-native.\n(Reading database ... 0 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-native-1.deb ...\nUnpacking darling-metadata-test-native (1) ...\nSelecting previously unselected package darling-metadata-test-core.\nPreparing to unpack .../darling-metadata-test-core-2.deb ...\nUnpacking darling-metadata-test-core (1) ...\nSetting up darling-metadata-test-native (1) ...\nSetting up darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 2 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-91s3v7k8/root",
+            "--admindir=/tmp/darling-metadata-dpkg-91s3v7k8/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-91s3v7k8/root",
+            "--admindir=/tmp/darling-metadata-dpkg-91s3v7k8/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-91s3v7k8/dpkg.log",
+            "--remove",
+            "darling-metadata-test-core"
+          ],
+          "exit": 0,
+          "stdout": "(Reading database ... 17 files and directories currently installed.)\nRemoving darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-91s3v7k8/root",
+            "--admindir=/tmp/darling-metadata-dpkg-91s3v7k8/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tdeinstall ok config-files\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-91s3v7k8/root",
+            "--admindir=/tmp/darling-metadata-dpkg-91s3v7k8/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-91s3v7k8/dpkg.log",
+            "--purge",
+            "darling-metadata-test-core"
+          ],
+          "exit": 0,
+          "stdout": "(Reading database ... 10 files and directories currently installed.)\nPurging configuration files for darling-metadata-test-core (1) ...\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-91s3v7k8/root",
+            "--admindir=/tmp/darling-metadata-dpkg-91s3v7k8/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        }
+      ],
+      "packages": [
+        {
+          "name": "darling-metadata-test-native",
+          "version": "1",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-native-1.deb",
+          "sha256": "e92a36417969741d41376d3247b99af30dee591725041e4de312e9e3181a3627",
+          "files": [
+            "usr/libexec/darling/data/native",
+            "usr/share/darling/guest-metadata/native.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-core",
+          "version": "1",
+          "depends": "darling-metadata-test-native (= 1)",
+          "archive": "/tmp/darling-metadata-dpkg-91s3v7k8/darling-metadata-test-core-2.deb",
+          "sha256": "694d1647fa4aaf7b7aecdfa27a7384c1ef1d9579f3150d14a7ad39aa2158408d",
+          "files": [
+            "usr/lib/darling/finalize-guest-metadata.py",
+            "usr/lib/darling/guest-metadata-payloads.py",
+            "usr/lib/darling/shutdown-user.sh",
+            "usr/libexec/darling/data/core",
+            "usr/share/darling/guest-metadata/core.json"
+          ],
+          "controls": {
+            "postinst": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+            "prerm": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+            "postrm": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+            "triggers": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622"
+          },
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "observations": [
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "770e8255c71a55a5d7f586cc5651038a8ca4ad0ddaef9e4b014201d4e384f54c",
+          "payloads_sha256": "cddee5e95e040679533add28f01ae3111d42153d6d2164c453ee59a3799dd043",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        },
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "deinstall ok config-files",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "package_states": {
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "test_production_dependency_reinstall_settles_and_refreshes",
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-ly2u0owg/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ly2u0owg/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-ly2u0owg/dpkg.log",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Debian 'dpkg' package management program version 1.22.22 (amd64).\nThis is free software; see the GNU General Public License version 2 or\nlater for copying conditions. There is NO warranty.\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/source-1",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-1.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-native' in '/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-1.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-ly2u0owg/source-1 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/source-2",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-core' in '/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-core-2.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-ly2u0owg/source-2 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-ly2u0owg/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ly2u0owg/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-ly2u0owg/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-1.deb",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-core-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "Selecting previously unselected package darling-metadata-test-native.\n(Reading database ... 0 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-native-1.deb ...\nUnpacking darling-metadata-test-native (1) ...\nSelecting previously unselected package darling-metadata-test-core.\nPreparing to unpack .../darling-metadata-test-core-2.deb ...\nUnpacking darling-metadata-test-core (1) ...\nSetting up darling-metadata-test-native (1) ...\nSetting up darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 2 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-ly2u0owg/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ly2u0owg/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/source-3",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-native' in '/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-3.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-ly2u0owg/source-3 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-ly2u0owg/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ly2u0owg/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-ly2u0owg/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "(Reading database ... 17 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-native-3.deb ...\nUnpacking darling-metadata-test-native (1) over (1) ...\nSetting up darling-metadata-test-native (1) ...\nProcessing triggers for darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 2 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-ly2u0owg/root",
+            "--admindir=/tmp/darling-metadata-dpkg-ly2u0owg/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        }
+      ],
+      "packages": [
+        {
+          "name": "darling-metadata-test-native",
+          "version": "1",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-1.deb",
+          "sha256": "e92a36417969741d41376d3247b99af30dee591725041e4de312e9e3181a3627",
+          "files": [
+            "usr/libexec/darling/data/native",
+            "usr/share/darling/guest-metadata/native.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-core",
+          "version": "1",
+          "depends": "darling-metadata-test-native (= 1)",
+          "archive": "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-core-2.deb",
+          "sha256": "1f90d9cd5b1c147a78628d51279707dfcec33b2329f441e24b967a02bce14b97",
+          "files": [
+            "usr/lib/darling/finalize-guest-metadata.py",
+            "usr/lib/darling/guest-metadata-payloads.py",
+            "usr/lib/darling/shutdown-user.sh",
+            "usr/libexec/darling/data/core",
+            "usr/share/darling/guest-metadata/core.json"
+          ],
+          "controls": {
+            "postinst": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+            "prerm": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+            "postrm": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+            "triggers": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622"
+          },
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-native",
+          "version": "1",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-ly2u0owg/darling-metadata-test-native-3.deb",
+          "sha256": "bf641b8227d7d6e617f17128d49b8bddb92df306e057782469ce631480135c96",
+          "files": [
+            "usr/libexec/darling/data/native",
+            "usr/share/darling/guest-metadata/native.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "observations": [
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "770e8255c71a55a5d7f586cc5651038a8ca4ad0ddaef9e4b014201d4e384f54c",
+          "payloads_sha256": "cddee5e95e040679533add28f01ae3111d42153d6d2164c453ee59a3799dd043",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        },
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "378ade1c61a3d2a8bf3df1fe2ff7f600b3f2eaef21f17286fa358e16451383f7",
+          "payloads_sha256": "704d05872212de1421753225e2e07d8c74a2bf1c06c18a647022ea641fb52845",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/native",
+              "size": "27",
+              "sha256": "be9fc57195c3cfcedf2dd8d5b94777b47f06b77509d6aca077f8b1e1fe2a3621"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test_production_payload_only_update_refreshes_without_catalog_change",
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-fgs8h6u0/root",
+            "--admindir=/tmp/darling-metadata-dpkg-fgs8h6u0/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-fgs8h6u0/dpkg.log",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Debian 'dpkg' package management program version 1.22.22 (amd64).\nThis is free software; see the GNU General Public License version 2 or\nlater for copying conditions. There is NO warranty.\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/source-1",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-1.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-payload' in '/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-1.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-fgs8h6u0/source-1 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/source-2",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-native-2.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-native' in '/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-native-2.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-fgs8h6u0/source-2 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/source-3",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-core-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-core' in '/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-core-3.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-fgs8h6u0/source-3 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-fgs8h6u0/root",
+            "--admindir=/tmp/darling-metadata-dpkg-fgs8h6u0/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-fgs8h6u0/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-1.deb",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-native-2.deb",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-core-3.deb"
+          ],
+          "exit": 0,
+          "stdout": "Selecting previously unselected package darling-metadata-test-payload.\n(Reading database ... 0 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-payload-1.deb ...\nUnpacking darling-metadata-test-payload (1) ...\nSelecting previously unselected package darling-metadata-test-native.\nPreparing to unpack .../darling-metadata-test-native-2.deb ...\nUnpacking darling-metadata-test-native (1) ...\nSelecting previously unselected package darling-metadata-test-core.\nPreparing to unpack .../darling-metadata-test-core-3.deb ...\nUnpacking darling-metadata-test-core (1) ...\nSetting up darling-metadata-test-payload (1) ...\nSetting up darling-metadata-test-native (1) ...\nSetting up darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 3 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-fgs8h6u0/root",
+            "--admindir=/tmp/darling-metadata-dpkg-fgs8h6u0/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\ndarling-metadata-test-payload\tinstall ok installed\t1\t\t\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-deb",
+            "-Zgzip",
+            "-z1",
+            "--build",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/source-4",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-4.deb"
+          ],
+          "exit": 0,
+          "stdout": "dpkg-deb: hint: you might need to pass --root-owner-group, see <https://wiki.debian.org/Teams/Dpkg/RootlessBuilds> for further details\ndpkg-deb: building package 'darling-metadata-test-payload' in '/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-4.deb'.\n",
+          "stderr": "dpkg-deb: warning: root directory /tmp/darling-metadata-dpkg-fgs8h6u0/source-4 has unusual owner or group 1000:1000\ndpkg-deb: warning: ignoring 1 warning about the control file(s)\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg",
+            "--root=/tmp/darling-metadata-dpkg-fgs8h6u0/root",
+            "--admindir=/tmp/darling-metadata-dpkg-fgs8h6u0/root/var/lib/dpkg",
+            "--force-not-root",
+            "--force-script-chrootless",
+            "--log=/tmp/darling-metadata-dpkg-fgs8h6u0/dpkg.log",
+            "--install",
+            "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-4.deb"
+          ],
+          "exit": 0,
+          "stdout": "(Reading database ... 18 files and directories currently installed.)\nPreparing to unpack .../darling-metadata-test-payload-4.deb ...\nUnpacking darling-metadata-test-payload (2) over (1) ...\nSetting up darling-metadata-test-payload (2) ...\nProcessing triggers for darling-metadata-test-core (1) ...\n>>> Shutting down old instances of Darling\nDarling package metadata: finalized 2 catalogs and 3 regular files\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/dpkg-query",
+            "--root=/tmp/darling-metadata-dpkg-fgs8h6u0/root",
+            "--admindir=/tmp/darling-metadata-dpkg-fgs8h6u0/root/var/lib/dpkg",
+            "--no-pager",
+            "--show",
+            "--showformat=${Package}\t${Status}\t${Version}\t${Triggers-Awaited}\t${Triggers-Pending}\n"
+          ],
+          "exit": 0,
+          "stdout": "darling-metadata-test-core\tinstall ok installed\t1\t\t\ndarling-metadata-test-native\tinstall ok installed\t1\t\t\ndarling-metadata-test-payload\tinstall ok installed\t2\t\t\n",
+          "stderr": ""
+        }
+      ],
+      "packages": [
+        {
+          "name": "darling-metadata-test-payload",
+          "version": "1",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-1.deb",
+          "sha256": "1c8404ba474100c0e1fa386b9d28474e2c9b135fd807a8ed29564b29c2bd0ed8",
+          "files": [
+            "usr/libexec/darling/data/payload"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-native",
+          "version": "1",
+          "depends": "darling-metadata-test-payload (>= 1)",
+          "archive": "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-native-2.deb",
+          "sha256": "45e6ba5f428b6d78c5da98bd50e6c5721830336d9bda86e26c25eba516d9f7a6",
+          "files": [
+            "usr/libexec/darling/data/native",
+            "usr/share/darling/guest-metadata/native.json"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-core",
+          "version": "1",
+          "depends": "darling-metadata-test-native (= 1)",
+          "archive": "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-core-3.deb",
+          "sha256": "fec230161635aa578e18783881fa3f87711d926219aa803b3068fead8cb69459",
+          "files": [
+            "usr/lib/darling/finalize-guest-metadata.py",
+            "usr/lib/darling/guest-metadata-payloads.py",
+            "usr/lib/darling/shutdown-user.sh",
+            "usr/libexec/darling/data/core",
+            "usr/share/darling/guest-metadata/core.json"
+          ],
+          "controls": {
+            "postinst": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1",
+            "prerm": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9",
+            "postrm": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f",
+            "triggers": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622"
+          },
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "name": "darling-metadata-test-payload",
+          "version": "2",
+          "depends": null,
+          "archive": "/tmp/darling-metadata-dpkg-fgs8h6u0/darling-metadata-test-payload-4.deb",
+          "sha256": "700824d632bd755cf4fec4f5fada836965b324e04142f42880961fb903e822fb",
+          "files": [
+            "usr/libexec/darling/data/payload"
+          ],
+          "controls": {},
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "observations": [
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-payload": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "fdb52b65dbc9dbecd44f48c22595cb1693a581e77b0e64def141fd31ff409cbf",
+          "payloads_sha256": "186542385712a15fa6c319fe8215a32036bba1cf7a2cfb7f4a23b3a45bdfb545",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/payload",
+              "size": "27",
+              "sha256": "0b948765e1608e1c36a8726713f1912fac28beb4b4cbb698f4fcc397bc57551d"
+            },
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        },
+        {
+          "package_states": {
+            "darling-metadata-test-core": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-native": {
+              "status": "install ok installed",
+              "version": "1",
+              "awaited": "",
+              "pending": ""
+            },
+            "darling-metadata-test-payload": {
+              "status": "install ok installed",
+              "version": "2",
+              "awaited": "",
+              "pending": ""
+            }
+          }
+        },
+        {
+          "generation_sha256": "fdb52b65dbc9dbecd44f48c22595cb1693a581e77b0e64def141fd31ff409cbf",
+          "payloads_sha256": "19bfd06eead882bb6c098a68eb561142f94792ae4672b22984651006ce7354f3",
+          "catalogs": [
+            "core.json",
+            "native.json"
+          ],
+          "files": [
+            {
+              "path": "data/payload",
+              "size": "31",
+              "sha256": "5c43771c39c567aac51c04b5d84f5497a3158115bd7412f2f17c33b960f2e9b5"
+            },
+            {
+              "path": "data/native",
+              "size": "26",
+              "sha256": "0ad13dd95058ca33baa90f0ca765e2516de87e75491299023c8a47b63e12ffc1"
+            },
+            {
+              "path": "data/core",
+              "size": "24",
+              "sha256": "04342b4725ba0e278a23049764e23df0eba5287dfc212566d864747fc5ade809"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "result": {
+    "run": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

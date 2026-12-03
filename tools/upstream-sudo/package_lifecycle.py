@@ -41,8 +41,9 @@ EXECUTION_BLOCKERS = (
      'A transaction-capable private root with actual native dependency installation, '
      'bounded process teardown and unchanged outer runtime has not been qualified.'),
     ('installed_metadata_finalization',
-     'Normal package configuration does not yet compose installed declaration and '
-     'payload generations for the selected package set.'),
+     'Normal package metadata finalization exists, but a real target dependency/runtime '
+     'installation with settled package states and the exact installed generations '
+     'has not been qualified.'),
     ('packaged_runtime_witness',
      'Independent baseline/candidate guest runtime, package-state and rollback '
      'observations have not been implemented and qualified.'),

@@ -213,20 +213,24 @@ def catalog_names(parent):
     return set(names)
 
 
-def invalidate(parent):
+def invalidate(parent, filename=PAYLOAD_NAME):
+    require(filename in (PAYLOAD_NAME, GENERATION_NAME), 'invalid completion record name')
     try:
-        previous = os.stat(PAYLOAD_NAME, dir_fd=parent, follow_symlinks=False)
+        previous = os.stat(filename, dir_fd=parent, follow_symlinks=False)
     except FileNotFoundError:
         return
-    require(stat.S_ISREG(previous.st_mode), 'previous payload manifest is not a regular file')
-    os.unlink(PAYLOAD_NAME, dir_fd=parent)
+    require(stat.S_ISREG(previous.st_mode), 'previous ' + filename + ' is not a regular file')
+    os.unlink(filename, dir_fd=parent)
 
 
-def publish(parent, data):
+def publish(parent, data, filename=PAYLOAD_NAME):
+    require(filename in (PAYLOAD_NAME, GENERATION_NAME), 'invalid completion record name')
+    limit = MAX_METADATA_BYTES if filename == PAYLOAD_NAME else MAX_GENERATION_BYTES
+    require(len(data) <= limit, 'completion record exceeds its byte bound')
     # Keep partial bytes under a new private name. The ordinary reader rejects
     # unknown names during publication; an interrupted installation is not an
     # accepted catalog set. No fsync/power-loss transaction is claimed.
-    name = '.payloads-' + secrets.token_hex(16)
+    name = ('.payloads-' if filename == PAYLOAD_NAME else '.generation-') + secrets.token_hex(16)
     descriptor = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC | os.O_NOFOLLOW,
                          0o600, dir_fd=parent)
     pending = True
@@ -237,27 +241,66 @@ def publish(parent, data):
             require(written > 0, 'payload manifest write made no progress')
             view = view[written:]
         os.fchmod(descriptor, 0o644)
-        os.replace(name, PAYLOAD_NAME, src_dir_fd=parent, dst_dir_fd=parent)
+        os.replace(name, filename, src_dir_fd=parent, dst_dir_fd=parent)
         pending = False
-        require(read_regular(parent, PAYLOAD_NAME, MAX_METADATA_BYTES) == data,
-                'published payload manifest readback mismatch')
+        require(read_regular(parent, filename, limit) == data,
+                'published completion record readback mismatch')
+        published = os.fstat(descriptor)
+        return published.st_dev, published.st_ino
     except BaseException:
         if not pending:
             # Withdraw our own failed publication, without deleting a different
             # publisher's replacement. Concurrent installers remain unsupported.
             try:
-                current = os.stat(PAYLOAD_NAME, dir_fd=parent, follow_symlinks=False)
+                current = os.stat(filename, dir_fd=parent, follow_symlinks=False)
             except FileNotFoundError:
                 pass
             else:
                 held = os.fstat(descriptor)
                 if (current.st_dev, current.st_ino) == (held.st_dev, held.st_ino):
-                    os.unlink(PAYLOAD_NAME, dir_fd=parent)
+                    os.unlink(filename, dir_fd=parent)
         raise
     finally:
         os.close(descriptor)
         if pending:
             os.unlink(name, dir_fd=parent)
+
+
+def record_opened(lower, catalog, expected_generation):
+    """Record an already-withdrawn generation through borrowed directory FDs.
+
+    The caller owns and keeps both descriptors open. An existing payload
+    completion record is an unexpected directory entry, not an update input.
+    """
+    require(HEX.fullmatch(expected_generation), 'invalid expected declaration generation')
+    require(stat.S_ISDIR(os.fstat(lower).st_mode) and stat.S_ISDIR(os.fstat(catalog).st_mode),
+            'payload recording requires held directories')
+    generation = read_regular(catalog, GENERATION_NAME, MAX_GENERATION_BYTES)
+    require(hashlib.sha256(generation).hexdigest() == expected_generation,
+            'installed declaration generation differs from configured generation')
+    catalogs = manifest_entries(generation)
+    expected_names = set(catalogs) | {GENERATION_NAME}
+    require(catalog_names(catalog) == expected_names, 'catalog directory does not match the exact generation')
+    entries = declarations(catalogs, catalog)
+    files = []
+    remaining = MAX_TOTAL_BYTES
+    for path in sorted(entries, key=lambda item: hashlib.sha256(item.encode('ascii')).hexdigest()):
+        if entries[path]['type'] == 'file':
+            record = payload_record(lower, path, remaining)
+            remaining -= int(record['size'])
+            files.append(record)
+    # Check source catalog bytes again after reading payloads. This detects
+    # observed input changes; it is neither an epoch nor an update lock.
+    require(read_regular(catalog, GENERATION_NAME, MAX_GENERATION_BYTES) == generation,
+            'declaration generation changed while hashing payloads')
+    require(declarations(catalogs, catalog) == entries, 'declarations changed while hashing payloads')
+    require(catalog_names(catalog) == expected_names, 'catalog directory changed while hashing payloads')
+    result = {'format': 1, 'kind': 'darling-guest-payloads',
+              'declarations': expected_generation, 'files': files}
+    data = (json.dumps(result, ensure_ascii=True, separators=(',', ':')) + '\n').encode('ascii')
+    require(len(data) <= MAX_METADATA_BYTES, 'payload manifest exceeds its byte bound')
+    publish(catalog, data)
+    return len(files), hashlib.sha256(data).hexdigest()
 
 
 def produce(lower_path, catalog_path, expected_generation):
@@ -266,33 +309,8 @@ def produce(lower_path, catalog_path, expected_generation):
         # The completion record is withdrawn even if subsequent validation
         # fails. Invalid catalog changes never leave an old payload receipt.
         invalidate(catalog)
-        generation = read_regular(catalog, GENERATION_NAME, MAX_GENERATION_BYTES)
-        require(hashlib.sha256(generation).hexdigest() == expected_generation,
-                'installed declaration generation differs from configured generation')
-        catalogs = manifest_entries(generation)
-        expected_names = set(catalogs) | {GENERATION_NAME}
-        require(catalog_names(catalog) == expected_names, 'catalog directory does not match the exact generation')
-        entries = declarations(catalogs, catalog)
-        files = []
-        remaining = MAX_TOTAL_BYTES
         with opened(lower_path, PATH_FLAGS) as lower:
-            for path in sorted(entries, key=lambda item: hashlib.sha256(item.encode('ascii')).hexdigest()):
-                if entries[path]['type'] == 'file':
-                    record = payload_record(lower, path, remaining)
-                    remaining -= int(record['size'])
-                    files.append(record)
-        # Check source catalog bytes again after reading payloads. This detects
-        # observed input changes; it is neither an epoch nor an update lock.
-        require(read_regular(catalog, GENERATION_NAME, MAX_GENERATION_BYTES) == generation,
-                'declaration generation changed while hashing payloads')
-        require(declarations(catalogs, catalog) == entries, 'declarations changed while hashing payloads')
-        require(catalog_names(catalog) == expected_names, 'catalog directory changed while hashing payloads')
-        result = {'format': 1, 'kind': 'darling-guest-payloads',
-                  'declarations': expected_generation, 'files': files}
-        data = (json.dumps(result, ensure_ascii=True, separators=(',', ':')) + '\n').encode('ascii')
-        require(len(data) <= MAX_METADATA_BYTES, 'payload manifest exceeds its byte bound')
-        publish(catalog, data)
-        return len(files), hashlib.sha256(data).hexdigest()
+            return record_opened(lower, catalog, expected_generation)
 
 
 def main():

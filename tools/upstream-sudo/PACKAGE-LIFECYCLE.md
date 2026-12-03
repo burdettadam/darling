@@ -96,7 +96,7 @@ The plan always lists these three blockers; no input can switch them to passed:
 | Blocker | Required next implementation/evidence |
 | --- | --- |
 | `private_package_root` | A transaction-capable private root with actually installed native dependencies, native resolver evidence, private mount/PID/database state, bounded owned-process teardown and unchanged outer runtime |
-| `installed_metadata_finalization` | Normal package configuration must compose valid installed declaration/payload generations for its installed package set and handle partial updates/removal |
+| `installed_metadata_finalization` | The implemented normal package finalizer must be observed in the actual target dependency/runtime installation, with settled package states, the exact installed generations and partial update/removal witnesses |
 | `packaged_runtime_witness` | Independent baseline/candidate package-state, ordinary guest, retained-prefix and rollback observations bound to those exact installed archives |
 
 The existing [native isolation control](package-isolation/README.md) runs a
@@ -105,16 +105,29 @@ package supervisor. Its safeguards must remain intact when a separate executor
 is developed. Copying a package database does not install its claimed native
 dependencies, and deleting an isolated root does not prove native rollback.
 
-### Component-install metadata gap
+### Normal component-install metadata finalization
 
-`debian/rules` stages packages one CMake component at a time. The current
+`debian/rules` stages packages one CMake component at a time. The
 ordinary-install generation and payload finalizers deliberately run only for a
-full install. Therefore these component rules do not produce the composed
-`generation.manifest` and `payloads.manifest` required of an installed package
-set. Package configuration needs its own ordinary finalization path after
-payload transformations and the relevant package configuration boundaries.
-Unlisted objects receive no defaults. Qualification must not create an ad hoc
-authority receipt that ordinary package installations never receive.
+full install. The new [normal package finalizer](../debian/guest-metadata.md)
+therefore composes `generation.manifest` and `payloads.manifest` during core
+configuration and file-trigger processing, after package payload transformations.
+It uses the exact installed component catalogs and shared ordinary payload
+recorder; unlisted objects receive no defaults.
+
+Both the catalog directory and lower payload tree use `interest-noawait`.
+A bounded native control shows why this matters: reinstalling the native
+dependency alone can return dpkg exit zero with an awaited core trigger still
+pending and the native package still triggers-awaited. The noawait lane runs
+the core trigger and reaches installed state for both packages. Qualification
+must independently require every selected package to be fully configured,
+with no pending/awaited triggers and matching completed metadata; a command's
+exit zero is insufficient.
+
+The ordinary-host controls use small test-authored archives, the production
+finalizer/maintainer scripts and an explicit shutdown stand-in. They do not
+install the authentic baseline, actual candidate dependencies or Darling guest
+runtime. The execution blocker remains until those target observations exist.
 
 ## Genuine execution still required
 
