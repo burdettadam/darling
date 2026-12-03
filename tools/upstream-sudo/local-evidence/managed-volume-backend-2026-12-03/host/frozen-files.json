@@ -1,0 +1,65 @@
+{
+  "execution_scope": "Ordinary parser/source/controller and compiled C helper controls only. No privileged or mounted experiment has run.",
+  "files": {
+    ".github/workflows/managed-volume-backend.yaml": {
+      "bytes": 2593,
+      "sha256": "a59ab171729e61b2edd6856f0f1133448b150b07700fc41f6035971b02f0160e"
+    },
+    ".gitmodules": {
+      "bytes": 15574,
+      "sha256": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c"
+    },
+    "tools/upstream-sudo/managed-volume-backend/README.md": {
+      "bytes": 12671,
+      "sha256": "f0cfeddb59ffdf419ba3f4a76fe118f69403023162073d9f821d2858d298b832"
+    },
+    "tools/upstream-sudo/managed-volume-backend/probe.c": {
+      "bytes": 61829,
+      "sha256": "4246d47a7430203ebeb92fc92cccdb62b0e031c52a52f2c732c6678e96e40200"
+    },
+    "tools/upstream-sudo/managed-volume-backend/run.py": {
+      "bytes": 55156,
+      "sha256": "e2a0f268570ab429fcd73e869727821a25df2f61684c019d19ce404da8a2c94a"
+    },
+    "tools/upstream-sudo/managed-volume-backend/tests.py": {
+      "bytes": 49156,
+      "sha256": "bae93a4f37335fe30b01825096b100c72b4f909a072a728a6358909ac750833d"
+    }
+  },
+  "format": 1,
+  "guest_qualified": false,
+  "historical_actor_paths_unchanged": [
+    "tools/upstream-sudo/ownership-backend",
+    ".github/workflows/ownership-backend.yaml",
+    "tools/upstream-sudo/OWNERSHIP-BACKEND-RESULTS.md"
+  ],
+  "host_validation": {
+    "command": [
+      "/usr/bin/timeout",
+      "-s",
+      "KILL",
+      "60",
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/tests.py"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "log_sha256": "7d07f9460b4cf31cca1656acd73ef11f4a320c60bb3ce54d5517e6cfe0d82bef",
+    "receipt_sha256": "5cb34200e04f6d2f9064780b21fdac8ec8a8c24cac5b417ad6b7d2b19c497787",
+    "skips": 0,
+    "status": "passed",
+    "tested_implementation_unchanged": true,
+    "tests": 49
+  },
+  "kind": "managed-volume-backend-source-freeze",
+  "native_backend_support_qualified": false,
+  "native_candidate_commit": null,
+  "native_execution_performed": false,
+  "package_lifecycle_qualified": false,
+  "publication_performed": false,
+  "repository": "/workspace/scratch/8c7f57c41726/darling",
+  "review_head": "af466d6467f551fd0074f92577d1b589128c550d",
+  "workflow_dispatch_performed": false
+}

@@ -1,0 +1,27 @@
+{
+  "after": {
+    "tools/upstream-sudo/managed-volume-backend/probe.c": "4246d47a7430203ebeb92fc92cccdb62b0e031c52a52f2c732c6678e96e40200",
+    "tools/upstream-sudo/managed-volume-backend/run.py": "e2a0f268570ab429fcd73e869727821a25df2f61684c019d19ce404da8a2c94a",
+    "tools/upstream-sudo/managed-volume-backend/tests.py": "bae93a4f37335fe30b01825096b100c72b4f909a072a728a6358909ac750833d"
+  },
+  "before": {
+    "tools/upstream-sudo/managed-volume-backend/probe.c": "4246d47a7430203ebeb92fc92cccdb62b0e031c52a52f2c732c6678e96e40200",
+    "tools/upstream-sudo/managed-volume-backend/run.py": "e2a0f268570ab429fcd73e869727821a25df2f61684c019d19ce404da8a2c94a",
+    "tools/upstream-sudo/managed-volume-backend/tests.py": "bae93a4f37335fe30b01825096b100c72b4f909a072a728a6358909ac750833d"
+  },
+  "command": [
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "60",
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/tests.py"
+  ],
+  "elapsed_seconds": 2.977,
+  "log_sha256": "7d07f9460b4cf31cca1656acd73ef11f4a320c60bb3ce54d5517e6cfe0d82bef",
+  "scope": "ordinary host parser, controller, source and C helper controls; no mounted execution",
+  "source_unchanged": true,
+  "status": 0
+}
