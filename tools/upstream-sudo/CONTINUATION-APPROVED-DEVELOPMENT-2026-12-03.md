@@ -5,7 +5,20 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
-The latest [typed-resume and CLI composition](TYPED-RESUME-AND-CLI-RESULTS-2026-12-03.md)
+The latest [Process and CLT composition](PROCESS-AND-CLT-RESULTS-2026-12-03.md)
+adds server `be08b1183f8d173bf75aeb7fee93ed572f11f8c1`: an explicit internal
+Process-owned filesystem attachment with coherent current credentials, retained
+cwd and managed handles. Corrected ordinary and ASan/UBSan runs each pass
+**146 controls**; the exact earlier candidate fails **12 lifetime assertions**.
+The actual registered CTest and four real-header translation-unit compilations
+pass. Root policy adds **45 authored entries**, covering shared CLT parents,
+CLT xcrun and 40 cctools files, and fixes the component-only generation guard.
+The declaration driver passes **71 methods**, cctools passes **5**, and the
+complete focused composition passes **54/54 drivers** with **1,276 unchanged
+scoped source files**, plus **76/76 acceptance controls**. Production activation,
+public request routing and fork/exec filesystem inheritance remain open.
+
+The preceding [typed-resume and CLI composition](TYPED-RESUME-AND-CLI-RESULTS-2026-12-03.md)
 adds server `269a47bd37216f9e657ecfa5159e15486fccb546`: a persisted exact
 development image binding and an explicit typed clean-checkpoint resume.
 Legacy V1/V2 bytes remain identical. Actual CTest and ASan/UBSan each pass
@@ -303,7 +316,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **182 unique host test names** and
+Future complete compositions require **184 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.
@@ -318,8 +331,9 @@ a direct read-only development join with fresh construction and typed resume
 of the same clean bound generation. Production filesystem authority still needs their coherent
 integration with complete authored installation input, the admitted native
 backing arrangement, authenticated server requests, public ancestor/cwd/dirfd
-resolution and all descriptor/mutation routes. The internal API's supplied
-credential snapshot is not itself an authenticated public request. Native
+resolution and all descriptor/mutation routes. The new Process join samples
+actual task credentials and retained path/handle state internally, but it does
+not establish an authenticated public request. Native
 ownership or a stat-only remapping cannot supply that contract.
 The [source-backed filesystem assessment](FILESYSTEM-AUTHORITY-ASSESSMENT-2026-12-03.md)
 selects a fresh managed-volume engine for development and identifies a

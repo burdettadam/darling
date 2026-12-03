@@ -1,0 +1,165 @@
+Start testing: Dec 03 11:31 MST
+----------------------------------------------------------
+72/80 Testing: darlingserver_process_filesystem
+72/80 Test: darlingserver_process_filesystem
+Command: "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3" "-I" "-B" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../tests/process-filesystem-generation.py" "--publisher-root" "/workspace/scratch/8c7f57c41726/darling" "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/dserver_process_filesystem_test"
+Directory: /workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests
+"darlingserver_process_filesystem" start time: Dec 03 11:31 MST
+Output:
+----------------------------------------------------------
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: ordinary Process has no managed attachment and preserves output
+PASS: explicit caller-owned context attaches without consulting native identity
+PASS: an existing attachment is not silently replaced
+PASS: process cwd uses the actual retained directory and search rules
+PASS: another registered thread observes shared process cwd and actual bytes
+PASS: authored guest metadata stays distinct from ordinary native owner and mode
+PASS: explicit-offset write changes real data through the existing authority
+PASS: nonroot data mutation uses shared revision and set-ID clearing
+PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+PASS: in-flight selection prevents attachment retirement
+PASS: fresh lookup of a closed handle fails without changing output
+PASS: closing one entry preserves captured operation and duplicated grant
+PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+PASS: prior cwd remains usable after refusals
+PASS: relative managed dirfd selects its retained directory
+PASS: absolute open ignores an invalid relative handle
+PASS: relative selection rejects wrong-kind and unknown managed handles
+PASS: absolute chdir and create also ignore invalid relative handles
+PASS: process cwd follows its object through managed rename
+PASS: managed directory handle also survives rename
+PASS: explicit registered-thread cwd override selects its own retained object
+PASS: thread override leaves process cwd for other threads intact
+PASS: clearing an override resumes process cwd
+PASS: guest mask changes process state and reports prior mask
+PASS: exclusive creation consumes current task credentials and process mask
+PASS: creation uses explicit guest UID, parent GID and masked permissions
+PASS: exclusive duplicate-name refusal preserves the prior handle
+PASS: only nine permission bits belong to the guest creation mask
+PASS: attached retained context prevents authority close
+PASS: filesystem snapshots release task ownership without credential publication
+PASS: explicit development capacities reject zero and over-limit values
+PASS: duplicate refuses exhausted table before changing output
+PASS: create reserves a table slot before native namespace mutation
+PASS: foreign process handle and unrelated registered-thread owner both refuse
+PASS: thread override capacity has an explicit independent bound
+PASS: expired thread override slot can be reused by an exact new identity
+PASS: new attachment never revives an older opaque handle
+PASS: opaque serial exhaustion fails without wraparound
+PASS: attachment identity exhaustion also refuses instead of reusing names
+PASS: task wait retries current IDs groups and mask as one coherent selection
+PASS: the same retried snapshot retains the changed cwd with its selected credentials
+PASS: retried context selects current retained cwd
+PASS: contended selection rechecks the handle table after an intervening close
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: observed native lifetime closure refuses before delayed Process death notification
+PASS: all contended and refused selections balance task retains
+PASS: open completion refuses a replaced registered Thread and preserves output
+PASS: failed completion releases its preallocated reservation
+PASS: even a canceled intervening checkout invalidates a delayed handle publication
+PASS: actual credential-vector allocation failure happens after unlock and preserves output
+PASS: actual resolver allocation failure retires a reserved slot without table publication
+PASS: pre-native allocation refusal leaves the authority active and creates no name
+PASS: real record-publication failure keeps existing uncertain-mutation outcome
+PASS: authority poisoning withdraws fresh and already-captured managed reads
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: actual published generation supplies data through Process-owned authority
+PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+PASS: Process development join cannot activate a production guest filesystem
+PASS: typed generation input remains unchanged
+PASS: ordinary Process has no managed attachment and preserves output
+PASS: explicit caller-owned context attaches without consulting native identity
+PASS: an existing attachment is not silently replaced
+PASS: process cwd uses the actual retained directory and search rules
+PASS: another registered thread observes shared process cwd and actual bytes
+PASS: authored guest metadata stays distinct from ordinary native owner and mode
+PASS: explicit-offset write changes real data through the existing authority
+PASS: nonroot data mutation uses shared revision and set-ID clearing
+PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+PASS: in-flight selection prevents attachment retirement
+PASS: fresh lookup of a closed handle fails without changing output
+PASS: closing one entry preserves captured operation and duplicated grant
+PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+PASS: prior cwd remains usable after refusals
+PASS: relative managed dirfd selects its retained directory
+PASS: absolute open ignores an invalid relative handle
+PASS: relative selection rejects wrong-kind and unknown managed handles
+PASS: absolute chdir and create also ignore invalid relative handles
+PASS: process cwd follows its object through managed rename
+PASS: managed directory handle also survives rename
+PASS: explicit registered-thread cwd override selects its own retained object
+PASS: thread override leaves process cwd for other threads intact
+PASS: clearing an override resumes process cwd
+PASS: guest mask changes process state and reports prior mask
+PASS: exclusive creation consumes current task credentials and process mask
+PASS: creation uses explicit guest UID, parent GID and masked permissions
+PASS: exclusive duplicate-name refusal preserves the prior handle
+PASS: only nine permission bits belong to the guest creation mask
+PASS: attached retained context prevents authority close
+PASS: filesystem snapshots release task ownership without credential publication
+PASS: explicit development capacities reject zero and over-limit values
+PASS: duplicate refuses exhausted table before changing output
+PASS: create reserves a table slot before native namespace mutation
+PASS: foreign process handle and unrelated registered-thread owner both refuse
+PASS: thread override capacity has an explicit independent bound
+PASS: expired thread override slot can be reused by an exact new identity
+PASS: new attachment never revives an older opaque handle
+PASS: opaque serial exhaustion fails without wraparound
+PASS: attachment identity exhaustion also refuses instead of reusing names
+PASS: task wait retries current IDs groups and mask as one coherent selection
+PASS: the same retried snapshot retains the changed cwd with its selected credentials
+PASS: retried context selects current retained cwd
+PASS: contended selection rechecks the handle table after an intervening close
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: blocked selector rechecks death exec registered-thread identity or missing task
+PASS: observed native lifetime closure refuses before delayed Process death notification
+PASS: all contended and refused selections balance task retains
+PASS: open completion refuses a replaced registered Thread and preserves output
+PASS: failed completion releases its preallocated reservation
+PASS: even a canceled intervening checkout invalidates a delayed handle publication
+PASS: actual credential-vector allocation failure happens after unlock and preserves output
+PASS: actual resolver allocation failure retires a reserved slot without table publication
+PASS: pre-native allocation refusal leaves the authority active and creates no name
+PASS: real record-publication failure keeps existing uncertain-mutation outcome
+PASS: authority poisoning withdraws fresh and already-captured managed reads
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: Thread death during resolver work refuses delayed cwd or handle publication
+PASS: refused delayed cwd publication preserves previous process cwd
+PASS: actual published generation supplies data through Process-owned authority
+PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+PASS: Process development join cannot activate a production guest filesystem
+PASS: typed generation input remains unchanged
+PASS: no C++ allocation runs with task credential lock held
+PASS: real native identity operations run outside Process and task locks
+PASS: native descriptor and task retirement happen after native locks release
+PASS: task waits occur without holding Process or task locks
+PASS: all managed and fixture native descriptors return to baseline
+process_filesystem: 146/146 controls passed
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_process_filesystem" end time: Dec 03 11:31 MST
+"darlingserver_process_filesystem" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 03 11:31 MST

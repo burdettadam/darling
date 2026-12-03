@@ -151,11 +151,13 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 54)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 182)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 182)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 56)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 184)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 184)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_process_filesystem', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_install_ownership', ledger.COMPONENT_HOST_CASES)
         self.assertIn('setcap_installation_staging', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_image_generation_authority', ledger.COMPONENT_HOST_CASES)
@@ -196,13 +198,14 @@ class LedgerControls(unittest.TestCase):
         spec.loader.exec_module(runner)
         tools = {'python': {'path': '/native/python with spaces'}, 'sh': {'path': '/bin/sh'},
                  'cmake': {'path': '/native/cmake with spaces'}}
-        metadata_names = {'installed_library_metadata', 'framework_install_ownership', 'setcap_installation_staging'}
+        metadata_names = {'installed_library_metadata', 'framework_install_ownership', 'setcap_installation_staging',
+                          'guest_cctools_metadata'}
         generation_name = 'darlingserver_image_generation_authority'
         for sanitize in (False, True):
             with self.subTest(sanitize=sanitize):
                 cases = runner.cases(runner.PROFILES, tools, sanitize)
-                self.assertEqual(len(cases), 52)
-                self.assertEqual(len({case['name'] for case in cases}), 52)
+                self.assertEqual(len(cases), 54)
+                self.assertEqual(len({case['name'] for case in cases}), 54)
                 by_name = {case['name']: case for case in cases}
                 for name in metadata_names | {generation_name}:
                     case = by_name[name]
@@ -219,6 +222,11 @@ class LedgerControls(unittest.TestCase):
                 self.assertTrue(metadata_names <= metadata)
                 self.assertNotIn(generation_name, metadata)
                 self.assertIn(generation_name, filesystem)
+                process = by_name['darlingserver_process_filesystem']
+                self.assertEqual(process['driver'], runner.SERVER + '/tests/run-process-filesystem.sh')
+                self.assertEqual(process['environment'], {'PROCESS_FILESYSTEM_SANITIZE': '1' if sanitize else '0'})
+                self.assertIn('darlingserver_process_filesystem', filesystem)
+                self.assertNotIn('darlingserver_process_filesystem', metadata)
                 self.assertTrue(metadata_names.isdisjoint(filesystem))
 
     def test_matching_receipt_passes(self):

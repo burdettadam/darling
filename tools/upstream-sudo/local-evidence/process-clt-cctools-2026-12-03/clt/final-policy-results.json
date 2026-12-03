@@ -1,0 +1,41 @@
+{
+  "test_sha256": "8e5cfdc3ede3fcf04efcca8c994a373fb3af7a190091c0dca81a6f3cb9be514d",
+  "results": [
+    {
+      "tool": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "version": "cmake version 3.31.6",
+      "tool_sha256": "57452fa01ed0f69552c06d3e25edd0d9375347b982dfb709393526cb45396d6b",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+        "-v",
+        "-k",
+        "generation_component_guard"
+      ],
+      "seconds": 0.28,
+      "exit_code": 0,
+      "log": "guard-3.31.6.log",
+      "log_sha256": "e270a36d415a5ae53ec36d9a1fa294fc553d82961a40546c18b16c8446c8fbf2"
+    },
+    {
+      "tool": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "version": "cmake version 4.5.1",
+      "tool_sha256": "17dcf15d92e03ba4f5f642997ee960319b09276e4c58578f49c1fbea67462005",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+        "-v",
+        "-k",
+        "generation_component_guard"
+      ],
+      "seconds": 0.242,
+      "exit_code": 0,
+      "log": "guard-4.5.1.log",
+      "log_sha256": "f86e22eb631cd597dffc74740e9c97c93cb92d54c5c4eeee9b3e9dd74e492c02"
+    }
+  ]
+}

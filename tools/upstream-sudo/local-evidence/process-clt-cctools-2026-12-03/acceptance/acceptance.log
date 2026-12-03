@@ -1,0 +1,11 @@
+Verified source revisions, recursive gitlinks, and installed runtime hashes
+Acceptance phase direct: incomplete, command status=0
+Verified source revisions, recursive gitlinks, and installed runtime hashes
+Acceptance phase build: completed, command status=0
+Verified source revisions, recursive gitlinks, and installed runtime hashes
+.....................................................................Live source/runtime verification failed: Source or installed runtime differs from the build receipt
+.......
+----------------------------------------------------------------------
+Ran 76 tests in 3.511s
+
+OK

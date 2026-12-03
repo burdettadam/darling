@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+    "-v"
+  ],
+  "cmake": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+  "exit_code": 0,
+  "seconds": 35.479,
+  "source_count": 57,
+  "source_stable": true,
+  "log": "full-declarations.log",
+  "log_sha256": "6e8a07308c6ab55529d430557b4f0f35e5e9325c19006a02f0b477a8be867b3b",
+  "tests": {
+    "old_methods": 89,
+    "old_tests": 65,
+    "current_tests": 71,
+    "all_old_method_ASTs_unchanged": true,
+    "new_methods": [
+      "clt_install_composition",
+      "clt_parent_paths",
+      "complete_clt_fixture",
+      "test_clt_complete_cli_selection_requires_core_parents",
+      "test_clt_complete_fixture_rejects_unknown_tool_and_changed_payload",
+      "test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them",
+      "test_clt_duplicate_parent_and_tool_declarations_refuse",
+      "test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name",
+      "test_generation_component_guard_is_independent_of_install_script_boolean_policy"
+    ]
+  },
+  "qualification": false,
+  "guest_execution": false,
+  "system_installation": false
+}

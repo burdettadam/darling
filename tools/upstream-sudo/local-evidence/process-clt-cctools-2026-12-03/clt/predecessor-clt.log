@@ -1,0 +1,148 @@
+test_clt_complete_cli_selection_requires_core_parents (__main__.GuestMetadataDeclarations.test_clt_complete_cli_selection_requires_core_parents) ... FAIL
+test_clt_complete_fixture_rejects_unknown_tool_and_changed_payload (__main__.GuestMetadataDeclarations.test_clt_complete_fixture_rejects_unknown_tool_and_changed_payload) ... FAIL
+test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them (__main__.GuestMetadataDeclarations.test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them) ... 
+  test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them (__main__.GuestMetadataDeclarations.test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them) (cli=False, macho=True) ... FAIL
+test_clt_duplicate_parent_and_tool_declarations_refuse (__main__.GuestMetadataDeclarations.test_clt_duplicate_parent_and_tool_declarations_refuse) ... 
+  test_clt_duplicate_parent_and_tool_declarations_refuse (__main__.GuestMetadataDeclarations.test_clt_duplicate_parent_and_tool_declarations_refuse) (fields=[('PATH', 'Library/Developer/DarlingCLT'), ('TYPE', 'directory'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'cli')]) ... FAIL
+  test_clt_duplicate_parent_and_tool_declarations_refuse (__main__.GuestMetadataDeclarations.test_clt_duplicate_parent_and_tool_declarations_refuse) (fields=[('PATH', 'Library/Developer/DarlingCLT/usr/bin'), ('TYPE', 'symlink'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'cli'), ('TARGET', 'elsewhere')]) ... FAIL
+  test_clt_duplicate_parent_and_tool_declarations_refuse (__main__.GuestMetadataDeclarations.test_clt_duplicate_parent_and_tool_declarations_refuse) (fields=[('PATH', 'Library/Developer/DarlingCLT/usr/bin/xcrun'), ('TYPE', 'file'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'core')]) ... FAIL
+test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name (__main__.GuestMetadataDeclarations.test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name) ... FAIL
+
+======================================================================
+FAIL: test_clt_complete_cli_selection_requires_core_parents (__main__.GuestMetadataDeclarations.test_clt_complete_cli_selection_requires_core_parents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1446, in test_clt_complete_cli_selection_requires_core_parents
+    self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+AssertionError: 'explicit selected directory ancestor' not found in '-- The C compiler identification is GNU 14.2.0 -- Detecting C compiler ABI info -- Detecting C compiler ABI info - done -- Check for working C compiler: /usr/bin/cc - skipped -- Detecting C compile features -- Detecting C compile features - done -- The CXX compiler identification is GNU 14.2.0 -- Detecting CXX compiler ABI info -- Detecting CXX compiler ABI info - done -- Check for working CXX compiler: /usr/bin/c++ - skipped -- Detecting CXX compile features -- Detecting CXX compile features - done CMake Error at /workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/cmake/darling_complete_image.cmake:131 (message): Complete image declarations: selected component has no generated regular catalog: cli Call Stack (most recent call first): CMakeLists.txt:160 (darling_generate_guest_image_declarations) -- Configuring incomplete, errors occurred!'
+
+======================================================================
+FAIL: test_clt_complete_fixture_rejects_unknown_tool_and_changed_payload (__main__.GuestMetadataDeclarations.test_clt_complete_fixture_rejects_unknown_tool_and_changed_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1404, in test_clt_complete_fixture_rejects_unknown_tool_and_changed_payload
+    project = self.configure(self.complete_clt_fixture(('core', 'cli')), finalize=False, minimum='3.14')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 96, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at /workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/cmake/darling_complete_image.cmake:131 (message):
+  Complete image declarations: selected component has no generated regular
+  catalog: cli
+Call Stack (most recent call first):
+  CMakeLists.txt:160 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them (__main__.GuestMetadataDeclarations.test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them) (cli=False, macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1381, in test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them
+    self.assertEqual(len(core), 46 if macho else 42)
+AssertionError: 42 != 46
+
+======================================================================
+FAIL: test_clt_duplicate_parent_and_tool_declarations_refuse (__main__.GuestMetadataDeclarations.test_clt_duplicate_parent_and_tool_declarations_refuse) (fields=[('PATH', 'Library/Developer/DarlingCLT'), ('TYPE', 'directory'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'cli')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1392, in test_clt_duplicate_parent_and_tool_declarations_refuse
+    project = self.configure(self.clt_install_composition() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 98, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-eduvp1wy/project-1/build
+
+
+======================================================================
+FAIL: test_clt_duplicate_parent_and_tool_declarations_refuse (__main__.GuestMetadataDeclarations.test_clt_duplicate_parent_and_tool_declarations_refuse) (fields=[('PATH', 'Library/Developer/DarlingCLT/usr/bin'), ('TYPE', 'symlink'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'cli'), ('TARGET', 'elsewhere')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1392, in test_clt_duplicate_parent_and_tool_declarations_refuse
+    project = self.configure(self.clt_install_composition() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 98, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-eduvp1wy/project-2/build
+
+
+======================================================================
+FAIL: test_clt_duplicate_parent_and_tool_declarations_refuse (__main__.GuestMetadataDeclarations.test_clt_duplicate_parent_and_tool_declarations_refuse) (fields=[('PATH', 'Library/Developer/DarlingCLT/usr/bin/xcrun'), ('TYPE', 'file'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'core')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1392, in test_clt_duplicate_parent_and_tool_declarations_refuse
+    project = self.configure(self.clt_install_composition() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 98, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-eduvp1wy/project-3/build
+
+
+======================================================================
+FAIL: test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name (__main__.GuestMetadataDeclarations.test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py", line 1331, in test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name
+    self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, {'core', 'cli'})
+AssertionError: Items in the second set but not the first:
+'cli'
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.524s
+
+FAILED (failures=7)

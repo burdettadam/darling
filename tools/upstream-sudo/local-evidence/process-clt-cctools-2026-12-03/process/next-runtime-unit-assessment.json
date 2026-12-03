@@ -1,0 +1,174 @@
+{
+  "kind": "read-only-next-runtime-unit-assessment",
+  "as_of": "2026-12-03",
+  "server_commit": "be08b1183f8d173bf75aeb7fee93ed572f11f8c1",
+  "server_tree": "2ea84375954578d9d188d748b17f0456ac19f237",
+  "tested_candidate_parent": "269a47bd37216f9e657ecfa5159e15486fccb546",
+  "candidate_manifest_sha256": "0b199572a7af95a0474bec69f9ab738b2f2f77f18a87ed942f045f429fdbc0fb",
+  "candidate_files_rechecked": 15,
+  "server_files_changed_by_assessment": false,
+  "recommendation": {
+    "unit": "Internal regular-file open descriptions with counted positional/sequential I/O, seek, and managed append",
+    "why_now": "The published Process join supplies actual credential selection and retained handle lifetimes. Its Entry still holds only a data grant. Duplicates therefore lack the shared cursor and shared status flags required for a meaningful next data-operation unit and for later fork inheritance.",
+    "important_constraint": "Do not wrap the existing write method and infer a transferred-byte count. It loops pwrite to full completion and reports only an error. A later sync or record-publication failure can follow real native progress and poisons the component. A new counted operation must preserve that distinction.",
+    "comparison": [
+      {
+        "candidate": "Regular-file open descriptions",
+        "decision": "Next coherent development unit",
+        "reason": "Public read/write/seek/dup/status contracts are available; real-file and deterministic concurrency/fault controls can exercise actual production code without guest routing."
+      },
+      {
+        "candidate": "Successful exec filesystem transition",
+        "decision": "After the description and in-flight-operation model is explicit",
+        "reason": "An exact matched completion hook exists, but CLOEXEC retirement, admitted work crossing checkout, cwd/mask retention, and thread-specific cwd policy are not joined today."
+      },
+      {
+        "candidate": "Actual native fork inheritance",
+        "decision": "Remain a separate larger protocol unit",
+        "reason": "Current capture is not the native creation boundary; inherited descriptions must share state, and atfork ordering, authenticated child binding, complete inherited-state installation and orphan/failure completion remain required."
+      }
+    ]
+  },
+  "coherent_scope": [
+    "Add an internal shared OpenDescription for regular data: retain the exact authority and admitted RecordedReference/access grant; own a cursor and supported open status flags. Every independent open creates a new description. Duplicate retains the same description. Keep directory handles as retained path anchors.",
+    "Keep table identity and closeOnExec on each Process entry. Provide explicit internal getters/setters for the entry flag and supported description status. Start duplicate with closeOnExec clear; modifying one entry flag must not alter a sibling. Do not represent opaque names as POSIX descriptor numbers or claim dup2/F_DUPFD allocation.",
+    "Provide regular sequential read/write and signed SEEK_SET/SEEK_CUR/SEEK_END with checked arithmetic. Successful transfers advance by actual bytes; zero/EOF do not advance. Invalid/negative/overflow seeks preserve the old cursor. Seeking beyond EOF alone does not grow the file.",
+    "Keep existing explicit-offset consumers and their contracts. New counted positional operations must leave the shared cursor unchanged. Do not turn the retained native FD into an O_APPEND FD: managed append belongs to the authority operation, while positional operations keep their specified location.",
+    "Implement append EOF selection, range checking, native data operation and corresponding metadata publication inside one existing authority mutex interval. This covers independent descriptions and aliases on that authority as well as duplicate siblings. A separate status-then-write sequence has a race.",
+    "Add a truthful internal transfer outcome: requested and actual bytes, selected start offset, operation error, and metadata-publication/poison outcome. A normal short native write must commit its actual mutation and return the actual count. A post-progress sync/publication failure must retain known progress and existing fail-closed poisoning. Define and test cursor behavior for every outcome before presenting any public syscall facade.",
+    "Preserve the legacy all-or-error write path and its existing tests. Prepare new description ownership/control blocks before mutating creation where possible, after table-slot reservation and outside Process/Thread/task locks. Keep the current bounded development transfer limit explicit instead of silently chunking append into separately interleavable operations."
+  ],
+  "locking_and_lifetime": [
+    "Retain the current paired Process/Thread admission and exact lifetime/publication checks. Task credential locking stays try-only while those locks are held; allocation and credential waits remain outside them.",
+    "Select and retain the description under Process/Thread protection, release native locks, then acquire description mutex followed by authority mutex for sequential operations. The same description mutex covers cursor selection, data operation and cursor update; authority code never acquires a description or Process lock.",
+    "Do not invoke callbacks or perform fiber/task waits while holding the new description mutex. Close removes the entry under Process protection and retires description/native ownership after unlock. An already admitted operation may retain the description through concurrent close.",
+    "No activation across exec or fork. Preserve admission refusal during pending/active exec. An operation admitted before checkout can already outlive that admission interval; a later lifecycle unit must explicitly drain, cancel or account for it before declaring exec-state completion."
+  ],
+  "focused_controls": [
+    "Real-file alternating reads/writes/seeks through duplicate siblings share one cursor; two independent opens of the same file or hardlink do not. Concurrent sibling reads consume disjoint expected ranges with no duplicated or skipped bytes.",
+    "SEEK_SET/CUR/END, negative result, signed overflow, offset maximum, EOF and zero-length behavior; failed seek leaves the cursor; seek beyond EOF does not change size and later write exposes a zero-filled gap.",
+    "Positional read/write leave the shared cursor unchanged, including with managed append enabled. Access rights stay those of the admitted grant; unsupported flags refuse before state/data mutation.",
+    "Append flag changes are shared by duplicates, entry closeOnExec changes are independent, and new duplicate starts clear. Two independently opened appenders produce complete nonoverlapping records under deterministic contention; include append versus truncate through the same authority.",
+    "Forward a genuinely shortened native pwrite through a test wrapper, then inspect real bytes, returned count and revision. Test no-progress native error separately from bytes-written-then-sync/publication failure. Preserve poison refusal and never reinterpret a partial native effect as rollback.",
+    "Table exhaustion, allocation failure before create, close during delayed I/O, exact Thread death/replacement and session reuse; descriptor/task retirement remains outside native locks and no allocation runs under the credential lock.",
+    "Readonly typed generation, set-ID/revision behavior already defined by authority, both supported native-handle profiles, and unchanged current positional tests. Compile changed production TUs with real Process/Thread headers; host lifetime adapters stay explicitly labelled."
+  ],
+  "later_lifecycle_blockers": [
+    "ForkCredentials has no filesystem snapshot, and copying entries containing bare RecordedReference cannot supply shared cursor/status inheritance. A future snapshot must capture cwd/mask/table coherently with credentials and retain shared descriptions, while entry flags remain per-process copies.",
+    "The current native wrapper calls libc fork before its child-side check-in; the private reservation primitive is not connected there. A correct protocol must cover mutation-capable atfork handlers without holding native C++ locks across RPC, bind the actual child lifetime, and release parent admission before waiting for installation.",
+    "completeExecReplacement has exact process/attempt matching but currently changes only ordinary saved-ID state and exec bookkeeping. Joining filesystem completion requires no-fail/prepared CLOEXEC retirement at that exact successful point, cancellation preserving entries, unchanged surviving descriptions/cwd/mask, and a policy for earlier admitted operations.",
+    "The reviewed public sources do not establish a complete Darwin per-thread cwd inheritance rule across fork and exec. Do not infer it from this project wrapper or from generic POSIX process cwd. Exclude unsupported thread overrides from future lifecycle admission until a defensible contract exists.",
+    "Neither unit makes guest FD import/export, fileport/mmap, pipes/devices/sockets, native descriptor numbering, trusted generation admission or full guest execution complete. Those remain separate activation prerequisites."
+  ],
+  "production_boundary": "All work remains explicit internal development API. productionActivationStatus stays EOPNOTSUPP; ordinary startup remains unattached. No new RPC, native FD export, fork/exec activation, held libkqueue/StackPool changes or retry of a prior review rejection.",
+  "validation_strategy": "One focused real-filesystem driver plus affected authority/path/Process controls and production TU compilation can qualify this bounded development unit. Preserve predecessor failures and exact command/source receipts. No need for a hosted rebuild or broad guest execution claim; actual guest lifecycle qualification remains later.",
+  "public_contracts": [
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html",
+      "supports": "Duplicate references share a file pointer and open status options; separate opens can have separate pointers; the new entry close-on-exec flag is clear."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/read.2.html",
+      "supports": "Sequential reads advance by actual count and return zero at EOF; pread uses an explicit position without changing the file pointer."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/write.2.html",
+      "supports": "Sequential write reports actual transferred bytes and advances the file pointer; pwrite uses a specified position without changing that pointer. This is not evidence that the current all-or-error component API is a complete syscall."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/lseek.2.html",
+      "supports": "SET/CUR/END bases, negative/overflow refusal, unchanged cursor on failure, and a seek beyond EOF with a zero-filled later gap."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html",
+      "supports": "Separate descriptor close-on-exec flag, shared open status/access state under duplication, and append on each write. Other commands and I/O classes are outside this unit."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html",
+      "supports": "New regular open starts at the beginning and O_APPEND appends each write."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html",
+      "supports": "Successful exec preserves surviving open descriptors, cwd/root and file mode mask, closing descriptors marked close-on-exec. This does not define the omitted thread-specific cwd rule."
+    },
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub151-2.pdf",
+      "supports": "Official historical POSIX publication, section 6.4: append end selection and write have no intervening file modification; a capacity-limited write can transfer fewer bytes. Used as historical primary contract evidence, not a claim of current Darwin-specific behavior.",
+      "retrieval": "Official search excerpt retrieved; direct PDF open was unavailable."
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-bf1fc57a5dbcaa993cebad99aca83f64/pdf/GOVPUB-C13-bf1fc57a5dbcaa993cebad99aca83f64.pdf",
+      "supports": "Official historical POSIX publication, section 3.1.1: child descriptor entries refer to the same open file descriptions. No inference about per-thread cwd.",
+      "retrieval": "Official search excerpt retrieved."
+    }
+  ],
+  "retrieval_limits": "Direct Open Group Issue 7/8 write/fork pages and Apple archived fork page were unavailable through the retrieval tool. No third-party implementation or restricted Apple implementation was consulted; use the listed retrieved primary contracts only.",
+  "source_bindings": [
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-process-state.hpp",
+      "sha256": "12abaecd750039ecdef8f59456c7ad0c4c8c5b63daff1b02e772bc29eb587187",
+      "relevance": "ProcessState::Entry and ProcessOperation retain a RecordedReference, with no shared cursor or status flags"
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e",
+      "relevance": "RecordedReference, ComponentState, positional read/write and no production activation"
+    },
+    {
+      "repository": "server",
+      "path": "src/filesystem-authority.cpp",
+      "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc",
+      "relevance": "AuthorityReference; AuthorityState::perform/nativeBegin/commit; read/write/truncate"
+    },
+    {
+      "repository": "server",
+      "path": "src/process-filesystem.cpp",
+      "sha256": "e88bb280c4a283a880d97ec3139e8046426a2c65c3d9765362601931c5e31916",
+      "relevance": "Exact native lifetime admission, coherent credential selection, reservation/publication and handle retirement"
+    },
+    {
+      "repository": "server",
+      "path": "src/process-fork.cpp",
+      "sha256": "d8caf17338ae60a8277c2f5aec2d1600cfb999d185d7988ae1a6068c58770cf6",
+      "relevance": "tryCaptureForkCredentials captures credentials/groups/taint, without filesystem state or native creation boundary"
+    },
+    {
+      "repository": "server",
+      "path": "src/process.cpp",
+      "sha256": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb",
+      "relevance": "beginExecReplacement, completeExecReplacement, noteExecCheckout and cancellation"
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/fork-reservation.hpp",
+      "sha256": "e888a9160305c49a06aa067099448d0bc6ba2cf4064608f1e683df22d7ae9a2a",
+      "relevance": "Delegable one-use authority and issuer-bound completion; no activated native fork protocol"
+    },
+    {
+      "repository": "server",
+      "path": "tests/fork-reservation.md",
+      "sha256": "cb0097a4875984ff79dccb6a649425172b7c3d10fbdbeb55e323470669ab1bfc",
+      "relevance": "Documented native boundary, atfork, child binding and full inherited-state prerequisites"
+    },
+    {
+      "repository": "server",
+      "path": "tests/filesystem-authority.md",
+      "sha256": "4ea5fbe1a4c0d941d7152be54cdccc93713a126222e50a99406e37bc4ea981dd",
+      "relevance": "Bounded all-or-error writes and explicit exclusion of concurrent out-of-band native mutation"
+    },
+    {
+      "repository": "server",
+      "path": "tests/process-filesystem.md",
+      "sha256": "04618d67941a9e4663833b3961015bcd7747d9141a2e450811fe1bc9b93ae085",
+      "relevance": "Opaque handles, development-only operations, no sequential offset or lifecycle qualification"
+    },
+    {
+      "repository": "darling",
+      "path": "src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/fork.c",
+      "sha256": "56c08ffb2a71e0632568e283c2d484ef43e3d83a78e4cd7117f42969ed46a2d3",
+      "relevance": "native_fork occurs before child refresh/check-in; current wrapper is project-authored integration code"
+    }
+  ]
+}

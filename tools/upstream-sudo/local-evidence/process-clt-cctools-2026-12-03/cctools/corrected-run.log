@@ -1,0 +1,10 @@
+test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) ... ok
+test_changed_producer_output_cannot_complete_using_old_authored_name (__main__.CctoolsMetadata.test_changed_producer_output_cannot_complete_using_old_authored_name) ... ok
+test_complete_fixture_checks_namespace_and_recorded_payload_bytes (__main__.CctoolsMetadata.test_complete_fixture_checks_namespace_and_recorded_payload_bytes) ... ok
+test_duplicate_declaration_and_missing_target_are_not_silently_accepted (__main__.CctoolsMetadata.test_duplicate_declaration_and_missing_target_are_not_silently_accepted) ... ok
+test_no_macho_configuration_does_not_declare_guest_outputs (__main__.CctoolsMetadata.test_no_macho_configuration_does_not_declare_guest_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.178s
+
+OK

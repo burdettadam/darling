@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/tests/acceptance.py"
+  ],
+  "earlier_observed_run": {
+    "exit_code": 0,
+    "seconds": 3.967,
+    "tests": 76,
+    "transcript_retained_by_chat": true
+  },
+  "exit_code": 0,
+  "log_sha256": "8974c0d4017f7f3a3c1dc14f1d0aaa5efeedc33a459b6338eea497696a3c019d",
+  "publisher_override_present": false,
+  "scope": "Acceptance bookkeeping/negative gate controls; no full guest or runtime result",
+  "seconds": 3.757,
+  "source_stable": true,
+  "sources_after": {
+    "tools/upstream-sudo/acceptance.py": "40a8ac44717f829c186a4632d252b22c3bb0c345381c7a074518af97a65df789",
+    "tools/upstream-sudo/delivery.py": "1a619df42c8aaea773c460e239dfebf98d2e1dafd339d1966bcc1123bd0626f0",
+    "tools/upstream-sudo/manifest.py": "29054f8cb79a69f76324727eefea7034702f454a09c72940f97faba32bed7c26",
+    "tools/upstream-sudo/package_lifecycle.py": "d6b7ad3b83340d01709173c1dd4284d13b8ce521e0cb186e0bd877bc6c024833",
+    "tools/upstream-sudo/run-local-checks.py": "a66af944297ce983c75d73fafc51bcc9eadeed139bc2f0e0fb73e292515060c6",
+    "tools/upstream-sudo/tests/acceptance.py": "8285824b9210456a04717e99119761f65a95591a3991312665847cd70c087fba"
+  },
+  "sources_before": {
+    "tools/upstream-sudo/acceptance.py": "40a8ac44717f829c186a4632d252b22c3bb0c345381c7a074518af97a65df789",
+    "tools/upstream-sudo/delivery.py": "1a619df42c8aaea773c460e239dfebf98d2e1dafd339d1966bcc1123bd0626f0",
+    "tools/upstream-sudo/manifest.py": "29054f8cb79a69f76324727eefea7034702f454a09c72940f97faba32bed7c26",
+    "tools/upstream-sudo/package_lifecycle.py": "d6b7ad3b83340d01709173c1dd4284d13b8ce521e0cb186e0bd877bc6c024833",
+    "tools/upstream-sudo/run-local-checks.py": "a66af944297ce983c75d73fafc51bcc9eadeed139bc2f0e0fb73e292515060c6",
+    "tools/upstream-sudo/tests/acceptance.py": "8285824b9210456a04717e99119761f65a95591a3991312665847cd70c087fba"
+  }
+}

@@ -1,0 +1,1699 @@
+{
+  "acceptance": {
+    "passed": 76,
+    "receipt": "acceptance/receipt.json",
+    "required_unique_host_names": 184,
+    "total": 76
+  },
+  "cctools": "8777b6dc7c4de87087c028e17db075795b3684d3",
+  "combined": {
+    "candidate_edits_present_during_execution": true,
+    "passed": 54,
+    "report": "combined/report.json",
+    "scoped_files": 1276,
+    "source_execution_heads": {
+      ".": "30501b03c5079c4b1d3718ea950f580fa7366310",
+      "src/external/cctools": "8777b6dc7c4de87087c028e17db075795b3684d3",
+      "src/external/darlingserver": "269a47bd37216f9e657ecfa5159e15486fccb546",
+      "src/external/xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb"
+    },
+    "source_stable": true,
+    "total": 54
+  },
+  "file_count": 234,
+  "files": [
+    {
+      "bytes": 4895,
+      "copied_exactly": true,
+      "path": "combined/complete_image_envelope.log",
+      "sha256": "f2b5c016ad32266d789d214de7e1d11b12b230dd7980ffa5dcced436143b9ad7",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/complete_image_envelope.log"
+    },
+    {
+      "bytes": 1377,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_call_fork_checkin.log",
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_call_fork_checkin.log"
+    },
+    {
+      "bytes": 1058,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_call_thread_owner.log",
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_call_thread_owner.log"
+    },
+    {
+      "bytes": 2618,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_credential_pairs.log",
+      "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_credential_pairs.log"
+    },
+    {
+      "bytes": 12092,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_exec_attempts.log",
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_exec_attempts.log"
+    },
+    {
+      "bytes": 11955,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_exec_protocol_transport.log",
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_exec_protocol_transport.log"
+    },
+    {
+      "bytes": 15743,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_filesystem_authority.log",
+      "sha256": "5b5ed1296245b9f5c691f31126025578c659f327fdb39dbf427c4ddcbc4419f1",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_filesystem_authority.log"
+    },
+    {
+      "bytes": 12603,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_filesystem_identity_profile.log",
+      "sha256": "5b6f6f0c667f7056bb771408078bbb113b17c909785eb79f39532207ebca6e02",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_filesystem_identity_profile.log"
+    },
+    {
+      "bytes": 2273,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_filesystem_object.log",
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_filesystem_object.log"
+    },
+    {
+      "bytes": 9472,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_filesystem_path.log",
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_filesystem_path.log"
+    },
+    {
+      "bytes": 10050,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_filesystem_path_mutations.log",
+      "sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_filesystem_path_mutations.log"
+    },
+    {
+      "bytes": 4454,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_fork_completion.log",
+      "sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_fork_completion.log"
+    },
+    {
+      "bytes": 3512,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_fork_reservation.log",
+      "sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_fork_reservation.log"
+    },
+    {
+      "bytes": 4342,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_fork_snapshot.log",
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_fork_snapshot.log"
+    },
+    {
+      "bytes": 14829,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_guest_metadata.log",
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_guest_metadata.log"
+    },
+    {
+      "bytes": 20319,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_image_generation_authority.log",
+      "sha256": "f832a610addfb9731831f64856e22b797a901c8f5816dd202221b33cf94a8cb6",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_image_generation_authority.log"
+    },
+    {
+      "bytes": 5306,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_impersonation_admission.log",
+      "sha256": "1bc68346a281f2b302cd0a58cddc610c16ea7610a511ca2eb0fe161489543467",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_impersonation_admission.log"
+    },
+    {
+      "bytes": 4636,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_kernel_async.log",
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_kernel_async.log"
+    },
+    {
+      "bytes": 3792,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_kernel_cleanup.log",
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_kernel_cleanup.log"
+    },
+    {
+      "bytes": 721,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_logging.log",
+      "sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_logging.log"
+    },
+    {
+      "bytes": 1881,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_machport_admission.log",
+      "sha256": "dd0b9b50fac290bff4a3dc463098714b850e7e07bb673b4e4188e1ba1368f716",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_machport_admission.log"
+    },
+    {
+      "bytes": 1027,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_ordinary_lifetime.log",
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_ordinary_lifetime.log"
+    },
+    {
+      "bytes": 3828,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_ordinary_lifetime_scheduler.log",
+      "sha256": "691e0288bc63a3916e81748abe236190fe1a2184650908451f0425e8999427ec",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_ordinary_lifetime_scheduler.log"
+    },
+    {
+      "bytes": 10565,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_process_filesystem.log",
+      "sha256": "d42382f7342528492689759e8f4c16097d53b850227e958d60c548ed6531e63e",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_process_filesystem.log"
+    },
+    {
+      "bytes": 3061,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_process_fork_architecture.log",
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_process_fork_architecture.log"
+    },
+    {
+      "bytes": 6249,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_registry.log",
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_registry.log"
+    },
+    {
+      "bytes": 632,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_stack_pool.log",
+      "sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_stack_pool.log"
+    },
+    {
+      "bytes": 4766,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_startup_directories.log",
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_startup_directories.log"
+    },
+    {
+      "bytes": 2859,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_thread_registration.log",
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_thread_registration.log"
+    },
+    {
+      "bytes": 739,
+      "copied_exactly": true,
+      "path": "combined/darlingserver_workqueue_prepared.log",
+      "sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/darlingserver_workqueue_prepared.log"
+    },
+    {
+      "bytes": 132,
+      "copied_exactly": true,
+      "path": "combined/direct_uninstall.log",
+      "sha256": "81e73ed2936d65c9db210dcb4e8f760764d430c75d737894563df13f037559c9",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/direct_uninstall.log"
+    },
+    {
+      "bytes": 114,
+      "copied_exactly": true,
+      "path": "combined/framework_install_ownership.log",
+      "sha256": "0b9a069d3e581e008b85274def25dbb03ca819da41176d27a9e81bb6fa7d8da4",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/framework_install_ownership.log"
+    },
+    {
+      "bytes": 112,
+      "copied_exactly": true,
+      "path": "combined/framework_resource_metadata.log",
+      "sha256": "818ce0957a89b9158215b7f7dd2ec76262224d098430741a4f652011da231081",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/framework_resource_metadata.log"
+    },
+    {
+      "bytes": 103,
+      "copied_exactly": true,
+      "path": "combined/guest_cctools_metadata.log",
+      "sha256": "24feef6311224bc7ab5945124b9f1d3c50471a5c966aeb20c6bc1ee0570ec2e0",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/guest_cctools_metadata.log"
+    },
+    {
+      "bytes": 171,
+      "copied_exactly": true,
+      "path": "combined/guest_metadata_declarations.log",
+      "sha256": "d27f42af40ea62618d38e484449a9748f52893e818594ee4aa5cea9e00a72453",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/guest_metadata_declarations.log"
+    },
+    {
+      "bytes": 130,
+      "copied_exactly": true,
+      "path": "combined/guest_metadata_payloads.log",
+      "sha256": "04958a1961440ed699da4c756d8809a16585ce2cb22307dfb0d978a9d46fcd25",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/guest_metadata_payloads.log"
+    },
+    {
+      "bytes": 6723,
+      "copied_exactly": true,
+      "path": "combined/image_generation_publisher.log",
+      "sha256": "d4ebeb39447388de7804ed3cd666bf8f416535cd4f15645573a6c7e892231fd3",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/image_generation_publisher.log"
+    },
+    {
+      "bytes": 117,
+      "copied_exactly": true,
+      "path": "combined/installed_library_metadata.log",
+      "sha256": "87474d18b81098e1327f38437385304bf7036038c224cdb9a8866c58cdec08b1",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/installed_library_metadata.log"
+    },
+    {
+      "bytes": 11249,
+      "copied_exactly": true,
+      "path": "combined/managed_volume_backend_host_controls.log",
+      "sha256": "7c702d46a161b455be70bf25740b792f8733c4ffb3c87a73753c670d045a50cc",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/managed_volume_backend_host_controls.log"
+    },
+    {
+      "bytes": 8838,
+      "copied_exactly": true,
+      "path": "combined/mldr_exec_transition.log",
+      "sha256": "a3929c257be6709b5c4353d9ded82aa66324c6715abc825e861efeeb9219e4c6",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/mldr_exec_transition.log"
+    },
+    {
+      "bytes": 11810,
+      "copied_exactly": true,
+      "path": "combined/mldr_xnu_exec_transition.log",
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/mldr_xnu_exec_transition.log"
+    },
+    {
+      "bytes": 346,
+      "copied_exactly": true,
+      "path": "combined/native_image_publication_control.log",
+      "sha256": "3edac4f44b5919681a1b344a4581398c0c7e50519d15171a7b0d1af016946505",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/native_image_publication_control.log"
+    },
+    {
+      "bytes": 124,
+      "copied_exactly": true,
+      "path": "combined/package_metadata.log",
+      "sha256": "686551b81e94954134b3c4c1a3289b308ce57466f17fdabc08fc5cf66950bbfe",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/package_metadata.log"
+    },
+    {
+      "bytes": 948,
+      "copied_exactly": true,
+      "path": "combined/package_metadata_triggers.log",
+      "sha256": "dbd2457ccbeb4d6a870493510c9bbbeba82af82d667923a6082807c88a95724a",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/package_metadata_triggers.log"
+    },
+    {
+      "bytes": 36512,
+      "copied_exactly": true,
+      "path": "combined/report.json",
+      "sha256": "754817d497606e0a3d9aeae215421b484f6dd2ec38deb1aab0ecdd5fb6ea2fbc",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/report.json"
+    },
+    {
+      "bytes": 107,
+      "copied_exactly": true,
+      "path": "combined/setcap_installation_staging.log",
+      "sha256": "bec267e2e6ade9c2c79bdbaccebd9ba5e6d83ca5e10041edb8e9935326dfd332",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/setcap_installation_staging.log"
+    },
+    {
+      "bytes": 271402,
+      "copied_exactly": true,
+      "path": "combined/sources-after.json",
+      "sha256": "25480e7567ffcee39f06676b392c221b4a4515e0acd7a21155c574185d60c1c9",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/sources-after.json"
+    },
+    {
+      "bytes": 271402,
+      "copied_exactly": true,
+      "path": "combined/sources-before.json",
+      "sha256": "25480e7567ffcee39f06676b392c221b4a4515e0acd7a21155c574185d60c1c9",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/sources-before.json"
+    },
+    {
+      "bytes": 119,
+      "copied_exactly": true,
+      "path": "combined/upstream_sudo_package_lifecycle.log",
+      "sha256": "eba4df1c4b1ba62cebd6e87a028981f48194177d09fd4c365e2ef10cce242361",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/upstream_sudo_package_lifecycle.log"
+    },
+    {
+      "bytes": 114,
+      "copied_exactly": true,
+      "path": "combined/upstream_sudo_saved_id_decision.log",
+      "sha256": "7c5e7944c6fe69794347148ac90e3803769e3f590fc548b36b1867c3a721a1d9",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/upstream_sudo_saved_id_decision.log"
+    },
+    {
+      "bytes": 3308,
+      "copied_exactly": true,
+      "path": "combined/upstream_sudo_saved_id_fixture.log",
+      "sha256": "3895a61634f0475c68bc89c5a56e86301467d2691be78493eb2548e01c98852c",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/upstream_sudo_saved_id_fixture.log"
+    },
+    {
+      "bytes": 4463,
+      "copied_exactly": true,
+      "path": "combined/xnu_credential_pairs_client.log",
+      "sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/xnu_credential_pairs_client.log"
+    },
+    {
+      "bytes": 188,
+      "copied_exactly": true,
+      "path": "combined/xnu_getattrlist_basic_metadata.log",
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/xnu_getattrlist_basic_metadata.log"
+    },
+    {
+      "bytes": 43,
+      "copied_exactly": true,
+      "path": "combined/xnu_metadata_mutations.log",
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/xnu_metadata_mutations.log"
+    },
+    {
+      "bytes": 85,
+      "copied_exactly": true,
+      "path": "combined/xnu_shared_path_operations.log",
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/xnu_shared_path_operations.log"
+    },
+    {
+      "bytes": 2929,
+      "copied_exactly": true,
+      "path": "combined/xnu_vchroot_ancestor_resolution.log",
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/xnu_vchroot_ancestor_resolution.log"
+    },
+    {
+      "bytes": 26383,
+      "copied_exactly": true,
+      "path": "combined/xnu_vchroot_object_metadata.log",
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2",
+      "source": "/workspace/scratch/b727ada4b839/combined-process-clt-cctools/xnu_vchroot_object_metadata.log"
+    },
+    {
+      "bytes": 609,
+      "copied_exactly": true,
+      "path": "acceptance/acceptance.log",
+      "sha256": "8974c0d4017f7f3a3c1dc14f1d0aaa5efeedc33a459b6338eea497696a3c019d",
+      "source": "/workspace/scratch/b727ada4b839/acceptance-process-clt-cctools/acceptance.log"
+    },
+    {
+      "bytes": 1941,
+      "copied_exactly": true,
+      "path": "acceptance/receipt.json",
+      "sha256": "4296207762f25d0ed31cd8f951be552bfdf6046c6995f6382bb91e2d0eb9fa16",
+      "source": "/workspace/scratch/b727ada4b839/acceptance-process-clt-cctools/receipt.json"
+    },
+    {
+      "bytes": 942,
+      "copied_exactly": true,
+      "path": "cctools/corrected-run.log",
+      "sha256": "ee74a0634c78441a7fd66ca59dbe7b86e48706efc581dc3a91ba202b4b7c58e0",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/corrected-run.log"
+    },
+    {
+      "bytes": 12071,
+      "copied_exactly": true,
+      "path": "cctools/evidence-receipt.json",
+      "sha256": "b45c50cbea7c23889a7d269ce68bda776c3ee892a403ad959979107dcb69748f",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/evidence-receipt.json"
+    },
+    {
+      "bytes": 11885,
+      "copied_exactly": true,
+      "path": "cctools/first-fixture.py",
+      "sha256": "350e75c93d2bc88214fa4cedc7b2246752929327f7d812942bcd1a24e8cf932a",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/first-fixture.py"
+    },
+    {
+      "bytes": 3659,
+      "copied_exactly": true,
+      "path": "cctools/first-run.log",
+      "sha256": "bfd2fb00c0582f41274f87f7b6c87655fcbc5f78a0c06bab3b5fbc5acc45eeba",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/first-run.log"
+    },
+    {
+      "bytes": 942,
+      "copied_exactly": true,
+      "path": "cctools/independent-review-run.log",
+      "sha256": "8749e3ba3666a37c83cdc351300460e0961017a52f347dd4e2bc8c465d4ac7a3",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/independent-review-run.log"
+    },
+    {
+      "bytes": 8558,
+      "copied_exactly": true,
+      "path": "cctools/independent-review.json",
+      "sha256": "839e154fc8ed77b9f6f5f90a38a80120607f60a6d53be4a0ad18dcd85661e41c",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/independent-review.json"
+    },
+    {
+      "bytes": 26089,
+      "copied_exactly": true,
+      "path": "cctools/previous-hook-30501/src/CMakeLists.txt",
+      "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/previous-hook-30501/src/CMakeLists.txt"
+    },
+    {
+      "bytes": 14344,
+      "copied_exactly": true,
+      "path": "cctools/previous-hook-discrimination.json",
+      "sha256": "d21f3a1e10841241a05e165cc79764a6e98a30ab10a608e5f8d76d61dba7ae07",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/previous-hook-discrimination.json"
+    },
+    {
+      "bytes": 5280,
+      "copied_exactly": true,
+      "path": "cctools/previous-hook-discrimination.log",
+      "sha256": "6d10a7d799619ee1a7baf57088e359465a594f0996b2746d282225a4d0ddbb40",
+      "source": "/workspace/scratch/b727ada4b839/cctools-metadata/previous-hook-discrimination.log"
+    },
+    {
+      "bytes": 732,
+      "copied_exactly": true,
+      "path": "clt/baseline.json",
+      "sha256": "578094ea22fae9fa36ae0d7e5a81575c9f613c61b68848e8b241a3ceb10c69d5",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/baseline.json"
+    },
+    {
+      "bytes": 10183,
+      "copied_exactly": true,
+      "path": "clt/cctools-leaf-map.json",
+      "sha256": "db3a2e90a52930217aaf33a5fafbaef8be6c4401111dac40ca62cec73b49249b",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/cctools-leaf-map.json"
+    },
+    {
+      "bytes": 1235,
+      "copied_exactly": true,
+      "path": "clt/existing-component-baseline.log",
+      "sha256": "919f7606a67945af3d3ec3e250893207835eeb6fdae04c2fcdfc1a3487407679",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/existing-component-baseline.log"
+    },
+    {
+      "bytes": 1338,
+      "copied_exactly": true,
+      "path": "clt/final-policy-results.json",
+      "sha256": "9a4a5b39e158b633c01c40ca4e9cb14b0db055c8aae52e7fa23387091e9e8cd1",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-policy-results.json"
+    },
+    {
+      "bytes": 935,
+      "copied_exactly": true,
+      "path": "clt/final-source.json",
+      "sha256": "8409cbcaec89cbd55e1ad706b2d645f8c6b0e689d311ff16506f7300b8f43922",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-source.json"
+    },
+    {
+      "bytes": 1230,
+      "copied_exactly": true,
+      "path": "clt/full-declarations.json",
+      "sha256": "6ed01fd1f285eb1ae06a3d88ff0e008778324f4a3eee70d69a8f82079c3ae97b",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/full-declarations.json"
+    },
+    {
+      "bytes": 12158,
+      "copied_exactly": true,
+      "path": "clt/full-declarations.log",
+      "sha256": "6e8a07308c6ab55529d430557b4f0f35e5e9325c19006a02f0b477a8be867b3b",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/full-declarations.log"
+    },
+    {
+      "bytes": 301,
+      "copied_exactly": true,
+      "path": "clt/guard-3.31.6.log",
+      "sha256": "e270a36d415a5ae53ec36d9a1fa294fc553d82961a40546c18b16c8446c8fbf2",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/guard-3.31.6.log"
+    },
+    {
+      "bytes": 301,
+      "copied_exactly": true,
+      "path": "clt/guard-4.5.1.log",
+      "sha256": "f86e22eb631cd597dffc74740e9c97c93cb92d54c5c4eeee9b3e9dd74e492c02",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/guard-4.5.1.log"
+    },
+    {
+      "bytes": 1680,
+      "copied_exactly": true,
+      "path": "clt/independent-root-review.json",
+      "sha256": "63b11e09ef67af9fa507ef56807f6ba80dfc5e683561f4c86a4704d14fec6caa",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/independent-root-review.json"
+    },
+    {
+      "bytes": 563,
+      "copied_exactly": true,
+      "path": "clt/initial-failure.json",
+      "sha256": "2596781e2aa5bc5894b775a8cff36ac3c10058736c01ba44ddb5d53d4bca008a",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-failure.json"
+    },
+    {
+      "bytes": 13109,
+      "copied_exactly": true,
+      "path": "clt/initial-manifest-trace.log",
+      "sha256": "f72a24c64399ead41c500957e5647959c90b9340b0eea3de5585527e4a3a77c4",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-manifest-trace.log"
+    },
+    {
+      "bytes": 12274,
+      "copied_exactly": true,
+      "path": "clt/predecessor-clt.log",
+      "sha256": "2e8cb60736842d87b1e7be3f3b176786442280287499f0f1b5e9e67b4d9c84ae",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/predecessor-clt.log"
+    },
+    {
+      "bytes": 2372,
+      "copied_exactly": true,
+      "path": "clt/predecessor-policy-guard.log",
+      "sha256": "0615a287f688ab9ab4ba11b3f0229ec071eee8f303708d29e68c10acb2f68b65",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/predecessor-policy-guard.log"
+    },
+    {
+      "bytes": 1130,
+      "copied_exactly": true,
+      "path": "clt/predecessor-results.json",
+      "sha256": "1b967a25905f3e726992468a979977e779c63a9d31b5ae3240f1cb88fbd61d61",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/predecessor-results.json"
+    },
+    {
+      "bytes": 2194,
+      "copied_exactly": true,
+      "path": "clt/receipt.json",
+      "sha256": "0bbf231c8a27029255d705d85cc2ae1a1aebcdf141efd0b2956880ec3115b6d0",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/receipt.json"
+    },
+    {
+      "bytes": 8825,
+      "copied_exactly": true,
+      "path": "clt/source-after.json",
+      "sha256": "b400e619667045f3635ef9f1f229058b2696e067c29cb5aff0994a92432ce5dd",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/source-after.json"
+    },
+    {
+      "bytes": 8825,
+      "copied_exactly": true,
+      "path": "clt/source-before.json",
+      "sha256": "b400e619667045f3635ef9f1f229058b2696e067c29cb5aff0994a92432ce5dd",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/source-before.json"
+    },
+    {
+      "bytes": 18619,
+      "copied_exactly": true,
+      "path": "clt/baseline/cmake/darling_guest_metadata.cmake",
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/baseline/cmake/darling_guest_metadata.cmake"
+    },
+    {
+      "bytes": 26089,
+      "copied_exactly": true,
+      "path": "clt/baseline/src/CMakeLists.txt",
+      "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/baseline/src/CMakeLists.txt"
+    },
+    {
+      "bytes": 307,
+      "copied_exactly": true,
+      "path": "clt/baseline/src/clt/CMakeLists.txt",
+      "sha256": "5f2094aa8eef647a69221c0b2af58db91f36a6f1b2f423f62508d87d62175942",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/baseline/src/clt/CMakeLists.txt"
+    },
+    {
+      "bytes": 101715,
+      "copied_exactly": true,
+      "path": "clt/baseline/tests/guest-metadata-declarations.py",
+      "sha256": "7c1353b72fa91de332d4be244282f7725ab99fbf3e764cf81f4d5878df016cb9",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/baseline/tests/guest-metadata-declarations.py"
+    },
+    {
+      "bytes": 27435,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/CMakeLists.txt",
+      "sha256": "edcd1be7f8ca4420e4750e1c9980d64f871c13fbadecc60bb49d53354966d0ac",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/CMakeLists.txt"
+    },
+    {
+      "bytes": 2509,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/InstallSymlink.cmake",
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/InstallSymlink.cmake"
+    },
+    {
+      "bytes": 12669,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/architecture.cmake",
+      "sha256": "2abe005fa61013eeeeb01d1abf7eb98be86b82e38fe5935df16a5b69eaa06973",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/architecture.cmake"
+    },
+    {
+      "bytes": 370,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/create_symlink.cmake",
+      "sha256": "a6d4b43b0a28257aa56dfc75cf0be16cfc47660d7f8812dd14b8f3c67fd3cd52",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/create_symlink.cmake"
+    },
+    {
+      "bytes": 2210,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_cctools_metadata.cmake",
+      "sha256": "bc1242a9618b658cffc36329e6441ef5f667a5c7f0fed65697ee4e64280de430",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_cctools_metadata.cmake"
+    },
+    {
+      "bytes": 1097,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_clt_directories.cmake",
+      "sha256": "a13c416fcc2c44eba8c5880bc4b7062e9b0b40fe272753d44293d7a8cb31ea85",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_clt_directories.cmake"
+    },
+    {
+      "bytes": 11149,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_complete_image.cmake",
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_complete_image.cmake"
+    },
+    {
+      "bytes": 16689,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_framework.cmake",
+      "sha256": "6cbda92b799795f3e68439360fa4f06e9729736871412b74c5b9be193fd9af21",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_framework.cmake"
+    },
+    {
+      "bytes": 3482,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_framework_ownership.cmake",
+      "sha256": "5fd0d7978b3115b6eaedaaa3b5dae1e375a7dca85bcd5e8c4d3dfaae3a266b38",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_framework_ownership.cmake"
+    },
+    {
+      "bytes": 18865,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_guest_metadata.cmake",
+      "sha256": "b09d3943146fa2264cfe8e03e0be7a39ca89297a70396c9922b1ab388ea393a4",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_guest_metadata.cmake"
+    },
+    {
+      "bytes": 9634,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_lib.cmake",
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_lib.cmake"
+    },
+    {
+      "bytes": 8968,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_open_source_sdk.cmake",
+      "sha256": "7da0f2ac71d6fa5292a6354457d89fa86ff2f4603b13fa95c01095936ebaff65",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_open_source_sdk.cmake"
+    },
+    {
+      "bytes": 2594,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/darling_sudo_provider.cmake",
+      "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/darling_sudo_provider.cmake"
+    },
+    {
+      "bytes": 2337,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/dsym.cmake",
+      "sha256": "18aa087de570a60b2ec683dda4f36f3295c01c5e38e90867bd81ae036ff9c040",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/dsym.cmake"
+    },
+    {
+      "bytes": 15160,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/guest-metadata-payloads.py",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/guest-metadata-payloads.py"
+    },
+    {
+      "bytes": 6300,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/swift_dylib_map.cmake",
+      "sha256": "bcb024e4572d39384ea982d1478cae46a277900182bedbfadfe9d738009bbd4a",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/swift_dylib_map.cmake"
+    },
+    {
+      "bytes": 23526,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/cmake/use_ld64.cmake",
+      "sha256": "84e4f48125df773500ae81efccf9b96114ed1f9117bd175102f6c8f479ac99d7",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/cmake/use_ld64.cmake"
+    },
+    {
+      "bytes": 26238,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/CMakeLists.txt",
+      "sha256": "7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/CMakeLists.txt"
+    },
+    {
+      "bytes": 517,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/PlistBuddy/CMakeLists.txt",
+      "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/PlistBuddy/CMakeLists.txt"
+    },
+    {
+      "bytes": 3780,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/PlistBuddy/PlistBuddy.8",
+      "sha256": "5dbb9c74dcac4992a6773f5fdb0e007845207718d85e059791041775352500e1",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/PlistBuddy/PlistBuddy.8"
+    },
+    {
+      "bytes": 570,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/clt/CMakeLists.txt",
+      "sha256": "8bae15421eb4689224aa7f1c0ea0ef948403b59340cda66cb37a75b3b4c8e969",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/clt/CMakeLists.txt"
+    },
+    {
+      "bytes": 304,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/diskutil/CMakeLists.txt",
+      "sha256": "95e29692f808af2a44b1d46113e131ee3f251422d8b3316d2568df84c6164969",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/diskutil/CMakeLists.txt"
+    },
+    {
+      "bytes": 2106,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/diskutil/diskutil",
+      "sha256": "209644cf35c25fd53246ab077b7c12e7751e301c08864b66ef64e87eaa80bed8",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/diskutil/diskutil"
+    },
+    {
+      "bytes": 474,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/ditto/CMakeLists.txt",
+      "sha256": "4b61eff1f92af22a6381165a5802b437b1efc9d174e5e422a98b59932f9abadd",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/ditto/CMakeLists.txt"
+    },
+    {
+      "bytes": 700,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/eventmonitor/CMakeLists.txt",
+      "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/eventmonitor/CMakeLists.txt"
+    },
+    {
+      "bytes": 618,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/eventmonitor/org.darlinghq.eventmonitor.plist",
+      "sha256": "a51178c35695cf9f16fa5e9797bea180bbfb9d926b6110efdbcb9dca188e1b85",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/eventmonitor/org.darlinghq.eventmonitor.plist"
+    },
+    {
+      "bytes": 1180,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/launchd/CMakeLists.txt",
+      "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/launchd/CMakeLists.txt"
+    },
+    {
+      "bytes": 9716,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/launchd/man/launchctl.1",
+      "sha256": "2672d49176e670443dc390cad563b1cb56b30f8a02469fac6c52dff2d313d8eb",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/launchd/man/launchctl.1"
+    },
+    {
+      "bytes": 2426,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/launchd/man/launchd.8",
+      "sha256": "2074a878e3c59cc05c2bf34be2d365adf6e10f8b49adc68ea23d68eb62c630e3",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/launchd/man/launchd.8"
+    },
+    {
+      "bytes": 1529,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/launchd/src/CMakeLists.txt",
+      "sha256": "9f199f9be51af8d8f3d833fe01b21d6799ed3387caa819f2754424d4156911ea",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/launchd/src/CMakeLists.txt"
+    },
+    {
+      "bytes": 1095,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/launchd/support/CMakeLists.txt",
+      "sha256": "1d106d3ee738f88aa7f650a3021b1d902ecc5f81430645056ef9c1b3eb01ffff",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/launchd/support/CMakeLists.txt"
+    },
+    {
+      "bytes": 1098,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/mediaremoted/CMakeLists.txt",
+      "sha256": "fdc4cbc35aeead2df2d7daa35a3122eb9d374c9e33d8e8072b697c1067bfe66f",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/mediaremoted/CMakeLists.txt"
+    },
+    {
+      "bytes": 540,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/mediaremoted/com.apple.mediaremoted.plist",
+      "sha256": "018fe53881b6e96022494e84db9ed9a75f29d29094b9b20c54aff668572391cd",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/mediaremoted/com.apple.mediaremoted.plist"
+    },
+    {
+      "bytes": 1508,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/prefsd/CMakeLists.txt",
+      "sha256": "e062492daae20eb0ce36a3658af47c1289d7f70d4657140b254946bb7b2c3660",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/prefsd/CMakeLists.txt"
+    },
+    {
+      "bytes": 733,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/prefsd/org.darlinghq.prefsd.plist",
+      "sha256": "f831b005e456cd97cda73bb103d7a2155c1f6055572355c9a45e0fd351c0d8e4",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/prefsd/org.darlinghq.prefsd.plist"
+    },
+    {
+      "bytes": 814,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/runningboardd/CMakeLists.txt",
+      "sha256": "fe881e77730ea1fac57ec623282c9270fc6265636f0ed2bf4c371cc258017eb9",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/runningboardd/CMakeLists.txt"
+    },
+    {
+      "bytes": 400,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/runningboardd/com.apple.runningboard.plist",
+      "sha256": "7cd4890d5b2e7234c21519d956e1597071fe62f32efe854d37d723ebc58c5145",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/runningboardd/com.apple.runningboard.plist"
+    },
+    {
+      "bytes": 717,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/shellspawn/CMakeLists.txt",
+      "sha256": "14ed7eef185e1d0a03a22689229e322e6cff0752731db2b6dc2b9a4adffd6e31",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/shellspawn/CMakeLists.txt"
+    },
+    {
+      "bytes": 578,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/shellspawn/org.darlinghq.shellspawn.plist",
+      "sha256": "f7936f3f5363ae308412b868353ccd053d5abfdd0ad4a9d91de2486b94fad8f6",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/shellspawn/org.darlinghq.shellspawn.plist"
+    },
+    {
+      "bytes": 13584,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/startup/CMakeLists.txt",
+      "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/startup/CMakeLists.txt"
+    },
+    {
+      "bytes": 1474,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/startup/binfmt/darling-host.conf.in",
+      "sha256": "432c235f2d2bd7b2e051c6c0e331cd51ea5b7f9a9621adf48ebfb6448cfeece6",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/startup/binfmt/darling-host.conf.in"
+    },
+    {
+      "bytes": 9811,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/startup/mldr/CMakeLists.txt",
+      "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/startup/mldr/CMakeLists.txt"
+    },
+    {
+      "bytes": 1721,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/tools/CMakeLists.txt",
+      "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/tools/CMakeLists.txt"
+    },
+    {
+      "bytes": 737,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/unxip/CMakeLists.txt",
+      "sha256": "8f15b50e28b7594e4eb082d0ba53a395b6ac1ba2a7b57f14419a5306ff016be0",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/unxip/CMakeLists.txt"
+    },
+    {
+      "bytes": 159,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/unxip/unxip",
+      "sha256": "3658816e17cc15c3d204311060d90758ecd0bb4a6a255943193c5845a86ae199",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/unxip/unxip"
+    },
+    {
+      "bytes": 1071,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/usernoted/CMakeLists.txt",
+      "sha256": "66b0ab2893184b639e7349a2b5c972ab2ca109978f54cf2a432e6b6f8ace42df",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/usernoted/CMakeLists.txt"
+    },
+    {
+      "bytes": 481,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/usernoted/com.apple.usernoted.plist",
+      "sha256": "77ed4b1e27a581f184eff5c5625627c1204bd896b5ba89a3e561b928a7435351",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/usernoted/com.apple.usernoted.plist"
+    },
+    {
+      "bytes": 333,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/vchroot/CMakeLists.txt",
+      "sha256": "1dd1f79d58bf1426ff0496ef1452d9107f1a7026cf3fdd3f628dc180a88a8b2d",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/vchroot/CMakeLists.txt"
+    },
+    {
+      "bytes": 3475,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/xcselect/CMakeLists.txt",
+      "sha256": "bccd9e91e23a762c3c95f19607b70a97b1db384855ed4adcc13d4a9570e59d16",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/xcselect/CMakeLists.txt"
+    },
+    {
+      "bytes": 4656,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/xcselect/clt_install.py",
+      "sha256": "f8efedfed8c7b87101b2607c5ba6cf4783049d457b14aef06f39dc8bac48dfb1",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/xcselect/clt_install.py"
+    },
+    {
+      "bytes": 1284,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/xtrace/CMakeLists.txt",
+      "sha256": "84561bda198141305765afabcc903d23245f8167df34845712cd9a1f94f7b6d7",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/xtrace/CMakeLists.txt"
+    },
+    {
+      "bytes": 2153,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/src/xtrace/xtrace",
+      "sha256": "fbcfc4cc7131a34f7b22e781d9bb08011ce819fe834423a56b81e609034ec6d3",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/src/xtrace/xtrace"
+    },
+    {
+      "bytes": 113871,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/tests/guest-metadata-declarations.py",
+      "sha256": "c86103b7161bd253cef310dbeac2ad764d10a671bcb0e86cea77ae39d0d6dd46",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/tests/guest-metadata-declarations.py"
+    },
+    {
+      "bytes": 4701,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/tools/install/clt-tool-metadata.md",
+      "sha256": "8968d9446c62e8b06ebcaa4ca3252adb0b50302f1fefc2b653da9a39c2548bb0",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/tools/install/clt-tool-metadata.md"
+    },
+    {
+      "bytes": 18161,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/tools/install/complete-image-envelope.py",
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/tools/install/complete-image-envelope.py"
+    },
+    {
+      "bytes": 49227,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/tools/install/publish-image-generation.py",
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/tools/install/publish-image-generation.py"
+    },
+    {
+      "bytes": 2437,
+      "copied_exactly": true,
+      "path": "clt/candidate-source/tools/install/xcselect-tool-metadata.md",
+      "sha256": "9687cd59d4bdb5f47d8424ecf71bfbfa1972be539090b3ab886c440e0947d728",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-source/tools/install/xcselect-tool-metadata.md"
+    },
+    {
+      "bytes": 1097,
+      "copied_exactly": true,
+      "path": "clt/final-source/cmake/darling_clt_directories.cmake",
+      "sha256": "a13c416fcc2c44eba8c5880bc4b7062e9b0b40fe272753d44293d7a8cb31ea85",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-source/cmake/darling_clt_directories.cmake"
+    },
+    {
+      "bytes": 18865,
+      "copied_exactly": true,
+      "path": "clt/final-source/cmake/darling_guest_metadata.cmake",
+      "sha256": "b09d3943146fa2264cfe8e03e0be7a39ca89297a70396c9922b1ab388ea393a4",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-source/cmake/darling_guest_metadata.cmake"
+    },
+    {
+      "bytes": 26238,
+      "copied_exactly": true,
+      "path": "clt/final-source/src/CMakeLists.txt",
+      "sha256": "7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-source/src/CMakeLists.txt"
+    },
+    {
+      "bytes": 570,
+      "copied_exactly": true,
+      "path": "clt/final-source/src/clt/CMakeLists.txt",
+      "sha256": "8bae15421eb4689224aa7f1c0ea0ef948403b59340cda66cb37a75b3b4c8e969",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-source/src/clt/CMakeLists.txt"
+    },
+    {
+      "bytes": 114342,
+      "copied_exactly": true,
+      "path": "clt/final-source/tests/guest-metadata-declarations.py",
+      "sha256": "8e5cfdc3ede3fcf04efcca8c994a373fb3af7a190091c0dca81a6f3cb9be514d",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-source/tests/guest-metadata-declarations.py"
+    },
+    {
+      "bytes": 4931,
+      "copied_exactly": true,
+      "path": "clt/final-source/tools/install/clt-tool-metadata.md",
+      "sha256": "e5b087541b6d78d1cf893161a6530b49a9fe82ce9921aa103b91da6e2e872f50",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/final-source/tools/install/clt-tool-metadata.md"
+    },
+    {
+      "bytes": 1097,
+      "copied_exactly": true,
+      "path": "clt/initial-candidate/cmake/darling_clt_directories.cmake",
+      "sha256": "a13c416fcc2c44eba8c5880bc4b7062e9b0b40fe272753d44293d7a8cb31ea85",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-candidate/cmake/darling_clt_directories.cmake"
+    },
+    {
+      "bytes": 26163,
+      "copied_exactly": true,
+      "path": "clt/initial-candidate/src/CMakeLists.txt",
+      "sha256": "c4aeb3ae3cebffa049a98a028c51fe9d14711dec320ff57a87e15fd44a07a400",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-candidate/src/CMakeLists.txt"
+    },
+    {
+      "bytes": 570,
+      "copied_exactly": true,
+      "path": "clt/initial-candidate/src/clt/CMakeLists.txt",
+      "sha256": "8bae15421eb4689224aa7f1c0ea0ef948403b59340cda66cb37a75b3b4c8e969",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-candidate/src/clt/CMakeLists.txt"
+    },
+    {
+      "bytes": 111878,
+      "copied_exactly": true,
+      "path": "clt/initial-candidate/tests/guest-metadata-declarations.py",
+      "sha256": "a3bf6caafd08bd1c20faefefa7a46bec5067df9bf8d42ba9fcc2fa6cb4a5247e",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-candidate/tests/guest-metadata-declarations.py"
+    },
+    {
+      "bytes": 9796,
+      "copied_exactly": true,
+      "path": "clt/initial-failure-source/CMakeLists.txt",
+      "sha256": "fbf86b1df13faaf0779217a5f85661c0c2fb723e159d3784d4f75a3acb3a3946",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-failure-source/CMakeLists.txt"
+    },
+    {
+      "bytes": 271,
+      "copied_exactly": true,
+      "path": "clt/initial-failure-source/selection/CMakeLists.txt",
+      "sha256": "ba3f3d7bbb9957671732a2565512184fbcd0329164e4ff1e54d6a57bc21f5c98",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-failure-source/selection/CMakeLists.txt"
+    },
+    {
+      "bytes": 570,
+      "copied_exactly": true,
+      "path": "clt/initial-failure-source/selection/clt/CMakeLists.txt",
+      "sha256": "8bae15421eb4689224aa7f1c0ea0ef948403b59340cda66cb37a75b3b4c8e969",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/initial-failure-source/selection/clt/CMakeLists.txt"
+    },
+    {
+      "bytes": 7758,
+      "copied_exactly": true,
+      "path": "clt/predecessor-native-observation/commands.json",
+      "sha256": "4c1879f358afa6227663c0aa2edcf645a61801515e8380a055812db4b78b33fc",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/predecessor-native-observation/commands.json"
+    },
+    {
+      "bytes": 3918,
+      "copied_exactly": true,
+      "path": "clt/predecessor-native-observation/core.json",
+      "sha256": "101c638aecdddb6a9028da7b26bda6862ae0f4a482d6a08cd2571d7163a0e2d7",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/predecessor-native-observation/core.json"
+    },
+    {
+      "bytes": 111,
+      "copied_exactly": true,
+      "path": "clt/predecessor-native-observation/generation.manifest",
+      "sha256": "84ca07c100b8677f2a695e29e9913b1cf790671b43336c3f2810ede2e66ba7c0",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/predecessor-native-observation/generation.manifest"
+    },
+    {
+      "bytes": 7707,
+      "copied_exactly": true,
+      "path": "clt/predecessor-native-observation/receipt.json",
+      "sha256": "98bece4a4d0404097211c102011dd97ec36dada15b552af54a6a315caef0133f",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/predecessor-native-observation/receipt.json"
+    },
+    {
+      "bytes": 259,
+      "copied_exactly": true,
+      "path": "clt/candidate-native-observation/cli.json",
+      "sha256": "0b37f9139c6b948eac39611bf38c30d2c0514dcbe59466629e8ae78dd3345e59",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-native-observation/cli.json"
+    },
+    {
+      "bytes": 7853,
+      "copied_exactly": true,
+      "path": "clt/candidate-native-observation/commands.json",
+      "sha256": "0d5ad606bcfd024df6758d57c2ef0e631c00fd95a5d7f0f6ce9063a95ee17d10",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-native-observation/commands.json"
+    },
+    {
+      "bytes": 4295,
+      "copied_exactly": true,
+      "path": "clt/candidate-native-observation/core.json",
+      "sha256": "4fc63df52a05723be447fe9d3a3267396edc70ea8dad249a870bc780098bbcc9",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-native-observation/core.json"
+    },
+    {
+      "bytes": 185,
+      "copied_exactly": true,
+      "path": "clt/candidate-native-observation/generation.manifest",
+      "sha256": "2c585987b4671bf7a9d8e35e946d8e0819d14eb165d86a502d57de6a4d176aac",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-native-observation/generation.manifest"
+    },
+    {
+      "bytes": 7650,
+      "copied_exactly": true,
+      "path": "clt/candidate-native-observation/receipt.json",
+      "sha256": "a505ba437174323f8e0b419615c23a6140308f968113059c630fe84e2d8cfa65",
+      "source": "/workspace/scratch/b727ada4b839/cli-installation-policy/candidate-native-observation/receipt.json"
+    },
+    {
+      "bytes": 2883,
+      "copied_exactly": true,
+      "path": "process/cmake-build-attempt-1.log",
+      "sha256": "aaf762af51dcd3742712814a3ad96f27afb2bb9a59bedf8cddf9afb0ee069c4c",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build-attempt-1.log"
+    },
+    {
+      "bytes": 2986,
+      "copied_exactly": true,
+      "path": "process/cmake-build-attempt-2.log",
+      "sha256": "0722550aa1ae3be125bd4606c81f69414c8f120fa5be1370faa1f0c7b05c674f",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build-attempt-2.log"
+    },
+    {
+      "bytes": 455,
+      "copied_exactly": true,
+      "path": "process/cmake-build-attempt-3.log",
+      "sha256": "68649fe352615b1f552e3dd3493bc07a6a969c104677f40117105aef8c54a89c",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build-attempt-3.log"
+    },
+    {
+      "bytes": 158,
+      "copied_exactly": true,
+      "path": "process/cmake-configure-final.log",
+      "sha256": "1c2772a9f27ae514815ab1f65190443a62fdf52cb7403a37af92254c22066336",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-configure-final.log"
+    },
+    {
+      "bytes": 744,
+      "copied_exactly": true,
+      "path": "process/cmake-configure.log",
+      "sha256": "81d5fb8eb4144e66d5739110b23dd0b7c91c160c0b400742f183a03cae256129",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-configure.log"
+    },
+    {
+      "bytes": 8773,
+      "copied_exactly": true,
+      "path": "process/corrected-run.log",
+      "sha256": "cc5ba8112b02683eb330d564155b99b52c4fa06b1286abc81b9a0dfa0ce0ebf9",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/corrected-run.log"
+    },
+    {
+      "bytes": 389,
+      "copied_exactly": true,
+      "path": "process/ctest-explicit-publisher.log",
+      "sha256": "bafff53eba482b290fa5e196ed530dce81ad2f6932954b868223f2b94bce1458",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/ctest-explicit-publisher.log"
+    },
+    {
+      "bytes": 389,
+      "copied_exactly": true,
+      "path": "process/ctest-final-wrapper.log",
+      "sha256": "4bdc6506a07336e0888b09f218ddce21f6cd7858d74d778a853692c7eadbd018",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/ctest-final-wrapper.log"
+    },
+    {
+      "bytes": 389,
+      "copied_exactly": true,
+      "path": "process/ctest-final.log",
+      "sha256": "a8adf6b3fe36a524d173f7c9d3d4d53509284810097c3cd3b1e88d6628be1231",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/ctest-final.log"
+    },
+    {
+      "bytes": 3110,
+      "copied_exactly": true,
+      "path": "process/final-candidate-manifest.json",
+      "sha256": "0b199572a7af95a0474bec69f9ab738b2f2f77f18a87ed942f045f429fdbc0fb",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/final-candidate-manifest.json"
+    },
+    {
+      "bytes": 10565,
+      "copied_exactly": true,
+      "path": "process/final-sanitizers.log",
+      "sha256": "d42382f7342528492689759e8f4c16097d53b850227e958d60c548ed6531e63e",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/final-sanitizers.log"
+    },
+    {
+      "bytes": 55745,
+      "copied_exactly": true,
+      "path": "process/final-source-after.json",
+      "sha256": "275a7e7aec611ecf9e43ac0dcf9c92254d327d9ed35825f9b554956668585f8f",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/final-source-after.json"
+    },
+    {
+      "bytes": 55503,
+      "copied_exactly": true,
+      "path": "process/final-source-before.json",
+      "sha256": "fcbdf6a872c64cfc948f87074124270fbedec26b90daff6a1ede0a53cd98520f",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/final-source-before.json"
+    },
+    {
+      "bytes": 12660,
+      "copied_exactly": true,
+      "path": "process/independent-review.json",
+      "sha256": "b9d59013f422446197b96c615c791cfac0e805d80ff2f43342c7ee4e496b5b84",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/independent-review.json"
+    },
+    {
+      "bytes": 3899,
+      "copied_exactly": true,
+      "path": "process/initial-run.log",
+      "sha256": "d0ed035dfb257b3c889eeec75591a026c03164b0cfaf6033e9dada856fe9274a",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/initial-run.log"
+    },
+    {
+      "bytes": 10565,
+      "copied_exactly": true,
+      "path": "process/lifetime-corrected-controls.log",
+      "sha256": "d42382f7342528492689759e8f4c16097d53b850227e958d60c548ed6531e63e",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/lifetime-corrected-controls.log"
+    },
+    {
+      "bytes": 10565,
+      "copied_exactly": true,
+      "path": "process/lifetime-predecessor-controls.log",
+      "sha256": "1ce8cee785dc79568050f1541bba6a47ce20f9df6d4b2e0ebd0f0089bca49302",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/lifetime-predecessor-controls.log"
+    },
+    {
+      "bytes": 379,
+      "copied_exactly": true,
+      "path": "process/missing-publisher-control.json",
+      "sha256": "b43083eedd0ef05c6e7fb1f4b7635f38ff89d2fbe9199645a824157301168df2",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/missing-publisher-control.json"
+    },
+    {
+      "bytes": 3955,
+      "copied_exactly": true,
+      "path": "process/receipt.json",
+      "sha256": "1a3add590ed2233fe49aeb76a41fa9e2f91ba2662701bfaf0cddb5ad1e0f8973",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/receipt.json"
+    },
+    {
+      "bytes": 485,
+      "copied_exactly": true,
+      "path": "process/cmake-fixture/CMakeLists.txt",
+      "sha256": "07f61a511ca2da157d7f11b8d0c7bfa17e3f65d23fb059fd943b2b584b96b3ec",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-fixture/CMakeLists.txt"
+    },
+    {
+      "bytes": 18178,
+      "copied_exactly": true,
+      "path": "process/cmake-build-observations/CMakeCache.txt",
+      "sha256": "7a8e97114fd87a74d3f64b27582efc2f31f2103bac644c6e42a7581254eafd05",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/CMakeCache.txt"
+    },
+    {
+      "bytes": 46741,
+      "copied_exactly": true,
+      "path": "process/cmake-build-observations/server-tests/CTestTestfile.cmake",
+      "sha256": "51d13e181e2d205aaf000c7c69ee15ad0c1a0836fc64a523f04ba58182038633",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/CTestTestfile.cmake"
+    },
+    {
+      "bytes": 2379,
+      "copied_exactly": true,
+      "path": "process/cmake-build-observations/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/flags.make",
+      "sha256": "da90622f0870172169f73e58c045f0f8f9efe2edc52cdd2b991e9340b01d61fe",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/flags.make"
+    },
+    {
+      "bytes": 2452,
+      "copied_exactly": true,
+      "path": "process/cmake-build-observations/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/link.txt",
+      "sha256": "dd5ba1a98c89eb8b953354b50f9869b7da52d0b866aac6d2625b0df01ce136b0",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/link.txt"
+    },
+    {
+      "bytes": 3094,
+      "copied_exactly": true,
+      "path": "process/cmake-build-observations/server-tests/generated/process_filesystem_declarations.inc",
+      "sha256": "bae33f38a40289bbde224bc447e36ca6b923d50bbb8a91dd9ca3dccdaa6e39ea",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/generated/process_filesystem_declarations.inc"
+    },
+    {
+      "bytes": 432050,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/manifest.json",
+      "sha256": "873b6e2f5c009d88f90d8388cf8bb3ba9c186f920e9675e7b404e48a475ed5ea",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/manifest.json"
+    },
+    {
+      "bytes": 7587,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/CMakeLists.txt",
+      "sha256": "1ebf3aab538fdcde4c982303fb7bb2e8f7df7ecb2aadc33db2408d9434ce55f9",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/CMakeLists.txt"
+    },
+    {
+      "bytes": 1013,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/internal-include/darlingserver/filesystem-path-context.hpp",
+      "sha256": "f842160f9cc289dfe35f02afaef5f5b52e2ef5306b5efe75258edd378951eefe",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/internal-include/darlingserver/filesystem-path-context.hpp"
+    },
+    {
+      "bytes": 1917,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/internal-include/darlingserver/filesystem-process-state.hpp",
+      "sha256": "12abaecd750039ecdef8f59456c7ad0c4c8c5b63daff1b02e772bc29eb587187",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/internal-include/darlingserver/filesystem-process-state.hpp"
+    },
+    {
+      "bytes": 22310,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/internal-include/darlingserver/process.hpp",
+      "sha256": "579e6c80ffae0bff95e233117d19c9f46284cc432e6478a92797d86fde75b3f6",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/internal-include/darlingserver/process.hpp"
+    },
+    {
+      "bytes": 1084,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/src/filesystem-process-state.cpp",
+      "sha256": "6834357b08de50fc3d8b1c1b9501c72b5d9bdbbf0396f881f5817246bb707228",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/src/filesystem-process-state.cpp"
+    },
+    {
+      "bytes": 15726,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/src/process-filesystem.cpp",
+      "sha256": "04b9591fd147287ef615f34cb0f7cb07d936828db072cfe67bc9621b28963799",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/src/process-filesystem.cpp"
+    },
+    {
+      "bytes": 40150,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/tests/CMakeLists.txt",
+      "sha256": "9ce14e8204555c8a71af52368c0d5166002cbcda7b3928b94dc769ca2b571556",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/tests/CMakeLists.txt"
+    },
+    {
+      "bytes": 598,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/tests/host/process-filesystem-declarations.py",
+      "sha256": "f5924895b20abc4dfdf57cd3061867f648ee2c5aab96c9dfe304a0e504706665",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/tests/host/process-filesystem-declarations.py"
+    },
+    {
+      "bytes": 3740,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/tests/host/process-filesystem-stubs/darlingserver/process.hpp",
+      "sha256": "5ecf646e62db897b178748e1917462e13d533bfec7314ac150928649f7c8725f",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/tests/host/process-filesystem-stubs/darlingserver/process.hpp"
+    },
+    {
+      "bytes": 229,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/tests/host/process-filesystem-stubs/darlingserver/thread.hpp",
+      "sha256": "acabf388dc42ee9bf74a1c977eab7925976635e501ed48041ab76201ed2d1b71",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/tests/host/process-filesystem-stubs/darlingserver/thread.hpp"
+    },
+    {
+      "bytes": 28269,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/tests/host/process_filesystem_test.cpp",
+      "sha256": "463314e269822191926a5f3e61519480556142ae81aea069655f2c56b6932a82",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/tests/host/process_filesystem_test.cpp"
+    },
+    {
+      "bytes": 996,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/tests/process-filesystem-generation.py",
+      "sha256": "bcef1426963918f6079ec54a9fe7cc4120f74aa782b122e024360e4b74ef1ca4",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/tests/process-filesystem-generation.py"
+    },
+    {
+      "bytes": 2073,
+      "copied_exactly": true,
+      "path": "process/pre-lifetime-review/server/tests/run-process-filesystem.sh",
+      "sha256": "43c0cb155937631416e4c9a569cc1a3dfd42f11572fdfc81828a5d0143410c60",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/pre-lifetime-review/server/tests/run-process-filesystem.sh"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-v1/filesystem-process-state.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-v1/filesystem-process-state.log"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-v1/process-filesystem.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-v1/process-filesystem.log"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-v1/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-v1/process.log"
+    },
+    {
+      "bytes": 9985,
+      "copied_exactly": true,
+      "path": "process-tu-compile-v1/receipt.json",
+      "sha256": "f948f572ffa705a4f5bb439830a6bf215b4bab5f58ea57ac169792f84c8177c1",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-v1/receipt.json"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-v1/thread.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-v1/thread.log"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/filesystem-process-state-dependencies.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/filesystem-process-state-dependencies.log"
+    },
+    {
+      "bytes": 890,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/filesystem-process-state.d",
+      "sha256": "6040d1ac4f52f9bce0ae5cb5844d63291e001672c8cbb5c03d7b21bfebb58311",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/filesystem-process-state.d"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/filesystem-process-state.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/filesystem-process-state.log"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/process-dependencies.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/process-dependencies.log"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/process-filesystem-dependencies.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/process-filesystem-dependencies.log"
+    },
+    {
+      "bytes": 3052,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/process-filesystem.d",
+      "sha256": "3aaa81bf280b2ed08acb47a8d5dce335a42062714c825ac9f7bce1a7aa106fe9",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/process-filesystem.d"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/process-filesystem.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/process-filesystem.log"
+    },
+    {
+      "bytes": 3835,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/process.d",
+      "sha256": "8404d94c3a6af52172bf617ea230345330ac987200a2fc15d6e86fb0b15807ca",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/process.d"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/process.log"
+    },
+    {
+      "bytes": 23543,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/receipt.json",
+      "sha256": "54d2d5079c3c729939e35265bfdfa0501a73de13dce22563bbd08286392ffbc9",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/receipt.json"
+    },
+    {
+      "bytes": 9952,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/sources-after.json",
+      "sha256": "eb9cefb5f0425e019edb2a41523ce0bb2e424437292363e40469f6885b84d82f",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/sources-after.json"
+    },
+    {
+      "bytes": 9952,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/sources-before.json",
+      "sha256": "eb9cefb5f0425e019edb2a41523ce0bb2e424437292363e40469f6885b84d82f",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/sources-before.json"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/thread-dependencies.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/thread-dependencies.log"
+    },
+    {
+      "bytes": 4242,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/thread.d",
+      "sha256": "98fe514c2d029d9576f647f719d0f435b192c4569efda95737aac02717f4295d",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/thread.d"
+    },
+    {
+      "bytes": 0,
+      "copied_exactly": true,
+      "path": "process-tu-compile-final/thread.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b727ada4b839/process-tu-compile-final/thread.log"
+    },
+    {
+      "bytes": 1397,
+      "copied_exactly": true,
+      "path": "server-publication/prepared.json",
+      "sha256": "5c74984392123aca71439d1469a38c4cfe822d6b6ca423cbbb3511688eae2ba5",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-publication/prepared.json"
+    },
+    {
+      "bytes": 2398,
+      "copied_exactly": true,
+      "path": "server-publication/remote-commit.json",
+      "sha256": "82a723822f109d47cbb4e66087ccba38000f2dcd6056e03c97e3a6a0454b287b",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-publication/remote-commit.json"
+    },
+    {
+      "bytes": 569,
+      "copied_exactly": true,
+      "path": "server-publication/publication.json",
+      "sha256": "dfd8e2f72bbd4a0202553f1064d20c4f3d39e0ec0facbf15602e51de91d35ee4",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-publication/publication.json"
+    },
+    {
+      "bytes": 7750,
+      "copied_exactly": true,
+      "path": "process/execution-metadata.json",
+      "sha256": "cfc41a37ce994ca51dc6af2ea670136d8bf19cec266ccc3f318bc50d0ea2b6d2",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/execution-metadata.json"
+    },
+    {
+      "bytes": 16629,
+      "copied_exactly": true,
+      "path": "process/next-runtime-unit-assessment.json",
+      "sha256": "a21a3225ec83a54da9028b629a3677183a32f3e5c8d6a96955dc14ab457e7a3d",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/next-runtime-unit-assessment.json"
+    },
+    {
+      "bytes": 11681,
+      "copied_exactly": true,
+      "path": "process/cmake-build-observations/Testing/Temporary/LastTest.log",
+      "sha256": "b6cc6d4d0d4d1ca1964172d4eadfb26f7e04320ff5a57d1766bf8f8811e11fc3",
+      "source": "/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/Testing/Temporary/LastTest.log"
+    }
+  ],
+  "kind": "process-clt-cctools-composition-evidence",
+  "limits": {
+    "guest_execution": false,
+    "production_activation": false,
+    "replacement_qualified": false,
+    "whole_image_complete": false
+  },
+  "preservation": {
+    "initial_process_fixture_failure": "Exact log retained; no separate exact initial fixture source snapshot exists. Pre-lifetime snapshot is later and is not represented as that initial failing source.",
+    "normal_build": "Independent historical tuple; continuing outside this component evidence set.",
+    "pre_lifetime_candidate_selected_files": [
+      "CMakeLists.txt",
+      "internal-include/darlingserver/filesystem-path-context.hpp",
+      "internal-include/darlingserver/filesystem-process-state.hpp",
+      "internal-include/darlingserver/process.hpp",
+      "src/filesystem-process-state.cpp",
+      "src/process-filesystem.cpp",
+      "tests/CMakeLists.txt",
+      "tests/host/process-filesystem-declarations.py",
+      "tests/host/process-filesystem-stubs/darlingserver/process.hpp",
+      "tests/host/process-filesystem-stubs/darlingserver/thread.hpp",
+      "tests/host/process_filesystem_test.cpp",
+      "tests/process-filesystem-generation.py",
+      "tests/run-process-filesystem.sh"
+    ],
+    "pre_lifetime_complete_original_manifest": "process/pre-lifetime-review/manifest.json",
+    "preliminary_tu_compile": "Retained separately from final source-bound compile; final run uses production headers and binds 45 non-system dependencies.",
+    "publisher_override_during_combined": "DSERVER_IMAGE_PUBLISHER_ROOT absent, observed during combined execution and acceptance replay.",
+    "unchanged_pre_lifetime_sources": "Recoverable from the named public server parent and recursive gitlinks; selected changed/new source bytes are copied here. Full local snapshot separately retained."
+  },
+  "published_server": "be08b1183f8d173bf75aeb7fee93ed572f11f8c1",
+  "root_parent": "30501b03c5079c4b1d3718ea950f580fa7366310",
+  "server_tree": "2ea84375954578d9d188d748b17f0456ac19f237",
+  "total_bytes": 2881214,
+  "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb"
+}

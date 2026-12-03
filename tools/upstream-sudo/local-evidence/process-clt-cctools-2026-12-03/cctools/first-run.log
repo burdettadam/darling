@@ -1,0 +1,48 @@
+test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) ... 
+  test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component=None) ... FAIL
+  test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component='core') ... FAIL
+test_changed_producer_output_cannot_complete_using_old_authored_name (__main__.CctoolsMetadata.test_changed_producer_output_cannot_complete_using_old_authored_name) ... ok
+test_complete_fixture_checks_namespace_and_recorded_payload_bytes (__main__.CctoolsMetadata.test_complete_fixture_checks_namespace_and_recorded_payload_bytes) ... ok
+test_duplicate_declaration_and_missing_target_are_not_silently_accepted (__main__.CctoolsMetadata.test_duplicate_declaration_and_missing_target_are_not_silently_accepted) ... ok
+test_no_macho_configuration_does_not_declare_guest_outputs (__main__.CctoolsMetadata.test_no_macho_configuration_does_not_declare_guest_outputs) ... FAIL
+
+======================================================================
+FAIL: test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-cctools-metadata.py", line 150, in test_actual_producers_author_all_40_files_with_native_policy_unchanged
+    self.assertEqual(stat.S_IMODE(value.st_mode), int(mode, 8))
+AssertionError: 420 != 493
+
+======================================================================
+FAIL: test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-cctools-metadata.py", line 150, in test_actual_producers_author_all_40_files_with_native_policy_unchanged
+    self.assertEqual(stat.S_IMODE(value.st_mode), int(mode, 8))
+AssertionError: 420 != 493
+
+======================================================================
+FAIL: test_no_macho_configuration_does_not_declare_guest_outputs (__main__.CctoolsMetadata.test_no_macho_configuration_does_not_declare_guest_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-cctools-metadata.py", line 190, in test_no_macho_configuration_does_not_declare_guest_outputs
+    project = self.fixture.configure(body)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 96, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_cctools_metadata.cmake:5 (include):
+  include could not find requested file:
+
+    darling_guest_metadata
+Call Stack (most recent call first):
+  CMakeLists.txt:6 (include)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.513s
+
+FAILED (failures=3)

@@ -1,0 +1,228 @@
+{
+  "reviewer": "cli_installation_policy",
+  "status": "passed-no-blocking-findings",
+  "reviewed_sources": [
+    {
+      "path": "cmake/darling_cctools_metadata.cmake",
+      "bytes": 2210,
+      "sha256": "bc1242a9618b658cffc36329e6441ef5f667a5c7f0fed65697ee4e64280de430"
+    },
+    {
+      "path": "tests/guest-cctools-metadata.py",
+      "bytes": 12617,
+      "sha256": "891160d5bc02a2f3c0b5c6cc4789258822ed699b5b06886d946d28d52f29573e"
+    },
+    {
+      "path": "tools/install/cctools-metadata.md",
+      "bytes": 3007,
+      "sha256": "843a6732552ec3a126ab7b9dc41241bc0f7b2f84cd4cf9fb556ee4a102d259e6"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 27723,
+      "sha256": "48ef8e882bfe14b4c244238756e9de017bf33ac299be0e957aabcc285d336198"
+    },
+    {
+      "path": "src/CMakeLists.txt",
+      "bytes": 26238,
+      "sha256": "7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f"
+    }
+  ],
+  "dependency_sources": [
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 114342,
+      "sha256": "8e5cfdc3ede3fcf04efcca8c994a373fb3af7a190091c0dca81a6f3cb9be514d"
+    },
+    {
+      "path": "cmake/darling_clt_directories.cmake",
+      "bytes": 1097,
+      "sha256": "a13c416fcc2c44eba8c5880bc4b7062e9b0b40fe272753d44293d7a8cb31ea85"
+    },
+    {
+      "path": "cmake/darling_guest_metadata.cmake",
+      "bytes": 18865,
+      "sha256": "b09d3943146fa2264cfe8e03e0be7a39ca89297a70396c9922b1ab388ea393a4"
+    },
+    {
+      "path": "cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "src/clt/CMakeLists.txt",
+      "bytes": 570,
+      "sha256": "8bae15421eb4689224aa7f1c0ea0ef948403b59340cda66cb37a75b3b4c8e969"
+    },
+    {
+      "path": "cmake/darling_lib.cmake",
+      "bytes": 9634,
+      "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+    },
+    {
+      "path": "src/external/cctools/CMakeLists.txt",
+      "bytes": 326,
+      "sha256": "aa4e6af4e12f820abad3c3eb5821201b881a2431f0e0c69beb12363371efd03e"
+    },
+    {
+      "path": "src/external/cctools/misc/CMakeLists.txt",
+      "bytes": 1228,
+      "sha256": "db9bb72d0c49d22e0dcdadeefbbbdf69b5d5f9cabadad675c32ccca25e863793"
+    },
+    {
+      "path": "src/external/cctools/otool/CMakeLists.txt",
+      "bytes": 454,
+      "sha256": "ed7263545437065a9aece3c84de147adecb40495483e63d946e752725bef1ab6"
+    },
+    {
+      "path": "src/external/cctools/man/CMakeLists.txt",
+      "bytes": 1313,
+      "sha256": "d1dc9798aa1dd82349a1347bf6be5bbefede31297935b2f9a5a5dba3c8fefbae"
+    },
+    {
+      "path": "src/external/cctools/libmacho/CMakeLists.txt",
+      "bytes": 799,
+      "sha256": "98cdc0232eed153cb34b9be4ddf437a7a1fd5f672b2aab678649de03c6eef652"
+    },
+    {
+      "path": "src/external/cctools/man/bitcode_strip.1",
+      "bytes": 1038,
+      "sha256": "bff40d3c537bb18f0e6ad342e8e91cbc0d771809466e76532929bed18f048679"
+    },
+    {
+      "path": "src/external/cctools/man/check_dylib.1",
+      "bytes": 1540,
+      "sha256": "d1f2e630737bbad6f31e9c5e617adfd872c561d964b52ea1db5cba2b32c7d952"
+    },
+    {
+      "path": "src/external/cctools/man/checksyms.1",
+      "bytes": 3902,
+      "sha256": "7a5771f4753aad13e3185f2730b36e9624f3ded1a2ef968b9e723fcba5cf8e03"
+    },
+    {
+      "path": "src/external/cctools/man/cmpdylib.1",
+      "bytes": 2052,
+      "sha256": "3d73e40260baa0add96d5543e476eacd3ed553af2bf22c10a0c090a0327575cd"
+    },
+    {
+      "path": "src/external/cctools/man/codesign_allocate.1",
+      "bytes": 1460,
+      "sha256": "47aed1e92f3fb848d329a581eae73b757771ae2450a704ff71e0251023eeb3b8"
+    },
+    {
+      "path": "src/external/cctools/man/ctf_insert.1",
+      "bytes": 847,
+      "sha256": "00df62dbcfd7b40654355223eb3bc5ef367b026efe6a32f1f27f8f2ce25886d2"
+    },
+    {
+      "path": "src/external/cctools/man/indr.1",
+      "bytes": 1833,
+      "sha256": "c5d0adb3dbd4831c85f70a5678ac219a6f05adcae2eac6c752f000d1736e205c"
+    },
+    {
+      "path": "src/external/cctools/man/install_name_tool.1",
+      "bytes": 1887,
+      "sha256": "673d42aa752b7142632c0ebd251d0f533eeceb33892ebf1d1ad05e0116d0fe8b"
+    },
+    {
+      "path": "src/external/cctools/man/lipo.1",
+      "bytes": 5612,
+      "sha256": "70e8d36566eed21e120cc1c74bedd4fb59b0584b26707375ed5dc165085bdc99"
+    },
+    {
+      "path": "src/external/cctools/man/nm.1",
+      "bytes": 6085,
+      "sha256": "f50506f37bd6edb6b2aed08e496bb391daf16a2574cf9bada1d27ac00276c47b"
+    },
+    {
+      "path": "src/external/cctools/man/otool.1",
+      "bytes": 22,
+      "sha256": "d14938ea071dadf03463a80b6e82bcb8ec5bf7eea70834305b8f1c36fbab859a"
+    },
+    {
+      "path": "src/external/cctools/man/pagestuff.1",
+      "bytes": 1142,
+      "sha256": "170c467efef274578b997b3e94d624ed3ae0874f9d99c3fa1c41fdf3e3e14d30"
+    },
+    {
+      "path": "src/external/cctools/man/redo_prebinding.1",
+      "bytes": 3878,
+      "sha256": "0d4b0a4eec44cb694c5dfe3914b69fbf8891db26c2b4f9b8e8db096ba01f3ece"
+    },
+    {
+      "path": "src/external/cctools/man/seg_addr_table.1",
+      "bytes": 6353,
+      "sha256": "9610feebc44d37d4681aa8f5a55ddec6967ba06cea3b4dc1d607ec1ddb95e295"
+    },
+    {
+      "path": "src/external/cctools/man/segedit.1",
+      "bytes": 2393,
+      "sha256": "4c51e2a8364359466ed1660abd0d6e27a53c781b6ae262eb8c9763058476ced8"
+    },
+    {
+      "path": "src/external/cctools/man/size.1",
+      "bytes": 1580,
+      "sha256": "d142b8637b10e2cf345df0e9364fa8390f22ccb1ae9570af7a2588df63bc02d1"
+    },
+    {
+      "path": "src/external/cctools/man/strings.1",
+      "bytes": 4440,
+      "sha256": "528d4d0c44bff6cda27b95e6d13c6529c114387c300e1615b1cd524ac445609c"
+    },
+    {
+      "path": "src/external/cctools/man/strip.1",
+      "bytes": 8783,
+      "sha256": "7caf00b115895aed917e7a5ae52be004171e56749378ea3c6b1135aafb02c353"
+    }
+  ],
+  "source_stable": true,
+  "external_submodule": {
+    "path": "src/external/cctools",
+    "head": "8777b6dc7c4de87087c028e17db075795b3684d3",
+    "status": ""
+  },
+  "validation": {
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/tests/guest-cctools-metadata.py",
+      "-v"
+    ],
+    "cmake": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "version": "cmake version 3.31.6",
+    "exit_code": 0,
+    "seconds": 5.696,
+    "log": "independent-review-run.log",
+    "log_sha256": "8749e3ba3666a37c83cdc351300460e0961017a52f347dd4e2bc8c465d4ac7a3"
+  },
+  "findings": [],
+  "observations": [
+    "Authored 40 file records exactly match selected public producer clauses at 8777b6d: 21 executable outputs, 18 distinct manual paths, 1 final libmacho shared library. Native repeated segedit.1 install remains untouched.",
+    "Actual add_circular(macho FAT) delegates final output to add_darling_library(macho), whose PREFIX lib and SUFFIX.dylib establish authored libmacho.dylib path.",
+    "Root hook follows unconditional Mach-O core cctools inclusion after native-only return; target existence guard plus actual payload finalization detects missing/renamed output. No new producer install clause changes native bytes or modes.",
+    "Actual native install sources/output names/manual copies and component routing are exercised. Native modes are compared to unchanged producer observations, independently of explicit guest policy, correcting initial fixture assumption.",
+    "Bounded 52-entry positive includes 41 regular files; negative extra namespace and changed manual inputs fail envelope completion. No guest, whole-image, native-root-protection, or replacement qualification is claimed.",
+    "CTest registration has 60-second bounded timeout and invokes the actual new driver. The fixture requires materialized pinned cctools CMake/manual inputs; this dependency is explicit."
+  ],
+  "initial_failure_preserved": true,
+  "source_modified_by_reviewer": false,
+  "guest_execution": false,
+  "system_installation": false,
+  "replacement_qualified": false
+}

@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build
+Test project /workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build
+    Start 72: darlingserver_process_filesystem
+1/1 Test #72: darlingserver_process_filesystem ...   Passed    0.17 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.17 sec

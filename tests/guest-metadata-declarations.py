@@ -1288,6 +1288,163 @@ class GuestMetadataDeclarations(unittest.TestCase):
                                  error_prefix='Complete image declarations:', minimum='3.14')
         self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
 
+    def clt_install_composition(self, *, cli=True, macho=True):
+        # Preserve the real Mach-O return, shared-parent call, CLI selection,
+        # and complete clt producer. Only xcrun's compilation is a native stub.
+        source = (ROOT / 'src/CMakeLists.txt').read_text()
+        start = source.index('if (NOT DARLING_BUILD_MACHO)\n')
+        selection = source[start:source.index('include(PipeWire)', start)]
+        cli_start = source.index('if (COMPONENT_cli)\n')
+        cli_end = source.index('\nendif()', cli_start)
+        cli_body = source[cli_start:cli_end]
+        self.assertIn('\tadd_subdirectory(clt)\n', cli_body)
+        selection += cli_body[:cli_body.index('\tadd_subdirectory(')]
+        selection += '\tadd_subdirectory(clt)\nendif()\n'
+        producer = (ROOT / 'src/clt/CMakeLists.txt').read_text()
+        return (self.core_layout()
+                + 'set(CMAKE_MODULE_PATH ' + literal(ROOT / 'cmake') + ')\n'
+                + 'set(DARLING_BUILD_MACHO ' + ('TRUE' if macho else 'FALSE') + ')\n'
+                + 'set(COMPONENT_cli ' + ('TRUE' if cli else 'FALSE') + ')\n'
+                + 'enable_language(C)\n'
+                'set(CLT_INSTALL_STANDIN "${CMAKE_CURRENT_BINARY_DIR}/clt-standin.c")\n'
+                'file(WRITE "${CLT_INSTALL_STANDIN}" "int main(void) { return 0; }\\n")\n'
+                'function(add_darling_executable target)\n'
+                'add_executable(${target} "${CLT_INSTALL_STANDIN}")\n'
+                'endfunction()\n'
+                'file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/selection/clt")\n'
+                'file(WRITE "${CMAKE_CURRENT_SOURCE_DIR}/selection/CMakeLists.txt" ' + literal(selection) + ')\n'
+                'file(WRITE "${CMAKE_CURRENT_SOURCE_DIR}/selection/clt/CMakeLists.txt" ' + literal(producer) + ')\n'
+                'add_subdirectory(selection)\n')
+
+    def clt_parent_paths(self):
+        return {'Library/Developer', 'Library/Developer/DarlingCLT',
+                'Library/Developer/DarlingCLT/usr', 'Library/Developer/DarlingCLT/usr/bin'}
+
+    def test_clt_shared_parents_and_xcrun_preserve_components_bytes_and_output_name(self):
+        self.assertNotEqual(os.geteuid(), 0, 'this control requires an ordinary native installer')
+        project = self.configure(self.clt_install_composition())
+        self.build(project)
+        executable = project.build / 'selection/clt/xcrun'
+        executable.chmod(0o600)
+        parents = self.clt_parent_paths()
+        tool = 'Library/Developer/DarlingCLT/usr/bin/xcrun'
+        self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, {'core', 'cli'})
+        catalogs = {component: self.catalog(project.build, component) for component in ('core', 'cli')}
+        self.assertEqual({component: len(entries) for component, entries in catalogs.items()}, {'core': 46, 'cli': 1})
+        self.assertEqual(set(catalogs['cli']), {tool})
+        self.assertFalse(catalogs['core'].keys() & catalogs['cli'].keys())
+        for path in parents:
+            self.assertEqual(catalogs['core'][path],
+                             {'path': path, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        self.assertEqual(catalogs['cli'][tool],
+                         {'path': tool, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        for component in (None, 'core', 'cli', 'core_native', 'cli_gui_common'):
+            with self.subTest(component=component):
+                destination = self.install(project, component)
+                lower = destination / 'libexec/darling'
+                metadata = destination / 'share/darling/guest-metadata'
+                selected = {'core', 'cli'} if component is None else {'core', 'cli'} & {component}
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, selected)
+                for owner in selected:
+                    self.assertEqual(self.catalog(destination, owner, installed=True), catalogs[owner])
+                for path in parents:
+                    native = lower / path
+                    if not selected:
+                        self.assertFalse(native.exists() or native.is_symlink())
+                        continue
+                    value = native.lstat()
+                    self.assertTrue(stat.S_ISDIR(value.st_mode))
+                    self.assertEqual((value.st_uid, value.st_gid), (os.getuid(), os.getgid()))
+                    self.assertEqual(stat.S_IMODE(value.st_mode), 0o755)
+                native = lower / tool
+                if 'cli' in selected:
+                    value = native.lstat()
+                    self.assertTrue(stat.S_ISREG(value.st_mode))
+                    self.assertEqual((value.st_uid, value.st_gid, stat.S_IMODE(value.st_mode)),
+                                     (os.getuid(), os.getgid(), 0o755))
+                    self.assertEqual(native.read_bytes(), executable.read_bytes())
+                else:
+                    self.assertFalse(native.exists() or native.is_symlink())
+                self.assertFalse((lower / 'Library/Developer/DarlingCLT/usr/bin/xcrun_clt').exists())
+                self.assertEqual((metadata / 'generation.manifest').exists(), component is None)
+                self.assertFalse((metadata / 'payloads.manifest').exists())
+                self.assertFalse((destination / 'image.json').exists())
+
+    def test_clt_core_selection_retains_shared_parents_and_native_selection_omits_them(self):
+        for cli, macho in ((False, True), (False, False), (True, False)):
+            with self.subTest(cli=cli, macho=macho):
+                project = self.configure(self.clt_install_composition(cli=cli, macho=macho))
+                destination = self.install(project)
+                metadata = destination / 'share/darling/guest-metadata'
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, {'core'})
+                core = self.catalog(destination, installed=True)
+                self.assertEqual(len(core), 46 if macho else 42)
+                for path in self.clt_parent_paths():
+                    self.assertEqual(path in core, macho)
+                    self.assertEqual((destination / 'libexec/darling' / path).exists(), macho)
+                self.assertFalse((destination / 'libexec/darling/Library/Developer/DarlingCLT/usr/bin/xcrun').exists())
+
+    def test_clt_duplicate_parent_and_tool_declarations_refuse(self):
+        for fields in (record('Library/Developer/DarlingCLT', component='cli'),
+                       record('Library/Developer/DarlingCLT/usr/bin', kind='symlink', target='elsewhere', component='cli'),
+                       record('Library/Developer/DarlingCLT/usr/bin/xcrun', kind='file', component='core')):
+            with self.subTest(fields=fields):
+                project = self.configure(self.clt_install_composition() + call(fields), expect=False)
+                self.assertIn('duplicate physical PATH ' + dict(fields)['PATH'],
+                              ' '.join(project.result.stdout.split()))
+
+    def complete_clt_fixture(self, components):
+        return ('include(' + literal(ROOT / 'cmake/darling_complete_image.cmake') + ')\n'
+                + self.clt_install_composition() + 'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 '
+                + ' '.join('COMPONENT ' + component for component in components) + ')\n'
+                'darling_install_guest_metadata_payloads()\n')
+
+    def test_clt_complete_fixture_rejects_unknown_tool_and_changed_payload(self):
+        project = self.configure(self.complete_clt_fixture(('core', 'cli')), finalize=False, minimum='3.14')
+        self.build(project)
+        destination = self.install(project)
+        module_spec = importlib.util.spec_from_file_location('clt_envelope', ROOT / 'tools/install/complete-image-envelope.py')
+        envelope = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(envelope)
+
+        def staged(name):
+            stage = self.root / name
+            stage.mkdir(mode=0o700)
+            shutil.copytree(destination / 'libexec/darling', stage / 'tree', symlinks=True)
+            shutil.copytree(destination / 'share/darling/guest-metadata', stage / 'metadata', symlinks=True)
+            for path in (stage / 'tree', stage / 'metadata'):
+                path.chmod(0o700)
+            return stage
+
+        declarations = project.build / 'guest-image/declarations.json'
+        plan = json.loads(declarations.read_bytes())
+        self.assertEqual(plan['components'], ['cli', 'core'])
+        self.assertEqual(plan['regular_aliases'], [])
+        self.assertFalse(plan['installation_complete'])
+        receipt = envelope.complete(staged('complete-clt'), declarations, '5' * 32)
+        self.assertTrue(receipt['completed'])
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (47, 1))
+        self.assertFalse(receipt['native_root_protection_observed'])
+        for flag in envelope.contract.FALSE_QUALIFICATIONS:
+            self.assertIs(receipt[flag], False)
+        unknown = staged('unknown-clt-tool')
+        (unknown / 'tree/Library/Developer/DarlingCLT/usr/bin/unlisted').write_bytes(b'undeclared tool')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'exactly covered'):
+            envelope.complete(unknown, declarations, '6' * 32)
+        self.assertFalse((unknown / 'image.json').exists())
+        changed = staged('changed-clt-tool')
+        tool = changed / 'tree/Library/Developer/DarlingCLT/usr/bin/xcrun'
+        tool.write_bytes(tool.read_bytes() + b'changed after payload recording')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'content binding'):
+            envelope.complete(changed, declarations, '7' * 32)
+        self.assertFalse((changed / 'image.json').exists())
+
+    def test_clt_complete_cli_selection_requires_core_parents(self):
+        project = self.configure(self.complete_clt_fixture(('cli',)), finalize=False, expect=False,
+                                 error_prefix='Complete image declarations:', minimum='3.14')
+        self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+
     def test_component_selection_and_default_install(self):
         body = (call(record('private', component='core'))
                 + call(record('usr/bin/tool', 'file', mode='0755', component='cli'))
@@ -1313,6 +1470,37 @@ class GuestMetadataDeclarations(unittest.TestCase):
         project = self.configure(call(record()))
         destination = self.install(project, staged=False)
         self.assertEqual(set(self.catalog(destination, installed=True)), {'private/example'})
+
+    def test_generation_component_guard_is_independent_of_install_script_boolean_policy(self):
+        project = self.configure(call(record('core-entry', component='core'))
+                                 + call(record('cli-entry', component='cli')))
+        version = self.command(CMAKE, '--version')
+        self.assertEqual(version.returncode, 0, version.stdout)
+        parsed = re.search(r'^cmake version (\d+)\.', version.stdout)
+        self.assertIsNotNone(parsed, version.stdout)
+        # CMake 4 removed OLD CMP0012; keep exercising both supported caller
+        # contexts there, while CMake 3 also executes the old-policy control.
+        policies = ('unset', 'OLD', 'NEW') if int(parsed.group(1)) < 4 else ('unset', 'NEW')
+        for policy in policies:
+            for component in ('core', ''):
+                with self.subTest(policy=policy, component=component):
+                    # Use the actual generated installation entry point in a
+                    # caller whose boolean policy is independent of configure.
+                    wrapper = self.root / ('install-' + policy + '-' + (component or 'all') + '.cmake')
+                    body = '' if policy == 'unset' else 'cmake_policy(SET CMP0012 ' + policy + ')\n'
+                    body += ('set(COMPONENT ' + literal(component) + ')\n'
+                             'include(' + literal(project.build / 'cmake_install.cmake') + ')\n')
+                    wrapper.write_text(body)
+                    stage = self.root / ('policy-stage-' + policy + '-' + (component or 'all'))
+                    result = self.command(CMAKE, '-P', wrapper, env=dict(os.environ, DESTDIR=str(stage)))
+                    self.assertEqual(result.returncode, 0, result.stdout)
+                    metadata = stage / project.prefix.relative_to('/') / 'share/darling/guest-metadata'
+                    expected = {'core.json'} if component else {'core.json', 'cli.json', 'generation.manifest'}
+                    self.assertEqual({path.name for path in metadata.iterdir()}, expected)
+                    if not component:
+                        self.assertEqual((metadata / 'generation.manifest').read_bytes(),
+                                         (project.build / 'guest-metadata/generation.manifest').read_bytes())
+                    self.assertFalse(project.prefix.exists())
 
     def test_catalog_bytes_do_not_depend_on_prefix_or_declaration_order(self):
         declarations = [record('z-file', 'file', '1', '2', '0640', 'cli'),

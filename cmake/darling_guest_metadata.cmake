@@ -36,6 +36,13 @@ endfunction()
 # The install readback is required: an unsupported copy-mode control must fail,
 # never silently retain old bytes. Native payload install rules are unaffected.
 function(_darling_guest_metadata_install_file source component full_only)
+    # Generated install scripts may run without CMP0012. Numeric booleans keep
+    # the component guard effective under both old and new script policies.
+    if(full_only)
+        set(full_only 1)
+    else()
+        set(full_only 0)
+    endif()
     get_filename_component(filename "${source}" NAME)
     file(SHA256 "${source}" expected_digest)
     string(REPLACE "\\" "\\\\" source_literal "${source}")

@@ -20,6 +20,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 SERVER = "src/external/darlingserver"
 XNU = "src/external/xnu"
+CCTOOLS = "src/external/cctools"
 PROFILES = ("metadata", "filesystem", "exec", "packages")
 
 
@@ -42,6 +43,7 @@ def source_state(profiles):
     if {"metadata", "filesystem"} & set(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
                         "tests/framework-resource-metadata.py", "tests/installed-library-metadata.py",
+                        "tests/guest-cctools-metadata.py", "src/clt/CMakeLists.txt",
                         "tests/framework-install-ownership.py", "tests/image-generation-authority.py",
                         "tests/setcap-install.py", "src/bsdln/CMakeLists.txt", "src/bsdln/ln.c",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
@@ -82,6 +84,11 @@ def source_state(profiles):
             "OSServices", "SearchKit", "SharedFileList")]
         scopes["."] += ["src/frameworks/CoreServices/src/" + name + "/Info.plist" for name in (
             "CarbonCore", "DictionaryServices", "Metadata", "SearchKit")]
+    if "metadata" in profiles:
+        # The cctools fixture retains these actual producer and manual inputs.
+        # Tiny host outputs exercise installation, not cctools implementation.
+        scopes[CCTOOLS] = ["CMakeLists.txt", "misc/CMakeLists.txt", "otool/CMakeLists.txt",
+                           "libmacho/CMakeLists.txt", "man"]
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
                         "src/libsimple/include", "src/libsimple/src/lock.c",
@@ -195,6 +202,7 @@ def cases(profiles, tools, sanitize):
         add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
         add("framework_resource_metadata", "tests/framework-resource-metadata.py")
         add("installed_library_metadata", "tests/installed-library-metadata.py", environment={"CMAKE": cmake})
+        add("guest_cctools_metadata", "tests/guest-cctools-metadata.py", environment={"CMAKE": cmake})
         add("framework_install_ownership", "tests/framework-install-ownership.py", environment={"CMAKE": cmake})
         add("setcap_installation_staging", "tests/setcap-install.py", environment={"CMAKE": cmake})
         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
@@ -216,6 +224,8 @@ def cases(profiles, tools, sanitize):
             environment={"FILESYSTEM_IDENTITY_PROFILE_SANITIZE": "1" if sanitize else "0"})
         add("darlingserver_filesystem_path_mutations", SERVER + "/tests/run-filesystem-path-mutations.sh",
             environment={"FILESYSTEM_PATH_MUTATIONS_SANITIZE": "1" if sanitize else "0"})
+        add("darlingserver_process_filesystem", SERVER + "/tests/run-process-filesystem.sh",
+            environment={"PROCESS_FILESYSTEM_SANITIZE": "1" if sanitize else "0"})
         add("darlingserver_image_generation_authority", "tests/image-generation-authority.py",
             "--server-root", str(ROOT / SERVER),
             environment={"IMAGE_GENERATION_AUTHORITY_SANITIZE": "1" if sanitize else "0"})
@@ -367,7 +377,8 @@ def main():
         for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
                       "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE", "FILESYSTEM_AUTHORITY_SANITIZE",
                      "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "CREDENTIAL_CLIENT_SANITIZE",
-                     "IMAGE_GENERATION_AUTHORITY_SANITIZE", "SANITIZE"):
+                     "IMAGE_GENERATION_AUTHORITY_SANITIZE", "PROCESS_FILESYSTEM_SANITIZE", "SANITIZE",
+                     "DARLING_CCTOOLS_POLICY_SOURCE_ROOT"):
             environment.pop(name, None)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         for key, variable in (("cc", "CC"), ("cxx", "CXX"), ("cmake", "CMAKE")):

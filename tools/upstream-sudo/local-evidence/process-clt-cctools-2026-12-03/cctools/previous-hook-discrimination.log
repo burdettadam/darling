@@ -1,0 +1,104 @@
+test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) ... 
+  test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component=None) ... FAIL
+  test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component='core') ... FAIL
+
+======================================================================
+FAIL: test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-cctools-metadata.py", line 150, in test_actual_producers_author_all_40_files_with_native_policy_unchanged
+    self.assertEqual(set(regular), set(EXPECTED_FILES))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man1/check_dylib.1'
+'usr/share/man/man1/lipo.1'
+'usr/share/man/man1/indr.1'
+'Library/Developer/DarlingCLT/usr/bin/strip'
+'Library/Developer/DarlingCLT/usr/bin/nm'
+'Library/Developer/DarlingCLT/usr/bin/seg_addr_table'
+'Library/Developer/DarlingCLT/usr/bin/lipo'
+'Library/Developer/DarlingCLT/usr/bin/redo_prebinding'
+'Library/Developer/DarlingCLT/usr/bin/vtool'
+'usr/share/man/man1/otool.1'
+'Library/Developer/DarlingCLT/usr/bin/cmpdylib'
+'Library/Developer/DarlingCLT/usr/bin/pagestuff'
+'Library/Developer/DarlingCLT/usr/bin/strings'
+'usr/share/man/man1/codesign_allocate.1'
+'Library/Developer/DarlingCLT/usr/bin/check_dylib'
+'usr/share/man/man1/ctf_insert.1'
+'usr/share/man/man1/bitcode_strip.1'
+'usr/share/man/man1/install_name_tool.1'
+'Library/Developer/DarlingCLT/usr/bin/size'
+'usr/share/man/man1/seg_addr_table.1'
+'Library/Developer/DarlingCLT/usr/bin/otool'
+'usr/share/man/man1/segedit.1'
+'usr/share/man/man1/nm.1'
+'usr/lib/system/libmacho.dylib'
+'Library/Developer/DarlingCLT/usr/bin/segedit'
+'Library/Developer/DarlingCLT/usr/bin/install_name_tool'
+'Library/Developer/DarlingCLT/usr/bin/bitcode_strip'
+'usr/share/man/man1/pagestuff.1'
+'usr/share/man/man1/strings.1'
+'usr/share/man/man1/checksyms.1'
+'usr/share/man/man1/redo_prebinding.1'
+'Library/Developer/DarlingCLT/usr/bin/ctf_insert'
+'Library/Developer/DarlingCLT/usr/bin/codesign_allocate'
+'usr/share/man/man1/cmpdylib.1'
+'Library/Developer/DarlingCLT/usr/bin/seg_hack'
+'usr/share/man/man1/size.1'
+'Library/Developer/DarlingCLT/usr/bin/checksyms'
+'usr/share/man/man1/strip.1'
+'Library/Developer/DarlingCLT/usr/bin/indr'
+'Library/Developer/DarlingCLT/usr/bin/libtool'
+
+======================================================================
+FAIL: test_actual_producers_author_all_40_files_with_native_policy_unchanged (__main__.CctoolsMetadata.test_actual_producers_author_all_40_files_with_native_policy_unchanged) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-cctools-metadata.py", line 150, in test_actual_producers_author_all_40_files_with_native_policy_unchanged
+    self.assertEqual(set(regular), set(EXPECTED_FILES))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man1/check_dylib.1'
+'usr/share/man/man1/lipo.1'
+'usr/share/man/man1/indr.1'
+'Library/Developer/DarlingCLT/usr/bin/strip'
+'Library/Developer/DarlingCLT/usr/bin/nm'
+'Library/Developer/DarlingCLT/usr/bin/seg_addr_table'
+'Library/Developer/DarlingCLT/usr/bin/lipo'
+'Library/Developer/DarlingCLT/usr/bin/redo_prebinding'
+'Library/Developer/DarlingCLT/usr/bin/vtool'
+'usr/share/man/man1/otool.1'
+'Library/Developer/DarlingCLT/usr/bin/cmpdylib'
+'Library/Developer/DarlingCLT/usr/bin/pagestuff'
+'Library/Developer/DarlingCLT/usr/bin/strings'
+'usr/share/man/man1/codesign_allocate.1'
+'Library/Developer/DarlingCLT/usr/bin/check_dylib'
+'usr/share/man/man1/ctf_insert.1'
+'usr/share/man/man1/bitcode_strip.1'
+'usr/share/man/man1/install_name_tool.1'
+'Library/Developer/DarlingCLT/usr/bin/size'
+'usr/share/man/man1/seg_addr_table.1'
+'Library/Developer/DarlingCLT/usr/bin/otool'
+'usr/share/man/man1/segedit.1'
+'usr/share/man/man1/nm.1'
+'usr/lib/system/libmacho.dylib'
+'Library/Developer/DarlingCLT/usr/bin/segedit'
+'Library/Developer/DarlingCLT/usr/bin/install_name_tool'
+'Library/Developer/DarlingCLT/usr/bin/bitcode_strip'
+'usr/share/man/man1/pagestuff.1'
+'usr/share/man/man1/strings.1'
+'usr/share/man/man1/checksyms.1'
+'usr/share/man/man1/redo_prebinding.1'
+'Library/Developer/DarlingCLT/usr/bin/ctf_insert'
+'Library/Developer/DarlingCLT/usr/bin/codesign_allocate'
+'usr/share/man/man1/cmpdylib.1'
+'Library/Developer/DarlingCLT/usr/bin/seg_hack'
+'usr/share/man/man1/size.1'
+'Library/Developer/DarlingCLT/usr/bin/checksyms'
+'usr/share/man/man1/strip.1'
+'Library/Developer/DarlingCLT/usr/bin/indr'
+'Library/Developer/DarlingCLT/usr/bin/libtool'
+
+----------------------------------------------------------------------
+Ran 1 test in 2.349s
+
+FAILED (failures=2)

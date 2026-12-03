@@ -1,0 +1,26 @@
+test_component_selection_and_default_install (__main__.GuestMetadataDeclarations.test_component_selection_and_default_install) ... 
+  test_component_selection_and_default_install (__main__.GuestMetadataDeclarations.test_component_selection_and_default_install) (component='core') ... FAIL
+
+======================================================================
+FAIL: test_component_selection_and_default_install (__main__.GuestMetadataDeclarations.test_component_selection_and_default_install) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 1457, in test_component_selection_and_default_install
+    self.assertEqual([path.name for path in paths], [component + '.json'])
+AssertionError: Lists differ: ['generation.manifest', 'core.json'] != ['core.json']
+
+First differing element 0:
+'generation.manifest'
+'core.json'
+
+First list contains 1 additional elements.
+First extra element 1:
+'core.json'
+
+- ['generation.manifest', 'core.json']
++ ['core.json']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.043s
+
+FAILED (failures=1)

@@ -1,0 +1,23 @@
+[ 14%] Generating generated/rpc/include/darlingserver/rpc.h, generated/rpc/internal-include/darlingserver/rpc.internal.h, generated/rpc/src/rpc.c
+[ 14%] Built target dserver_test_rpc
+[ 14%] Generating generated/process_filesystem_declarations.inc
+[ 28%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-filesystem.cpp.o
+[ 28%] Building CXX object server-tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process-filesystem-stubs/darlingserver/process.hpp:6,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-filesystem.cpp:1:
+/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/generated/rpc/include/darlingserver/rpc.h:218:51: error: ‘const char* dserver_callnum_to_string(dserver_callnum_t)’ defined but not used [-Werror=unused-function]
+  218 | __attribute__((always_inline)) static const char* dserver_callnum_to_string(dserver_callnum_t callnum) {
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process-filesystem-stubs/darlingserver/process.hpp:6,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process_filesystem_test.cpp:1:
+/workspace/scratch/b727ada4b839/process-filesystem-join/cmake-build/server-tests/generated/rpc/include/darlingserver/rpc.h:218:51: error: ‘const char* dserver_callnum_to_string(dserver_callnum_t)’ defined but not used [-Werror=unused-function]
+  218 | __attribute__((always_inline)) static const char* dserver_callnum_to_string(dserver_callnum_t callnum) {
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors
+gmake[3]: *** [server-tests/CMakeFiles/dserver_process_filesystem_test.dir/build.make:99: server-tests/CMakeFiles/dserver_process_filesystem_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/process-filesystem.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+cc1plus: all warnings being treated as errors
+gmake[3]: *** [server-tests/CMakeFiles/dserver_process_filesystem_test.dir/build.make:85: server-tests/CMakeFiles/dserver_process_filesystem_test.dir/host/process_filesystem_test.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:2380: server-tests/CMakeFiles/dserver_process_filesystem_test.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:2387: server-tests/CMakeFiles/dserver_process_filesystem_test.dir/rule] Error 2
+gmake: *** [Makefile:979: dserver_process_filesystem_test] Error 2

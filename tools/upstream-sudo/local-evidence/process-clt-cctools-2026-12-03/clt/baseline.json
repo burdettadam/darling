@@ -1,0 +1,25 @@
+{
+  "root_head": "30501b03c5079c4b1d3718ea950f580fa7366310",
+  "files": [
+    {
+      "path": "src/CMakeLists.txt",
+      "bytes": 26089,
+      "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322"
+    },
+    {
+      "path": "src/clt/CMakeLists.txt",
+      "bytes": 307,
+      "sha256": "5f2094aa8eef647a69221c0b2af58db91f36a6f1b2f423f62508d87d62175942"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 101715,
+      "sha256": "7c1353b72fa91de332d4be244282f7725ab99fbf3e764cf81f4d5878df016cb9"
+    },
+    {
+      "path": "cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    }
+  ]
+}

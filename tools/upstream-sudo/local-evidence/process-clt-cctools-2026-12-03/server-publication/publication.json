@@ -1,0 +1,13 @@
+{
+  "repository": "burdettadam/darlingserver",
+  "branch": "work/sudo-runtime-foundations",
+  "parent": "269a47bd37216f9e657ecfa5159e15486fccb546",
+  "commit": "be08b1183f8d173bf75aeb7fee93ed572f11f8c1",
+  "tree": "2ea84375954578d9d188d748b17f0456ac19f237",
+  "exact_prepared_tree_verified": true,
+  "ref_readback_verified": true,
+  "force": false,
+  "local_working_tree_bytes_unchanged": true,
+  "local_prepared_commit": "716d7324f5df773b41970c13f4455b34c2f5ea0a",
+  "scope": "User's public development fork; no upstream communication or full runtime qualification"
+}

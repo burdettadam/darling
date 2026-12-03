@@ -1,0 +1,369 @@
+{
+  "source_repo": "https://github.com/darlinghq/darling-cctools",
+  "root_gitlink": "8777b6dc7c4de87087c028e17db075795b3684d3",
+  "observed_submodule_head": "8777b6dc7c4de87087c028e17db075795b3684d3",
+  "original_url": "../darling-cctools.git",
+  "component_selection": "src/CMakeLists.txt unconditionally adds external/cctools after DARLING_BUILD_MACHO guard with default component core. cli includes src/clt separately.",
+  "tools": [
+    {
+      "target": "lipo_cctools_misc",
+      "output": "lipo",
+      "path": "Library/Developer/DarlingCLT/usr/bin/lipo",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "strings_cctools_misc",
+      "output": "strings",
+      "path": "Library/Developer/DarlingCLT/usr/bin/strings",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "size_cctools_misc",
+      "output": "size",
+      "path": "Library/Developer/DarlingCLT/usr/bin/size",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "checksyms_cctools_misc",
+      "output": "checksyms",
+      "path": "Library/Developer/DarlingCLT/usr/bin/checksyms",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "indr_cctools_misc",
+      "output": "indr",
+      "path": "Library/Developer/DarlingCLT/usr/bin/indr",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "strip_cctools_misc",
+      "output": "strip",
+      "path": "Library/Developer/DarlingCLT/usr/bin/strip",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "segedit_cctools_misc",
+      "output": "segedit",
+      "path": "Library/Developer/DarlingCLT/usr/bin/segedit",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "cmpdylib_cctools_misc",
+      "output": "cmpdylib",
+      "path": "Library/Developer/DarlingCLT/usr/bin/cmpdylib",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "pagestuff_cctools_misc",
+      "output": "pagestuff",
+      "path": "Library/Developer/DarlingCLT/usr/bin/pagestuff",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "redo_prebinding_cctools_misc",
+      "output": "redo_prebinding",
+      "path": "Library/Developer/DarlingCLT/usr/bin/redo_prebinding",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "seg_addr_table_cctools_misc",
+      "output": "seg_addr_table",
+      "path": "Library/Developer/DarlingCLT/usr/bin/seg_addr_table",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "check_dylib_cctools_misc",
+      "output": "check_dylib",
+      "path": "Library/Developer/DarlingCLT/usr/bin/check_dylib",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "seg_hack_cctools_misc",
+      "output": "seg_hack",
+      "path": "Library/Developer/DarlingCLT/usr/bin/seg_hack",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "install_name_tool_cctools_misc",
+      "output": "install_name_tool",
+      "path": "Library/Developer/DarlingCLT/usr/bin/install_name_tool",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "codesign_allocate_cctools_misc",
+      "output": "codesign_allocate",
+      "path": "Library/Developer/DarlingCLT/usr/bin/codesign_allocate",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "ctf_insert_cctools_misc",
+      "output": "ctf_insert",
+      "path": "Library/Developer/DarlingCLT/usr/bin/ctf_insert",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "bitcode_strip_cctools_misc",
+      "output": "bitcode_strip",
+      "path": "Library/Developer/DarlingCLT/usr/bin/bitcode_strip",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "nm_cctools_misc",
+      "output": "nm",
+      "path": "Library/Developer/DarlingCLT/usr/bin/nm",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "libtool_cctools_misc",
+      "output": "libtool",
+      "path": "Library/Developer/DarlingCLT/usr/bin/libtool",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "vtool_cctools_misc",
+      "output": "vtool",
+      "path": "Library/Developer/DarlingCLT/usr/bin/vtool",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "misc/CMakeLists.txt"
+    },
+    {
+      "target": "otool",
+      "output": "otool",
+      "path": "Library/Developer/DarlingCLT/usr/bin/otool",
+      "type": "file",
+      "mode": "0755",
+      "component": "core",
+      "producer": "otool/CMakeLists.txt"
+    }
+  ],
+  "manual_install_list": [
+    "otool.1",
+    "nm.1",
+    "segedit.1",
+    "size.1",
+    "strip.1",
+    "cmpdylib.1",
+    "pagestuff.1",
+    "redo_prebinding.1",
+    "install_name_tool.1",
+    "codesign_allocate.1",
+    "ctf_insert.1",
+    "bitcode_strip.1",
+    "lipo.1",
+    "strings.1",
+    "checksyms.1",
+    "indr.1",
+    "segedit.1",
+    "seg_addr_table.1",
+    "check_dylib.1"
+  ],
+  "manual_unique_files": [
+    {
+      "path": "usr/share/man/man1/bitcode_strip.1",
+      "source": "man/bitcode_strip.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/check_dylib.1",
+      "source": "man/check_dylib.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/checksyms.1",
+      "source": "man/checksyms.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/cmpdylib.1",
+      "source": "man/cmpdylib.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/codesign_allocate.1",
+      "source": "man/codesign_allocate.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/ctf_insert.1",
+      "source": "man/ctf_insert.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/indr.1",
+      "source": "man/indr.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/install_name_tool.1",
+      "source": "man/install_name_tool.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/lipo.1",
+      "source": "man/lipo.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/nm.1",
+      "source": "man/nm.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/otool.1",
+      "source": "man/otool.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/pagestuff.1",
+      "source": "man/pagestuff.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/redo_prebinding.1",
+      "source": "man/redo_prebinding.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/seg_addr_table.1",
+      "source": "man/seg_addr_table.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/segedit.1",
+      "source": "man/segedit.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/size.1",
+      "source": "man/size.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/strings.1",
+      "source": "man/strings.1",
+      "mode": "0644",
+      "component": "core"
+    },
+    {
+      "path": "usr/share/man/man1/strip.1",
+      "source": "man/strip.1",
+      "mode": "0644",
+      "component": "core"
+    }
+  ],
+  "duplicate_manual_install_names": [
+    "segedit.1"
+  ],
+  "shared_library": {
+    "target": "macho",
+    "path": "usr/lib/system/libmacho.dylib",
+    "mode": "0755",
+    "component": "core",
+    "producer": "libmacho/CMakeLists.txt",
+    "note": "Install via plain TARGETS clause; output properties originate add_circular helper. Verify actual target output properties before authoring."
+  },
+  "licenses": "Existing configured public Darling source. No implementation source inspection performed.",
+  "actual_install_run": false,
+  "source_bindings": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 326,
+      "sha256": "aa4e6af4e12f820abad3c3eb5821201b881a2431f0e0c69beb12363371efd03e"
+    },
+    {
+      "path": "misc/CMakeLists.txt",
+      "bytes": 1228,
+      "sha256": "db9bb72d0c49d22e0dcdadeefbbbdf69b5d5f9cabadad675c32ccca25e863793"
+    },
+    {
+      "path": "otool/CMakeLists.txt",
+      "bytes": 454,
+      "sha256": "ed7263545437065a9aece3c84de147adecb40495483e63d946e752725bef1ab6"
+    },
+    {
+      "path": "man/CMakeLists.txt",
+      "bytes": 1313,
+      "sha256": "d1dc9798aa1dd82349a1347bf6be5bbefede31297935b2f9a5a5dba3c8fefbae"
+    },
+    {
+      "path": "libmacho/CMakeLists.txt",
+      "bytes": 799,
+      "sha256": "98cdc0232eed153cb34b9be4ddf437a7a1fd5f672b2aab678649de03c6eef652"
+    }
+  ]
+}

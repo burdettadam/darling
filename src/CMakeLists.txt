@@ -265,6 +265,9 @@ if (NOT DARLING_BUILD_MACHO)
 endif()
 set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
 
+include(darling_clt_directories)
+darling_install_guest_clt_directories()
+
 include(PipeWire)
 
 add_definitions(
@@ -692,6 +695,8 @@ add_subdirectory(external/libcxx)
 
 add_subdirectory(external/libdispatch)
 add_subdirectory(external/cctools)
+include(darling_cctools_metadata)
+darling_declare_guest_cctools_metadata()
 
 #
 # end core components with C++

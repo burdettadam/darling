@@ -1,0 +1,105 @@
+{
+  "kind": "development-process-filesystem-join-validation",
+  "parent": "269a47bd37216f9e657ecfa5159e15486fccb546",
+  "candidate_files": 15,
+  "source_scope_files": 328,
+  "controls": {
+    "earlier_candidate": {
+      "passed": 134,
+      "total": 146,
+      "failed": 12,
+      "log": "lifetime-predecessor-controls.log"
+    },
+    "corrected": {
+      "passed": 146,
+      "total": 146,
+      "log": "lifetime-corrected-controls.log"
+    },
+    "asan_ubsan": {
+      "passed": 146,
+      "total": 146,
+      "leak_scanning": false,
+      "log": "final-sanitizers.log"
+    },
+    "ctest": {
+      "passed": 1,
+      "total": 1,
+      "log": "ctest-final-wrapper.log"
+    },
+    "missing_publisher": "missing-publisher-control.json"
+  },
+  "preserved_initial_failures": {
+    "initial-run.log": "Test reused authority after an allocation refusal during native verification had correctly poisoned it; corrected control now injects before native create. No production verification behavior weakened.",
+    "cmake-build-attempt-1.log": "Strict target initially treated generated RPC header as ordinary include; changed only generated RPC include to SYSTEM, matching standalone runner."
+  },
+  "compiled_inputs_unchanged_during_final_validation": true,
+  "later_review_changes": [
+    "tests/CMakeLists.txt",
+    "tests/process-filesystem-generation.py",
+    "tests/process-filesystem.md",
+    "tests/run-process-filesystem.sh"
+  ],
+  "later_review_execution": "ctest-final-wrapper.log",
+  "production_activation": false,
+  "guest_execution": false,
+  "replacement_qualified": false,
+  "limits": [
+    "Process and Thread native registration/lifetime use explicit host containers; actual new production translation units, state, task credential code and retained authority are linked.",
+    "Primary Process/Thread-header translation-unit validation is separate, supplied by root.",
+    "No fork-boundary inheritance, successful exec descriptor handling, public authenticated route, native FD import/export, fileport or mmap activation."
+  ],
+  "files": {
+    "initial-run.log": {
+      "bytes": 3899,
+      "sha256": "d0ed035dfb257b3c889eeec75591a026c03164b0cfaf6033e9dada856fe9274a"
+    },
+    "corrected-run.log": {
+      "bytes": 8773,
+      "sha256": "cc5ba8112b02683eb330d564155b99b52c4fa06b1286abc81b9a0dfa0ce0ebf9"
+    },
+    "lifetime-predecessor-controls.log": {
+      "bytes": 10565,
+      "sha256": "1ce8cee785dc79568050f1541bba6a47ce20f9df6d4b2e0ebd0f0089bca49302"
+    },
+    "lifetime-corrected-controls.log": {
+      "bytes": 10565,
+      "sha256": "d42382f7342528492689759e8f4c16097d53b850227e958d60c548ed6531e63e"
+    },
+    "final-sanitizers.log": {
+      "bytes": 10565,
+      "sha256": "d42382f7342528492689759e8f4c16097d53b850227e958d60c548ed6531e63e"
+    },
+    "cmake-build-attempt-1.log": {
+      "bytes": 2883,
+      "sha256": "aaf762af51dcd3742712814a3ad96f27afb2bb9a59bedf8cddf9afb0ee069c4c"
+    },
+    "cmake-build-attempt-2.log": {
+      "bytes": 2986,
+      "sha256": "0722550aa1ae3be125bd4606c81f69414c8f120fa5be1370faa1f0c7b05c674f"
+    },
+    "cmake-build-attempt-3.log": {
+      "bytes": 455,
+      "sha256": "68649fe352615b1f552e3dd3493bc07a6a969c104677f40117105aef8c54a89c"
+    },
+    "ctest-final-wrapper.log": {
+      "bytes": 389,
+      "sha256": "4bdc6506a07336e0888b09f218ddce21f6cd7858d74d778a853692c7eadbd018"
+    },
+    "missing-publisher-control.json": {
+      "bytes": 379,
+      "sha256": "b43083eedd0ef05c6e7fb1f4b7635f38ff89d2fbe9199645a824157301168df2"
+    },
+    "final-candidate-manifest.json": {
+      "bytes": 3110,
+      "sha256": "0b199572a7af95a0474bec69f9ab738b2f2f77f18a87ed942f045f429fdbc0fb"
+    },
+    "final-source-before.json": {
+      "bytes": 55503,
+      "sha256": "fcbdf6a872c64cfc948f87074124270fbedec26b90daff6a1ede0a53cd98520f"
+    },
+    "final-source-after.json": {
+      "bytes": 55745,
+      "sha256": "275a7e7aec611ecf9e43ac0dcf9c92254d327d9ed35825f9b554956668585f8f"
+    }
+  }
+}

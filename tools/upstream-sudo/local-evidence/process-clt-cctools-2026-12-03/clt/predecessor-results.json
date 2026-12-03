@@ -1,0 +1,38 @@
+{
+  "source_commit": "30501b03c5079c4b1d3718ea950f580fa7366310",
+  "tested_candidate_test_sha256": "c86103b7161bd253cef310dbeac2ad764d10a671bcb0e86cea77ae39d0d6dd46",
+  "runs": [
+    {
+      "label": "clt",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py",
+        "-v",
+        "-k",
+        "generation_component_guard"
+      ],
+      "exit_code": 1,
+      "seconds": 3.627,
+      "log": "predecessor-clt.log",
+      "log_sha256": "2e8cb60736842d87b1e7be3f3b176786442280287499f0f1b5e9e67b4d9c84ae"
+    },
+    {
+      "label": "boolean-policy",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/b727ada4b839/cli-installation-policy/exact-predecessor/tests/guest-metadata-declarations.py",
+        "-v",
+        "-k",
+        "generation_component_guard"
+      ],
+      "exit_code": 1,
+      "seconds": 0.151,
+      "log": "predecessor-policy-guard.log",
+      "log_sha256": "0615a287f688ab9ab4ba11b3f0229ec071eee8f303708d29e68c10acb2f68b65"
+    }
+  ]
+}
