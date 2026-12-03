@@ -107,9 +107,9 @@ The unchanged ownership-input fixture originally rejected the newly required
 release operation. It still rejects native owner/group/mode mutation calls and
 retains every previous expected result.
 
-The root acceptance ledger now requires `xnu_vchroot_object_metadata` alongside
-all previous component names and the original 128 cases: **143 required host
-tests**. Both standalone component CTest and the complete matched source build
+The sixteenth root acceptance ledger requires `xnu_vchroot_object_metadata`
+alongside all previous component names and the original 128 cases: **143
+required host tests**. Both standalone component CTest and the complete matched source build
 use the same driver. A failed or blocked driver remains a failed test. The
 candidate's full CI result must be recorded separately on its exact root tree
 and component gitlinks; local evidence is not that result.
@@ -148,6 +148,21 @@ unset selection with default `cc`, explicitly empty selection with a verified
 unusable `CC_FOR_BUILD`. The component README provides the commands and exact
 observations. These local results do not amend candidate 16's failure or supply
 the next full composed execution.
+
+## Seventeenth composed execution
+
+The [seventeenth candidate](SEVENTEENTH-CANDIDATE-RESULTS.md), root
+`bc011b4585fea54af2705c1f1099c0caccdd7faa`, pins the corrected XNU `539e2b98`
+with server `835fcaa7` and unchanged Libinfo `52801f36`. Its complete source
+build and installation passed, as did all 144 required host cases.
+`xnu_vchroot_object_metadata` passed in 1.28 seconds, executing the fixture that
+candidate 16 could not compile. The existing exec transport control also passed.
+
+Both unchanged-sudo 32-case recipe suites passed. The overall ledger returned
+to 9 passed, 10 failed and 5 not run; guest ownership and privileged-entry
+prerequisites still fail. This full execution validates the corrected host
+registration without granting the shared operation authority or qualifying the
+remaining guest filesystem and credential paths.
 
 ## Deliberate limits and next boundary
 

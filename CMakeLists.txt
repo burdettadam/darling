@@ -124,6 +124,7 @@ set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 include(clang_version_check)
 include(InstallSymlink)
+include(darling_guest_metadata)
 include(darling_android)
 include(MacroEnsureOutOfSourceBuild)
 include(dsym)
@@ -290,6 +291,10 @@ if (Python3_Interpreter_FOUND)
 			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/swift-toolchain.py)
 	add_test(NAME install_symlink
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/install-symlink.py)
+	add_test(NAME guest_metadata_declarations
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/guest-metadata-declarations.py)
+	set_tests_properties(guest_metadata_declarations PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME android_layout
 		COMMAND ${CMAKE_COMMAND} -P ${CMAKE_SOURCE_DIR}/tests/android-layout.cmake)
 	add_test(NAME architecture
@@ -447,6 +452,38 @@ InstallSymlink(/Volumes/SystemRoot/usr/share/zoneinfo ${CMAKE_INSTALL_PREFIX}/li
 InstallSymlink(/usr/share/zoneinfo ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/var/db/timezone/zoneinfo)
 
 install(DIRECTORY DESTINATION libexec/darling/Library/Preferences)
+
+# Explicit intended guest metadata for the literal base-image declarations above.
+# These are physical names in the lower image, not guest aliases: installation
+# through var/root and var/run reaches private/var/root and private/var/run.
+# No metadata is inferred from native ownership, modes, host exports, or names.
+# Unlisted objects (including implicit parents and the Android-only link) remain
+# outside this partial declaration catalog. Nothing consumes it as authority yet.
+foreach(guest_directory IN ITEMS
+	private private/etc private/var Volumes Volumes/SystemRoot proc
+	private/var/root private/var/run usr usr/local usr/local/share Library/Preferences)
+	darling_declare_guest_metadata(PATH "${guest_directory}" TYPE directory
+		UID 0 GID 0 MODE 0755 COMPONENT core)
+endforeach()
+foreach(guest_directory IN ITEMS private/tmp private/var/tmp)
+	darling_declare_guest_metadata(PATH "${guest_directory}" TYPE directory
+		UID 0 GID 0 MODE 1777 COMPONENT core)
+endforeach()
+darling_declare_guest_metadata(PATH etc TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/etc)
+darling_declare_guest_metadata(PATH var TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/var)
+darling_declare_guest_metadata(PATH tmp TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET private/tmp)
+darling_declare_guest_metadata(PATH dev TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/dev)
+darling_declare_guest_metadata(PATH private/etc/resolv.conf TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/resolv.conf)
+darling_declare_guest_metadata(PATH private/etc/machine-id TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/machine-id)
+darling_declare_guest_metadata(PATH private/etc/nsswitch.conf TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/nsswitch.conf)
+darling_declare_guest_metadata(PATH System/Volumes/Data TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET ../..)
+darling_declare_guest_metadata(PATH Volumes/DarlingEmulatedDrive TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /)
+darling_declare_guest_metadata(PATH private/var/run/syslog TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /dev/log)
+darling_declare_guest_metadata(PATH private/etc/mtab TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /proc/self/mounts)
+darling_declare_guest_metadata(PATH private/etc/localtime TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/etc/localtime)
+darling_declare_guest_metadata(PATH usr/share/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /Volumes/SystemRoot/usr/share/zoneinfo)
+darling_declare_guest_metadata(PATH private/var/db/timezone/zoneinfo TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core TARGET /usr/share/zoneinfo)
+darling_install_guest_metadata_declarations()
 
 if(NOT DEBIAN_PACKAGING)
 	# only for direct installs; staged (DESTDIR) installs are packaging and must not touch running instances

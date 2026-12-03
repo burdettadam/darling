@@ -1,0 +1,176 @@
+# Installation guest metadata declarations
+
+Ordinary Darling installation now has an explicit source for a bounded subset
+of its **intended guest UID, GID, and mode**. The
+[declaration module](darling_guest_metadata.cmake) produces a deterministic
+catalog per installation component. The catalog is build data: every entry is
+still unadmitted, and no runtime filesystem or executable policy consumes it.
+
+This producer is part of normal CMake installation. It has no dependency on a
+qualified sudo stage, a running guest, or prerequisite sudo results. It reads no
+native file ownership or mode to determine the guest values. Production of the
+catalog requires only CMake; Python is used by the focused host controls.
+
+## Declaring an installation object
+
+Authors declare the intended values explicitly beside the corresponding
+installation work:
+
+```cmake
+install(FILES example.conf DESTINATION libexec/darling/private/etc COMPONENT core)
+darling_declare_guest_metadata(
+    PATH private/etc/example.conf TYPE file
+    UID 0 GID 0 MODE 0644 COMPONENT core)
+
+InstallSymlink(private/etc "${CMAKE_INSTALL_PREFIX}/libexec/darling/etc" COMPONENT core)
+darling_declare_guest_metadata(
+    PATH etc TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT core
+    TARGET private/etc)
+```
+
+The declaration does not create, inspect, chmod, or chown the described object.
+Its native installation command remains responsible for the payload. At the end
+of ordinary installation declarations, call
+`darling_install_guest_metadata_declarations()` once. Later declarations or a
+second finalization are errors.
+
+`PATH`, `TYPE`, `UID`, `GID`, `MODE`, and `COMPONENT` are mandatory; no defaults
+are inferred. `TARGET` is mandatory for a symlink and forbidden for other types.
+Unknown or repeated argument keys are errors. The API preserves literal quoted
+or bracketed CMake arguments, including semicolons, quotes, backslashes, spaces,
+`${...}`, and `@...@` text. It JSON-escapes string data without evaluating it.
+
+| Field | Contract |
+| --- | --- |
+| `PATH` | Physical name relative to the installed lower root, without a leading/trailing slash, empty component, `.` or `..` component. Nonempty printable ASCII, at most 4,095 bytes and 64 components. |
+| `TYPE` | Exactly `directory`, `file`, or `symlink`. A file declaration does not supply a content hash or describe hard-link identity. |
+| `UID`, `GID` | Canonical unsigned decimal from 0 through 4,294,967,294. Signs, leading zeroes, other numeric spellings, and the all-ones sentinel are rejected. |
+| `MODE` | Exactly four octal digits, stored as text. Special mode bits can be declared but acquire no runtime effect from this catalog. |
+| `COMPONENT` | An explicit 1–64 character name, starting with a letter or digit and containing only letters, digits, `.`, `_`, `+`, or `-`. CMake-false names are rejected because a false selected component can invoke all-components installation. |
+| `TARGET` | The literal symlink text, nonempty printable ASCII and at most 4,095 bytes. Absolute targets and `..` remain literal. The producer does not resolve, normalize, or authorize the target. |
+
+These are bounds of this declaration API, not new guest pathname or filesystem
+limits. Unsupported declarations fail configuration rather than being silently
+omitted. A configuration can contain at most 4,096 declared records.
+
+Every duplicate physical `PATH` is an error, including an identical repeated
+record or a record in another component. There is no overwrite or component
+precedence. A file or symlink cannot be the lexical ancestor of another declared
+entry. That check applies across components and in both declaration orders;
+declaring a child first cannot conceal a later incompatible ancestor. Directory
+ancestors are allowed. Implicit ancestors are remembered for conflict checking
+but do not acquire declarations of their own.
+
+The names describe the physical lower namespace. For example, ordinary
+installation creates `var -> private/var` and then installs through `var/root`.
+Its declaration explicitly names `private/var/root`. The producer does not
+translate `var/root` with host `realpath`, a guest lookup, or an alias rule.
+Declaring that child below the declared `var` symlink would be rejected.
+
+## Connected coverage and output
+
+The initial [top-level installation declarations](../CMakeLists.txt) cover
+28 literal base-image objects in component `core`: 14 directories and 14
+symlinks. The authored guest IDs are `0:0`; the authored modes are `0755` for
+ordinary directories, `1777` for the existing shared temporary directories, and
+`0777` for symlinks. The native installation commands and permissions are
+unchanged.
+
+This is partial coverage. Implicit parents such as `System` and `Library`, the
+Android-only dynamically named link, executable and framework payloads, and
+every other unlisted object remain outside the catalog. `file` is supported by
+the reusable API, but this increment does not convert target or framework
+installation helpers. A declared host-export symlink describes only its own
+intended metadata; it grants no metadata or access authority over its target.
+
+Each configured component's catalog is written to
+`<build>/guest-metadata/<component>.json` and installed under
+`<prefix>/share/darling/guest-metadata/<component>.json`, using the same explicit
+installation component. Normal `DESTDIR` staging applies. A `core_native` or
+other component-only install does not install the `core` catalog. An ordinary
+all-components install includes the configured components' catalogs.
+
+The declaration artifact has this shape:
+
+```json
+{
+  "format": 1,
+  "kind": "darling-guest-metadata-declarations",
+  "component": "core",
+  "coverage": "partial",
+  "runtime_admitted": false,
+  "entries": [
+    {"path":"private/etc","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"etc","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"private/etc"}
+  ]
+}
+```
+
+Ordering is deterministic and independent of the order of declarations,
+configuration directories, install prefix, or staging path. The implementation
+uses hashes of literal path strings only as internal configure-time keys and
+ordering values. They are not native-object keys, content hashes, or generation
+identifiers and are not emitted in the catalog. `format: 1` versions this build
+declaration artifact; it does not choose the later runtime ownership persistence
+format.
+
+## Admission, updates, and cleanup remain separate
+
+A successful configure/install operation and a well-formed catalog do not
+authenticate the declaration producer or prove that every named object exists,
+matches the declared kind, belongs to the current installation, or retains the
+same contents. A native root-owned catalog file or a digest of these bytes does
+not supply that proof either. All entries remain unadmitted, including listed
+entries. No default metadata applies to omitted entries.
+
+There is no connection yet from these files to the server's held startup
+directory references, shared metadata queries, access/open checks, ownership or
+mode changes, creation, copy-up, or executable privilege decisions. Future
+admission must bind the declarations to the actual installed generation and
+pinned objects, preserve native backing constraints and host-export boundaries,
+and use one coherent operation authority. A matching pathname cannot identify
+the origin of a pre-existing prefix or mirrored upper object.
+
+Installation update/removal is not an atomic generation protocol here. A stale
+catalog can remain after a component stops declaring objects or after direct
+uninstall: the current `tools/uninstall` does not remove this new share
+directory. Catalog presence therefore cannot establish installation presence,
+current component selection, completeness, freshness, or authority. This
+increment adds no runtime reader, migration, authentication, signing, rollback,
+or stale-catalog admission rule.
+
+## Focused validation
+
+Run from the repository root, with CMake on `PATH` or selected explicitly:
+
+```sh
+python3 -B tests/guest-metadata-declarations.py
+CMAKE=/absolute/path/to/cmake python3 -B tests/guest-metadata-declarations.py
+```
+
+The 22 test cases execute the real CMake module in private projects and use real
+CMake installs. They cover the actual top-level base-image install/declaration
+block, direct and `DESTDIR` staging, component isolation, explicit values that
+differ from native metadata, omitted objects, deterministic output, literal
+CMake/JSON data, both-order ancestor conflicts, duplicates across components,
+required fields, and all API bounds. Missing CMake reports `BLOCKED` with a
+nonzero exit. The registered host test is `guest_metadata_declarations`, with a
+60-second timeout and `FAIL|BLOCKED` failure expressions.
+
+Observed locally: **22/22 cases passed in 3.275 seconds**. The exact new root
+CTest registration, extracted unchanged into a private CMake project, also
+passed **1/1 in 3.37 seconds**, retaining its timeout and failure expressions.
+That checks the registration command; it is not a complete root build.
+A separate native
+comparison executed the unchanged base-image install block from
+`bc011b4585fea54af2705c1f1099c0caccdd7faa` and the current block in private
+`core` stages. All **34 lower objects** had identical types, modes, native IDs,
+and literal symlink targets. The current installation additionally emitted the
+separate 28-entry declaration catalog; no intended guest values were derived
+from those native observations.
+
+These controls do not build the entire Darwin image, run a guest, qualify a
+package-manager transaction, authenticate an installed generation, or activate
+runtime ownership. The implementation and controls are independently written
+from the repository's ordinary install rules and the explicit declaration
+contract; no external implementation or restricted source was copied.

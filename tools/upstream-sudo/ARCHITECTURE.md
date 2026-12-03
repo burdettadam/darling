@@ -68,6 +68,13 @@ objects. The record format, generation and operation mechanics are engineering
 work under that contract. This decision does not itself admit old prefixes,
 classify merged objects or activate set-ID behavior.
 
+The first [ordinary-install declaration producer](../../cmake/guest-metadata.md)
+now supplies explicit values for 28 literal core directories and symlinks.
+Its deterministic, component-specific catalogs are marked partial and
+unadmitted. They do not provide a default for unlisted objects or authenticate
+the listed objects. Executable/framework coverage, installed-generation
+admission and the runtime ownership representation remain separate work.
+
 The proposed host-owner projection is caller-independent and alias-independent.
 The architecture proposal maps the invoking native owner to the prefix account
 and other native owners to guest root. Its group projection and unmapped cases

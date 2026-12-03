@@ -10,10 +10,11 @@ them. It does not select a persistent format or activate ownership projection.
 
 The user selected **installation-supplied explicit guest UID/GID/mode** on
 2 December 2026. Native installed IDs and modes are not the guest ownership
-authority. The remaining implementation must identify the installation producer,
-declare its intended guest values and define how the server admits those
-records against the actual installation. Storage encoding is an engineering
-choice within this contract, not an unanswered user preference.
+authority. The first ordinary-image producer now declares explicit values for
+28 core directories and symlinks. Coverage of executable/framework payloads
+and the server's admission of records against the actual installation remain
+unfinished. Storage encoding is an engineering choice within this contract,
+not an unanswered user preference.
 
 This decision does not convert existing receipts or code-trust records into
 ownership metadata. Existing-prefix admission, installation-generation binding,
@@ -30,6 +31,7 @@ remaining authorities by themselves.
 | [Root mode selection](../../src/external/darlingserver/src/run-mode.cpp) | The compiled installed-lower path; Root mode ignores the environment override. | A complete installation generation or a merged-object-to-lower-origin binding. |
 | [Signed TrustStore](../../src/external/darlingserver/internal-include/darlingserver/trust-store.hpp) | CDHash membership and its existing code-trust generation. | UID/GID/mode, installed object origin and filesystem-generation semantics. |
 | [Delivery inventory](delivery.py) and [package selection](package_producer.py) | Payload destinations, kinds, modes, content and build/qualification receipts. | Guest UID/GID metadata consumed by darlingserver as runtime ownership authority. |
+| [Ordinary-install declarations](../../cmake/guest-metadata.md) | Explicit intended UID/GID/mode and literal object kind/name/target for 28 core entries, in partial component-specific catalogs. | Executable/framework coverage, actual installed-object binding, authentication, generation, freshness and runtime ownership authority. |
 
 The trust-cache flags word cannot silently become an ownership record. Matching
 executable contents would not establish where an object was installed. Likewise,
@@ -64,7 +66,7 @@ directories without an origin record and leaves pre-existing entries in place.
 
 | Requirement | Required concrete implementation or contract |
 |---|---|
-| Installed metadata producer and admission | The source choice is now settled: installation supplies explicit guest UID/GID/mode, including any nonzero owners/groups. Implement the producer and bind its records to the actual admitted installation; native IDs are not a substitute. |
+| Installed metadata producer and admission | The source choice is settled and the ordinary-install declaration API is connected for 28 core entries. Extend deliberate coverage to executable/framework payloads and bind records to the actual admitted installation. All current records are unadmitted; native IDs are not a substitute. |
 | Installation generation | Define what constitutes one installed generation, how updates are admitted and what remains valid for already-open objects. A live directory reference and a code-trust generation are different facts. |
 | Existing prefixes and copy-up | Define admission/migration for pre-existing entries and genuine setup-created upper directories. Bind copied objects to their intended metadata without inferring origin from a pathname or matching content. |
 | Persistent object semantics | Cover hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse and interrupted updates. The measured existing backend can split alias contents after copy-up; an inode number or pathname alone is not the contract. |
@@ -74,6 +76,10 @@ These choices define compatibility and authority. Selecting a JSON, database or
 xattr encoding before those answers would not resolve them. The existing
 [architecture](ARCHITECTURE.md) and [backend observations](FILESYSTEM-BACKEND.md)
 remain the working constraints; no overlay option is changed by this assessment.
+The new JSON declaration artifact versions only build declarations. It does
+not select the runtime persistence format or turn its presence into a current
+installation proof; stale catalogs can survive direct uninstall or component
+changes, and there is no runtime consumer yet.
 
 The first activation must use the same authority and resolved object across
 stat/attribute queries, access/open checks, owner/group/mode changes and

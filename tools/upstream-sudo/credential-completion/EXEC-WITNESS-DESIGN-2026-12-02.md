@@ -1,9 +1,11 @@
 # Ordinary managed-exec witness: proposed design
 
-**Planned, not implemented or qualified.** This document defines a bounded
-partial runtime witness. No controller, fixture, workflow change or result is
-provided by it. The event-fence mechanism below must be validated before the
-harness is implemented. It does not satisfy the complete
+**Guest witness planned, not implemented or qualified.** This document defines
+a bounded partial runtime witness. No guest controller, workflow change or
+runtime result is provided by it. A separate native control now measures the
+server queue/transport segment described below; the complete public event-fence
+mechanism still needs validation before the guest harness is implemented.
+It does not satisfy the complete
 [fork/exec transition gate](TRANSITION-BOUNDARIES.md), privileged entry, or the
 separate paired-setter saved-ID review.
 
@@ -125,6 +127,25 @@ an empty queue and endpoint failure before implementing the runtime witness.
 If it cannot establish absence, retain only positively observed ordering and
 leave the pre-completion absence claim unqualified. This is an engineering
 prerequisite, not a request to reopen the accepted lifecycle design.
+
+The [native server ordering control](../../../src/external/darlingserver/tests/kqchan-ordering.md)
+at server revision `e4438b6346ae1fdc39b0e4a086221b8649f8de6e`
+now executes the actual class defaults, selected complete Kqchan methods and
+MessageQueue over real nonblocking sequence-packet sockets. Its 33 local checks
+cover fresh empty/queued cases, actual native backpressure and retry, actual
+process-event reading, endpoint EOF and strict observation guards. An explicitly
+supplied deferred-read state demonstrates that acknowledgement alone can precede
+an already-pending event. A deliberate queue-reversal control fails four checks;
+a separate premature-send-callback control fails two. A monotonic scheduler
+enqueue count and a native empty observation before retry keep blocked sends
+distinct from partially delivered packets or checks already drained by the fixture.
+
+Those measurements cover the queue segment, with controlled registry, monitor
+and scheduler seams. They do not execute the public libkqueue client, establish
+the target-RPC-to-event causal relationship or demonstrate the deferred read as
+a concurrent guest schedule. The public subscription/modification/drain and
+native tracee-buffer capabilities remain unvalidated, and the guest witness
+remains unimplemented.
 
 ## Cancellation and credential limits
 

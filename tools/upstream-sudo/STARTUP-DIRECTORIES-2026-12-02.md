@@ -116,15 +116,29 @@ select a replacement object and that it does not return a retained lower. The
 
 No sanitizer run is attributed to this increment. No real mount or namespace,
 privilege drop, complete Server startup or guest execution occurred in these
-native controls. Those require the exact next composed CI candidate. The
-sixteenth candidate predates this server revision and cannot supply that proof.
+native controls. The following composed execution exercises runtime startup
+separately. The sixteenth candidate predates this server revision.
 
-The next root composition includes XNU
+The seventeenth root composition,
+`bc011b4585fea54af2705c1f1099c0caccdd7faa`, includes XNU
 `539e2b986b55c1e9a6f389de0f0c9252424745a7`, whose two-file change corrects
 candidate 16's empty-compiler test registration, and retains Libinfo
 `52801f36331f16328d8c532684b207933196ff8a`. Its acceptance ledger requires
 **144 named host cases**: the original 128 plus 16 component registrations.
 No previous case or guest prerequisite is removed.
+The subsequent declaration and event-ordering composition requires 146 cases;
+that later count does not change this seventeenth cohort.
+
+The [seventeenth-candidate execution](SEVENTEENTH-CANDIDATE-RESULTS.md) passed
+the complete source build and installation, all 144 hosts, both 32-case sudo
+recipe suites and all four Root prefix lifecycle cases.
+`darlingserver_startup_directories` passed in 2.30 seconds. The actual Root
+ownership mount reports kernel OverlayFS and a descriptor lower source
+`/proc/self/fd/6`, with matching installed server and prefix observations. This
+is runtime evidence of the descriptor-based mount setup; it does not directly
+observe availability of the complete retained startup pair or establish
+installation admission. Trusted-lower and privileged-entry prerequisites still
+fail, leaving the overall 9 passed / 10 failed / 5 not-run ledger unqualified.
 
 ## Next admission work
 
@@ -133,6 +147,12 @@ qualified sudo package producer already requires the preceding runtime gates,
 so using it as the sole bootstrap source would make ownership depend on its own
 qualification. Preserve that gate and let later qualified packaging use the
 same general metadata contract.
+
+The subsequent [ordinary-install declaration producer](../../cmake/guest-metadata.md)
+now follows that placement for 28 literal core entries. Its explicit values are
+partial build declarations, with no runtime consumer or admission. The retained
+startup pair is not yet connected to those catalogs, and their presence cannot
+identify the currently installed generation.
 
 Admission must bind explicit installer declarations to a defined installation
 generation and exact opened objects reached from the held lower. Existing upper

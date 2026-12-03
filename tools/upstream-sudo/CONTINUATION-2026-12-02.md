@@ -8,13 +8,12 @@ code. Milestones 1–6 now continue together with separately reviewable componen
 changes and independent acceptance gates.
 
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
-sixteenth candidate, passed 8 gates, failed 11 and did not run 5. Full source
-compilation and installation succeeded; 142 of 143 required host tests and both
-32-test unchanged-sudo recipe suites passed. The corrected exec transport test
-passed. The new resolved-metadata fixture stopped before compilation because
-integrated CMake supplied an empty compiler command; its 335 native controls did
-not execute in this run. This registration failure is recorded separately from
-the unchanged guest prerequisites. The file-object gate passed again,
+seventeenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
+compilation and installation succeeded; all 144 required host tests and both
+32-test unchanged-sudo recipe suites passed. This run executes the corrected
+resolved-metadata registration and the new startup-directory controls. The
+previous registration failure remains recorded against the sixteenth candidate.
+The guest prerequisites remain unchanged. The file-object gate passed again,
 including the existing forbidden owner-change assertions. Root prefix lifecycle
 passed all four cases and ordinary accounts passed all eight cases and 189
 checks. The native isolation control also completed with distinct private
@@ -52,9 +51,11 @@ strict-Clang fixture failure and unchanged guest outcomes on that exact source.
 The subsequent descriptor-retaining metadata increment adds one required host
 case, making the sixteenth composition's requirement 143. Its
 [complete execution](SIXTEENTH-CANDIDATE-RESULTS.md) confirms the transport fix
-and records the metadata registration failure. The prepared startup-reference
-increment adds a further named case, making the following requirement 144;
-that composition must establish its own full result.
+and records the metadata registration failure. The startup-reference increment
+adds a further named case, making the seventeenth requirement 144. Its
+[complete execution](SEVENTEENTH-CANDIDATE-RESULTS.md) passed all 144 host cases
+and restored the overall 9/10/5 ledger. The subsequent declaration and native
+event-ordering composition requires 146 and must establish its own result.
 
 ## Recovered evidence and source boundary
 
@@ -83,6 +84,8 @@ that composition must establish its own full result.
 | Seventh continuation execution | [46986463633, attempt 1](https://github.com/burdettadam/darling/actions/runs/46986463633), job `143841433208`; 8 passed, 11 failed, 5 not-run gates; 141/142 hosts, both 32-case recipes and actual native isolation passed |
 | Eighth recovered continuation candidate | `3aedc87309e25b563370b1513d1cbcccee21e3b4`, tree `b97189ba203a1ad1be718e942f83ee57995b9dc1` |
 | Eighth continuation execution | [46993310878, attempt 1](https://github.com/burdettadam/darling/actions/runs/46993310878), job `143865865571`; 8 passed, 11 failed, 5 not-run gates; 142/143 hosts, both 32-case recipes and actual native isolation passed |
+| Ninth recovered continuation candidate | `bc011b4585fea54af2705c1f1099c0caccdd7faa`, tree `8a08d4c7528a69dd510bfbfc91245ece34cea150` |
+| Ninth continuation execution | [47000943829, attempt 1](https://github.com/burdettadam/darling/actions/runs/47000943829), job `143893098927`; 9 passed, 10 failed, 5 not-run gates; 144/144 hosts, both 32-case recipes and actual native isolation passed |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -170,8 +173,22 @@ The startup-reference revision is not part of that historical composition.
 The subsequent XNU correction `539e2b986b55c1e9a6f389de0f0c9252424745a7`
 omits an unavailable compiler override, preserving the driver's existing
 default and a supplied nonempty override. All three corrected integrated-block
-configurations passed 335 native checks; the unchanged full gate still requires
+configurations passed 335 native checks; these local controls are distinct from
 the following composed execution.
+
+The [seventeenth-candidate report](SEVENTEENTH-CANDIDATE-RESULTS.md) records the
+startup-reference composition with server `835fcaa7`, corrected XNU `539e2b98`
+and unchanged Libinfo `52801f36`. All 144 host cases passed, including the new
+startup control and the corrected metadata fixture. Complete source build,
+installation and both 32-case sudo recipes passed. Root lifecycle again passed
+all four cases and ordinary accounts passed eight cases with 189 checks. The
+actual ownership mount reports its lower through `/proc/self/fd/6`, matching
+the descriptor-based setup, but does not expose the server's complete retained
+pair or admission state. Guest ownership and privileged-entry prerequisites
+still fail, preserving the 9/10/5 ledger. Its source/runtime receipt is
+`eec8662011d04596aefa8579b94969dcc131eb5a825915f7e51b043e29fccca3`.
+The later declaration producer and native event-ordering control are absent
+from this historical composition.
 
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
@@ -592,6 +609,8 @@ the same approved public runner. No package acceptance prerequisite is waived.
 | XNU process-info/sysctl adapters | 24 checks passed | Selected production adapters consume coherent target credentials and preserve relevant errors in a native fixture. |
 | XNU owner-change rejection | 71 checks passed | Actual adapters reject forbidden ordinary owner changes after target validation; full ownership mutation remains incomplete. |
 | XNU resolved-object metadata | 335 checks passed; standalone CTest 1/1 | Actual resolver/stat/flags paths retain one selected object through replacement and unlink, including descriptor-zero, failure, reuse and exhaustion controls; 327 baseline checks had 126 failures. |
+| Ordinary-install metadata declarations | 22 cases passed; CTest 1/1 | Actual CMake installation emits 28 partial, unadmitted core records; all 34 native lower objects match the before layout. No runtime ownership reader or generation admission. |
+| Native process-event queue ordering | 33 checks passed with GCC, Clang and ASan/UBSan; CTest 1/1 | Actual Kqchan bodies and MessageQueue retain event/acknowledgement order across native backpressure. Controlled deferred state is a counterexample to acknowledgement alone; public client/RPC causality remains unvalidated. |
 | Libinfo caller-storage controls | 4,196 checks passed | Actual copy routines, alignment, real bounded capacities, guards and numerical limits; original component recorded 56 failed alignment assertions. |
 | Pinned filesystem objects | 46 assertions passed | Real native descriptor, alias, escape, mount, permission and lifetime behavior as an ordinary user. |
 | Missing filesystem declarations | 5 controls passed | Actual source compiles with selected syscall/UAPI declarations absent and returns required errors without replacing outputs. |
@@ -650,13 +669,15 @@ guest ownership authority.
 The [resolved metadata record](RESOLVED-METADATA-2026-12-02.md) preserves its
 implementation, native before/after controls and limitations. Its new named
 host case raised the sixteenth composed requirement to 143. That run failed
-the new registration before compilation, as recorded above; previous 142-case
-candidate results remain historical records of those exact sources.
+the new registration before compilation, as recorded above. The corrected
+registration passed in the seventeenth 144-case composition; previous results
+remain historical records of their exact sources.
 
 The user has now selected **explicit installation-supplied guest UID/GID/mode**
 as the installed metadata authority. Preserve that accepted contract in further
 work; do not reopen it or derive the intended guest IDs from native ownership.
-The producer, admission and generation mechanics remain implementation work.
+The first ordinary-install declaration producer is now connected for 28 literal
+core entries; coverage, admission and generation mechanics remain further work.
 This choice alone does not admit pre-existing prefix entries, complete the
 provisional host projection or enable ownership/set-ID behavior.
 
@@ -671,9 +692,30 @@ setup's actual lower and assembled-prefix Object references. The parent
 transfers its complete pair into Server after permanent privilege dropping;
 the launchd child releases its copied pair. Other modes/backends and optional
 capture failures remain explicitly unavailable. Client vchroot updates cannot
-replace this pair, and MountDomain is not broadened. Its next composed host
-requirement is 144. These references alone do not establish trusted lower
+replace this pair, and MountDomain is not broadened. Its seventeenth composed
+host requirement was 144 and passed. These references alone do not establish trusted lower
 ownership or an installation generation.
+
+The [ordinary-install declaration API](../../cmake/guest-metadata.md) requires
+explicit physical lower-relative names, object types, guest UID/GID/mode,
+components and literal symlink targets. It emits deterministic partial catalogs
+through normal CMake installation without depending on sudo qualification.
+Unlisted objects receive no default metadata, and all listed entries remain
+unadmitted. Duplicate paths, conflicting ancestors, malformed fields and
+CMake-false component names are rejected. The latter guard follows an actual
+control showing that a false selected component otherwise installs all catalogs.
+The 28 initial records cover 14 directories and 14 links; source installation
+commands remain unchanged. Local comparison preserves all 34 lower objects'
+native types, IDs, modes and link targets. A stale catalog is not a generation
+or installation proof. Executable/framework coverage and server admission are
+still needed before shared ownership/access or set-ID activation.
+
+This next composition requires 146 host cases: the prior 144 plus the
+ordinary-install declaration control and the separate native process-event
+ordering control. Earlier complete results remain bound to their own cohorts.
+Its server pin is `e4438b6346ae1fdc39b0e4a086221b8649f8de6e`, a four-file
+test/documentation increment over startup revision `835fcaa7`; it changes no
+production server behavior.
 
 Before activating a complete ownership view, record these decisions and their
 supporting evidence:
@@ -774,6 +816,14 @@ absence. Equal ordinary real/effective/saved IDs cannot discriminate premature
 saved-ID publication, and a cancellation byte cannot prove completed server
 retirement. The corrected [boundary contract](credential-completion/TRANSITION-BOUNDARIES.md)
 keeps early registration distinct from completion and preserves these limits.
+The separate [native event-ordering control](../../src/external/darlingserver/tests/kqchan-ordering.md)
+now measures the server queue/transport segment with actual Kqchan methods,
+MessageQueue and sequence-packet sockets. Fresh queued events retain their
+ordering across native backpressure; an explicitly supplied deferred-read state
+demonstrates why an acknowledgement alone cannot prove event absence. The 33
+local checks, four failures under deliberate queue reversal and two under a
+premature-send-callback control do not establish
+the real public client fence, target-RPC causality or a guest exec boundary.
 
 The separate [native fork experiment](credential-completion/FORK-BIRTH-NATIVE-RESULTS-2026-12-02.md)
 completed five cases on the approved public runner at experimental root

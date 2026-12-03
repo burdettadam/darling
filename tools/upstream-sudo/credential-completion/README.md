@@ -53,8 +53,12 @@ controlled native-fork experiment, whose eighth-candidate invocation failed its
 required set-ID entry before tracing. An unordered race cannot prescribe one
 expected snapshot, and this completion case cannot replace that experiment.
 
-For managed-image exec, preparation must leave committed credentials intact,
-and only a confirmed replacement main-thread check-in may commit the new state.
+For managed-image exec, preparation and early replacement main-thread
+registration must leave committed credentials intact. Completion of that exact
+attempt, after image, code-signing and stack preparation and before guest entry,
+applies the documented ordinary-exec saved-ID effect. Registration alone is not
+completion; see the accepted [transition boundary](TRANSITION-BOUNDARIES.md) and
+[connected source-object handoff](../EXEC-IMAGE-HANDOFF-2026-12-02.md).
 The failed-exec assertions retain their original `ENOENT`/`ENOEXEC` return
 checks and add `E2BIG` for oversized arguments to the valid ordinary image.
 The fixture queries `_SC_ARG_MAX`, rejects an unavailable/nonpositive limit or
