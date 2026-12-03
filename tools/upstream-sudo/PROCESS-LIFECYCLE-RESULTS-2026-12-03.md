@@ -156,3 +156,20 @@ This two-file component was uploaded in two batches totaling 75,629 serialized
 bytes; the larger complete source-file payload was 74,579 bytes. Both trees and
 the final leased branch update were verified. The corrected enclosing normal
 build and private stage are the next gate; no guest qualification is claimed.
+
+## Completed enclosing normal lane
+
+The final exact root `e65a6e6` / server `784117e3` completed normal configuration,
+the full incremental CLI build in 83.435 seconds, a fresh private installation
+in 8.854 seconds and all nine affected registered CTests in 37.41 seconds.
+The registration includes ordinary lifetime, exec attempts, process filesystem,
+open descriptions, all three affected fork suites and both metadata suites.
+The installed server exactly matches the newly built executable. All 147
+selected repositories were exact and clean for that lane.
+
+The [final integration report](NORMAL-CLI-INTEGRATION-RESULTS-2026-12-03.md)
+records measured coverage of 9,691 / 11,847 paths, exact binary identities and
+the compact evidence. This closes the previously pending native build and
+stage observations in the earlier sections; their original failed and focused
+results remain intact. No installed program or guest runtime was executed,
+and authenticated native fork delivery and sudo replacement remain unqualified.

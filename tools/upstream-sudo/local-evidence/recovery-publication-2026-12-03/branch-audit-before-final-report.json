@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "scope": "Read-only live branch and local cleanliness audit before the final report/evidence commit. No build or guest qualification inferred.",
+  "observed_utc": "2026-12-03 22:31:05 UTC",
+  "refs": {
+    "protected_integration": {
+      "repository": "burdettadam/darling",
+      "branch": "integration/sudo-replacement",
+      "ref": "refs/heads/integration/sudo-replacement",
+      "sha": "c5a461469684328fa5fb47a4b9c9c4e192cbf0ba",
+      "expected": "c5a461469684328fa5fb47a4b9c9c4e192cbf0ba",
+      "match": true,
+      "url": "https://api.github.com/repos/burdettadam/darling/git/ref/heads/integration/sudo-replacement"
+    },
+    "root": {
+      "repository": "burdettadam/darling",
+      "branch": "work/sudo-metadata-exec-batch",
+      "ref": "refs/heads/work/sudo-metadata-exec-batch",
+      "sha": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+      "expected": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+      "match": true,
+      "url": "https://api.github.com/repos/burdettadam/darling/git/ref/heads/work/sudo-metadata-exec-batch",
+      "tree": "33a6d11068ae60bdcdd873de454690c92743273c",
+      "parents": [
+        "8775f60fefe2e5f5c682db25b74eb49ffd65fac4"
+      ],
+      "commit_url": "https://github.com/burdettadam/darling/commit/e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5"
+    },
+    "server": {
+      "repository": "burdettadam/darlingserver",
+      "branch": "work/sudo-runtime-foundations",
+      "ref": "refs/heads/work/sudo-runtime-foundations",
+      "sha": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+      "expected": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+      "match": true,
+      "url": "https://api.github.com/repos/burdettadam/darlingserver/git/ref/heads/work/sudo-runtime-foundations",
+      "tree": "faadd202c4a8c5d946d1c4834629c53022878a69",
+      "parents": [
+        "851ce5df2307289d3b3b0cf3a71e359110e6017e"
+      ],
+      "commit_url": "https://github.com/burdettadam/darlingserver/commit/784117e35ef90fc66fadfd5258495ccf94efb86e"
+    },
+    "protected_pr2831": {
+      "repository": "burdettadam/darling",
+      "branch": "fix/sudo-command-listing-path-iteration",
+      "ref": "refs/heads/fix/sudo-command-listing-path-iteration",
+      "sha": "e90c7efd507719a14f83a31f6870991bb04a01ad",
+      "expected": "e90c7efd507719a14f83a31f6870991bb04a01ad",
+      "match": true,
+      "url": "https://api.github.com/repos/burdettadam/darling/git/ref/heads/fix/sudo-command-listing-path-iteration"
+    }
+  },
+  "pins": {
+    "xnu": {
+      "path": "src/external/xnu",
+      "type": "submodule",
+      "sha": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+      "expected": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+      "match": true,
+      "submodule_git_url": "https://github.com/burdettadam/darling-xnu.git",
+      "url": "https://api.github.com/repos/burdettadam/darling/contents/src/external/xnu?ref=e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5"
+    },
+    "server": {
+      "path": "src/external/darlingserver",
+      "type": "submodule",
+      "sha": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+      "expected": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+      "match": true,
+      "submodule_git_url": "https://github.com/burdettadam/darlingserver.git",
+      "url": "https://api.github.com/repos/burdettadam/darling/contents/src/external/darlingserver?ref=e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5"
+    },
+    "pcre": {
+      "path": "src/external/pcre",
+      "type": "submodule",
+      "sha": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+      "expected": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+      "match": true,
+      "submodule_git_url": "../darling-pcre.git",
+      "url": "https://api.github.com/repos/burdettadam/darling/contents/src/external/pcre?ref=e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5"
+    }
+  },
+  "local": {
+    "root": {
+      "path": "/workspace/scratch/8c7f57c41726/darling",
+      "head": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+      "tree": "33a6d11068ae60bdcdd873de454690c92743273c",
+      "branch": "work/sudo-metadata-exec-batch",
+      "clean": true,
+      "status": ""
+    },
+    "server": {
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+      "head": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+      "tree": "faadd202c4a8c5d946d1c4834629c53022878a69",
+      "branch": "work/sudo-runtime-foundations",
+      "clean": true,
+      "status": ""
+    }
+  },
+  "result": "PASS"
+}

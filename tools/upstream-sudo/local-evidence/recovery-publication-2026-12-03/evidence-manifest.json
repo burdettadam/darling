@@ -1,0 +1,30 @@
+{
+  "source_checkpoint": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+  "files": {
+    "acceptance.json": {
+      "bytes": 1081,
+      "sha256": "d5edea7abf7889927ecf5b241932836526e66632574d41190715812c67e4a670"
+    },
+    "acceptance.log": {
+      "bytes": 609,
+      "sha256": "28911e7842371d3cee9f7d3c230ee0cb9708deff1dc4e4582821be4919fcdb45"
+    },
+    "publication-orchestrator-review.json": {
+      "bytes": 995,
+      "sha256": "152218c6633fb8e95d1486814a57517c5674af7f3d57333217c02346b475788c"
+    },
+    "publication-summary.json": {
+      "bytes": 6143,
+      "sha256": "169145c2d1df2958b26bc35de5bd8eb1ac7cce1aa1e3467975fc6a36268c6f6a"
+    },
+    "branch-audit-before-final-report.json": {
+      "bytes": 4417,
+      "sha256": "7ba393f87a05ad19392cdaa6db5061050580c59ed5c48744fb38a486d46b74fe"
+    }
+  },
+  "synthetic_acceptance_controls": 76,
+  "synthetic_acceptance_scope": "Ledger behavior only; guest_execution false. Recorded seven source inputs remain byte-identical at e65a6e6.",
+  "publication_scope": "Completed small publications before the final native-results report; excludes old recovered a7eac2af upload.",
+  "full_payloads_in_conversation": false,
+  "aws_instance_created": false
+}

@@ -1,0 +1,21 @@
+{
+  "worktree": "/workspace/scratch/79e0bb195ad2/pcre-metadata",
+  "commit": "5fd7e5a78b0275412a970da11766a60e089c4ec1",
+  "tree": "da0bce06951d00a37e5207f06b301bcce1572834",
+  "branch_retained": "refs/heads/work/sudo-pcre-manual-metadata",
+  "clean_before": true,
+  "free_bytes_before": 4257779712,
+  "source_reachable_before": true,
+  "stage_preflight_minimum_bytes": 4294967296,
+  "reserve_bytes": 3221225472,
+  "preserve_evidence": "/workspace/scratch/79e0bb195ad2/pcre-evidence",
+  "preserve_fixture_archive": "/workspace/scratch/79e0bb195ad2/pcre-resource-evidence.tar.gz",
+  "old_stages_untouched": true,
+  "failed_lanes_untouched": true,
+  "remove_exit_code": 0,
+  "remove_stdout": "",
+  "remove_stderr": "",
+  "source_reachable_after": true,
+  "free_bytes_after": 4569260032,
+  "worktree_removed": true
+}

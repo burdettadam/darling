@@ -1,0 +1,46 @@
+{
+  "from_root": "a7eac2af4fd151dc38c8e65808a3fdc6414c5b67",
+  "to_root": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+  "added_paths": [],
+  "removed_paths": [],
+  "changed_paths": [
+    {
+      "path": "usr/lib/dyld",
+      "before": {
+        "type": "file",
+        "size": 1831552,
+        "sha256": "79082a0786c04d0499d8fd8fab46a1958a74b77e8808596170bf29f17f9281ea",
+        "native_mode": "0755",
+        "native_uid": 1000,
+        "native_gid": 1000
+      },
+      "after": {
+        "type": "file",
+        "size": 1831552,
+        "sha256": "0514b28fcd6fd2307c0c45dd4cbcf5d0a11f97805ef0e3b23226d1ba86a5f509",
+        "native_mode": "0755",
+        "native_uid": 1000,
+        "native_gid": 1000
+      }
+    },
+    {
+      "path": "usr/lib/system/libsystem_kernel.dylib",
+      "before": {
+        "type": "file",
+        "size": 1236848,
+        "sha256": "f461996078987c9458830edaa0b8ebf69af6e70fc16692b2b15c8f2aec63cec3",
+        "native_mode": "0644",
+        "native_uid": 1000,
+        "native_gid": 1000
+      },
+      "after": {
+        "type": "file",
+        "size": 1236848,
+        "sha256": "bea7885710c98e2c162e7ccc5c373d3353e0caa4bd70bab8aed304a45ff4a31f",
+        "native_mode": "0644",
+        "native_uid": 1000,
+        "native_gid": 1000
+      }
+    }
+  ]
+}

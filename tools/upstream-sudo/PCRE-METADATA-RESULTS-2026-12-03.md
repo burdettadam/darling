@@ -52,12 +52,14 @@ producer provenance and selection in detail.
 ## Whole-image status
 
 The preceding actual normal stage measured 9,640 authored paths of 11,847 at
-root `a7eac2af` and server `b29c2f45`. Adding these manuals projects **9,691
-registered paths**, leaving **2,156**. Those numbers need a fresh exact-source
-installation before they become a measured whole-image census for this unit.
-The independently reviewed lifecycle server is composed separately at
-`39f22ce6`; its native linkage and final source tuple also require that next
-normal build observation.
+root `a7eac2af` and server `b29c2f45`. The later exact root `e65a6e6` / server
+`784117e3` completed the normal native build, fresh private installation and all
+nine affected registered suites, including the complete resource and metadata
+declaration drivers. That stage measures **9,691 authored paths**, leaving
+**2,156**, with zero absent, duplicate or type/link-mismatched declarations.
+The 51-file increase is now measured rather than projected. See the
+[final integration results](NORMAL-CLI-INTEGRATION-RESULTS-2026-12-03.md) for the
+exact source tuple, native linkage, installed payload identities and evidence.
 
 No installed program, guest runtime or unchanged sudo was executed by these
 metadata controls. No new hosted workflow, paid resource or upstream action

@@ -1,0 +1,26 @@
+{
+  "published_commit": "684de42ed8264e91708077b60660139e3a2e3e0b",
+  "source_sha256": "88b2f40185779b0b2ddf9666363ffcea9ed2e2f3a77846a87705e507c70ffa51",
+  "independent_findings_closed": [
+    "repository and branch bound in resume receipt",
+    "branch URL segments encoded",
+    "validated journal bound to loaded plan"
+  ],
+  "guard_checks": [
+    {
+      "case": "different repository receipt",
+      "refused_before_mutation": true
+    },
+    {
+      "case": "different branch receipt",
+      "refused_before_mutation": true
+    },
+    {
+      "case": "different journal fingerprint",
+      "refused_before_mutation": true
+    }
+  ],
+  "branch_url_encoding_checked": "# and % encoded per path segment",
+  "execution_scope": "Actual factory with nonmutating connector stand-ins for refusals; corrected factory subsequently used for real authorized fork publications.",
+  "independent_review": "Read-only confirmation against exact committed source; no additional runtime or guest claim."
+}

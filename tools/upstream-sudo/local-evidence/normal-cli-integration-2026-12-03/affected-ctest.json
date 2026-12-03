@@ -1,0 +1,222 @@
+{
+  "schema": "darling.normal-cli-affected-ctest/v1",
+  "time_utc": "2026-12-03T22:38:18.260466+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "seconds": 38.975,
+  "source_before": {
+    "root_head": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+    "server_head": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_after": {
+    "root_head": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+    "server_head": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_unchanged": true,
+  "tests": [
+    "darlingserver_ordinary_lifetime",
+    "darlingserver_exec_attempts",
+    "darlingserver_process_filesystem",
+    "darlingserver_open_file_description",
+    "darlingserver_fork_snapshot",
+    "darlingserver_fork_reservation",
+    "darlingserver_fork_completion",
+    "guest_resource_metadata",
+    "guest_metadata_declarations"
+  ],
+  "registered_tests": 9,
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+    "--test-dir",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "-R",
+    "^(darlingserver_ordinary_lifetime|darlingserver_exec_attempts|darlingserver_process_filesystem|darlingserver_open_file_description|darlingserver_fork_snapshot|darlingserver_fork_reservation|darlingserver_fork_completion|guest_resource_metadata|guest_metadata_declarations)$",
+    "--parallel",
+    "2",
+    "--output-on-failure",
+    "--output-junit",
+    "/workspace/scratch/79e0bb195ad2/normal-cli-e65a6e6/affected-ctest.xml"
+  ],
+  "jobs": 2,
+  "reserve_bytes": 3221225472,
+  "max_seconds": 1200,
+  "registration_sha256": "3bb5fc0478564e5d674d4f060867bc5f1bf4464c92fc27be35c3fb4e0f1e7f03",
+  "log": {
+    "file": "affected-ctest.log",
+    "bytes": 1321,
+    "sha256": "858e4a32de029dcef1e20ff423e066168733872f67a373e01a61a33a6117b77a"
+  },
+  "junit": {
+    "file": "affected-ctest.xml",
+    "sha256": "3297b14cdc34d039f8a428511e83fe8f6cd554e3d8b430cfb326c1e91a860f9b"
+  },
+  "detailed_logs": [
+    {
+      "file": "ctest-LastTest.log",
+      "bytes": 66558,
+      "sha256": "72d17d5181ce596c488566857ecf50f92a0a07d7d8c044873d84dcdc311198af"
+    }
+  ],
+  "samples": [
+    {
+      "seconds": 0.0,
+      "free_bytes": 4262236160
+    },
+    {
+      "seconds": 1.001,
+      "free_bytes": 4257992704
+    },
+    {
+      "seconds": 2.002,
+      "free_bytes": 4257992704
+    },
+    {
+      "seconds": 3.002,
+      "free_bytes": 4257992704
+    },
+    {
+      "seconds": 4.071,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 5.071,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 6.071,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 7.072,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 8.072,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 9.073,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 10.073,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 11.073,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 12.074,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 13.074,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 14.074,
+      "free_bytes": 4257853440
+    },
+    {
+      "seconds": 15.08,
+      "free_bytes": 4256653312
+    },
+    {
+      "seconds": 16.08,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 17.08,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 18.081,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 19.081,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 20.082,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 21.086,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 22.087,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 23.088,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 24.088,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 25.09,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 26.09,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 27.09,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 28.091,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 29.091,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 30.091,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 31.091,
+      "free_bytes": 4256583680
+    },
+    {
+      "seconds": 32.092,
+      "free_bytes": 4256530432
+    },
+    {
+      "seconds": 33.094,
+      "free_bytes": 4256530432
+    },
+    {
+      "seconds": 34.094,
+      "free_bytes": 4256530432
+    },
+    {
+      "seconds": 35.094,
+      "free_bytes": 4256530432
+    },
+    {
+      "seconds": 36.094,
+      "free_bytes": 4256530432
+    },
+    {
+      "seconds": 37.095,
+      "free_bytes": 4256530432
+    }
+  ],
+  "system_installation": false,
+  "installed_program_execution": false,
+  "guest_execution": false,
+  "runtime_qualified": false
+}

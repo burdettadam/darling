@@ -1,6 +1,10 @@
 # Normal CLI metadata census — 3 December 2026
 
-The exact current composition completed the normal CLI build and a fresh
+This is the historical `a7eac2af` / `b29c2f45` census. The later combined
+revision and its measured 9,691 authored paths are recorded in the
+[final integration results](NORMAL-CLI-INTEGRATION-RESULTS-2026-12-03.md).
+
+The exact composition below completed the normal CLI build and a fresh
 private installation. Its authored namespace now measures **9,640 of 11,847
 guest paths (81.37%)**. The remaining **2,207 paths** still prevent complete
 image metadata. The unchanged-sudo replacement remains **NOT_QUALIFIED**.

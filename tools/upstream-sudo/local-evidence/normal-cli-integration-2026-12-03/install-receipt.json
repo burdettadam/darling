@@ -1,0 +1,74 @@
+{
+  "kind": "private-normal-cli-installation",
+  "time_utc": "2026-12-03T22:37:28.306198+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "seconds": 8.854,
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--install",
+    "/workspace/scratch/77906fa79d60/normal-cli-build"
+  ],
+  "stage": "/workspace/scratch/79e0bb195ad2/normal-cli-e65a6e6/stage-normal-cli-e65a6e6-attempt-1",
+  "source_before": {
+    "root_head": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+    "server_head": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_after": {
+    "root_head": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+    "server_head": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+    "root_status": "",
+    "server_status": ""
+  },
+  "source_unchanged": true,
+  "build_receipt": "/workspace/scratch/79e0bb195ad2/normal-cli-e65a6e6/full-normal-cli-e65a6e6-attempt-1.json",
+  "build_receipt_sha256": "42a4758fe0cbc970beeebcca823acb1b113441d881ecb830787c944848865bc1",
+  "capacity_before": 4569260032,
+  "capacity_after": 4262260736,
+  "reserve_bytes": 3221225472,
+  "samples": [
+    {
+      "elapsed_seconds": 0.0,
+      "available_disk_bytes": 4569255936
+    },
+    {
+      "elapsed_seconds": 1.001,
+      "available_disk_bytes": 4499570688
+    },
+    {
+      "elapsed_seconds": 2.001,
+      "available_disk_bytes": 4476551168
+    },
+    {
+      "elapsed_seconds": 3.002,
+      "available_disk_bytes": 4416700416
+    },
+    {
+      "elapsed_seconds": 4.002,
+      "available_disk_bytes": 4391460864
+    },
+    {
+      "elapsed_seconds": 5.002,
+      "available_disk_bytes": 4334301184
+    },
+    {
+      "elapsed_seconds": 6.004,
+      "available_disk_bytes": 4286320640
+    },
+    {
+      "elapsed_seconds": 7.004,
+      "available_disk_bytes": 4263342080
+    }
+  ],
+  "log": "stage-normal-cli-e65a6e6-attempt-1.log",
+  "log_sha256": "10049ec9d2b50669525cbef8615c9de8467118a1cefa24219c7a3ed384873b6f",
+  "system_installation": false,
+  "installed_program_execution": false,
+  "guest_execution": false,
+  "runtime_qualified": false,
+  "explicit_prefix_override": false,
+  "component_filter": null,
+  "strip": false
+}
