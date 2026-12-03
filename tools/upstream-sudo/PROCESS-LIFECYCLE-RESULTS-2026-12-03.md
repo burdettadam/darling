@@ -119,3 +119,40 @@ are preserved along with the reproduced target failure and successful focused
 outputs. A complete normal build and stage for the corrected source tuple are
 still pending at this checkpoint; earlier native and host results keep their
 original source identities.
+
+## Normal-Clang fixture completion
+
+The next exact root `8775f60` / server `851ce5df` normal build advanced past the
+ordinary-lifetime target and failed after 16.947 seconds while compiling the
+process-filesystem fixture. Its adapter owned individual prepared cleanup nodes
+but never referenced the real intrusive `_next` field; normal Clang rejected
+that unused private field under the existing `-Wall -Wextra -Werror` settings.
+Checking all related host suites with that compiler also found that the exec
+adapter declared `struct Thread` while the production header declared
+`class Thread`. Neither failed lane reached staging or registered tests.
+
+Server commit
+[`784117e3`](https://github.com/burdettadam/darlingserver/commit/784117e35ef90fc66fadfd5258495ccf94efb86e)
+changes only those two fixtures. Both adapters now require the individually
+owned cleanup node to be detached before execution. The exec adapter matches
+the production class tag and keeps explicit public member access; both include
+`<exception>` directly for `std::terminate`. The tree is
+`faadd202c4a8c5d946d1c4834629c53022878a69`. Production source, compiler warning
+policy and existing test controls are unchanged.
+
+The original filesystem and related exec compiler failures were reproduced and
+preserved before editing. Exact normal-Clang filesystem syntax passed; all six
+affected CMake binaries built with that compiler and the shared normal warning
+flags, and all seven related CTests passed in 4.951 seconds. After the final
+explicit-header adjustment, the affected exec suite was recompiled and passed
+all 147 controls in 5.156 seconds. Independent read-only review matched both
+frozen files and found no material issue.
+
+The [compact receipt](local-evidence/process-filesystem-clang-fixture-2026-12-03/checkpoint-summary.json)
+binds the source, complete compiler failures, seven-suite output and publication.
+The [complete failed normal build](local-evidence/process-filesystem-clang-fixture-2026-12-03/normal-build-failure.log)
+and its source-bound summary remain separate from those passing host controls.
+This two-file component was uploaded in two batches totaling 75,629 serialized
+bytes; the larger complete source-file payload was 74,579 bytes. Both trees and
+the final leased branch update were verified. The corrected enclosing normal
+build and private stage are the next gate; no guest qualification is claimed.

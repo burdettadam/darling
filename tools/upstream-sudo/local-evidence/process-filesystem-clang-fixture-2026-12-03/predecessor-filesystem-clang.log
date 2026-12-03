@@ -1,0 +1,7 @@
+In file included from /workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/process_filesystem_test.cpp:1:
+In file included from /workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/process-filesystem-stubs/darlingserver/process.hpp:11:
+In file included from /workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/process-filesystem-stubs/darlingserver/thread.hpp:5:
+/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/../internal-include/darlingserver/prepared-kernel-work.hpp:17:23: error: private field '_next' is not used [-Werror,-Wunused-private-field]
+   17 |                 PreparedKernelWork* _next = nullptr;
+      |                                     ^
+1 error generated.

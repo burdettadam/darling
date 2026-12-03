@@ -8,7 +8,7 @@ Updated 3 December 2026. Read this first, then verify the live fork heads.
 - Root fork: `burdettadam/darling`, branch `work/sudo-metadata-exec-batch`.
   This commit composes the source and records below.
 - Server fork: `burdettadam/darlingserver`, branch `work/sudo-runtime-foundations`,
-  commit `851ce5df2307289d3b3b0cf3a71e359110e6017e`.
+  commit `784117e35ef90fc66fadfd5258495ccf94efb86e`.
 - XNU fork: `burdettadam/darling-xnu`, branch `work/sudo-owner-denial`,
   commit `59c72a5cbc6a9e666aa321ad0177ed15878c06eb`.
 - PCRE provider remains `6f67e33869a2b08da9465034c41e64e16fc7faf9`.
@@ -17,7 +17,7 @@ The old interrupted root upload completed at `a7eac2af`. Do not replay its
 72 MB plan or the separate 61 MB preparation proof. Its tree was verified.
 Subsequent reviewed work is committed in small components: bounded publication,
 actual normal-stage census, filesystem lifecycle, PCRE manuals, reusable upload
-orchestration and the ordinary-lifetime fixture alignment.
+orchestration and the normal-Clang fixture alignments.
 
 ## Completed and pending observations
 
@@ -32,6 +32,15 @@ member in an older host stand-in. The two-declaration fixture correction is
 published at `851ce5df`; its target, CTest and nine sanitizer controls pass.
 See [the lifecycle report](PROCESS-LIFECYCLE-RESULTS-2026-12-03.md).
 
+The next normal build at `8775f60` / `851ce5df` exposed an unused intrusive
+link in a second host adapter under the normal Clang warning policy. Checking
+all related targets with that compiler also caught an exec adapter class-tag
+mismatch. Server `784117e3` corrects those two fixtures, explicitly checking
+that their individually owned cleanup nodes are detached. All seven related
+host suites pass with normal Clang; the final exec-only include adjustment
+was recompiled and passed all 147 controls. Production source, warning flags
+and existing assertions were unchanged. Both failed normal lanes are retained.
+
 PCRE adds 51 source-bound manual declarations. Its full resource suite passed
 11/11, with the final two affected methods replayed after a test cleanup fix.
 The resulting 9,691 authored paths / 2,156 missing paths remain a projection
@@ -39,8 +48,8 @@ until the next corrected-source normal stage. See
 [PCRE results](PCRE-METADATA-RESULTS-2026-12-03.md).
 
 **Next running gate:** exact-source normal configuration, incremental native
-build and fresh private stage with server `851ce5df`. Preserve the failed
-`8b6bd96` lane and both previous successful stage directories. Run the affected
+build and fresh private stage with server `784117e3`. Preserve the failed
+`8b6bd96` and `8775f60` lanes and both previous successful stage directories. Run the affected
 registered controls including `darlingserver_ordinary_lifetime`; do not present
 any native stage as guest execution. Synthetic acceptance-ledger controls pass
 76/76 at their recorded seven-file scope.

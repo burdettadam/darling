@@ -1,0 +1,8 @@
+/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/exec_attempts_test.cpp:200:1: error: 'Thread' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Werror,-Wmismatched-tags]
+  200 | struct Thread {
+      | ^
+/workspace/scratch/79e0bb195ad2/process-filesystem-clang-fixture-worktree/tests/host/../../internal-include/darlingserver/prepared-kernel-work.hpp:8:2: note: did you mean struct here?
+    8 |         class Thread;
+      |         ^~~~~
+      |         struct
+1 error generated.

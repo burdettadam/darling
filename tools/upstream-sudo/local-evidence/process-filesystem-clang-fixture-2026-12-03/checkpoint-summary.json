@@ -1,0 +1,41 @@
+{
+  "server_commit": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+  "server_parent": "851ce5df2307289d3b3b0cf3a71e359110e6017e",
+  "server_tree": "faadd202c4a8c5d946d1c4834629c53022878a69",
+  "independent_review": {
+    "commit": "137a49e8017285365ffe375705b0ffd0efee7528",
+    "reviewer": "parallel read-only agent",
+    "finding": "No material issue; both frozen files matched. Detached-node checks fit individually owned fixture nodes; Thread class tag and explicit exception include align with production declarations. No reruns or edits."
+  },
+  "files": {
+    "fixture-results.json": {
+      "bytes": 10299,
+      "sha256": "fe25d36a665e9df0e51a6534172f7de1b2b8ba2a221750e9e40876161989dbfa"
+    },
+    "normal-build-failure.log": {
+      "bytes": 8008,
+      "sha256": "38048c861701e17a743c1d1f3e276d0f95adf6bbbde578a390a37cae0365fdcc"
+    },
+    "normal-build-failure-summary.json": {
+      "bytes": 2676,
+      "sha256": "989587173ccf3a2ae9c52f70ce88f7c97b69eb02d7cbf619b6ed4253ec68d558"
+    },
+    "predecessor-filesystem-clang.log": {
+      "bytes": 806,
+      "sha256": "27c3ebe04ed265b4df0efc1e23c94f431a840e7df083a65fa929cda2d15c90b8"
+    },
+    "predecessor-exec-clang.log": {
+      "bytes": 607,
+      "sha256": "7c43a83a6166c5378f1273bb4d64013a6cb9d2e16f7758182b1994048411eb6b"
+    },
+    "seven-clang-ctests.log": {
+      "bytes": 1147,
+      "sha256": "0ad1a4905594e16d87b31f49d0031feb9b766e34fd5161b4b551162dca10bc0e"
+    },
+    "publication-receipt.json": {
+      "bytes": 457,
+      "sha256": "34f3f7dff32dfdcfe2dc88dd520e56b5be58e61aec6fe7dc5b3918340789ce21"
+    }
+  },
+  "qualification": "Host fixture integration only; corrected full normal build and private stage pending."
+}
