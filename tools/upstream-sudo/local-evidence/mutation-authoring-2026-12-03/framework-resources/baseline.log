@@ -1,0 +1,260 @@
+test_actual_nested_resource_install_completes_only_its_explicit_private_image (__main__.FrameworkResourceMetadata.test_actual_nested_resource_install_completes_only_its_explicit_private_image) ... FAIL
+test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload (__main__.FrameworkResourceMetadata.test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload) ... ERROR
+test_build_generated_symlink_cannot_satisfy_regular_payload_declaration (__main__.FrameworkResourceMetadata.test_build_generated_symlink_cannot_satisfy_regular_payload_declaration) ... ok
+test_changed_source_link_target_cannot_complete_its_original_declaration (__main__.FrameworkResourceMetadata.test_changed_source_link_target_cannot_complete_its_original_declaration) ... FAIL
+test_child_frameworks_do_not_claim_shared_parent_framework_objects (__main__.FrameworkResourceMetadata.test_child_frameworks_do_not_claim_shared_parent_framework_objects) ... ERROR
+test_current_and_noncurrent_versions_own_separate_resource_parents (__main__.FrameworkResourceMetadata.test_current_and_noncurrent_versions_own_separate_resource_parents) ... ERROR
+test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers (__main__.FrameworkResourceMetadata.test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers) ... ERROR
+test_foreign_parent_declarations_are_not_silently_deduplicated (__main__.FrameworkResourceMetadata.test_foreign_parent_declarations_are_not_silently_deduplicated) ... 
+  test_foreign_parent_declarations_are_not_silently_deduplicated (__main__.FrameworkResourceMetadata.test_foreign_parent_declarations_are_not_silently_deduplicated) (order=True) ... FAIL
+  test_foreign_parent_declarations_are_not_silently_deduplicated (__main__.FrameworkResourceMetadata.test_foreign_parent_declarations_are_not_silently_deduplicated) (order=False) ... FAIL
+test_invalid_resource_destinations_are_rejected_before_normalization (__main__.FrameworkResourceMetadata.test_invalid_resource_destinations_are_rejected_before_normalization) ... FAIL
+test_no_install_resources_stay_excluded_and_undeclared (__main__.FrameworkResourceMetadata.test_no_install_resources_stay_excluded_and_undeclared) ... ok
+test_repeated_leaf_and_file_parent_conflicts_are_rejected (__main__.FrameworkResourceMetadata.test_repeated_leaf_and_file_parent_conflicts_are_rejected) ... 
+  test_repeated_leaf_and_file_parent_conflicts_are_rejected (__main__.FrameworkResourceMetadata.test_repeated_leaf_and_file_parent_conflicts_are_rejected) (pairs='nested dangling nested/child data') ... FAIL
+  test_repeated_leaf_and_file_parent_conflicts_are_rejected (__main__.FrameworkResourceMetadata.test_repeated_leaf_and_file_parent_conflicts_are_rejected) (pairs='nested/child data nested dangling') ... FAIL
+test_separated_noncurrent_install_block_preserves_versioned_output_and_resources (__main__.FrameworkResourceMetadata.test_separated_noncurrent_install_block_preserves_versioned_output_and_resources) ... FAIL
+test_shared_nested_resource_directories_are_declared_and_installed_once (__main__.FrameworkResourceMetadata.test_shared_nested_resource_directories_are_declared_and_installed_once) ... 
+  test_shared_nested_resource_directories_are_declared_and_installed_once (__main__.FrameworkResourceMetadata.test_shared_nested_resource_directories_are_declared_and_installed_once) (component='core') ... ERROR
+  test_shared_nested_resource_directories_are_declared_and_installed_once (__main__.FrameworkResourceMetadata.test_shared_nested_resource_directories_are_declared_and_installed_once) (component='gui') ... ERROR
+
+======================================================================
+ERROR: test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload (__main__.FrameworkResourceMetadata.test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 254, in test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload
+    self.entry(entries, path.rsplit('/', 1)[0], 'directory', '0755')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 61, in entry
+    self.assertEqual(entries[path], expected)
+                     ~~~~~~~^^^^^^
+KeyError: 'System/Library/Frameworks/Generated.framework/Versions/A/Resources/nested'
+
+======================================================================
+ERROR: test_child_frameworks_do_not_claim_shared_parent_framework_objects (__main__.FrameworkResourceMetadata.test_child_frameworks_do_not_claim_shared_parent_framework_objects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 197, in test_child_frameworks_do_not_claim_shared_parent_framework_objects
+    self.entry(entries, parent + f'/Versions/C/Frameworks/{name}.framework/Versions/A/Resources/nested', 'directory', '0755')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 61, in entry
+    self.assertEqual(entries[path], expected)
+                     ~~~~~~~^^^^^^
+KeyError: 'System/Library/Frameworks/Container.framework/Versions/C/Frameworks/Child.framework/Versions/A/Resources/nested'
+
+======================================================================
+ERROR: test_current_and_noncurrent_versions_own_separate_resource_parents (__main__.FrameworkResourceMetadata.test_current_and_noncurrent_versions_own_separate_resource_parents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 132, in test_current_and_noncurrent_versions_own_separate_resource_parents
+    self.entry(core, root + '/Versions/A/Resources/nested', 'directory', '0755')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 61, in entry
+    self.assertEqual(entries[path], expected)
+                     ~~~~~~~^^^^^^
+KeyError: 'System/Library/Frameworks/Versioned.framework/Versions/A/Resources/nested'
+
+======================================================================
+ERROR: test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers (__main__.FrameworkResourceMetadata.test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 111, in test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers
+    self.entry(entries, base, 'directory', '0755')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 61, in entry
+    self.assertEqual(entries[path], expected)
+                     ~~~~~~~^^^^^^
+KeyError: 'System/Library/Frameworks/Linked.framework/Versions/A/Resources/links'
+
+======================================================================
+ERROR: test_shared_nested_resource_directories_are_declared_and_installed_once (__main__.FrameworkResourceMetadata.test_shared_nested_resource_directories_are_declared_and_installed_once) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 82, in test_shared_nested_resource_directories_are_declared_and_installed_once
+    self.entry(entries, base + '/' + suffix, 'directory', '0755')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 61, in entry
+    self.assertEqual(entries[path], expected)
+                     ~~~~~~~^^^^^^
+KeyError: 'System/Library/Frameworks/Nested.framework/Versions/A/Resources/shared'
+
+======================================================================
+ERROR: test_shared_nested_resource_directories_are_declared_and_installed_once (__main__.FrameworkResourceMetadata.test_shared_nested_resource_directories_are_declared_and_installed_once) (component='gui')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 82, in test_shared_nested_resource_directories_are_declared_and_installed_once
+    self.entry(entries, base + '/' + suffix, 'directory', '0755')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 61, in entry
+    self.assertEqual(entries[path], expected)
+                     ~~~~~~~^^^^^^
+KeyError: 'System/Library/PrivateFrameworks/Split.framework/Versions/B/Resources/shared'
+
+======================================================================
+FAIL: test_actual_nested_resource_install_completes_only_its_explicit_private_image (__main__.FrameworkResourceMetadata.test_actual_nested_resource_install_completes_only_its_explicit_private_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 298, in test_actual_nested_resource_install_completes_only_its_explicit_private_image
+    project = self.complete_project()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 283, in complete_project
+    project = self.configure(body, finalize=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 44, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_complete_image.cmake:166 (message):
+  Complete image declarations: selected path lacks an explicit selected
+  directory ancestor:
+  frameworks/Complete.framework/Versions/A/Resources/nested
+Call Stack (most recent call first):
+  CMakeLists.txt:43 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_changed_source_link_target_cannot_complete_its_original_declaration (__main__.FrameworkResourceMetadata.test_changed_source_link_target_cannot_complete_its_original_declaration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 310, in test_changed_source_link_target_cannot_complete_its_original_declaration
+    project = self.complete_project()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 283, in complete_project
+    project = self.configure(body, finalize=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 44, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_complete_image.cmake:166 (message):
+  Complete image declarations: selected path lacks an explicit selected
+  directory ancestor:
+  frameworks/Complete.framework/Versions/A/Resources/nested
+Call Stack (most recent call first):
+  CMakeLists.txt:43 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_foreign_parent_declarations_are_not_silently_deduplicated (__main__.FrameworkResourceMetadata.test_foreign_parent_declarations_are_not_silently_deduplicated) (order=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 224, in test_foreign_parent_declarations_are_not_silently_deduplicated
+    project = self.configure(body, expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 44, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-z9rx9lfz/project-1/build
+
+
+======================================================================
+FAIL: test_foreign_parent_declarations_are_not_silently_deduplicated (__main__.FrameworkResourceMetadata.test_foreign_parent_declarations_are_not_silently_deduplicated) (order=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 224, in test_foreign_parent_declarations_are_not_silently_deduplicated
+    project = self.configure(body, expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 44, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-z9rx9lfz/project-2/build
+
+
+======================================================================
+FAIL: test_invalid_resource_destinations_are_rejected_before_normalization (__main__.FrameworkResourceMetadata.test_invalid_resource_destinations_are_rejected_before_normalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 233, in test_invalid_resource_destinations_are_rejected_before_normalization
+    self.assertIn('destination/source pairs', ' '.join(project.result.stdout.split()))
+AssertionError: 'destination/source pairs' not found in '-- The C compiler identification is GNU 14.2.0 -- Detecting C compiler ABI info -- Detecting C compiler ABI info - done -- Check for working C compiler: /usr/bin/cc - skipped -- Detecting C compile features -- Detecting C compile features - done CMake Error at /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:38 (list): list index: 1 out of range (-1, 0) Call Stack (most recent call first): /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:172 (_darling_declare_framework_metadata) CMakeLists.txt:28 (add_framework) CMake Error at /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:47 (list): list index: 1 out of range (-1, 0) Call Stack (most recent call first): /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:172 (_darling_declare_framework_metadata) CMakeLists.txt:28 (add_framework) CMake Error at /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:38 (list): list index: 1 out of range (-1, 0) Call Stack (most recent call first): /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:172 (_darling_declare_framework_metadata) CMakeLists.txt:28 (add_framework) CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:193 (message): Guest metadata declarations: duplicate physical PATH System/Library/Frameworks/Unpaired.framework/Versions/A/Resources/only-path Call Stack (most recent call first): /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:44 (darling_declare_guest_metadata) /workspace/scratch/77906fa79d60/framework-resource-metadata-evidence/baseline/cmake/darling_framework.cmake:172 (_darling_declare_framework_metadata) CMakeLists.txt:28 (add_framework) -- Configuring incomplete, errors occurred!'
+
+======================================================================
+FAIL: test_repeated_leaf_and_file_parent_conflicts_are_rejected (__main__.FrameworkResourceMetadata.test_repeated_leaf_and_file_parent_conflicts_are_rejected) (pairs='nested dangling nested/child data')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 215, in test_repeated_leaf_and_file_parent_conflicts_are_rejected
+    self.configure(body, expect=False)
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 44, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-32o3wslq/project-4/build
+
+
+======================================================================
+FAIL: test_repeated_leaf_and_file_parent_conflicts_are_rejected (__main__.FrameworkResourceMetadata.test_repeated_leaf_and_file_parent_conflicts_are_rejected) (pairs='nested/child data nested dangling')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 215, in test_repeated_leaf_and_file_parent_conflicts_are_rejected
+    self.configure(body, expect=False)
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 44, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-32o3wslq/project-5/build
+
+
+======================================================================
+FAIL: test_separated_noncurrent_install_block_preserves_versioned_output_and_resources (__main__.FrameworkResourceMetadata.test_separated_noncurrent_install_block_preserves_versioned_output_and_resources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 159, in test_separated_noncurrent_install_block_preserves_versioned_output_and_resources
+    self.assertEqual(len(entries), 6)
+AssertionError: 4 != 6
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.717s
+
+FAILED (failures=8, errors=6)

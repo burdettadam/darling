@@ -1,0 +1,123 @@
+{
+  "kind": "framework-resource-control-run",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/framework-resource-metadata.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "started_utc": "2026-12-03T16:05:05.271507+00:00",
+  "elapsed_seconds": 10.436929656003485,
+  "exit_code": 0,
+  "before": [
+    {
+      "path": "cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "tests/framework-resource-metadata.py",
+      "bytes": 20505,
+      "sha256": "2298b28d49e9e0f065d5f05e5ed773941a27f7551efe03a490682439f6c4ce37"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "tools/install/framework-resource-metadata.md",
+      "bytes": 6355,
+      "sha256": "d90791b57284a25a9383527f231b3b468adadfb30221fea6b8c0937236e93a17"
+    },
+    {
+      "path": "cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    }
+  ],
+  "after": [
+    {
+      "path": "cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "tests/framework-resource-metadata.py",
+      "bytes": 20505,
+      "sha256": "2298b28d49e9e0f065d5f05e5ed773941a27f7551efe03a490682439f6c4ce37"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "tools/install/framework-resource-metadata.md",
+      "bytes": 6355,
+      "sha256": "d90791b57284a25a9383527f231b3b468adadfb30221fea6b8c0937236e93a17"
+    },
+    {
+      "path": "cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    }
+  ],
+  "source_stable": true,
+  "log_sha256": "6b98dc7b9f33da8446f345db9a9694c761af08f71f7081934bb674bfc7b8d3e3",
+  "root_head": "b8da1e428ec46a0588d311445be9c7593b5fba38",
+  "baseline_helper_sha256": null,
+  "baseline_commit": null
+}

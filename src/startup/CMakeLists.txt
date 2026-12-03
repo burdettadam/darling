@@ -39,7 +39,9 @@ install(TARGETS darling DESTINATION bin
 # Optional binfmt_misc handler for Mach-O files on the host. It is installed outside lib/binfmt.d so
 # that distributions which scan that directory do not enable it without the administrator's consent.
 add_executable(darling-binfmt binfmt/darling-binfmt.c)
-install(TARGETS darling-binfmt DESTINATION libexec/darling/bin)
+install(TARGETS darling-binfmt DESTINATION libexec/darling/bin COMPONENT core_native)
+darling_declare_guest_metadata(PATH bin/darling-binfmt TYPE file
+	UID 0 GID 0 MODE 0755 COMPONENT core_native)
 configure_file(binfmt/darling-host.conf.in ${CMAKE_CURRENT_BINARY_DIR}/darling.conf @ONLY)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/darling.conf DESTINATION share/darling/binfmt)
 

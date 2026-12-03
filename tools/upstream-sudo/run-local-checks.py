@@ -41,13 +41,18 @@ def source_state(profiles):
     scopes = {".": ["tools/upstream-sudo/run-local-checks.py"]}
     if {"metadata", "filesystem"} & set(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
+                        "tests/framework-resource-metadata.py",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
                         "tests/package-metadata.py", "tests/package-metadata-triggers.py",
                         "tests/image-generation.py", "tests/complete-image-envelope.py", "tools/install",
                         "tools/upstream-sudo/image-generation-native", ".github/workflows/native-generation-fid.yaml",
                         "tools/debian", "debian",
                         "tests/shutdown-user-bounded.py", "tools/uninstall", "tools/shutdown-user.sh",
+                        "src/launchd/CMakeLists.txt", "src/launchd/man/launchctl.1", "src/launchd/man/launchd.8",
                         "src/launchd/src/CMakeLists.txt", "src/launchd/support/CMakeLists.txt",
+                        "src/PlistBuddy/CMakeLists.txt", "src/PlistBuddy/PlistBuddy.8",
+                        "src/eventmonitor/CMakeLists.txt", "src/eventmonitor/org.darlinghq.eventmonitor.plist",
+                        "src/startup/CMakeLists.txt", "src/startup/binfmt/darling-host.conf.in",
                         "src/shellspawn/CMakeLists.txt", "src/shellspawn/org.darlinghq.shellspawn.plist",
                         "src/startup/mldr/CMakeLists.txt", "src/tools/CMakeLists.txt",
                         "src/vchroot/CMakeLists.txt"]
@@ -161,6 +166,7 @@ def cases(profiles, tools, sanitize):
 
     if "metadata" in profiles:
         add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
+        add("framework_resource_metadata", "tests/framework-resource-metadata.py")
         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
         add("direct_uninstall", "tests/direct-uninstall.py")
         add("package_metadata", "tests/package-metadata.py")
@@ -178,6 +184,8 @@ def cases(profiles, tools, sanitize):
             environment={"FILESYSTEM_PATH_SANITIZE": "1" if sanitize else "0"})
         add("darlingserver_filesystem_identity_profile", SERVER + "/tests/run-filesystem-identity-profile.sh",
             environment={"FILESYSTEM_IDENTITY_PROFILE_SANITIZE": "1" if sanitize else "0"})
+        add("darlingserver_filesystem_path_mutations", SERVER + "/tests/run-filesystem-path-mutations.sh",
+            environment={"FILESYSTEM_PATH_MUTATIONS_SANITIZE": "1" if sanitize else "0"})
         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         add("xnu_vchroot_ancestor_resolution", XNU + "/darling/tests/vchroot-ancestors/run-host.py",

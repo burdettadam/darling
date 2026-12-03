@@ -1,0 +1,25 @@
+test_actual_nested_resource_install_completes_only_its_explicit_private_image (__main__.FrameworkResourceMetadata.test_actual_nested_resource_install_completes_only_its_explicit_private_image) ... ok
+test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload (__main__.FrameworkResourceMetadata.test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload) ... ok
+test_build_generated_symlink_cannot_satisfy_regular_payload_declaration (__main__.FrameworkResourceMetadata.test_build_generated_symlink_cannot_satisfy_regular_payload_declaration) ... ok
+test_changed_source_link_target_cannot_complete_its_original_declaration (__main__.FrameworkResourceMetadata.test_changed_source_link_target_cannot_complete_its_original_declaration) ... ok
+test_child_frameworks_do_not_claim_shared_parent_framework_objects (__main__.FrameworkResourceMetadata.test_child_frameworks_do_not_claim_shared_parent_framework_objects) ... ok
+test_current_and_noncurrent_versions_own_separate_resource_parents (__main__.FrameworkResourceMetadata.test_current_and_noncurrent_versions_own_separate_resource_parents) ... ok
+test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers (__main__.FrameworkResourceMetadata.test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers) ... ok
+test_foreign_parent_declarations_are_not_silently_deduplicated (__main__.FrameworkResourceMetadata.test_foreign_parent_declarations_are_not_silently_deduplicated) ... ok
+test_invalid_resource_destinations_are_rejected_before_normalization (__main__.FrameworkResourceMetadata.test_invalid_resource_destinations_are_rejected_before_normalization) ... FAIL
+test_no_install_resources_stay_excluded_and_undeclared (__main__.FrameworkResourceMetadata.test_no_install_resources_stay_excluded_and_undeclared) ... ok
+test_repeated_leaf_and_file_parent_conflicts_are_rejected (__main__.FrameworkResourceMetadata.test_repeated_leaf_and_file_parent_conflicts_are_rejected) ... ok
+test_shared_nested_resource_directories_are_declared_and_installed_once (__main__.FrameworkResourceMetadata.test_shared_nested_resource_directories_are_declared_and_installed_once) ... ok
+
+======================================================================
+FAIL: test_invalid_resource_destinations_are_rejected_before_normalization (__main__.FrameworkResourceMetadata.test_invalid_resource_destinations_are_rejected_before_normalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py", line 205, in test_invalid_resource_destinations_are_rejected_before_normalization
+    self.assertIn('destination/source pairs', project.result.stdout)
+AssertionError: 'destination/source pairs' not found in '-- The C compiler identification is GNU 14.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\nCMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_framework.cmake:33 (message):\n  Guest metadata declarations: framework resources require destination/source\n  pairs\nCall Stack (most recent call first):\n  /workspace/scratch/8c7f57c41726/darling/cmake/darling_framework.cmake:207 (_darling_declare_framework_metadata)\n  CMakeLists.txt:28 (add_framework)\n\n\n-- Configuring incomplete, errors occurred!\n'
+
+----------------------------------------------------------------------
+Ran 12 tests in 10.020s
+
+FAILED (failures=1)

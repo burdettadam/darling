@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/77906fa79d60/direct-install-metadata-evidence/run-baseline-comparison.py",
+    "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+    "/workspace/scratch/77906fa79d60/direct-install-metadata-evidence/baseline",
+    "/workspace/scratch/77906fa79d60/direct-install-metadata-evidence/baseline-discrimination.json"
+  ],
+  "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+  "baseline_commit": "b8da1e428ec46a0588d311445be9c7593b5fba38",
+  "seconds": 3.168,
+  "returncode": 0,
+  "log_sha256": "c36c754984c711531658ce3de8656c8bfef82f8fb073e01e752597102ef478dc",
+  "observer_correction": "Use unittest test.id() to associate subtest failures with their parent method; previous run retained in initial-baseline-harness."
+}

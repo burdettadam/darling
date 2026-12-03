@@ -1,0 +1,140 @@
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: exclusive creation follows prefix link through shared resolver
+PASS: creation shares actual data, explicit owner/parent group and umask accounting
+PASS: exclusive creation refuses a literal dangling link without output changes
+PASS: mkdir-like creation never follows a final dangling link with a slash
+PASS: directory creation accepts trailing slash with the selected parent
+PASS: regular creation cannot satisfy a missing trailing directory
+PASS: symbolic link creation preserves literal target input
+PASS: created link target is not normalized
+PASS: absolute creation ignores invalid relative descriptor
+PASS: relative creation validates the supplied directory reference
+PASS: empty and already-existing root creation refuse
+PASS: creation preserves nondirectory, missing and looping prefix refusals
+PASS: namespace selector preserves string and component bounds
+PASS: prefix expansion plus literal leaf admits exactly 4096 bytes
+FAIL: namespace selection reserves final leaf bytes in the shared expansion budget
+PASS: explicit literal link source links the symbolic-link object
+PASS: explicit follow link source links the final regular object
+PASS: literal hardlink aliases share the same symbolic-link record
+PASS: link destinations stay exclusive and directory hardlinks remain refused
+PASS: explicit link-source no-follow refusal remains distinct from literal linking
+PASS: rename changes a final symbolic-link name without changing target data
+PASS: trailing namespace symlinks cannot retarget rename or removal
+PASS: rename trailing destination requires an existing directory
+PASS: directory rename and trailing directory removal use actual namespace operations
+PASS: dot and root are not converted into mutable leaf names
+PASS: remove preserves kind and nonempty-directory checks
+PASS: mode mutation shares final-follow and literal-link support limits
+PASS: mode change is visible through a hardlink alias
+PASS: literal ownership change affects the link record only
+PASS: follow ownership change targets the selected regular object
+PASS: ownership change is coherent across data aliases
+PASS: pathname truncate rechecks current effective write permission
+PASS: pathname truncate changes actual data through the existing accounted write route
+PASS: truncate cannot fabricate a directory or literal-link data descriptor
+PASS: unlink leaves an already-admitted data reference usable
+PASS: retained writes never recreate a removed name
+PASS: literal unlink updates link accounting without deleting its other name
+PASS: ordinary refused paths preserve development state without production activation
+PASS: clean resume preserves namespace, data size and shared metadata together
+PASS: legacy create retains conservative whole-ancestry policy
+PASS: relative cwd creation does not re-search an untraversed ancestor
+PASS: relative dirfd creation also uses retained parent object
+PASS: absolute traversal still searches the denied ancestor
+PASS: relative link rename and removal share retained-parent mutation routes
+PASS: relative metadata and data operations avoid unnecessary ancestor traversal
+PASS: cwd mutations follow retained object after a managed directory rename
+PASS: retained references cannot cache a parent write grant across credential or mode changes
+PASS: one rename can combine retained relative source and absolute destination
+PASS: expected permission refusals do not poison retained operation state
+PASS: selected remove refuses a replaced source before any mutation
+PASS: selected link refuses a replaced source before creating an alias
+PASS: selected rename cannot retarget a replaced source
+PASS: selected rename refuses a replaced destination before mutation
+PASS: empty target expectation is absence, not permission to replace a new object
+PASS: selected existing destination cannot silently become an absent destination
+PASS: matching explicit absence can receive a renamed source
+PASS: same selected object rename remains a byte-preserving no-op
+PASS: missing expected source never disables retained identity checks
+PASS: foreign expected identities cannot authorize mutation of this authority
+PASS: managed selection mismatches preserve active state
+PASS: sticky policy protects both source and replacement destination
+PASS: new pathname rename checks documented source and replaced-directory write permission
+PASS: removed retained parent refuses creation before staging or poisoning
+PASS: guest administrator retains documented sticky override
+PASS: all namespace mutation consumers retain read-only enforcement
+PASS: metadata and truncate consumers preserve read-only state and exact data
+PASS: retained mutation shares real post-native publication failure withdrawal
+PASS: uncertain commit withdraws reads and future mutations together
+PASS: exclusive creation follows prefix link through shared resolver
+PASS: creation shares actual data, explicit owner/parent group and umask accounting
+PASS: exclusive creation refuses a literal dangling link without output changes
+PASS: mkdir-like creation never follows a final dangling link with a slash
+PASS: directory creation accepts trailing slash with the selected parent
+PASS: regular creation cannot satisfy a missing trailing directory
+PASS: symbolic link creation preserves literal target input
+PASS: created link target is not normalized
+PASS: absolute creation ignores invalid relative descriptor
+PASS: relative creation validates the supplied directory reference
+PASS: empty and already-existing root creation refuse
+PASS: creation preserves nondirectory, missing and looping prefix refusals
+PASS: namespace selector preserves string and component bounds
+PASS: prefix expansion plus literal leaf admits exactly 4096 bytes
+FAIL: namespace selection reserves final leaf bytes in the shared expansion budget
+PASS: explicit literal link source links the symbolic-link object
+PASS: explicit follow link source links the final regular object
+PASS: literal hardlink aliases share the same symbolic-link record
+PASS: link destinations stay exclusive and directory hardlinks remain refused
+PASS: explicit link-source no-follow refusal remains distinct from literal linking
+PASS: rename changes a final symbolic-link name without changing target data
+PASS: trailing namespace symlinks cannot retarget rename or removal
+PASS: rename trailing destination requires an existing directory
+PASS: directory rename and trailing directory removal use actual namespace operations
+PASS: dot and root are not converted into mutable leaf names
+PASS: remove preserves kind and nonempty-directory checks
+PASS: mode mutation shares final-follow and literal-link support limits
+PASS: mode change is visible through a hardlink alias
+PASS: literal ownership change affects the link record only
+PASS: follow ownership change targets the selected regular object
+PASS: ownership change is coherent across data aliases
+PASS: pathname truncate rechecks current effective write permission
+PASS: pathname truncate changes actual data through the existing accounted write route
+PASS: truncate cannot fabricate a directory or literal-link data descriptor
+PASS: unlink leaves an already-admitted data reference usable
+PASS: retained writes never recreate a removed name
+PASS: literal unlink updates link accounting without deleting its other name
+PASS: ordinary refused paths preserve development state without production activation
+PASS: clean resume preserves namespace, data size and shared metadata together
+PASS: legacy create retains conservative whole-ancestry policy
+PASS: relative cwd creation does not re-search an untraversed ancestor
+PASS: relative dirfd creation also uses retained parent object
+PASS: absolute traversal still searches the denied ancestor
+PASS: relative link rename and removal share retained-parent mutation routes
+PASS: relative metadata and data operations avoid unnecessary ancestor traversal
+PASS: cwd mutations follow retained object after a managed directory rename
+PASS: retained references cannot cache a parent write grant across credential or mode changes
+PASS: one rename can combine retained relative source and absolute destination
+PASS: expected permission refusals do not poison retained operation state
+PASS: selected remove refuses a replaced source before any mutation
+PASS: selected link refuses a replaced source before creating an alias
+PASS: selected rename cannot retarget a replaced source
+PASS: selected rename refuses a replaced destination before mutation
+PASS: empty target expectation is absence, not permission to replace a new object
+PASS: selected existing destination cannot silently become an absent destination
+PASS: matching explicit absence can receive a renamed source
+PASS: same selected object rename remains a byte-preserving no-op
+PASS: missing expected source never disables retained identity checks
+PASS: foreign expected identities cannot authorize mutation of this authority
+PASS: managed selection mismatches preserve active state
+PASS: sticky policy protects both source and replacement destination
+PASS: new pathname rename checks documented source and replaced-directory write permission
+PASS: removed retained parent refuses creation before staging or poisoning
+PASS: guest administrator retains documented sticky override
+PASS: all namespace mutation consumers retain read-only enforcement
+PASS: metadata and truncate consumers preserve read-only state and exact data
+PASS: retained mutation shares real post-native publication failure withdrawal
+PASS: uncertain commit withdraws reads and future mutations together
+filesystem_path_mutations: 137/139 controls passed

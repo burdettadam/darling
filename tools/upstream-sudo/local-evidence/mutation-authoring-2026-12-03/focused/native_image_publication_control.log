@@ -1,0 +1,6 @@
+{"child_reaped": true, "kind": "ordinary-cli-parent-death-control", "module": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/native.py", "terminal_after_parent_death": true, "wait_status": 9}
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.199s
+
+OK

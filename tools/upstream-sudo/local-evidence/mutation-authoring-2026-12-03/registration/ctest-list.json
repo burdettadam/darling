@@ -1,0 +1,67 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test"
+    ],
+    "files" : 
+    [
+      "/workspace/scratch/77906fa79d60/new-root-registration/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 6,
+        "parent" : 0
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 1,
+      "command" : 
+      [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py"
+      ],
+      "name" : "framework_resource_metadata",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/new-root-registration/build"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

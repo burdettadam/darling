@@ -1,0 +1,23 @@
+{
+  "baseline": "/workspace/scratch/77906fa79d60/direct-install-metadata-evidence/baseline",
+  "current_test_source": "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+  "error_events": 0,
+  "expected_discrimination_observed": false,
+  "expected_failed_methods": [
+    "test_direct_producer_complete_child_selection_requires_core_directories",
+    "test_direct_producer_complete_fixture_requires_exact_declared_namespace",
+    "test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary",
+    "test_direct_producer_shared_directories_refuse_duplicate_authoring",
+    "test_optional_direct_producers_leave_no_unselected_declarations"
+  ],
+  "failed_methods": [
+    "runTest",
+    "test_direct_producer_complete_fixture_requires_exact_declared_namespace",
+    "test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary"
+  ],
+  "failure_events": 10,
+  "kind": "direct-install-authoring-delta-on-exact-pre-change-producers",
+  "methods_run": 5,
+  "scope": "Baseline had no authoring for these selected outputs; these failures are declaration-delta observations, not claims of previously qualified whole-image behavior.",
+  "skipped": 0
+}

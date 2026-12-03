@@ -6,8 +6,8 @@ include(InstallSymlink)
 include(darling_guest_metadata)
 
 # These are authored installation values, not a translation of the native files.
-# Shared parent framework links and implicit ancestors remain outside this partial
-# catalog: child frameworks cannot declare their parent's objects independently.
+# Shared parent framework links and ancestors above the version remain outside
+# this partial catalog: children cannot declare their parent's objects alone.
 function(_darling_declare_framework_metadata root name version binary component current)
 	set(version_root "${root}/${name}.framework/Versions/${version}")
 	darling_declare_guest_metadata(PATH "${version_root}" TYPE directory
@@ -27,23 +27,58 @@ function(_darling_declare_framework_metadata root name version binary component 
 
 	set(resources "${ARGN}")
 	if(resources)
-		darling_declare_guest_metadata(PATH "${version_root}/Resources" TYPE directory
+		list(LENGTH resources resource_arguments)
+		math(EXPR unpaired "${resource_arguments} % 2")
+		if(unpaired)
+			message(FATAL_ERROR "Guest metadata declarations: framework resources require destination/source pairs")
+		endif()
+		set(resource_root "${version_root}/Resources")
+		darling_declare_guest_metadata(PATH "${resource_root}" TYPE directory
 			UID 0 GID 0 MODE 0755 COMPONENT "${component}")
 		if(current)
 			darling_declare_guest_metadata(PATH "${root}/${name}.framework/Resources" TYPE symlink
 				UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "Versions/Current/Resources")
 		endif()
+		# A resource list owns its shared lexical parents once. This local list
+		# never suppresses duplicate declarations from a different producer.
+		set(resource_directories "${resource_root}")
 		while(resources)
 			list(GET resources 0 resource_path)
 			list(GET resources 1 resource_source)
 			get_filename_component(resource_source "${resource_source}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-			# install(FILES) preserves a source symlink. It has no authored link
-			# declaration here, so leave that resource out of the partial catalog.
-			# In particular, do not describe the symlink's target as a regular file.
-			if(NOT IS_SYMLINK "${resource_source}")
-				darling_declare_guest_metadata(PATH "${version_root}/Resources/${resource_path}" TYPE file
+			set(resource_destination "${resource_root}/${resource_path}")
+			if(IS_SYMLINK "${resource_source}")
+				# install(FILES) copies the link itself, including dangling links.
+				# READ_SYMLINK returns literal text; do not resolve its destination.
+				file(READ_SYMLINK "${resource_source}" resource_target)
+				darling_declare_guest_metadata(PATH "${resource_destination}" TYPE symlink
+					UID 0 GID 0 MODE 0777 COMPONENT "${component}" TARGET "${resource_target}")
+			else()
+				# Generated inputs absent at configure time have the same explicit
+				# data-file policy. A later symlink cannot pass payload validation.
+				darling_declare_guest_metadata(PATH "${resource_destination}" TYPE file
 					UID 0 GID 0 MODE 0644 COMPONENT "${component}")
 			endif()
+			# The declaration above validates the original leaf before deriving
+			# lexical parents. No realpath, guest alias or native mode is consulted.
+			set(resource_parents)
+			string(REGEX REPLACE "/[^/]*$" "" resource_directory "${resource_destination}")
+			while(NOT "${resource_directory}" STREQUAL "${resource_root}")
+				list(INSERT resource_parents 0 "${resource_directory}")
+				string(REGEX REPLACE "/[^/]*$" "" resource_directory "${resource_directory}")
+			endwhile()
+			foreach(resource_directory IN LISTS resource_parents)
+				list(FIND resource_directories "${resource_directory}" declared_here)
+				if(declared_here EQUAL -1)
+					darling_declare_guest_metadata(PATH "${resource_directory}" TYPE directory
+						UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+					install(DIRECTORY DESTINATION "libexec/darling/${resource_directory}"
+						DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+							GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+						COMPONENT "${component}")
+					list(APPEND resource_directories "${resource_directory}")
+				endif()
+			endforeach()
 			list(REMOVE_AT resources 0 1)
 		endwhile()
 	endif()
@@ -180,11 +215,11 @@ function(add_framework name)
 		while (FRAMEWORK_RESOURCES)
 			list(GET FRAMEWORK_RESOURCES 0 res_install_path)
 			list(GET FRAMEWORK_RESOURCES 1 res_source_path)
-			get_filename_component(res_install_dir ${res_install_path} DIRECTORY)
-			get_filename_component(res_install_name ${res_install_path} NAME)
-			install(FILES ${res_source_path}
-				DESTINATION libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/Resources/${res_install_dir}
-				RENAME ${res_install_name} ${EXCLUDE_FROM_ALL_ARG})
+			get_filename_component(res_install_dir "${res_install_path}" DIRECTORY)
+			get_filename_component(res_install_name "${res_install_path}" NAME)
+			install(FILES "${res_source_path}"
+				DESTINATION "libexec/darling${root_dir}/${name}.framework/Versions/${FRAMEWORK_VERSION}/Resources/${res_install_dir}"
+				RENAME "${res_install_name}" ${EXCLUDE_FROM_ALL_ARG})
 			list(REMOVE_AT FRAMEWORK_RESOURCES 0 1)
 		endwhile (FRAMEWORK_RESOURCES)
 	endif()
@@ -303,11 +338,11 @@ function(add_separated_framework name)
 		while (FRAMEWORK_RESOURCES)
 			list(GET FRAMEWORK_RESOURCES 0 res_install_path)
 			list(GET FRAMEWORK_RESOURCES 1 res_source_path)
-			get_filename_component(res_install_dir ${res_install_path} DIRECTORY)
-			get_filename_component(res_install_name ${res_install_path} NAME)
-			install(FILES ${res_source_path}
-				DESTINATION libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/Resources/${res_install_dir}
-				RENAME ${res_install_name})
+			get_filename_component(res_install_dir "${res_install_path}" DIRECTORY)
+			get_filename_component(res_install_name "${res_install_path}" NAME)
+			install(FILES "${res_source_path}"
+				DESTINATION "libexec/darling/${sys_library_dir}/${dir_name}/${name}.framework/Versions/${FRAMEWORK_VERSION}/Resources/${res_install_dir}"
+				RENAME "${res_install_name}")
 			list(REMOVE_AT FRAMEWORK_RESOURCES 0 1)
 		endwhile (FRAMEWORK_RESOURCES)
 	endif (FRAMEWORK_RESOURCES)

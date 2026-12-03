@@ -1,0 +1,193 @@
+{
+  "schema": "darling.independent-component-review/v1",
+  "reviewer": "recover_remaining_work",
+  "time_utc": "2026-12-03T16:11:05.627048+00:00",
+  "verdict": "approve_development_component",
+  "blocking_findings": [],
+  "required_corrections": [],
+  "baseline": "b78e14942b8f7701d64b3540b5edbbc8d8e594ea",
+  "repository": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "scope": "Independent read-only review of the four changed production files, registration and runner, new 143-control driver, policy document, and exact source/log evidence. No production file, test, git index, ref or protected unit was modified; no broad tests were rerun.",
+  "source_binding": {
+    "manifest_path": "/workspace/scratch/77906fa79d60/path-mutation-evidence/final-source-before.json",
+    "manifest_sha256": "7c8a83f93e6102641e2dcbe0fa68e59a8d8c1ae2a5685a735f07a71b6f1adfce",
+    "summary_path": "/workspace/scratch/77906fa79d60/path-mutation-evidence/summary.json",
+    "summary_sha256": "fa05db91aee2e647d578247a4b5b538ee52ae37389d4b1e1647bdd9e2f2dfd5d",
+    "before_after_identical": true,
+    "independently_rehashed_frozen_files": 14,
+    "independently_rehashed_changed_files": 9,
+    "independently_rehashed_logs": 12,
+    "diff_check_exit_code": 0,
+    "changed_files": [
+      {
+        "path": "internal-include/darlingserver/filesystem-authority.hpp",
+        "bytes": 9101,
+        "sha256": "2709e00198a865578ba87974a3a80ad4ff31353610619f82ff6310bd6f62715c",
+        "git_blob": "3403554f5dd34fad223a753c46d3d7af4faede34"
+      },
+      {
+        "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+        "bytes": 4788,
+        "sha256": "db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc",
+        "git_blob": "e54015dbca71adb19ce70131fb538536f27fa291"
+      },
+      {
+        "path": "src/filesystem-authority.cpp",
+        "bytes": 52261,
+        "sha256": "a726cf670735067af05e25268a100a536d0bc991d7b6fb6e181f168d85dcdff7",
+        "git_blob": "cdb60e531e640503e16e0b2ef8a5102c601ac535"
+      },
+      {
+        "path": "src/filesystem-path-resolver.cpp",
+        "bytes": 14893,
+        "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535",
+        "git_blob": "bd967645cba5e85615c12c5347c83e82713d781d"
+      },
+      {
+        "path": "tests/CMakeLists.txt",
+        "bytes": 35569,
+        "sha256": "3d85d6b515c8a0c34c046d9b467e246e571169e40ef20295b7cd7495d138a15b",
+        "git_blob": "c7a2f056ae0be200abcc6c95d38222827fa3d04d"
+      },
+      {
+        "path": "tests/run-host.sh",
+        "bytes": 21858,
+        "sha256": "4ef6419656fbf264b50eec1e626084031cbe58f73137398324aff50ff9513f32",
+        "git_blob": "8630798b8b571def547a3cd7846645888ca4876d"
+      },
+      {
+        "path": "tests/host/filesystem_path_mutation_test.cpp",
+        "bytes": 23724,
+        "sha256": "df94ee17944308f31b2f40478b8eae85b254ae3653f302e906f7b2224702b23f",
+        "git_blob": "ef4b477b085cec262d213c6dacf7b39795d19865"
+      },
+      {
+        "path": "tests/run-filesystem-path-mutations.sh",
+        "bytes": 902,
+        "sha256": "775b42cf0b1e36bb193d1c432370c0dceb38f2aa5a0a34fe22d14b4c40c65351",
+        "git_blob": "2d83700d46f1152bb771bcdb9e2d63b92c586740"
+      },
+      {
+        "path": "tests/filesystem-path-mutations.md",
+        "bytes": 8952,
+        "sha256": "012ae4cf975ff52ac7195588c8ce85947d676fd1f7b7e5a3c4370a8a738a6c88",
+        "git_blob": "dd629c21500dfd37be5c05e978ffdc1a5b3d94be"
+      }
+    ]
+  },
+  "reviewed_invariants": [
+    {
+      "area": "Selected source and destination identity",
+      "assessment": "Retained link/remove require a nonempty expected source; retained rename additionally distinguishes selected destination from explicitly required absence. Each expected reference is validated against the same authority, and native/recorded edge resolution plus identity comparison run under the existing mutation lock. Managed replacements/disappearances return ESTALE before mutation; foreign identities return EBADF. Existing no-op same-object rename is retained. Driver checks unchanged store bytes and native contents after refusal."
+    },
+    {
+      "area": "Retained parent permissions",
+      "assessment": "New namespaceParent checks the retained directory with current effective credentials and native search admission, then current write/search permission, read-only state and logical attachment for mutation. Prefix traversal still checks each actually traversed ancestor. Legacy entry points keep parent() and whole-ancestry checks. Retained cwd/dirfd after ancestor denial or managed rename and current-parent denial are directly covered; an unlinked empty parent refuses creation before staging."
+    },
+    {
+      "area": "Literal leaves and pathname semantics",
+      "assessment": "namespaceLeaf shares prefix traversal but keeps the last lexical name literal. Final namespace symlinks cannot redirect rename/remove. Root, dot and dot-dot are not fabricated mutable names. Directory creation can create a missing trailing directory; trailing rename destination requires an existing directory. Explicit source final-link policy remains available for hard links. Absolute paths ignore invalid relative directory references; relative paths reject them. These are internal bounded component semantics, not a claim of complete guest errno conformance."
+    },
+    {
+      "area": "Rename permissions",
+      "assessment": "Additional directory-write checks apply only to retained rename source/replacement directories, consistent with the cited public Darwin interface rule. Legacy rename behavior is unchanged. Sticky, replacement kind, nonempty, ancestry-cycle and read-only checks remain in the shared mutation core."
+    },
+    {
+      "area": "Shared accounting and persistence",
+      "assessment": "Existing create/link/rename/remove mutation bodies remain shared. Native publication, logical link accounting, record snapshots, orphan retention, clean close/resume and poison-on-uncertain-publication are preserved. New tests cover alias metadata and data, retained unlinked data, clean resume, refusal byte stability, and real native rename followed by injected record-write failure with subsequent read/mutation withdrawal."
+    },
+    {
+      "area": "Allocation and bounds",
+      "assessment": "New string construction in namespaceLeaf is guarded against bad_alloc; shared mutation work retains the existing serialized perform() allocation/failure handling. Symlink substitution uses guarded subtraction and includes reserved literal-leaf/trailing-slash bytes in every prefix expansion. Existing full namespace graph path validation remains before link/rename native mutation. Exact expansion limit and one-byte overflow are tested in both native handle profiles."
+    },
+    {
+      "area": "Test integration and scope",
+      "assessment": "Standalone and registered CMake/CTest routes link the actual production translation units and preserve prior targets. Ordinary operations use real caller-owned native objects and each explicit supported native handle profile. The only injected mutation failure is the existing negative Faults interface. No mocked successful native identity, capability elevation, guest activation or hosted/native qualification is asserted."
+    }
+  ],
+  "evidence_review": {
+    "execution_by": "implementation agent; reviewer independently checked files, hashes, assertions and log results",
+    "results": {
+      "ordinary": {
+        "passed": 143,
+        "total": 143,
+        "exit_code": 0
+      },
+      "asan_ubsan": {
+        "passed": 143,
+        "total": 143,
+        "exit_code": 0,
+        "leak_scanning": false
+      },
+      "existing_authority": {
+        "passed": 204,
+        "total": 204,
+        "exit_code": 0
+      },
+      "existing_path": {
+        "passed": 157,
+        "total": 157,
+        "exit_code": 0
+      },
+      "existing_identity_profile": {
+        "passed": 104,
+        "total": 104,
+        "exit_code": 0
+      },
+      "registered_ctest": {
+        "passed": 1,
+        "total": 1,
+        "controls": 143,
+        "exit_code": 0
+      }
+    },
+    "ordinary_and_sanitized_failure_lines": 0,
+    "sanitizer_leak_scanning": false,
+    "historical": {
+      "initial_candidate": {
+        "passed": 135,
+        "total": 135,
+        "exit_code": 0
+      },
+      "initial_candidate_extended_driver": {
+        "passed": 137,
+        "total": 139,
+        "exit_code": 1,
+        "failed_behavior": "namespace prefix expansion omitted reserved final leaf bytes",
+        "test": "first-expanded-test.cpp",
+        "source": "first-candidate"
+      },
+      "corrected_candidate_before_descriptor_controls": {
+        "passed": 139,
+        "total": 139,
+        "exit_code": 0
+      },
+      "first_cmake_setup": {
+        "exit_code": 127,
+        "reason": "cmake was absent from PATH; corrected by exact existing native CMake path"
+      }
+    },
+    "preserved_initial_failures": [
+      "namespace selection reserves final leaf bytes in the shared expansion budget (Export)",
+      "namespace selection reserves final leaf bytes in the shared expansion budget (IdentityOnly)"
+    ],
+    "failed_candidate_preserved": "/workspace/scratch/77906fa79d60/path-mutation-evidence/first-candidate",
+    "first_expanded_log_sha256": "c781dfc122897368255ac5025157ffbbd441ef7bee4bdc91744e3ad21d3e6d2c"
+  },
+  "public_contract_checks": [
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/rename.2.html",
+      "supports": "Literal final symlink rename, dot/dot-dot refusal, containing-directory/sticky checks, and Darwin directory-write rule."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/rename.3p.html",
+      "supports": "Published POSIX.1-2017 interface text: trailing destination must resolve to an existing directory; final links are operated on as links; selected dirfd uses current directory permissions. This is the POSIX reprint, not Linux runtime inference."
+    }
+  ],
+  "qualification": {
+    "development_component_only": true,
+    "production_activation": false,
+    "native_guest_qualification": false,
+    "limitations": "No authenticated server join, public guest adapter/error mapping, native descriptor adoption, trusted-generation admission, complete normal-image catalog, saved-ID/sudo, or package lifecycle qualification is established by this review."
+  }
+}

@@ -1,0 +1,147 @@
+test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary) ... FAIL
+test_optional_direct_producers_leave_no_unselected_declarations (direct_install_current_controls.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) ... 
+  test_optional_direct_producers_leave_no_unselected_declarations (direct_install_current_controls.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) (plistbuddy=False, eventmonitor=False) ... FAIL
+  test_optional_direct_producers_leave_no_unselected_declarations (direct_install_current_controls.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) (plistbuddy=True, eventmonitor=False) ... FAIL
+  test_optional_direct_producers_leave_no_unselected_declarations (direct_install_current_controls.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) (plistbuddy=False, eventmonitor=True) ... FAIL
+test_direct_producer_shared_directories_refuse_duplicate_authoring (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring) ... 
+  test_direct_producer_shared_directories_refuse_duplicate_authoring (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring) (path='usr/share/man/man8', component='cli') ... FAIL
+  test_direct_producer_shared_directories_refuse_duplicate_authoring (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring) (path='Library/LaunchAgents', component='cli_gui_common') ... FAIL
+test_direct_producer_complete_fixture_requires_exact_declared_namespace (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_fixture_requires_exact_declared_namespace) ... FAIL
+test_direct_producer_complete_child_selection_requires_core_directories (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) ... 
+  test_direct_producer_complete_child_selection_requires_core_directories (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) (component='cli') ... FAIL
+  test_direct_producer_complete_child_selection_requires_core_directories (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) (component='cli_gui_common') ... FAIL
+  test_direct_producer_complete_child_selection_requires_core_directories (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) (component='core_native') ... FAIL
+
+======================================================================
+FAIL: test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 677, in test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary
+    self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, set(expected))
+AssertionError: Items in the second set but not the first:
+'core_native'
+'cli_gui_common'
+'cli'
+
+======================================================================
+FAIL: test_optional_direct_producers_leave_no_unselected_declarations (direct_install_current_controls.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) (plistbuddy=False, eventmonitor=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 733, in test_optional_direct_producers_leave_no_unselected_declarations
+    self.assertEqual({path.stem for path in metadata.glob('*.json')}, expected)
+AssertionError: Items in the second set but not the first:
+'core_native'
+
+======================================================================
+FAIL: test_optional_direct_producers_leave_no_unselected_declarations (direct_install_current_controls.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) (plistbuddy=True, eventmonitor=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 733, in test_optional_direct_producers_leave_no_unselected_declarations
+    self.assertEqual({path.stem for path in metadata.glob('*.json')}, expected)
+AssertionError: Items in the second set but not the first:
+'core_native'
+'cli'
+
+======================================================================
+FAIL: test_optional_direct_producers_leave_no_unselected_declarations (direct_install_current_controls.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) (plistbuddy=False, eventmonitor=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 733, in test_optional_direct_producers_leave_no_unselected_declarations
+    self.assertEqual({path.stem for path in metadata.glob('*.json')}, expected)
+AssertionError: Items in the second set but not the first:
+'core_native'
+'cli_gui_common'
+
+======================================================================
+FAIL: test_direct_producer_shared_directories_refuse_duplicate_authoring (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring) (path='usr/share/man/man8', component='cli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 741, in test_direct_producer_shared_directories_refuse_duplicate_authoring
+    project = self.configure(self.direct_install_composition() + call(record(path, component=component)), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-67tlk3n2/project-1/build
+
+
+======================================================================
+FAIL: test_direct_producer_shared_directories_refuse_duplicate_authoring (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring) (path='Library/LaunchAgents', component='cli_gui_common')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 741, in test_direct_producer_shared_directories_refuse_duplicate_authoring
+    project = self.configure(self.direct_install_composition() + call(record(path, component=component)), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-67tlk3n2/project-2/build
+
+
+======================================================================
+FAIL: test_direct_producer_complete_fixture_requires_exact_declared_namespace (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_fixture_requires_exact_declared_namespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 752, in test_direct_producer_complete_fixture_requires_exact_declared_namespace
+    project = self.configure(self.complete_direct_install_fixture(('core', 'core_native', 'cli', 'cli_gui_common')),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /workspace/scratch/77906fa79d60/direct-install-metadata-evidence/baseline/cmake/darling_complete_image.cmake:131 (message):
+  Complete image declarations: selected component has no generated regular
+  catalog: cli
+Call Stack (most recent call first):
+  CMakeLists.txt:164 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_direct_producer_complete_child_selection_requires_core_directories (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) (component='cli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 801, in test_direct_producer_complete_child_selection_requires_core_directories
+    self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+AssertionError: 'explicit selected directory ancestor' not found in '-- The C compiler identification is GNU 14.2.0 -- Detecting C compiler ABI info -- Detecting C compiler ABI info - done -- Check for working C compiler: /usr/bin/cc - skipped -- Detecting C compile features -- Detecting C compile features - done CMake Error at /workspace/scratch/77906fa79d60/direct-install-metadata-evidence/baseline/cmake/darling_complete_image.cmake:131 (message): Complete image declarations: selected component has no generated regular catalog: cli Call Stack (most recent call first): CMakeLists.txt:164 (darling_generate_guest_image_declarations) -- Configuring incomplete, errors occurred!'
+
+======================================================================
+FAIL: test_direct_producer_complete_child_selection_requires_core_directories (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) (component='cli_gui_common')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 801, in test_direct_producer_complete_child_selection_requires_core_directories
+    self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+AssertionError: 'explicit selected directory ancestor' not found in '-- The C compiler identification is GNU 14.2.0 -- Detecting C compiler ABI info -- Detecting C compiler ABI info - done -- Check for working C compiler: /usr/bin/cc - skipped -- Detecting C compile features -- Detecting C compile features - done CMake Error at /workspace/scratch/77906fa79d60/direct-install-metadata-evidence/baseline/cmake/darling_complete_image.cmake:131 (message): Complete image declarations: selected component has no generated regular catalog: cli_gui_common Call Stack (most recent call first): CMakeLists.txt:164 (darling_generate_guest_image_declarations) -- Configuring incomplete, errors occurred!'
+
+======================================================================
+FAIL: test_direct_producer_complete_child_selection_requires_core_directories (direct_install_current_controls.GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories) (component='core_native')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 801, in test_direct_producer_complete_child_selection_requires_core_directories
+    self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+AssertionError: 'explicit selected directory ancestor' not found in '-- The C compiler identification is GNU 14.2.0 -- Detecting C compiler ABI info -- Detecting C compiler ABI info - done -- Check for working C compiler: /usr/bin/cc - skipped -- Detecting C compile features -- Detecting C compile features - done CMake Error at /workspace/scratch/77906fa79d60/direct-install-metadata-evidence/baseline/cmake/darling_complete_image.cmake:131 (message): Complete image declarations: selected component has no generated regular catalog: core_native Call Stack (most recent call first): CMakeLists.txt:164 (darling_generate_guest_image_declarations) -- Configuring incomplete, errors occurred!'
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.901s
+
+FAILED (failures=10)

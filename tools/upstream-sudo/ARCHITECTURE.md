@@ -186,9 +186,22 @@ complete-generation input contract.
 The [standalone image publisher](IMAGE-GENERATION-RESULTS-2026-12-03.md) implements
 this copy/publication unit with nonwritable live object pins, a held and named
 staging-root check, atomic no-replace publication, and explicit uncertain-outcome
-retention. Its 38 controls exercise the untrusted development API. Actual trusted
-native-root publication, complete authored installation input, generation
-selection and the runtime backing-access join remain separate requirements.
+retention. Its 38 controls exercise the untrusted development API. The later
+[actual native execution](NATIVE-PUBLICATION-AND-FID-RESULTS-2026-12-03.md), bound
+to root `2ca800ab`, passed 18/18 production-publication observations and 27/27
+identity-only FID requirements on two separate workers. They did not share one
+installed generation or mounted runtime. Complete normal installation input,
+generation selection and the runtime backing-access join remain requirements.
+
+The [retained-mutation composition](MUTATION-AND-AUTHORING-RESULTS-2026-12-03.md)
+connects internal pathname consumers to the shared authority mutation cores and
+revalidates selected source/destination identities under the mutation lock.
+Direct tools and nested framework resources now supply more explicit metadata;
+normal-image coverage remains incomplete. These components still require a
+published-generation reader, managed startup and authenticated public adapters.
+Process default cwd, guest umask, optional Thread cwd and registered retained
+descriptor identities must join that admission; a credential snapshot alone
+cannot supply it.
 
 ## Server credential authority and existing lifecycle boundaries
 

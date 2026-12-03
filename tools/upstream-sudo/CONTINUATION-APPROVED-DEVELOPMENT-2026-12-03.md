@@ -12,6 +12,15 @@ The [recovery checkpoint](RECOVERED-COMPOSITION-2026-12-03.md) records a new
 **46/46 focused host run** with all scoped source bytes unchanged. It does not
 supply a new full build or guest result.
 
+The subsequent [retained-mutation and installation-authoring composition](MUTATION-AND-AUTHORING-RESULTS-2026-12-03.md)
+adds the published server unit `a85ae965e85aa9d0b51a2e7c94090b11b15803a5`,
+twelve explicitly authored direct-tool entries and nested/literal-link framework
+resource metadata. It passed **48/48 focused drivers**, **75/75 acceptance
+checks** and source stability across **1,118 scoped files**. The server mutation
+driver passed 143 ordinary and 143 ASan/UBSan controls; the direct/framework
+installation drivers passed 50 and 13 methods. These are host component results;
+production activation and all wider guest qualification fields remain false.
+
 Published root `2ca800ab181e1a83ee18d3f817f53e11f1acf917` adds retained
 pathname operations, authored complete-image envelopes and reviewed native
 publication/FID controls. The subsequent [actual native results](NATIVE-PUBLICATION-AND-FID-RESULTS-2026-12-03.md)
@@ -104,8 +113,8 @@ The new retained-path server unit is described in the [current results](PATH-AND
 It adds retained cwd/dirfd resolution, current-credential searches, current parent
 edges, explicit final-link behavior and selected regular-file open revalidation.
 Its 157 controls and all 204 prior authority controls pass. The older
-whole-ancestry API remains unchanged; public authenticated adapters and complete
-mutation routes remain unjoined.
+whole-ancestry API remains unchanged; the retained internal mutation routes are now implemented in `a85ae96`. Public
+authenticated adapters and their process/descriptor state remain unjoined.
 
 The complete-envelope input producer now consumes authored root, component and
 alias declarations and verifies an actual completed stage. It does not infer
@@ -260,7 +269,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **176 unique host test names** and
+Future complete compositions require **178 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.

@@ -1,0 +1,444 @@
+diff --git a/internal-include/darlingserver/filesystem-authority.hpp b/internal-include/darlingserver/filesystem-authority.hpp
+index 51de76c..3403554 100644
+--- a/internal-include/darlingserver/filesystem-authority.hpp
++++ b/internal-include/darlingserver/filesystem-authority.hpp
+@@ -57,6 +57,19 @@ public:
+ // unsupported and detected mismatches withdraw reads as well as mutations.
+ class FilesystemAuthority {
+ 	std::shared_ptr<AuthorityState> _state;
++	int createImpl(const RecordedReference& directory, const std::string& name,
++		const OperationCredentials& credentials, Records::Kind kind, uint16_t mode,
++		const std::string& symlinkTarget, DataAccess initialAccess, RecordedReference& output, bool retained);
++	int linkImpl(const RecordedReference& sourceDirectory, const std::string& sourceName,
++		const RecordedReference& targetDirectory, const std::string& targetName,
++		const OperationCredentials& credentials, bool retained, const RecordedReference* expectedSource);
++	int renameImpl(const RecordedReference& sourceDirectory, const std::string& sourceName,
++		const RecordedReference& targetDirectory, const std::string& targetName,
++		const OperationCredentials& credentials, bool retained,
++		const RecordedReference* expectedSource, const RecordedReference* expectedTarget);
++	int removeImpl(const RecordedReference& directory, const std::string& name,
++		const OperationCredentials& credentials, bool removeDirectory, bool retained,
++		const RecordedReference* expectedObject);
+ public:
+ 	FilesystemAuthority() = default;
+ 	static int seedDevelopment(int borrowedRoot, int borrowedPrivateStage, int borrowedStore,
+@@ -112,6 +125,25 @@ public:
+ 		const OperationCredentials& credentials);
+ 	int remove(const RecordedReference& directory, const std::string& name,
+ 		const OperationCredentials& credentials, bool removeDirectory);
++	// Path consumers have already searched their prefix. These routes recheck
++	// current permissions on the retained parents, then share the same locked
++	// mutation/accounting core as the legacy whole-ancestry entry points above.
++	// Source/destination expectations pin a selection, not a permission grant.
++	// An empty rename target explicitly requires absence; a different managed
++	// leaf returns ESTALE before mutation. Exclusive create/link retain EEXIST.
++	int createRetained(const RecordedReference& directory, const std::string& name,
++		const OperationCredentials& credentials, Records::Kind kind, uint16_t mode,
++		const std::string& symlinkTarget, DataAccess initialAccess, RecordedReference& output);
++	int linkRetained(const RecordedReference& sourceDirectory, const std::string& sourceName,
++		const RecordedReference& expectedSource, const RecordedReference& targetDirectory,
++		const std::string& targetName, const OperationCredentials& credentials);
++	int renameRetained(const RecordedReference& sourceDirectory, const std::string& sourceName,
++		const RecordedReference& expectedSource, const RecordedReference& targetDirectory,
++		const std::string& targetName, const RecordedReference& expectedTarget,
++		const OperationCredentials& credentials);
++	int removeRetained(const RecordedReference& directory, const std::string& name,
++		const RecordedReference& expectedObject, const OperationCredentials& credentials,
++		bool removeDirectory);
+ 	// Requires all issued references to have been released. Destruction alone
+ 	// leaves an active snapshot, which resumeDevelopment must refuse.
+ 	// A post-rename error poisons this instance but can leave a coherent clean
+diff --git a/internal-include/darlingserver/filesystem-path-resolver.hpp b/internal-include/darlingserver/filesystem-path-resolver.hpp
+index 9debe47..e54015d 100644
+--- a/internal-include/darlingserver/filesystem-path-resolver.hpp
++++ b/internal-include/darlingserver/filesystem-path-resolver.hpp
+@@ -27,7 +27,9 @@ class PathResolver {
+ 	PathContext _context;
+ 	int resolveWith(FilesystemAuthority& authority, const std::string& path,
+ 		const OperationCredentials& credentials, const ResolveOptions& options,
+-		PathSelection& output, const RecordedReference* dirfd) const;
++		PathSelection& output, const RecordedReference* dirfd, size_t reservedSuffix = 0) const;
++	int namespaceLeaf(const std::string& path, const OperationCredentials& credentials,
++		bool allowMissing, PathSelection& output, const RecordedReference* dirfd) const;
+ public:
+ 	// Development bounds, not a declaration of guest PATH_MAX/SYMLOOP_MAX.
+ 	static constexpr size_t maxPathBytes = 4096;
+@@ -50,6 +52,29 @@ public:
+ 		const RecordedReference* dirfd = nullptr) const;
+ 	int openSelected(const PathSelection& selected, const OperationCredentials& credentials,
+ 		DataAccess access, RecordedReference& output) const;
++	// Exclusive creation and namespace mutations preserve the literal final
++	// name. Prefix symlinks still use the ordinary resolver; a trailing slash
++	// never turns a final namespace symlink into its target for these consumers.
++	int create(const std::string& path, const OperationCredentials& credentials,
++		Records::Kind kind, uint16_t mode, const std::string& symlinkTarget,
++		DataAccess initialAccess, RecordedReference& output, const RecordedReference* dirfd = nullptr) const;
++	int chmod(const std::string& path, const OperationCredentials& credentials, uint16_t mode,
++		PathFinalSymlink finalSymlink, const RecordedReference* dirfd = nullptr) const;
++	int chown(const std::string& path, const OperationCredentials& credentials,
++		std::optional<uint32_t> uid, std::optional<uint32_t> gid, PathFinalSymlink finalSymlink,
++		const RecordedReference* dirfd = nullptr) const;
++	int truncate(const std::string& path, const OperationCredentials& credentials, uint64_t size,
++		PathFinalSymlink finalSymlink, const RecordedReference* dirfd = nullptr) const;
++	// The source link policy is explicit, as with linkat's follow flag. The
++	// destination is always a literal name and must be absent.
++	int link(const std::string& source, const RecordedReference* sourceDirectory,
++		const std::string& target, const RecordedReference* targetDirectory,
++		const OperationCredentials& credentials, PathFinalSymlink sourceSymlink) const;
++	int rename(const std::string& source, const RecordedReference* sourceDirectory,
++		const std::string& target, const RecordedReference* targetDirectory,
++		const OperationCredentials& credentials) const;
++	int remove(const std::string& path, const OperationCredentials& credentials, bool removeDirectory,
++		const RecordedReference* dirfd = nullptr) const;
+ };
+ }
+ #endif
+diff --git a/src/filesystem-authority.cpp b/src/filesystem-authority.cpp
+index 2b77d62..cdb60e5 100644
+--- a/src/filesystem-authority.cpp
++++ b/src/filesystem-authority.cpp
+@@ -266,6 +266,27 @@ struct AuthorityState : std::enable_shared_from_this<AuthorityState> {
+ 		if (error) return error;
+ 		return syscall(SYS_faccessat2, output->descriptor.fd(), "", X_OK, AT_EMPTY_PATH | AT_EACCESS) < 0 ? -errno : 0;
+ 	}
++	int namespaceParent(const RecordedReference& value, const OperationCredentials& credentials,
++		bool mutation, bool retained, std::shared_ptr<Node>& output) {
++		if (!retained) return parent(value, credentials, mutation, output);
++		int error = retainedDirectory(value, credentials, CredentialBasis::Effective, output); if (error) return error;
++		if (!mutation) return 0;
++		if (configuration.readOnly) return -EROFS;
++		const auto& entry = *record(snapshot, output->key);
++		if (!entry.logicalLinks) return -ENOENT;
++		return permission(entry.metadata, credentials, W_OK | X_OK, false);
++	}
++	int selected(const std::shared_ptr<Node>& directory, const std::string& name,
++		const RecordedReference* expected, std::shared_ptr<Node>& output) {
++		std::shared_ptr<Node> pinned;
++		if (expected && *expected) {
++			int error = reference(*expected, pinned); if (error) return error;
++		}
++		int error = resolve(directory, name, output);
++		if (error && error != -ENOENT) return error;
++		if (expected && (bool(pinned) != bool(output) || (pinned && pinned->key != output->key))) return -ESTALE;
++		return error;
++	}
+ 	int accessNode(const std::shared_ptr<Node>& node, const OperationCredentials& credentials, int mask) {
+ 		if (node->kind == Kind::Symlink) return -EOPNOTSUPP;
+ 		if ((mask & W_OK) && configuration.readOnly) return -EROFS;
+@@ -591,6 +612,16 @@ int FilesystemAuthority::truncate(const RecordedReference& object, const Operati
+ int FilesystemAuthority::create(const RecordedReference& directory, const std::string& name,
+ 	const OperationCredentials& credentials, Kind kind, uint16_t mode, const std::string& symlinkTarget,
+ 	DataAccess initialAccess, RecordedReference& output) {
++	return createImpl(directory, name, credentials, kind, mode, symlinkTarget, initialAccess, output, false);
++}
++int FilesystemAuthority::createRetained(const RecordedReference& directory, const std::string& name,
++	const OperationCredentials& credentials, Kind kind, uint16_t mode, const std::string& symlinkTarget,
++	DataAccess initialAccess, RecordedReference& output) {
++	return createImpl(directory, name, credentials, kind, mode, symlinkTarget, initialAccess, output, true);
++}
++int FilesystemAuthority::createImpl(const RecordedReference& directory, const std::string& name,
++	const OperationCredentials& credentials, Kind kind, uint16_t mode, const std::string& symlinkTarget,
++	DataAccess initialAccess, RecordedReference& output, bool retained) {
+ 	if (!_state) return -EBADF;
+ 	return _state->perform([&] {
+ 		if (!validName(name) || !validCredentials(credentials) || !validAccess(initialAccess)) return -EINVAL;
+@@ -604,7 +635,7 @@ int FilesystemAuthority::create(const RecordedReference& directory, const std::s
+ 			if (symlinkTarget.empty() || symlinkTarget.size() > 4096 || symlinkTarget.find('\0') != std::string::npos) return -EINVAL;
+ 		} else if (!symlinkTarget.empty()) return -EINVAL;
+ 		std::shared_ptr<Node> parent, existing;
+-		int error = _state->parent(directory, credentials, true, parent); if (error) return error;
++		int error = _state->namespaceParent(directory, credentials, true, retained, parent); if (error) return error;
+ 		error = _state->resolve(parent, name, existing);
+ 		if (!error) return -EEXIST;
+ 		if (error != -ENOENT) return error;
+@@ -699,13 +730,24 @@ int FilesystemAuthority::chown(const RecordedReference& object, const OperationC
+ }
+ int FilesystemAuthority::link(const RecordedReference& sourceDirectory, const std::string& sourceName,
+ 	const RecordedReference& targetDirectory, const std::string& targetName, const OperationCredentials& credentials) {
++	return linkImpl(sourceDirectory, sourceName, targetDirectory, targetName, credentials, false, nullptr);
++}
++int FilesystemAuthority::linkRetained(const RecordedReference& sourceDirectory, const std::string& sourceName,
++	const RecordedReference& expectedSource, const RecordedReference& targetDirectory,
++	const std::string& targetName, const OperationCredentials& credentials) {
++	if (!expectedSource) return -EBADF;
++	return linkImpl(sourceDirectory, sourceName, targetDirectory, targetName, credentials, true, &expectedSource);
++}
++int FilesystemAuthority::linkImpl(const RecordedReference& sourceDirectory, const std::string& sourceName,
++	const RecordedReference& targetDirectory, const std::string& targetName, const OperationCredentials& credentials,
++	bool retained, const RecordedReference* expectedSource) {
+ 	if (!_state) return -EBADF;
+ 	return _state->perform([&] {
+ 		if (!validName(sourceName) || !validName(targetName)) return -EINVAL;
+ 		std::shared_ptr<Node> sourceParent, targetParent, source, target;
+-		int error = _state->parent(sourceDirectory, credentials, false, sourceParent); if (error) return error;
+-		error = _state->parent(targetDirectory, credentials, true, targetParent); if (error) return error;
+-		error = _state->resolve(sourceParent, sourceName, source); if (error) return error;
++		int error = _state->namespaceParent(sourceDirectory, credentials, false, retained, sourceParent); if (error) return error;
++		error = _state->namespaceParent(targetDirectory, credentials, true, retained, targetParent); if (error) return error;
++		error = _state->selected(sourceParent, sourceName, expectedSource, source); if (error) return error;
+ 		if (source->kind == Kind::Directory) return -EPERM;
+ 		error = _state->resolve(targetParent, targetName, target);
+ 		if (!error) return -EEXIST;
+@@ -723,17 +765,39 @@ int FilesystemAuthority::link(const RecordedReference& sourceDirectory, const st
+ }
+ int FilesystemAuthority::rename(const RecordedReference& sourceDirectory, const std::string& sourceName,
+ 	const RecordedReference& targetDirectory, const std::string& targetName, const OperationCredentials& credentials) {
++	return renameImpl(sourceDirectory, sourceName, targetDirectory, targetName, credentials, false, nullptr, nullptr);
++}
++int FilesystemAuthority::renameRetained(const RecordedReference& sourceDirectory, const std::string& sourceName,
++	const RecordedReference& expectedSource, const RecordedReference& targetDirectory,
++	const std::string& targetName, const RecordedReference& expectedTarget, const OperationCredentials& credentials) {
++	if (!expectedSource) return -EBADF;
++	return renameImpl(sourceDirectory, sourceName, targetDirectory, targetName, credentials, true, &expectedSource, &expectedTarget);
++}
++int FilesystemAuthority::renameImpl(const RecordedReference& sourceDirectory, const std::string& sourceName,
++	const RecordedReference& targetDirectory, const std::string& targetName, const OperationCredentials& credentials,
++	bool retained, const RecordedReference* expectedSource, const RecordedReference* expectedTarget) {
+ 	if (!_state) return -EBADF;
+ 	return _state->perform([&] {
+ 		if (!validName(sourceName) || !validName(targetName)) return -EINVAL;
+ 		std::shared_ptr<Node> sourceParent, targetParent, source, target;
+-		int error = _state->parent(sourceDirectory, credentials, true, sourceParent); if (error) return error;
+-		error = _state->parent(targetDirectory, credentials, true, targetParent); if (error) return error;
+-		error = _state->resolve(sourceParent, sourceName, source); if (error) return error;
+-		error = _state->resolve(targetParent, targetName, target); if (error && error != -ENOENT) return error;
++		int error = _state->namespaceParent(sourceDirectory, credentials, true, retained, sourceParent); if (error) return error;
++		error = _state->namespaceParent(targetDirectory, credentials, true, retained, targetParent); if (error) return error;
++		error = _state->selected(sourceParent, sourceName, expectedSource, source); if (error) return error;
++		error = _state->selected(targetParent, targetName, expectedTarget, target); if (error && error != -ENOENT) return error;
+ 		if (target && source->key == target->key) return 0;
+ 		error = _state->sticky(sourceParent, source, credentials); if (error) return error;
+ 		if (target && (error = _state->sticky(targetParent, target, credentials))) return error;
++		// Darwin rename(2) also requires directory-write permission on the
++		// directories being renamed/replaced. Keep the legacy component policy
++		// unchanged; the new pathname route supplies this documented check.
++		if (retained && source->kind == Kind::Directory) {
++			error = permission(record(_state->snapshot, source->key)->metadata, credentials, W_OK, false);
++			if (error) return error;
++		}
++		if (retained && target && target->kind == Kind::Directory) {
++			error = permission(record(_state->snapshot, target->key)->metadata, credentials, W_OK, false);
++			if (error) return error;
++		}
+ 		if (target && source->kind == Kind::Directory && target->kind != Kind::Directory) return -ENOTDIR;
+ 		if (target && source->kind != Kind::Directory && target->kind == Kind::Directory) return -EISDIR;
+ 		if (target && target->kind == Kind::Directory && hasChildren(_state->snapshot, target->key)) return -ENOTEMPTY;
+@@ -762,11 +826,21 @@ int FilesystemAuthority::rename(const RecordedReference& sourceDirectory, const
+ }
+ int FilesystemAuthority::remove(const RecordedReference& directory, const std::string& name,
+ 	const OperationCredentials& credentials, bool removeDirectory) {
++	return removeImpl(directory, name, credentials, removeDirectory, false, nullptr);
++}
++int FilesystemAuthority::removeRetained(const RecordedReference& directory, const std::string& name,
++	const RecordedReference& expectedObject, const OperationCredentials& credentials, bool removeDirectory) {
++	if (!expectedObject) return -EBADF;
++	return removeImpl(directory, name, credentials, removeDirectory, true, &expectedObject);
++}
++int FilesystemAuthority::removeImpl(const RecordedReference& directory, const std::string& name,
++	const OperationCredentials& credentials, bool removeDirectory, bool retained,
++	const RecordedReference* expectedObject) {
+ 	if (!_state) return -EBADF;
+ 	return _state->perform([&] {
+ 		std::shared_ptr<Node> parent, node;
+-		int error = _state->parent(directory, credentials, true, parent); if (error) return error;
+-		error = _state->resolve(parent, name, node); if (error) return error;
++		int error = _state->namespaceParent(directory, credentials, true, retained, parent); if (error) return error;
++		error = _state->selected(parent, name, expectedObject, node); if (error) return error;
+ 		if (removeDirectory && node->kind != Kind::Directory) return -ENOTDIR;
+ 		if (!removeDirectory && node->kind == Kind::Directory) return -EISDIR;
+ 		if (node->kind == Kind::Directory && hasChildren(_state->snapshot, node->key)) return -ENOTEMPTY;
+diff --git a/src/filesystem-path-resolver.cpp b/src/filesystem-path-resolver.cpp
+index 306c1ad..bd96764 100644
+--- a/src/filesystem-path-resolver.cpp
++++ b/src/filesystem-path-resolver.cpp
+@@ -19,11 +19,12 @@ int validPath(const std::string& path) {
+ 	return path.find('\0') == std::string::npos ? 0 : -EINVAL;
+ }
+ int substituteSymlink(const std::string& target, const std::string& remaining, size_t suffix,
+-	std::string& output) {
++	std::string& output, size_t reservedSuffix = 0) {
+ 	int error = validPath(target); if (error) return error;
+ 	if (suffix > remaining.size()) return -EINVAL;
+ 	size_t suffixBytes = remaining.size() - suffix;
+-	if (suffixBytes > PathResolver::maxPathBytes || target.size() > PathResolver::maxPathBytes - suffixBytes)
++	if (reservedSuffix > PathResolver::maxPathBytes || suffixBytes > PathResolver::maxPathBytes - reservedSuffix ||
++		target.size() > PathResolver::maxPathBytes - reservedSuffix - suffixBytes)
+ 		return -ENAMETOOLONG;
+ 	std::string candidate = target + remaining.substr(suffix);
+ 	output = std::move(candidate); return 0;
+@@ -32,7 +33,7 @@ int substituteSymlink(const std::string& target, const std::string& remaining, s
+ 
+ int PathResolver::resolveWith(FilesystemAuthority& authority, const std::string& path,
+ 	const OperationCredentials& credentials, const ResolveOptions& options, PathSelection& output,
+-	const RecordedReference* dirfd) const {
++	const RecordedReference* dirfd, size_t reservedSuffix) const {
+ 	if (!validOptions(options)) return -EINVAL;
+ 	int error = validPath(path); if (error) return error;
+ 	// Validate the explicit credentials and live authority without asking for
+@@ -90,7 +91,7 @@ int PathResolver::resolveWith(FilesystemAuthority& authority, const std::string&
+ 				// POSIX permits ENOENT for an empty link target. This component
+ 				// chooses that conservative result rather than inventing a name.
+ 				std::string next;
+-				error = substituteSymlink(target, remaining, end, next); if (error) return error;
++				error = substituteSymlink(target, remaining, end, next, reservedSuffix); if (error) return error;
+ 				if (target.front() == '/') current = _context._root;
+ 				// Otherwise current is still the retained containing directory.
+ 				remaining = std::move(next); offset = 0; continue;
+@@ -161,4 +162,125 @@ int PathResolver::openSelected(const PathSelection& selected, const OperationCre
+ 	if (!selected.hasNamedLeaf()) return state.metadata.kind == Records::Kind::Directory ? -EISDIR : -EINVAL;
+ 	return authority.openRetained(selected.parent, selected.name, selected.object, credentials, accessValue, output);
+ }
++
++int PathResolver::namespaceLeaf(const std::string& path, const OperationCredentials& credentials,
++	bool allowMissing, PathSelection& output, const RecordedReference* dirfd) const {
++	try {
++		int error = validPath(path); if (error) return error;
++		size_t last = path.find_last_not_of('/');
++		if (last == std::string::npos) return resolve(path, credentials, {}, output, dirfd);
++		size_t separator = path.rfind('/', last);
++		size_t begin = separator == std::string::npos ? 0 : separator + 1;
++		if (last - begin + 1 > maxComponentBytes) return -ENAMETOOLONG;
++		std::string name = path.substr(begin, last - begin + 1);
++		if (name == "." || name == "..") return resolve(path, credentials, {}, output, dirfd);
++		// Resolve only the prefix using the common traversal implementation.
++		// Its retained object remains the parent if it is renamed in the meantime.
++		std::string prefix = begin ? path.substr(0, begin) : ".";
++		PathSelection parent;
++		auto authority = _context._authority;
++		// Prefix expansion still consumes the original complete pathname budget,
++		// including the literal leaf and any trailing slash bytes removed here.
++		error = resolveWith(authority, prefix, credentials, {}, parent, dirfd, path.size() - begin);
++		if (error) return error;
++		PathSelection candidate;
++		candidate.parent = std::move(parent.object);
++		candidate.name = std::move(name);
++		candidate.requiresDirectory = last + 1 < path.size();
++		error = authority.lookupRetained(candidate.parent, candidate.name, credentials,
++			CredentialBasis::Effective, candidate.object);
++		if (error && (error != -ENOENT || !allowMissing)) return error;
++		output = std::move(candidate); return 0;
++	} catch (const std::bad_alloc&) { return -ENOMEM; }
++}
++
++int PathResolver::create(const std::string& path, const OperationCredentials& credentials,
++	Records::Kind kind, uint16_t mode, const std::string& symlinkTarget, DataAccess initialAccess,
++	RecordedReference& output, const RecordedReference* dirfd) const {
++	PathSelection selected;
++	int error = namespaceLeaf(path, credentials, true, selected, dirfd); if (error) return error;
++	if (selected.object) return -EEXIST;
++	if (!selected.hasNamedLeaf()) return -EINVAL;
++	if (selected.requiresDirectory && kind != Records::Kind::Directory) return -ENOENT;
++	auto authority = _context._authority;
++	return authority.createRetained(selected.parent, selected.name, credentials, kind, mode,
++		symlinkTarget, initialAccess, output);
++}
++
++int PathResolver::chmod(const std::string& path, const OperationCredentials& credentials, uint16_t mode,
++	PathFinalSymlink finalSymlink, const RecordedReference* dirfd) const {
++	PathSelection selected;
++	int error = resolve(path, credentials, {finalSymlink, MissingFinal::Reject, CredentialBasis::Effective}, selected, dirfd);
++	if (error) return error;
++	auto authority = _context._authority;
++	return authority.chmod(selected.object, credentials, mode);
++}
++
++int PathResolver::chown(const std::string& path, const OperationCredentials& credentials,
++	std::optional<uint32_t> uid, std::optional<uint32_t> gid, PathFinalSymlink finalSymlink,
++	const RecordedReference* dirfd) const {
++	PathSelection selected;
++	int error = resolve(path, credentials, {finalSymlink, MissingFinal::Reject, CredentialBasis::Effective}, selected, dirfd);
++	if (error) return error;
++	auto authority = _context._authority;
++	return authority.chown(selected.object, credentials, uid, gid);
++}
++
++int PathResolver::truncate(const std::string& path, const OperationCredentials& credentials, uint64_t size,
++	PathFinalSymlink finalSymlink, const RecordedReference* dirfd) const {
++	RecordedReference data;
++	int error = open(path, credentials, DataAccess::Write, finalSymlink, data, dirfd); if (error) return error;
++	auto authority = _context._authority;
++	return authority.truncate(data, credentials, size);
++}
++
++int PathResolver::link(const std::string& source, const RecordedReference* sourceDirectory,
++	const std::string& target, const RecordedReference* targetDirectory,
++	const OperationCredentials& credentials, PathFinalSymlink sourceSymlink) const {
++	PathSelection from, to;
++	int error = resolve(source, credentials, {sourceSymlink, MissingFinal::Reject, CredentialBasis::Effective}, from, sourceDirectory);
++	if (error) return error;
++	auto authority = _context._authority;
++	RecordedStatus state;
++	error = authority.status(from.object, state); if (error) return error;
++	if (state.metadata.kind == Records::Kind::Directory) return -EPERM;
++	if (!from.hasNamedLeaf()) return -EINVAL;
++	error = namespaceLeaf(target, credentials, true, to, targetDirectory); if (error) return error;
++	if (to.object) return -EEXIST;
++	if (!to.hasNamedLeaf()) return -EINVAL;
++	if (to.requiresDirectory) return -ENOTDIR;
++	return authority.linkRetained(from.parent, from.name, from.object, to.parent, to.name, credentials);
++}
++
++int PathResolver::rename(const std::string& source, const RecordedReference* sourceDirectory,
++	const std::string& target, const RecordedReference* targetDirectory,
++	const OperationCredentials& credentials) const {
++	PathSelection from, to;
++	int error = namespaceLeaf(source, credentials, false, from, sourceDirectory); if (error) return error;
++	error = namespaceLeaf(target, credentials, true, to, targetDirectory); if (error) return error;
++	if (!from.hasNamedLeaf() || !to.hasNamedLeaf()) return -EINVAL;
++	auto authority = _context._authority;
++	for (const auto* selected : {&from, &to}) {
++		if (!selected->requiresDirectory) continue;
++		if (!selected->object) return -ENOENT;
++		RecordedStatus state;
++		error = authority.status(selected->object, state); if (error) return error;
++		if (state.metadata.kind != Records::Kind::Directory) return -ENOTDIR;
++	}
++	return authority.renameRetained(from.parent, from.name, from.object, to.parent, to.name, to.object, credentials);
++}
++
++int PathResolver::remove(const std::string& path, const OperationCredentials& credentials, bool removeDirectory,
++	const RecordedReference* dirfd) const {
++	PathSelection selected;
++	int error = namespaceLeaf(path, credentials, false, selected, dirfd); if (error) return error;
++	if (!selected.hasNamedLeaf()) return path.find_first_not_of('/') == std::string::npos ? -EBUSY : -EINVAL;
++	auto authority = _context._authority;
++	if (selected.requiresDirectory) {
++		RecordedStatus state;
++		error = authority.status(selected.object, state); if (error) return error;
++		if (state.metadata.kind != Records::Kind::Directory) return -ENOTDIR;
++	}
++	return authority.removeRetained(selected.parent, selected.name, selected.object, credentials, removeDirectory);
++}
+ }
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 8e8b9e7..c7a2f05 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -512,8 +512,11 @@ dserver_host_test(filesystem_identity_profile TEMP_DIR SOURCES ${host}/filesyste
+ 	${root}/src/filesystem-path-resolver.cpp ${root}/src/filesystem-path-context.cpp
+ 	${root}/src/filesystem-authority.cpp ${root}/src/filesystem-records.cpp ${root}/src/utility.cpp)
+ target_link_options(dserver_filesystem_identity_profile_test PRIVATE -Wl,--wrap=name_to_handle_at)
++dserver_host_test(filesystem_path_mutations TEMP_DIR SOURCES ${host}/filesystem_path_mutation_test.cpp
++	${root}/src/filesystem-path-resolver.cpp ${root}/src/filesystem-path-context.cpp
++	${root}/src/filesystem-authority.cpp ${root}/src/filesystem-records.cpp ${root}/src/utility.cpp)
+ foreach(topic filesystem_records filesystem_account filesystem_authority filesystem_path_bound
+-	filesystem_path_context filesystem_path_resolver filesystem_identity_profile)
++	filesystem_path_context filesystem_path_resolver filesystem_identity_profile filesystem_path_mutations)
+ 	target_compile_options(dserver_${topic}_test PRIVATE -Wall -Wextra -Werror)
+ 	if (NOT OPENSSL_INCLUDE_DIR STREQUAL "/usr/include")
+ 		target_include_directories(dserver_${topic}_test PRIVATE ${OPENSSL_INCLUDE_DIR})
+diff --git a/tests/run-host.sh b/tests/run-host.sh
+index 11a1aaf..8630798 100755
+--- a/tests/run-host.sh
++++ b/tests/run-host.sh
+@@ -82,6 +82,10 @@ case $test in
+ 		sh "$here/run-filesystem-identity-profile.sh" "$root"
+ 		exit $?
+ 		;;
++	filesystem_path_mutations)
++		sh "$here/run-filesystem-path-mutations.sh" "$root"
++		exit $?
++		;;
+ 	registry)
+ 		registry_flags=
+ 		if grep -q 'BeforePublication' "$root/internal-include/darlingserver/registry.hpp"; then

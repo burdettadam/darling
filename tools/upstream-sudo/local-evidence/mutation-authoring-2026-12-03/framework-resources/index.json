@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "kind": "framework-resource-authoring-evidence-index",
+  "files": [
+    {
+      "path": "baseline/cmake/darling_framework.cmake",
+      "bytes": 14191,
+      "sha256": "8ed9a2f0772451e90b3ad24dd16c7f17cb9c080ad5d0e4f4918b2e773857808e"
+    },
+    {
+      "path": "baseline.json",
+      "bytes": 4102,
+      "sha256": "0f6e910cd064b2a05de099a8ca966ab6dceb85ceff55028316c6cb9b992fa678"
+    },
+    {
+      "path": "baseline.log",
+      "bytes": 22290,
+      "sha256": "c3ace55b5a293cf3a023d87581ff4fbbd9691ed23bbae7fed761857995ccd88a"
+    },
+    {
+      "path": "current-first.json",
+      "bytes": 3590,
+      "sha256": "83a836756b7d7d809d2c5862a5c4e1a3144f93519c22d8e31328b219c7258d44"
+    },
+    {
+      "path": "current-first.log",
+      "bytes": 3648,
+      "sha256": "16cf29a47c2156bc50bc9579a119d45174b073db913b8f38937854313a70b682"
+    },
+    {
+      "path": "current.json",
+      "bytes": 4003,
+      "sha256": "9272f5f9a136ea1b2b431c29b79c8f4419bcc01106455edb467f3961ab120434"
+    },
+    {
+      "path": "current.log",
+      "bytes": 2500,
+      "sha256": "6b98dc7b9f33da8446f345db9a9694c761af08f71f7081934bb674bfc7b8d3e3"
+    },
+    {
+      "path": "final-source/cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "final-source/cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "final-source/cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "final-source/cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "final-source/cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "final-source/tests/framework-resource-metadata.py",
+      "bytes": 20505,
+      "sha256": "2298b28d49e9e0f065d5f05e5ed773941a27f7551efe03a490682439f6c4ce37"
+    },
+    {
+      "path": "final-source/tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "final-source/tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "final-source/tools/install/framework-resource-metadata.md",
+      "bytes": 6355,
+      "sha256": "d90791b57284a25a9383527f231b3b468adadfb30221fea6b8c0937236e93a17"
+    },
+    {
+      "path": "final-source/tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "first-fixture/cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "first-fixture/tests/framework-resource-metadata.py",
+      "bytes": 18431,
+      "sha256": "f4ecfbdda299caee4cc0c194e3c51764b065578fce3c38afe455783b997c93ee"
+    },
+    {
+      "path": "results.json",
+      "bytes": 9581,
+      "sha256": "b59f192b9b7de05b1d8f3a5450a13af23bde8300108f7fbb1f75939643138a9b"
+    }
+  ],
+  "file_count": 20,
+  "total_bytes": 326176,
+  "runtime_qualified": false,
+  "normal_image_complete": false
+}

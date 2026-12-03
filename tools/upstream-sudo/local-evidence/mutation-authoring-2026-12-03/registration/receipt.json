@@ -1,0 +1,36 @@
+{
+  "kind": "exact-root-registration-enumeration",
+  "test_executed": false,
+  "source_sha256": "9b82c438efa94ab1662518336a2a5c7acc8c669db7a1d7cb1d0ac4d8507e09e2",
+  "registered_test": {
+    "backtrace": 1,
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "-E",
+      "env",
+      "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "/usr/bin/python3.13",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/tests/framework-resource-metadata.py"
+    ],
+    "name": "framework_resource_metadata",
+    "properties": [
+      {
+        "name": "FAIL_REGULAR_EXPRESSION",
+        "value": [
+          "FAIL|BLOCKED"
+        ]
+      },
+      {
+        "name": "TIMEOUT",
+        "value": 60.0
+      },
+      {
+        "name": "WORKING_DIRECTORY",
+        "value": "/workspace/scratch/77906fa79d60/new-root-registration/build"
+      }
+    ]
+  },
+  "meaning": "actual extracted CMake registration configured and enumerated; driver execution is separately source-bound"
+}

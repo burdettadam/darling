@@ -1,0 +1,186 @@
+{
+  "schema": "darling.filesystem-path-mutations/v1",
+  "time_utc": "2026-12-03T16:06:52.263456+00:00",
+  "source_baseline": "b78e14942b8f7701d64b3540b5edbbc8d8e594ea",
+  "qualification": "development_component_only",
+  "production_activation": false,
+  "native_guest_qualification": false,
+  "changed_files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 9101,
+      "sha256": "2709e00198a865578ba87974a3a80ad4ff31353610619f82ff6310bd6f62715c",
+      "git_blob": "3403554f5dd34fad223a753c46d3d7af4faede34"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "bytes": 4788,
+      "sha256": "db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc",
+      "git_blob": "e54015dbca71adb19ce70131fb538536f27fa291"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 52261,
+      "sha256": "a726cf670735067af05e25268a100a536d0bc991d7b6fb6e181f168d85dcdff7",
+      "git_blob": "cdb60e531e640503e16e0b2ef8a5102c601ac535"
+    },
+    {
+      "path": "src/filesystem-path-resolver.cpp",
+      "bytes": 14893,
+      "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535",
+      "git_blob": "bd967645cba5e85615c12c5347c83e82713d781d"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 35569,
+      "sha256": "3d85d6b515c8a0c34c046d9b467e246e571169e40ef20295b7cd7495d138a15b",
+      "git_blob": "c7a2f056ae0be200abcc6c95d38222827fa3d04d"
+    },
+    {
+      "path": "tests/run-host.sh",
+      "bytes": 21858,
+      "sha256": "4ef6419656fbf264b50eec1e626084031cbe58f73137398324aff50ff9513f32",
+      "git_blob": "8630798b8b571def547a3cd7846645888ca4876d"
+    },
+    {
+      "path": "tests/host/filesystem_path_mutation_test.cpp",
+      "bytes": 23724,
+      "sha256": "df94ee17944308f31b2f40478b8eae85b254ae3653f302e906f7b2224702b23f",
+      "git_blob": "ef4b477b085cec262d213c6dacf7b39795d19865"
+    },
+    {
+      "path": "tests/run-filesystem-path-mutations.sh",
+      "bytes": 902,
+      "sha256": "775b42cf0b1e36bb193d1c432370c0dceb38f2aa5a0a34fe22d14b4c40c65351",
+      "git_blob": "2d83700d46f1152bb771bcdb9e2d63b92c586740"
+    },
+    {
+      "path": "tests/filesystem-path-mutations.md",
+      "bytes": 8952,
+      "sha256": "012ae4cf975ff52ac7195588c8ce85947d676fd1f7b7e5a3c4370a8a738a6c88",
+      "git_blob": "dd629c21500dfd37be5c05e978ffdc1a5b3d94be"
+    }
+  ],
+  "frozen_source_files": 14,
+  "source_stable": true,
+  "results": {
+    "ordinary": {
+      "passed": 143,
+      "total": 143,
+      "exit_code": 0
+    },
+    "asan_ubsan": {
+      "passed": 143,
+      "total": 143,
+      "exit_code": 0,
+      "leak_scanning": false
+    },
+    "existing_authority": {
+      "passed": 204,
+      "total": 204,
+      "exit_code": 0
+    },
+    "existing_path": {
+      "passed": 157,
+      "total": 157,
+      "exit_code": 0
+    },
+    "existing_identity_profile": {
+      "passed": 104,
+      "total": 104,
+      "exit_code": 0
+    },
+    "registered_ctest": {
+      "passed": 1,
+      "total": 1,
+      "controls": 143,
+      "exit_code": 0
+    }
+  },
+  "historical": {
+    "initial_candidate": {
+      "passed": 135,
+      "total": 135,
+      "exit_code": 0
+    },
+    "initial_candidate_extended_driver": {
+      "passed": 137,
+      "total": 139,
+      "exit_code": 1,
+      "failed_behavior": "namespace prefix expansion omitted reserved final leaf bytes",
+      "test": "first-expanded-test.cpp",
+      "source": "first-candidate"
+    },
+    "corrected_candidate_before_descriptor_controls": {
+      "passed": 139,
+      "total": 139,
+      "exit_code": 0
+    },
+    "first_cmake_setup": {
+      "exit_code": 127,
+      "reason": "cmake was absent from PATH; corrected by exact existing native CMake path"
+    }
+  },
+  "logs": [
+    {
+      "path": "ordinary-first.log",
+      "bytes": 9414,
+      "sha256": "73ddd1cab3a5abc06e344297959e0d3a80db59d9d71405b768bcc50573a3e621"
+    },
+    {
+      "path": "first-expanded.log",
+      "bytes": 9714,
+      "sha256": "c781dfc122897368255ac5025157ffbbd441ef7bee4bdc91744e3ad21d3e6d2c"
+    },
+    {
+      "path": "ordinary-current.log",
+      "bytes": 9714,
+      "sha256": "38e72a865f11d526cad8b763239f21bc608fda683a440786c51dea5386e7f036"
+    },
+    {
+      "path": "ordinary-final.log",
+      "bytes": 10050,
+      "sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67"
+    },
+    {
+      "path": "sanitized-final.log",
+      "bytes": 10050,
+      "sha256": "63467e81564429ad04c64e0a13f47cbfe0def34159837bec7aa426a259474a67"
+    },
+    {
+      "path": "authority-regression.log",
+      "bytes": 13985,
+      "sha256": "8331b030aa2dd7feab24da7997ec81a225fecae6767c97d1d31b56dda5384279"
+    },
+    {
+      "path": "path-regression.log",
+      "bytes": 9472,
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "path": "profile-regression.log",
+      "bytes": 12534,
+      "sha256": "4facaa3453092911c660f23fdde3c1063f0aac3b384f61db316a21581f0fc95a"
+    },
+    {
+      "path": "cmake-configure-first-unavailable.log",
+      "bytes": 44,
+      "sha256": "c09430c7ffd06e2937e5ce4760c8bd29a52747fc779c2b74f89772476c88a32a"
+    },
+    {
+      "path": "cmake-configure.log",
+      "bytes": 743,
+      "sha256": "d0ae85d7a2298f8cfcee4362a9c4647d201f556bc7f46dd25463361a08338643"
+    },
+    {
+      "path": "cmake-build.log",
+      "bytes": 1210,
+      "sha256": "e219fdb0756220a99478237fbea1f50737f88ffb1916e81842c15cdd621d4b89"
+    },
+    {
+      "path": "ctest.log",
+      "bytes": 11684,
+      "sha256": "95d51fbb1af3933cf3b1a0496821aedf9910572fca12d3e767291735781672b0"
+    }
+  ]
+}

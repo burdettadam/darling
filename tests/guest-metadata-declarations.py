@@ -387,7 +387,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
         destination = self.install(project, 'core')
         entries = self.assert_declared_objects(destination, 'core')
         root = 'System/Library/Frameworks/Example.framework'
-        self.assertEqual(len(entries), 11)
+        self.assertEqual(len(entries), 12)
         self.assertEqual(entries[root + '/Versions/A/Example']['mode'], '0755')
         self.assertEqual(entries[root + '/Versions/A/Resources/Info.plist']['mode'], '0644')
         self.assertEqual(entries[root + '/Versions/A/Resources/nested/data.txt']['mode'], '0644')
@@ -396,7 +396,8 @@ class GuestMetadataDeclarations(unittest.TestCase):
         alias = 'System/iOSSupport/System/Library/Frameworks/Example.framework'
         self.assertEqual(entries[alias]['target'], '../../../../Library/Frameworks/Example.framework')
         self.assertNotIn('System/Library/Frameworks', entries)
-        self.assertNotIn(root + '/Versions/A/Resources/nested', entries)
+        nested = root + '/Versions/A/Resources/nested'
+        self.assertEqual(entries[nested], {'path': nested, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'})
         self.assertEqual((destination / 'libexec/darling' / root / 'Resources/Info.plist').read_text(), 'resource data\n')
         self.assertFalse((self.install(project, 'gui') / 'share/darling/guest-metadata').exists())
 
@@ -485,6 +486,8 @@ class GuestMetadataDeclarations(unittest.TestCase):
         self.assertFalse((destination / 'libexec/darling' / root / 'Versions/Current').exists())
 
     def test_framework_source_symlink_resources_remain_outside_partial_catalog(self):
+        # Keep the historical method name for the retained cohort. The helper
+        # now authors each source link's exact text instead of omitting it.
         body = (self.framework_prelude()
                 + 'file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/regular-resource" "resource\\n")\n'
                 'execute_process(COMMAND "${CMAKE_COMMAND}" -E create_symlink "../literal-target"\n'
@@ -500,7 +503,8 @@ class GuestMetadataDeclarations(unittest.TestCase):
         entries = self.assert_declared_objects(destination, 'core')
         for framework in ('Linked', 'SplitLinked'):
             path = 'System/Library/Frameworks/' + framework + '.framework/Versions/A/Resources/link.txt'
-            self.assertNotIn(path, entries)
+            self.assertEqual(entries[path], {'path': path, 'type': 'symlink', 'uid': 0, 'gid': 0,
+                                             'mode': '0777', 'target': '../literal-target'})
             self.assertTrue((destination / 'libexec/darling' / path).is_symlink())
             self.assertEqual(os.readlink(destination / 'libexec/darling' / path), '../literal-target')
         self.assertEqual(entries['System/Library/Frameworks/Linked.framework/Versions/A/Resources/regular.txt']['mode'], '0644')
@@ -599,6 +603,202 @@ class GuestMetadataDeclarations(unittest.TestCase):
                     self.assertEqual(entry['mode'], '0755')
                     self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / path).stat().st_mode), 0o755)
                 self.assertFalse((self.install(project, 'core') / 'share/darling/guest-metadata').exists())
+
+    def direct_install_composition(self, *, plistbuddy=True, eventmonitor=True):
+        # Keep the selected producers' actual installation/declaration blocks.
+        # Only their executable build graph is replaced with native stand-ins;
+        # the actual manual pages, launch plist and host binfmt template are used.
+        body = (self.core_layout() + self.program_prelude()
+                + 'file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/binfmt" "${CMAKE_CURRENT_SOURCE_DIR}/man")\n')
+        for source, target in (
+                ('src/startup/binfmt/darling-host.conf.in', 'binfmt/darling-host.conf.in'),
+                ('src/launchd/man/launchctl.1', 'man/launchctl.1'),
+                ('src/launchd/man/launchd.8', 'man/launchd.8'),
+                ('src/PlistBuddy/PlistBuddy.8', 'PlistBuddy.8'),
+                ('src/eventmonitor/org.darlinghq.eventmonitor.plist', 'org.darlinghq.eventmonitor.plist')):
+            body += ('configure_file(' + literal(ROOT / source) + ' "${CMAKE_CURRENT_SOURCE_DIR}/'
+                     + target + '" COPYONLY)\n')
+        startup = (ROOT / 'src/startup/CMakeLists.txt').read_text()
+        start = startup.index('install(TARGETS darling-binfmt DESTINATION')
+        end = startup.index('\n# The same helper compiled', start)
+        host_start = startup.index('install(TARGETS darpath_host DESTINATION')
+        host_install = startup[host_start:startup.index('\n', host_start)]
+        body += ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME core_native)\n'
+                 'add_darling_executable(darling-binfmt)\n'
+                 'add_darling_executable(darpath_host)\n'
+                 'set_target_properties(darpath_host PROPERTIES OUTPUT_NAME darpath)\n'
+                 + startup[start:end] + '\n' + host_install + '\n')
+        for enabled, source, component, target, start in (
+                (True, 'src/launchd/CMakeLists.txt', 'core', None, 'install(FILES man/launchctl.1'),
+                (plistbuddy, 'src/PlistBuddy/CMakeLists.txt', 'cli', 'PlistBuddy', 'install(TARGETS PlistBuddy'),
+                (eventmonitor, 'src/eventmonitor/CMakeLists.txt', 'cli_gui_common', 'eventmonitor', 'install(TARGETS eventmonitor')):
+            if not enabled:
+                continue
+            body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ' + component + ')\n'
+            if target:
+                body += 'add_darling_executable(' + target + ')\n'
+            text = (ROOT / source).read_text()
+            body += text[text.index(start):] + '\n'
+        return body
+
+    def direct_install_entries(self):
+        # These explicit expected records are the authored project policy, not
+        # a scan or classification of the fixture's installed native objects.
+        return {
+            'core': {
+                'usr/share/man': ('directory', '0755'),
+                'usr/share/man/man1': ('directory', '0755'),
+                'usr/share/man/man8': ('directory', '0755'),
+                'Library/LaunchDaemons': ('directory', '0755'),
+                'Library/LaunchAgents': ('directory', '0755'),
+                'usr/share/man/man1/launchctl.1': ('file', '0644'),
+                'usr/share/man/man8/launchd.8': ('file', '0644'),
+            },
+            'core_native': {'bin/darling-binfmt': ('file', '0755')},
+            'cli': {
+                'usr/libexec/PlistBuddy': ('file', '0755'),
+                'usr/share/man/man8/PlistBuddy.8': ('file', '0644'),
+            },
+            'cli_gui_common': {
+                'usr/libexec/eventmonitor': ('file', '0755'),
+                'System/Library/LaunchDaemons/org.darlinghq.eventmonitor.plist': ('file', '0644'),
+            },
+        }
+
+    def test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary(self):
+        self.assertNotEqual(os.geteuid(), 0, 'this control requires an ordinary native installer')
+        project = self.configure(self.direct_install_composition())
+        self.build(project)
+        # The actual FILES rules choose installation permissions. Source modes
+        # and native ownership are not inputs to intended guest metadata.
+        for resource in ('man/launchctl.1', 'man/launchd.8', 'PlistBuddy.8', 'org.darlinghq.eventmonitor.plist'):
+            (project.source / resource).chmod(0o600)
+        expected = self.direct_install_entries()
+        self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, set(expected))
+        catalogs = {component: self.catalog(project.build, component) for component in expected}
+        self.assertEqual({name: len(rows) for name, rows in catalogs.items()},
+                         {'core': 49, 'core_native': 1, 'cli': 2, 'cli_gui_common': 2})
+        all_paths = set()
+        for component, entries in catalogs.items():
+            self.assertFalse(all_paths & entries.keys())
+            all_paths.update(entries)
+            for path, (kind, mode) in expected[component].items():
+                self.assertEqual(entries[path], {'path': path, 'type': kind, 'uid': 0, 'gid': 0, 'mode': mode})
+            if component != 'core':
+                self.assertEqual(set(entries), set(expected[component]))
+        self.assertEqual(len(all_paths), 54)
+        for component in (None, 'core', 'core_native', 'cli', 'cli_gui_common'):
+            with self.subTest(component=component):
+                destination = self.install(project, component)
+                lower = destination / 'libexec/darling'
+                metadata = destination / 'share/darling/guest-metadata'
+                selected = set(expected) if component is None else {component}
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, selected)
+                for name in selected:
+                    self.assertEqual(self.catalog(destination, name, installed=True), catalogs[name])
+                    for path, (kind, mode) in expected[name].items():
+                        observed = (lower / path).lstat()
+                        self.assertEqual(stat.S_IMODE(observed.st_mode), int(mode, 8))
+                        self.assertEqual((observed.st_uid, observed.st_gid), (os.getuid(), os.getgid()))
+                        self.assertNotEqual(observed.st_uid, catalogs[name][path]['uid'])
+                        self.assertTrue(stat.S_ISDIR(observed.st_mode) if kind == 'directory' else stat.S_ISREG(observed.st_mode))
+                for name in set(expected) - selected:
+                    for path, (kind, _) in expected[name].items():
+                        if kind == 'file':
+                            self.assertFalse((lower / path).exists())
+                self.assertEqual((metadata / 'generation.manifest').exists(), component is None)
+                self.assertFalse((metadata / 'payloads.manifest').exists())
+                self.assertFalse((destination / 'image.json').exists())
+                if 'core_native' in selected:
+                    self.assertTrue((destination / 'bin/darpath').is_file())
+                    self.assertTrue((destination / 'share/darling/binfmt/darling.conf').is_file())
+                self.assertNotIn('bin/darpath', all_paths)
+                self.assertNotIn('share/darling/binfmt/darling.conf', all_paths)
+                for source, target, owner in (
+                        ('src/launchd/man/launchctl.1', 'usr/share/man/man1/launchctl.1', 'core'),
+                        ('src/launchd/man/launchd.8', 'usr/share/man/man8/launchd.8', 'core'),
+                        ('src/PlistBuddy/PlistBuddy.8', 'usr/share/man/man8/PlistBuddy.8', 'cli'),
+                        ('src/eventmonitor/org.darlinghq.eventmonitor.plist', 'System/Library/LaunchDaemons/org.darlinghq.eventmonitor.plist', 'cli_gui_common')):
+                    if owner in selected:
+                        self.assertEqual((lower / target).read_bytes(), (ROOT / source).read_bytes())
+
+    def test_optional_direct_producers_leave_no_unselected_declarations(self):
+        for plistbuddy, eventmonitor in ((False, False), (True, False), (False, True)):
+            with self.subTest(plistbuddy=plistbuddy, eventmonitor=eventmonitor):
+                project = self.configure(self.direct_install_composition(plistbuddy=plistbuddy, eventmonitor=eventmonitor))
+                self.build(project)
+                destination = self.install(project)
+                expected = {'core', 'core_native'} | ({'cli'} if plistbuddy else set()) | ({'cli_gui_common'} if eventmonitor else set())
+                metadata = destination / 'share/darling/guest-metadata'
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, expected)
+                self.assertEqual(len(self.catalog(destination, 'core', installed=True)), 49)
+                self.assertEqual((destination / 'libexec/darling/usr/libexec/PlistBuddy').exists(), plistbuddy)
+                self.assertEqual((destination / 'libexec/darling/usr/libexec/eventmonitor').exists(), eventmonitor)
+
+    def test_direct_producer_shared_directories_refuse_duplicate_authoring(self):
+        for path, component in (('usr/share/man/man8', 'cli'), ('Library/LaunchAgents', 'cli_gui_common')):
+            with self.subTest(path=path, component=component):
+                project = self.configure(self.direct_install_composition() + call(record(path, component=component)), expect=False)
+                self.assertIn('duplicate physical PATH ' + path, ' '.join(project.result.stdout.split()))
+
+    def complete_direct_install_fixture(self, components):
+        return ('include(' + literal(ROOT / 'cmake/darling_complete_image.cmake') + ')\n'
+                + self.direct_install_composition() + 'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 '
+                + ' '.join('COMPONENT ' + component for component in components) + ')\n'
+                'darling_install_guest_metadata_payloads()\n')
+
+    def test_direct_producer_complete_fixture_requires_exact_declared_namespace(self):
+        project = self.configure(self.complete_direct_install_fixture(('core', 'core_native', 'cli', 'cli_gui_common')),
+                                 finalize=False, minimum='3.14')
+        self.build(project)
+        destination = self.install(project)
+        module_spec = importlib.util.spec_from_file_location('direct_install_envelope', ROOT / 'tools/install/complete-image-envelope.py')
+        envelope = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(envelope)
+
+        def staged(name):
+            stage = self.root / name
+            stage.mkdir(mode=0o700)
+            copied = {}
+            def independent_copy(source, target):
+                observed = os.stat(source, follow_symlinks=False)
+                identity = observed.st_dev, observed.st_ino
+                if identity in copied:
+                    os.link(copied[identity], target)
+                    return target
+                result = shutil.copy2(source, target, follow_symlinks=False)
+                copied[identity] = target
+                return result
+            shutil.copytree(destination / 'libexec/darling', stage / 'tree', symlinks=True, copy_function=independent_copy)
+            shutil.copytree(destination / 'share/darling/guest-metadata', stage / 'metadata', symlinks=True)
+            for path in (stage / 'tree', stage / 'metadata'):
+                path.chmod(0o700)
+            return stage
+
+        declarations = project.build / 'guest-image/declarations.json'
+        plan = json.loads(declarations.read_bytes())
+        self.assertEqual(plan['components'], ['cli', 'cli_gui_common', 'core', 'core_native'])
+        self.assertEqual(plan['regular_aliases'], [])
+        positive = staged('complete-direct-producers')
+        receipt = envelope.complete(positive, declarations, 'e' * 32)
+        self.assertTrue(receipt['completed'])
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (54, 7))
+        self.assertFalse(receipt['native_root_protection_observed'])
+        for flag in envelope.contract.FALSE_QUALIFICATIONS:
+            self.assertIs(receipt[flag], False)
+        unknown = staged('unknown-direct-producer-output')
+        (unknown / 'tree/usr/libexec/undeclared-helper').write_bytes(b'unlisted helper')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'exactly covered'):
+            envelope.complete(unknown, declarations, 'f' * 32)
+        self.assertFalse((unknown / 'image.json').exists())
+
+    def test_direct_producer_complete_child_selection_requires_core_directories(self):
+        for component in ('cli', 'cli_gui_common', 'core_native'):
+            with self.subTest(component=component):
+                project = self.configure(self.complete_direct_install_fixture((component,)), finalize=False,
+                                         expect=False, error_prefix='Complete image declarations:', minimum='3.14')
+                self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
 
     def test_component_selection_and_default_install(self):
         body = (call(record('private', component='core'))

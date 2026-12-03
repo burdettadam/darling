@@ -1,0 +1,12 @@
+{
+  "repository": "burdettadam/darlingserver",
+  "branch": "work/sudo-runtime-foundations",
+  "previous": "b78e14942b8f7701d64b3540b5edbbc8d8e594ea",
+  "published": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "tree": "dd548ca7d37f52d697befd735ae8cd65b85aff5c",
+  "exact_tree_verified": true,
+  "local_head_reconciled": true,
+  "update_method": "connector expected_sha lease; force false",
+  "source_and_tests": "tools/upstream-sudo/MUTATION-AND-AUTHORING-RESULTS-2026-12-03.md",
+  "runtime_qualified": false
+}
