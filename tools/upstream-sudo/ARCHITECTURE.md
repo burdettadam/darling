@@ -98,6 +98,18 @@ Persistent format, stable object keys, migration, symlink support and backend
 identity still need their own evidence. See
 [FILESYSTEM-BACKEND.md](FILESYSTEM-BACKEND.md).
 
+The separate [native backing-access experiment](NATIVE-BACKING-ACCESS-RESULTS-2026-12-02.md)
+now measures one access arrangement on ext4 with kernel `7.0.0-1020-azure`:
+a read-only lower clone mapping native owner `0` to caller `1001`, with the
+ordinary upper/work ownership unchanged. The mapped lane passed all 11 controls
+and observed all eight access features, including restrictive reads, directory
+search and copy-up to a caller-owned upper. Its 13-control unmapped baseline
+retained the expected denials. Original sources and native host fixtures remained
+unchanged; mode-zero, unmapped-owner and private host controls stayed denied.
+This is a bounded native capability result, not a production mount selection,
+guest metadata source or general native DAC override. Coherent guest operation
+authorization and the remaining object/generation contracts precede activation.
+
 ## Server credential authority and existing lifecycle boundaries
 
 The existing darlingserver `Process` interface owns guest credential decisions.

@@ -147,6 +147,14 @@ a concurrent guest schedule. The public subscription/modification/drain and
 native tracee-buffer capabilities remain unvalidated, and the guest witness
 remains unimplemented.
 
+The subsequent [public receipt source assessment](PUBLIC-EVENT-RECEIPT-ASSESSMENT-2026-12-02.md)
+identifies a further client prerequisite: failed modification paths can return
+failure without assigning a nonzero errno while the common receipt path uses
+that value as its status.
+A zero-status receipt therefore cannot be accepted as the required fence on
+this source assessment alone. No public-client regression or reviewed repair
+has executed, and the isolated untested draft is outside the published candidate.
+
 ## Cancellation and credential limits
 
 After a returning native failure, XNU writes the failure byte and closes its

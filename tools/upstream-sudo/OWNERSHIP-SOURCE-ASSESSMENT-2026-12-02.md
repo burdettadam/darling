@@ -70,7 +70,7 @@ directories without an origin record and leaves pre-existing entries in place.
 | Installation generation | Define what constitutes one installed generation, how updates are admitted and what remains valid for already-open objects. A live directory reference and a code-trust generation are different facts. |
 | Existing prefixes and copy-up | Define admission/migration for pre-existing entries and genuine setup-created upper directories. Bind copied objects to their intended metadata without inferring origin from a pathname or matching content. |
 | Persistent object semantics | Cover hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse and interrupted updates. The measured existing backend can split alias contents after copy-up; an inode number or pathname alone is not the contract. |
-| Guest and native access | Explain how a guest-authorized operation runs on the backing object while preserving native host restrictions. A logical root owner grants no additional native file access. Complete the provisional host group/unmapped-owner projection separately. |
+| Guest and native access | The separate native lower-map experiment measures restrictive owner-bit access and copy-up while retaining its native host controls. It does not establish general root/DAC override or coherent guest authorization. Complete that operation contract and the provisional host group/unmapped-owner projection separately. |
 
 These choices define compatibility and authority. Selecting a JSON, database or
 xattr encoding before those answers would not resolve them. The existing
@@ -80,6 +80,16 @@ The new JSON declaration artifact versions only build declarations. It does
 not select the runtime persistence format or turn its presence into a current
 installation proof; stale catalogs can survive direct uninstall or component
 changes, and there is no runtime consumer yet.
+
+The [native backing-access result](NATIVE-BACKING-ACCESS-RESULTS-2026-12-02.md)
+records a successful fixed experiment on ext4/kernel `7.0.0-1020-azure`.
+Mapping only a read-only lower clone from native root to the ordinary caller
+enabled its measured reads, directory search and write/copy-up. The original
+lower and separate native host paths remained restricted; mode-zero and another
+unmapped owner stayed denied. That resolves the experiment's capability question
+for this runner, not the complete backing-access or guest ownership contract.
+The mapped/native IDs still do not supply intended guest metadata, and no
+production option changed.
 
 The first activation must use the same authority and resolved object across
 stat/attribute queries, access/open checks, owner/group/mode changes and

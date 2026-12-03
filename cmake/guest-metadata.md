@@ -169,7 +169,17 @@ and literal symlink targets. The current installation additionally emitted the
 separate 28-entry declaration catalog; no intended guest values were derived
 from those native observations.
 
-These controls do not build the entire Darwin image, run a guest, qualify a
+The [eighteenth composed execution](../tools/upstream-sudo/EIGHTEENTH-CANDIDATE-RESULTS.md),
+root `092e31bc8e46d751a4eddfbeb335c1da5c266bf7`, passed complete source
+compilation/installation and all 146 required host cases. The registered
+`guest_metadata_declarations` case passed in 5.35 seconds. This confirms the
+new registration in the full build in addition to the focused local controls.
+The retained Actions log contains only tails of ordinary install output and
+does not expose the installed catalog's path or bytes; it supplies no direct
+installed-catalog readback or admission observation. That reporting limit
+does not establish that installation omitted the file.
+
+The focused declaration controls do not build the entire Darwin image, run a guest, qualify a
 package-manager transaction, authenticate an installed generation, or activate
 runtime ownership. The implementation and controls are independently written
 from the repository's ordinary install rules and the explicit declaration

@@ -24,6 +24,39 @@ or persistent metadata format is selected or enabled by this branch. The
 [persistence/copy-up contract](ownership-persistence/README.md) are reusable tests
 for evaluating that choice.
 
+## Measured native backing-access capability
+
+The [separate fixed experiment](NATIVE-BACKING-ACCESS-RESULTS-2026-12-02.md)
+at root `d6183d1d1288fbda947c9d11813c08fcc0e58a84` completed both native lanes
+on ext4, kernel `7.0.0-1020-azure`, with an independently observed ordinary
+UID/GID `1001:1001`. The baseline used an unmapped read-only lower clone. The
+second lane added a one-entry map on that lower clone only; upper/work ownership
+remained ordinary and the merged overlay was not mapped.
+
+| Measured property | Unmapped baseline | Mapped lower |
+|---|---|---|
+| Root-owned `0400` file and `0700` directory search | Denied | Read/search succeeded |
+| Root-owned `0600` file through OverlayFS | Write denied | Copy-up/write/readback succeeded; stopped upper was `1001:1001`, mode `0600` |
+| Existing ordinary upper and public controls | Readable | Readable |
+| Mode `0000`, another unmapped owner, original lower and restrictive native host control | Denied | Denied |
+| Direct write through lower clone | Denied | `EROFS` |
+| Original lower and native host inventories | Unchanged | Unchanged |
+
+All 13 baseline and 11 mapped-lane controls passed; the mapped lane observed
+all eight feature booleans. Both lifetimes and cleanup completed. This result
+demonstrates only the tested owner-permission arrangement. It supplies neither
+general native DAC override nor authorization distinguishing guest processes
+that share a native identity. The host controls use separate native fixtures,
+not actual guest `/Volumes/SystemRoot` routing.
+
+No production mount option, guest owner projection, persistent format or
+backend choice changed. This experiment did not test or establish a repair of
+the separately measured hard-link divergence, or establish trusted origin,
+generations, symlink metadata or migration. Installation-supplied guest metadata
+remains the accepted source;
+all twelve guest/authority/installation qualification fields in the native
+report remain false.
+
 ## What the source establishes
 
 The reviewed fuse-overlayfs source is

@@ -8,10 +8,11 @@ code. Milestones 1–6 now continue together with separately reviewable componen
 changes and independent acceptance gates.
 
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
-seventeenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
-compilation and installation succeeded; all 144 required host tests and both
-32-test unchanged-sudo recipe suites passed. This run executes the corrected
-resolved-metadata registration and the new startup-directory controls. The
+eighteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
+compilation and installation succeeded; all 146 required host tests and both
+32-test unchanged-sudo recipe suites passed. This run includes the ordinary
+installation declaration producer and native process-event ordering control,
+alongside the previously passing metadata and startup-directory controls. The
 previous registration failure remains recorded against the sixteenth candidate.
 The guest prerequisites remain unchanged. The file-object gate passed again,
 including the existing forbidden owner-change assertions. Root prefix lifecycle
@@ -55,7 +56,8 @@ and records the metadata registration failure. The startup-reference increment
 adds a further named case, making the seventeenth requirement 144. Its
 [complete execution](SEVENTEENTH-CANDIDATE-RESULTS.md) passed all 144 host cases
 and restored the overall 9/10/5 ledger. The subsequent declaration and native
-event-ordering composition requires 146 and must establish its own result.
+event-ordering composition passed all 146 required cases in its own
+[eighteenth execution](EIGHTEENTH-CANDIDATE-RESULTS.md), retaining that ledger.
 
 ## Recovered evidence and source boundary
 
@@ -86,6 +88,8 @@ event-ordering composition requires 146 and must establish its own result.
 | Eighth continuation execution | [46993310878, attempt 1](https://github.com/burdettadam/darling/actions/runs/46993310878), job `143865865571`; 8 passed, 11 failed, 5 not-run gates; 142/143 hosts, both 32-case recipes and actual native isolation passed |
 | Ninth recovered continuation candidate | `bc011b4585fea54af2705c1f1099c0caccdd7faa`, tree `8a08d4c7528a69dd510bfbfc91245ece34cea150` |
 | Ninth continuation execution | [47000943829, attempt 1](https://github.com/burdettadam/darling/actions/runs/47000943829), job `143893098927`; 9 passed, 10 failed, 5 not-run gates; 144/144 hosts, both 32-case recipes and actual native isolation passed |
+| Tenth recovered continuation candidate | `092e31bc8e46d751a4eddfbeb335c1da5c266bf7`, tree `0bb0f5d9d1106965e820ea27669ac013a97828a9` |
+| Tenth continuation execution | [47006150795, attempt 1](https://github.com/burdettadam/darling/actions/runs/47006150795), job `143911697024`; 9 passed, 10 failed, 5 not-run gates; 146/146 hosts, both 32-case recipes and actual native isolation passed |
 
 The [eighth-candidate report](EIGHTH-CANDIDATE-RESULTS.md) remains a historical
 record. Its eight ordinary-account cases passed 185 checks, both unchanged-sudo
@@ -189,6 +193,21 @@ still fail, preserving the 9/10/5 ledger. Its source/runtime receipt is
 `eec8662011d04596aefa8579b94969dcc131eb5a825915f7e51b043e29fccca3`.
 The later declaration producer and native event-ordering control are absent
 from this historical composition.
+
+The [eighteenth-candidate report](EIGHTEENTH-CANDIDATE-RESULTS.md) records the
+ordinary-install declaration composition with server `e4438b63`, XNU `539e2b98`
+and Libinfo `52801f36`. All 146 required host names passed, including
+`guest_metadata_declarations` in 5.35 seconds and
+`darlingserver_kqchan_ordering` in 5.07 seconds. Complete source compilation and
+installation, both 32-case sudo recipes, Root lifecycle and ordinary accounts
+passed. Guest ownership and privileged-entry failures remain unchanged, with
+the 9/10/5 ledger and source/runtime receipt
+`ab10f1ebd2744cc2f91afd1b8581be31e747666e8f385a04ff074b91421cc22c`.
+The retained full-install log is tailed and contains no direct catalog path or
+byte readback; that limit is not evidence that installation omitted the catalog.
+The declaration fixture's actual staged-install observations remain separate
+from installed-generation admission. The native backing-access experiment and
+unpublished public-client draft are outside this exact composition.
 
 The following are the recovered executed candidate's **actual gitlinks**, read
 from its Git tree, rather than inferred from current branch names:
@@ -710,8 +729,8 @@ native types, IDs, modes and link targets. A stale catalog is not a generation
 or installation proof. Executable/framework coverage and server admission are
 still needed before shared ownership/access or set-ID activation.
 
-This next composition requires 146 host cases: the prior 144 plus the
-ordinary-install declaration control and the separate native process-event
+The eighteenth composition required and passed 146 host cases: the prior 144
+plus the ordinary-install declaration control and the separate native process-event
 ordering control. Earlier complete results remain bound to their own cohorts.
 Its server pin is `e4438b6346ae1fdc39b0e4a086221b8649f8de6e`, a four-file
 test/documentation increment over startup revision `835fcaa7`; it changes no
@@ -725,8 +744,22 @@ supporting evidence:
 | Trusted image origin | Installation supplies explicit guest metadata under the user's accepted decision. Implement its producer/admission and generation, record genuine setup-created origins, and distinguish pre-existing prefix objects. `mirrorBelow` currently leaves no origin record for mirrored upper directories. A matching pathname cannot confer root ownership. |
 | Persistent object identity | Select and document a representation that covers hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse, interrupted updates and existing-prefix migration. Current native metadata observations are not durable object keys. |
 | Mounted backend behavior | The separate fixed native experiment completed the existing mount request and measured alias divergence after write/rename, with lower/upper/work sharing one ext4 backing mount. The actual request included `index=off`; mountinfo did not report it. Preserve this scope when selecting persistent object semantics. Any proposed option change needs its own capability evidence and recorded decision. |
-| Native backing access | Explain how guest-authorized operations on managed objects can execute while preserving the invoking user's native credentials and host restrictions. A logical owner record alone cannot grant access to restrictive backing objects. |
+| Native backing access | The fixed lower-map experiment below establishes restrictive owner-bit reads/search/copy-up for one ext4/kernel configuration. General native DAC override and coherent guest authorization remain unresolved. Preserve the invoking user's native credentials and native host restrictions; a logical owner record alone grants no native access. |
 | Host identity projection | Resolve the provisional owner/group mapping and unmapped cases in `ARCHITECTURE.md`; descriptor lifetime repair does not select that policy. |
+
+The subsequent [native backing-access experiment](NATIVE-BACKING-ACCESS-RESULTS-2026-12-02.md)
+completed at root `d6183d1d1288fbda947c9d11813c08fcc0e58a84`, run
+`47009214432:1`, independently of candidate 18. Its unmapped read-only lower
+baseline passed 13 controls. The lower-only ID-mapped lane passed 11 controls
+and observed all eight access features on ext4/kernel `7.0.0-1020-azure` with
+native caller `1001:1001`. Restrictive owner reads, directory search and
+write/copy-up succeeded, with changed upper bytes owned by the ordinary caller.
+Original lower and native host fixtures stayed unchanged. Mode-zero, another
+unmapped owner and private native host controls remained denied; direct writes
+through the mapped lower returned `EROFS`. Both fixture roots were removed.
+All twelve authority/guest/installation qualification fields remain false.
+This measures a bounded native access capability; it selects no production
+mount option, guest metadata source or general root-access mechanism.
 
 The first ownership activation must use the same metadata source and resolved
 object across stat/attribute queries, access and open checks, owner/group/mode
@@ -846,6 +879,15 @@ tracer, admission gate or fork credential installation was activated.
 
 ## Outstanding work in order
 
+The subsequent [public event-receipt assessment](credential-completion/PUBLIC-EVENT-RECEIPT-ASSESSMENT-2026-12-02.md)
+identifies a source-derived obstacle to the proposed exec witness: failed
+process-filter modifications can return without assigning a nonzero errno,
+while common change receipts use that value as their status. No public-client
+regression has reproduced the consequence. An automated review stopped the
+delegated repair/control work; its isolated, untested draft is unpublished and
+outside the composed candidate. The native server ordering result cannot close
+this client boundary.
+
 1. Integrate the complete shared filesystem operation authority. Establish
    trusted lower-image ownership through the general interface, preserve the
    existing owner precondition, and exercise ordinary write/copy-up with changed
@@ -877,7 +919,7 @@ without paid infrastructure, Actions caches or artifact uploads. No upstream
 message or submission is part of this continuation.
 
 The protected root-repository refs were re-read remotely on 2 December 2026
-and remained unchanged after this implementation and both native experiments:
+and remained unchanged after this implementation and the recorded native experiments:
 
 | Protected ref | Preserved commit |
 |---|---|
