@@ -312,6 +312,10 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-runtime-support-metadata.py)
 	set_tests_properties(guest_runtime_support_metadata PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_resource_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-resource-metadata.py)
+	set_tests_properties(guest_resource_metadata PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME framework_install_ownership
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-install-ownership.py)

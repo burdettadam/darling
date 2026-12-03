@@ -1,0 +1,5198 @@
+{
+  "format": 1,
+  "kind": "darling-resource-source-inventory",
+  "family": "groff-static",
+  "source_repository": "https://github.com/darlinghq/darling-groff.git",
+  "source_commit": "10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714",
+  "policy": {
+    "directory": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "file": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644"
+    },
+    "symlink": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777"
+    }
+  },
+  "trees": [
+    {
+      "path": "gen/usr",
+      "git_tree": "b6e6d88afdf327f4b9548d126a2a7c96d1c98048",
+      "entries": [
+        {
+          "path": "",
+          "type": "directory"
+        },
+        {
+          "path": "bin",
+          "type": "directory"
+        },
+        {
+          "path": "bin/afmtodit",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "a92b49fb630a767ba5a00743c6618a8903ceecd4",
+          "sha256": "25e1295b7a87d34f3b5da5ef812c7cb51d0524f77f277b2e1f63cdc3b1e25f22",
+          "size": 162321
+        },
+        {
+          "path": "bin/gdiffmk",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "9feeb3417f3ae4407881e251421c7700011d9394",
+          "sha256": "a86073d6961c39d9e569e8fa82e82452663c1d8c8bf7dd39302fc583b8fc1817",
+          "size": 7198
+        },
+        {
+          "path": "bin/groffer",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "cd891486efe810eb46f4f86e2aa4824fd4412123",
+          "sha256": "907173285dfad8a96d463c91f898f876715a70a23d8c0434d512e104814da9f1",
+          "size": 7074
+        },
+        {
+          "path": "bin/grog",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "2913fa9d133183c1756e7d4e7512b92770ae2615",
+          "sha256": "8024e5f031be9c3050d0c04b91f55a4617e6508d5d7acd8550fac07b59fe1e05",
+          "size": 2471
+        },
+        {
+          "path": "bin/mmroff",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "f61daa102bcf4ab4874153a18029972a4e6ad38b",
+          "sha256": "a5c6f1bbd8f70116488c940ccd635bb80ee39d6ac63a8c1ac9b34dfd415aa65a",
+          "size": 2975
+        },
+        {
+          "path": "bin/neqn",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "518e011f76508513d0e9aa58df37ac73f8e945a8",
+          "sha256": "316c8f4c0b2b9e4779933a2135545bdfe0c2cf9441ee64496991c0a4b89658ee",
+          "size": 271
+        },
+        {
+          "path": "bin/nroff",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "47167045d8d94d9b65585d245477ed76bdd0fed7",
+          "sha256": "9581056224a32028fef93f9e9e8a4b872b5464bf23a1410661904cab46603018",
+          "size": 2357
+        },
+        {
+          "path": "info",
+          "type": "directory"
+        },
+        {
+          "path": "info/groff",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8edd6ae9e78a3dc54f4ee2db1d6eac41ed4a32b1",
+          "sha256": "b56f7aaf463e7aa7976bf3766564fc5cb9367856a9b4bd93c9eea269d3873d04",
+          "size": 9193
+        },
+        {
+          "path": "info/groff-1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "db772437f12867c09f3fb02f24e5a0eb0a96086c",
+          "sha256": "92cff68da4ec2be30aa30d0e7be48368d93336aed1bb7fe9ef6e838405449b36",
+          "size": 296102
+        },
+        {
+          "path": "info/groff-2",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1b85ea49b705ce9e43479986c888aed74dd999e7",
+          "sha256": "5e6b12431fe2a1029111479c21d629653bfd29092a5ae574be16c07db2ebdeb0",
+          "size": 210461
+        },
+        {
+          "path": "info/groff-3",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8a4996052ffec811b93fd4c07c54fa578fb22225",
+          "sha256": "a01f1d75501d2b2fb590c937f5a8c98aca56f2bc177625087d51534e72ceaa35",
+          "size": 145842
+        },
+        {
+          "path": "lib",
+          "type": "directory"
+        },
+        {
+          "path": "lib/groff",
+          "type": "directory"
+        },
+        {
+          "path": "lib/groff/groffer",
+          "type": "directory"
+        },
+        {
+          "path": "lib/groff/groffer/groffer2.sh",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "60ca91130f6f22cf117eb04214b7b0a70eb0714f",
+          "sha256": "ad1da43c29a48ef2ab9cbc73691563033f2e5e286ccbd93fb486096ac512d9f3",
+          "size": 141865
+        },
+        {
+          "path": "man",
+          "type": "directory"
+        },
+        {
+          "path": "man/man1",
+          "type": "directory"
+        },
+        {
+          "path": "man/man1/addftinfo.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5396ac2b95ef48af4635ec70f9947bfacb2f1843",
+          "sha256": "4a76435d05762ae7716d1330e1c75bd5763c9be562f0f49cffb9a4efdacca403",
+          "size": 2816
+        },
+        {
+          "path": "man/man1/afmtodit.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "69e9ed537ed4ca0f1495490fe82e96d1e394b487",
+          "sha256": "e3e00125118bb665196f131487d6051afc6032ab628a8a963c5b9d9f203383d3",
+          "size": 7746
+        },
+        {
+          "path": "man/man1/eqn.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "73a321f2623ea57a759f00eb4f4a8ecfc0ac82d1",
+          "sha256": "5830ab7b7b7e85adbc1ad4e87cae75db3c23d8d655f77695e53f7cda80da8f99",
+          "size": 21067
+        },
+        {
+          "path": "man/man1/gdiffmk.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "49a16d3e8e7634dff44de2ed049cc0d640f724a0",
+          "sha256": "ef22999ae9b824e80e49b8149609d9881d66020292305945c99f111e746e8433",
+          "size": 5763
+        },
+        {
+          "path": "man/man1/grn.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "66f46fef03497a3708b0abe696af702bb0eb492e",
+          "sha256": "383d4bea2b642560344f9da2db22cac5f5bc0f6d2f6f0362addd4f8e6900a452",
+          "size": 14700
+        },
+        {
+          "path": "man/man1/grodvi.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3b384dcfdea5f1a74dda88ee913f97d422d7fb68",
+          "sha256": "db1e71be53364430e67787840f47c65ba8e6a236b0ea69c6bcf449b6346d5e18",
+          "size": 7589
+        },
+        {
+          "path": "man/man1/groff.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "18965d50b79c0d44b3aece9fe28d79d9fe720ce4",
+          "sha256": "f33e5d82f33ca8019cd2a9084f027b9dd8a0df7191f7b40dfbcf40ad196c111d",
+          "size": 35136
+        },
+        {
+          "path": "man/man1/groffer.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9df9a5dfa16ea935fcdb8504f5b09f5164c26df4",
+          "sha256": "07cbcf8fcf4f2d08502a6cadb925d234bf1282ba1dfbd63d336bce71000366c4",
+          "size": 83170
+        },
+        {
+          "path": "man/man1/grog.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e697e4f76aba7bd87d12731f2d19cb09af51253c",
+          "sha256": "5a7e15365b56c165c5bc8cc83e22a784bc0ffac90d121b78d03d95ddfda05e72",
+          "size": 2059
+        },
+        {
+          "path": "man/man1/grohtml.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "409be66c61e3f4c082232386b953b699492957a4",
+          "sha256": "5dc87c9208f2145a8d7f23c71cd81335bf7c5e9b462834f9fb7ad7a5155382bb",
+          "size": 5817
+        },
+        {
+          "path": "man/man1/grolbp.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f449e55d41d05d1316eee61390071273d3f85845",
+          "sha256": "4cc2dadbf5f04abe71425fdd8c721e63c2c79551e9220b0f9fb1609c81e9fcad",
+          "size": 7498
+        },
+        {
+          "path": "man/man1/grolj4.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8fe5020addcd9bfe31cb582f47e4b28a7fb5aabe",
+          "sha256": "6e70fd8630f8ea911bfe71aaa6dc2d43d44d8d380c610165db807b5c9f2bcab6",
+          "size": 3614
+        },
+        {
+          "path": "man/man1/grops.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7d23026f489c072c6146f4b954c856c16c824b9f",
+          "sha256": "7fe6776defe0694814846d40bbed81d78edbb974bcd378ce56126188f184b5c1",
+          "size": 21236
+        },
+        {
+          "path": "man/man1/grotty.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5618624b254708dd153f8129cdcbd0bf21058d81",
+          "sha256": "ec7e6f1312a0916c349755bba6bcab7744980e2729cb046b2888b0b03b938142",
+          "size": 8086
+        },
+        {
+          "path": "man/man1/hpftodit.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "85566e2852eaaf4ed0bb28948a4702ce85fe0956",
+          "sha256": "c18c6def5781db7eb3eb8a6e7a119e3904f62c892e3be5062b2ab1527319a6c8",
+          "size": 9784
+        },
+        {
+          "path": "man/man1/indxbib.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6f64c9c9dd8e75d6881109d368681c4a040b4a7c",
+          "sha256": "332ebcbcae01e6557a94f9644521d861173737c739b16e5bb13f82a2de291217",
+          "size": 4377
+        },
+        {
+          "path": "man/man1/lkbib.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9f383b67ed0564600953a7dbaf4f6e13b05318ad",
+          "sha256": "0c941ff43a2b0023d59e0d90fccbbca03535e75407ace85a9c23d75ab92173b4",
+          "size": 2592
+        },
+        {
+          "path": "man/man1/lookbib.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bdafd9563f9a3179126df8369d300c9f2b285909",
+          "sha256": "517ff4ece87d25cfca0334cfca519500b40ab67c934845f5af854784359c9816",
+          "size": 2113
+        },
+        {
+          "path": "man/man1/mmroff.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5192812150751d53c5543cbc26cfe331cef20e11",
+          "sha256": "f73cc6a7b468fa83b483048b1c271e5c15744b62d00d6a557e77836e60d4d53b",
+          "size": 1151
+        },
+        {
+          "path": "man/man1/neqn.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0c3b155705b35ff7aaa140ec94ed55b54c7f915d",
+          "sha256": "f3a565aed1e31ac7878b1817b586d51e72deedbaeac269d607f36e419b4e09da",
+          "size": 1242
+        },
+        {
+          "path": "man/man1/nroff.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "980994fe8d164542598152e20aa7fd3884f1e896",
+          "sha256": "b254f4bf3bfdf5f6d2e6ba561df774bee352578c27ffc2dbd0d3277ddf65c5a7",
+          "size": 2831
+        },
+        {
+          "path": "man/man1/pfbtops.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c94c1df7fc8c877ea51fcd35ffcd11554aec2beb",
+          "sha256": "7e553f57796ca2b8e3b985f0a7d2550c8adfcb208bbcad4e56e761dd48c57f35",
+          "size": 1623
+        },
+        {
+          "path": "man/man1/pic.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "da592058b1c511c97874d9dbe3548409c1c60fa7",
+          "sha256": "899ab6bf7dff8521c0004206246679b1fc54472c2572448038098d08688f1a8f",
+          "size": 21319
+        },
+        {
+          "path": "man/man1/refer.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4dd6ef80fe5f6d1772848b09093c71707ef96c74",
+          "sha256": "c8e6d66e984c7ff38a931c63fd1f6d8761b904536f32926f33659b37c26c3e91",
+          "size": 28609
+        },
+        {
+          "path": "man/man1/soelim.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "aad2ba9f9a9b52dac95d8e6430f30b1e8d6dfcad",
+          "sha256": "1ff4f54bac4243f6a987cbcc0d06bedbfafd8fa450a83ab2ee70b5efff4567bc",
+          "size": 4545
+        },
+        {
+          "path": "man/man1/tbl.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c45891764a18a3660d65ccd6c8064e4282fb6c99",
+          "sha256": "5d53f2be139f07b41b4bb875a856fee4641dc84b2485b2f33c2866f00fb7711f",
+          "size": 12272
+        },
+        {
+          "path": "man/man1/tfmtodit.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6410dcbdc93fa51bc6bb1229057d61f1a015c24a",
+          "sha256": "9fa569598a3d3f611fe82de97afb7e9c55af12fc85c40d7be62e44fa1d1abf35",
+          "size": 4884
+        },
+        {
+          "path": "man/man1/troff.1",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "04367f1f2696cca621592ad663becb8b1e5a649c",
+          "sha256": "1a6320d4f27ad647b17b13e1ca8fa630be65ec33eb136556d20417b75c4486e6",
+          "size": 13798
+        },
+        {
+          "path": "man/man5",
+          "type": "directory"
+        },
+        {
+          "path": "man/man5/groff_font.5",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9193a6b60737cef4dda83acc9b7bbc3e2e182ea8",
+          "sha256": "a4ac6dfa2942fd662149078c163a03164c5153cf15537b457d94781a387d8d8b",
+          "size": 12652
+        },
+        {
+          "path": "man/man5/groff_out.5",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "76585da863479de808a0efa2e33e4f4832d68b35",
+          "sha256": "79f989b39c40e4d90854033e6ad982990658ad154dcba416b204bec923f9cf16",
+          "size": 44186
+        },
+        {
+          "path": "man/man5/groff_tmac.5",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6e343d1aa34cd56d6af9832d4002b43b74058804",
+          "sha256": "eead72684dcd45322c547ca68ad207eac521a941d81e0ee19bd4644a7c558c43",
+          "size": 29293
+        },
+        {
+          "path": "man/man5/lj4_font.5",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "662b7c668a90a7c069795e180958d36acdc4fefa",
+          "sha256": "81886552cd3c26a4d0d66f551268f83c6a358dde763c2ef691b0716c11cd66cf",
+          "size": 7445
+        },
+        {
+          "path": "man/man7",
+          "type": "directory"
+        },
+        {
+          "path": "man/man7/ditroff.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1b1a4fe31954048bbda8c9606873e856fc06d56b",
+          "sha256": "c51cf8722f45b80fb906d2bab049a45f50951405663ba85e8757efe1de4fa4ce",
+          "size": 4792
+        },
+        {
+          "path": "man/man7/groff.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0ced3fa0126989137b334d071a10b15bd706f76d",
+          "sha256": "1f42b7045b89cfbec60cece8b3c8e0c093e303aead5a9d5c7a98f1924a4ca965",
+          "size": 66501
+        },
+        {
+          "path": "man/man7/groff_char.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "34fbb26923bedb094df439dd256d46074e14578a",
+          "sha256": "e29a588db80cddece57273cb4a6608bd22b6a23b8147d16dbbc8376035d5f41f",
+          "size": 35560
+        },
+        {
+          "path": "man/man7/groff_diff.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ed3651801feefbabe04fd6a898259753e6217721",
+          "sha256": "1b8588a6a8a88a392af413a0b730737d1240067ed93c27e61c71b04b5acb80c3",
+          "size": 76120
+        },
+        {
+          "path": "man/man7/groff_man.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0565b6872fa6e36284e7a1888e28c59cdfdc1b9c",
+          "sha256": "327927ff0e785e7073c80839347aed6904a9775d958abe01ece4291915d92912",
+          "size": 16280
+        },
+        {
+          "path": "man/man7/groff_mdoc.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ec83601ee4cd47af537b50ef4a18e49afb5ddb5e",
+          "sha256": "73a27f39bf0437aa4613aaf37a57bcca944eb9a21fd88fd59210ea64acafa8d4",
+          "size": 89433
+        },
+        {
+          "path": "man/man7/groff_me.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ff398a91ea9c5a7fb283c9f656a7fd94475a0cdd",
+          "sha256": "c7cf7e53271c3ec6052628a1ac133601add5d49b132b8770f605251ada60b0f8",
+          "size": 6137
+        },
+        {
+          "path": "man/man7/groff_mm.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "97796ee3073f59b26e82917846ee90b12f75ecfa",
+          "sha256": "bb4d80c14b0a2860897cabe8b6da4f2304443993698f46cebcec20e8ec8e0400",
+          "size": 58442
+        },
+        {
+          "path": "man/man7/groff_mmse.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0d9e55b8827f54869a0457469f7b26cb90b5a995",
+          "sha256": "6c1805d75f56e7c15f10c20bed42351b8f1e42857795f9b083ffb44ef3ef5557",
+          "size": 2066
+        },
+        {
+          "path": "man/man7/groff_mom.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a61910a1ef8a11cd652c64a3ee2984c25b42a8d8",
+          "sha256": "8405b2976a5eb07b74df3a5422902caf4787ce708f7180ac47a4451c6f878706",
+          "size": 2309
+        },
+        {
+          "path": "man/man7/groff_ms.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2509f988c0f7265a05062384138a0ca9718bdc9f",
+          "sha256": "17b9554bd94deeac3585e0ac70a2bfc281db1b3e916bf99249c63225cf2f32e3",
+          "size": 27498
+        },
+        {
+          "path": "man/man7/groff_trace.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f605c77e8822e9fc103ebf4afac96e20f0e19e56",
+          "sha256": "19718c53cce87767993de224914c7fc382b4a6edbc51097cb074b7c57b5bcc28",
+          "size": 13302
+        },
+        {
+          "path": "man/man7/groff_www.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "77346f7e6954b2a53b801b6d88180617438eb198",
+          "sha256": "b196e8cd5933a4076206e4db1660aecdf892346750996ec8e196172e3078882b",
+          "size": 11983
+        },
+        {
+          "path": "man/man7/roff.7",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c4237cde29769083eba6d912a133116d7505077f",
+          "sha256": "d89960f2c9e94e555e18272b63bb60234e0678d367f138aca96f29cea0bd9340",
+          "size": 32674
+        },
+        {
+          "path": "share",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff/1.19.2",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/grnexmpl.g",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ba1a1b8790d428aace5a03476756b6e2987c89a3",
+          "sha256": "de2e8f787a8bd13531e6a77301c5c26fd57830656cad4ab1a8d89de87e511dd6",
+          "size": 29013
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/grnexmpl.me",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "54dbb188a08390662730e5083d01e8c889bb6118",
+          "sha256": "2b4b1e3e4ce542157dcb78374c0100c10c223d693b01c29b898cad10bc187101",
+          "size": 1889
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/grnexmpl.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8e4632041a0261639933f21838acd0f4f9f3eb79",
+          "sha256": "64afa1b66ff67278869204c549cf425f05cb6aeb6f48d6b50cac173d14bed5a1",
+          "size": 211232
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/groff.css",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ba36f6ede9ce62ced31a612e14f87b05e3807d29",
+          "sha256": "0b993d6eaabe8f794d2aa38c092dac746422989e6a07e79c29c84bdcfd620a67",
+          "size": 228
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/README.txt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "615095871f6299b694798c1d462131bb6889064e",
+          "sha256": "e5ef43153bfecdd0a0a2c792c501c638dd4c23bdc5ffc1aeb985aabb5c9471b2",
+          "size": 3511
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/elvis_syntax",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "64fbb3b06de2bdb220c25adce45195b1fe0576af",
+          "sha256": "6218555382b2035671a39b477d3ccc4458328838d1ab5e41dd2ea1a81f72bc5f",
+          "size": 2736
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/elvis_syntax.new",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d31e0c2634f0b35efea2dea00a7cb75136ce7175",
+          "sha256": "f080ac1f48bc8123353fd18353106887f3cccf64c239ccc91b470466f73b845b",
+          "size": 3486
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/letter.mom",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "20827c889ac0e1de6cd05bd59ee0690c81966a95",
+          "sha256": "3d026966476bb634d58ecf61da5fd2f5e45f5ea6692da6919a980de5603915f3",
+          "size": 890
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/letter.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "15547a78ea32b2be5319d67910b5dd8664350ab7",
+          "sha256": "37f8c6d8bd4a947479e399622f68e9d13b4288096cd95d0c264a079e7d43b26d",
+          "size": 7286
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/penguin.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2728930936b7632bea90b7c430d3e68fbbd26e6b",
+          "sha256": "bdca26b52ff22cce461323a45ca93758db23e5e2a1fe2834ee2e12ef597ca50b",
+          "size": 23244
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/sample_docs.mom",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "592c75e170ff912bae01d390be973b67ba5b2c1e",
+          "sha256": "d8d31915ed541ef395365c4e2a1c131162353656d7a93fbcca5be53da20c642e",
+          "size": 24580
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/sample_docs.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "84007fada4386762cd19cd167cc7ff12f7e74a9f",
+          "sha256": "dbac8f037bbcfb6ec8388ef5360bcce4c4042994c78555f7ca3d2e59bd9fc287",
+          "size": 46984
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/typesetting.mom",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "83bc53ff1994f1d07406aabcea8fbce6fbfd1381",
+          "sha256": "6d8ee425fa4cefc247f4f4f1da342263d4a9fe8024d6b1d609f6c3181daa4c32",
+          "size": 22416
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/mom/typesetting.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8c95c7561dcb0cba3f72e23ef3b4760cd47b8f1f",
+          "sha256": "716abccc3964ef97ddc8b49807f4266fda1a849dc5a5a6b425597aea5c99e189",
+          "size": 52513
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/webpage.ms",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6811661c7b041f1b19f124e2da9fe28b7406569b",
+          "sha256": "47fb20387d30660c6c6789608743a18abf2f6c35f06a20affdf713e7a0942a9d",
+          "size": 43360
+        },
+        {
+          "path": "share/doc/groff/1.19.2/examples/webpage.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a98c0199144e0140a3f392f1f1adbf7e3c69cecb",
+          "sha256": "27b886163d2acad3273ec44023ed221a34f3c89814b71898d2e8035a80da95d1",
+          "size": 144175
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/appendices.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6b5b63fcd6103c690a312b0e2686ea3a7552ceb4",
+          "sha256": "13999085e722d95faa82a96e17425876acfcb7344e1e862e286a94f3cad997db",
+          "size": 26911
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/color.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a6badbc4ba206ca2a1739a1095fc91b28bb45cbd",
+          "sha256": "b0c5726c10429df97b89b7d99bb33d4a55944a810b6f3d7f3a59c397ea1026ce",
+          "size": 12688
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/cover.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2566547cb5114f0d070cb3706d2d3fad4c3e1cb2",
+          "sha256": "80f60b7b2c59370061e23aaf67f08645e58e85e1f93e04f4d3f0da852f848983",
+          "size": 19043
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/definitions.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "80542afa0395c57b395c816fae25437806100b51",
+          "sha256": "a922d0fcc9ee022bed57b36143b5f56b14f9b77be70e1b7ac0a370932b452b36",
+          "size": 29028
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/docelement.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4ca56b15533667a37ce15b102bba5a503ecda538",
+          "sha256": "7033ce3c1f97d968f02309c0e5bee6ef0773ff6576bca1b9417555dac28a4bda",
+          "size": 189494
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/docprocessing.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "862d56070357dfc33e7f520947246b1a479f9414",
+          "sha256": "237a74500b0946f98872e89d2ec00f7ebe364f3a504822328a1d650ed4bb05ab",
+          "size": 88295
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/goodies.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "36f3576ac208a5f333d13fd653e0a531f174f261",
+          "sha256": "62557b7af38abb28ad7834e32ff6286c6a49127e672ecd9d944be79c00d3f7c2",
+          "size": 36845
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/headfootpage.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ac34eb83e60ea89033e1435f95ac755fe7596ee2",
+          "sha256": "02c55d3be5b09f6939800aa28662ca1cc78c315c53f6b287a721b97c36416a34",
+          "size": 60719
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/inlines.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c6d4b03bbf736684fa79eacd801d2e2568b2ec77",
+          "sha256": "f6a4b3c8c6ce0ce09d0fc14b9a4170f64c115c5fc185afa8e9ab214b095decc4",
+          "size": 26756
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/intro.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4c6e3ebef74730efc7999f35e808d42d446c44bd",
+          "sha256": "b0468f8e3ffd3ddc9b6551cb12f317bc64b5619e45d4ae08a8b055543f9e60a8",
+          "size": 17374
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/letters.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fe6758348a47e3d2dcbd9d5056dfed6b0a0fc734",
+          "sha256": "40d30a0a7a97ff52efa4d4e574b87462f7763955b01f08afe0fe215bbf8c0ab8",
+          "size": 12668
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/macrolist.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "01125f72e08da07b5d1ff885fbb1a3ed5389555a",
+          "sha256": "df59f558e93e803f5323b0528e2558734ce99babe194e619263e564e2f0c5952",
+          "size": 51564
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/rectoverso.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "064490379e611edb9cf004003f6f98a083f92dc0",
+          "sha256": "52ca54c81c4eaabe37a9510b6e073bf8a1be6f94679913cebae56ad377f2b5db",
+          "size": 8436
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/refer.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bda1e4bca48e4e8661e7ac8367d6e8ba8dcf89f4",
+          "sha256": "8d15af463d9f843944a39e7c4df46cfd626ee68c00354fe2d95b42803f49dde3",
+          "size": 53808
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/reserved.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ab8eeb1933967d7ea48b35ac707ecd930f83b4cb",
+          "sha256": "68b56f8079224d9f02f968124e59747faf076d3ea189c13e53acb1ea642ff38c",
+          "size": 105802
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/toc.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "515740449cfce7dcb39148ece221b5553f17c8b4",
+          "sha256": "84c0176d0c6fd0bbf3998991ee917eece3a8a5cfdccd72bec3606ad857ceec9f",
+          "size": 16124
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/typemacdoc.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bedd031905bc0a33c26067d19e7a35e1b580ffdd",
+          "sha256": "36fd16e094be39e4ec8abc5f2abe93c2b841db9deab2f382d15daeb12b631fcb",
+          "size": 9033
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/typesetting.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a7584b2702cbc6fa2485151a9e4c947a809e5ddf",
+          "sha256": "1492e4bb41146f3bb9ae615e060fff476b595ec645a0bffe734184ee6f8c4dba",
+          "size": 133249
+        },
+        {
+          "path": "share/doc/groff/1.19.2/html/mom/using.html",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f601ddefda3207e54425b0f68d011b766d03dbff",
+          "sha256": "0adc557a609b8d1006c455a8e08963a6772b1ee0261395595bb226bad2d196ab",
+          "size": 8735
+        },
+        {
+          "path": "share/doc/groff/1.19.2/meintro.me",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0e245e81c73d0d60b02ab1dbfd8cee9f5affcab0",
+          "sha256": "a4dd2c667779a1d1ce926a38e7ab161d1af765e2dd495eb0bc0d0e5ecc113e4c",
+          "size": 41260
+        },
+        {
+          "path": "share/doc/groff/1.19.2/meintro.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d08e9f42d3d13eebbcb20b36325635bb7116357a",
+          "sha256": "bd153b6935e70da553ba774abd0811da47eb25403027d2960ca4c885feca288b",
+          "size": 92451
+        },
+        {
+          "path": "share/doc/groff/1.19.2/meref.me",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5b68aa16ca061b388e37273cff4a23d7a76b65d9",
+          "sha256": "fe1aedc11bfccc642283eecda32026e0dc0f866640aa1e69eb892af7b3614e15",
+          "size": 37090
+        },
+        {
+          "path": "share/doc/groff/1.19.2/meref.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a790cb797913d6b61b320333ad8a08f4e8cdbe0a",
+          "sha256": "9773b83249f145545a64ad3e6071839d7f878394c9a7401d9aa85c41e7efe94b",
+          "size": 77127
+        },
+        {
+          "path": "share/doc/groff/1.19.2/pdf",
+          "type": "directory"
+        },
+        {
+          "path": "share/doc/groff/1.19.2/pdf/pdfmark.pdf",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "aef8f3f0b4e66f578e643c7a6e8f5eec1ed7c39f",
+          "sha256": "71dac1792683447206b0417f7387d2f724821e0104ac49f55e8fc11a6335a3f9",
+          "size": 159493
+        },
+        {
+          "path": "share/doc/groff/1.19.2/pic.ms",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6c6b66a5b599e2ebbb9d9d49f82de204a65e329e",
+          "sha256": "bca566b0c96da88dc244f394d89f6228dad087f7fc29f22f04ff774bcb283ce3",
+          "size": 83813
+        },
+        {
+          "path": "share/doc/groff/1.19.2/pic.ps",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6064bcd6396f0e345b8796b8de5562ec1f9eeb70",
+          "sha256": "acad72aa43014ba28c54c76ba62d5feb30ad501d6f3619e3ca26e9bc7d08b923",
+          "size": 203378
+        },
+        {
+          "path": "share/groff",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/eign",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7718c8b1124c44ebb59829d0b43a3f4801a97968",
+          "sha256": "3979e749edc1a092245502eca47bc36ef50b33cd4f6831c4879cc69602f41b09",
+          "size": 620
+        },
+        {
+          "path": "share/groff/1.19.2/font",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devascii",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devascii/B",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f690d6b9850c4eb30151a3278917acfe66b58e57",
+          "sha256": "e150fd4946b25b1cbdab78b3ecac0b9dbdfd50ad4904f0af44ff4a760f437ac0",
+          "size": 1930
+        },
+        {
+          "path": "share/groff/1.19.2/font/devascii/BI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6e7e59fecfe286a58005d446cd73be4d6795ac4c",
+          "sha256": "6b0c5e20c2e508fdc1b39736c9441cece694b8a41b4f41342a5a8549fa54eb0d",
+          "size": 1931
+        },
+        {
+          "path": "share/groff/1.19.2/font/devascii/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "88399ab16d9161ef9ff8fb71ebdb57c46d93c89e",
+          "sha256": "820201ee9c3a066ae65f75a484f6d1a07e3ca9e277990c1dc5c88c667ac1a8f6",
+          "size": 88
+        },
+        {
+          "path": "share/groff/1.19.2/font/devascii/I",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "715cdecf3625453622b385a235d5cb02ab6947f8",
+          "sha256": "00153ac9cf1d83be4bfc67f5b3062fb82f4a58abc56dfedb1e82137f839164ae",
+          "size": 1930
+        },
+        {
+          "path": "share/groff/1.19.2/font/devascii/R",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1327a1e3e641e95834c90b7a1308963b4e9d8ae7",
+          "sha256": "76a590673e942baa6bf31e7681947285a45dc9ce509c41745c1c500b4897734e",
+          "size": 1915
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/CW",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "99d5df90523b818f56d478a5e9d171dc0cb16240",
+          "sha256": "6cab9985ca80f533c2aa7ba4aac2cc47d65e7fb0f134189fd88d3e52ab6949d9",
+          "size": 3370
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/CWEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d7779019e1a0465b7481986507c6aaa28caa2337",
+          "sha256": "a424b3fc6b97b06cb1a29d314216018c2cc85aaf17af8b1cfd37f3cdacfdc2ce",
+          "size": 6956
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/CWI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e39575d34642e3131bf722267cb09adace71949e",
+          "sha256": "69485f08a2c16081b0c70abbc6ebd9407033ab928ee9d02fdd0633b3ca23ea77",
+          "size": 4484
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/CWIEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5e2356bdaddb0c9c376a71c105fc790f6e1edf81",
+          "sha256": "36cf203e06a7ba40b8d52333d10ba385a5833e4385c26decbd7f2080df36ba3c",
+          "size": 9186
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/CWITC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "65d6ddb6083b900b0a7bac0e9765aafd3c84e8ba",
+          "sha256": "53872a58ed95d08e70c361df83219ee1a3ff11d537ee8508a0f894f5ed96c37b",
+          "size": 4718
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/CWTC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4e2eea32fec38e5b61f38a5af4fed00cb5f0cd80",
+          "sha256": "cf2914fdf80e013da17df30dc6cb8eb24255aa359fa5c72650920986837e96da",
+          "size": 3689
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6f25ed95eb0a14e6ec2d47870bb0ed0a23e9f105",
+          "sha256": "ee3dfc2522efde0748f0bb1499764bc522d97ffc0fbf91191c7749cc47f62531",
+          "size": 191
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/EX",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a4109845b5ab32563c097eed2c0187b89f852271",
+          "sha256": "8cdc27f50410ff368c1ad8f3d13bd1572b13f4e796ec1129a2b729d618799e52",
+          "size": 4852
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7d9847b89a9c87f10291ce32829d8f970d72a1b5",
+          "sha256": "111edbe152cde95bca129e0d578d854ae00d2162c133d32b2139b16381afc4b1",
+          "size": 5355
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HBEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8347193951a65c2db72d971aa9caf5e3f89e3429",
+          "sha256": "8c793fb97b03ef3d4eb7a8cca6e7fa75ec39f6b54c9df3d640dd0a327666b4ea",
+          "size": 33666
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f410707e25d22a94e9125f631b814a426b427fe5",
+          "sha256": "0b172d3ac8c92f600860d54a6aba34d2ae5e559231a60e479e4ee98d0fe3273e",
+          "size": 6320
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HBIEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a34a04f5e7497c491ea9a5e3eb7d9af05474e4ca",
+          "sha256": "7cfd1b87e4be4d850a2231ce9e999e7e6efb7cbc72480c7e6fb97e8ae3bf8a42",
+          "size": 35511
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HBITC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9a9fec86b396d2dda32554ce304e8a0cd4d722de",
+          "sha256": "32e125f6915bfb58c6f44112536eed8b8d2bef47cdfe87ceb517a477d355181d",
+          "size": 4446
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HBTC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "74c0f272dc34707b56dc43f8eca593c51424d33a",
+          "sha256": "59c409ebeff0264903750e9cb4095051600b8915dcbc8b55d3cdd91e1b789c98",
+          "size": 3879
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4034e21bf0ec1c6d5744af77f7cf42ee346cb997",
+          "sha256": "be299d248dae14b0cc243db010d19aedde7931831661f9db9b91bbf4871c0c1f",
+          "size": 6302
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HIEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a53f12622eaf9e4a36e0aa7d96ca46cda4e22c63",
+          "sha256": "45a3270e3501393e9713ee1835c5766c7fe186ffd694f4090405d60aab922c51",
+          "size": 35478
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HITC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "46d62df75a16f10ba3eb5e901f388ba7541b9e9a",
+          "sha256": "97182db83e8be4fd0e80d8df86aa77f2b070d3911b38c3da0ca917c549f303be",
+          "size": 4434
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d9d660b55fe8a374e5011cbbf8b376896a9e7568",
+          "sha256": "6cfc37e9e0e7994dd33fe7a24189d22022b1c71c762e43f880fb5f85b9e32dbf",
+          "size": 5348
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HREC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "735f2f1a50ecff741815d549fccfbe68f10be9fd",
+          "sha256": "6d48f8368ef68aedb8c2f89f387d13d83c1db0c924944abd8632d21cbbfe2edb",
+          "size": 33656
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/HRTC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9e7b715af4c12e29f7a255ae9a5c19708f0d597f",
+          "sha256": "26caced5629ed07e80218f88cb1d323ab1926dda827674bc3378175e78d58907",
+          "size": 3873
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/MI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6821f7dce7d1904964c4217df6407e40bcb905f5",
+          "sha256": "1182120c0f78394dd4b6e6d4c0ce30099941b28e0676a557f2e97e006d67996d",
+          "size": 4093
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/S",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3030135a96b1d65d79ab6f3f54dcfacf792490f9",
+          "sha256": "dbaa60959d816efa9f632942b64571c940e211bacf7e4c0fe2ce447fd97bbcca",
+          "size": 4073
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/SA",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e78e601103746a10ec5835daeac8506b01402eb6",
+          "sha256": "4bd3057cc5ac3f6b00c172655283e476c60d3be757d4035721730202318a7a32",
+          "size": 4793
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/SB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "811b351a1efd83a694d662d7e8d8d975d1099519",
+          "sha256": "c4384e27743e62aae0458729253c012e8de2daaedb30a073393927ec06381a6a",
+          "size": 4264
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/SC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "43497b2ac7930f28b590084ebe08ba2954e65bf3",
+          "sha256": "1f7040efa59cbb4f5ba8728cc29b44d63f4d4dd29ff526980bcd1eeb85af48ec",
+          "size": 3567
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "581840afbd321d57e250fbeeaf0f18d69c2cae0e",
+          "sha256": "783247d064330f51d9cffa4d929bb83a1ed582764285fb49b25fd511f8e84e22",
+          "size": 5994
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TBEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7ee1a6992d4170ef0b10982832b450c33f9b6a42",
+          "sha256": "244a08f76e506747f0de62dc96eb1c86f626f8e755586ce967ed767981333e3a",
+          "size": 37632
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5c34bc2d9071b80389479670d275c55699653e7f",
+          "sha256": "17ad331bdf30853086ff48b76b860523a0c3af391b1492346ff1e880a9ec18bd",
+          "size": 7381
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TBIEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0bc0973fc3484cc82c71456f01bf55dd8198535e",
+          "sha256": "25058f03bc308150b273da6d88953f8f835997c0899fe7132b51b4219cdf2872",
+          "size": 50090
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TBITC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1a68c23786c66c735ce9a7ef5376a6c9bc36d7d9",
+          "sha256": "c02f8339434e25db7d11ede8feabb9aed72bead8cf451e53b14ccd4d7ed11410",
+          "size": 4526
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TBTC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "94e2360fb8efac4a3669e9ab232baf21af3e4f0e",
+          "sha256": "5c515c77505e531065b6d15e0ca019eac9c55a33e3356a2ade65177913187242",
+          "size": 3885
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "31a0edcc683714fead621d4cd4a20df996bb82f5",
+          "sha256": "a4de0d232f39546535a63c766e4c4fb3af6d6f816d59fbfd1cc97d6b25669097",
+          "size": 7368
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TIEC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ccf4bec0cef09fb6f030b078ac6d55eb9745e5fd",
+          "sha256": "e5a6f233a15d43ea9a38b78da9b441273cb7c4882d66bb467ffea4b2e9f0c364",
+          "size": 50064
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TITC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4987eeb7022a01914bf7c09a04c8aa77f16ded59",
+          "sha256": "d6e474249a9f0e20144c10e65e856075862d325a563e2c38fe688695fa44b790",
+          "size": 4518
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "64f457b99373bc169804dc94db0963c613ffe2bb",
+          "sha256": "7e816438a1b9af34bc72929e6f288597c3f35247ba7bb7b5e9308fb9c31d1f1a",
+          "size": 6821
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TREC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "01a391eaf6211f4df633f6a14f6667bc1bffa674",
+          "sha256": "d68f3c8188d2c52512b9773ccbf703ff72cf8e86b3ec43c2de9f50006e20bc74",
+          "size": 37225
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/TRTC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6042e8e0b224235f0f599886bb8a580b942bdde4",
+          "sha256": "82677bb132ca7c0316803b318a648a3212f76b5d59895fadfe3245f06e97c67c",
+          "size": 3878
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/CompileFonts",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "0d07529a07e1cd4555eb97eaea4ed8f56eb64a77",
+          "sha256": "70d3ad6577b8e3945f112fae55706cc5b2d6aa5d546f24dd4627305b84016a93",
+          "size": 443
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/Makefile",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ffbc68c77c8abf7a446ef040c31997e41a1b531e",
+          "sha256": "a2f7218fddde8eec2f9dfb68fa72003b60f38d4fe89f70d046ddaa0191735f05",
+          "size": 5699
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/ec.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "57e6608bbe1469cea39cbe3442db1c2f97e30d71",
+          "sha256": "06d78d004bd70dae81cfd0ad05fc85547e866373da935719cae3bbf4fd32bf74",
+          "size": 2104
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/msam.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "20a22e61ed95a9b36b34327bfbfa7dcf184f3740",
+          "sha256": "eca3d88decb6472553a4d3daad321f9165a7a2204da7ab82d019867ff2456e2b",
+          "size": 1900
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/msbm.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "07ee095d41e4035e4e93f25292fe9622ee7784fc",
+          "sha256": "4a960450e89accec6a3bd87833a20f88d882488a7f420bd147bf0c9a386c3712",
+          "size": 1487
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/tc.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e7457221b3ccb0c53e848d785b2ee8e4b9f0acb7",
+          "sha256": "b3b67c164237b046d85427df66709f1489ef09578d3999969e962c11b9de6e77",
+          "size": 640
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/texb.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ddab640f5d75fb4a97e9737768bbb0e8a96defc0",
+          "sha256": "055d17a5b8cd97cec0e73cf7e3b9d122d55ba52138e232fedfe00381c931bbb9",
+          "size": 745
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/texex.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2e497f7917cf76a673bc441c284263788658cd70",
+          "sha256": "d38f03b8ea96be4632f9f24bc00820f02ad5142ca49e31948ef57618008f30bc",
+          "size": 1530
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/texi.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4e3915d9f97ffdaa8d283b4279e9bf531cd3e74b",
+          "sha256": "9b04525c163b977f127fc55d0069723fce42b3f64d5154011e4d8d077afeadff",
+          "size": 746
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/texmi.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "669d04693cf58f2f8858b3d03601f7de365dc1e9",
+          "sha256": "4ae91673b13279a98c62688e2b41b6b86991bcdabb7ddcde7a72d48e992fd132",
+          "size": 318
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/texr.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0eaf4230d6113e4ee2c63182e046fa37c166c264",
+          "sha256": "d103c916f5697a0bc51cb44da4c906d589608dbcc1fd68f00f7f39330067acc4",
+          "size": 790
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/texsy.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8848c920c89f8b692faafe6ec9f032bee5be6f0d",
+          "sha256": "f8afc014e09a7c6cb0f7555e4e48366e5f5b2a1632d935450004235feb5d7e0c",
+          "size": 897
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/textex.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "97566279c1706a2f474a58aef76c430864032799",
+          "sha256": "ea9185aa6e60dd4f0de9e59f35b8e73128bd03ffd0b4da440211e3fae98aaf78",
+          "size": 227
+        },
+        {
+          "path": "share/groff/1.19.2/font/devdvi/generate/textt.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "157013d9d2995fd4cfc88344a861d66e3999ad01",
+          "sha256": "96692b20bdcdf44cbe1d3ef10a257e7925efb4294934ffdd649138a3c3ee3ac5",
+          "size": 746
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/B",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ca47fffb5232ba1b896011e3c07177a7ae2ec584",
+          "sha256": "37a43e9983e1e01a7c7e6ba9f7756cf95d8500070c25d0b006ba907e666433ea",
+          "size": 16984
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/BI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d8d017e367dea93d834b945c3acd624d78f17b81",
+          "sha256": "8ea38df12ad011585548e5a1efa932e25afc3caf6701ae9908bce9b4ec273ff3",
+          "size": 16985
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/CB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5e95be44a5ff36c67fa83da230b612e9b46b1593",
+          "sha256": "f25ff8ca915bc1ef69288bbe6e4f2c2fde9f51d860c2bad2f57d2198e6e551db",
+          "size": 16970
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/CBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0cb64e291169533250573d15135d51f26de477b4",
+          "sha256": "fe709b30098ec10eb0b565d53845104d6596f09bcc31ac78f2e53359f2f6c342",
+          "size": 16971
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/CI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e6202f9c7ac51d2459002b3235e84ccd9df756f8",
+          "sha256": "d2a8683f8bb412f4e97e08f3a65a770a624431953605152f59478ccf5b5f962c",
+          "size": 16970
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/CR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9eeea3b70fd4bf01f534816aeabfe698958152ed",
+          "sha256": "02b88246668f3cb1f1a8b198188472e99759c13d6069b80ec2ba6f8a16c4e5fb",
+          "size": 16985
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9fd8818df9c3c7532a3e782f0de41bb39d0d2e4a",
+          "sha256": "439310c2a1631a95227b49219ff406c18f539faf49e1bb54281a478290466dea",
+          "size": 212
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/I",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "09f990ae56869103c6df8cf2b3cf09abd2e4c910",
+          "sha256": "fab5b3222525c1aeedbf6ad971fc0d2e419c828ca0f876691e0a9fc02092aa20",
+          "size": 16984
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/R",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bd00061305eb65e5ea87b3875b1f10abc807d2be",
+          "sha256": "50017c01515addce19a31388bd4ba3e8e33c34fa89ccd02965703d660115ac32",
+          "size": 16969
+        },
+        {
+          "path": "share/groff/1.19.2/font/devhtml/S",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "aa10084bddbf170d5312bafadc8807158708b137",
+          "sha256": "01628c26f1ad8e2ddd50f9b8b97cc3bfcc169d0334634a178ff81fcb4f8cb9a3",
+          "size": 16969
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlatin1",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlatin1/B",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b409d36b8ea6c732c47c610d5bd5e37984fec6eb",
+          "sha256": "dd4a30fa04045f89095220e36317e251b4c536fe264ec6d2106c841ebe08500c",
+          "size": 3651
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlatin1/BI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4ea63800b22e229a73ec05d936ca5b91264c37bf",
+          "sha256": "6469e9b9477503557678d0f9bc312c945830da3d5077b92730b292189c12cd08",
+          "size": 3652
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlatin1/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "88399ab16d9161ef9ff8fb71ebdb57c46d93c89e",
+          "sha256": "820201ee9c3a066ae65f75a484f6d1a07e3ca9e277990c1dc5c88c667ac1a8f6",
+          "size": 88
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlatin1/I",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bd6c339cead0226e0605a13aad35fa61e1ad5fab",
+          "sha256": "c4b076d39d26345462671286ef3489f204ab575c5afa5e91234a91d44502f784",
+          "size": 3651
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlatin1/R",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d4a5a230edeef04fa5c00e8051c018e7838b8d78",
+          "sha256": "a0fae03a9a1cc0983aa9e8fb8cf1be3b95238cde0af26168cace8f179d8a339b",
+          "size": 3636
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/CB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1a828a1cd14809dbfd1dfe0eb384cdd93c6aabd4",
+          "sha256": "d75428e6630e6f936c5a32cff3b16a6bd8c8be5459cf8db8bf1e0906eca60142",
+          "size": 7033
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/CI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "454bfd144061d31def28d1d9643648e34a183438",
+          "sha256": "16305c97a1a977e6078a5d62f8e5cfad600389f99b093d5a7e277d209ab8780c",
+          "size": 7033
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/CR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4799995b9eb09283042e1fffc47dacaa51ef0d97",
+          "sha256": "298f65b753bbd4cba86c0eaa5cd509b39bad744ffd5fd4b986fcc44b046bdc7b",
+          "size": 7033
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "92464ec0328796f719c7a5bcfb2705b896edb8f4",
+          "sha256": "d9b939107263db1e3c133b8a8f5cdfc5aab9f89ec8744c935e7f5bdb30e974ff",
+          "size": 184
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/EB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d3f232284bf1ca76b0fec150c78df3d7f95847e5",
+          "sha256": "6ffa39b1f448b72aa17d724e09a613e74ba475f56fe88f321cfca308884cd25f",
+          "size": 7031
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/EI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "372e3520f28a99587cfbde39bc605bbfe3a6c2b3",
+          "sha256": "087af611c8acf7de0591a3e3154c5cb211822df29ba30747424c800967bc7694",
+          "size": 7031
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/ER",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f384293d5acbdb8b5a270682c514346c4bc3a2d5",
+          "sha256": "9e748f2640db1b7b3a234f4f1f255bb6ce9fb8e7229a1f55dde282e8769e10d7",
+          "size": 7031
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "30ad0eaf2b41a2c5e816860fd12435740b1eae89",
+          "sha256": "2d048d669a6a4458b18bfb24ec94a045d7cfa81053e2edf188bed5f9fd82a40f",
+          "size": 13998
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e0e83db9e6c705da7475736dae637d0a57675d3d",
+          "sha256": "22c277bce28028c03227787eae645c9d675b85e44e4ca47294127eeec9a4dab6",
+          "size": 14018
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fc63a63682fcebdfad0d78cee6221e3b9f6e6eb6",
+          "sha256": "1e85a943696a14fb578bf7df73fb97a2b4c4990287da8e1720eae3d2272efd8e",
+          "size": 14001
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HNB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "23475b59fc02de1c94eeb80558f3c2fa9ec5b96a",
+          "sha256": "e0f9f4d160fc7be7a411d4c585d05ef356cfcf3328da43ab6f5e758915080136",
+          "size": 13658
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HNBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "119aa6e86ef842391d650a7da5a549082e0f3947",
+          "sha256": "f34899b29e5b5853f6ec4162e573d0eb974b470d2842435327969a434c133fe0",
+          "size": 13666
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HNI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "78d22071e1f01f669d5408a76b57c1cef6458e57",
+          "sha256": "ee92bdffd427e10f6be1b5a240c004118efd9e0617040c4d24551168300a8b03",
+          "size": 13661
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HNR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7ad6e078dca2f761c5f1d9924614e66587a7d36a",
+          "sha256": "4e1939a3f98a7a8a3bb2c203f5047afabcb3bfa935b1198879ee6213f843742a",
+          "size": 13653
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/HR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7e2de1be0ce2d16974ce7f88a7d9fa206069c513",
+          "sha256": "224d6c42f08758d59daafd61963dfe56c3e25ddccf0d98ef52c21b011dcd0800",
+          "size": 13981
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/TB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "57d6696ec50814c06aec2a43ae67fb0c1db972af",
+          "sha256": "9580ac550d735db55189bf7209fd5306b6f69d70a016edfbc787d4fd93788f66",
+          "size": 14226
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/TBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ba247b79be96a97be37cae2e09939e395ef2af59",
+          "sha256": "7856cd7734df2ae2f172b6fb53535b32c81eccae06f37742b0921a82ae156b30",
+          "size": 14071
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/TI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "97fee75cbf615e4f5ae3710d04db2c9949ca334f",
+          "sha256": "54cd70508cd4bdd9e90b0856a372b8ec6fe03b31e5c2534cc543dcacce20bffe",
+          "size": 14289
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlbp/TR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a66b7fd3060e9360908c7f834766893e7cb83a52",
+          "sha256": "26f9e958765a6bad88d76855345e59b5d2924c88a28ee4d857a97619fe469ac1",
+          "size": 14234
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/AB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "304f84e0b336e82c89ab65338c059fb16b669d78",
+          "sha256": "a1a2a2fa927bed20561c2ec6ce412725cc73ff1174efecd87be4ae1794308f66",
+          "size": 14931
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/ABI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "af145cd96b77dbccba85356d9b646715d798dcac",
+          "sha256": "8c6002cc4831416898a58dbed0038cdd8528ebf76f896afd80c49090adf70c79",
+          "size": 19116
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/AI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a980b411ea8e6118a7f114f3186250a358802b77",
+          "sha256": "2856d29fa313ea0b9cc1c1b91a4a3080e398f069718040e4d152568c3e0bc49b",
+          "size": 19001
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/ALBB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d5495c5cf48ebe032813222895b230d20faac187",
+          "sha256": "f1c91985ebcd2f464a61898b9f985c20916cf75bf146aced7202ee5ce5a6dd84",
+          "size": 19133
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/ALBR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4a1b03318d0030bd8aeacccba152b416ba78a3bb",
+          "sha256": "702b2f32b5e056ba81b5bd8dd3406e7174c7590907a09fb0af3f0439e1ebf958",
+          "size": 19287
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/AOB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a3b9b7ab674f88af897801fd575ebbe3a042fcee",
+          "sha256": "00e53ac4e9ba077f734f4ce66d832e4fe8de7c263282711f8191faef3827422a",
+          "size": 18720
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/AOI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "84545ac0aa1d8c13a65fa4cb1fdbdc27b5402870",
+          "sha256": "4c210eb9e99e362da1e33d5d9a503797e5ebe9079a540961159f3e123f018161",
+          "size": 23263
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/AOR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6c702156e9a9a2608593a3a94e63b3067de2bf11",
+          "sha256": "83a4331ce406e977444a53483c1504d2d7b7fd564c402af71767cf71de135a47",
+          "size": 18659
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/AR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8e4169d16ec53eb4e5429b71c894f8c0f313a1c3",
+          "sha256": "2e789049fe8f036e414e1ed994291e599318322334df0eda415a5bec20a9435f",
+          "size": 14925
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/CB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "88bfd014860cb274ff53efc87473efc8d91a1d02",
+          "sha256": "cc2b4dea3ace15d90a97f0372bd3a72644e00064b719a57c627b0ce006630e39",
+          "size": 15146
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/CBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3bb4a75c06813084b247f0659cb0e9ea63106c27",
+          "sha256": "3b700d29142470fc94eee931670f638a1c572e45974849b8bbbc60dc2adc1082",
+          "size": 18576
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/CI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "556e98c7891877db851d68298565309944cb9e54",
+          "sha256": "1b95f4514a9c2b815bf780ec1d7402622abe9a513a8d0ac59d2fb8c790f03da7",
+          "size": 19359
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/CLARENDON",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "87c57516025c782bc8e5d0b81a8548e3b6028463",
+          "sha256": "f95a41ed7b688807a3dbd101137250f6aaecc83226b9b62219ae611012896a4e",
+          "size": 15069
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/CORONET",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "dcd1632b2aa42e34cd7ccededc5322c377e5b1d1",
+          "sha256": "fcbef942cc1963a1cd0ef827d019e64c5a43e7229a2ea7076a38e873ffd1b581",
+          "size": 19914
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/CR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "08f485657c8f5fff233278fa6e11a37bf329589e",
+          "sha256": "d3e7583d0b50f66741649a45258bbae0ce921b252c98618601b2cc5d98033e19",
+          "size": 15112
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ae61b0b2b6f8e20c8fa3e7a6ad216794ef427431",
+          "sha256": "d7a52d92defde5dfada0819d6efbf325386e63af2ccdd24f9595c82ec34edde5",
+          "size": 160
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/GB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "55bf288a4fb0acedbe157aa47fdd436a15209f94",
+          "sha256": "c6ada5218b24cd0ddf64a698ec72a2498f699c7bda635fe735a9d5dd5283ee91",
+          "size": 19189
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/GBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8036ae555cd92f819819d8ba389ece86bdb50a92",
+          "sha256": "7eb16c015a79ee7708b8281719623bdd3dfd886878877777a4a6c794062d6a63",
+          "size": 23211
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/GI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "724c8f618b9dab5bf5568c9bc188d77de16fa96d",
+          "sha256": "c40063f264f9aeade61aefcbb451e7e034baa372c164b07daaa7ef1a2120a3f8",
+          "size": 22561
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/GR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1ba19028015915bc54efb2bf3f7515a18c07ad2a",
+          "sha256": "06f7badf7a11b0b21affbb6b45ef9ed92d689e0434f99bde24b46b978eb13d29",
+          "size": 20292
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/LGB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1b6d7472a6615921041d9dfc9641165fff019eff",
+          "sha256": "bc8f2e7805501458f101e676a2cd81320ebe499797d74cd297678136e8fbbbeb",
+          "size": 15105
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/LGI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "09bcaeb27570fcfea4c6c7477f881105d98841ee",
+          "sha256": "23e45cf28dbb2083e533180dd2b625e70c712360fa3ad6bfbbf95a0f869d5929",
+          "size": 19059
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/LGR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b1e7f87faf1c15566fbe5c6703614c034db9164a",
+          "sha256": "3a2a713ebfcbb5bbe92c7de40a7d3fd2a217f121f6909dc591dc7ff50088cf71",
+          "size": 15100
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/MARIGOLD",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a88f188665c4fc7f7defa4a5147ace28342c0252",
+          "sha256": "2a0a7c96e96a1d4fc64b68b982c463a226ca465f6caad38f96cf15aaaf1004e1",
+          "size": 15317
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/OB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c0f99ec9471bce5357abcef750d19e5da57b05ba",
+          "sha256": "0f6942c53d28662e8b162c367327d3a5366b44493d82dbf14fa1937eab40dc76",
+          "size": 19725
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/OBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "be1fa3d304bb10ecf33e0c2e1b6448ea95e6d9aa",
+          "sha256": "2d125e2a0c6a0feea266e0496edf7f3cab08c09f0cadb438c63579eda4ae2308",
+          "size": 23611
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/OI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "282d6fff3d350c9e67dda942a6c27779bc4a2309",
+          "sha256": "c29e4fc20e7ecd6c20a42f4a64a30032e552077c140a634adfe3dd22cc0e2345",
+          "size": 24419
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/OR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "288f4f3885849d9ce835ffa4964e438136d9a99e",
+          "sha256": "4003736e3ea7dbcd483d145e080b6d580b66b9505d2fa93794cc41cc0dd7a4f2",
+          "size": 20467
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/S",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "133bfb0996365fd75a59df4dbf72124f476cbda4",
+          "sha256": "bb12be57569b0d99f1fad1f17fc563c6492ef964adb46772d1f66364b486a880",
+          "size": 13464
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/SYMBOL",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1b7cfe0ccd0e418b6b1c2974ad647f7def678270",
+          "sha256": "607ed39ffc6347a7fc3270d318dc1350f8acb70ead372253d6e96b6c80228f84",
+          "size": 10489
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bcea6fce501daee6969082917c08205401ed55b8",
+          "sha256": "f4b5fb41a87fc14989fc8b53caec112fa15c63d66bbea4e3302b099b197f2958",
+          "size": 21010
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "dcdd2b3022f76719ece06e62dc3d83c4248a6219",
+          "sha256": "28fbca59032e970a86b7dbae765c10a2b4f724c098ce21278bda7baa65af2f73",
+          "size": 25788
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c01105ac40cd6a5ef89c044b595e5d01d3254e2c",
+          "sha256": "cee9bba5e6131ff2de8b47f3d3940634656bbe7e5422748c8eea633e44bb7727",
+          "size": 26526
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TNRB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "51029000f18eeafefef6f6ad8e224bfabb3f2ee7",
+          "sha256": "1cf5adc8af7671fe98880447f4c6d84595028b6302d22c8ae1a9c484b1eee0a7",
+          "size": 15143
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TNRBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a7db54e9af97cdb17ecd394b31077008f4f9b6c7",
+          "sha256": "c0ed711d51a4b82d46ace554c3d771d3866cdaa1c80c30840c0b3ced3f6fc59f",
+          "size": 19164
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TNRI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8abc3da63cb8159dcf78931eb2ce5d38bb7aed12",
+          "sha256": "1d94892ef8877db68d80d57fb68b06cc143e4309968bb7ce4f548c75fdb2d941",
+          "size": 19263
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TNRR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8c45bcbf8b7fbbbd3e15e112045808c1211461dc",
+          "sha256": "e461cb20805e07e7b430574e76beb66afb6e45d7af95c0d5e6f2c684dcd06ee4",
+          "size": 15107
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/TR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b27cef21657ac87181e1e58dc1cd0596e2c1f8a5",
+          "sha256": "add93954397d90d592c2a49c8fc3486c5e53781c9ba9ca353b889574a2c02e21",
+          "size": 20051
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9ef2e87cb0d5adfe8367e9b14915989593595563",
+          "sha256": "e9ac2aecab0256d848c6cc8634954a5ee4feb7ae2c9c31677d935a11d7d8428a",
+          "size": 19511
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "53f5ee09e2704007cd08e26071e2f35933a944a2",
+          "sha256": "1eecad7e933e021b25b2dd4cfb8616b2bd35769a61e4dd5f300e013b29ecd1ff",
+          "size": 23451
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UCB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d2c3c4e1208b80a3fe40025c27b96049555d0052",
+          "sha256": "b8b86527604e2eb1c8344c1b6c340d42ca6242a0d27d1697045c345e16ea585d",
+          "size": 19088
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UCBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1373e84a9945fe10ef953906a2c887d2c9c4d1d0",
+          "sha256": "7d972d21792a74956df21582de39819d534e4f0474a804ce11c8db4a57262e38",
+          "size": 22536
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UCI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f8b40d2f319eece3beae54ec3455a848f10063a0",
+          "sha256": "89682951b0affe6d5b3ad878e3a3aacbf37a176523a10f540f14b0cf98da9cf6",
+          "size": 23817
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UCR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c90be0d6245191097177a05134bd0a11a7a17e0c",
+          "sha256": "b2596b36fa0db9cb6ba1cd479a0f5ac67fe54d9a0e19abdc01b99e507bdfca27",
+          "size": 18751
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e200e32cd52c25457b0bac50793524cb99592051",
+          "sha256": "8b7e758e3c29a1cf9eab9ad679e7e30075cc345e0f7e5bd04a3995bda3dec627",
+          "size": 25218
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/UR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4934593ce3338722a594c0936f5c99fb686f73e6",
+          "sha256": "322a56683b72b8ebcd69e3df5452a31cc178a54b7c57f593bbc1de6150177613",
+          "size": 20011
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/WINGDINGS",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ae03702365e57b534054eab1e2f73828c1e3d252",
+          "sha256": "b10df8d17ff1262b84f38cfeb987ff058f93f98e28bf9ce43cac00a58998fb40",
+          "size": 12566
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/generate",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/generate/Makefile",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "88a8cba7dd1a5b9eda30c018d66359268d4603d7",
+          "sha256": "6c0032e10f8cc4f4c1626b36d1fee802e252f1bdee516f67a0ee1746e8708b28",
+          "size": 7425
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/generate/special.awk",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "26e8b92d223bd2c40e63fe966eff07bc8e5fdfd6",
+          "sha256": "dcceb9d6ab93b477a772cd0332c63a79fd5d307bc8b6d3fb9a99f6339aabbd37",
+          "size": 2696
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/generate/special.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1315672755431e4ea735b193fb842adf86c0ef5d",
+          "sha256": "895b2defe7da515d4752b07a590ecd093dc98224f35ca9256aedb6c2c665013a",
+          "size": 4235
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/generate/symbol.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "068a4f8f2885280631a6027a3b20244d49e5def8",
+          "sha256": "00bd6d3a26eb2a457cd2e11f50b38edd266cdd781bc05a27f172c3c22cc44428",
+          "size": 7535
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/generate/text.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "42b8f4f5a64f2e80ae73635c99b7f3ed4d57aa76",
+          "sha256": "0212e6c473ef90e288686e634ac8b3b5328c277e06dd0de8654f1f417e289cea",
+          "size": 16238
+        },
+        {
+          "path": "share/groff/1.19.2/font/devlj4/generate/wingdings.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d868ac2faabed55327899514e36d792c6da01a4a",
+          "sha256": "8d40e43767fde53ce5906a9bf748da6797c8d49d765c99dac378988e0b098633",
+          "size": 5774
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/AB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "464dd520401cc977f22f01c10f288fdaffce938d",
+          "sha256": "3885cbbde3648944aac5b3761c5efae241edd82f6280a93ba36fda464a52e068",
+          "size": 7955
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/ABI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "22b3126be4c04f7af43b4879469574200cff1302",
+          "sha256": "e8549d633a4a8f45c17ecee9b09dcdb9d97d006e6e8abd01d26bb2d7539369a4",
+          "size": 10390
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/AI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4758916983ec01b032b49775306ad699083dfb96",
+          "sha256": "01150df7d676f6d5c2c2b53aa9defc70850fd3ec121c63625b35e0703218524a",
+          "size": 10413
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/AR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f5fb6c3c67455f7c6213fa0b19a5c0ec77365930",
+          "sha256": "31004e09ea8559a4f7627ae5d74f24faa16755f7be4a7407843a5fa10f017f78",
+          "size": 7947
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/BMB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "edb18a87de6904b41a18c9847ad934d08809b03b",
+          "sha256": "2dcc98f93dbe9607ac2ad6e24c79ee0518ef60ce278d8e661e253f8c58c5ac66",
+          "size": 6807
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/BMBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b794a71de238cc7945af87c54da2d16160d89f5c",
+          "sha256": "bf2240cec70aa92b3fc1b63c4aa41d568099bd6cc1706c9f462977782ae73d17",
+          "size": 9053
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/BMI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7ed66f437728bd53e0553b9312f53d300d4d305e",
+          "sha256": "7910ee48cf0838e62203a25a27362706827e26467c6102229a89b46024bcd75d",
+          "size": 9004
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/BMR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bef802aeb65699c205a5ddab0cb61dbab22a1f25",
+          "sha256": "bfdb62edb61ce082ee996f62ae173d776c38fe659b516edf4c605d1219bfc3d6",
+          "size": 6725
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/CB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "31f19b735678afba29b0906c1db0807ac4e9ca3c",
+          "sha256": "8f3636b546a098373ac22b6a2aa2fff768255079ba950a383b33946bc6c39000",
+          "size": 6949
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/CBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "27976db2f23d5aad069486c9d9dde670c2e92439",
+          "sha256": "96555f4b37aab189d92eb20e96f732b25b6874472a10496c764772fa659d20be",
+          "size": 9432
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/CI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7d7582dad690d986169933376f205b5a564e86bf",
+          "sha256": "c395cd90c23a815190776217ed2f3706702f38fae05e1ada33aa7cba0ae75036",
+          "size": 9406
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/CR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "df194213a626105d8ef4e6bd37d687ff9d589b49",
+          "sha256": "0228fde6846b64bf489ef0a4786a9d3edd0045435b487eddfa35163818a2ec8f",
+          "size": 6760
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "192740ccaa81a5a19ffb712981ced81a9bc2313d",
+          "sha256": "cfe757401a819f31a8aab148fa9bc5f5debb4153fd030fd70c0d557c631a7cb7",
+          "size": 189
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/EURO",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e1459e6476a7a8761a9d9ee87da70c8ae3c93ced",
+          "sha256": "3a99e73ae7763d084e9fdd76e6cbf2add434bab38c4531b966b49a4a328a20d3",
+          "size": 670
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ac3c1f354852a35a92fcbeb0e472b3d4d0ac4a08",
+          "sha256": "3aba88dd984182cd4c011bbd6c83dbd54c56be48728357d591efd9b9ef698f5f",
+          "size": 7969
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "72d58721030993ceec09a15763182a0f16b00492",
+          "sha256": "0ffa754860a84c7ccb96fa3d733a6e09f9412350bbc24e5d5af14ec88b5cf333",
+          "size": 10360
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "20055dfda8386f6e3a7c58f1187c94f4b858bd83",
+          "sha256": "bd25e4dba8f3c7192bc01b12e208ca1c48a5c05681d975c65723115f50e65e03",
+          "size": 10697
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HNB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5e86bb49010f9d2f03e05d57688e07dbb6d7b8b5",
+          "sha256": "ba56f0ee5176c42354437e119277af350c230208809cd7467cfa47cabf070e21",
+          "size": 7917
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HNBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "74414b44cf6461eba1c8af62fd1a58f24e88d262",
+          "sha256": "d2dd68540cb911b37b84c29b6e355bd0cd92e2b1f200511e9223f0202ea3ed57",
+          "size": 10278
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HNI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a9c39ed62aea99ad744c1aff8f5310da95b7f60a",
+          "sha256": "e29844c6bf1426968092aa6b73a2e3c416c102b95545c6af4f42f8f8ca1a744a",
+          "size": 10632
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HNR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "989bdf042710cd881d2d7109829e29028442346d",
+          "sha256": "b72661c2a2fa8db396e5e3898813aa4bec41ac5965a0679c219a8893f67cd78f",
+          "size": 8199
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/HR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "cbf1ab80bc9c057f587c93444c93c61ac723d56e",
+          "sha256": "cb4062df6af0f0c20750bd46d80738b5ba2b2fbae7e339d756a70ab2582a9c53",
+          "size": 8233
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/NB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bc81dd013162a1596b86b63672804aa3851b0f50",
+          "sha256": "9908888e0d4650f5427ff780c79f7fe7a48809ab4499e5ed4baab5dc2758079d",
+          "size": 7333
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/NBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "aa4b09e2b3c2a1e0c12a5bb1b6c34f8412a31f64",
+          "sha256": "da0dc929a81b6ee1983db6b4864935e97f1b9fb168e5f64c06d0a1265d04f345",
+          "size": 10019
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/NI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "aab0a0b67b941e338f2258e35ae668f01ae5dd43",
+          "sha256": "602b9653e491ea7cb2327974b7a5f0eb3716725b5a72b56dfb4e9ca9d3898cc3",
+          "size": 9591
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/NR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0f4a683d5ab7c5653516e052353546791d40928f",
+          "sha256": "49f783a723a7ce5c641304e28d4c9b6437a544a4d58192be837546d5b3e8757a",
+          "size": 7652
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/PB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bed42bf0a1de7d95611628a996aa8729d85b3b33",
+          "sha256": "7a5aa70fdad0b4ba9291491ab6df04b69d6caa87dece41b493a8b878b1ed5306",
+          "size": 7056
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/PBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "602c4e457ec56caeca03aed2bb097b803342064f",
+          "sha256": "491eb2a874027e829b849812cc35c19043cdfe1d9397679415723d109b36c125",
+          "size": 9072
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/PI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "53bc30346ff224b1741565be2131c0f171c6433a",
+          "sha256": "93db25e68f3741cf9c39d9f6f71d6eb77dc073e52302a2311eb1d0f3a8962998",
+          "size": 8993
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/PR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2f005e7bf37f9631238f26cd7841ebe6fd095cc7",
+          "sha256": "c4de265cf8306ee151c0f978c6eac8fa9deefd9de7e5b0e766edb6391b3229b8",
+          "size": 7082
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/S",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7ed54bce73b14f77982cd58176d2ceafaa6f7667",
+          "sha256": "f011859c64357966ac3eee9538e03bca256ad82f36d39a1f2b3d7e3dd3f1f389",
+          "size": 5779
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/SS",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "92c3c54fd0824a8332c41215f084111fe8485395",
+          "sha256": "4bd072308e39e3a14af849d3bdb84e5e6d12939270d385ffe75600ef8b112717",
+          "size": 7446
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/TB",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e9f11c790b8f445056b86d5a3e3f66e61fb556f8",
+          "sha256": "80b197b5ad0d38c19a42e1dcfc4791774ea13def11978c19a4705e1f97cc421c",
+          "size": 7739
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/TBI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "abda49189244e8080c5eeaeab9458d9f139a0e25",
+          "sha256": "7bc20437f79378e361d94575de75ee947f807758bf334d2dd5fdc49e7bde537e",
+          "size": 9551
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/TI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c5dc3af0430c60cfcf5a524261f758f38ac80307",
+          "sha256": "f96eebd220014448f00926439fdc0148d9d7b376415c62bbda820def80525548",
+          "size": 9781
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/TR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5096c945cc71fbed12c92cff73dfc5d55293ea3b",
+          "sha256": "fda438b7f86d51777f97107ccfd69dafba2ccfd20a6365c6bfa69968bb341d41",
+          "size": 7616
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/ZCMI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b73175a65f66d5e7db544bd427c0d27fc7f4308e",
+          "sha256": "2d557d513d27dedbe58eb61bdbc815c24e5d2b200f81b614b607ba512f53c643",
+          "size": 9735
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/ZD",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "83f30d715a5dc95f35bc81c0f79dc8d17b67990b",
+          "sha256": "ba2c87bc33200d3c3896cea11cbcbf1e6a1889a69b3302ad59b2509991cc1638",
+          "size": 4853
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/ZDR",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ef2ae44d3676039cf80243aac7a8bbeb50afdd6d",
+          "sha256": "1375b957ead56f94618f50868f78c5bfbbb180bacfd77911c7b1bfcbcfea5b55",
+          "size": 4863
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/download",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3f77716b6128f107cf53544f4989e510029c955d",
+          "sha256": "4c5facf9f1076b115046385dde8ac84ee69dd3d9a18b5c2ca4f0a312ea829ac4",
+          "size": 141
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/freeeuro.pfa",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1891d4ffc536386401e9d34fade7e553f43cd318",
+          "sha256": "4eca674bfa3a70e5dec550e20385c992632dcbe37a9ace4bd88399dc84ca5655",
+          "size": 20809
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/Makefile",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "739fd8e59bd5b81ab7193538e74147e56ee5a611",
+          "sha256": "88e47af40ed6a6067faf8bc9e581e37c2ff10cc484b264f97c572db3d5c213b4",
+          "size": 6379
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/afmname",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "7d19349303bb2ce9894801b503b2da23b96c96b0",
+          "sha256": "f64bad53cdb6a0e4ec1370a21570a7f342e18e378804db730e087b1bcc1d5665",
+          "size": 1578
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/dingbats.map",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c5459ce783516b5cc81a87280c34337696b1f245",
+          "sha256": "2d7b5e7707813877ebe32d18fb5dd7753fa13c46ad0633ec012866271ec55b60",
+          "size": 68
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/dingbats.rmap",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2c699681a2c4177bb1e07985b2c836c704a39b03",
+          "sha256": "985f5c587eea37d30cdc0fb326808aa24ed402f7528182f86764aa5a8c6029ea",
+          "size": 70
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/lgreekmap",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f8eda6aedc9351bb4a1aa44043df4324d2241d58",
+          "sha256": "f7f3ba1b24a369e3462f6c7d940737272d82facff444f64bacd7efecf7bc411c",
+          "size": 299
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/symbol.sed",
+          "type": "file",
+          "git_mode": "100755",
+          "git_blob": "b4b02aba6a553f52ca254a6150f71cc035da48d3",
+          "sha256": "ce5c271baf5a1c9d09fdb2f9a35e52864997fabddbb40546c9bc9596a770cc5e",
+          "size": 982
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/symbolchars",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e43bb2c369f963d3a2468458395508910a78b363",
+          "sha256": "baf32cb8c1d4be14ee652a08a30301648a0788142942dc2b3479fe5dc692079f",
+          "size": 620
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/symbolsl.afm",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "90939ada96978b3135e4b411d58ef18db21c34af",
+          "sha256": "e671cb7ff8f3dc270d6ef9dfaa8698a1f0f253f43ed33c2dda7f2ee7f9497ae3",
+          "size": 9407
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/generate/textmap",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "485705c3b2c831a003a9c5af644574169f47225c",
+          "sha256": "015d81ce493c8411caa1d7b46f6974d098a278ba20e2c9fdc4a76e1b5658c215",
+          "size": 4417
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/prologue",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0f9893da41e21282a3d22b64eee1d1f708374314",
+          "sha256": "3efbaa80acfde9c480c4f8883137d7c0666ec9995eee827fbaa254879a380707",
+          "size": 2953
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/symbolsl.pfa",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5b335ca0ce1cfce5b33b0b88f2348c7068fcaf5a",
+          "sha256": "d71704edf0c91a9ae35e16b512a938bc77f410b00ce40f9dbc6bd6e3ea1183a8",
+          "size": 592
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/text.enc",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b915736e7ce9382cb16f116828dce30ec881a283",
+          "sha256": "f103bf06befa8b34320ca42accf18c770bc8781a45e3fca8cd9517b329e17989",
+          "size": 2557
+        },
+        {
+          "path": "share/groff/1.19.2/font/devps/zapfdr.pfa",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "51df4cb4f9b86081b060c4e1c9290f30cd43d949",
+          "sha256": "2ac1bad24f17db1ad62a780c53563de77b209e73271911f5fa29c58859b54b37",
+          "size": 4320
+        },
+        {
+          "path": "share/groff/1.19.2/font/devutf8",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/font/devutf8/B",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8eafb9444d926341e94ddddf63a0dfce078e2170",
+          "sha256": "d2e150b4b09cecf765437add61cc67d3d352d5dd4002beb2e73993319a4af033",
+          "size": 13439
+        },
+        {
+          "path": "share/groff/1.19.2/font/devutf8/BI",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4b0eaa8f1f4f732b2073efa74b6714300e0b1b25",
+          "sha256": "2de9cb01a57754f21c3e137824d28c7016b34227ffec05f413d8d7eb040fc9ed",
+          "size": 13440
+        },
+        {
+          "path": "share/groff/1.19.2/font/devutf8/DESC",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "88399ab16d9161ef9ff8fb71ebdb57c46d93c89e",
+          "sha256": "820201ee9c3a066ae65f75a484f6d1a07e3ca9e277990c1dc5c88c667ac1a8f6",
+          "size": 88
+        },
+        {
+          "path": "share/groff/1.19.2/font/devutf8/I",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "32135e213f90a20ef94df38522c43846127e9031",
+          "sha256": "8978cf74347160d8477350c3d84b4ed179cc34607504d570144155f6cbfdfabf",
+          "size": 13439
+        },
+        {
+          "path": "share/groff/1.19.2/font/devutf8/R",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3c4598d8346bcdcc81da8fbfb495d730376af23d",
+          "sha256": "63fe1ee10a28474876d151c073658e97a05b3594c3dbe7ad599877a960ae997d",
+          "size": 13424
+        },
+        {
+          "path": "share/groff/1.19.2/tmac",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/X.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "df64f223e3d5582c6940ae2a71ff81b59d46a2b2",
+          "sha256": "eba2b2d72133803ad8338f66b5fb020c24f7c2cd44b307a15504527c2ad9e337",
+          "size": 3179
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/Xps.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d61ff2c7c1c440df37e1f426bb01cc8627171c8a",
+          "sha256": "4cd73ad5c0057bded85a385851f0a84d93ad6d538c47e995c7bcf2f6e1a7398d",
+          "size": 1575
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/a4.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "80c944d0768cc034b2acb143cd1c52ae350a0aed",
+          "sha256": "d081116b69539ab462e0a928e6151c719d6d5b69c276af492dadae89d5254d42",
+          "size": 446
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/an-old.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b51f2e2f4f6fe1971cd1e5d239a4a768cd45bdc1",
+          "sha256": "514502f5afd924eb0abdf894b69c8a339e52d8219941538876157f20c45cdac0",
+          "size": 12986
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/an.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2e3c243f513c7b59bce56ee3ad55c7a887916d57",
+          "sha256": "e92dfc12d29f7d9c64e98d5882dd9f5ac83d252a9318d36d570048b3b749c749",
+          "size": 35
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/andoc.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bfb869ab078a7c56d34278051247924391386168",
+          "sha256": "58e9f13158e73ac6dfb159bf057597a8624d5b292cf5e19e1d3a9747d9d79c70",
+          "size": 284
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/composite.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "95e0f07afc96ff4ab368574338255f56a5699bbf",
+          "sha256": "d1741a7e189c0fa224766ee963d98a2e6a2c355dee47934613639ab38dbffd88",
+          "size": 514
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/cp1047.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "84135f02b9d8cfaed086fe8f81dcd39c22fa2bfa",
+          "sha256": "2a024ae1f1ca90d126bdae33b4fe7fa4c92df2d0300df38d12f250336f0ad581",
+          "size": 2175
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/devtag.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9a26d44a37cc85f435fa7bf5e197a7705d4ce629",
+          "sha256": "3611d5e77eb9e7b591481c00ecec8802b1f6d0cddc3a92838f6193e4c6cb0afa",
+          "size": 3831
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/doc-old.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b91fabf47d336412fe378dc6e064a327329b5b10",
+          "sha256": "8844ba66a26c41e6c384933b3d44216ff28b7111a4415d7ef1ab86440782ce5f",
+          "size": 36289
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/doc.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "375f1ba05c73edecf64c411b4738b515437991da",
+          "sha256": "cae7b769c2fe30edcba662520ea54eea7895087934aa45bad9978dc387e55a88",
+          "size": 73079
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/dvi.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ff5a2a27ab1d76d14448c4d3db4fa05679361229",
+          "sha256": "41ac1c1162645bdda622a2062fef4e1d6b54da9ce842475b6272dab7591d25bf",
+          "size": 24288
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/e.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3c4721cd531dd7c8c288e7ce206042e8515d7223",
+          "sha256": "f609979cfbfe404d9e6777e25a179ca9c296590aa3b8f0619a33d3125c064513",
+          "size": 19536
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/ec.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "045abd39e9e9e28c7c5c89caca41e1f68df946c0",
+          "sha256": "693fb62bb895e66f2a38d0f864ea8a0f4509aec253f5c9f85aebef03acd11d35",
+          "size": 939
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/eqnrc",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "874d7356c3725b6f8a2692f42e6022f160d10ea8",
+          "sha256": "2988cdc960db86222b04ff3a111443916f597628b9c159c70dc1cb2206c222a5",
+          "size": 1371
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/europs.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bbb54f6a5b2f68b073774e11dd14dfe0ca34a178",
+          "sha256": "61d3b7e3544576a9571c21176724bce0349e75b731170fea882d7f31886a3087",
+          "size": 1219
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/html-end.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0199d201988dcba119d50f5544838593a8bd70a2",
+          "sha256": "25c85366e3191b8c53f3c111ea9a67b6e6e6f4534903c3995ac8afc2595d849b",
+          "size": 418
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/html.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9289f82ecc9ea46001762314313dea350841e3a9",
+          "sha256": "e14f74a40cb8a881dd9c74fa18cfaef85646b6f04bc2736924457ba9a38c1bb4",
+          "size": 16411
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/hyphen.us",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "86e113cf4c2a7ec6b643799b10f04dcaf0c24126",
+          "sha256": "2c18acdc04c1a066aeb1759905e7ca449f0616c314b5ed6aebe55b9d4a89b8d4",
+          "size": 27860
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/hyphenex.us",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "69ca757b3b13d183d3b6e8643c3a9b4ddc8adb96",
+          "sha256": "8639dbd31360c7fbb179b017b7f87a8ffed83fb5348109e6214810ba4730e705",
+          "size": 13430
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/latin1.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c521c280c9142e1edaa6b58ee2fdbfd9af25578d",
+          "sha256": "a6db6b4545717dd0eeca0c6b87dd6b989f754204aebafe88c5b21da242084019",
+          "size": 2250
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/latin2.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ffdc39cd738491143f493dd8f68086e7e99fdd92",
+          "sha256": "ac7d218c80df8db0f7ad97216c667f43bb5b42ec13557f59476a1ca3669d0b27",
+          "size": 2340
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/latin9.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6d56232c6b64081a96d2a91424ea235ab2c5deb8",
+          "sha256": "50c94bc266f9b827c161ba831a753be7873943f52b719914cbee67e3efb13b07",
+          "size": 2250
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/lbp.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fab29b57134075a7c407e12c553d4087c5468602",
+          "sha256": "4edc36f89f6f878b34bab6eaffd55ed7a2f75271974c4cd8072507fd68bee43a",
+          "size": 2124
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/lj4.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "94180232780cb7823cb2dc516dcaa3d3cdd3d19a",
+          "sha256": "e26d27e82f9cd385aedea2d04cbf70fae1e126a94be2f597f41fd0725f3b6cca",
+          "size": 562
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/m.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4b9c7f3573bec6c97db30617303a07aca5cb23a1",
+          "sha256": "b24c7d54518daa3e5f5db0d6e9effe285c039e135dbe4871aa15015cdb43d266",
+          "size": 77726
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/man.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ca7d14dade674c190e375c52a390412a5fa7e332",
+          "sha256": "4b527b6c7735f99516d795bd95721b7b8b39b15cef0dd1db11ef97c46753dc4f",
+          "size": 36
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mandoc.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ee21497196d1fc8b7ba7f7aa09866825dc9028e6",
+          "sha256": "dff41b97694f5fe4abd55c779304f9be38496cfa29a7ddfa1c4f034d98f55392",
+          "size": 39
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mdoc.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "250d615d230829690bfaf301d8177e97dd73768b",
+          "sha256": "d35c481b8fd5e8b9e545d987a81f31f790ab52882aa154a295b41295f0ffd81c",
+          "size": 35
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mdoc",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mdoc/doc-common",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "dabd7ca7c06287a1886b4b8b73605f97953ba236",
+          "sha256": "60611b4549ac52a0aaee928911ecebccc4bff497fef71daf10f8ec1cada9d708",
+          "size": 26515
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mdoc/doc-ditroff",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1fe3e2b19c91b37d71a35d064b6412368bdbaa30",
+          "sha256": "6ccd0bc913da4122ec4a9be2ea192d16355cf78b4cfddf28a68b426bc752d7bf",
+          "size": 5158
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mdoc/doc-nroff",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6d77c0337a4d0a9c2a2a5ad09d23f3f7b74b87b0",
+          "sha256": "0b9576abf141ecfec00fc2a82a61c919bb6a42c65762f8241f4c4fd658f93a17",
+          "size": 4048
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mdoc/doc-syms",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a0935904f33d2f37c49ee52823a53f2ea3d93ffc",
+          "sha256": "a48c36b2f73af024330def9a397f2d00ff5c03f41580dd2e38e09a460757879a",
+          "size": 19525
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/me.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0c90a9b55b65d929b8c31e70f47583c6ea5015c9",
+          "sha256": "ed4d01375ed53178253836b238c98f96c5b400c41e3b53e9e8e54a61d867dba0",
+          "size": 31
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9ed09b721f98b3b34256a9cc5f7bf25944014199",
+          "sha256": "bccab87e0f79ddd2ac7170c6ee6dc04de08c03cffba3d04a9cc394c9c3c278fc",
+          "size": 31
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm/0.MT",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "61f1a969c06b6a86a5863021d1afef9432be23bd",
+          "sha256": "6a418113c81d2865d878f4134e43e2716ff225c7f5e978b91e00cb697a6866a5",
+          "size": 2457
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm/4.MT",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "78c77661d78b3ad9b79759b28906ddb83a33ef0d",
+          "sha256": "c1e8f96a80c6b6cc34516e60b4296d861236d5c3fef5b3abf8fbe85e9d87073e",
+          "size": 1199
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm/5.MT",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a274d234bd00103549bde0e8c2f351f84b8c1342",
+          "sha256": "fdb4c3643fbfae729b124b23bd88f7c7a09ce7a38f5eecb92c6cab3cbb2e2548",
+          "size": 599
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm/locale",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm/ms.cov",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "25d4579e2f7cece109e9c5e8bbc13ac315431863",
+          "sha256": "26d2ef012d942613b2e1237a4e5dc51cc2407dbd756f262534347a2d172ecb05",
+          "size": 1319
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm/se_locale",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mm/se_ms.cov",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2d16d48e8132ecb29ff97f7dee9888d4fa68f2e7",
+          "sha256": "3568790fa2bc631726574dab001bb1891938e818bac29622fc15af9046600ecc",
+          "size": 97
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mmse.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8198666336a2aa401c8a677d8187ff95e884481a",
+          "sha256": "6b58c7b3ef548074ca1b409ea2c98abe8adfa15d53717e0881a9f95b5655d62e",
+          "size": 35
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mom.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b1b0b1864999168b1fed04fec778f035e4e0cb06",
+          "sha256": "ce4dd7f79fa049335aabe3535628ed78c56f0d6dc460531792c709387d9a24ca",
+          "size": 33
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/ms.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "50e0370416a9e6699b737500e22fce978535cfb8",
+          "sha256": "1038d76ae904e705c62888554e065f7f1c274e7afdb841494afc33acb7208ceb",
+          "size": 31
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/mse.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6a73e3cb6eb1c4cb5e6ad9561e50203ad01ac8fa",
+          "sha256": "13081da2247d73de4634552603f112d205ab4a7dc0cb7279df1f224ffc07f2ce",
+          "size": 3556
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/om.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "45e9aa836c2ba43ce10c939e2e3448002a5c89c9",
+          "sha256": "1886c3110b19b6f323d7d3be6d377929b39eb1c258bb5ac627bc47227aa4f998",
+          "size": 482972
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/papersize.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "57403491cee1a646253623193fb9b14bdc4e8a80",
+          "sha256": "d194ffc708f889efde0d06b6e2f4dd019187ef61b4156aedf8bfc80e4d50a1c7",
+          "size": 3959
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/pdfmark.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "385185c42af5fd9903598270713531aed65ed5ff",
+          "sha256": "43b2e742c541aa3acb99962b4ef57641dd6cefe1f9c9eea5465d40ecdb506dc3",
+          "size": 56492
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/pic.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ac3b024985142d74e1c651c1e033fe57ba0a07c8",
+          "sha256": "2792398e7ff43f306435b1831a1afe92a0321c2ae35cff607f6c47b3a4464f78",
+          "size": 117
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/ps.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "39d4318264606be7fe7b98cb896b803b4278dedd",
+          "sha256": "ba56fbaccf50c34424b1f171e62a0c85dedff4e7a3850dabbc1ac652554be3ea",
+          "size": 20588
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/psatk.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "dc6d2f38c25ff27eb75488f9f57e457739fc7dc4",
+          "sha256": "cedb791399c3dd4024904aeb67ed46b5ba23fefcb13343f346793693ceed3e49",
+          "size": 1080
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/psold.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "03889d16efdb83425bb4545dac88222526f4ffa4",
+          "sha256": "aa28d8fc94397e28d10d0834960ffd72967200623bd342eddfb89ee4a5f54017",
+          "size": 1806
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/pspic.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9fe7e3eb1a8754541b93a9a210f67a78aa218881",
+          "sha256": "b2dd91806d9528446b3e55ba81635d25ea8e57065dd8686ba6801fc7e961285f",
+          "size": 2765
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/s.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7927c233d597b571b17e472e1b1d6194f15e6a9e",
+          "sha256": "86d7c98fdd3881f3121439c22421c08150d21855a329ae6edcda79d9f81cef6b",
+          "size": 39302
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/safer.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1e7d03d68469687e3521bc963154646de2fb5cd7",
+          "sha256": "837f204e6974b8b4c80c40afd86da2504ac7238dae18db0de3bed83cc640c8f5",
+          "size": 196
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/spdf.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "52bde1685fb0213cbfae6d339360c0095b2fe48e",
+          "sha256": "9a130bd39e6b2c216d15f9e5d67d16e1f48f9c8768bb6af72bd23ff274a70513",
+          "size": 5073
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/trace.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "286c605b870e228d2c34ad61856081828ade271d",
+          "sha256": "3f22e84d3c42e56dfe5b216c470e45dad099a14183c2fdb1e5af0040c572296f",
+          "size": 2078
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/troffrc",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8c3f792a897d578ee3ec8b549178798e1c1aadaf",
+          "sha256": "c0ddfcb2fd0dc28aa601895f0e9f4601c73301a7d11fd612707ff5a6ffd74b2b",
+          "size": 1292
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/troffrc-end",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "53f1bef50c37e27769ba3f9650a6d7d980e122b8",
+          "sha256": "7329de1b60a99036f3256ef23d6ed57018ce2a6d307b96ebbddcea41e52dcd3c",
+          "size": 696
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/tty-char.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "eb0efc4bc6cf603c534021e69a75164556587af6",
+          "sha256": "1cfd3d129de9771de25cac84b6127f270e0ef66d8c9d78bb0a70e0e316841274",
+          "size": 5183
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/tty.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8d69253b1767230ccbea2f2158dc01e141e10a00",
+          "sha256": "9386424d521d2377d550f17b29712415c44bbf861e2072192c676e4b06abe1a0",
+          "size": 1552
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/unicode.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6c015b2aa232f17f98cc806a341f2836bf960c7f",
+          "sha256": "7f450eab02f48127869dfa9919d232dcd2b1c4b9b3d132d23f7bdb05c076e694",
+          "size": 29
+        },
+        {
+          "path": "share/groff/1.19.2/tmac/www.tmac",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e410729330aaa2f5a4d8352eb61b1c83e6e6ddb0",
+          "sha256": "4d15a4cef7db1b11e3fddf9866990ea0207486a59ff24cbb15b4e7a8dd51d1e6",
+          "size": 32097
+        },
+        {
+          "path": "share/groff/site-tmac",
+          "type": "directory"
+        },
+        {
+          "path": "share/groff/site-tmac/man.local",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c47b24334644a4e8cec0d315a136936e6953ac5a",
+          "sha256": "e5a16071e9a1781ffae620baf11aa18663d6493b5d514281ef5aa2389d4c04f0",
+          "size": 96
+        },
+        {
+          "path": "share/groff/site-tmac/mdoc.local",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2de662140f55c02207e24a57d5892ca4ac863631",
+          "sha256": "5ce5cd5fb5133269c93187906697f734befcdfb82fcdb2175239103ddc3d90bd",
+          "size": 90
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "CMakeLists.txt",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "222c6c2a84bdca3db5e6d2079d81e45041d971e8",
+      "sha256": "b2328d57cbb35fbcce3e61ead00275420bba11943df561f36f186631b558cd40",
+      "size": 2301
+    },
+    {
+      "path": "groff/COPYING",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b2fe7b6af3535ebc1e018dd2fe6c993330c031fa",
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "size": 17994
+    },
+    {
+      "path": "groff/LICENSE",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0f67f4235178d12bc3bc20ebe73d7af3fbfe56b4",
+      "sha256": "049e4bd2a9d650625b2938080dc215b0eda97f55682969f75b75651997549b0d",
+      "size": 922
+    }
+  ],
+  "outputs": [
+    {
+      "path": "usr/bin/afmtodit",
+      "type": "file",
+      "source": "gen/usr/bin/afmtodit",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/bin/gdiffmk",
+      "type": "file",
+      "source": "gen/usr/bin/gdiffmk",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/bin/groffer",
+      "type": "file",
+      "source": "gen/usr/bin/groffer",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/bin/grog",
+      "type": "file",
+      "source": "gen/usr/bin/grog",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/bin/mmroff",
+      "type": "file",
+      "source": "gen/usr/bin/mmroff",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/bin/neqn",
+      "type": "file",
+      "source": "gen/usr/bin/neqn",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/bin/nroff",
+      "type": "file",
+      "source": "gen/usr/bin/nroff",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/info",
+      "type": "directory"
+    },
+    {
+      "path": "usr/info/groff",
+      "type": "file",
+      "source": "gen/usr/info/groff"
+    },
+    {
+      "path": "usr/info/groff-1",
+      "type": "file",
+      "source": "gen/usr/info/groff-1"
+    },
+    {
+      "path": "usr/info/groff-2",
+      "type": "file",
+      "source": "gen/usr/info/groff-2"
+    },
+    {
+      "path": "usr/info/groff-3",
+      "type": "file",
+      "source": "gen/usr/info/groff-3"
+    },
+    {
+      "path": "usr/lib/groff",
+      "type": "directory"
+    },
+    {
+      "path": "usr/lib/groff/groffer",
+      "type": "directory"
+    },
+    {
+      "path": "usr/lib/groff/groffer/groffer2.sh",
+      "type": "file",
+      "source": "gen/usr/lib/groff/groffer/groffer2.sh",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/man",
+      "type": "directory"
+    },
+    {
+      "path": "usr/man/man1",
+      "type": "directory"
+    },
+    {
+      "path": "usr/man/man1/addftinfo.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/addftinfo.1"
+    },
+    {
+      "path": "usr/man/man1/afmtodit.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/afmtodit.1"
+    },
+    {
+      "path": "usr/man/man1/eqn.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/eqn.1"
+    },
+    {
+      "path": "usr/man/man1/gdiffmk.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/gdiffmk.1"
+    },
+    {
+      "path": "usr/man/man1/grn.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grn.1"
+    },
+    {
+      "path": "usr/man/man1/grodvi.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grodvi.1"
+    },
+    {
+      "path": "usr/man/man1/groff.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/groff.1"
+    },
+    {
+      "path": "usr/man/man1/groffer.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/groffer.1"
+    },
+    {
+      "path": "usr/man/man1/grog.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grog.1"
+    },
+    {
+      "path": "usr/man/man1/grohtml.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grohtml.1"
+    },
+    {
+      "path": "usr/man/man1/grolbp.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grolbp.1"
+    },
+    {
+      "path": "usr/man/man1/grolj4.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grolj4.1"
+    },
+    {
+      "path": "usr/man/man1/grops.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grops.1"
+    },
+    {
+      "path": "usr/man/man1/grotty.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/grotty.1"
+    },
+    {
+      "path": "usr/man/man1/hpftodit.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/hpftodit.1"
+    },
+    {
+      "path": "usr/man/man1/indxbib.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/indxbib.1"
+    },
+    {
+      "path": "usr/man/man1/lkbib.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/lkbib.1"
+    },
+    {
+      "path": "usr/man/man1/lookbib.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/lookbib.1"
+    },
+    {
+      "path": "usr/man/man1/mmroff.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/mmroff.1"
+    },
+    {
+      "path": "usr/man/man1/neqn.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/neqn.1"
+    },
+    {
+      "path": "usr/man/man1/nroff.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/nroff.1"
+    },
+    {
+      "path": "usr/man/man1/pfbtops.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/pfbtops.1"
+    },
+    {
+      "path": "usr/man/man1/pic.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/pic.1"
+    },
+    {
+      "path": "usr/man/man1/refer.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/refer.1"
+    },
+    {
+      "path": "usr/man/man1/soelim.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/soelim.1"
+    },
+    {
+      "path": "usr/man/man1/tbl.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/tbl.1"
+    },
+    {
+      "path": "usr/man/man1/tfmtodit.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/tfmtodit.1"
+    },
+    {
+      "path": "usr/man/man1/troff.1",
+      "type": "file",
+      "source": "gen/usr/man/man1/troff.1"
+    },
+    {
+      "path": "usr/man/man5",
+      "type": "directory"
+    },
+    {
+      "path": "usr/man/man5/groff_font.5",
+      "type": "file",
+      "source": "gen/usr/man/man5/groff_font.5"
+    },
+    {
+      "path": "usr/man/man5/groff_out.5",
+      "type": "file",
+      "source": "gen/usr/man/man5/groff_out.5"
+    },
+    {
+      "path": "usr/man/man5/groff_tmac.5",
+      "type": "file",
+      "source": "gen/usr/man/man5/groff_tmac.5"
+    },
+    {
+      "path": "usr/man/man5/lj4_font.5",
+      "type": "file",
+      "source": "gen/usr/man/man5/lj4_font.5"
+    },
+    {
+      "path": "usr/man/man7",
+      "type": "directory"
+    },
+    {
+      "path": "usr/man/man7/ditroff.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/ditroff.7"
+    },
+    {
+      "path": "usr/man/man7/groff.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff.7"
+    },
+    {
+      "path": "usr/man/man7/groff_char.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_char.7"
+    },
+    {
+      "path": "usr/man/man7/groff_diff.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_diff.7"
+    },
+    {
+      "path": "usr/man/man7/groff_man.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_man.7"
+    },
+    {
+      "path": "usr/man/man7/groff_mdoc.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_mdoc.7"
+    },
+    {
+      "path": "usr/man/man7/groff_me.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_me.7"
+    },
+    {
+      "path": "usr/man/man7/groff_mm.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_mm.7"
+    },
+    {
+      "path": "usr/man/man7/groff_mmse.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_mmse.7"
+    },
+    {
+      "path": "usr/man/man7/groff_mom.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_mom.7"
+    },
+    {
+      "path": "usr/man/man7/groff_ms.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_ms.7"
+    },
+    {
+      "path": "usr/man/man7/groff_trace.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_trace.7"
+    },
+    {
+      "path": "usr/man/man7/groff_www.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/groff_www.7"
+    },
+    {
+      "path": "usr/man/man7/roff.7",
+      "type": "file",
+      "source": "gen/usr/man/man7/roff.7"
+    },
+    {
+      "path": "usr/share/doc",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/grnexmpl.g",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/grnexmpl.g"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/grnexmpl.me",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/grnexmpl.me"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/grnexmpl.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/grnexmpl.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/groff.css",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/groff.css"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/README.txt",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/README.txt"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/elvis_syntax",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/elvis_syntax"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/elvis_syntax.new",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/elvis_syntax.new"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/letter.mom",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/letter.mom"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/letter.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/letter.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/penguin.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/penguin.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/sample_docs.mom",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/sample_docs.mom"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/sample_docs.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/sample_docs.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/typesetting.mom",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/typesetting.mom"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/mom/typesetting.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/mom/typesetting.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/webpage.ms",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/webpage.ms"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/examples/webpage.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/examples/webpage.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/appendices.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/appendices.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/color.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/color.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/cover.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/cover.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/definitions.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/definitions.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/docelement.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/docelement.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/docprocessing.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/docprocessing.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/goodies.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/goodies.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/headfootpage.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/headfootpage.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/inlines.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/inlines.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/intro.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/intro.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/letters.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/letters.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/macrolist.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/macrolist.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/rectoverso.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/rectoverso.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/refer.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/refer.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/reserved.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/reserved.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/toc.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/toc.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/typemacdoc.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/typemacdoc.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/typesetting.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/typesetting.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/html/mom/using.html",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/html/mom/using.html"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/meintro.me",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/meintro.me"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/meintro.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/meintro.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/meref.me",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/meref.me"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/meref.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/meref.ps"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/pdf",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/pdf/pdfmark.pdf",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/pdf/pdfmark.pdf"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/pic.ms",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/pic.ms"
+    },
+    {
+      "path": "usr/share/doc/groff/1.19.2/pic.ps",
+      "type": "file",
+      "source": "gen/usr/share/doc/groff/1.19.2/pic.ps"
+    },
+    {
+      "path": "usr/share/groff",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/eign",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/eign"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devascii",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devascii/B",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devascii/B"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devascii/BI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devascii/BI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devascii/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devascii/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devascii/I",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devascii/I"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devascii/R",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devascii/R"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/CW",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/CW"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/CWEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/CWEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/CWI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/CWI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/CWIEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/CWIEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/CWITC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/CWITC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/CWTC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/CWTC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/EX",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/EX"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HBEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HBEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HBIEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HBIEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HBITC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HBITC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HBTC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HBTC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HIEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HIEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HITC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HITC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HREC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HREC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/HRTC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/HRTC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/MI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/MI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/S",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/S"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/SA",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/SA"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/SB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/SB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/SC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/SC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TBEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TBEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TBIEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TBIEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TBITC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TBITC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TBTC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TBTC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TIEC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TIEC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TITC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TITC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TREC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TREC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/TRTC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/TRTC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/CompileFonts",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/CompileFonts",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/Makefile",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/Makefile"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/ec.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/ec.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/msam.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/msam.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/msbm.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/msbm.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/tc.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/tc.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/texb.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/texb.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/texex.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/texex.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/texi.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/texi.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/texmi.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/texmi.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/texr.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/texr.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/texsy.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/texsy.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/textex.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/textex.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devdvi/generate/textt.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devdvi/generate/textt.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/B",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/B"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/BI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/BI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/CB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/CB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/CBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/CBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/CI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/CI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/CR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/CR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/I",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/I"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/R",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/R"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devhtml/S",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devhtml/S"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlatin1",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlatin1/B",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlatin1/B"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlatin1/BI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlatin1/BI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlatin1/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlatin1/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlatin1/I",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlatin1/I"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlatin1/R",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlatin1/R"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/CB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/CB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/CI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/CI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/CR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/CR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/EB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/EB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/EI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/EI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/ER",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/ER"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HNB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HNB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HNBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HNBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HNI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HNI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HNR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HNR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/HR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/HR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/TB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/TB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/TBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/TBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/TI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/TI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlbp/TR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlbp/TR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/AB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/AB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/ABI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/ABI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/AI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/AI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/ALBB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/ALBB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/ALBR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/ALBR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/AOB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/AOB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/AOI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/AOI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/AOR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/AOR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/AR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/AR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/CB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/CB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/CBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/CBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/CI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/CI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/CLARENDON",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/CLARENDON"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/CORONET",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/CORONET"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/CR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/CR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/GB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/GB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/GBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/GBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/GI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/GI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/GR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/GR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/LGB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/LGB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/LGI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/LGI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/LGR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/LGR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/MARIGOLD",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/MARIGOLD"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/OB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/OB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/OBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/OBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/OI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/OI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/OR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/OR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/S",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/S"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/SYMBOL",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/SYMBOL"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TNRB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TNRB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TNRBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TNRBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TNRI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TNRI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TNRR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TNRR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/TR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/TR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UCB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UCB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UCBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UCBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UCI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UCI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UCR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UCR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/UR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/UR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/WINGDINGS",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/WINGDINGS"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/generate",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/generate/Makefile",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/generate/Makefile"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/generate/special.awk",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/generate/special.awk"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/generate/special.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/generate/special.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/generate/symbol.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/generate/symbol.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/generate/text.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/generate/text.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devlj4/generate/wingdings.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devlj4/generate/wingdings.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/AB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/AB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/ABI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/ABI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/AI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/AI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/AR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/AR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/BMB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/BMB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/BMBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/BMBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/BMI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/BMI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/BMR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/BMR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/CB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/CB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/CBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/CBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/CI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/CI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/CR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/CR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/EURO",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/EURO"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HNB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HNB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HNBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HNBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HNI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HNI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HNR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HNR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/HR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/HR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/NB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/NB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/NBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/NBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/NI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/NI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/NR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/NR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/PB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/PB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/PBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/PBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/PI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/PI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/PR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/PR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/S",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/S"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/SS",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/SS"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/TB",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/TB"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/TBI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/TBI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/TI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/TI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/TR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/TR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/ZCMI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/ZCMI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/ZD",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/ZD"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/ZDR",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/ZDR"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/download",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/download"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/freeeuro.pfa",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/freeeuro.pfa"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/Makefile",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/Makefile"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/afmname",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/afmname",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/dingbats.map",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/dingbats.map"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/dingbats.rmap",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/dingbats.rmap"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/lgreekmap",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/lgreekmap"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/symbol.sed",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/symbol.sed",
+      "mode": "0755"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/symbolchars",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/symbolchars"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/symbolsl.afm",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/symbolsl.afm"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/generate/textmap",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/generate/textmap"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/prologue",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/prologue"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/symbolsl.pfa",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/symbolsl.pfa"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/text.enc",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/text.enc"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devps/zapfdr.pfa",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devps/zapfdr.pfa"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devutf8",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devutf8/B",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devutf8/B"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devutf8/BI",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devutf8/BI"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devutf8/DESC",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devutf8/DESC"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devutf8/I",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devutf8/I"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/font/devutf8/R",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/font/devutf8/R"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/X.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/X.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/Xps.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/Xps.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/a4.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/a4.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/an-old.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/an-old.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/an.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/an.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/andoc.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/andoc.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/composite.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/composite.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/cp1047.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/cp1047.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/devtag.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/devtag.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/doc-old.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/doc-old.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/doc.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/doc.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/dvi.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/dvi.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/e.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/e.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/ec.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/ec.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/eqnrc",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/eqnrc"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/europs.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/europs.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/html-end.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/html-end.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/html.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/html.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/hyphen.us",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/hyphen.us"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/hyphenex.us",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/hyphenex.us"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/latin1.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/latin1.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/latin2.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/latin2.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/latin9.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/latin9.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/lbp.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/lbp.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/lj4.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/lj4.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/m.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/m.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/man.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/man.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mandoc.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mandoc.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mdoc",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mdoc.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mdoc.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mdoc/doc-common",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mdoc/doc-common"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mdoc/doc-ditroff",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mdoc/doc-ditroff"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mdoc/doc-nroff",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mdoc/doc-nroff"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mdoc/doc-syms",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mdoc/doc-syms"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/me.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/me.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm/0.MT",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm/0.MT"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm/4.MT",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm/4.MT"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm/5.MT",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm/5.MT"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm/locale",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm/locale"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm/ms.cov",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm/ms.cov"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm/se_locale",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm/se_locale"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mm/se_ms.cov",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mm/se_ms.cov"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mmse.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mmse.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mom.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mom.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/ms.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/ms.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/mse.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/mse.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/om.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/om.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/papersize.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/papersize.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/pdfmark.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/pdfmark.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/pic.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/pic.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/ps.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/ps.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/psatk.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/psatk.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/psold.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/psold.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/pspic.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/pspic.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/s.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/s.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/safer.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/safer.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/spdf.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/spdf.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/trace.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/trace.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/troffrc",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/troffrc"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/troffrc-end",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/troffrc-end"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/tty-char.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/tty-char.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/tty.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/tty.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/unicode.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/unicode.tmac"
+    },
+    {
+      "path": "usr/share/groff/1.19.2/tmac/www.tmac",
+      "type": "file",
+      "source": "gen/usr/share/groff/1.19.2/tmac/www.tmac"
+    },
+    {
+      "path": "usr/share/groff/site-tmac",
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/groff/site-tmac/man.local",
+      "type": "file",
+      "source": "gen/usr/share/groff/site-tmac/man.local"
+    },
+    {
+      "path": "usr/share/groff/site-tmac/mdoc.local",
+      "type": "file",
+      "source": "gen/usr/share/groff/site-tmac/mdoc.local"
+    },
+    {
+      "path": "usr/share/man/man1/post-grohtml.1",
+      "target": "grohtml.1",
+      "type": "symlink",
+      "source": "CMakeLists.txt",
+      "alias": true
+    },
+    {
+      "path": "usr/share/man/man1/pre-grohtml.1",
+      "target": "grohtml.1",
+      "type": "symlink",
+      "source": "CMakeLists.txt",
+      "alias": true
+    },
+    {
+      "path": "usr/share/man/man7/mdoc.7",
+      "target": "groff_mdoc.7",
+      "type": "symlink",
+      "source": "CMakeLists.txt",
+      "alias": true
+    }
+  ],
+  "excluded_sources": [],
+  "existing_ancestors": [
+    "usr",
+    "usr/share",
+    "usr/share/man",
+    "usr/share/man/man1",
+    "usr/share/man/man3",
+    "usr/share/man/man5",
+    "usr/share/man/man7",
+    "usr/bin",
+    "usr/lib"
+  ],
+  "alias_rule": {
+    "source": "CMakeLists.txt",
+    "aliases": [
+      {
+        "path": "usr/share/man/man1/pre-grohtml.1",
+        "target": "grohtml.1"
+      },
+      {
+        "path": "usr/share/man/man1/post-grohtml.1",
+        "target": "grohtml.1"
+      },
+      {
+        "path": "usr/share/man/man7/mdoc.7",
+        "target": "groff_mdoc.7"
+      }
+    ]
+  }
+}

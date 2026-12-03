@@ -1,0 +1,4 @@
+getattrlist synthetic stat input: 42 checks, 0 failures
+getattrlist basic metadata: 2779 checks, 0 failures
+PASS: getattrlist basic metadata
+getattrlist held object: 54 checks, 0 failures

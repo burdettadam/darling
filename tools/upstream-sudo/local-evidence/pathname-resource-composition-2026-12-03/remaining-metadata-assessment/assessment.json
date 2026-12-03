@@ -1,0 +1,298 @@
+{
+  "kind": "read-only-normal-image-remaining-metadata-projection",
+  "basis_root": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "reviewed_candidate_root_head": "e45e7d9926521fafac71371f3d42b189257b99c7",
+  "census": {
+    "path": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/staged-namespace-c91f648.json",
+    "sha256": "a5abd1cfdef683c009e2a64effca19fcf039c877a4013d3d9a0b0dce307021d6",
+    "producer_groups_path": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/staged-producer-groups-c91f648.json",
+    "producer_groups_sha256": "34bd4711c88a4b8d70028bc785039dbd51f3e379f79d5792e98805d107005fef"
+  },
+  "counts": {
+    "actual_historical_paths": 11847,
+    "actual_historical_authored": 678,
+    "actual_historical_undeclared": 11169,
+    "previous_runtime_metadata_addition": 2773,
+    "projected_authored_before_resources": 3451,
+    "new_resource_outputs": 6186,
+    "projected_authored_with_resources": 9637,
+    "projected_remaining_with_resources": 2210,
+    "shared_manual_owner_correction": 3,
+    "projected_authored_after_owner_correction": 9640,
+    "projected_remaining_after_owner_correction": 2207,
+    "next_planned_batch": 498,
+    "projected_remaining_after_next_batch": 1709
+  },
+  "status": "Projection only until a new exact-source normal installation and namespace census are verified.",
+  "resource_inventories": [
+    {
+      "path": "cmake/resource-source-inventories/curl-manuals.json",
+      "sha256": "00b26254ee7e419a27ab3945f9e9d18c58c2484157f5a46f1894044a7cccf954",
+      "outputs": 497
+    },
+    {
+      "path": "cmake/resource-source-inventories/file-magic.json",
+      "sha256": "f9591409dc93a2c9c271000ee4b27abdcc441e445c8d5b6e59129bfdbe4c737e",
+      "outputs": 325
+    },
+    {
+      "path": "cmake/resource-source-inventories/groff-static.json",
+      "sha256": "5c2420753c38ed47d8a68bd1d17be00cfa72ec79466181e97f8c8ae875293539",
+      "outputs": 405
+    },
+    {
+      "path": "cmake/resource-source-inventories/libc-locales.json",
+      "sha256": "c372465c591ba56eab54c8307f6736d4e3cb3bebf04061af1094061ecf62f73f",
+      "outputs": 1683
+    },
+    {
+      "path": "cmake/resource-source-inventories/vim.json",
+      "sha256": "8406780528721093c7885b9d9660e24a328ed7830ae433c01a7b269ec6df0c3f",
+      "outputs": 2017
+    },
+    {
+      "path": "cmake/resource-source-inventories/zsh-shared.json",
+      "sha256": "c7a0a80da0977d7db96c21f48e22ef00daccec4fb5ff1ba477b5864e315be45a",
+      "outputs": 1259
+    }
+  ],
+  "remaining_types_before_owner_correction": {
+    "file": 1770,
+    "directory": 157,
+    "symlink": 283
+  },
+  "remaining_top_three_level_prefixes_after_owner_correction": [
+    {
+      "path": "usr/share/man",
+      "entries": 576
+    },
+    {
+      "path": "System/Library/OpenSSL",
+      "entries": 305
+    },
+    {
+      "path": "System/Library/DirectoryServices",
+      "entries": 266
+    },
+    {
+      "path": "usr/share/calendar",
+      "entries": 61
+    },
+    {
+      "path": "System/Library/User Template",
+      "entries": 53
+    },
+    {
+      "path": "usr/lib/swift",
+      "entries": 43
+    },
+    {
+      "path": "usr/lib/zsh",
+      "entries": 40
+    },
+    {
+      "path": "usr/share/local",
+      "entries": 37
+    },
+    {
+      "path": "usr/lib/system",
+      "entries": 25
+    },
+    {
+      "path": "System/Library/LaunchDaemons",
+      "entries": 23
+    },
+    {
+      "path": "usr/share/doc",
+      "entries": 22
+    },
+    {
+      "path": "usr/lib/pam",
+      "entries": 19
+    },
+    {
+      "path": "usr/share/utf8encodings",
+      "entries": 18
+    },
+    {
+      "path": "private/etc/periodic",
+      "entries": 17
+    },
+    {
+      "path": "usr/include/lzma",
+      "entries": 15
+    },
+    {
+      "path": "System/Library/Security",
+      "entries": 15
+    },
+    {
+      "path": "System/Library/Frameworks",
+      "entries": 12
+    },
+    {
+      "path": "private/etc/pam.d",
+      "entries": 12
+    },
+    {
+      "path": "usr/lib/sasl2",
+      "entries": 10
+    },
+    {
+      "path": "usr/share/misc",
+      "entries": 10
+    }
+  ],
+  "remaining_ambiguous_paths": [
+    "private/etc/pam.d",
+    "usr/bin/gzip"
+  ],
+  "remaining_unresolved_producer_paths": 183,
+  "shared_parent_finding": {
+    "paths": [
+      "usr/share/man/man3",
+      "usr/share/man/man5",
+      "usr/share/man/man7"
+    ],
+    "actual_prior_state": "All three appear in the actual historical undeclared list and have no owner in the reviewed pre-amendment source. The resource fixture supplied them synthetically.",
+    "actual_existing_owner_location": "src/launchd/CMakeLists.txt: existing shared guest_directory list, extended with man3, man5 and man7 in the reviewed amendment",
+    "recommended_correction": "Extend that existing core owner and native install list with man3, man5, man7 (explicit UID/GID 0:0, mode0755); use the actual owner in resource fixtures.",
+    "other_ancestors_checked": "All other existing_ancestors named by the six resource families are already declared; terminfo usr/usr/share and MIG usr/usr/lib/usr/lib/darling parents are also declared.",
+    "amendment_status": "Implemented and independently reviewed at the 13-file v2 freeze. All file hashes match; affected resource tests pass 9/9 and declaration tests pass 71/71. The previous-owner control fails exactly one assertion for missing man3; all runs record 17 stable source hashes. Exact-source normal stage remains pending.",
+    "amendment_freeze": {
+      "path": "/workspace/scratch/6a66045ed456/resource-metadata-work/freeze-manifest-v2.json",
+      "sha256": "d32a1dbcf3e32cff06b43a1e95132ec1dc1f8f9c775a3e0aaf5029561f54c1d2"
+    }
+  },
+  "next_batch": [
+    {
+      "family": "directoryservices-static",
+      "entries": 266,
+      "types": {
+        "directory": 8,
+        "file": 258
+      },
+      "module": "files",
+      "pin": "1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263",
+      "source_tree": "System",
+      "tree": "a284660601ff7b77eead05fec6dd7e4fd4e19602",
+      "producer": "src/external/files/CMakeLists.txt",
+      "producer_line": 14,
+      "component": "system",
+      "selection": "Existing System directory copy, excluding Makefile and *.py. Shared System and System/Library already belong to core."
+    },
+    {
+      "family": "liblzma-installed-data",
+      "entries": 62,
+      "types": {
+        "directory": 5,
+        "file": 41,
+        "symlink": 16
+      },
+      "module": "liblzma",
+      "pin": "9f53b9bcc4c8abf5d5a439d0bd21c34a62fb937f",
+      "source_tree": "usr",
+      "tree": "23bf174422f601d6b25b2067727e09141f2ea805",
+      "producer": "src/external/liblzma/CMakeLists.txt",
+      "producer_line": 151,
+      "component": "system",
+      "selection": "Committed usr tree: headers, documentation and manuals; exclude built xz and dylib targets. Preserve all sixteen literal manual links. Shared usr/share/doc currently belongs to groff CLI policy and needs deliberate ownership treatment."
+    },
+    {
+      "family": "calendar-data",
+      "entries": 61,
+      "types": {
+        "directory": 10,
+        "file": 51
+      },
+      "module": "misc_cmds",
+      "pin": "85b24ec0e2625d75e7ee75b597b9134a49d18b1f",
+      "source_tree": "calendar/calendars",
+      "tree": "9441923e26812d9bbcac4e41915863e9bb84ba1c",
+      "producer": "src/external/misc_cmds/CMakeLists.txt",
+      "producer_line": 53,
+      "component": "cli",
+      "selection": "59 source-copy entries plus explicit empty de_DE.ISO8859-15 and fr_FR.ISO8859-15 directories. Exclude compiled tools and unrelated manual/units.lib outputs."
+    },
+    {
+      "family": "libpcap-manuals",
+      "entries": 58,
+      "types": {
+        "file": 58
+      },
+      "module": "libpcap",
+      "pin": "bd2c4e2e4abfee596fb88a25082db5ddda60f490",
+      "source_tree": "libpcap",
+      "tree": "8ef975eff62297abcba0c4c1711af707d28c6d29",
+      "producer": "src/external/libpcap/CMakeLists.txt",
+      "producer_line": 78,
+      "component": "cli",
+      "selection": "Exact *.3pcap source glob, flattened into usr/share/man/man3; exclude library outputs."
+    },
+    {
+      "family": "pcre-manuals",
+      "entries": 51,
+      "types": {
+        "file": 51
+      },
+      "module": "pcre",
+      "pin": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+      "source_tree": "pcre/doc",
+      "tree": "b4de8a80beaefd1d3a3032acadb60d4212131b5d",
+      "producer": "src/external/pcre/CMakeLists.txt",
+      "producer_lines": [
+        67,
+        75
+      ],
+      "component": "cli",
+      "selection": "Three explicit man1 files and forty-eight explicit man3 files; exclude pcre-config executable, built tools and libraries."
+    }
+  ],
+  "next_batch_proposed_policy": {
+    "uid": 0,
+    "gid": 0,
+    "directory_mode": "0755",
+    "regular_data_mode": "0644",
+    "symlink_mode": "0777",
+    "executable_files_in_selected_batch": 0,
+    "literal_links": 16,
+    "rationale": "Explicit installed resource policy, independent of native UID/GID/mode; no built executable or dylib included."
+  },
+  "later_families": [
+    {
+      "family": "Remaining manuals",
+      "entries_after_owner_correction": 576,
+      "note": "Many small copy producers; existing explicit lists/globs can be bound in subsequent batches. Some man2/man6 parents still need their own explicit owner."
+    },
+    {
+      "family": "OpenSSL hierarchy",
+      "entries": 305,
+      "types": {
+        "directory": 4,
+        "file": 154,
+        "symlink": 147
+      },
+      "certificate_pin": "1606a45e245632c756774b1917d3f7553702e9b4",
+      "producer": "src/external/openssl_certificates/CMakeLists.txt",
+      "note": "147 committed certificate files plus147 generated subject_hash_old aliases; hierarchy also includes six helper scripts, openssl.cnf and a private directory from other producer rules. Handle generation/explicit modes separately. Certificates.bundle adds another13 undeclared outputs outside this prefix."
+    },
+    {
+      "family": "User Template",
+      "entries": 53,
+      "pin": "5f8cca97aa03ff9290d6ccc0a4d185aa1a913875",
+      "producer": "src/external/usertemplate/CMakeLists.txt:3",
+      "note": "39 directories,14 data files. Preserve literal spaces and .localized files; exclude .gitignore; author intended template directory modes explicitly."
+    },
+    {
+      "family": "Remaining target products",
+      "note": "Includes267 usr/lib paths,261 usr/bin paths,43 Swift and40 zsh module paths in the pre-owner-correction projection. Use target identity guards and per-kind policy; do not treat these as plain committed resource files."
+    }
+  ],
+  "limits": [
+    "No source or external ref changed by this assessment.",
+    "Counts subtract exact path sets from the historical actual stage; none of the 6,186 resource outputs was absent from that stage.",
+    "No native metadata was used to author guest policy.",
+    "The next 498-path batch is planned, not implemented or tested.",
+    "No runtime, guest, whole-image or sudo qualification is inferred."
+  ]
+}

@@ -1,0 +1,8 @@
+-- Install configuration: ""
+-- Install component: "cli"
+CMake Error at project-1/build/CMakeFiles/guest-resources-curl-manuals/install-verify.cmake:3 (message):
+  Resource source inventory: configured inventory changed
+Call Stack (most recent call first):
+  project-1/build/cmake_install.cmake:77 (include)
+
+

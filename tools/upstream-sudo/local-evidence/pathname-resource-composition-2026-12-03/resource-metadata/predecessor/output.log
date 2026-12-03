@@ -1,0 +1,51 @@
+test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) ... 
+  test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component=None) ... FAIL
+  test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='core') ... FAIL
+  test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='system') ... FAIL
+  test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='cli_python_common') ... FAIL
+  test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='cli') ... FAIL
+
+======================================================================
+FAIL: test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 244, in test_actual_producers_keep_native_outputs_and_complete_6195_entries
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 6186 != 0 : missing 6186 authored paths; examples: ['usr/bin/afmtodit', 'usr/bin/gdiffmk', 'usr/bin/groffer', 'usr/bin/grog', 'usr/bin/mmroff', 'usr/bin/neqn', 'usr/bin/nroff', 'usr/info']
+
+======================================================================
+FAIL: test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 244, in test_actual_producers_keep_native_outputs_and_complete_6195_entries
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 1683 != 0 : missing 1683 authored paths; examples: ['usr/share/locale', 'usr/share/locale/UTF-8', 'usr/share/locale/UTF-8/LC_CTYPE', 'usr/share/locale/af_ZA', 'usr/share/locale/af_ZA.ISO8859-1', 'usr/share/locale/af_ZA.ISO8859-1/LC_COLLATE', 'usr/share/locale/af_ZA.ISO8859-1/LC_CTYPE', 'usr/share/locale/af_ZA.ISO8859-1/LC_MESSAGES']
+
+======================================================================
+FAIL: test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='system')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 244, in test_actual_producers_keep_native_outputs_and_complete_6195_entries
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 1259 != 0 : missing 1259 authored paths; examples: ['usr/share/zsh', 'usr/share/zsh/5.7.1', 'usr/share/zsh/5.7.1/functions', 'usr/share/zsh/5.7.1/functions/VCS_INFO_adjust', 'usr/share/zsh/5.7.1/functions/VCS_INFO_bydir_detect', 'usr/share/zsh/5.7.1/functions/VCS_INFO_check_com', 'usr/share/zsh/5.7.1/functions/VCS_INFO_detect_bzr', 'usr/share/zsh/5.7.1/functions/VCS_INFO_detect_cdv']
+
+======================================================================
+FAIL: test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='cli_python_common')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 244, in test_actual_producers_keep_native_outputs_and_complete_6195_entries
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 2017 != 0 : missing 2017 authored paths; examples: ['usr/share/man/man1/vim.1', 'usr/share/vim', 'usr/share/vim/vim74', 'usr/share/vim/vim74/autoload', 'usr/share/vim/vim74/autoload/README.txt', 'usr/share/vim/vim74/autoload/RstFold.vim', 'usr/share/vim/vim74/autoload/ada.vim', 'usr/share/vim/vim74/autoload/adacomplete.vim']
+
+======================================================================
+FAIL: test_actual_producers_keep_native_outputs_and_complete_6195_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6195_entries) (component='cli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 244, in test_actual_producers_keep_native_outputs_and_complete_6195_entries
+    self.assertEqual(len(missing), 0, 'missing %d authored paths; examples: %r' % (len(missing), sorted(missing)[:8]))
+AssertionError: 1227 != 0 : missing 1227 authored paths; examples: ['usr/bin/afmtodit', 'usr/bin/gdiffmk', 'usr/bin/groffer', 'usr/bin/grog', 'usr/bin/mmroff', 'usr/bin/neqn', 'usr/bin/nroff', 'usr/info']
+
+----------------------------------------------------------------------
+Ran 1 test in 5.583s
+
+FAILED (failures=5)

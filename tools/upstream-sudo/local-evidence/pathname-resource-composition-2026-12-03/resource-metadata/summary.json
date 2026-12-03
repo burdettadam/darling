@@ -1,0 +1,39 @@
+{
+  "root_head_at_freeze": "e45e7d9926521fafac71371f3d42b189257b99c7",
+  "candidate": {
+    "methods": 9,
+    "passed": 9,
+    "seconds": 31.209,
+    "output": "initial-test/output.log",
+    "source_binding": "Freeze manifest recorded after this run; source stability is supplied independently by the parent combined run."
+  },
+  "predecessor": {
+    "root_integration": "e45e7d9926521fafac71371f3d42b189257b99c7",
+    "methods": 1,
+    "expected_assertion_failures": 5,
+    "setup_errors": 0,
+    "seconds": 5.583,
+    "missing_records_by_component": {
+      "full": 6186,
+      "core": 1683,
+      "system": 1259,
+      "cli_python_common": 2017,
+      "cli": 1227
+    },
+    "scope": "Exact prior root integration hooks with current helper and unchanged pinned producers; not a complete previous tuple qualification.",
+    "output": "predecessor/output.log"
+  },
+  "new_resource_entries": 6186,
+  "fixture_entries_including_existing_parents": 6195,
+  "guest_execution": false,
+  "runtime_qualified": false,
+  "private_producer_fixtures_only": true,
+  "full_build_or_install": false,
+  "initial_failure": {
+    "family": "file-magic",
+    "cause": "Preexisting 2MiB source bound could not represent pinned 6649560-byte magic.mgc.",
+    "correction": "Distinct finite 8MiB source bound;2MiB inventory bound and exact declared size/hash checks retained.",
+    "evidence": "verifier-initial/results.json"
+  },
+  "output_retention": "Complete test summaries, negative assertions and failed command outputs are retained. Repeated successful install output is published as labeled excerpts with full raw output SHA-256/byte counts and retained local paths."
+}

@@ -1,0 +1,11 @@
+-- Found Python3: /usr/bin/python3.13 (found version "3.13.5") found components: Interpreter
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:200 (message):
+  Guest metadata declarations: duplicate physical PATH
+  usr/share/man/man1/curl-config.1
+Call Stack (most recent call first):
+  /workspace/scratch/6a66045ed456/resource-metadata-work/initial-test/fixture-8jj1m3ix/project-1/build/CMakeFiles/guest-resources-curl-manuals/declarations.cmake:2 (darling_declare_guest_metadata)
+  /workspace/scratch/8c7f57c41726/darling/cmake/darling_resource_metadata.cmake:64 (include)
+  CMakeLists.txt:91 (darling_declare_guest_resource_metadata)
+
+
+-- Configuring incomplete, errors occurred!

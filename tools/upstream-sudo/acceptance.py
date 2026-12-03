@@ -178,6 +178,7 @@ COMPONENT_HOST_CASES = (
     "installed_library_metadata",
     "guest_cctools_metadata",
     "guest_runtime_support_metadata",
+    "guest_resource_metadata",
     "framework_install_ownership",
     "setcap_installation_staging",
     "darlingserver_guest_metadata",

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "scope": [
+    "rename with diff.renames enabled",
+    "file to directory",
+    "directory to file",
+    "deletion",
+    "identical new blobs",
+    "literal whitespace and shell-metacharacter filename",
+    "private-index reconstruction",
+    "working tree unchanged"
+  ],
+  "plan": {
+    "local_commit": "e5dcffa857730e9f982fa8306ca41e011db4ff9f",
+    "parent": "e8a8ccee0403763de9d2475e1ec84e3dd6d549e0",
+    "base_tree": "a5e3d20be91affa1839769502f40a5f8e31bcf28",
+    "expected_tree": "2776dcd10b6abbc4c09e550ba151f30fc5b02a35",
+    "files": 9,
+    "chunks": 3,
+    "payload_bytes": 210712,
+    "unique_new_blobs": 3,
+    "reference_entries": 2,
+    "content_bytes_without_reuse": 400060,
+    "content_bytes_transmitted": 200037,
+    "local_tree_replay_verified": true
+  },
+  "script_sha256": "597727a3cab9dcf5cf8d28c8b8530c889bbb9c3de0441190392d96ad5be3fb28"
+}

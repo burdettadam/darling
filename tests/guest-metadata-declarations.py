@@ -663,6 +663,9 @@ class GuestMetadataDeclarations(unittest.TestCase):
             'core': {
                 'usr/share/man': ('directory', '0755'),
                 'usr/share/man/man1': ('directory', '0755'),
+                'usr/share/man/man3': ('directory', '0755'),
+                'usr/share/man/man5': ('directory', '0755'),
+                'usr/share/man/man7': ('directory', '0755'),
                 'usr/share/man/man8': ('directory', '0755'),
                 'Library/LaunchDaemons': ('directory', '0755'),
                 'Library/LaunchAgents': ('directory', '0755'),
@@ -692,7 +695,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
         self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, set(expected))
         catalogs = {component: self.catalog(project.build, component) for component in expected}
         self.assertEqual({name: len(rows) for name, rows in catalogs.items()},
-                         {'core': 49, 'core_native': 1, 'cli': 2, 'cli_gui_common': 2})
+                         {'core': 52, 'core_native': 1, 'cli': 2, 'cli_gui_common': 2})
         all_paths = set()
         for component, entries in catalogs.items():
             self.assertFalse(all_paths & entries.keys())
@@ -701,7 +704,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 self.assertEqual(entries[path], {'path': path, 'type': kind, 'uid': 0, 'gid': 0, 'mode': mode})
             if component != 'core':
                 self.assertEqual(set(entries), set(expected[component]))
-        self.assertEqual(len(all_paths), 54)
+        self.assertEqual(len(all_paths), 57)
         for component in (None, 'core', 'core_native', 'cli', 'cli_gui_common'):
             with self.subTest(component=component):
                 destination = self.install(project, component)
@@ -746,7 +749,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 expected = {'core', 'core_native'} | ({'cli'} if plistbuddy else set()) | ({'cli_gui_common'} if eventmonitor else set())
                 metadata = destination / 'share/darling/guest-metadata'
                 self.assertEqual({path.stem for path in metadata.glob('*.json')}, expected)
-                self.assertEqual(len(self.catalog(destination, 'core', installed=True)), 49)
+                self.assertEqual(len(self.catalog(destination, 'core', installed=True)), 52)
                 self.assertEqual((destination / 'libexec/darling/usr/libexec/PlistBuddy').exists(), plistbuddy)
                 self.assertEqual((destination / 'libexec/darling/usr/libexec/eventmonitor').exists(), eventmonitor)
 
@@ -798,7 +801,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
         positive = staged('complete-direct-producers')
         receipt = envelope.complete(positive, declarations, 'e' * 32)
         self.assertTrue(receipt['completed'])
-        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (54, 7))
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (57, 7))
         self.assertFalse(receipt['native_root_protection_observed'])
         for flag in envelope.contract.FALSE_QUALIFICATIONS:
             self.assertIs(receipt[flag], False)

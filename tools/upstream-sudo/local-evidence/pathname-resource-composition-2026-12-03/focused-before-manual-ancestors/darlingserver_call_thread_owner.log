@@ -1,0 +1,17 @@
+PASS B naming A's thread is rejected
+PASS A's thread keeps its reply address
+PASS no call is queued on A's thread
+PASS B claiming A's pid and thread is rejected
+PASS A's reply address survives a spoofed pid and tid
+PASS B on its own registered thread is accepted
+PASS B on a new thread id is accepted and the thread is bound to B
+PASS a registered thread detached from its process is rejected
+PASS an unmanaged call does not look up a thread, so it is not affected
+PASS new ordinary thread initializes with a reserved identity and commits once after publication
+PASS existing ordinary thread does not create another pending registration
+PASS ordinary preparation refusal leaves no published or Process-listed thread
+PASS initial reply-address failure retires the pending owner before native initialization
+PASS registry slot failure retires the pending owner before native initialization
+PASS native initialization failure never publishes or commits its pending thread
+PASS the same ordinary thread can register after a failed initialization
+OK (0 failures)

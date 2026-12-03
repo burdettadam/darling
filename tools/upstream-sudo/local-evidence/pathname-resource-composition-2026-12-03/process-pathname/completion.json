@@ -1,0 +1,54 @@
+{
+  "kind": "process-pathname-recovered-unit-completion",
+  "base": "769103c4834a25f42d2e36be0c8b385f57f9b923",
+  "candidate_sha256": "38175c78eb7ed5939df1e13e33e65f866f216649477e83530d4abee9288a73c9",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-process-state.hpp",
+      "sha256": "caac418c4bfa30fc9f204cca9ca37f44bef2ed70f7d6398ddccbce8844f7cb65",
+      "bytes": 2264
+    },
+    {
+      "path": "internal-include/darlingserver/process.hpp",
+      "sha256": "bfdbdb594c8b87c5d62362681e5dc10bdd4a9324fa6628c41dfebe5d7f260637",
+      "bytes": 27172
+    },
+    {
+      "path": "src/process-filesystem.cpp",
+      "sha256": "2324348af3b8455572e282983ea1e745dc8ef436e4cfd29efdb04fb60337b10d",
+      "bytes": 30892
+    },
+    {
+      "path": "tests/host/process_filesystem_test.cpp",
+      "sha256": "587fcfff50eaa6bf714f2b7fa7923256777baf8ec75c2af4b0760134aa017a78",
+      "bytes": 48116
+    },
+    {
+      "path": "tests/process-filesystem.md",
+      "sha256": "2f81c85cf375225921f817d0539d7ab6a47cef40fd5cdb6f60b5b2b3b10d0b4b",
+      "bytes": 13020
+    }
+  ],
+  "patch_sha256": "fc24411a28618b5a25b135594a7a580c5391ff20ed648e00420ac389c57c7eee",
+  "validation": {
+    "recovered_draft_baseline": "146/146, ordinary only",
+    "expanded_ordinary": "214/214, source-stable, 24.366094 seconds",
+    "expanded_asan_ubsan": "214/214, source-stable, 41.567523 seconds; ASAN_OPTIONS=detect_leaks=0",
+    "split_anchor_negative": "212/214, exactly both profile versions of coherent-anchor assertion fail; preserved expected failure",
+    "production_compile": "real process-filesystem.cpp with production headers, passed, source-stable, 2.525841 seconds"
+  },
+  "runtime_scope": "Host component and production translation-unit compile only; no linked-server, guest, sudo or complete-image qualification",
+  "evidence_root": "/workspace/scratch/30fb9da6c332/process-pathname-unit",
+  "held_units": "No excluded libkqueue/StackPool/native storage or push-reply units touched",
+  "notes": [
+    "Existing recovered production draft reused; added wrapper-specific contract tests and documentation.",
+    "Unused pwrite/ftruncate test wrappers and linker flags removed before validation.",
+    "No failing existing test removed or weakened."
+  ],
+  "independent_review": {
+    "reviewer": "/root/upload_recovery",
+    "candidate_hashes_verified": true,
+    "blocking_findings": 0,
+    "recommendation": "Ready for this component gate; no additional edits or tests recommended."
+  }
+}

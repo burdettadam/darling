@@ -5,6 +5,20 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
+The [pathname and resource continuation](PATHNAME-AND-RESOURCE-RESULTS-2026-12-03.md)
+recovers the interrupted root publication as `e45e7d9` with the exact saved
+tree and publishes Process pathname operations at server `b29c2f4`. The
+component passes 214 ordinary and 214 ASan/UBSan controls; the split-admission
+negative control preserves its two expected failures. Six fixed resource
+families add 6,186 declarations, and the existing core owner adds three missing
+manual directories. The pre-owner-amendment combined cohort passes 57/57 with
+10,122 unchanged scoped inputs; the correction passes nine resource and
+71 declaration methods. The corrected private fixture has 6,199 entries.
+Normal-image coverage projects to 9,640 of the earlier 11,847 paths pending
+the next exact-source normal stage. A resumable publication helper and compact
+receipts keep large code/log payloads outside the conversation. Neither these
+host controls nor publication supplies new guest qualification.
+
 The latest [open-description, capacity and resource composition](OPEN-DESCRIPTION-AND-CAPACITY-RESULTS-2026-12-03.md)
 adds shared regular-file descriptions, truthful counted write progress, exact
 shared read-only image pins and finite 16,384-entry/16,385-object image bounds.

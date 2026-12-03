@@ -1,0 +1,30 @@
+{
+  "correction": "Author missing manual parent directories in the existing launchd core owner and use its actual block in the resource fixture.",
+  "new_family_entries": 6186,
+  "new_shared_parent_entries": 3,
+  "new_total_entries": 6189,
+  "corrected_fixture_entries": 6199,
+  "resource_result": {
+    "methods": 9,
+    "passed": 9,
+    "seconds": 29.202,
+    "source_stable": true
+  },
+  "declaration_result": {
+    "methods": 71,
+    "passed": 71,
+    "seconds": 37.336,
+    "source_stable": true
+  },
+  "previous_owner_discriminator": {
+    "assertion_failures": 1,
+    "errors": 0,
+    "returncode": 1,
+    "reason": "Complete-image configuration refuses the missing explicit usr/share/man/man3 directory ancestor.",
+    "source_stable": true,
+    "scope": "Current resource integration with exact previous launchd owner only; not whole predecessor qualification."
+  },
+  "root_fourteen_directory_policy_changed": false,
+  "initial_results_retained": true,
+  "runtime_qualified": false
+}

@@ -1,0 +1,57 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tests/guest-resource-metadata.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "environment_overrides": {
+    "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake"
+  },
+  "returncode": 0,
+  "seconds": 29.50166065799567,
+  "sources_before": {
+    "src/CMakeLists.txt": "bc7308eb818ca6cb984d8e247f9e0a9d4fcc77bcd295ac600adee1d8cf155495",
+    "cmake/darling_resource_metadata.cmake": "2378b0029d8864a25a6c8064dac8b0d90508e767bd59f01186ed946086f5a360",
+    "cmake/verify-resource-source.py": "0fbd779d8ec86bd1191ae20705233dc14e4905009ba8bd7c0da29798267ec203",
+    "tests/guest-resource-metadata.py": "3614ca3114a234762baa473c46a173afc2379c0550422afcc003878808925b1c",
+    "tools/install/resource-family-metadata.md": "643b2a816d04e3e527a63de496e14f4c457942f7eb97df0d4582a06da9446063",
+    "cmake/resource-source-inventories/curl-manuals.json": "00b26254ee7e419a27ab3945f9e9d18c58c2484157f5a46f1894044a7cccf954",
+    "cmake/resource-source-inventories/file-magic.json": "f9591409dc93a2c9c271000ee4b27abdcc441e445c8d5b6e59129bfdbe4c737e",
+    "cmake/resource-source-inventories/groff-static.json": "5c2420753c38ed47d8a68bd1d17be00cfa72ec79466181e97f8c8ae875293539",
+    "cmake/resource-source-inventories/libc-locales.json": "c372465c591ba56eab54c8307f6736d4e3cb3bebf04061af1094061ecf62f73f",
+    "cmake/resource-source-inventories/vim.json": "8406780528721093c7885b9d9660e24a328ed7830ae433c01a7b269ec6df0c3f",
+    "cmake/resource-source-inventories/zsh-shared.json": "c7a0a80da0977d7db96c21f48e22ef00daccec4fb5ff1ba477b5864e315be45a",
+    "src/launchd/CMakeLists.txt": "a411f4873191ea13d01b4a687ed84d43ec0fef9655b71553603c2758888832e7",
+    "tests/guest-metadata-declarations.py": "1199c03e000168bf68cafb1c540028a0f8c677ac3cbef47bc911668d1b6576e6",
+    "cmake/darling_guest_metadata.cmake": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "cmake/darling_complete_image.cmake": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "cmake/InstallSymlink.cmake": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5",
+    "tools/install/complete-image-envelope.py": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+  },
+  "sources_after": {
+    "src/CMakeLists.txt": "bc7308eb818ca6cb984d8e247f9e0a9d4fcc77bcd295ac600adee1d8cf155495",
+    "cmake/darling_resource_metadata.cmake": "2378b0029d8864a25a6c8064dac8b0d90508e767bd59f01186ed946086f5a360",
+    "cmake/verify-resource-source.py": "0fbd779d8ec86bd1191ae20705233dc14e4905009ba8bd7c0da29798267ec203",
+    "tests/guest-resource-metadata.py": "3614ca3114a234762baa473c46a173afc2379c0550422afcc003878808925b1c",
+    "tools/install/resource-family-metadata.md": "643b2a816d04e3e527a63de496e14f4c457942f7eb97df0d4582a06da9446063",
+    "cmake/resource-source-inventories/curl-manuals.json": "00b26254ee7e419a27ab3945f9e9d18c58c2484157f5a46f1894044a7cccf954",
+    "cmake/resource-source-inventories/file-magic.json": "f9591409dc93a2c9c271000ee4b27abdcc441e445c8d5b6e59129bfdbe4c737e",
+    "cmake/resource-source-inventories/groff-static.json": "5c2420753c38ed47d8a68bd1d17be00cfa72ec79466181e97f8c8ae875293539",
+    "cmake/resource-source-inventories/libc-locales.json": "c372465c591ba56eab54c8307f6736d4e3cb3bebf04061af1094061ecf62f73f",
+    "cmake/resource-source-inventories/vim.json": "8406780528721093c7885b9d9660e24a328ed7830ae433c01a7b269ec6df0c3f",
+    "cmake/resource-source-inventories/zsh-shared.json": "c7a0a80da0977d7db96c21f48e22ef00daccec4fb5ff1ba477b5864e315be45a",
+    "src/launchd/CMakeLists.txt": "a411f4873191ea13d01b4a687ed84d43ec0fef9655b71553603c2758888832e7",
+    "tests/guest-metadata-declarations.py": "1199c03e000168bf68cafb1c540028a0f8c677ac3cbef47bc911668d1b6576e6",
+    "cmake/darling_guest_metadata.cmake": "5a618d07a7e4a518740a0128d60565947d8d711088b92ff2d4777504fbf875d1",
+    "cmake/darling_complete_image.cmake": "2512cced3ff0cfc3e26905a2284965c32fd8c34dcf29661996e4b35dee1dc591",
+    "cmake/InstallSymlink.cmake": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5",
+    "tools/install/complete-image-envelope.py": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+  },
+  "source_stable": true,
+  "log": "output.log",
+  "log_sha256": "1e64d22578cf2f5585cad3861e0c833dfa9dde1ff3cbfa9dddf301504514313d",
+  "runtime_qualified": false
+}

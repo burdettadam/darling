@@ -1,0 +1,20 @@
+{
+  "interrupted_root": {
+    "batches_total": 176,
+    "batches_previously_completed": 136,
+    "json_bytes": 72176902,
+    "remaining_json_bytes": 18770421,
+    "final_tree": "31ff5ef196da041d4e3a6b05ad8ddc7554cf8181",
+    "published_commit": "e45e7d9926521fafac71371f3d42b189257b99c7"
+  },
+  "observed_limits": {
+    "conversation": "screenshot reports maximum conversation length",
+    "exec_output_bytes_before_omission": 1048576,
+    "affected_chunk": 174,
+    "affected_json_bytes": 1099095
+  },
+  "method": "Read immutable file payloads into tool orchestration variables; parse bounded 100000-character transport segments for larger files; no payload printing. Persist next chunk and returned Git tree after every upload. Verify final tree and branch lease/readback.",
+  "github_payload_rejection_observed": false,
+  "direct_git_push_authentication_available": false,
+  "future_evidence": "Preserve scoped hashes and pinned source commits plus logs and negative-control patches, without repeated full source snapshots."
+}

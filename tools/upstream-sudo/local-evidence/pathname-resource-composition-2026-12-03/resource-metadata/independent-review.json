@@ -1,0 +1,12 @@
+{
+  "freeze_manifest_sha256": "67bc65669e7cc39d0c0b05b692fca7a6e6c32d471239cd3a3a7b5dcd09a309cf",
+  "files_verified": 11,
+  "reviewer": "independent agent upload_recovery",
+  "result": "passed",
+  "blocking_findings": [],
+  "producer_mapping_mismatches": 0,
+  "actual_producer_methods_passed": 9,
+  "predecessor_expected_assertion_failures": 5,
+  "predecessor_setup_errors": 0,
+  "scope": "fixed source inventories, producer mapping, component integration and focused fixture; full normal image remains separate"
+}

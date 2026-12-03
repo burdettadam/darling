@@ -1,0 +1,29 @@
+test_actual_producers_keep_native_outputs_and_complete_6199_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6199_entries) ... FAIL
+
+======================================================================
+FAIL: test_actual_producers_keep_native_outputs_and_complete_6199_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6199_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 250, in test_actual_producers_keep_native_outputs_and_complete_6199_entries
+    project = self.configure(complete=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 219, in configure
+    return self.fixture.configure(self.body(**options), minimum='3.14', finalize=not options.get('complete', False))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 96, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- Found Python3: /usr/bin/python3.13 (found version "3.13.5") found components: Interpreter
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_complete_image.cmake:166 (message):
+  Complete image declarations: selected path lacks an explicit selected
+  directory ancestor: usr/share/man/man3
+Call Stack (most recent call first):
+  CMakeLists.txt:240 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 1 test in 9.269s
+
+FAILED (failures=1)

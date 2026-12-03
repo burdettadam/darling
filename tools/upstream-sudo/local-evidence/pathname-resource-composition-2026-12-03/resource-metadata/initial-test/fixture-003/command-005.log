@@ -1,0 +1,10 @@
+-- Install configuration: ""
+-- Install component: "cli_python_common"
+CMake Error at project-1/build/CMakeFiles/guest-resources-vim/install-verify.cmake:11 (message):
+  Resource source inventory: Resource source inventory: [Errno 2] No such
+  file or directory: 'vimrc'
+
+Call Stack (most recent call first):
+  project-1/build/cmake_install.cmake:77 (include)
+
+

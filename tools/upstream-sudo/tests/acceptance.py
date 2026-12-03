@@ -151,13 +151,14 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 58)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 186)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 186)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 59)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 187)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 187)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('guest_runtime_support_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('guest_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_open_file_description', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_process_filesystem', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_install_ownership', ledger.COMPONENT_HOST_CASES)
@@ -202,13 +203,13 @@ class LedgerControls(unittest.TestCase):
                  'cmake': {'path': '/native/cmake with spaces'},
                  'clang': {'path': '/native/clang with spaces'}}
         metadata_names = {'installed_library_metadata', 'framework_install_ownership', 'setcap_installation_staging',
-                          'guest_cctools_metadata', 'guest_runtime_support_metadata'}
+                          'guest_cctools_metadata', 'guest_runtime_support_metadata', 'guest_resource_metadata'}
         generation_name = 'darlingserver_image_generation_authority'
         for sanitize in (False, True):
             with self.subTest(sanitize=sanitize):
                 cases = runner.cases(runner.PROFILES, tools, sanitize)
-                self.assertEqual(len(cases), 56)
-                self.assertEqual(len({case['name'] for case in cases}), 56)
+                self.assertEqual(len(cases), 57)
+                self.assertEqual(len({case['name'] for case in cases}), 57)
                 by_name = {case['name']: case for case in cases}
                 for name in metadata_names | {generation_name}:
                     case = by_name[name]

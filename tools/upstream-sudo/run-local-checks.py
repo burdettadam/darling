@@ -44,7 +44,8 @@ def source_state(profiles):
     if {"metadata", "filesystem"} & set(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
                         "tests/framework-resource-metadata.py", "tests/installed-library-metadata.py",
-                        "tests/guest-cctools-metadata.py", "tests/guest-runtime-support-metadata.py", "src/clt/CMakeLists.txt",
+                        "tests/guest-cctools-metadata.py", "tests/guest-runtime-support-metadata.py",
+                        "tests/guest-resource-metadata.py", "src/clt/CMakeLists.txt",
                         "tests/framework-install-ownership.py", "tests/image-generation-authority.py",
                         "tests/setcap-install.py", "src/bsdln/CMakeLists.txt", "src/bsdln/ln.c",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
@@ -93,6 +94,14 @@ def source_state(profiles):
         scopes[NCURSES] = ["CMakeLists.txt", "README.md", "gen/usr/share/terminfo",
                            "ncurses/COPYING", "darling/script/gen_terminfo.sh",
                            "ncurses/misc/terminfo.src", "ncurses/misc/run_tic.sh"]
+        # Bind every actual resource producer/input used by the committed
+        # inventories. The metadata verifier separately checks their contracts.
+        for family, module in (("vim", "vim"), ("zsh-shared", "zsh"),
+                               ("libc-locales", "libc"), ("curl-manuals", "curl"),
+                               ("groff-static", "groff"), ("file-magic", "file")):
+            inventory = json.loads((ROOT / "cmake/resource-source-inventories" / (family + ".json")).read_text())
+            scopes["src/external/" + module] = sorted({
+                entry["path"] for entry in inventory["trees"] + inventory["inputs"]})
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
                         "src/libsimple/include", "src/libsimple/src/lock.c",
@@ -209,6 +218,7 @@ def cases(profiles, tools, sanitize):
         add("installed_library_metadata", "tests/installed-library-metadata.py", environment={"CMAKE": cmake})
         add("guest_cctools_metadata", "tests/guest-cctools-metadata.py", environment={"CMAKE": cmake})
         add("guest_runtime_support_metadata", "tests/guest-runtime-support-metadata.py", environment={"CMAKE": cmake, "CLANG": clang})
+        add("guest_resource_metadata", "tests/guest-resource-metadata.py", environment={"CMAKE": cmake})
         add("framework_install_ownership", "tests/framework-install-ownership.py", environment={"CMAKE": cmake})
         add("setcap_installation_staging", "tests/setcap-install.py", environment={"CMAKE": cmake})
         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
@@ -392,6 +402,8 @@ def main():
                      "IMAGE_GENERATION_AUTHORITY_SANITIZE", "PROCESS_FILESYSTEM_SANITIZE", "OPEN_DESCRIPTION_SANITIZE", "SANITIZE",
                      "DARLING_CCTOOLS_POLICY_SOURCE_ROOT", "DARLING_RUNTIME_SUPPORT_POLICY_SOURCE_ROOT",
                      "DARLING_TERMINFO_SOURCE_ROOT", "DARLING_RUNTIME_METADATA_EVIDENCE",
+                     "DARLING_RESOURCE_POLICY_SOURCE_ROOT", "DARLING_RESOURCE_SOURCE_ROOT",
+                     "DARLING_RESOURCE_METADATA_EVIDENCE",
                      "DSERVER_IMAGE_PUBLISHER_ROOT"):
             environment.pop(name, None)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
