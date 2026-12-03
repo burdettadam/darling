@@ -41,7 +41,8 @@ meet those native protection checks. There is no fallback to an unverified tool
 and no change to the protection criteria. This prerequisite installation does
 not build or install Darling or run a guest.
 
-The ordinary build runs the actual CMake declaration producer for three fixed
+The ordinary strict build enables `_FORTIFY_SOURCE=3` and runs the actual CMake
+declaration producer for three fixed
 catalog variants. Exact catalog and manifest bytes are embedded in the probe.
 The complete production `procFdPath`, `makeSetupDir`, `optionPathsArePlain`,
 `moveOntoPrefix` and `mountOverlayfs` helpers are extracted verbatim and linked

@@ -213,7 +213,7 @@ darling_install_guest_metadata_declarations()
         subprocess.run(['/bin/sh', str(SERVER / 'tests/host/extract-static.sh'), str(SERVER / 'src/darlingserver.cpp'),
                         'procFdPath', 'makeSetupDir', 'optionPathsArePlain', 'moveOntoPrefix', 'mountOverlayfs'],
                        env=ENV, stdout=output, stderr=subprocess.PIPE, timeout=10, check=True)
-    command = ['/usr/bin/c++', '-std=c++17', '-O1', '-g', '-Wall', '-Wextra', '-Werror',
+    command = ['/usr/bin/c++', '-std=c++17', '-O1', '-g', '-D_FORTIFY_SOURCE=3', '-Wall', '-Wextra', '-Werror',
                '-I' + str(SERVER / 'internal-include'),
                '-DINSTALLATION_FIXTURE_INC="' + str(work / 'fixture.inc') + '"',
                '-DSTARTUP_HELPERS_INC="' + str(work / 'startup.inc') + '"', str(HERE / 'probe.cpp')]

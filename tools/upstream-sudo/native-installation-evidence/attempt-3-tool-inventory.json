@@ -1,0 +1,52 @@
+{
+  "runtime_libraries": null,
+  "tools": {
+    "/bin/sh": {
+      "path": "/usr/bin/dash",
+      "sha256": "2f86ee371c7250d927f3e32ccb449986ee9e7c4d5b5c96d4e619d6c6f29ef92e",
+      "size": 133952
+    },
+    "/usr/bin/c++": {
+      "path": "/usr/bin/x86_64-linux-gnu-g++-15",
+      "sha256": "fd8730a05275b1f8a149b7df3e38ef67cf7a21ec817a706206955cd2929b900b",
+      "size": 1309400,
+      "version": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    "/usr/bin/cmake": {
+      "path": "/usr/bin/cmake",
+      "sha256": "767c1c3481023b2a52587659ed30e14bd4efe82c4f7cd9474c402a805420cd2d",
+      "size": 14490840,
+      "version": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+    },
+    "/usr/bin/git": {
+      "path": "/usr/bin/git",
+      "sha256": "8fb7c4c2a0e5ec847626098c2a375ff01d6a9e5f81352e3ae56f30b41ec850cd",
+      "size": 4771424,
+      "version": "git version 2.56.1\n"
+    },
+    "/usr/bin/ldd": {
+      "path": "/usr/bin/ldd",
+      "sha256": "c1e7e48ebb430dc26245c77811202791937f2eee9283d153dff6c4d74effa6df",
+      "size": 5390,
+      "version": "ldd (Ubuntu GLIBC 2.43-2ubuntu2.7) 2.43\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.\n"
+    },
+    "/usr/bin/python3": {
+      "path": "/usr/bin/python3.14",
+      "sha256": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd",
+      "size": 7468968,
+      "version": "Python 3.14.4\n"
+    },
+    "/usr/bin/sudo": {
+      "path": "/usr/lib/cargo/bin/sudo",
+      "sha256": "cae93ae43f5e0917a86ca2524d9b53e6d24c7ff02d67057aec862f9de1150cff",
+      "size": 1090848,
+      "version": "sudo-rs 0.2.13-0ubuntu1.2\n"
+    },
+    "/usr/bin/timeout": {
+      "path": "/usr/lib/cargo/bin/coreutils/timeout",
+      "sha256": "27a7d8f6a005702618e92c88f20b829d38247ad3369e0c35b1ff219d15194bd1",
+      "size": 11807104,
+      "version": "timeout (uutils coreutils) 0.10.0\n"
+    }
+  }
+}

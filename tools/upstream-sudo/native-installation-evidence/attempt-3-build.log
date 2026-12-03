@@ -1,0 +1,5 @@
+/home/runner/work/darling/darling/tools/upstream-sudo/installation-protection/probe.cpp: In function 'int idmappedClone(Fixture&, uid_t)':
+/home/runner/work/darling/darling/tools/upstream-sudo/installation-protection/probe.cpp:285:51: error: ignoring return value of 'ssize_t read(int, void*, size_t)' declared with attribute 'warn_unused_result' [-Werror=unused-result]
+  285 |             if (!error) { char ignored; (void)read(gateRead.fd(), &ignored, 1); }
+      |                                               ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors

@@ -1,0 +1,131 @@
+{
+  "scope": "Fortified real-source compilation and ordinary invocation refusals only",
+  "result": "PASS",
+  "elapsed_seconds": 6.171,
+  "build": {
+    "command": [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O1",
+      "-g",
+      "-D_FORTIFY_SOURCE=3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+      "-DINSTALLATION_FIXTURE_INC=\"/tmp/darling-installation-fortify-in0968tz/build/fixture.inc\"",
+      "-DSTARTUP_HELPERS_INC=\"/tmp/darling-installation-fortify-in0968tz/build/startup.inc\"",
+      "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/installation-protection/probe.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/protected-installation.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/startup-directories.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/prefix-setup.cpp",
+      "-lcrypto",
+      "-o",
+      "/tmp/darling-installation-fortify-in0968tz/build/probe"
+    ],
+    "binary_sha256": "0ebddbb5fbdc6ad1ab9c8e0d8a1f84399a3f77dcab21bd5714228bcdd8192459",
+    "fixture_bytes_sha256": "4dc5db6ab585bb76048fffc5aa365cf83f876a0a06ba96ea39cfa05ffdff8c44",
+    "startup_helpers_sha256": "0f21b1e3bfbec6f8009528c1b379d6aa1b3a8855d0ca9d609321e982386fbf5e"
+  },
+  "refusals": [
+    {
+      "arguments": [],
+      "exit_status": 2,
+      "stdout_empty": true,
+      "stderr_prefix": "refused:"
+    },
+    {
+      "arguments": [
+        "0",
+        "1"
+      ],
+      "exit_status": 2,
+      "stdout_empty": true,
+      "stderr_prefix": "refused:"
+    },
+    {
+      "arguments": [
+        "1000",
+        "0"
+      ],
+      "exit_status": 2,
+      "stdout_empty": true,
+      "stderr_prefix": "refused:"
+    },
+    {
+      "arguments": [
+        "1000",
+        "1000"
+      ],
+      "exit_status": 2,
+      "stdout_empty": true,
+      "stderr_prefix": "refused:"
+    },
+    {
+      "arguments": [
+        "1000",
+        "1000",
+        "extra"
+      ],
+      "exit_status": 2,
+      "stdout_empty": true,
+      "stderr_prefix": "refused:"
+    },
+    {
+      "arguments": [
+        "-1",
+        "1000"
+      ],
+      "exit_status": 2,
+      "stdout_empty": true,
+      "stderr_prefix": "refused:"
+    },
+    {
+      "arguments": [
+        "4294967295",
+        "1000"
+      ],
+      "exit_status": 2,
+      "stdout_empty": true,
+      "stderr_prefix": "refused:"
+    }
+  ],
+  "native_execution": "NOT_RUN",
+  "sudo_executed": false,
+  "mount_attempted": false,
+  "unshare_attempted": false,
+  "source_sha256": {
+    "tools/upstream-sudo/installation-protection/probe.cpp": "54b583b15c037ff07f25ec00b0ac821cfa1db11d09b7e5e698fd9600011bf221",
+    "tools/upstream-sudo/installation-protection/run.py": "49a9b7b5abb24a914fb3055b9cde3ac6435149e9ae6c5e2d02f62252766af18a",
+    "src/external/darlingserver/src/guest-metadata.cpp": "42609e0a9b6bdab9d2d936e2fbb9cdc159b7bc868d9c6e4f41354ba8f358c337",
+    "src/external/darlingserver/src/protected-installation.cpp": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+    "src/external/darlingserver/src/startup-directories.cpp": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+    "src/external/darlingserver/src/filesystem-object.cpp": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+    "src/external/darlingserver/src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "src/external/darlingserver/src/prefix-setup.cpp": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547",
+    "src/external/darlingserver/src/darlingserver.cpp": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640",
+    "src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp": "30bf3c8408d3ad0178b5bbe8593d9b0863d9e9995746626f39ede08045b71d4d",
+    "src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+    "src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+    "src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+    "src/external/darlingserver/internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/external/darlingserver/internal-include/darlingserver/prefix-setup.hpp": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292",
+    "src/external/darlingserver/internal-include/darlingserver/run-mode.hpp": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+    "src/external/darlingserver/tests/host/extract-static.sh": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16",
+    "cmake/darling_guest_metadata.cmake": "7bb8474814cb9c6f36483361412edd18858a803ba137196bf717c6a707204b48"
+  },
+  "work": "/tmp/darling-installation-fortify-in0968tz/build",
+  "logs": {
+    "build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "producer.log": {
+      "bytes": 472,
+      "sha256": "56a5e272b3dca2dbad9d415cd30fa5a7a0d44718831351d9168edf9c874a53ef"
+    }
+  }
+}

@@ -282,7 +282,16 @@ static int idmappedClone(Fixture& fixture, uid_t uid) {
             require(prctl(PR_SET_PDEATHSIG, SIGKILL, 0, 0, 0) == 0 && getppid() == parent, "idmap namespace lifetime");
             int error = unshare(CLONE_NEWUSER) == 0 ? 0 : errno;
             writeAll(readyWrite.fd(), &error, sizeof(error));
-            if (!error) { char ignored; (void)read(gateRead.fd(), &ignored, 1); }
+            if (!error) {
+                // The parent releases this namespace owner only by closing
+                // its write end. Signals do not release the gate, and data
+                // is not a valid completion message for this fixed protocol.
+                char unexpected;
+                ssize_t amount;
+                do { amount = read(gateRead.fd(), &unexpected, 1); } while (amount < 0 && errno == EINTR);
+                if (amount > 0) errno = EPROTO;
+                require(amount == 0, "namespace release pipe EOF");
+            }
             _exit(0);
         } catch (...) { _exit(1); }
     }

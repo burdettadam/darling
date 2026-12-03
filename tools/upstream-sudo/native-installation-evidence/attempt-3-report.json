@@ -1,0 +1,71 @@
+{
+  "build": null,
+  "cleanup_established": false,
+  "command": [
+    "/usr/bin/sudo",
+    "-n",
+    "--",
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "70",
+    "/home/runner/work/_temp/installation-protection-47045883061-1/probe",
+    "1001",
+    "1001"
+  ],
+  "context": {
+    "attempt": "1",
+    "cmake_executable": "/usr/bin/cmake",
+    "event_sha256": "f1f06170b0c2d09318ed859c0862fc126cbff6b7a7acaf211e045cdfce2dd0d3",
+    "kernel": "7.0.0-1020-azure",
+    "kernel_observation": {
+      "machine": "x86_64",
+      "release": "7.0.0-1020-azure",
+      "system": "Linux",
+      "version": "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026"
+    },
+    "native_gid": 1001,
+    "native_uid": 1001,
+    "ref": "refs/heads/test/sudo-installation-protection",
+    "repository": "burdettadam/darling",
+    "run_id": "47045883061",
+    "runner": "ubuntu-26.04"
+  },
+  "errors": [
+    "Command '['/usr/bin/c++', '-std=c++17', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-I/home/runner/work/darling/darling/src/external/darlingserver/internal-include', '-DINSTALLATION_FIXTURE_INC=\"/home/runner/work/_temp/installation-protection-47045883061-1/fixture.inc\"', '-DSTARTUP_HELPERS_INC=\"/home/runner/work/_temp/installation-protection-47045883061-1/startup.inc\"', '/home/runner/work/darling/darling/tools/upstream-sudo/installation-protection/probe.cpp', '/home/runner/work/darling/darling/src/external/darlingserver/src/guest-metadata.cpp', '/home/runner/work/darling/darling/src/external/darlingserver/src/protected-installation.cpp', '/home/runner/work/darling/darling/src/external/darlingserver/src/startup-directories.cpp', '/home/runner/work/darling/darling/src/external/darlingserver/src/filesystem-object.cpp', '/home/runner/work/darling/darling/src/external/darlingserver/src/utility.cpp', '/home/runner/work/darling/darling/src/external/darlingserver/src/prefix-setup.cpp', '-lcrypto', '-o', '/home/runner/work/_temp/installation-protection-47045883061-1/probe']' returned non-zero exit status 1."
+  ],
+  "log_sha256": {
+    "build.log": "5409ee35a822c8c24dd1ef10848646690517c63e3840401c72de467ad9f25ba1",
+    "producer.log": "1b6fc8c95b8a600f1c80da0043f575c8203d53eaa9d0d937a88d8f54bd4c15f5"
+  },
+  "missing_required_receipts": [
+    "all-native-children-reaped",
+    "cleanup",
+    "conflicting-held-hardlink-declarations",
+    "declared-child-through-writable-directory",
+    "kernel-overlay-capture",
+    "native-installation-protection",
+    "ordinary-owned-catalog",
+    "ordinary-owned-payload-node",
+    "protected-root-snapshot-and-final-directory",
+    "writable-catalog-directory",
+    "writable-intermediate-parent",
+    "writable-lower-root"
+  ],
+  "native_execution": "NOT_RUN",
+  "observations": [],
+  "production_protected_snapshot_observed": false,
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "result": "FAIL",
+  "stage": "build",
+  "status": null
+}

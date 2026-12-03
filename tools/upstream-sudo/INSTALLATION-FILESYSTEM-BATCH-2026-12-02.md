@@ -231,6 +231,18 @@ uses Ubuntu's ordinary CMake package under `/usr/bin`, installed with bounded
 apt commands on the same disposable runner. The controller's protection and
 qualification requirements are unchanged.
 
+The third bounded attempt, [run 47045883061, attempt 1](https://github.com/burdettadam/darling/actions/runs/47045883061),
+used source `e1ec4393d337343c35a4644b733cf47b2246559f`. Tool setup and the actual
+producer passed. Strict compilation then rejected an ignored pipe-read return
+in the native fixture, so native execution remained `NOT_RUN`. Its
+[report](native-installation-evidence/attempt-3-report.json), raw log, source/tool
+inventories and build output are retained separately. The corrected namespace
+release handshake requires EOF, retries interrupted reads and rejects data or
+other errors. Fortified strict local compilation and seven ordinary refusals
+passed in 6.171 seconds; the [record](native-installation-evidence/fortified-local.json)
+binds exact production-source hashes and the executable. Native protection
+criteria remain unchanged.
+
 ## Remaining work and qualification
 
 No full Darling build or guest CI was launched for this local increment.
