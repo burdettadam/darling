@@ -1,0 +1,282 @@
+{
+  "schema": "darling.normal-cli-metadata-census/v1",
+  "root": "a7eac2af4fd151dc38c8e65808a3fdc6414c5b67",
+  "server": "b29c2f45acc64e306f4753814829a24d3c818f01",
+  "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+  "profile": {
+    "components": "cli",
+    "architecture": "x86_64",
+    "build_type": "Release",
+    "prefix": "/usr",
+    "swift": false,
+    "metal": false
+  },
+  "build": {
+    "status": "passed",
+    "seconds": 185.51,
+    "jobs": 2,
+    "reserve_bytes": 3221225472,
+    "incremental": true,
+    "source_unchanged": true,
+    "log_sha256": "70c4d23078f272708ed1c03c88654fe907b97d7cf5440ea4c39f6ed542bc97e4"
+  },
+  "install": {
+    "status": "passed",
+    "seconds": 8.019,
+    "source_unchanged": true,
+    "log_sha256": "4cf258f0fd3433bee3e3372d0592ccda0d21a13bdc8c35472e488b22562b8962",
+    "cmake_warning_count": 0
+  },
+  "namespace": {
+    "entries": 11847,
+    "types": {
+      "directory": 993,
+      "file": 9578,
+      "symlink": 1276
+    },
+    "declared_paths": 9640,
+    "undeclared_paths": 2207,
+    "declarations_absent_from_stage": 0,
+    "duplicate_declarations": 0,
+    "shape_mismatches": 0,
+    "unique_native_objects_including_root": 11848,
+    "hardlink_alias_groups": 0,
+    "regular_file_logical_bytes": 269552627,
+    "image_entry_limit": 16384,
+    "authority_object_limit": 16385,
+    "fits_image_entry_limit": true,
+    "fits_authority_object_limit": true
+  },
+  "catalogs": [
+    {
+      "name": "cli.json",
+      "component": "cli",
+      "sha256": "b02d6192ae04830ef9654bdc3e71fcad90cfc250b14eaa2b7443942ee2e6aef8",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 1365
+    },
+    {
+      "name": "cli_gui_common.json",
+      "component": "cli_gui_common",
+      "sha256": "5fa8507faa28ba648480ccf0a13a159303fd5915025ed539acc41e68857c2219",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 388
+    },
+    {
+      "name": "cli_python_common.json",
+      "component": "cli_python_common",
+      "sha256": "848cb14e0e28106d37135a7625a59aaf8c0b96a72227fc9c207a0e3551551131",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 2017
+    },
+    {
+      "name": "core.json",
+      "component": "core",
+      "sha256": "4fdeac8305046894bfec9c4bdc386271e9d4775ba1ba0606fbbd84641b91fadf",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 4589
+    },
+    {
+      "name": "core_native.json",
+      "component": "core_native",
+      "sha256": "70c1a3fd921759a46e977c6d7d11b6860a1ea72e144f329dbbcd9cd6acabd336",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 3
+    },
+    {
+      "name": "system.json",
+      "component": "system",
+      "sha256": "fe9f21c2692aae3de780f18b399b8a55ed49e4293497ec53a1a1aafd4b089fad",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 1278
+    }
+  ],
+  "payloads": {
+    "regular_files": 7808,
+    "sha256": "d641102331705df155ce82b54cce773b70b2393bedff7d1ad33343df72a1f0ee"
+  },
+  "native_server": {
+    "bytes": 2685104,
+    "sha256": "6a87cd4411c166497f41904b9896be59a7dc9f4060c434eb48ad904714cf9b0d",
+    "matches_build_output": true,
+    "executed": false
+  },
+  "remaining_producer_resolution": {
+    "one-producer": 2023,
+    "unresolved": 182,
+    "multiple-producers": 2
+  },
+  "largest_remaining_producers": [
+    {
+      "component": "system",
+      "file": "src/external/files/CMakeLists.txt",
+      "paths": 353
+    },
+    {
+      "component": "system",
+      "file": "src/external/openssl_certificates/CMakeLists.txt",
+      "paths": 307
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "paths": 101
+    },
+    {
+      "component": "cli",
+      "file": "src/external/misc_cmds/CMakeLists.txt",
+      "paths": 71
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "paths": 69
+    },
+    {
+      "component": "cli",
+      "file": "src/external/text_cmds/CMakeLists.txt",
+      "paths": 66
+    },
+    {
+      "component": "system",
+      "file": "src/external/liblzma/CMakeLists.txt",
+      "paths": 64
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libpcap/CMakeLists.txt",
+      "paths": 59
+    },
+    {
+      "component": "cli",
+      "file": "src/external/pcre/CMakeLists.txt",
+      "paths": 55
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "paths": 54
+    },
+    {
+      "component": "core",
+      "file": "src/external/usertemplate/CMakeLists.txt",
+      "paths": 53
+    },
+    {
+      "component": "system",
+      "file": "src/external/swift/prebuilt_install.cmake",
+      "paths": 40
+    }
+  ],
+  "delta_from_c91f648": {
+    "added_paths": 0,
+    "removed_paths": 0,
+    "changed_paths": 11
+  },
+  "preservation": {
+    "exact_clean_selected_repositories": 147,
+    "source_unchanged": true,
+    "old_evidence_files_unchanged": 30,
+    "historical_stage_path": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/stage-normal-cli-c91f648-attempt-1",
+    "historical_stage_preserved": true,
+    "root_head": "a7eac2af4fd151dc38c8e65808a3fdc6414c5b67",
+    "main_root_modified": false
+  },
+  "full_evidence": [
+    {
+      "file": "configure-1.json",
+      "bytes": 2503,
+      "sha256": "556e7b4d98bf7f7a617d5c69b2722ed53bdc440e0f36ed5d64c6c2c36305a529"
+    },
+    {
+      "file": "configure-1.log",
+      "bytes": 1244,
+      "sha256": "f3299253f57f7bc5d320da5f0ebb7ef6ea520779ee6cbf9bd0de19a2bb88f400"
+    },
+    {
+      "file": "source-switch.json",
+      "bytes": 3255,
+      "sha256": "114dbc41aedc5a9315836dbe8e6d66b3914b85d30018f26697f43499ce181c74"
+    },
+    {
+      "file": "source-pins-a7eac2a.json",
+      "bytes": 39406,
+      "sha256": "74d2ad71518f3465384274cd5777ffa3f5304470193939f10b578aaae761138a"
+    },
+    {
+      "file": "full-normal-cli-a7eac2a-attempt-1.json",
+      "bytes": 4095,
+      "sha256": "4f1012570914af939adf1f76c8d4cf8ff2f812fb5281de555e46b528ff9049fa"
+    },
+    {
+      "file": "full-normal-cli-a7eac2a-attempt-1.log",
+      "bytes": 304389,
+      "sha256": "70c4d23078f272708ed1c03c88654fe907b97d7cf5440ea4c39f6ed542bc97e4"
+    },
+    {
+      "file": "stage-normal-cli-a7eac2a-attempt-1.json",
+      "bytes": 2112,
+      "sha256": "62bdeb07ac63a6a8f84d35c732e53d47275fe0786a0933fed75b885a8dbdf956"
+    },
+    {
+      "file": "stage-normal-cli-a7eac2a-attempt-1.log",
+      "bytes": 1794039,
+      "sha256": "4cf258f0fd3433bee3e3372d0592ccda0d21a13bdc8c35472e488b22562b8962"
+    },
+    {
+      "file": "configured-inventory-a7eac2a.json",
+      "bytes": 4559364,
+      "sha256": "759b8f5304e2495ac5932b189ae4bae2adf932f816b2d2df001032edd49327cc"
+    },
+    {
+      "file": "staged-namespace-a7eac2a.json",
+      "bytes": 4231727,
+      "sha256": "094b8df404d357a4041e9c7c1a05e10cdb34be91dada2673e82bda74898442bd"
+    },
+    {
+      "file": "staged-distribution-a7eac2a-summary.json",
+      "bytes": 139873,
+      "sha256": "c2d1b399dab9c52b2bb6c3ac8507f3c2ffdbf020f71bcfdd78f30eadf6dfa6a0"
+    },
+    {
+      "file": "staged-distribution-a7eac2a-provenance.json",
+      "bytes": 1133415,
+      "sha256": "6f7c0d2a9459b950fe4a220d4b312d1512b6ee8136efd592966d099703c6b49c"
+    },
+    {
+      "file": "stage-delta-from-c91f648.json",
+      "bytes": 6295,
+      "sha256": "ee6a7ff4a95759dae94739758c8df085ff251f0cf886c166ef0c5a9e6416a10b"
+    },
+    {
+      "file": "post-stage-preservation-and-pins.json",
+      "bytes": 363,
+      "sha256": "0496748c5170ac398c6c9e2b69025c655cbfd1332c7f817f6cdc98c6cf8ef41f"
+    },
+    {
+      "file": "configured-policy-receipt.json",
+      "bytes": 1730,
+      "sha256": "78931a24b17fc9b686b767a22045e7d69983924dab73bc90507fbc49b20927ff"
+    },
+    {
+      "file": "historical-preservation.json",
+      "bytes": 7977,
+      "sha256": "0e66752d606e4d58c90812cdd42458d054f94dd8e29df3e70979cb4805eb3e89"
+    }
+  ],
+  "qualifications": {
+    "system_installation": false,
+    "installed_program_execution": false,
+    "guest_execution": false,
+    "runtime_admitted": false,
+    "complete_guest_metadata": false,
+    "sudo_replacement": "NOT_QUALIFIED"
+  },
+  "full_evidence_directory": "/workspace/scratch/79e0bb195ad2/normal-cli-a7eac2a"
+}
