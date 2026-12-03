@@ -1,0 +1,10 @@
+{
+  "before_targets": 1210,
+  "after_targets": 1210,
+  "changed_targets": [
+    "bsdln"
+  ],
+  "added_targets": [],
+  "removed_targets": [],
+  "guest_global_flags_changed": false
+}

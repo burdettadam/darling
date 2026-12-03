@@ -1,0 +1,160 @@
+{
+  "schema": "darling.normal-cli-source-switch/v1",
+  "time_utc": "2026-12-03T16:59:25.629002+00:00",
+  "root_expected": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "server_expected": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "commands": [
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.886
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.007
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "8abd51e0f474023d78476c03df3f203709f35a96\n",
+      "stderr": "",
+      "seconds": 0.002
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5\n",
+      "stderr": "",
+      "seconds": 0.002
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "argv": [
+        "git",
+        "-c",
+        "submodule.recurse=false",
+        "checkout",
+        "--detach",
+        "a42a3ddc9310b538eb83234e76d61830bbd91387"
+      ],
+      "exit_code": 0,
+      "stdout": "M\tsrc/external/darlingserver\n",
+      "stderr": "Previous HEAD position was 8abd51e0f Compose retained filesystem mutations and explicit installation metadata\nHEAD is now at a42a3ddc9 Join published generation authority and explicit installation policy\n",
+      "seconds": 1.043
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "argv": [
+        "git",
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "72313679a4577ad48d40ca9fcd19a45e1035b99c"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.056
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "argv": [
+        "git",
+        "-c",
+        "submodule.recurse=false",
+        "checkout",
+        "--detach",
+        "72313679a4577ad48d40ca9fcd19a45e1035b99c"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Previous HEAD position was a85ae96 Apply filesystem mutations through retained pathname selections\nHEAD is now at 7231367 Consume published generations through a retained read-only authority\n",
+      "seconds": 0.013
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "a42a3ddc9310b538eb83234e76d61830bbd91387\n",
+      "stderr": "",
+      "seconds": 0.002
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "72313679a4577ad48d40ca9fcd19a45e1035b99c\n",
+      "stderr": "",
+      "seconds": 0.002
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "stdout": "ae65fac6d1916a18b34112675ebea02fa66a5345\n",
+      "stderr": "",
+      "seconds": 0.002
+    },
+    {
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-source",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.858
+    }
+  ],
+  "system_installation": false,
+  "guest_execution": false,
+  "code_changes": false,
+  "old_root": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "old_server": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "root_actual": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "server_actual": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "root_tree": "ae65fac6d1916a18b34112675ebea02fa66a5345",
+  "root_status": "",
+  "completed": true
+}

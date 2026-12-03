@@ -1,0 +1,34 @@
+{
+  "kind": "independent-read-only-setcap-stage-guard-review",
+  "status": "APPROVED",
+  "sources": [
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/cmake/setcap.cmake",
+      "bytes": 342,
+      "sha256": "38218d414dbdb52f997a38ee876cbca7340b53b0dccdab7a3146553cb0216892"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/staged-setcap-candidate/cmake/setcap.cmake",
+      "bytes": 1099,
+      "sha256": "fd52f7ad0079865f4f1af4c09771862d2f267a9417bb1f93b8cb4db28f3b5a03"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/staged-setcap-candidate/tests/setcap-install.py",
+      "bytes": 12231,
+      "sha256": "68ffefbcf8166b6f4caef1a08ca8daff72cd7b9cb6092a3702422d4b8614727a"
+    }
+  ],
+  "checks": [
+    "Install-time exact empty-string comparison preserves the live callback for unset/empty DESTDIR and skips all nonempty strings, including CMake false-like values.",
+    "Conditional wraps only execute_process and its warning; no return() can skip subsequent install rules.",
+    "Live configured tool, caps and final target are each one literal argument, with backslash/quote/dollar escaping; generated text preserves the prior leading-slash target spelling.",
+    "install(CODE) remains in the current default component; no explicit component override or global policy change.",
+    "Nonzero/missing live command keeps warning-only behavior.",
+    "New driver uses a private recording executable and tiny native stand-in; it tests actual FSEvents tail, staged continuation, live argument fidelity, late DESTDIR decisions, component exclusion and failure warning."
+  ],
+  "limits": [
+    "This is source review, not an independent execution of the nine controls.",
+    "No capability request, daemon execution or native privilege action was performed."
+  ],
+  "blocking_findings": []
+}

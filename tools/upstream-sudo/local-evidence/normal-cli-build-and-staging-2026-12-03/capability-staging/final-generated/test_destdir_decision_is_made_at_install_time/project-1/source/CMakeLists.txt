@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.13)
+project(setcap_install_fixture NONE)
+set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli_gui_common)
+set(CMAKE_MODULE_PATH [=[/workspace/scratch/77906fa79d60/staged-setcap-candidate/cmake]=])
+set(SETCAP_EXECUTABLE [=[/tmp/darling-setcap-install-qgdyd01n/project-1/record-setcap]=])
+include(setcap)
+setcap([=[libexec/darling/usr/sbin/fseventsd]=] [=[cap_sys_admin+ep]=])
+install(CODE [==[file(WRITE [=[/tmp/darling-setcap-install-qgdyd01n/project-1/build/callback-continued.txt]=] continued)]==])

@@ -1,0 +1,25 @@
+test_actual_callback_preserves_unstaged_private_prefix_arguments (driver.SetcapInstallation.test_actual_callback_preserves_unstaged_private_prefix_arguments) ... ok
+test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install (driver.SetcapInstallation.test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install) ... FAIL
+
+======================================================================
+FAIL: test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install (driver.SetcapInstallation.test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/staged-setcap-candidate/tests/setcap-install.py", line 150, in test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install
+    self.assertEqual(self.calls(project), [])
+AssertionError: Lists differ: [['cap_sys_admin+ep', '/tmp/darling-setcap[144 chars]sd']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['cap_sys_admin+ep', '/tmp/darling-setcap-install-58o1jkhh/private stage with spaces//tmp/darling-setcap-install-58o1jkhh/project-1/private final prefix/libexec/darling/usr/sbin/fseventsd']
+
++ []
+- [['cap_sys_admin+ep',
+-   '/tmp/darling-setcap-install-58o1jkhh/private stage with '
+-   'spaces//tmp/darling-setcap-install-58o1jkhh/project-1/private final '
+-   'prefix/libexec/darling/usr/sbin/fseventsd']]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.740s
+
+FAILED (failures=1)

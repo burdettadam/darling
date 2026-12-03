@@ -151,12 +151,13 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 53)
-        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 181)
-        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 181)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 54)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 182)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 182)
         self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('framework_install_ownership', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('setcap_installation_staging', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_image_generation_authority', ledger.COMPONENT_HOST_CASES)
         self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
         self.assertIn('xnu_shared_path_operations', ledger.COMPONENT_HOST_CASES)
@@ -189,19 +190,19 @@ class LedgerControls(unittest.TestCase):
                                  + ('unrelated-control',))
                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
-    def test_third_batch_focused_cases_keep_profiles_native_tools_and_sanitizer_selection(self):
+    def test_focused_installation_and_generation_cases_keep_profiles_native_tools_and_sanitizer_selection(self):
         spec = importlib.util.spec_from_file_location('focused_host_runner', Path(ledger.__file__).with_name('run-local-checks.py'))
         runner = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(runner)
         tools = {'python': {'path': '/native/python with spaces'}, 'sh': {'path': '/bin/sh'},
                  'cmake': {'path': '/native/cmake with spaces'}}
-        metadata_names = {'installed_library_metadata', 'framework_install_ownership'}
+        metadata_names = {'installed_library_metadata', 'framework_install_ownership', 'setcap_installation_staging'}
         generation_name = 'darlingserver_image_generation_authority'
         for sanitize in (False, True):
             with self.subTest(sanitize=sanitize):
                 cases = runner.cases(runner.PROFILES, tools, sanitize)
-                self.assertEqual(len(cases), 51)
-                self.assertEqual(len({case['name'] for case in cases}), 51)
+                self.assertEqual(len(cases), 52)
+                self.assertEqual(len({case['name'] for case in cases}), 52)
                 by_name = {case['name']: case for case in cases}
                 for name in metadata_names | {generation_name}:
                     case = by_name[name]

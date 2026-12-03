@@ -1,0 +1,346 @@
+test_actual_callback_preserves_unstaged_private_prefix_arguments (__main__.SetcapInstallation.test_actual_callback_preserves_unstaged_private_prefix_arguments) ... ok
+test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install (__main__.SetcapInstallation.test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install) ... ok
+test_callback_failure_keeps_warning_and_continues (__main__.SetcapInstallation.test_callback_failure_keeps_warning_and_continues) ... ok
+test_component_selection_preserves_callback_assignment (__main__.SetcapInstallation.test_component_selection_preserves_callback_assignment) ... ok
+test_destdir_decision_is_made_at_install_time (__main__.SetcapInstallation.test_destdir_decision_is_made_at_install_time) ... ok
+test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text (__main__.SetcapInstallation.test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text) ... ok
+test_explicit_empty_destdir_keeps_live_callback (__main__.SetcapInstallation.test_explicit_empty_destdir_keeps_live_callback) ... ok
+test_live_command_prefix_path_and_capabilities_are_literal_arguments (__main__.SetcapInstallation.test_live_command_prefix_path_and_capabilities_are_literal_arguments) ... FAIL
+test_missing_live_tool_warns_but_staging_never_invokes_it (__main__.SetcapInstallation.test_missing_live_tool_warns_but_staging_never_invokes_it) ... ok
+
+======================================================================
+FAIL: test_live_command_prefix_path_and_capabilities_are_literal_arguments (__main__.SetcapInstallation.test_live_command_prefix_path_and_capabilities_are_literal_arguments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/staged-setcap-candidate/tests/setcap-install.py", line 171, in test_live_command_prefix_path_and_capabilities_are_literal_arguments
+    self.install(project)
+  File "/workspace/scratch/77906fa79d60/staged-setcap-candidate/tests/setcap-install.py", line 117, in install
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : CMake Warning (author) at project-1/build/cmake_install.cmake:5:
+  Syntax Warning in cmake code at column 157
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:7:
+  Syntax Warning in cmake code at column 23
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:7:
+  Syntax Warning in cmake code at column 75
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:12:
+  Syntax Warning in cmake code at column 27
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:12:
+  Syntax Warning in cmake code at column 45
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:13:
+  Syntax Warning in cmake code at column 39
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:13:
+  Syntax Warning in cmake code at column 52
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:15:
+  Syntax Warning in cmake code at column 36
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:17:
+  Syntax Warning in cmake code at column 19
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:17:
+  Syntax Warning in cmake code at column 74
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:23:
+  Syntax Warning in cmake code at column 21
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:23:
+  Syntax Warning in cmake code at column 56
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:24:
+  Syntax Warning in cmake code at column 34
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:24:
+  Syntax Warning in cmake code at column 46
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:32:
+  Syntax Warning in cmake code at column 32
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:32:
+  Syntax Warning in cmake code at column 33
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:37:
+  Syntax Warning in cmake code at column 29
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:37:
+  Syntax Warning in cmake code at column 34
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:40:
+  Syntax Warning in cmake code at column 38
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:40:
+  Syntax Warning in cmake code at column 52
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:41:
+  Syntax Warning in cmake code at column 7
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:41:
+  Syntax Warning in cmake code at column 32
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:43:
+  Syntax Warning in cmake code at column 13
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:43:
+  Syntax Warning in cmake code at column 164
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:43:
+  Syntax Warning in cmake code at column 167
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:44:
+  Syntax Warning in cmake code at column 12
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:48:
+  Syntax Warning in cmake code at column 21
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:48:
+  Syntax Warning in cmake code at column 54
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:48:
+  Syntax Warning in cmake code at column 55
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:53:
+  Syntax Warning in cmake code at column 38
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:53:
+  Syntax Warning in cmake code at column 52
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:57:
+  Syntax Warning in cmake code at column 17
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:57:
+  Syntax Warning in cmake code at column 23
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:58:
+  Syntax Warning in cmake code at column 9
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:58:
+  Syntax Warning in cmake code at column 40
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:60:
+  Syntax Warning in cmake code at column 15
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:60:
+  Syntax Warning in cmake code at column 94
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:61:
+  Syntax Warning in cmake code at column 7
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:61:
+  Syntax Warning in cmake code at column 40
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:64:
+  Syntax Warning in cmake code at column 39
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:64:
+  Syntax Warning in cmake code at column 57
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:65:
+  Syntax Warning in cmake code at column 33
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:65:
+  Syntax Warning in cmake code at column 80
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:67:
+  Syntax Warning in cmake code at column 38
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:67:
+  Syntax Warning in cmake code at column 64
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:68:
+  Syntax Warning in cmake code at column 33
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:68:
+  Syntax Warning in cmake code at column 77
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:72:
+  Syntax Warning in cmake code at column 31
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:72:
+  Syntax Warning in cmake code at column 51
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:76:
+  Syntax Warning in cmake code at column 15
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:76:
+  Syntax Warning in cmake code at column 93
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at project-1/build/cmake_install.cmake:77:
+  Syntax Warning in cmake code at column 7
+
+  Argument not separated from preceding token by whitespace.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Error at project-1/build/cmake_install.cmake:79:
+  Parse error.  Function missing ending ")".  Instead found unterminated
+  string with text ")
+
+  endif()
+
+  ".
+
+
+CMake Error: Error processing file: /tmp/darling setcap install 6szexagn/project-1/build/cmake_install.cmake
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.056s
+
+FAILED (failures=1)

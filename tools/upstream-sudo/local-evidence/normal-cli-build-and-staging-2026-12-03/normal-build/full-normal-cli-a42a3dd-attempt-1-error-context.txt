@@ -1,0 +1,11 @@
+[  0%] Building C object src/bsdln/CMakeFiles/bsdln.dir/ln.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/bsdln/ln.c:45:10: fatal error: 'bsd/string.h' file not found
+   45 | #include <bsd/string.h>
+      |          ^~~~~~~~~~~~~~
+1 error generated.
+[  0%] Built target x86_64-apple-darwin20-ld
+gmake[2]: *** [src/bsdln/CMakeFiles/bsdln.dir/build.make:79: src/bsdln/CMakeFiles/bsdln.dir/ln.c.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:12897: src/bsdln/CMakeFiles/bsdln.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[  0%] Built target x86_64-apple-darwin20-ar
+gmake: *** [Makefile:146: all] Error 2

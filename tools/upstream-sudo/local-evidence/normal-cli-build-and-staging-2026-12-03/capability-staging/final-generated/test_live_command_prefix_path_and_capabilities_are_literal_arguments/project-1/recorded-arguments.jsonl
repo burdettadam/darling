@@ -1,0 +1,1 @@
+["cap_sys_admin+ep; literal \"cap\" $cash ${UNSET} $(touch NEVER)", "//tmp/darling-setcap-install-4_rtj6ne/prefix \" ; $cash ${UNSET} $(touch NEVER) `touch NEVER`/path with \"quotes\"; $cash ${UNSET} \\ backslash\nand newline"]

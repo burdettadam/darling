@@ -177,6 +177,7 @@ COMPONENT_HOST_CASES = (
     "framework_resource_metadata",
     "installed_library_metadata",
     "framework_install_ownership",
+    "setcap_installation_staging",
     "darlingserver_guest_metadata",
     "mldr_exec_transition",
     "mldr_xnu_exec_transition",

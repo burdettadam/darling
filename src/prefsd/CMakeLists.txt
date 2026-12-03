@@ -18,5 +18,12 @@ target_compile_definitions(darling-prefsd PRIVATE
 )
 target_link_libraries(darling-prefsd CoreFoundation)
 
-install(TARGETS darling-prefsd DESTINATION libexec/darling/usr/libexec)
-install(FILES org.darlinghq.prefsd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)
+install(TARGETS darling-prefsd DESTINATION libexec/darling/usr/libexec
+	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+	COMPONENT core)
+darling_declare_guest_metadata(PATH usr/libexec/darling-prefsd TYPE file
+	UID 0 GID 0 MODE 0755 COMPONENT core)
+install(FILES org.darlinghq.prefsd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons
+	PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ COMPONENT core)
+darling_declare_guest_metadata(PATH System/Library/LaunchDaemons/org.darlinghq.prefsd.plist TYPE file
+	UID 0 GID 0 MODE 0644 COMPONENT core)

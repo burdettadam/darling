@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/tests/acceptance.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "seconds": 4.13076960399485,
+  "before": {
+    "CMakeLists.txt": "edcd1be7f8ca4420e4750e1c9980d64f871c13fbadecc60bb49d53354966d0ac",
+    "tools/upstream-sudo/run-local-checks.py": "59b62a791f73b60d0f35f7715b28d55698d61bfce7b130116b6687df6e0a5a5c",
+    "tools/upstream-sudo/acceptance.py": "1a6bcf5e29bfbedf19835f46e325a3a059daaf51b9c027bb8798694028adeb84",
+    "tools/upstream-sudo/tests/acceptance.py": "db872dcafcc70b9fcd7e6714cb87bfb0667a2502cc652e20861faaa8cdb7235f"
+  },
+  "after": {
+    "CMakeLists.txt": "edcd1be7f8ca4420e4750e1c9980d64f871c13fbadecc60bb49d53354966d0ac",
+    "tools/upstream-sudo/run-local-checks.py": "59b62a791f73b60d0f35f7715b28d55698d61bfce7b130116b6687df6e0a5a5c",
+    "tools/upstream-sudo/acceptance.py": "1a6bcf5e29bfbedf19835f46e325a3a059daaf51b9c027bb8798694028adeb84",
+    "tools/upstream-sudo/tests/acceptance.py": "db872dcafcc70b9fcd7e6714cb87bfb0667a2502cc652e20861faaa8cdb7235f"
+  },
+  "source_stable": true,
+  "log_sha256": "39ee662f501254092be20b1c523769a225d18f88916abc8bea634ecf87ac6653"
+}

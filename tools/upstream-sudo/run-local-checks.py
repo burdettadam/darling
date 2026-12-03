@@ -43,6 +43,7 @@ def source_state(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
                         "tests/framework-resource-metadata.py", "tests/installed-library-metadata.py",
                         "tests/framework-install-ownership.py", "tests/image-generation-authority.py",
+                        "tests/setcap-install.py", "src/bsdln/CMakeLists.txt", "src/bsdln/ln.c",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
                         "tests/package-metadata.py", "tests/package-metadata-triggers.py",
                         "tests/image-generation.py", "tests/complete-image-envelope.py", "tools/install",
@@ -53,6 +54,10 @@ def source_state(profiles):
                         "src/launchd/src/CMakeLists.txt", "src/launchd/support/CMakeLists.txt",
                         "src/PlistBuddy/CMakeLists.txt", "src/PlistBuddy/PlistBuddy.8",
                         "src/eventmonitor/CMakeLists.txt", "src/eventmonitor/org.darlinghq.eventmonitor.plist",
+                        "src/prefsd/CMakeLists.txt", "src/prefsd/org.darlinghq.prefsd.plist",
+                        "src/runningboardd/CMakeLists.txt", "src/runningboardd/com.apple.runningboard.plist",
+                        "src/usernoted/CMakeLists.txt", "src/usernoted/com.apple.usernoted.plist",
+                        "src/mediaremoted/CMakeLists.txt", "src/mediaremoted/com.apple.mediaremoted.plist",
                         "src/startup/CMakeLists.txt", "src/startup/binfmt/darling-host.conf.in",
                         "src/shellspawn/CMakeLists.txt", "src/shellspawn/org.darlinghq.shellspawn.plist",
                         "src/startup/mldr/CMakeLists.txt", "src/tools/CMakeLists.txt",
@@ -188,6 +193,7 @@ def cases(profiles, tools, sanitize):
         add("framework_resource_metadata", "tests/framework-resource-metadata.py")
         add("installed_library_metadata", "tests/installed-library-metadata.py", environment={"CMAKE": cmake})
         add("framework_install_ownership", "tests/framework-install-ownership.py", environment={"CMAKE": cmake})
+        add("setcap_installation_staging", "tests/setcap-install.py", environment={"CMAKE": cmake})
         add("guest_metadata_payloads", "tests/guest-metadata-payloads.py")
         add("direct_uninstall", "tests/direct-uninstall.py")
         add("package_metadata", "tests/package-metadata.py")

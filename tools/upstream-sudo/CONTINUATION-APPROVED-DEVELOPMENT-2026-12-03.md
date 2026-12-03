@@ -5,6 +5,16 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
+The latest [native-build and staging continuation](NATIVE-BUILD-AND-STAGING-RESULTS-2026-12-03.md)
+records the actual normal configuration at published `a42a3dd`, the first full
+build's missing libbsd header failure, and its validated target-scoped dependency
+correction. It also makes native capability assignment skip packaging stages and
+authors eight selected daemon/plist entries. The affected metadata profile passes
+**12/12 drivers** with **184 unchanged scoped inputs**; acceptance passes
+**76/76**. The expanded declaration driver passes **55 methods**, and capability
+staging passes **9**. Whole-image build/install and guest runtime qualification
+remain separate requirements.
+
 The current [generation and installation composition](GENERATION-AND-INSTALLATION-RESULTS-2026-12-03.md)
 adds server `72313679a4577ad48d40ca9fcd19a45e1035b99c`: an actual publisher-output
 reader and fresh read-only development authority, with explicit native identity
@@ -281,7 +291,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **181 unique host test names** and
+Future complete compositions require **182 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.

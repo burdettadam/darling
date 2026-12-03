@@ -1,0 +1,14 @@
+{
+  "time_utc": "2026-12-03T17:04:45.391068+00:00",
+  "root_head": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "root_status": " M src/bsdln/CMakeLists.txt\n",
+  "overlay_files": {
+    "src/bsdln/CMakeLists.txt": "c42e088d556ece7cfae12947db91f5fd6279b8a6c8ee11735f8240a52aed610b"
+  },
+  "patch_sha256": "1ae9a7bd7cd24441c23607a40c2cc6bcdfeaf2ecbe930b685fabc4608793568c",
+  "documentation": [
+    "https://cmake.org/cmake/help/v3.31/module/FindPkgConfig.html",
+    "https://cmake.org/cmake/help/v3.31/command/target_link_libraries.html"
+  ],
+  "scope": "Native bsdln dependency usage requirements only; existing Android guard retained; no global native include or linker flags."
+}

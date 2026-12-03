@@ -1,0 +1,355 @@
+{
+  "root_head": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "prior_scope_sha256": "0890517443b73f1f308c1877c8f0038af48e151bd775e2f1b84e162ff95a17dd",
+  "repositories": [
+    {
+      "repository": "src/external/openjdk",
+      "patterns_unchanged": true,
+      "links": [
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFThread.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFAssert.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFException.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFJObjectWrapper.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFPath.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFNumber.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFAutoreleasePool.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFDate.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFTypeCoercion.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFJNI.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFRunLoop.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JavaNativeFoundation.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFRunnable.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFObject.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFString.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        }
+      ]
+    },
+    {
+      "repository": "src/external/WebKit",
+      "patterns_unchanged": true,
+      "links": [
+        {
+          "path": "darling/include/JavaScriptCore/JSValue.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSObjectRef.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSExport.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSTypedArray.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSContext.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSVirtualMachine.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JavaScriptCore.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/WebKitAvailability.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSBase.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSStringRefCF.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSStringRef.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JavaScript.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSValueRef.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSContextRef.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSManagedValue.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        }
+      ]
+    },
+    {
+      "repository": "src/external/metal",
+      "patterns_unchanged": true,
+      "links": []
+    },
+    {
+      "repository": "src/external/ruby",
+      "patterns_unchanged": true,
+      "links": [
+        {
+          "path": "darling/include/ruby/ruby.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/missing.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/oniguruma.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/win32.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/io.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/backward.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/thread.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/regex.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/vm.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/re.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/onigmo.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/st.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/intern.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/version.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/thread_native.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/encoding.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/ruby.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/debug.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/defines.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/config.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/subst.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/util.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        },
+        {
+          "path": "darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby.h",
+          "target_unchanged": true,
+          "exists": true,
+          "within_repository": true
+        }
+      ]
+    }
+  ],
+  "all_pass": true,
+  "note": "Exact clean provider pins and unchanged sparse patterns retain prior materialized-file and LFS scope; all retained symlinks rechecked."
+}

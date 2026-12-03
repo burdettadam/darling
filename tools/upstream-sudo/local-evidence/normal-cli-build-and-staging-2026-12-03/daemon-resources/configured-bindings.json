@@ -1,0 +1,368 @@
+{
+  "source_assessment": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-install-stage-assessment.json",
+    "sha256": "8b06cf1dfc392336b75c0ea8a5cb05c67434657b62a5f164f33ff802ea492e95"
+  },
+  "inventory": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-inventory-8abd.json",
+    "sha256": "7e7f7ace39721f4dff260bc02e80cecba85e29866b3b940445c0504a1798a029",
+    "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+    "profile": {
+      "COMPONENTS": "cli",
+      "selected_families": [
+        "cli",
+        "system",
+        "core"
+      ],
+      "architecture": "x86_64",
+      "build_type": "Release",
+      "install_prefix": "/usr",
+      "SWIFT_TOOLCHAIN": false,
+      "ENABLE_METAL": false
+    }
+  },
+  "unit_predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "selection_source": "baseline-source/src/CMakeLists.txt",
+  "existing_ancestor_owner": "baseline-source/CMakeLists.txt",
+  "selected_targets": [
+    {
+      "name": "darling-prefsd",
+      "id": "darling-prefsd::@3eea83d2c57b4344a2ce",
+      "type": "EXECUTABLE",
+      "source_directory": "src/prefsd",
+      "build_directory": "src/prefsd",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/prefsd/darling-prefsd",
+          "exists": false,
+          "bytes": null
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "mediaremoted",
+      "id": "mediaremoted::@ccbe20d82d58a41bd451",
+      "type": "EXECUTABLE",
+      "source_directory": "src/mediaremoted",
+      "build_directory": "src/mediaremoted",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/mediaremoted/mediaremoted",
+          "exists": false,
+          "bytes": null
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "runningboardd",
+      "id": "runningboardd::@096487348dec1fd68d23",
+      "type": "EXECUTABLE",
+      "source_directory": "src/runningboardd",
+      "build_directory": "src/runningboardd",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/runningboardd/runningboardd",
+          "exists": false,
+          "bytes": null
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "usernoted",
+      "id": "usernoted::@be3a7245de3c28384936",
+      "type": "EXECUTABLE",
+      "source_directory": "src/usernoted",
+      "build_directory": "src/usernoted",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/usernoted/usernoted",
+          "exists": false,
+          "bytes": null
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    }
+  ],
+  "selected_install_paths": [
+    {
+      "component": "core",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/darling-prefsd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/prefsd/darling-prefsd",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "darling-prefsd::@3eea83d2c57b4344a2ce",
+      "origin": [
+        {
+          "file": "src/prefsd/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/prefsd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "core",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/org.darlinghq.prefsd.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/prefsd/org.darlinghq.prefsd.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/prefsd/CMakeLists.txt",
+          "line": 22,
+          "command": "install"
+        },
+        {
+          "file": "src/prefsd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/runningboardd",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/runningboardd/runningboardd",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "runningboardd::@096487348dec1fd68d23",
+      "origin": [
+        {
+          "file": "src/runningboardd/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/runningboardd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.runningboard.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/runningboardd/com.apple.runningboard.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/runningboardd/CMakeLists.txt",
+          "line": 7,
+          "command": "install"
+        },
+        {
+          "file": "src/runningboardd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/usernoted",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/usernoted/usernoted",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "usernoted::@be3a7245de3c28384936",
+      "origin": [
+        {
+          "file": "src/usernoted/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/usernoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.usernoted.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/usernoted/com.apple.usernoted.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/usernoted/CMakeLists.txt",
+          "line": 17,
+          "command": "install"
+        },
+        {
+          "file": "src/usernoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/libexec/mediaremoted",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/mediaremoted/mediaremoted",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mediaremoted::@ccbe20d82d58a41bd451",
+      "origin": [
+        {
+          "file": "src/mediaremoted/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/mediaremoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli_gui_common",
+      "type": "file",
+      "destination": "/usr/libexec/darling/System/Library/LaunchDaemons/com.apple.mediaremoted.plist",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/mediaremoted/com.apple.mediaremoted.plist",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/mediaremoted/CMakeLists.txt",
+          "line": 17,
+          "command": "install"
+        },
+        {
+          "file": "src/mediaremoted/CMakeLists.txt"
+        }
+      ]
+    }
+  ],
+  "unchanged_producer_inputs": [
+    {
+      "path": "src/prefsd/CMakeLists.txt",
+      "sha256": "e03b16b12680f22fd0bbbdbaa913036f96fa5737743ad7e4c887e6ff7c34293f",
+      "unchanged_from_inventory_source": true
+    },
+    {
+      "path": "src/prefsd/org.darlinghq.prefsd.plist",
+      "sha256": "f831b005e456cd97cda73bb103d7a2155c1f6055572355c9a45e0fd351c0d8e4",
+      "unchanged_from_inventory_source": true
+    },
+    {
+      "path": "src/runningboardd/CMakeLists.txt",
+      "sha256": "2dc48574846ab1a118ab2bd2eabffadd3798781ff9998cddfa9e661f28cc1fed",
+      "unchanged_from_inventory_source": true
+    },
+    {
+      "path": "src/runningboardd/com.apple.runningboard.plist",
+      "sha256": "7cd4890d5b2e7234c21519d956e1597071fe62f32efe854d37d723ebc58c5145",
+      "unchanged_from_inventory_source": true
+    },
+    {
+      "path": "src/usernoted/CMakeLists.txt",
+      "sha256": "ed5151a7bc3beab81ff9e19f898075a0b5e576c6d14dc676f278fa71d2947ed0",
+      "unchanged_from_inventory_source": true
+    },
+    {
+      "path": "src/usernoted/com.apple.usernoted.plist",
+      "sha256": "77ed4b1e27a581f184eff5c5625627c1204bd896b5ba89a3e561b928a7435351",
+      "unchanged_from_inventory_source": true
+    },
+    {
+      "path": "src/mediaremoted/CMakeLists.txt",
+      "sha256": "6d31b188414dbf1d8fb1ec02905524d608704b81864326e91ab910ea35632362",
+      "unchanged_from_inventory_source": true
+    },
+    {
+      "path": "src/mediaremoted/com.apple.mediaremoted.plist",
+      "sha256": "018fe53881b6e96022494e84db9ed9a75f29d29094b9b20c54aff668572391cd",
+      "unchanged_from_inventory_source": true
+    }
+  ],
+  "generated_install_rules": [
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/prefsd/cmake_install.cmake",
+      "saved": "configured-generated/src/prefsd/cmake_install.cmake",
+      "bytes": 2881,
+      "sha256": "bb2c767163c71789103992cc99bbb4b32917404bc1a186987df71cb0cc6f34a7"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/runningboardd/cmake_install.cmake",
+      "saved": "configured-generated/src/runningboardd/cmake_install.cmake",
+      "bytes": 2943,
+      "sha256": "c07040161d5b21d0be447561d5d4a97055048bed044d4de554a9236e3aea1a50"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/usernoted/cmake_install.cmake",
+      "saved": "configured-generated/src/usernoted/cmake_install.cmake",
+      "bytes": 2900,
+      "sha256": "08a113158ff99aff7c0a15f2994396a11757bb51057e3169f9fdecb54671d6bc"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/mediaremoted/cmake_install.cmake",
+      "saved": "configured-generated/src/mediaremoted/cmake_install.cmake",
+      "bytes": 2933,
+      "sha256": "7edaf21d5d0b8b2058225a3167e16be500bd717231bc8c090c40ec5e59ef2cd1"
+    }
+  ],
+  "qualification": "Configured inventory and ordinary install rules, not guest execution or full-image completion."
+}

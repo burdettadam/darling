@@ -1,0 +1,18 @@
+{
+  "cmake/FindSetcap.cmake": {
+    "bytes": 235,
+    "sha256": "72b83d0daed3a940eb3cf58e50a43a9cedaab21f6b0e0fc42c1893d983eb012b"
+  },
+  "cmake/setcap.cmake": {
+    "bytes": 1099,
+    "sha256": "fd52f7ad0079865f4f1af4c09771862d2f267a9417bb1f93b8cb4db28f3b5a03"
+  },
+  "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt": {
+    "bytes": 743,
+    "sha256": "8bba713860e34fb5edbac74b0252a1763902ddc505c5f4e7906939c28aa2dc58"
+  },
+  "tests/setcap-install.py": {
+    "bytes": 12231,
+    "sha256": "68ffefbcf8166b6f4caef1a08ca8daff72cd7b9cb6092a3702422d4b8614727a"
+  }
+}

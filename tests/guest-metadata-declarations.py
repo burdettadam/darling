@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import plistlib
 import shutil
 import stat
 import subprocess
@@ -20,6 +21,12 @@ ANCESTOR_DIRECTORIES = {
     'bin', 'private/var/db', 'private/var/db/timezone', 'sbin',
     'usr/bin', 'usr/libexec', 'usr/libexec/darling', 'usr/sbin', 'usr/share',
 }
+DAEMON_RESOURCE_PRODUCERS = (
+    ('prefsd', 'darling-prefsd', 'org.darlinghq.prefsd.plist', 'core'),
+    ('runningboardd', 'runningboardd', 'com.apple.runningboard.plist', 'cli_gui_common'),
+    ('usernoted', 'usernoted', 'com.apple.usernoted.plist', 'cli_gui_common'),
+    ('mediaremoted', 'mediaremoted', 'com.apple.mediaremoted.plist', 'cli_gui_common'),
+)
 
 
 def literal(value):
@@ -799,6 +806,165 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 project = self.configure(self.complete_direct_install_fixture((component,)), finalize=False,
                                          expect=False, error_prefix='Complete image declarations:', minimum='3.14')
                 self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
+
+    def daemon_install_composition(self, *, common=True):
+        # Use the actual install/declaration tails and actual launch resources.
+        # Only the Mach-O build graph becomes tiny native executables; no daemon
+        # is executed. The common=False control models an unselected CLI/GUI family.
+        body = self.core_layout() + self.program_prelude()
+        for directory, target, resource, component in DAEMON_RESOURCE_PRODUCERS:
+            if component == 'cli_gui_common' and not common:
+                continue
+            body += ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ' + component + ')\n'
+                     'add_darling_executable(' + target + ')\n'
+                     'configure_file(' + literal(ROOT / 'src' / directory / resource)
+                     + ' "${CMAKE_CURRENT_SOURCE_DIR}/' + resource + '" COPYONLY)\n')
+            source = (ROOT / 'src' / directory / 'CMakeLists.txt').read_text()
+            body += source[source.index('install(TARGETS ' + target + ' DESTINATION'):] + '\n'
+        return body
+
+    def daemon_install_entries(self):
+        # Explicit project policy, never inferred from installed native files.
+        return {
+            'core': {
+                'usr/libexec/darling-prefsd': '0755',
+                'System/Library/LaunchDaemons/org.darlinghq.prefsd.plist': '0644',
+            },
+            'cli_gui_common': {
+                'usr/libexec/runningboardd': '0755',
+                'System/Library/LaunchDaemons/com.apple.runningboard.plist': '0644',
+                'usr/libexec/usernoted': '0755',
+                'System/Library/LaunchDaemons/com.apple.usernoted.plist': '0644',
+                'usr/libexec/mediaremoted': '0755',
+                'System/Library/LaunchDaemons/com.apple.mediaremoted.plist': '0644',
+            },
+        }
+
+    def test_daemon_resource_install_rules_preserve_components_bytes_and_modes(self):
+        self.assertNotEqual(os.geteuid(), 0, 'this control requires an ordinary native installer')
+        project = self.configure(self.daemon_install_composition())
+        self.build(project)
+        for _, target, resource, _ in DAEMON_RESOURCE_PRODUCERS:
+            (project.build / target).chmod(0o600)
+            (project.source / resource).chmod(0o600)
+        expected = self.daemon_install_entries()
+        self.assertEqual({path.stem for path in (project.build / 'guest-metadata').glob('*.json')}, set(expected))
+        catalogs = {component: self.catalog(project.build, component) for component in expected}
+        self.assertEqual({component: len(entries) for component, entries in catalogs.items()},
+                         {'core': 44, 'cli_gui_common': 6})
+        self.assertFalse(catalogs['core'].keys() & catalogs['cli_gui_common'].keys())
+        self.assertEqual(set(catalogs['cli_gui_common']), set(expected['cli_gui_common']))
+        self.assertTrue(ANCESTOR_DIRECTORIES <= catalogs['core'].keys())
+        for component, entries in expected.items():
+            for path, mode in entries.items():
+                self.assertEqual(catalogs[component][path],
+                                 {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': mode})
+        for component in (None, 'core', 'cli_gui_common', 'cli', 'core_native'):
+            with self.subTest(component=component):
+                destination = self.install(project, component)
+                lower = destination / 'libexec/darling'
+                metadata = destination / 'share/darling/guest-metadata'
+                selected = set(expected) if component is None else set(expected) & {component}
+                self.assertEqual({path.stem for path in metadata.glob('*.json')}, selected)
+                for owner in selected:
+                    self.assertEqual(self.catalog(destination, owner, installed=True), catalogs[owner])
+                for directory, target, resource, owner in DAEMON_RESOURCE_PRODUCERS:
+                    binary = lower / 'usr/libexec' / target
+                    plist = lower / 'System/Library/LaunchDaemons' / resource
+                    if owner not in selected:
+                        self.assertFalse(binary.exists())
+                        self.assertFalse(plist.exists())
+                        continue
+                    for path, mode in ((binary, 0o755), (plist, 0o644)):
+                        observed = path.lstat()
+                        self.assertTrue(stat.S_ISREG(observed.st_mode))
+                        self.assertEqual(stat.S_IMODE(observed.st_mode), mode)
+                        self.assertEqual((observed.st_uid, observed.st_gid), (os.getuid(), os.getgid()))
+                        self.assertNotEqual(observed.st_uid, 0)
+                    self.assertEqual(binary.read_bytes(), (project.build / target).read_bytes())
+                    self.assertEqual(plist.read_bytes(), (ROOT / 'src' / directory / resource).read_bytes())
+                    launch = plistlib.loads(plist.read_bytes())
+                    program = launch['Program'] if 'Program' in launch else launch['ProgramArguments'][0]
+                    self.assertEqual(program, '/usr/libexec/' + target)
+                self.assertEqual((metadata / 'generation.manifest').exists(), component is None)
+                self.assertFalse((metadata / 'payloads.manifest').exists())
+                self.assertFalse((destination / 'image.json').exists())
+
+    def test_daemon_resource_selection_omits_unselected_common_producers(self):
+        project = self.configure(self.daemon_install_composition(common=False))
+        self.build(project)
+        destination = self.install(project)
+        metadata = destination / 'share/darling/guest-metadata'
+        self.assertEqual({path.stem for path in metadata.glob('*.json')}, {'core'})
+        self.assertEqual(len(self.catalog(destination, installed=True)), 44)
+        for _, target, resource, component in DAEMON_RESOURCE_PRODUCERS:
+            self.assertEqual((destination / 'libexec/darling/usr/libexec' / target).exists(), component == 'core')
+            self.assertEqual((destination / 'libexec/darling/System/Library/LaunchDaemons' / resource).exists(),
+                             component == 'core')
+
+    def test_daemon_resource_duplicate_files_and_ancestors_refuse(self):
+        for fields in (record('usr/libexec/darling-prefsd', kind='file', component='cli_gui_common'),
+                       record('System/Library/LaunchDaemons', component='cli_gui_common')):
+            with self.subTest(fields=fields):
+                project = self.configure(self.daemon_install_composition() + call(fields), expect=False)
+                self.assertIn('duplicate physical PATH ' + dict(fields)['PATH'],
+                              ' '.join(project.result.stdout.split()))
+
+    def complete_daemon_install_fixture(self, components):
+        return ('include(' + literal(ROOT / 'cmake/darling_complete_image.cmake') + ')\n'
+                + self.daemon_install_composition() + 'darling_install_guest_metadata_declarations()\n'
+                'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 '
+                + ' '.join('COMPONENT ' + component for component in components) + ')\n'
+                'darling_install_guest_metadata_payloads()\n')
+
+    def test_daemon_resource_complete_fixture_rejects_unknown_and_changed_payloads(self):
+        project = self.configure(self.complete_daemon_install_fixture(('core', 'cli_gui_common')),
+                                 finalize=False, minimum='3.14')
+        self.build(project)
+        destination = self.install(project)
+        module_spec = importlib.util.spec_from_file_location('daemon_install_envelope', ROOT / 'tools/install/complete-image-envelope.py')
+        envelope = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(envelope)
+
+        def staged(name):
+            stage = self.root / name
+            stage.mkdir(mode=0o700)
+            # Each native executable and plist is an independent regular file;
+            # aliases in the base layout remain literal links, never followed.
+            shutil.copytree(destination / 'libexec/darling', stage / 'tree', symlinks=True)
+            shutil.copytree(destination / 'share/darling/guest-metadata', stage / 'metadata', symlinks=True)
+            for path in (stage / 'tree', stage / 'metadata'):
+                path.chmod(0o700)
+            return stage
+
+        declarations = project.build / 'guest-image/declarations.json'
+        plan = json.loads(declarations.read_bytes())
+        self.assertEqual(plan['components'], ['cli_gui_common', 'core'])
+        self.assertEqual(plan['regular_aliases'], [])
+        self.assertFalse(plan['installation_complete'])
+        positive = staged('complete-daemon-producers')
+        receipt = envelope.complete(positive, declarations, '7' * 32)
+        self.assertTrue(receipt['completed'])
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (50, 8))
+        self.assertFalse(receipt['native_root_protection_observed'])
+        for flag in envelope.contract.FALSE_QUALIFICATIONS:
+            self.assertIs(receipt[flag], False)
+        unknown = staged('unknown-daemon-output')
+        (unknown / 'tree/usr/libexec/undeclared-daemon').write_bytes(b'unlisted daemon')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'exactly covered'):
+            envelope.complete(unknown, declarations, '8' * 32)
+        self.assertFalse((unknown / 'image.json').exists())
+        changed = staged('changed-daemon-resource')
+        plist = changed / 'tree/System/Library/LaunchDaemons/com.apple.usernoted.plist'
+        plist.write_bytes(plist.read_bytes() + b'\n<!-- changed after payload recording -->\n')
+        with self.assertRaisesRegex(envelope.EnvelopeError, 'content binding'):
+            envelope.complete(changed, declarations, '9' * 32)
+        self.assertFalse((changed / 'image.json').exists())
+
+    def test_daemon_resource_complete_common_selection_requires_core_ancestors(self):
+        project = self.configure(self.complete_daemon_install_fixture(('cli_gui_common',)), finalize=False,
+                                 expect=False, error_prefix='Complete image declarations:', minimum='3.14')
+        self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
 
     def test_component_selection_and_default_install(self):
         body = (call(record('private', component='core'))
