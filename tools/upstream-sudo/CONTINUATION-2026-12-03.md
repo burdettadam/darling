@@ -55,7 +55,7 @@ the larger local composition below.
 
 ## Ordinary Thread registration
 
-The [Thread ownership record](../../src/external/darlingserver/tests/thread-lifetime-ownership.md)
+The [Thread ownership record](https://github.com/burdettadam/darlingserver/blob/1eb530e41636204ab30dba69f90b4844464667a6/tests/thread-lifetime-ownership.md)
 describes the production change and the exact scope of its controls.
 
 `Thread::prepare` creates shared ownership and the prepared cleanup job before
