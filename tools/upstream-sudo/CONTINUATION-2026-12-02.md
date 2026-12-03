@@ -7,13 +7,23 @@ questions and answers; it was not a separate owner of the remaining milestone 1
 code. Milestones 1–6 now continue together with separately reviewable component
 changes and independent acceptance gates.
 
-The subsequent [larger local development batch](LOCAL-BATCH-2026-12-02.md)
+The first subsequent [larger local development batch](LOCAL-BATCH-2026-12-02.md)
 extends framework/executable declarations, connects the server declaration
 reader/object binder, and adds protocol-3 acknowledged exec cancellation with
 native failure rollback. Its nine focused drivers passed in 14.439 seconds;
 the code and local evidence are published separately without a new full CI
-execution. Future full compositions require 147 host names. Candidate 18 below
+execution. That composition requires 147 host names. Candidate 18 below
 remains the latest complete execution; local passes do not change its ledger.
+
+The next [installation, filesystem and check-in batch](INSTALLATION-FILESYSTEM-BATCH-2026-12-02.md)
+adds exact catalog manifests, restricted protected declaration snapshots, eager
+held-object membership and conflicting-alias refusal; repairs native access
+flag forwarding; retains one object through getattrlist; and makes the legacy
+fork-child check-in a one-time main-thread transition. The fast runner now
+includes twelve direct drivers. Future full compositions require **148 unique
+host names**, including `xnu_shared_path_operations`. These increments do not
+activate guest ownership/set-ID policy, authenticated native-fork inheritance
+or a new saved-ID rule.
 
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
 eighteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source

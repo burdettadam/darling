@@ -73,9 +73,20 @@ supplies explicit values for 28 literal core directories/symlinks and now
 extends coverage to framework helper payloads and selected executable install
 paths. Its deterministic component catalogs remain partial and unadmitted,
 without defaults for unlisted objects. The server's strict declaration reader
-and held-lower object binder consume these inputs; authentication,
-installed-generation admission and coherent ownership authority remain separate.
-See the [composed local batch](LOCAL-BATCH-2026-12-02.md).
+and held-lower object binder consume these inputs. The subsequent
+[installation/filesystem batch](INSTALLATION-FILESYSTEM-BATCH-2026-12-02.md)
+binds exact catalog sets with SHA-256 manifests and adds restricted protected
+declaration snapshots, eager held-object membership and conflicting hard-link
+metadata refusal. Protection is checked on the same native objects, in a fully
+identity-mapped ordinary native context, on supported non-ID-mapped ext-family
+mounts. A final declared writable directory retains only its root-controlled
+node; writable contents do not become protected parents or payloads.
+
+This is capture-time declaration provenance, not immutable file contents,
+anti-rollback, a durable installed-payload generation or merged-prefix origin.
+The same batch fixes native access flags and binds multi-read metadata queries
+to one held object. Complete guest credential authorization, creation/mutation
+and storage continuity still precede ownership/set-ID activation.
 
 The proposed host-owner projection is caller-independent and alias-independent.
 The architecture proposal maps the invoking native owner to the prefix account

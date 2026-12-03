@@ -1,0 +1,123 @@
+{
+  "files": {
+    "acceptance.log": {
+      "bytes": 604,
+      "sha256": "00553eda30710688db79bc4ae05b44bc1c3609910bfd507379f5ec534c447584"
+    },
+    "additional-tests.json": {
+      "bytes": 1626,
+      "sha256": "9088855fce29357effb05db6416074a345fbad1fca80bdd510a31e84671f625d"
+    },
+    "darlingserver_exec_attempts.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "darlingserver_exec_protocol_transport.log": {
+      "bytes": 11955,
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    "darlingserver_filesystem_object.log": {
+      "bytes": 2273,
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    "darlingserver_guest_metadata.log": {
+      "bytes": 9625,
+      "sha256": "7596e1870d4b46a0ddcb79bc9c6d43da65d15b4b11744654b718738f01edadc2"
+    },
+    "darlingserver_process_fork_architecture.log": {
+      "bytes": 1407,
+      "sha256": "a3e3a75741a090b3b573c23a3836670c0424908283392158e1c766ae3f77994b"
+    },
+    "darlingserver_startup_directories.log": {
+      "bytes": 4766,
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    "fork-constructor-before.log": {
+      "bytes": 1411,
+      "sha256": "168e954b0dcc2c1202748a48d06ede4db9a199ffb35c1eae012d986697621f02"
+    },
+    "fork-exec-before.log": {
+      "bytes": 12093,
+      "sha256": "08b9481f64065ec206bce294d3b25f2f965d29b31f332f10bb36b6315406aa62"
+    },
+    "fork-exec-sanitized.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "guest-metadata-sanitized-inputs.json": {
+      "bytes": 2881,
+      "sha256": "d0f5a26ab9db289f750b5336661c4bc31ea891737ff99b4ede986c7e7bd08960"
+    },
+    "guest-metadata-sanitized.log": {
+      "bytes": 9625,
+      "sha256": "7596e1870d4b46a0ddcb79bc9c6d43da65d15b4b11744654b718738f01edadc2"
+    },
+    "guest_metadata_declarations.log": {
+      "bytes": 140,
+      "sha256": "6398672ab41356e7e7df2bd7d15e84a2cee4e39580e6323a69279e28e1d66088"
+    },
+    "mldr_exec_transition.log": {
+      "bytes": 8838,
+      "sha256": "56df833ee65b7dcf5eebbd11483a0e699e353bae67b9c2a5a35146fedd3d4424"
+    },
+    "mldr_xnu_exec_transition.log": {
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    "native-probe-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-probe-local.json": {
+      "bytes": 9212,
+      "sha256": "5c0f65794482d65d309d7adcc5a18d19bcb47a6f1266b8b874507d0bf542e35e"
+    },
+    "native-probe-post-execution-failure.json": {
+      "bytes": 2077,
+      "sha256": "109cdf0904d9015d8961c216b292b61e6af05effedaaf31368c9fc899cca4b4e"
+    },
+    "native-probe-producer-failure.json": {
+      "bytes": 1700,
+      "sha256": "5ab8e6e9633b337e9cc8fd9f903dff00236abc16b37242c70cc17409b9043bbe"
+    },
+    "native-probe-producer.log": {
+      "bytes": 517,
+      "sha256": "a705da5803617d8810a8f5fd81f166816299d727faff9a0947517a0d2e5feaba"
+    },
+    "report.json": {
+      "bytes": 9894,
+      "sha256": "b029e1579485c18ffa4dab071903720ae868d465d3faa1aee16ac422f432ce58"
+    },
+    "shared-path-registration.log": {
+      "bytes": 973,
+      "sha256": "f0cba37ba9df51017a9d59ac6ca18537698eb92c5a42a16699e372f5ad2f18bf"
+    },
+    "sources-after.json": {
+      "bytes": 179796,
+      "sha256": "11a60a93d9acad08866b6a075421bd04ba89cad02d9ff75c49e256c0d4f69295"
+    },
+    "sources-before.json": {
+      "bytes": 179796,
+      "sha256": "11a60a93d9acad08866b6a075421bd04ba89cad02d9ff75c49e256c0d4f69295"
+    },
+    "xnu_getattrlist_basic_metadata.log": {
+      "bytes": 188,
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    "xnu_shared_path_operations.log": {
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    "xnu_vchroot_object_metadata.log": {
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    }
+  },
+  "format": 1,
+  "full_build_executed": false,
+  "guest_executed": false,
+  "kind": "darling-local-development-evidence",
+  "native_protected_positive_executed_locally": false,
+  "runtime_qualified": false,
+  "scope": "installation/filesystem/check-in development batch, native probe build and refusals only"
+}

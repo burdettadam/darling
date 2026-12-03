@@ -1,0 +1,61 @@
+{
+  "build": null,
+  "cleanup_established": false,
+  "command": [
+    "/usr/bin/sudo",
+    "-n",
+    "--",
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "70",
+    "/tmp/darling-installation-report-controls.i6siqzh8/producer-failure/probe",
+    "1000",
+    "1000"
+  ],
+  "context": {
+    "kernel_observation": {
+      "machine": "x86_64",
+      "release": "6.18.64",
+      "system": "Linux",
+      "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026"
+    },
+    "local_reporting_control": true
+  },
+  "errors": [
+    "[Errno 2] No such file or directory: '/nonexistent/fixed-installation-cmake'"
+  ],
+  "log_sha256": {
+    "producer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "missing_required_receipts": [
+    "all-native-children-reaped",
+    "cleanup",
+    "conflicting-held-hardlink-declarations",
+    "declared-child-through-writable-directory",
+    "kernel-overlay-capture",
+    "native-installation-protection",
+    "ordinary-owned-catalog",
+    "ordinary-owned-payload-node",
+    "protected-root-snapshot-and-final-directory",
+    "writable-catalog-directory",
+    "writable-intermediate-parent",
+    "writable-lower-root"
+  ],
+  "native_execution": "NOT_RUN",
+  "observations": [],
+  "production_protected_snapshot_observed": false,
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "result": "FAIL",
+  "stage": "build",
+  "status": null
+}

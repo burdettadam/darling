@@ -1,0 +1,67 @@
+{
+  "build": {
+    "binary_sha256": "e4b8d3c1a87d1ad84707eeab9c1133aefdc3e7c998a07924042357d0cf34726d",
+    "local_reporting_control": true
+  },
+  "cleanup_established": false,
+  "command": [
+    "/usr/bin/sudo",
+    "-n",
+    "--",
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "70",
+    "/tmp/darling-installation-report-controls.i6siqzh8/post-execution-failure/probe",
+    "1000",
+    "1000"
+  ],
+  "context": {
+    "kernel_observation": {
+      "machine": "x86_64",
+      "release": "6.18.64",
+      "system": "Linux",
+      "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026"
+    },
+    "local_reporting_control": true
+  },
+  "errors": [
+    "deliberate post-execution inventory failure"
+  ],
+  "log_sha256": {
+    "build.log": "40212f858bfd533ba704ed57c0cfd0463aa48c0e37c15f76e13fb2c830b8b0fb",
+    "native.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.stderr": "fc64f27ea5dfc5a9503b8f2d4ea20c2de4f504e48de51debec90c7c671da424a",
+    "producer.log": "40212f858bfd533ba704ed57c0cfd0463aa48c0e37c15f76e13fb2c830b8b0fb"
+  },
+  "missing_required_receipts": [
+    "all-native-children-reaped",
+    "cleanup",
+    "conflicting-held-hardlink-declarations",
+    "declared-child-through-writable-directory",
+    "kernel-overlay-capture",
+    "native-installation-protection",
+    "ordinary-owned-catalog",
+    "ordinary-owned-payload-node",
+    "protected-root-snapshot-and-final-directory",
+    "writable-catalog-directory",
+    "writable-intermediate-parent",
+    "writable-lower-root"
+  ],
+  "native_execution": "STARTED",
+  "observations": [],
+  "production_protected_snapshot_observed": false,
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "result": "FAIL",
+  "stage": "post-execution-inventory",
+  "status": 2
+}

@@ -13,7 +13,11 @@ The user selected **installation-supplied explicit guest UID/GID/mode** on
 authority. The ordinary-image producer declares explicit values for 28 core
 directories/symlinks and now covers framework helper payloads and selected
 executable installation paths. A strict server reader binds declared physical
-names to held lower objects; authentication and admission remain unfinished.
+names to held lower objects. The subsequent
+[installation/filesystem batch](INSTALLATION-FILESYSTEM-BATCH-2026-12-02.md)
+adds manifest-bound declaration snapshots and restricted protected-input
+verification. Payload-generation admission and shared operation authority
+remain unfinished.
 Storage encoding is an engineering choice within this contract, not an
 unanswered user preference. The [local batch](LOCAL-BATCH-2026-12-02.md)
 records the added coverage, actual implementation and verification limits.
@@ -33,8 +37,8 @@ remaining authorities by themselves.
 | [Root mode selection](../../src/external/darlingserver/src/run-mode.cpp) | The compiled installed-lower path; Root mode ignores the environment override. | A complete installation generation or a merged-object-to-lower-origin binding. |
 | [Signed TrustStore](../../src/external/darlingserver/internal-include/darlingserver/trust-store.hpp) | CDHash membership and its existing code-trust generation. | UID/GID/mode, installed object origin and filesystem-generation semantics. |
 | [Delivery inventory](delivery.py) and [package selection](package_producer.py) | Payload destinations, kinds, modes, content and build/qualification receipts. | Guest UID/GID metadata consumed by darlingserver as runtime ownership authority. |
-| [Ordinary-install declarations](../../cmake/guest-metadata.md) | Explicit intended UID/GID/mode and literal object kind/name/target for base entries, framework helper payloads and selected executables, in partial component catalogs. | Complete needed coverage, authentication, generation, freshness and runtime ownership authority. |
-| [Server declaration reader](../../src/external/darlingserver/tests/guest-metadata.md) | Strict atomic publication of parsed catalogs; constrained physical-name binding and type/link checks against the retained lower; held object/declaration pairing. | Catalog authentication, installation-generation continuity, merged-prefix provenance, alias reconciliation and operation authority. |
+| [Ordinary-install declarations](../../cmake/guest-metadata.md) | Explicit intended UID/GID/mode and literal object kind/name/target for base entries, framework helper payloads and selected executables; exact catalog-set SHA-256 manifest published only by a full install. | Complete needed coverage, immutable payload-generation binding, freshness and runtime ownership authority. |
+| [Server declaration reader](../../src/external/darlingserver/tests/guest-metadata.md) | Strict parsed-set publication, optional eager retained-object membership, conflicting alias metadata rejection, and production capture-time host-control checks on supported native inputs. | Live or immutable payload-generation continuity, merged-prefix provenance, persistent alias/copy-up behavior and operation authority. |
 
 The trust-cache flags word cannot silently become an ownership record. Matching
 executable contents would not establish where an object was installed. Likewise,
@@ -69,8 +73,8 @@ directories without an origin record and leaves pre-existing entries in place.
 
 | Requirement | Required concrete implementation or contract |
 |---|---|
-| Installed metadata producer and admission | The source choice is settled. Base/framework/selected executable declarations and a server reader/binder are connected. Complete required coverage and authenticate/admit one actual installation generation. All current records remain unadmitted; native IDs are not a substitute. |
-| Installation generation | Define what constitutes one installed generation, how updates are admitted and what remains valid for already-open objects. A live directory reference and a code-trust generation are different facts. |
+| Installed metadata producer and admission | The source choice is settled. Base/framework/selected executable declarations, digest manifests and protected declaration snapshots are connected. Complete required coverage and bind/admit actual payload origins for operation authority. Native IDs remain backing-protection observations, never substitute guest values. |
+| Installation generation | Declaration content identity and retained membership now exist. Payload-byte updates, rollback, runtime admission, restart and already-open object policy still require a complete installed-generation contract. A declaration digest, live reference and code-trust generation are different facts. |
 | Existing prefixes and copy-up | Define admission/migration for pre-existing entries and genuine setup-created upper directories. Bind copied objects to their intended metadata without inferring origin from a pathname or matching content. |
 | Persistent object semantics | Cover hard links, rename, open unlinked objects, copy-up, symlinks, restart, inode reuse and interrupted updates. The measured existing backend can split alias contents after copy-up; an inode number or pathname alone is not the contract. |
 | Guest and native access | The separate native lower-map experiment measures restrictive owner-bit access and copy-up while retaining its native host controls. It does not establish general root/DAC override or coherent guest authorization. Complete that operation contract and the provisional host group/unmapped-owner projection separately. |
@@ -79,11 +83,12 @@ These choices define compatibility and authority. Selecting a JSON, database or
 xattr encoding before those answers would not resolve them. The existing
 [architecture](ARCHITECTURE.md) and [backend observations](FILESYSTEM-BACKEND.md)
 remain the working constraints; no overlay option is changed by this assessment.
-The new JSON declaration artifact versions only build declarations. It does
-not select the runtime persistence format or turn its presence into a current
-installation proof; stale catalogs can survive direct uninstall or component
-changes. The new reader consumes declarations without treating them as
-authenticated ownership authority.
+The JSON declaration artifact and digest manifest version only declarations.
+They do not select runtime persistence or make manifest presence a freshness
+proof. Stale catalogs can survive direct uninstall or component changes; the
+snapshot path now rejects an extra/missing catalog or a digest mismatch. Its
+protected state is capture-time evidence under the documented native backing
+constraints, without turning a declaration into current ownership authority.
 
 The [native backing-access result](NATIVE-BACKING-ACCESS-RESULTS-2026-12-02.md)
 records a successful fixed experiment on ext4/kernel `7.0.0-1020-azure`.

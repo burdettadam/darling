@@ -15,9 +15,9 @@ mount, remote service, workflow or full Darling build is started.
 
 | Profile | Existing actual-implementation controls |
 | --- | --- |
-| `metadata` | CMake declaration validation, generated catalogs and staged installation |
-| `filesystem` | Server catalog parsing and held-object binding, startup references, filesystem descriptors, XNU resolved-object metadata |
-| `exec` | Process attempt lifecycle, generated RPC transport, XNU exec caller, loader registration/completion |
+| `metadata` | CMake declarations, exact catalog/manifest generations, staged installation and component/full updates |
+| `filesystem` | Server declaration snapshots/protected-input rejection, startup references, filesystem descriptors, XNU shared pathname/access adapters and retained-object metadata |
+| `exec` | Process attempt/check-in lifecycle, constructor-selected image state, generated RPC transport, XNU exec caller, loader registration/completion |
 
 Use repeated `--profile` options to select a smaller affected batch:
 
@@ -31,7 +31,10 @@ flags. `--cc`, `--cxx` and `--cmake` also respect their existing build-environme
 defaults. `--sanitize` enables the selected drivers' existing ASan/UBSan modes;
 it does not invent a separate test implementation. The wrapper clears the
 startup driver's narrower mount-only selection so a full selected control
-cannot accidentally become a partial success. `--jobs 1` gives serial output.
+cannot accidentally become a partial success. It also selects each driver's
+sanitizer environment explicitly. The constructor driver uses its existing UBSan
+mode by default; `--sanitize` selects its ASan/UBSan mode. Per-case environment
+overrides are recorded with that case. `--jobs 1` gives serial output.
 
 Each case uses its committed standalone driver directly. The wrapper introduces
 no behavioral oracle, copied production implementation or alternate test mode.

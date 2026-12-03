@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exercise the actual ordinary-install declaration API with private CMake projects."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -465,7 +466,8 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 self.assertEqual([path.name for path in paths], [component + '.json'])
                 self.catalog(destination, component, installed=True)
         all_destination = self.install(project)
-        self.assertEqual({p.name for p in (all_destination / 'share/darling/guest-metadata').iterdir()}, {'core.json', 'cli.json'})
+        self.assertEqual({p.name for p in (all_destination / 'share/darling/guest-metadata').iterdir()},
+                         {'core.json', 'cli.json', 'generation.manifest'})
         cli = self.catalog(all_destination, 'cli', installed=True)
         self.assertEqual(set(cli), {'usr/bin/tool'})
         self.assertTrue((all_destination / 'libexec/darling/usr/share/unlisted').is_file())
@@ -482,9 +484,126 @@ class GuestMetadataDeclarations(unittest.TestCase):
                         record('a-dir'), record('a-dir/link', 'symlink', mode='0777', target='../z-file')]
         first = self.configure(''.join(call(value) for value in declarations))
         second = self.configure(''.join(call(value) for value in reversed(declarations)))
-        for component in ('core', 'cli'):
-            self.assertEqual((first.build / 'guest-metadata' / (component + '.json')).read_bytes(),
-                             (second.build / 'guest-metadata' / (component + '.json')).read_bytes())
+        for filename in ('core.json', 'cli.json', 'generation.manifest'):
+            self.assertEqual((first.build / 'guest-metadata' / filename).read_bytes(),
+                             (second.build / 'guest-metadata' / filename).read_bytes())
+
+    def test_generation_manifest_hashes_exact_bytes_in_filename_order(self):
+        # Filename order differs from component order for these prefix names.
+        components = ('a', 'a+', 'a-', 'a.json', 'z')
+        project = self.configure(''.join(call(record('entry-' + component, component=component))
+                                         for component in reversed(components)))
+        generated = project.build / 'guest-metadata'
+        expected = b'darling-guest-metadata-generation 1\n'
+        for filename in sorted(component + '.json' for component in components):
+            digest = hashlib.sha256((generated / filename).read_bytes()).hexdigest()
+            expected += (digest + ' ' + filename + '\n').encode('ascii')
+        self.assertEqual((generated / 'generation.manifest').read_bytes(), expected)
+        installed = self.install(project) / 'share/darling/guest-metadata'
+        self.assertEqual((installed / 'generation.manifest').read_bytes(), expected)
+        self.assertEqual(stat.S_IMODE((installed / 'generation.manifest').stat().st_mode), 0o644)
+        for component in components:
+            self.assertEqual((installed / (component + '.json')).read_bytes(),
+                             (generated / (component + '.json')).read_bytes())
+
+    def test_manifest_uses_runtime_prefix_and_destdir(self):
+        project = self.configure(call(record()))
+        runtime_prefix = self.root / 'relocated prefix'
+        stage = self.root / 'relocated staging'
+        environment = dict(os.environ, DESTDIR=str(stage))
+        result = self.command(CMAKE, '--install', project.build, '--prefix', runtime_prefix, env=environment)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        installed = stage / runtime_prefix.relative_to('/') / 'share/darling/guest-metadata'
+        self.assertEqual((installed / 'generation.manifest').read_bytes(),
+                         (project.build / 'guest-metadata/generation.manifest').read_bytes())
+        self.assertFalse(project.prefix.exists())
+        self.assertFalse(runtime_prefix.exists())
+
+    def test_component_update_cannot_publish_a_complete_generation(self):
+        initial = self.configure(call(record('core-file', 'file', component='core'))
+                                 + call(record('cli-file', 'file', component='cli')))
+        destination = self.install(initial, staged=False)
+        catalog_dir = destination / 'share/darling/guest-metadata'
+        old_manifest = (catalog_dir / 'generation.manifest').read_bytes()
+        old_cli = (catalog_dir / 'cli.json').read_bytes()
+        replacement = self.configure(call(record('core-file', 'file', uid='42', component='core'))
+                                     + call(record('cli-file', 'file', uid='43', component='cli')))
+        for filename in ('core.json', 'cli.json', 'generation.manifest'):
+            observed = (catalog_dir / filename).stat()
+            os.utime(replacement.build / 'guest-metadata' / filename,
+                     ns=(observed.st_atime_ns, observed.st_mtime_ns))
+        result = self.command(CMAKE, '-DCMAKE_INSTALL_PREFIX=' + str(destination), '-DCOMPONENT=core',
+                              '-P', replacement.build / 'cmake_install.cmake')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual((catalog_dir / 'generation.manifest').read_bytes(), old_manifest)
+        self.assertEqual((catalog_dir / 'cli.json').read_bytes(), old_cli)
+        self.assertNotEqual((catalog_dir / 'core.json').read_bytes(),
+                            (initial.build / 'guest-metadata/core.json').read_bytes())
+        self.assertNotEqual(hashlib.sha256((catalog_dir / 'core.json').read_bytes()).hexdigest(),
+                            next(line.split()[0] for line in old_manifest.decode().splitlines()[1:]
+                                 if line.endswith(' core.json')))
+        result = self.command(CMAKE, '-DCMAKE_INSTALL_PREFIX=' + str(destination),
+                              '-P', replacement.build / 'cmake_install.cmake')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual((catalog_dir / 'generation.manifest').read_bytes(),
+                         (replacement.build / 'guest-metadata/generation.manifest').read_bytes())
+        self.assertEqual((catalog_dir / 'cli.json').read_bytes(),
+                         (replacement.build / 'guest-metadata/cli.json').read_bytes())
+
+    def test_full_update_does_not_silently_delete_retired_catalogs(self):
+        initial = self.configure(call(record('current', component='core'))
+                                 + call(record('retired', component='retired')))
+        destination = self.install(initial, staged=False)
+        catalog_dir = destination / 'share/darling/guest-metadata'
+        stale = (catalog_dir / 'retired.json').read_bytes()
+        replacement = self.configure(call(record('current', component='core')))
+        observed = (catalog_dir / 'generation.manifest').stat()
+        os.utime(replacement.build / 'guest-metadata/generation.manifest',
+                 ns=(observed.st_atime_ns, observed.st_mtime_ns))
+        result = self.command(CMAKE, '-DCMAKE_INSTALL_PREFIX=' + str(destination),
+                              '-P', replacement.build / 'cmake_install.cmake')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual((catalog_dir / 'retired.json').read_bytes(), stale)
+        self.assertNotIn(b' retired.json\n', (catalog_dir / 'generation.manifest').read_bytes())
+        # The production reader rejects this extra catalog; cleanup/migration
+        # is not inferred from a newly installed declaration manifest.
+
+    def test_metadata_copy_settings_are_restored_before_other_install_rules(self):
+        body = (call(record()) + 'darling_install_guest_metadata_declarations()\n'
+                'install(CODE [==[\n'
+                'if(NOT "$ENV{CMAKE_INSTALL_ALWAYS}" STREQUAL "OFF" OR NOT "$ENV{CMAKE_INSTALL_MODE}" STREQUAL "ABS_SYMLINK")\n'
+                'message(FATAL_ERROR "metadata install changed caller copy settings")\n'
+                'endif()\n]==])\n')
+        project = self.configure(body, finalize=False)
+        result = self.command(CMAKE, '-P', project.build / 'cmake_install.cmake',
+                              env=dict(os.environ, CMAKE_INSTALL_ALWAYS='OFF', CMAKE_INSTALL_MODE='ABS_SYMLINK'))
+        self.assertEqual(result.returncode, 0, result.stdout)
+        installed = project.prefix / 'share/darling/guest-metadata'
+        for filename in ('core.json', 'generation.manifest'):
+            self.assertFalse((installed / filename).is_symlink())
+            self.assertEqual(stat.S_IMODE((installed / filename).stat().st_mode), 0o644)
+
+    def test_changed_generated_catalog_fails_install_readback(self):
+        project = self.configure(call(record()))
+        catalog = project.build / 'guest-metadata/core.json'
+        catalog.write_bytes(catalog.read_bytes().replace(b'"uid":0', b'"uid":42'))
+        result = self.command(CMAKE, '-P', project.build / 'cmake_install.cmake')
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn('does not match its configured bytes', ' '.join(result.stdout.split()))
+        self.assertFalse((project.prefix / 'share/darling/guest-metadata/generation.manifest').exists())
+
+    def test_generated_symlinks_cannot_publish_an_installation(self):
+        for filename in ('core.json', 'generation.manifest'):
+            with self.subTest(filename=filename):
+                project = self.configure(call(record()))
+                generated = project.build / 'guest-metadata' / filename
+                target = project.build / ('identical-' + filename)
+                generated.rename(target)
+                generated.symlink_to(target)
+                result = self.command(CMAKE, '-P', project.build / 'cmake_install.cmake')
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn('is absent, a directory or a symlink', ' '.join(result.stdout.split()))
+                self.assertFalse((project.prefix / 'share/darling/guest-metadata/generation.manifest').exists())
 
     def test_cmake_and_json_metacharacters_remain_literal(self):
         path = 'odd ; " \\ ${not_expanded} @literal@/leaf [x]'
@@ -605,6 +724,15 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 'endforeach()\n')
         project = self.configure(body, expect=False)
         self.assertIn('at most 4096 records', project.result.stdout)
+
+    def test_component_count_matches_reader_bound(self):
+        body = ('foreach(number RANGE 0 127)\n'
+                'darling_declare_guest_metadata(PATH "entry-${number}" TYPE file UID 0 GID 0 MODE 0644 COMPONENT "part-${number}")\n'
+                'endforeach()\n')
+        project = self.configure(body)
+        self.assertEqual(len((project.build / 'guest-metadata/generation.manifest').read_text().splitlines()), 129)
+        rejected = self.configure(body + call(record('one-too-many', component='extra')), expect=False)
+        self.assertIn('at most 128 component catalogs', rejected.result.stdout)
 
     def test_finalization_is_once_and_before_no_later_declarations(self):
         self.configure(call(record()) + 'darling_install_guest_metadata_declarations()\n', expect=False)

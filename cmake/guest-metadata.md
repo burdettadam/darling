@@ -3,8 +3,9 @@
 Ordinary Darling installation now has an explicit source for a bounded subset
 of its **intended guest UID, GID, and mode**. The
 [declaration module](darling_guest_metadata.cmake) produces a deterministic
-catalog per installation component. The catalog is build data: every entry is
-still unadmitted, and no runtime filesystem or executable policy consumes it.
+catalog per installation component and a digest manifest for the configured
+catalog set. These are build declarations: no filesystem or executable policy
+consumes them as guest authority.
 
 This producer is part of normal CMake installation. It has no dependency on a
 qualified sudo stage, a running guest, or prerequisite sudo results. It reads no
@@ -51,7 +52,8 @@ or bracketed CMake arguments, including semicolons, quotes, backslashes, spaces,
 
 These are bounds of this declaration API, not new guest pathname or filesystem
 limits. Unsupported declarations fail configuration rather than being silently
-omitted. A configuration can contain at most 4,096 declared records.
+omitted. A configuration can contain at most 4,096 declared records across at
+most 128 component catalogs.
 
 Every duplicate physical `PATH` is an error, including an identical repeated
 record or a record in another component. There is no overwrite or component
@@ -139,6 +141,34 @@ installation component. Normal `DESTDIR` staging applies. A `core_native` or
 other component-only install does not install the `core` catalog. An ordinary
 all-components install includes the configured components' catalogs.
 
+The same configure step writes `<build>/guest-metadata/generation.manifest`.
+Its first line is exactly `darling-guest-metadata-generation 1` followed by a
+newline. Each subsequent line contains the catalog's 64 lowercase SHA-256
+digits, one ASCII space, its `<component>.json` filename, and one newline.
+Complete filenames are sorted lexicographically; there are 1–128 records, no
+blank lines and no trailing data. The digest covers each JSON file's exact
+bytes. The SHA-256 of the complete manifest identifies this **declaration
+snapshot**, not a monotonically increasing installation or immutable payload
+generation. Identical declarations deliberately produce the same identity.
+
+Only a full, unselected install publishes this manifest, after the catalog
+install rules. Selecting even the default component does not publish it. A
+component update can therefore leave an old manifest with mismatched bytes;
+that set must be rejected by the production snapshot reader. A later full
+install publishes the new complete configured set. A configuration with no
+declarations produces neither a catalog nor a manifest.
+
+CMake's ordinary file installation can skip a destination with the same
+timestamp as its source. The small catalog and manifest installs explicitly
+request copying, preserve their normal `0644` permissions and install-manifest
+bookkeeping, and read back the exact configured SHA-256. This also detects a
+generated declaration file changed after configuration. Copy settings are
+restored before another install rule runs; native payload installation is
+unchanged. Both `DESTDIR` and an install-time `--prefix` apply to these files.
+The relevant CMake contracts are its
+[file installation behavior](https://cmake.org/cmake/help/latest/command/file.html#copying)
+and [component installation](https://cmake.org/cmake/help/latest/command/install.html).
+
 The declaration artifact has this shape:
 
 ```json
@@ -172,21 +202,32 @@ same contents. A native root-owned catalog file or a digest of these bytes does
 not supply that proof either. All entries remain unadmitted, including listed
 entries. No default metadata applies to omitted entries.
 
-There is no connection yet from these files to the server's held startup
-directory references, shared metadata queries, access/open checks, ownership or
-mode changes, creation, copy-up, or executable privilege decisions. Future
-admission must bind the declarations to the actual installed generation and
-pinned objects, preserve native backing constraints and host-export boundaries,
-and use one coherent operation authority. A matching pathname cannot identify
-the origin of a pre-existing prefix or mirrored upper object.
+The server's `InstallationDeclarations` reader is connected to its retained
+Root/kernel-overlay startup references. It has separate untrusted parsing and
+snapshot interfaces, and a production protected-input path. The latter must
+verify descriptor-bound host control, the exact manifest/catalog set, every
+declared physical object and conflicting hard-link declarations before
+publishing a protected declaration snapshot. See the server's
+[reader contract](../src/external/darlingserver/tests/guest-metadata.md).
+That state is still separate from runtime ownership admission.
+
+No shared metadata query, access/open check, ownership or mode change, creation,
+copy-up or executable privilege decision uses this catalog as authority. Those
+operations still need coherent authenticated credentials, object/ancestor
+resolution, native backing access and persistent origin handling. A matching
+pathname cannot identify the origin of a pre-existing prefix or mirrored upper
+object. Holding a declared inode does not make its payload bytes immutable.
 
 Installation update/removal is not an atomic generation protocol here. A stale
 catalog can remain after a component stops declaring objects or after direct
 uninstall: the current `tools/uninstall` does not remove this new share
 directory. Catalog presence therefore cannot establish installation presence,
-current component selection, completeness, freshness, or authority. This
-increment adds no runtime reader, migration, authentication, signing, rollback,
-or stale-catalog admission rule.
+current component selection, completeness, freshness, or authority. A new full
+manifest does not silently remove retired component catalogs. The protected
+snapshot reader rejects any extra catalog, so the installation owner must
+remove retired files explicitly before that set can be accepted. This is a
+content-consistency and protection protocol, without signing, anti-rollback,
+payload-update atomicity or prefix migration.
 
 ## Focused validation
 

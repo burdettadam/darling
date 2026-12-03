@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Explicit build declarations only. These catalogs are partial and unadmitted;
-# they do not authenticate an installation, generation, or native object.
+# the generation manifest binds their bytes, not installed payload contents.
+# Runtime admission additionally requires protected, descriptor-bound inputs.
 include_guard(GLOBAL)
 
 function(_darling_guest_metadata_text value label limit)
@@ -27,6 +28,65 @@ function(_darling_guest_metadata_node path output)
         endif()
     endif()
     set(${output} "${key}" PARENT_SCOPE)
+endfunction()
+
+# Keep normal install bookkeeping and 0644 permissions while making the small
+# declaration files content-accurate even when two generations share a timestamp.
+# The install readback is required: an unsupported copy-mode control must fail,
+# never silently retain old bytes. Native payload install rules are unaffected.
+function(_darling_guest_metadata_install_file source component full_only)
+    get_filename_component(filename "${source}" NAME)
+    file(SHA256 "${source}" expected_digest)
+    string(REPLACE "\\" "\\\\" source_literal "${source}")
+    string(REPLACE "\"" "\\\"" source_literal "${source_literal}")
+    string(REPLACE "$" "\\$" source_literal "${source_literal}")
+    set(script [=[
+if(@full_only@ AND CMAKE_INSTALL_COMPONENT)
+    return()
+endif()
+if(IS_SYMLINK "@source_literal@" OR IS_DIRECTORY "@source_literal@" OR NOT EXISTS "@source_literal@")
+    message(FATAL_ERROR "Guest metadata declarations: generated @filename@ is absent, a directory or a symlink")
+endif()
+foreach(setting CMAKE_INSTALL_ALWAYS CMAKE_INSTALL_MODE)
+    if(DEFINED ENV{${setting}})
+        set(_darling_metadata_had_${setting} TRUE)
+        set(_darling_metadata_old_${setting} "$ENV{${setting}}")
+    else()
+        set(_darling_metadata_had_${setting} FALSE)
+    endif()
+endforeach()
+set(ENV{CMAKE_INSTALL_ALWAYS} 1)
+set(ENV{CMAKE_INSTALL_MODE} COPY)
+file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata"
+    TYPE FILE FILES "@source_literal@")
+foreach(setting CMAKE_INSTALL_ALWAYS CMAKE_INSTALL_MODE)
+    if(_darling_metadata_had_${setting})
+        set(ENV{${setting}} "${_darling_metadata_old_${setting}}")
+    else()
+        unset(ENV{${setting}})
+    endif()
+    unset(_darling_metadata_had_${setting})
+    unset(_darling_metadata_old_${setting})
+endforeach()
+unset(setting)
+if(IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata/@filename@" OR
+   IS_DIRECTORY "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata/@filename@")
+    message(FATAL_ERROR "Guest metadata declarations: installed @filename@ is a directory or a symlink")
+endif()
+file(SHA256 "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/share/darling/guest-metadata/@filename@" _darling_metadata_installed_digest)
+if(NOT _darling_metadata_installed_digest STREQUAL "@expected_digest@")
+    message(FATAL_ERROR "Guest metadata declarations: installed @filename@ does not match its configured bytes")
+endif()
+unset(_darling_metadata_installed_digest)
+]=])
+    string(CONFIGURE "${script}" script @ONLY)
+    set(script_path "${CMAKE_BINARY_DIR}/CMakeFiles/guest-metadata/install-${filename}.cmake")
+    file(WRITE "${script_path}" "${script}")
+    if("${component}" STREQUAL "")
+        install(SCRIPT "${script_path}")
+    else()
+        install(SCRIPT "${script_path}" COMPONENT "${component}")
+    endif()
 endfunction()
 
 # darling_declare_guest_metadata(
@@ -185,6 +245,11 @@ function(darling_install_guest_metadata_declarations)
     endforeach()
     list(REMOVE_DUPLICATES components)
     list(SORT components)
+    list(LENGTH components component_count)
+    if(component_count GREATER 128)
+        message(FATAL_ERROR "Guest metadata declarations: at most 128 component catalogs are supported")
+    endif()
+    set(catalog_names)
     foreach(component IN LISTS components)
         set(content "{\n  \"format\":1,\n  \"kind\":\"darling-guest-metadata-declarations\",\n  \"component\":\"${component}\",\n  \"coverage\":\"partial\",\n  \"runtime_admitted\":false,\n  \"entries\":[\n")
         set(separator "")
@@ -199,6 +264,27 @@ function(darling_install_guest_metadata_declarations)
         string(APPEND content "\n  ]\n}\n")
         set(catalog "${CMAKE_BINARY_DIR}/guest-metadata/${component}.json")
         file(WRITE "${catalog}" "${content}")
-        install(FILES "${catalog}" DESTINATION share/darling/guest-metadata COMPONENT "${component}")
+        _darling_guest_metadata_install_file("${catalog}" "${component}" FALSE)
+        string(SHA256 catalog_digest_${component} "${content}")
+        list(APPEND catalog_names "${component}.json")
     endforeach()
+
+    if(catalog_names)
+        # Sort complete filenames: component order differs for names such as
+        # "a" and "a+" once the .json suffix is added. Hash the exact JSON bytes.
+        list(SORT catalog_names)
+        set(manifest_content "darling-guest-metadata-generation 1\n")
+        foreach(filename IN LISTS catalog_names)
+            string(REGEX REPLACE "\\.json$" "" component "${filename}")
+            string(APPEND manifest_content "${catalog_digest_${component}} ${filename}\n")
+        endforeach()
+        set(manifest "${CMAKE_BINARY_DIR}/guest-metadata/generation.manifest")
+        file(WRITE "${manifest}" "${manifest_content}")
+
+        # A selected-component install cannot republish a complete generation.
+        # In particular, selecting the default component must also skip this.
+        # An interrupted/full update can be rejected by the reader; this is
+        # not an atomic transaction over installed payloads.
+        _darling_guest_metadata_install_file("${manifest}" "" TRUE)
+    endif()
 endfunction()

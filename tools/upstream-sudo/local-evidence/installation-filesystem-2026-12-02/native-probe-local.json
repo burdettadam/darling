@@ -1,0 +1,187 @@
+{
+  "build": {
+    "binary_path": "/tmp/darling-installation-protection-descriptors.bzwnchke/build/probe",
+    "binary_sha256": "cd6b3ba615c7fb4aafc7061af0496e4f4db985f139c29d570916a4f61d779ec2",
+    "cmake": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "command": [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+      "-DINSTALLATION_FIXTURE_INC=\"/tmp/darling-installation-protection-descriptors.bzwnchke/build/fixture.inc\"",
+      "-DSTARTUP_HELPERS_INC=\"/tmp/darling-installation-protection-descriptors.bzwnchke/build/startup.inc\"",
+      "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/installation-protection/probe.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/protected-installation.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/startup-directories.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-object.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/prefix-setup.cpp",
+      "-lcrypto",
+      "-o",
+      "/tmp/darling-installation-protection-descriptors.bzwnchke/build/probe"
+    ],
+    "fixture_bytes_sha256": "4dc5db6ab585bb76048fffc5aa365cf83f876a0a06ba96ea39cfa05ffdff8c44",
+    "logs": {
+      "build.log": {
+        "bytes": 0,
+        "path": "/tmp/darling-installation-protection-descriptors.bzwnchke/build/build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "producer.log": {
+        "bytes": 517,
+        "path": "/tmp/darling-installation-protection-descriptors.bzwnchke/build/producer.log",
+        "sha256": "a705da5803617d8810a8f5fd81f166816299d727faff9a0947517a0d2e5feaba"
+      }
+    },
+    "result": "PASS",
+    "startup_helpers_sha256": "0f21b1e3bfbec6f8009528c1b379d6aa1b3a8855d0ca9d609321e982386fbf5e"
+  },
+  "controller_nonhost_refusal": {
+    "exit_status": 1,
+    "work_created": false,
+    "work_requested": "/tmp/darling-installation-protection-descriptors.bzwnchke/controller-refusal"
+  },
+  "failure_report_controls": [
+    {
+      "cleanup_established": false,
+      "description": "Actual unavailable CMake executable; only hosted context/inventory guards substituted for a local report test.",
+      "name": "producer-failure",
+      "native_execution": "NOT_RUN",
+      "probe_status": null,
+      "production_protected_snapshot_observed": false,
+      "report_path": "/tmp/darling-installation-report-controls.i6siqzh8/producer-failure/report.json",
+      "report_sha256": "5ab8e6e9633b337e9cc8fd9f903dff00236abc16b37242c70cc17409b9043bbe",
+      "result": "FAIL",
+      "stage": "build"
+    },
+    {
+      "cleanup_established": false,
+      "description": "Injected post-execution inventory exception after executing the real compiled probe as ordinary UID; the fixed sudo command was replaced in the harness by direct ordinary execution, which refused with status 2.",
+      "name": "post-execution-failure",
+      "native_execution": "STARTED",
+      "probe_status": 2,
+      "production_protected_snapshot_observed": false,
+      "report_path": "/tmp/darling-installation-report-controls.i6siqzh8/post-execution-failure/report.json",
+      "report_sha256": "109cdf0904d9015d8961c216b292b61e6af05effedaaf31368c9fc899cca4b4e",
+      "result": "FAIL",
+      "stage": "post-execution-inventory"
+    }
+  ],
+  "local_environment": {
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "uid_map": "1000          0          1"
+  },
+  "mount_attempted": false,
+  "native_dependency_inventory": {
+    "reason": "Current mapped environment presents /usr/lib/x86_64-linux-gnu/libcrypto.so.3 as non-root-owned; protection was not bypassed.",
+    "result": "REFUSED"
+  },
+  "native_positive_executed": false,
+  "probe_refusals": [
+    {
+      "arguments": [],
+      "exit_status": 2,
+      "stderr_prefix": "refused:",
+      "stdout_empty": true
+    },
+    {
+      "arguments": [
+        "0",
+        "1"
+      ],
+      "exit_status": 2,
+      "stderr_prefix": "refused:",
+      "stdout_empty": true
+    },
+    {
+      "arguments": [
+        "1000",
+        "0"
+      ],
+      "exit_status": 2,
+      "stderr_prefix": "refused:",
+      "stdout_empty": true
+    },
+    {
+      "arguments": [
+        "1000",
+        "1000"
+      ],
+      "exit_status": 2,
+      "stderr_prefix": "refused:",
+      "stdout_empty": true
+    },
+    {
+      "arguments": [
+        "1000",
+        "1000",
+        "extra"
+      ],
+      "exit_status": 2,
+      "stderr_prefix": "refused:",
+      "stdout_empty": true
+    },
+    {
+      "arguments": [
+        "-1",
+        "1000"
+      ],
+      "exit_status": 2,
+      "stderr_prefix": "refused:",
+      "stdout_empty": true
+    },
+    {
+      "arguments": [
+        "4294967295",
+        "1000"
+      ],
+      "exit_status": 2,
+      "stderr_prefix": "refused:",
+      "stdout_empty": true
+    }
+  ],
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "recorded_current_source_sha256": {
+    ".github/workflows/installation-protection.yaml": "97cb2847909f835b7155df05448019b2f8b7c069f12e3698b273740b954c1635",
+    ".gitmodules": "479e7b0b25d263917c1c463b0b8314e397d06d146c76f2e25f55474c3b37de3c",
+    "cmake/darling_guest_metadata.cmake": "7bb8474814cb9c6f36483361412edd18858a803ba137196bf717c6a707204b48",
+    "src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+    "src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp": "30bf3c8408d3ad0178b5bbe8593d9b0863d9e9995746626f39ede08045b71d4d",
+    "src/external/darlingserver/internal-include/darlingserver/prefix-setup.hpp": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292",
+    "src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+    "src/external/darlingserver/internal-include/darlingserver/run-mode.hpp": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+    "src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+    "src/external/darlingserver/internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/external/darlingserver/src/darlingserver.cpp": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640",
+    "src/external/darlingserver/src/filesystem-object.cpp": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+    "src/external/darlingserver/src/guest-metadata.cpp": "42609e0a9b6bdab9d2d936e2fbb9cdc159b7bc868d9c6e4f41354ba8f358c337",
+    "src/external/darlingserver/src/prefix-setup.cpp": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547",
+    "src/external/darlingserver/src/protected-installation.cpp": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+    "src/external/darlingserver/src/startup-directories.cpp": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+    "src/external/darlingserver/src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "src/external/darlingserver/tests/host/extract-static.sh": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16",
+    "tools/upstream-sudo/installation-protection/README.md": "72a546402e7bb659d0c1839905cc436470e26362d1ade8392b447d71733d0a0f",
+    "tools/upstream-sudo/installation-protection/probe.cpp": "93119def7746515c361adb000453052a51c638400aa70d28bbff570f5e098473",
+    "tools/upstream-sudo/installation-protection/run.py": "0428922303d9751d43956b17864e094fde8ffa88437fbcf7b97305293cf0f46b"
+  },
+  "scope": "Already-run ordinary local compilation, refusals and controller failure reporting only. No successful protected root installation claim.",
+  "source_note": "Final strict rebuild and seven probe refusals plus controller refusal followed both explicit default-SIGCHLD handling and checked descriptor enumeration/closure. No SIGCHLD setup, descriptor closing helper, or privileged operation executes before the refusal guard. Frozen server files and producer were used. The two earlier controller-report controls remain valid for unchanged run.py reporting code and used the preceding ordinary probe binary; their receipts are retained separately.",
+  "sudo_executed": false,
+  "unshare_attempted": false,
+  "whitespace_check": "PASS"
+}

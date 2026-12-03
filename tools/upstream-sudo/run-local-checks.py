@@ -48,17 +48,28 @@ def source_state(profiles):
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in"]
     if {"filesystem", "exec"} & set(profiles):
-        scopes[SERVER] = ["include", "internal-include", "src", "tests",
+        scopes[SERVER] = ["CMakeLists.txt", "include", "internal-include", "src", "tests",
                           "scripts/generate-rpc-wrappers.py", "duct-tape/include",
                           "duct-tape/src/task-credentials.c"]
-        scopes[XNU] = ["darling/src/libsystem_kernel/emulation/include",
+        scopes[XNU] = ["darling/src/libsystem_kernel/emulation/CMakeLists.txt",
+                       "darling/src/libsystem_kernel/emulation/include",
                        "darling/src/libsystem_kernel/emulation/src/linux_premigration",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/fcntl/openat.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/access.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/faccessat.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchmodat.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/common_at.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/stat",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/xattr",
                        "darling/src/libsystem_kernel/emulation/src/conversion/errno.c",
+                       "darling/src/libsystem_kernel/emulation/src/conversion/fcntl/open.c",
                        "darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
                        "darling/tests/vchroot-object", "darling/tests/ownership-inputs/include",
+                       "darling/tests/shared-path-operations", "darling/tests/getattrlist-basic-metadata",
+                       "darling/tests/getattrlist-basic-metadata.c",
                        "bsd/sys/errno.h"]
     result = {}
     for relative, selected in scopes.items():
@@ -109,11 +120,12 @@ def cases(profiles, tools, sanitize):
     cxx = tools.get("cxx", {}).get("path", "c++")
     selected = []
 
-    def add(name, driver, *arguments):
+    def add(name, driver, *arguments, environment=None):
         interpreter = python if driver.endswith(".py") else shell
         command = [interpreter] + (["-I"] if interpreter == python else [])
         selected.append({"name": name, "driver": driver,
-                         "command": command + [str(ROOT / driver), *arguments]})
+                         "command": command + [str(ROOT / driver), *arguments],
+                         "environment": environment or {}})
 
     if "metadata" in profiles:
         add("guest_metadata_declarations", "tests/guest-metadata-declarations.py")
@@ -123,8 +135,13 @@ def cases(profiles, tools, sanitize):
         add("darlingserver_filesystem_object", SERVER + "/tests/run-filesystem-object.sh")
         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+        add("xnu_shared_path_operations", XNU + "/darling/tests/shared-path-operations/run-host.sh",
+            str(ROOT / SERVER), cc)
+        add("xnu_getattrlist_basic_metadata", XNU + "/darling/tests/getattrlist-basic-metadata/run-host.sh", cc)
     if "exec" in profiles:
         add("darlingserver_exec_attempts", SERVER + "/tests/run-exec-attempts.sh", cxx)
+        add("darlingserver_process_fork_architecture", SERVER + "/tests/run-host.sh", "process_fork_architecture",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_exec_protocol_transport", SERVER + "/tests/run-exec-protocol-transport.sh",
             cc, str(ROOT / SERVER), cxx)
         add("mldr_xnu_exec_transition", "tests/mldr/run-xnu-exec-transition.py",
@@ -135,6 +152,7 @@ def cases(profiles, tools, sanitize):
 
 
 def run_case(case, environment, output, timeout):
+    environment = dict(environment, **case.get("environment", {}))
     started = time.monotonic()
     result = dict(case, status="not_run", exit_code=None)
     log = output / (case["name"] + ".log")
@@ -211,7 +229,8 @@ def main():
         (output / "sources-before.json").write_text(json.dumps(before, indent=2, sort_keys=True) + "\n")
         environment = dict(os.environ)
         for name in ("STARTUP_MOUNT_ONLY", "GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE",
-                     "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE"):
+                     "EXEC_PROTOCOL_SANITIZE", "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE",
+                     "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE", "SANITIZE"):
             environment.pop(name, None)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         for key, variable in (("cc", "CC"), ("cxx", "CXX"), ("cmake", "CMAKE")):
@@ -221,7 +240,8 @@ def main():
                     environment[variable + "_FOR_BUILD"] = report["tools"][key]["path"]
         if args.sanitize:
             for name in ("GUEST_METADATA_SANITIZE", "EXEC_ATTEMPTS_SANITIZE", "EXEC_PROTOCOL_SANITIZE",
-                         "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE"):
+                         "STARTUP_DIRECTORIES_SANITIZE", "FILESYSTEM_OBJECT_SANITIZE",
+                         "SHARED_PATH_SANITIZE", "GETATTRLIST_METADATA_SANITIZE"):
                 environment[name] = "1"
         selected = cases(profiles, report["tools"], args.sanitize)
         with ThreadPoolExecutor(max_workers=args.jobs) as executor:
