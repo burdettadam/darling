@@ -1,0 +1,40 @@
+[
+  {
+    "name": "path-cmake-configure",
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/4f20db6481f9/kernel-async-cmake/source",
+      "-B",
+      "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "path-cmake-build",
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build",
+      "--target",
+      "dserver_filesystem_path_context_test",
+      "dserver_filesystem_path_resolver_test",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "path-ctest",
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+      "--test-dir",
+      "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build",
+      "--output-on-failure",
+      "-V",
+      "-R",
+      "^darlingserver_filesystem_path_(context|resolver)$"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,882 @@
+diff --git a/tools/upstream-sudo/managed-volume-backend/README.md b/tools/upstream-sudo/managed-volume-backend/README.md
+index 8c75a0e6f..e57222b50 100644
+--- a/tools/upstream-sudo/managed-volume-backend/README.md
++++ b/tools/upstream-sudo/managed-volume-backend/README.md
+@@ -1,7 +1,7 @@
+ # Native managed-volume identity discriminator
+ 
+-This fixed-data Linux control measures one proposed indexed OverlayFS
+-configuration. It observes actual opaque kernel file handles and actual data
++This fixed-data Linux control measures two separately selected indexed OverlayFS
++profiles. It observes actual opaque kernel file handles and actual data
+ operations across copy-up, aliases, directory and symlink rename, held file
+ descriptors, unlink, name reuse, and a normal unmount/remount. It implements no
+ guest metadata store, guest permission decision, production launcher change,
+@@ -14,23 +14,39 @@ own measurements.
+ 
+ ## Fixed execution and source binding
+ 
+-The separate workflow is **Native managed volume identity**, on the public
+-`burdettadam/darling` fork and `test/sudo-managed-volume-backend` branch. It uses
+-the standard Ubuntu 26.04 hosted runner, the existing `ci-approval` environment,
+-read-only repository permission, a pinned checkout action, and a five-minute
+-job limit. This module neither dispatches nor publishes that workflow.
++Each closed profile requires its own exact workflow and branch on the public
++`burdettadam/darling` fork:
+ 
+-The only controller invocation is:
++| Profile | Workflow | Branch |
++| --- | --- | --- |
++| `indexed-export` (default) | **Native managed volume identity**, `managed-volume-backend.yaml` | `test/sudo-managed-volume-backend` |
++| `indexed-fid` | **Native image generation and identity**, `native-generation-fid.yaml` | `test/sudo-generation-fid` |
++
++Both use the standard Ubuntu 26.04 hosted runner and the existing `ci-approval`
++environment. The original workflow retains its read-only repository permission,
++pinned checkout action and five-minute job limit. The combined workflow reports
++its separate image-generation control independently; the fixtures and evidence
++are not shared. This module neither dispatches nor publishes either workflow.
++
++The original controller invocation retains the export profile by default:
+ 
+ ```sh
+ timeout -s KILL 180 python3 -I -B tools/upstream-sudo/managed-volume-backend/run.py \
+   --work "$RUNNER_TEMP/managed-volume-backend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+ ```
+ 
++The identity-only profile must be selected explicitly in its matching workflow:
++
++```sh
++timeout -s KILL 180 python3 -I -B tools/upstream-sudo/managed-volume-backend/run.py \
++  --profile indexed-fid \
++  --work "$RUNNER_TEMP/managed-volume-backend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
++```
++
+ The controller requires an ordinary native UID/GID, the matching public hosted
+ event, exact workflow and branch, x86_64 Ubuntu 26.04, a canonical runner
+ temporary directory, and that fresh fixed direct child. It binds all four
+-module files, `.gitmodules`, and the actual workflow to committed bytes at
++module files, `.gitmodules`, and the selected profile's actual workflow to committed bytes at
+ `GITHUB_SHA`, before and after execution. The candidate recipe belongs to this
+ probe; it is not described as the current production launcher recipe.
+ 
+@@ -43,6 +59,11 @@ The fixed native helper invocation is:
+   WORK/managed-volume-probe WORK/fixture ORDINARY_UID ORDINARY_GID
+ ```
+ 
++Only the FID invocation appends `--profile indexed-fid`. The native argument
++parser accepts just the two named profiles; it accepts no mount-option string,
++arbitrary flag mask, command, or alternate fixture. The default native invocation
++and export request remain unchanged.
++
+ The controller bounds this command to 90 seconds. The root-owned timeout is
+ independent of the ordinary controller's ability to signal the native helper.
+ The helper's own namespace protocol has a 50-second deadline, shorter actor
+@@ -94,13 +115,20 @@ production image, anti-rollback, package admission, or migration protocol.
+ ## Candidate mount and observations
+ 
+ Both cycles use the same held namespace-local lower, upper, work and target
+-objects. The single requested option set is:
++objects. Each invocation makes one fixed request per mount cycle. The default
++`indexed-export` request is:
+ 
+ ```text
+ lowerdir=/proc/self/fd/N,upperdir=/proc/self/fd/N,workdir=/proc/self/fd/N,
+ index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on
+ ```
+ 
++The explicit `indexed-fid` request changes only `nfs_export=on` to
++`nfs_export=off`; `index=on` and the other requested options remain required.
++Every native mount-attempt records its profile name. Historical export receipts
++without that new field remain interpretable only as the original export profile;
++a FID receipt must include the explicit native selection in both cycles.
++
+ The line break above is presentational. The real options are one bounded
+ string, with actual retained descriptor numbers and no fallback. The probe
+ records the mount call, raw options and errors, then independently reads the
+@@ -111,7 +139,14 @@ and an explicit contradiction is rejected. Required behavior comes from the
+ actual operations and handle observations, not an assumed default.
+ 
+ The helper never calls `open_by_handle_at`. Every handle is obtained from the
+-held object using the same `name_to_handle_at(..., AT_EMPTY_PATH)` interface.
++held object using `name_to_handle_at` with one fixed flag set throughout its
++selected profile:
++
++| Profile | Exact request flags | Purpose |
++| --- | --- | --- |
++| `indexed-export` | `AT_EMPTY_PATH` (`4096`) | Original exported-handle observation |
++| `indexed-fid` | `AT_EMPTY_PATH \| AT_HANDLE_FID` (`4608`) | Opaque identity comparison without a promise of opening by handle |
++
+ It records errno, fixed flags, handle type, returned size, reported buffer size,
+ the requested capacity, the native header's `MAX_HANDLE_SZ`, exact bytes and
+ mount ID. Both the allocated handle buffer and its request are
+@@ -229,7 +264,10 @@ exposes the original 256-byte request in source
+ `9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`: with the 128-byte native header
+ maximum it is rejected before a handle can be returned. The corrected
+ production body requests 128 bytes under that header and makes the same single
+-`AT_EMPTY_PATH` call. A separate overflow control ensures that an alleged
++`AT_EMPTY_PATH` call in the export profile. The FID profile makes its own single
++fixed-flag call, including when the syscall reports unsupported functionality.
++The host seam records actual flags and call count and does not emulate native
++OverlayFS support. A separate overflow control ensures that an alleged
+ successful size beyond the allocated capacity cannot be copied or accepted.
+ 
+ This observer correction does not change the 27 candidate feature requirements
+@@ -241,6 +279,43 @@ run's retained pre-copy readable FD did expose the changed bytes, which remains
+ an actual successful data observation. Neither the ABI seam nor that individual
+ data observation establishes all required native backend behavior.
+ 
++## Identity-only candidate and preserved historical result
++
++The corrected export run `47093639026:1`, source
++`9729c2a19a191e4065b97828339d4b5dbf9f03db`, completed the native protocol and
++passed 25 of the 27 required features. Its symlink had native link count 1
++after rename and 2 after remount, failing both
++`native_modes_and_owners_preserved_across_remount` and
++`native_object_metadata_matches_fixed_operations`. Its
++[original observations](../local-evidence/managed-volume-backend-2026-12-03/hosted-corrected/index.json)
++remain unchanged; neither profile removes either requirement.
++
++The public [kernel-team explanation of the indexed link-count
++defect](https://lists.openwall.net/linux-cve-announce/2026/11/19/89) describes
++the same visible-count discrepancy when NFS export creates an additional index
++hard link. The recorded experiment did not inspect the index xattr or verify
++an exact vendor backport, so that causal match remains an inference. It did
++not exercise the explanation's separate opening-by-handle data-loss case.
++
++The public [`AT_HANDLE_FID`
++contract](https://man7.org/linux/man-pages/man2/name_to_handle_at.2.html) permits
++an identity-only request. The upstream
++[commit explanation for non-decodable OverlayFS
++FIDs](https://git.zx2c4.com/wireguard-linux/commit/fs/overlayfs?h=devel&id=16aac5ad1fa94894b798dd522c5c3a6a0628d7f0)
++states that this mode preserves the origin identity across copy-up even for
++non-indexed upper objects. This motivates the new fixed profile; it does not
++establish that the complete fixture, especially rename and remount, succeeds
++on the runner. Actual complete opaque handles and all original data, metadata,
++lower-retention and cleanup requirements still decide that result.
++
++Local profile controls reject wrong or omitted FID selection, mixed handle
++flags, a contradictory mount request or observation, cross-profile workflow
++identities, and attempts to relabel export evidence. They retain the historical
++link-count failure and stale pre-copy descriptor failure under the FID profile.
++The 27 feature predicates and names are unchanged. No server handle-capture
++adapter, existing record key, runtime admission or production mount recipe is
++changed by this experiment.
++
+ The implementation follows the public [Linux OverlayFS
+ contract](https://docs.kernel.org/filesystems/overlayfs.html), the [opaque file
+ handle API](https://man7.org/linux/man-pages/man2/open_by_handle_at.2.html), and
+diff --git a/tools/upstream-sudo/managed-volume-backend/probe.c b/tools/upstream-sudo/managed-volume-backend/probe.c
+index afe0bdf48..89baf6da5 100644
+--- a/tools/upstream-sudo/managed-volume-backend/probe.c
++++ b/tools/upstream-sudo/managed-volume-backend/probe.c
+@@ -48,10 +48,27 @@ static const char created_bytes[] = "Darling managed-volume created file.\n";
+ static const char orphan_bytes[] = "Darling managed-volume orphan before.\n";
+ static const char orphan_changed_bytes[] = "Darling managed-volume orphan changed.\n";
+ static const char reused_bytes[] = "Darling managed-volume reused name.\n";
+-static const char overlay_features[] = ",index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on";
++struct observation_profile { const char *name, *options; int handle_flags; };
++static const struct observation_profile profiles[] = {
++    {"indexed-export", ",index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on", AT_EMPTY_PATH},
++    {"indexed-fid", ",index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on", AT_EMPTY_PATH | AT_HANDLE_FID},
++};
++_Static_assert(AT_EMPTY_PATH == 4096 && AT_HANDLE_FID == 512, "Receipt flags match the public Linux ABI");
++static const struct observation_profile *selected_profile = &profiles[0];
++
++static bool select_profile(int argc, char **argv)
++{
++    selected_profile = &profiles[0];
++    if (argc == 4) return true;
++    if (argc != 6 || strcmp(argv[4], "--profile")) return false;
++    for (size_t i = 0; i < sizeof(profiles) / sizeof(profiles[0]); ++i) {
++        if (!strcmp(argv[5], profiles[i].name)) { selected_profile = &profiles[i]; return true; }
++    }
++    return false;
++}
+ 
+ struct opaque_handle {
+-    int error, type, mount_id;
++    int error, type, mount_id, flags;
+     unsigned int bytes, reported_bytes, requested_bytes, abi_max_handle_bytes;
+     unsigned char data[HANDLE_BYTES];
+ };
+@@ -238,7 +255,7 @@ static bool unchanged(struct stat a, struct stat b)
+ static void capture_handle(int fd, struct opaque_handle *out)
+ {
+     /* The request must fit both the public ABI maximum and our receipt cap.
+-     * The same single AT_EMPTY_PATH call is used for every object; EOVERFLOW
++     * Each profile uses one fixed flag set for every object; EOVERFLOW
+      * does not select another buffer size, flag set, or identity API. */
+     _Alignas(struct file_handle) unsigned char storage[sizeof(struct file_handle) + HANDLE_REQUEST_BYTES];
+     memset(storage, 0, sizeof(storage));
+@@ -247,8 +264,9 @@ static void capture_handle(int fd, struct opaque_handle *out)
+     value->handle_bytes = HANDLE_REQUEST_BYTES;
+     out->requested_bytes = HANDLE_REQUEST_BYTES;
+     out->abi_max_handle_bytes = MAX_HANDLE_SZ;
++    out->flags = selected_profile->handle_flags;
+     int number = 0;
+-    int result = name_to_handle_at(fd, "", value, &number, AT_EMPTY_PATH);
++    int result = name_to_handle_at(fd, "", value, &number, out->flags);
+     out->error = result == 0 ? 0 : errno;
+     out->reported_bytes = value->handle_bytes;
+     out->mount_id = number;
+@@ -407,7 +425,7 @@ static void print_entry(const struct entry *entry)
+             printf(",\"before_handle\":"); print_metadata(&entry->before_handle);
+             printf(",\"handle\":{\"errno\":%d,\"flags\":%d,\"type\":%d,\"bytes\":%u,\"reported_bytes\":%u,"
+                    "\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,\"mount_id\":%d,\"hex\":\"",
+-                   h->error, AT_EMPTY_PATH, h->type, h->bytes, h->reported_bytes,
++                   h->error, h->flags, h->type, h->bytes, h->reported_bytes,
+                    h->requested_bytes, h->abi_max_handle_bytes, h->mount_id);
+             for (unsigned i = 0; i < h->bytes; ++i) printf("%02x", h->data[i]);
+             printf("\"}");
+@@ -600,13 +618,14 @@ static bool mount_overlay(const struct context *ctx, int cycle)
+ {
+     char options[512], target[64];
+     snprintf(options, sizeof(options), "lowerdir=/proc/self/fd/%d,upperdir=/proc/self/fd/%d,workdir=/proc/self/fd/%d%s",
+-             ctx->lower_readonly_fd, ctx->upper_fd, ctx->work_fd, overlay_features);
++             ctx->lower_readonly_fd, ctx->upper_fd, ctx->work_fd, selected_profile->options);
+     fd_path(target, sizeof(target), ctx->target_fd);
+     struct stat lower, upper, work, point;
+     if (fstat(ctx->lower_readonly_fd, &lower) || fstat(ctx->upper_fd, &upper) ||
+         fstat(ctx->work_fd, &work) || fstat(ctx->target_fd, &point)) return false;
+     int error = mount("overlay", target, "overlay", 0, options) == 0 ? 0 : errno;
+     printf("{\"event\":\"mount-attempt\",\"cycle\":%d,\"target\":", cycle); string(target);
++    printf(",\"profile\":"); string(selected_profile->name);
+     printf(",\"source\":\"overlay\",\"type\":\"overlay\",\"flags\":0,\"attempts\":[{\"options\":"); string(options);
+     printf(",\"errno\":%d}],\"lower_object\":[%ju,%ju],\"upper_object\":[%ju,%ju],\"work_object\":[%ju,%ju],\"target_object\":[%ju,%ju]}\n",
+            error, (uintmax_t)lower.st_dev, (uintmax_t)lower.st_ino, (uintmax_t)upper.st_dev, (uintmax_t)upper.st_ino,
+@@ -1123,7 +1142,7 @@ int main(int argc, char **argv)
+     setvbuf(stdout, NULL, _IONBF, 0);
+     uid_t real_uid, effective_uid, saved_uid;
+     gid_t real_gid, effective_gid, saved_gid;
+-    if (argc != 4 || getresuid(&real_uid, &effective_uid, &saved_uid) ||
++    if (!select_profile(argc, argv) || getresuid(&real_uid, &effective_uid, &saved_uid) ||
+         getresgid(&real_gid, &effective_gid, &saved_gid) || real_uid || effective_uid || saved_uid ||
+         real_gid || effective_gid || saved_gid || !identity_maps()) {
+         puts("{\"event\":\"supervisor\",\"status\":\"blocked\",\"stage\":\"privilege-or-arguments\",\"child_started\":false,\"cleanup_observed\":true}");
+diff --git a/tools/upstream-sudo/managed-volume-backend/run.py b/tools/upstream-sudo/managed-volume-backend/run.py
+index 4f9dd864e..d54c4af40 100644
+--- a/tools/upstream-sudo/managed-volume-backend/run.py
++++ b/tools/upstream-sudo/managed-volume-backend/run.py
+@@ -33,6 +33,16 @@ ORPHAN_CHANGED = b'Darling managed-volume orphan changed.\n'
+ REUSED = b'Darling managed-volume reused name.\n'
+ SYMLINK = b'source'
+ OPTIONS = ',index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on'
++DEFAULT_PROFILE = 'indexed-export'
++PROFILES = {
++    DEFAULT_PROFILE: {'ref': REF, 'workflow': WORKFLOW, 'workflow_path': WORKFLOW_PATH,
++                      'options': OPTIONS, 'handle_flags': 4096},
++    'indexed-fid': {'ref': 'refs/heads/test/sudo-generation-fid',
++                    'workflow': 'Native image generation and identity',
++                    'workflow_path': '.github/workflows/native-generation-fid.yaml',
++                    'options': ',index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on',
++                    'handle_flags': 4096 | 512},
++}
+ INITIAL = tuple(('initial', name) for name in
+                 ('source', 'alias', 'directory', 'leaf', 'symlink', 'orphan', 'held-before-copy'))
+ FIRST = (
+@@ -75,6 +85,16 @@ class Unavailable(ValueError):
+     """A required execution prerequisite is unavailable, before measurement."""
+ 
+ 
++def profile_spec(profile):
++    if not isinstance(profile, str) or profile not in PROFILES:
++        raise ValueError('Choose one of the two fixed native observation profiles')
++    return PROFILES[profile]
++
++
++def source_files(profile=DEFAULT_PROFILE):
++    return SOURCE_FILES[:-2] + (profile_spec(profile)['workflow_path'], '.gitmodules')
++
++
+ def digest(path):
+     value = hashlib.sha256()
+     with Path(path).open('rb') as stream:
+@@ -131,7 +151,8 @@ def command(argv, output, timeout, *, stderr=None):
+     return result
+ 
+ 
+-def source_identity(checkout, expected):
++def source_identity(checkout, expected, profile=DEFAULT_PROFILE):
++    bound_files = source_files(profile)
+     canonical(checkout)
+     if HERE != checkout / MODULE_PATH:
+         raise ValueError('The probe must be in the matching candidate checkout')
+@@ -142,7 +163,7 @@ def source_identity(checkout, expected):
+     if head != expected:
+         raise ValueError('The checkout is not the exact requested source candidate')
+     files = {}
+-    for relative in SOURCE_FILES:
++    for relative in bound_files:
+         path = checkout / relative
+         if not stat.S_ISREG(path.lstat().st_mode):
+             raise ValueError('A bound source is not a regular file: ' + relative)
+@@ -152,7 +173,7 @@ def source_identity(checkout, expected):
+         if current != committed:
+             raise ValueError('A bound source differs from its committed bytes: ' + relative)
+         files[relative] = hashlib.sha256(current).hexdigest()
+-    return {'commit': head, 'files': files,
++    return {'commit': head, 'files': files, 'profile': profile,
+             'recipe': 'The fixed configuration in this exact native probe; not the production launcher recipe'}
+ 
+ 
+@@ -169,13 +190,14 @@ def invalid_constant(value):
+     raise ValueError('Non-JSON numeric constant: ' + value)
+ 
+ 
+-def context(environment, work):
++def context(environment, work, profile=DEFAULT_PROFILE):
++    selected = profile_spec(profile)
+     if (os.getuid() <= 0 or os.getgid() <= 0 or
+             len(set(os.getresuid())) != 1 or len(set(os.getresgid())) != 1 or
+             platform.machine() != 'x86_64' or environment.get('GITHUB_ACTIONS') != 'true' or
+             environment.get('RUNNER_ENVIRONMENT') != 'github-hosted' or
+-            environment.get('GITHUB_REPOSITORY') != REPOSITORY or environment.get('GITHUB_REF') != REF or
+-            environment.get('GITHUB_WORKFLOW') != WORKFLOW):
++            environment.get('GITHUB_REPOSITORY') != REPOSITORY or environment.get('GITHUB_REF') != selected['ref'] or
++            environment.get('GITHUB_WORKFLOW') != selected['workflow']):
+         raise Unavailable('Use the ordinary approved public hosted fork experiment')
+     release = dict(line.split('=', 1) for line in Path('/etc/os-release').read_text().splitlines()
+                    if '=' in line and not line.startswith('#'))
+@@ -186,7 +208,7 @@ def context(environment, work):
+     if (not re.fullmatch('[0-9a-f]{40}', sha) or not re.fullmatch('[1-9][0-9]*', run_id) or
+             not re.fullmatch('[1-9][0-9]*', attempt)):
+         raise ValueError('Exact source and run-attempt identities are required')
+-    if environment.get('GITHUB_WORKFLOW_REF') != REPOSITORY + '/' + WORKFLOW_PATH + '@' + REF:
++    if environment.get('GITHUB_WORKFLOW_REF') != REPOSITORY + '/' + selected['workflow_path'] + '@' + selected['ref']:
+         raise ValueError('The fixed experimental workflow identity differs')
+     if environment.get('GITHUB_EVENT_NAME') not in ('push', 'workflow_dispatch'):
+         raise ValueError('Use the fixed public branch event')
+@@ -205,10 +227,10 @@ def context(environment, work):
+         raise ValueError('The fixed work path cannot be represented by the native mount recipe')
+     checkout = Path(environment['GITHUB_WORKSPACE'])
+     return {'checkout': str(checkout), 'source_sha': sha, 'run_id': run_id + ':' + attempt,
+-            'repository': REPOSITORY, 'ref': REF, 'workflow': WORKFLOW,
++            'repository': REPOSITORY, 'ref': selected['ref'], 'workflow': selected['workflow'], 'profile': profile,
+             'event_name': environment['GITHUB_EVENT_NAME'], 'event_sha256': digest(event_path),
+             'native_uid': os.getuid(), 'native_gid': os.getgid(), 'runner_os': 'ubuntu-26.04',
+-            'source_identity': source_identity(checkout, sha)}
++            'source_identity': source_identity(checkout, sha, profile)}
+ 
+ 
+ def tool(path, *, system=True):
+@@ -277,11 +299,12 @@ def pair(value):
+     return isinstance(value, list) and len(value) == 2 and all(integer(item, minimum=1) for item in value)
+ 
+ 
+-def handle(value):
++def handle(value, profile=DEFAULT_PROFILE):
++    flags = profile_spec(profile)['handle_flags']
+     required = {'errno', 'flags', 'type', 'bytes', 'reported_bytes', 'hex', 'mount_id',
+                 'requested_bytes', 'abi_max_handle_bytes'}
+     if (not isinstance(value, dict) or set(value) != required or
+-            not integer(value['errno'], maximum=4095) or value['flags'] != 4096 or
++            not integer(value['errno'], maximum=4095) or value['flags'] != flags or
+             type(value['flags']) is not int or type(value['type']) is not int or
+             not -(2 ** 31) <= value['type'] < 2 ** 31 or
+             not integer(value['bytes'], maximum=256) or
+@@ -303,7 +326,7 @@ def handle(value):
+     return (value['type'], value['bytes'], value['hex'])
+ 
+ 
+-def entry(value, *, require_handle=False):
++def entry(value, *, require_handle=False, profile=DEFAULT_PROFILE):
+     if not isinstance(value, dict):
+         raise ValueError('A native entry must be an object')
+     path = value.get('path')
+@@ -335,7 +358,7 @@ def entry(value, *, require_handle=False):
+     # copied-up object. Preserve that observation; feature checks decide whether
+     # its bytes and reported size are coherent, rather than discarding it here.
+     if require_handle:
+-        handle(value['handle'])
++        handle(value['handle'], profile)
+         before = value['before_handle']
+         fields = {'kind', 'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'rdev', 'size', 'mtime_ns', 'ctime_ns'}
+         if (not isinstance(before, dict) or set(before) != fields or
+@@ -432,12 +455,17 @@ EXPECTED_ORDER = (
+ 
+ 
+ def native_command(root, recorded):
+-    return ['/usr/bin/sudo', '-n', '--', '/usr/bin/timeout', '-s', 'KILL', '80',
++    profile = recorded.get('profile', DEFAULT_PROFILE)
++    profile_spec(profile)
++    command = ['/usr/bin/sudo', '-n', '--', '/usr/bin/timeout', '-s', 'KILL', '80',
+             str(root.parent / 'managed-volume-probe'), str(root),
+             str(recorded['native_uid']), str(recorded['native_gid'])]
++    return command if profile == DEFAULT_PROFILE else command + ['--profile', profile]
+ 
+ 
+ def verify_native(records, event, recorded, pin, outer, root):
++    profile = recorded.get('profile', DEFAULT_PROFILE)
++    selected = profile_spec(profile)
+     if [signature(record) for record in records] != EXPECTED_ORDER:
+         raise ValueError('Missing, duplicate or out-of-order native observations')
+     supervisor = records[-1]
+@@ -485,7 +513,8 @@ def verify_native(records, event, recorded, pin, outer, root):
+     for cycle in (1, 2):
+         mounting = next(record for record in records if record['event'] == 'mount-attempt' and record['cycle'] == cycle)
+         attempts = mounting.get('attempts')
+-        if (mounting.get('source') != 'overlay' or mounting.get('type') != 'overlay' or
++        if (mounting.get('profile', DEFAULT_PROFILE) != profile or
++                mounting.get('source') != 'overlay' or mounting.get('type') != 'overlay' or
+                 type(mounting.get('flags')) is not int or mounting['flags'] != 0 or
+                 not isinstance(mounting.get('target'), str) or not re.fullmatch(procfd, mounting['target']) or
+                 not isinstance(attempts, list) or len(attempts) != 1):
+@@ -493,7 +522,7 @@ def verify_native(records, event, recorded, pin, outer, root):
+         attempt = attempts[0]
+         pattern = 'lowerdir=' + procfd + ',upperdir=' + procfd + ',workdir=' + procfd
+         if (not isinstance(attempt, dict) or set(attempt) != {'options', 'errno'} or not isinstance(attempt.get('options'), str) or
+-                not re.fullmatch(pattern + re.escape(OPTIONS), attempt['options']) or
++                not re.fullmatch(pattern + re.escape(selected['options']), attempt['options']) or
+                 type(attempt.get('errno')) is not int or attempt['errno'] != 0):
+             raise ValueError('Required indexed overlay options were not accepted exactly')
+         for field, label in (('lower_object', 'lower'), ('upper_object', 'upper'),
+@@ -507,8 +536,8 @@ def verify_native(records, event, recorded, pin, outer, root):
+                 observed['mount_id'] == mounts['merged']['mount_id'] or
+                 any(field.startswith(('shared:', 'master:', 'propagate_from:')) for field in observed['optional_fields'])):
+             raise ValueError('The private mounted overlay was not independently observed')
+-        for key, expected in (('index', 'on'), ('nfs_export', 'on'), ('uuid', 'on'),
+-                              ('metacopy', 'off'), ('redirect_dir', 'on'), ('xino', 'on')):
++        for option in selected['options'].lstrip(',').split(','):
++            key, expected = option.split('=', 1)
+             if observed['observed_options'][key] not in (None, expected):
+                 raise ValueError('An observed mount option contradicts the required request: ' + key)
+         unmount = next(record for record in records if record['event'] == 'unmount' and record['cycle'] == cycle)
+@@ -581,13 +610,13 @@ def verify_native(records, event, recorded, pin, outer, root):
+         if record['event'] != 'object-observation':
+             continue
+         name = (record['phase'], record['object'])
+-        value = entry(record.get('entry'), require_handle=name not in MISSING_NAMES)
++        value = entry(record.get('entry'), require_handle=name not in MISSING_NAMES, profile=profile)
+         if value['path'] != record['object'] or (value['errno'] == 2) != (name in MISSING_NAMES):
+             raise ValueError('An expected present/absent object observation differs')
+         observations[name] = value
+         if value['errno']:
+             continue
+-        key = handle(value['handle'])
++        key = handle(value['handle'], profile)
+         keys[name] = key
+         cycle = 2 if name[0] == 'remounted' else 1
+         if key is not None and value['handle']['mount_id'] != mounts['overlay-' + str(cycle)]['mount_id']:
+@@ -769,11 +798,14 @@ def unavailable_native(records, event, recorded, pin, outer, root):
+ 
+ 
+ def run(work, recorded):
++    profile = recorded.get('profile', DEFAULT_PROFILE)
++    selected = profile_spec(profile)
+     work.mkdir(mode=0o700)
+     work.chmod(0o700)
+     report = {'format': 1, 'kind': 'native-managed-volume-identity-discriminator', 'status': 'failed',
+               'measurement_completed': False, 'support_observed': False, 'native_protocol_complete': False,
+-              'context': recorded, 'commands': [], 'problems': [],
++              'context': recorded, 'profile': profile, 'requested_options': selected['options'],
++              'handle_flags': selected['handle_flags'], 'commands': [], 'problems': [],
+               'features': {name: None for name in FEATURE_NAMES}, 'private_root_removed': False,
+               'scope': 'Fixed test-owned native objects; measured indexed OverlayFS identity and data behavior only',
+               'kernel': dict(zip(platform.uname()._fields, platform.uname())), **UNQUALIFIED}
+@@ -843,7 +875,7 @@ def run(work, recorded):
+         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+             integrity_failure(error)
+         try:
+-            source_after = source_identity(Path(recorded['checkout']), recorded['source_sha'])
++            source_after = source_identity(Path(recorded['checkout']), recorded['source_sha'], profile)
+             if source_after != recorded['source_identity']:
+                 raise ValueError('The exact candidate module/workflow source changed')
+         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+@@ -885,12 +917,13 @@ def run(work, recorded):
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--work', type=Path, required=True)
++    parser.add_argument('--profile', choices=tuple(PROFILES), default=DEFAULT_PROFILE)
+     args = parser.parse_args()
+     try:
+-        recorded = context(dict(os.environ), args.work)
++        recorded = context(dict(os.environ), args.work, args.profile)
+     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+         print(json.dumps({'format': 1, 'kind': 'native-managed-volume-identity-discriminator', 'status': 'blocked',
+-                          'measurement_completed': False, 'support_observed': False,
++                          'measurement_completed': False, 'support_observed': False, 'profile': args.profile,
+                           'problems': [str(error)], **UNQUALIFIED}))
+         return 2
+     return run(args.work, recorded)
+diff --git a/tools/upstream-sudo/managed-volume-backend/tests.py b/tools/upstream-sudo/managed-volume-backend/tests.py
+index c16c2713a..b11a0d6bb 100644
+--- a/tools/upstream-sudo/managed-volume-backend/tests.py
++++ b/tools/upstream-sudo/managed-volume-backend/tests.py
+@@ -20,9 +20,12 @@ runner = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(runner)
+ 
+ 
+-def synthetic_receipt(root, pin=(55, 900)):
++def synthetic_receipt(root, pin=(55, 900), profile=runner.DEFAULT_PROFILE):
+     """Explicitly invented parser input, never a native mount observation."""
+     recorded = {'native_uid': 1000, 'native_gid': 1000}
++    selected = runner.profile_spec(profile)
++    if profile != runner.DEFAULT_PROFILE:
++        recorded['profile'] = profile
+     outer = {'mount_namespace': [4, 101], 'pid_namespace': [4, 102], 'user_namespace': [4, 103]}
+     raw = {'lower': [55, 1001], 'upper': [55, 2001], 'work': [55, 3001], 'merged': [55, 4001]}
+ 
+@@ -59,18 +62,21 @@ def synthetic_receipt(root, pin=(55, 900)):
+         return {'event': 'mount-observation', 'label': label, 'mount_id': number,
+                 'filesystem_magic': 0x794c7630 if overlay else 0xef53, 'filesystem_id': [1, -2], 'object': identity,
+                 'mountinfo': f'{number} 1 0:55 / {mount_point} {options},relatime - {filesystem} {source} rw' +
+-                             (runner.OPTIONS if overlay else '') + '\n'}
++                             (selected['options'] if overlay else '') + '\n'}
+ 
+     def snapshot(phase):
+         values = lower if phase.startswith('lower-') else upper if phase == 'upper-before' else encoded if phase == 'upper-after-handles' else stopped
+         return {'event': 'backing-snapshot', 'phase': phase, 'mount_id': 10, 'entries': copy.deepcopy(values)}
+ 
+     def attempt(cycle):
+-        return {'event': 'mount-attempt', 'cycle': cycle, 'source': 'overlay', 'type': 'overlay', 'flags': 0,
++        result = {'event': 'mount-attempt', 'cycle': cycle, 'source': 'overlay', 'type': 'overlay', 'flags': 0,
+                 'target': '/proc/self/fd/13', 'lower_object': raw['lower'], 'upper_object': raw['upper'],
+                 'work_object': raw['work'], 'target_object': raw['merged'],
+-                'attempts': [{'options': 'lowerdir=/proc/self/fd/14,upperdir=/proc/self/fd/11,workdir=/proc/self/fd/12' + runner.OPTIONS,
++                'attempts': [{'options': 'lowerdir=/proc/self/fd/14,upperdir=/proc/self/fd/11,workdir=/proc/self/fd/12' + selected['options'],
+                               'errno': 0}]}
++        if profile != runner.DEFAULT_PROFILE:
++            result['profile'] = profile
++        return result
+ 
+     def actor(cycle):
+         result = {'event': 'actor', 'cycle': cycle, 'inner_pid': cycle + 1, 'host_pid': cycle + 501,
+@@ -108,7 +114,7 @@ def synthetic_receipt(root, pin=(55, 900)):
+             value = item(name, ino, data=data, kind=kind, mode=mode, links=links, uid=uid, gid=gid, dev=77)
+             value['before_handle'] = {field: value[field] for field in
+                                       ('kind', 'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'rdev', 'size', 'mtime_ns', 'ctime_ns')}
+-            value['handle'] = {'errno': 0, 'flags': 4096, 'type': 42, 'bytes': 4, 'reported_bytes': 4,
++            value['handle'] = {'errno': 0, 'flags': selected['handle_flags'], 'type': 42, 'bytes': 4, 'reported_bytes': 4,
+                                'requested_bytes': 128, 'abi_max_handle_bytes': 128,
+                                'hex': key.to_bytes(4, 'big').hex(), 'mount_id': 31 if phase == 'remounted' else 30}
+         return {'event': 'object-observation', 'phase': phase, 'object': name, 'entry': value}
+@@ -379,6 +385,91 @@ class ProtocolControls(unittest.TestCase):
+         self.assertFalse(runner.cleanup_evidence(*self.args))
+ 
+ 
++class FixedProfileControls(unittest.TestCase):
++    """Invented protocol variants verify strict profile separation, not support."""
++
++    def receipt(self, profile='indexed-fid'):
++        return synthetic_receipt(Path('/tmp/managed-volume-backend-123-1/fixture'), profile=profile)
++
++    def test_fid_profile_uses_all_original_feature_predicates(self):
++        args = self.receipt()
++        result = runner.verify_native(*args)
++        self.assertEqual(result['features'], dict.fromkeys(runner.FEATURE_NAMES, True))
++        self.assertEqual(len(result['features']), 27)
++        self.assertEqual(args[1]['command'][-2:], ['--profile', 'indexed-fid'])
++        self.assertEqual(result['mounts']['overlay-1']['observed_options']['nfs_export'], 'off')
++        self.assertTrue(result['support_observed'])  # Synthetic parser result only.
++
++    def test_fid_profile_rejects_missing_wrong_or_inconsistent_native_selection(self):
++        for profile in (None, 'indexed-export', 'other', True):
++            args = self.receipt()
++            row = next(row for row in args[0] if row['event'] == 'mount-attempt' and row['cycle'] == 2)
++            if profile is None:
++                del row['profile']
++            else:
++                row['profile'] = profile
++            with self.subTest(profile=profile), self.assertRaises(ValueError):
++                runner.verify_native(*args)
++
++    def test_fid_capture_flags_are_required_on_success_and_failure(self):
++        for flags in (4096, 512, 0, 4609, '4608', True):
++            for failed in (False, True):
++                args = self.receipt()
++                value = next(row['entry']['handle'] for row in args[0] if
++                             row.get('phase') == 'initial' and row.get('object') == 'source')
++                value['flags'] = flags
++                if failed:
++                    value.update(errno=95, type=0, bytes=0, reported_bytes=128, hex='', mount_id=0)
++                with self.subTest(flags=flags, failed=failed), self.assertRaises(ValueError):
++                    runner.verify_native(*args)
++
++    def test_fid_profile_rejects_export_recipe_observed_export_or_fallback(self):
++        for change in ('request', 'observation', 'retry'):
++            args = self.receipt()
++            row = next(row for row in args[0] if row['event'] == 'mount-attempt' and row['cycle'] == 1)
++            if change == 'request':
++                row['attempts'][0]['options'] = row['attempts'][0]['options'].replace('nfs_export=off', 'nfs_export=on')
++            elif change == 'observation':
++                row = next(row for row in args[0] if row.get('label') == 'overlay-1')
++                row['mountinfo'] = row['mountinfo'].replace('nfs_export=off', 'nfs_export=on')
++            else:
++                row['attempts'].append(copy.deepcopy(row['attempts'][0]))
++            with self.subTest(change=change), self.assertRaises(ValueError):
++                runner.verify_native(*args)
++
++    def test_fid_preserves_the_historical_metadata_failure_and_precopy_data_requirement(self):
++        args = self.receipt()
++        entry = next(row['entry'] for row in args[0] if
++                     row.get('phase') == 'remounted' and row.get('object') == 'symlink')
++        entry['nlink'] = entry['before_handle']['nlink'] = 2
++        result = runner.verify_native(*args)
++        self.assertEqual(set(result['failed_features']), {
++            'native_modes_and_owners_preserved_across_remount', 'native_object_metadata_matches_fixed_operations'})
++        self.assertFalse(result['support_observed'])
++        args = self.receipt()
++        entry = next(row['entry'] for row in args[0] if
++                     row.get('phase') == 'copied' and row.get('object') == 'held-before-copy')
++        entry['data_hex'] = runner.LOWER.hex()
++        result = runner.verify_native(*args)
++        self.assertTrue(result['features']['regular_handles_survive_copy_up'])
++        self.assertFalse(result['features']['pre_copy_read_descriptor_data_coherent'])
++        self.assertEqual(result['status'], 'failed')
++
++    def test_profiles_cannot_be_relabelled_and_unknown_profiles_refuse_before_work(self):
++        for original, changed in (('indexed-export', 'indexed-fid'), ('indexed-fid', 'indexed-export')):
++            args = self.receipt(original)
++            args[2]['profile'] = changed
++            args[1]['command'] = runner.native_command(args[-1], args[2])
++            with self.subTest(original=original), self.assertRaises(ValueError):
++                runner.verify_native(*args)
++        with tempfile.TemporaryDirectory(prefix='managed-volume-profile-control-') as temporary:
++            work = Path(temporary) / 'not-created'
++            for profile in ('other', '', None, [], {}, True):
++                with self.subTest(profile=profile), self.assertRaises(ValueError):
++                    runner.run(work, {'profile': profile})
++                self.assertFalse(work.exists())
++
++
+ class SourceControls(unittest.TestCase):
+     """Actual private Git objects exercise source binding without a remote."""
+ 
+@@ -387,12 +478,13 @@ class SourceControls(unittest.TestCase):
+         self.addCleanup(self.temporary.cleanup)
+         self.checkout = Path(self.temporary.name).resolve()
+         self.here = self.checkout / runner.MODULE_PATH
+-        for relative in runner.SOURCE_FILES:
++        self.all_source_files = sorted({path for profile in runner.PROFILES for path in runner.source_files(profile)})
++        for relative in self.all_source_files:
+             path = self.checkout / relative
+             path.parent.mkdir(parents=True, exist_ok=True)
+             path.write_text('Synthetic source-binding control: ' + relative + '\n')
+         self.git('init', '--quiet', '--template=')
+-        self.git('add', '--', *runner.SOURCE_FILES)
++        self.git('add', '--', *self.all_source_files)
+         self.git('commit', '--quiet', '-m', 'Private source-binding control')
+         self.sha = self.git('rev-parse', 'HEAD').strip()
+ 
+@@ -402,9 +494,9 @@ class SourceControls(unittest.TestCase):
+             '-c', 'user.name=Native control', '-c', 'user.email=native-control@example.invalid',
+             '-C', str(self.checkout), *args], text=True, stderr=subprocess.STDOUT, timeout=10)
+ 
+-    def bound(self, sha=None):
++    def bound(self, sha=None, profile=runner.DEFAULT_PROFILE):
+         with mock.patch.object(runner, 'HERE', self.here):
+-            return runner.source_identity(self.checkout, self.sha if sha is None else sha)
++            return runner.source_identity(self.checkout, self.sha if sha is None else sha, profile)
+ 
+     def test_actual_git_objects_bind_every_module_and_workflow_file(self):
+         value = self.bound()
+@@ -425,6 +517,19 @@ class SourceControls(unittest.TestCase):
+             finally:
+                 path.write_bytes(original)
+ 
++    def test_fid_source_binding_requires_its_actual_combined_workflow(self):
++        profile = 'indexed-fid'
++        value = self.bound(profile=profile)
++        workflow = runner.profile_spec(profile)['workflow_path']
++        self.assertEqual(set(value['files']), set(runner.source_files(profile)))
++        self.assertEqual(value['profile'], profile)
++        self.assertIn(workflow, value['files'])
++        self.assertNotIn(runner.WORKFLOW_PATH, value['files'])
++        path = self.checkout / workflow
++        path.write_text(path.read_text() + 'changed workflow\n')
++        with self.assertRaises(ValueError):
++            self.bound(profile=profile)
++
+     def test_source_symlink_and_wrong_candidate_are_rejected(self):
+         with self.assertRaises(ValueError):
+             self.bound('0' * 40)
+@@ -452,6 +557,54 @@ class ControllerControls(unittest.TestCase):
+             runner.context({}, work)
+         self.assertFalse(work.exists())
+ 
++    def test_profile_context_binds_exact_branch_name_and_workflow_ref(self):
++        # These are invented GitHub guard inputs; no hosted or root execution.
++        event = self.base / 'event.json'
++        event.write_text(json.dumps({'repository': {'full_name': runner.REPOSITORY, 'private': False}}))
++        work = self.base / 'managed-volume-backend-123-1'
++        environment = {'GITHUB_ACTIONS': 'true', 'RUNNER_ENVIRONMENT': 'github-hosted',
++                       'GITHUB_REPOSITORY': runner.REPOSITORY, 'GITHUB_SHA': 'a' * 40,
++                       'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_EVENT_NAME': 'push',
++                       'GITHUB_EVENT_PATH': str(event), 'GITHUB_WORKSPACE': str(self.base),
++                       'RUNNER_TEMP': str(self.base)}
++        original_read = Path.read_text
++        def read(path, *args, **kwargs):
++            return 'ID=ubuntu\nVERSION_ID="26.04"\n' if path == Path('/etc/os-release') else original_read(path, *args, **kwargs)
++        with mock.patch.object(Path, 'read_text', new=read), \
++                mock.patch.object(runner.platform, 'machine', return_value='x86_64'), \
++                mock.patch.object(runner, 'source_identity', return_value={'synthetic_guard_input': True}) as source:
++            for profile, selected in runner.PROFILES.items():
++                good = dict(environment, GITHUB_REF=selected['ref'], GITHUB_WORKFLOW=selected['workflow'],
++                            GITHUB_WORKFLOW_REF=runner.REPOSITORY + '/' + selected['workflow_path'] + '@' + selected['ref'])
++                source.reset_mock()
++                recorded = runner.context(good, work, profile)
++                source.assert_called_once_with(self.base, 'a' * 40, profile)
++                self.assertEqual(recorded['profile'], profile)
++                other = runner.PROFILES['indexed-fid' if profile == runner.DEFAULT_PROFILE else runner.DEFAULT_PROFILE]
++                for key, value in (('GITHUB_REF', other['ref']), ('GITHUB_WORKFLOW', other['workflow']),
++                                   ('GITHUB_WORKFLOW_REF', runner.REPOSITORY + '/' + other['workflow_path'] + '@' + selected['ref'])):
++                    source.reset_mock()
++                    with self.subTest(profile=profile, field=key), self.assertRaises(ValueError):
++                        runner.context(dict(good, **{key: value}), work, profile)
++                    source.assert_not_called()
++        self.assertFalse(work.exists())
++
++    def test_actual_cli_accepts_only_closed_profiles_and_never_uses_an_unapproved_context(self):
++        work = self.base / 'not-created'
++        command = [sys.executable, '-I', '-B', str(HERE / 'run.py'), '--work', str(work)]
++        for suffix in (['--profile', 'indexed-fid'], ['--profile', 'other'], ['--options', 'index=off']):
++            result = subprocess.run(command + suffix, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
++                                    stderr=subprocess.PIPE, text=True, timeout=5,
++                                    env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'})
++            self.assertEqual(result.returncode, 2)
++            if suffix == ['--profile', 'indexed-fid']:
++                value = json.loads(result.stdout)
++                self.assertEqual((value['status'], value['profile']), ('blocked', 'indexed-fid'))
++                self.assertFalse(value['measurement_completed'])
++            else:
++                self.assertEqual(result.stdout, '')
++            self.assertFalse(work.exists())
++
+     def test_canonical_root_rejects_alias_relative_and_missing_paths(self):
+         alias = self.base / 'alias'
+         target = self.base / 'target'
+@@ -554,8 +707,9 @@ class ControllerLifecycleControls(unittest.TestCase):
+         self.recorded = {'checkout': str(self.base), 'source_sha': 'a' * 40, 'source_identity': self.source,
+                          'native_uid': 1000, 'native_gid': 1000}
+ 
+-    def source_after(self, checkout, sha):
++    def source_after(self, checkout, sha, profile=runner.DEFAULT_PROFILE):
+         self.assertEqual((checkout, sha), (self.base, 'a' * 40))
++        self.assertEqual(profile, self.recorded.get('profile', runner.DEFAULT_PROFILE))
+         if self.scenario == 'source-changed':
+             raise ValueError('Synthetic changed source')
+         return copy.deepcopy(self.source)
+@@ -590,7 +744,8 @@ class ControllerLifecycleControls(unittest.TestCase):
+             self.assertEqual(timeout, 90)
+             root = self.work / 'fixture'
+             self.assertEqual(argv, runner.native_command(root, self.recorded))
+-            records, _, _, _, _, _ = synthetic_receipt(root, runner.identity(root))
++            records, _, _, _, _, _ = synthetic_receipt(root, runner.identity(root),
++                                                       profile=self.recorded.get('profile', runner.DEFAULT_PROFILE))
+             if self.scenario == 'stale-data':
+                 next(row['entry'] for row in records if row.get('phase') == 'copied' and
+                      row.get('object') == 'held-before-copy')['data_hex'] = runner.LOWER.hex()
+@@ -646,6 +801,17 @@ class ControllerLifecycleControls(unittest.TestCase):
+             self.assertTrue(value['unchanged'])
+             self.assertEqual(value['before'], value['after'])
+ 
++    def test_fid_synthetic_controller_preserves_profile_flags_and_false_qualifications(self):
++        self.recorded['profile'] = 'indexed-fid'
++        self.source['files'] = dict.fromkeys(runner.source_files('indexed-fid'), 'b' * 64)
++        status, report = self.execute('completed')
++        self.assertEqual(status, 0)
++        self.assertEqual(report['profile'], 'indexed-fid')
++        self.assertEqual(report['handle_flags'], 4608)
++        self.assertIn('nfs_export=off', report['requested_options'])
++        self.assertEqual(report['commands'][-1]['command'][-2:], ['--profile', 'indexed-fid'])
++        self.assertEqual(report['features'], dict.fromkeys(runner.FEATURE_NAMES, True))
++
+     def test_measured_stale_data_returns_failed_after_verified_cleanup(self):
+         status, report = self.execute('stale-data')
+         self.assertEqual(status, 1)
+@@ -741,7 +907,8 @@ int test_name_to_handle_at(int fd, const char *name, struct file_handle *handle,
+     ++seam_calls; seam_requested = handle->handle_bytes; seam_flags = flags;
+     /* This is the documented ABI rejection that the original observer missed.
+      * Keep it independent of the production request-size macro. */
+-    if (name[0] || flags != AT_EMPTY_PATH || handle->handle_bytes > MAX_HANDLE_SZ) { errno = EINVAL; return -1; }
++    if (name[0] || (flags != AT_EMPTY_PATH && flags != (AT_EMPTY_PATH | AT_HANDLE_FID)) ||
++        handle->handle_bytes > MAX_HANDLE_SZ) { errno = EINVAL; return -1; }
+     if (handle->handle_bytes < 4) { handle->handle_bytes = 4; errno = EOVERFLOW; return -1; }
+     if (seam_mode == 1) { errno = EOPNOTSUPP; return -1; }
+     if (seam_mode == 2) { handle->handle_bytes = 512; errno = EOVERFLOW; return -1; }
+@@ -754,20 +921,26 @@ int test_name_to_handle_at(int fd, const char *name, struct file_handle *handle,
+ int main(int argc, char **argv)
+ {
+     uid_t r, e, s; gid_t gr, ge, gs;
+-    if (argc != 3 || getresuid(&r, &e, &s) || getresgid(&gr, &ge, &gs) ||
++    if ((argc != 3 && argc != 4) || getresuid(&r, &e, &s) || getresgid(&gr, &ge, &gs) ||
+         !r || r != e || e != s || !gr || gr != ge || ge != gs) return 2;
++    if (argc == 4) {
++        char *arguments[] = {argv[0], argv[2], "unused", "unused", "--profile", argv[3]};
++        if (!select_profile(6, arguments)) return 2;
++    }
+     int root = open(argv[2], O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
+     struct stat root_state;
+     if (root < 0 || fstat(root, &root_state) || root_state.st_uid != r) return 3;
+-    if (!strcmp(argv[1], "abi-bound")) {
++    if (!strcmp(argv[1], "abi-bound") || !strcmp(argv[1], "abi-unsupported")) {
++        seam_mode = !strcmp(argv[1], "abi-unsupported") ? 1 : 0;
+         int fd = openat(root, "file", O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+         struct opaque_handle value;
+         if (fd < 0) return 4;
+         capture_handle(fd, &value);
+         printf("{\"calls\":%u,\"flags\":%d,\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,"
+-               "\"record_cap_bytes\":%u,\"errno\":%d,\"bytes\":%u,\"reported_bytes\":%u}\n",
++               "\"record_cap_bytes\":%u,\"errno\":%d,\"bytes\":%u,\"reported_bytes\":%u,\"profile\":",
+                seam_calls, seam_flags, seam_requested, (unsigned int)MAX_HANDLE_SZ,
+                (unsigned int)HANDLE_BYTES, value.error, value.bytes, value.reported_bytes);
++        string(selected_profile->name); printf(",\"options\":"); string(selected_profile->options); puts("}");
+         close(fd);
+     } else if (!strcmp(argv[1], "capture") || !strcmp(argv[1], "unsupported") ||
+                !strcmp(argv[1], "overflow") || !strcmp(argv[1], "oversized-success")) {
+@@ -813,8 +986,9 @@ int main(int argc, char **argv)
+         self.addCleanup(self.temporary_case.cleanup)
+         self.root = Path(self.temporary_case.name)
+ 
+-    def invoke(self, case):
+-        result = subprocess.run([str(self.helper), case, str(self.root)], check=True,
++    def invoke(self, case, profile=None):
++        command = [str(self.helper), case, str(self.root)] + ([] if profile is None else [profile])
++        result = subprocess.run(command, check=True,
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                 text=True, timeout=5)
+         self.assertEqual(result.stderr, '')
+@@ -861,6 +1035,43 @@ int main(int argc, char **argv)
+         self.assertEqual(value['record_cap_bytes'], 256, value)
+         self.assertEqual(value['bytes'], 4, value)
+         self.assertEqual(value['reported_bytes'], 4, value)
++        self.assertEqual(value['profile'], 'indexed-export', value)
++        self.assertEqual(value['options'], runner.OPTIONS, value)
++
++    def test_fid_native_capture_uses_actual_fixed_flags_and_never_retries_after_failure(self):
++        self.file()
++        for case, error in (('abi-bound', 0), ('abi-unsupported', 95)):
++            value = self.invoke(case, 'indexed-fid')[0]
++            self.assertEqual(value['calls'], 1, value)
++            self.assertEqual(value['flags'], 4608, value)
++            self.assertEqual(value['errno'], error, value)
++            self.assertEqual(value['requested_bytes'], min(value['abi_max_handle_bytes'], 256), value)
++            self.assertEqual(value['profile'], 'indexed-fid', value)
++            self.assertEqual(value['options'], runner.PROFILES['indexed-fid']['options'], value)
++        entry = self.invoke('capture', 'indexed-fid')[0]
++        runner.entry(entry, require_handle=True, profile='indexed-fid')
++        self.assertEqual(entry['handle']['flags'], 4608)
++        with self.assertRaises(ValueError):
++            runner.entry(entry, require_handle=True)
++
++    def test_native_profile_selection_rejects_unknown_names_and_keeps_ordinary_guard(self):
++        path = self.file()
++        before = (path.stat().st_ino, path.stat().st_mode, path.read_bytes())
++        for profile in ('indexed-fid', 'indexed-export', 'index=off', 'other'):
++            result = subprocess.run([str(self.binary), str(self.root), str(os.getuid()), str(os.getgid()),
++                                     '--profile', profile], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
++                                    stderr=subprocess.PIPE, text=True, timeout=5)
++            self.assertEqual(result.returncode, 2)
++            value = json.loads(result.stdout)
++            self.assertEqual((value['status'], value['stage']), ('blocked', 'privilege-or-arguments'))
++            self.assertFalse(value['child_started'])
++        for profile in ('index=off', 'other'):
++            result = subprocess.run([str(self.helper), 'abi-bound', str(self.root), profile],
++                                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++                                    text=True, timeout=5)
++            self.assertEqual(result.returncode, 2)
++            self.assertEqual(result.stdout, '')
++        self.assertEqual((path.stat().st_ino, path.stat().st_mode, path.read_bytes()), before)
+ 
+     def test_capture_preserves_unsupported_and_oversized_handle_results(self):
+         self.file()

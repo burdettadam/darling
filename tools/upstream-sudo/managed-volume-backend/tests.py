@@ -20,9 +20,12 @@ runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
 
-def synthetic_receipt(root, pin=(55, 900)):
+def synthetic_receipt(root, pin=(55, 900), profile=runner.DEFAULT_PROFILE):
     """Explicitly invented parser input, never a native mount observation."""
     recorded = {'native_uid': 1000, 'native_gid': 1000}
+    selected = runner.profile_spec(profile)
+    if profile != runner.DEFAULT_PROFILE:
+        recorded['profile'] = profile
     outer = {'mount_namespace': [4, 101], 'pid_namespace': [4, 102], 'user_namespace': [4, 103]}
     raw = {'lower': [55, 1001], 'upper': [55, 2001], 'work': [55, 3001], 'merged': [55, 4001]}
 
@@ -59,18 +62,21 @@ def synthetic_receipt(root, pin=(55, 900)):
         return {'event': 'mount-observation', 'label': label, 'mount_id': number,
                 'filesystem_magic': 0x794c7630 if overlay else 0xef53, 'filesystem_id': [1, -2], 'object': identity,
                 'mountinfo': f'{number} 1 0:55 / {mount_point} {options},relatime - {filesystem} {source} rw' +
-                             (runner.OPTIONS if overlay else '') + '\n'}
+                             (selected['options'] if overlay else '') + '\n'}
 
     def snapshot(phase):
         values = lower if phase.startswith('lower-') else upper if phase == 'upper-before' else encoded if phase == 'upper-after-handles' else stopped
         return {'event': 'backing-snapshot', 'phase': phase, 'mount_id': 10, 'entries': copy.deepcopy(values)}
 
     def attempt(cycle):
-        return {'event': 'mount-attempt', 'cycle': cycle, 'source': 'overlay', 'type': 'overlay', 'flags': 0,
+        result = {'event': 'mount-attempt', 'cycle': cycle, 'source': 'overlay', 'type': 'overlay', 'flags': 0,
                 'target': '/proc/self/fd/13', 'lower_object': raw['lower'], 'upper_object': raw['upper'],
                 'work_object': raw['work'], 'target_object': raw['merged'],
-                'attempts': [{'options': 'lowerdir=/proc/self/fd/14,upperdir=/proc/self/fd/11,workdir=/proc/self/fd/12' + runner.OPTIONS,
+                'attempts': [{'options': 'lowerdir=/proc/self/fd/14,upperdir=/proc/self/fd/11,workdir=/proc/self/fd/12' + selected['options'],
                               'errno': 0}]}
+        if profile != runner.DEFAULT_PROFILE:
+            result['profile'] = profile
+        return result
 
     def actor(cycle):
         result = {'event': 'actor', 'cycle': cycle, 'inner_pid': cycle + 1, 'host_pid': cycle + 501,
@@ -108,7 +114,7 @@ def synthetic_receipt(root, pin=(55, 900)):
             value = item(name, ino, data=data, kind=kind, mode=mode, links=links, uid=uid, gid=gid, dev=77)
             value['before_handle'] = {field: value[field] for field in
                                       ('kind', 'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'rdev', 'size', 'mtime_ns', 'ctime_ns')}
-            value['handle'] = {'errno': 0, 'flags': 4096, 'type': 42, 'bytes': 4, 'reported_bytes': 4,
+            value['handle'] = {'errno': 0, 'flags': selected['handle_flags'], 'type': 42, 'bytes': 4, 'reported_bytes': 4,
                                'requested_bytes': 128, 'abi_max_handle_bytes': 128,
                                'hex': key.to_bytes(4, 'big').hex(), 'mount_id': 31 if phase == 'remounted' else 30}
         return {'event': 'object-observation', 'phase': phase, 'object': name, 'entry': value}
@@ -379,6 +385,91 @@ class ProtocolControls(unittest.TestCase):
         self.assertFalse(runner.cleanup_evidence(*self.args))
 
 
+class FixedProfileControls(unittest.TestCase):
+    """Invented protocol variants verify strict profile separation, not support."""
+
+    def receipt(self, profile='indexed-fid'):
+        return synthetic_receipt(Path('/tmp/managed-volume-backend-123-1/fixture'), profile=profile)
+
+    def test_fid_profile_uses_all_original_feature_predicates(self):
+        args = self.receipt()
+        result = runner.verify_native(*args)
+        self.assertEqual(result['features'], dict.fromkeys(runner.FEATURE_NAMES, True))
+        self.assertEqual(len(result['features']), 27)
+        self.assertEqual(args[1]['command'][-2:], ['--profile', 'indexed-fid'])
+        self.assertEqual(result['mounts']['overlay-1']['observed_options']['nfs_export'], 'off')
+        self.assertTrue(result['support_observed'])  # Synthetic parser result only.
+
+    def test_fid_profile_rejects_missing_wrong_or_inconsistent_native_selection(self):
+        for profile in (None, 'indexed-export', 'other', True):
+            args = self.receipt()
+            row = next(row for row in args[0] if row['event'] == 'mount-attempt' and row['cycle'] == 2)
+            if profile is None:
+                del row['profile']
+            else:
+                row['profile'] = profile
+            with self.subTest(profile=profile), self.assertRaises(ValueError):
+                runner.verify_native(*args)
+
+    def test_fid_capture_flags_are_required_on_success_and_failure(self):
+        for flags in (4096, 512, 0, 4609, '4608', True):
+            for failed in (False, True):
+                args = self.receipt()
+                value = next(row['entry']['handle'] for row in args[0] if
+                             row.get('phase') == 'initial' and row.get('object') == 'source')
+                value['flags'] = flags
+                if failed:
+                    value.update(errno=95, type=0, bytes=0, reported_bytes=128, hex='', mount_id=0)
+                with self.subTest(flags=flags, failed=failed), self.assertRaises(ValueError):
+                    runner.verify_native(*args)
+
+    def test_fid_profile_rejects_export_recipe_observed_export_or_fallback(self):
+        for change in ('request', 'observation', 'retry'):
+            args = self.receipt()
+            row = next(row for row in args[0] if row['event'] == 'mount-attempt' and row['cycle'] == 1)
+            if change == 'request':
+                row['attempts'][0]['options'] = row['attempts'][0]['options'].replace('nfs_export=off', 'nfs_export=on')
+            elif change == 'observation':
+                row = next(row for row in args[0] if row.get('label') == 'overlay-1')
+                row['mountinfo'] = row['mountinfo'].replace('nfs_export=off', 'nfs_export=on')
+            else:
+                row['attempts'].append(copy.deepcopy(row['attempts'][0]))
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                runner.verify_native(*args)
+
+    def test_fid_preserves_the_historical_metadata_failure_and_precopy_data_requirement(self):
+        args = self.receipt()
+        entry = next(row['entry'] for row in args[0] if
+                     row.get('phase') == 'remounted' and row.get('object') == 'symlink')
+        entry['nlink'] = entry['before_handle']['nlink'] = 2
+        result = runner.verify_native(*args)
+        self.assertEqual(set(result['failed_features']), {
+            'native_modes_and_owners_preserved_across_remount', 'native_object_metadata_matches_fixed_operations'})
+        self.assertFalse(result['support_observed'])
+        args = self.receipt()
+        entry = next(row['entry'] for row in args[0] if
+                     row.get('phase') == 'copied' and row.get('object') == 'held-before-copy')
+        entry['data_hex'] = runner.LOWER.hex()
+        result = runner.verify_native(*args)
+        self.assertTrue(result['features']['regular_handles_survive_copy_up'])
+        self.assertFalse(result['features']['pre_copy_read_descriptor_data_coherent'])
+        self.assertEqual(result['status'], 'failed')
+
+    def test_profiles_cannot_be_relabelled_and_unknown_profiles_refuse_before_work(self):
+        for original, changed in (('indexed-export', 'indexed-fid'), ('indexed-fid', 'indexed-export')):
+            args = self.receipt(original)
+            args[2]['profile'] = changed
+            args[1]['command'] = runner.native_command(args[-1], args[2])
+            with self.subTest(original=original), self.assertRaises(ValueError):
+                runner.verify_native(*args)
+        with tempfile.TemporaryDirectory(prefix='managed-volume-profile-control-') as temporary:
+            work = Path(temporary) / 'not-created'
+            for profile in ('other', '', None, [], {}, True):
+                with self.subTest(profile=profile), self.assertRaises(ValueError):
+                    runner.run(work, {'profile': profile})
+                self.assertFalse(work.exists())
+
+
 class SourceControls(unittest.TestCase):
     """Actual private Git objects exercise source binding without a remote."""
 
@@ -387,12 +478,13 @@ class SourceControls(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.checkout = Path(self.temporary.name).resolve()
         self.here = self.checkout / runner.MODULE_PATH
-        for relative in runner.SOURCE_FILES:
+        self.all_source_files = sorted({path for profile in runner.PROFILES for path in runner.source_files(profile)})
+        for relative in self.all_source_files:
             path = self.checkout / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('Synthetic source-binding control: ' + relative + '\n')
         self.git('init', '--quiet', '--template=')
-        self.git('add', '--', *runner.SOURCE_FILES)
+        self.git('add', '--', *self.all_source_files)
         self.git('commit', '--quiet', '-m', 'Private source-binding control')
         self.sha = self.git('rev-parse', 'HEAD').strip()
 
@@ -402,9 +494,9 @@ class SourceControls(unittest.TestCase):
             '-c', 'user.name=Native control', '-c', 'user.email=native-control@example.invalid',
             '-C', str(self.checkout), *args], text=True, stderr=subprocess.STDOUT, timeout=10)
 
-    def bound(self, sha=None):
+    def bound(self, sha=None, profile=runner.DEFAULT_PROFILE):
         with mock.patch.object(runner, 'HERE', self.here):
-            return runner.source_identity(self.checkout, self.sha if sha is None else sha)
+            return runner.source_identity(self.checkout, self.sha if sha is None else sha, profile)
 
     def test_actual_git_objects_bind_every_module_and_workflow_file(self):
         value = self.bound()
@@ -424,6 +516,19 @@ class SourceControls(unittest.TestCase):
                     self.bound()
             finally:
                 path.write_bytes(original)
+
+    def test_fid_source_binding_requires_its_actual_combined_workflow(self):
+        profile = 'indexed-fid'
+        value = self.bound(profile=profile)
+        workflow = runner.profile_spec(profile)['workflow_path']
+        self.assertEqual(set(value['files']), set(runner.source_files(profile)))
+        self.assertEqual(value['profile'], profile)
+        self.assertIn(workflow, value['files'])
+        self.assertNotIn(runner.WORKFLOW_PATH, value['files'])
+        path = self.checkout / workflow
+        path.write_text(path.read_text() + 'changed workflow\n')
+        with self.assertRaises(ValueError):
+            self.bound(profile=profile)
 
     def test_source_symlink_and_wrong_candidate_are_rejected(self):
         with self.assertRaises(ValueError):
@@ -451,6 +556,54 @@ class ControllerControls(unittest.TestCase):
         with self.assertRaises(runner.Unavailable):
             runner.context({}, work)
         self.assertFalse(work.exists())
+
+    def test_profile_context_binds_exact_branch_name_and_workflow_ref(self):
+        # These are invented GitHub guard inputs; no hosted or root execution.
+        event = self.base / 'event.json'
+        event.write_text(json.dumps({'repository': {'full_name': runner.REPOSITORY, 'private': False}}))
+        work = self.base / 'managed-volume-backend-123-1'
+        environment = {'GITHUB_ACTIONS': 'true', 'RUNNER_ENVIRONMENT': 'github-hosted',
+                       'GITHUB_REPOSITORY': runner.REPOSITORY, 'GITHUB_SHA': 'a' * 40,
+                       'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_EVENT_NAME': 'push',
+                       'GITHUB_EVENT_PATH': str(event), 'GITHUB_WORKSPACE': str(self.base),
+                       'RUNNER_TEMP': str(self.base)}
+        original_read = Path.read_text
+        def read(path, *args, **kwargs):
+            return 'ID=ubuntu\nVERSION_ID="26.04"\n' if path == Path('/etc/os-release') else original_read(path, *args, **kwargs)
+        with mock.patch.object(Path, 'read_text', new=read), \
+                mock.patch.object(runner.platform, 'machine', return_value='x86_64'), \
+                mock.patch.object(runner, 'source_identity', return_value={'synthetic_guard_input': True}) as source:
+            for profile, selected in runner.PROFILES.items():
+                good = dict(environment, GITHUB_REF=selected['ref'], GITHUB_WORKFLOW=selected['workflow'],
+                            GITHUB_WORKFLOW_REF=runner.REPOSITORY + '/' + selected['workflow_path'] + '@' + selected['ref'])
+                source.reset_mock()
+                recorded = runner.context(good, work, profile)
+                source.assert_called_once_with(self.base, 'a' * 40, profile)
+                self.assertEqual(recorded['profile'], profile)
+                other = runner.PROFILES['indexed-fid' if profile == runner.DEFAULT_PROFILE else runner.DEFAULT_PROFILE]
+                for key, value in (('GITHUB_REF', other['ref']), ('GITHUB_WORKFLOW', other['workflow']),
+                                   ('GITHUB_WORKFLOW_REF', runner.REPOSITORY + '/' + other['workflow_path'] + '@' + selected['ref'])):
+                    source.reset_mock()
+                    with self.subTest(profile=profile, field=key), self.assertRaises(ValueError):
+                        runner.context(dict(good, **{key: value}), work, profile)
+                    source.assert_not_called()
+        self.assertFalse(work.exists())
+
+    def test_actual_cli_accepts_only_closed_profiles_and_never_uses_an_unapproved_context(self):
+        work = self.base / 'not-created'
+        command = [sys.executable, '-I', '-B', str(HERE / 'run.py'), '--work', str(work)]
+        for suffix in (['--profile', 'indexed-fid'], ['--profile', 'other'], ['--options', 'index=off']):
+            result = subprocess.run(command + suffix, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, text=True, timeout=5,
+                                    env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'})
+            self.assertEqual(result.returncode, 2)
+            if suffix == ['--profile', 'indexed-fid']:
+                value = json.loads(result.stdout)
+                self.assertEqual((value['status'], value['profile']), ('blocked', 'indexed-fid'))
+                self.assertFalse(value['measurement_completed'])
+            else:
+                self.assertEqual(result.stdout, '')
+            self.assertFalse(work.exists())
 
     def test_canonical_root_rejects_alias_relative_and_missing_paths(self):
         alias = self.base / 'alias'
@@ -554,8 +707,9 @@ class ControllerLifecycleControls(unittest.TestCase):
         self.recorded = {'checkout': str(self.base), 'source_sha': 'a' * 40, 'source_identity': self.source,
                          'native_uid': 1000, 'native_gid': 1000}
 
-    def source_after(self, checkout, sha):
+    def source_after(self, checkout, sha, profile=runner.DEFAULT_PROFILE):
         self.assertEqual((checkout, sha), (self.base, 'a' * 40))
+        self.assertEqual(profile, self.recorded.get('profile', runner.DEFAULT_PROFILE))
         if self.scenario == 'source-changed':
             raise ValueError('Synthetic changed source')
         return copy.deepcopy(self.source)
@@ -590,7 +744,8 @@ class ControllerLifecycleControls(unittest.TestCase):
             self.assertEqual(timeout, 90)
             root = self.work / 'fixture'
             self.assertEqual(argv, runner.native_command(root, self.recorded))
-            records, _, _, _, _, _ = synthetic_receipt(root, runner.identity(root))
+            records, _, _, _, _, _ = synthetic_receipt(root, runner.identity(root),
+                                                       profile=self.recorded.get('profile', runner.DEFAULT_PROFILE))
             if self.scenario == 'stale-data':
                 next(row['entry'] for row in records if row.get('phase') == 'copied' and
                      row.get('object') == 'held-before-copy')['data_hex'] = runner.LOWER.hex()
@@ -645,6 +800,17 @@ class ControllerLifecycleControls(unittest.TestCase):
             value = json.loads((self.work / name).read_text())
             self.assertTrue(value['unchanged'])
             self.assertEqual(value['before'], value['after'])
+
+    def test_fid_synthetic_controller_preserves_profile_flags_and_false_qualifications(self):
+        self.recorded['profile'] = 'indexed-fid'
+        self.source['files'] = dict.fromkeys(runner.source_files('indexed-fid'), 'b' * 64)
+        status, report = self.execute('completed')
+        self.assertEqual(status, 0)
+        self.assertEqual(report['profile'], 'indexed-fid')
+        self.assertEqual(report['handle_flags'], 4608)
+        self.assertIn('nfs_export=off', report['requested_options'])
+        self.assertEqual(report['commands'][-1]['command'][-2:], ['--profile', 'indexed-fid'])
+        self.assertEqual(report['features'], dict.fromkeys(runner.FEATURE_NAMES, True))
 
     def test_measured_stale_data_returns_failed_after_verified_cleanup(self):
         status, report = self.execute('stale-data')
@@ -741,7 +907,8 @@ int test_name_to_handle_at(int fd, const char *name, struct file_handle *handle,
     ++seam_calls; seam_requested = handle->handle_bytes; seam_flags = flags;
     /* This is the documented ABI rejection that the original observer missed.
      * Keep it independent of the production request-size macro. */
-    if (name[0] || flags != AT_EMPTY_PATH || handle->handle_bytes > MAX_HANDLE_SZ) { errno = EINVAL; return -1; }
+    if (name[0] || (flags != AT_EMPTY_PATH && flags != (AT_EMPTY_PATH | AT_HANDLE_FID)) ||
+        handle->handle_bytes > MAX_HANDLE_SZ) { errno = EINVAL; return -1; }
     if (handle->handle_bytes < 4) { handle->handle_bytes = 4; errno = EOVERFLOW; return -1; }
     if (seam_mode == 1) { errno = EOPNOTSUPP; return -1; }
     if (seam_mode == 2) { handle->handle_bytes = 512; errno = EOVERFLOW; return -1; }
@@ -754,20 +921,26 @@ int test_name_to_handle_at(int fd, const char *name, struct file_handle *handle,
 int main(int argc, char **argv)
 {
     uid_t r, e, s; gid_t gr, ge, gs;
-    if (argc != 3 || getresuid(&r, &e, &s) || getresgid(&gr, &ge, &gs) ||
+    if ((argc != 3 && argc != 4) || getresuid(&r, &e, &s) || getresgid(&gr, &ge, &gs) ||
         !r || r != e || e != s || !gr || gr != ge || ge != gs) return 2;
+    if (argc == 4) {
+        char *arguments[] = {argv[0], argv[2], "unused", "unused", "--profile", argv[3]};
+        if (!select_profile(6, arguments)) return 2;
+    }
     int root = open(argv[2], O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     struct stat root_state;
     if (root < 0 || fstat(root, &root_state) || root_state.st_uid != r) return 3;
-    if (!strcmp(argv[1], "abi-bound")) {
+    if (!strcmp(argv[1], "abi-bound") || !strcmp(argv[1], "abi-unsupported")) {
+        seam_mode = !strcmp(argv[1], "abi-unsupported") ? 1 : 0;
         int fd = openat(root, "file", O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
         struct opaque_handle value;
         if (fd < 0) return 4;
         capture_handle(fd, &value);
         printf("{\"calls\":%u,\"flags\":%d,\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,"
-               "\"record_cap_bytes\":%u,\"errno\":%d,\"bytes\":%u,\"reported_bytes\":%u}\n",
+               "\"record_cap_bytes\":%u,\"errno\":%d,\"bytes\":%u,\"reported_bytes\":%u,\"profile\":",
                seam_calls, seam_flags, seam_requested, (unsigned int)MAX_HANDLE_SZ,
                (unsigned int)HANDLE_BYTES, value.error, value.bytes, value.reported_bytes);
+        string(selected_profile->name); printf(",\"options\":"); string(selected_profile->options); puts("}");
         close(fd);
     } else if (!strcmp(argv[1], "capture") || !strcmp(argv[1], "unsupported") ||
                !strcmp(argv[1], "overflow") || !strcmp(argv[1], "oversized-success")) {
@@ -813,8 +986,9 @@ int main(int argc, char **argv)
         self.addCleanup(self.temporary_case.cleanup)
         self.root = Path(self.temporary_case.name)
 
-    def invoke(self, case):
-        result = subprocess.run([str(self.helper), case, str(self.root)], check=True,
+    def invoke(self, case, profile=None):
+        command = [str(self.helper), case, str(self.root)] + ([] if profile is None else [profile])
+        result = subprocess.run(command, check=True,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 text=True, timeout=5)
         self.assertEqual(result.stderr, '')
@@ -861,6 +1035,43 @@ int main(int argc, char **argv)
         self.assertEqual(value['record_cap_bytes'], 256, value)
         self.assertEqual(value['bytes'], 4, value)
         self.assertEqual(value['reported_bytes'], 4, value)
+        self.assertEqual(value['profile'], 'indexed-export', value)
+        self.assertEqual(value['options'], runner.OPTIONS, value)
+
+    def test_fid_native_capture_uses_actual_fixed_flags_and_never_retries_after_failure(self):
+        self.file()
+        for case, error in (('abi-bound', 0), ('abi-unsupported', 95)):
+            value = self.invoke(case, 'indexed-fid')[0]
+            self.assertEqual(value['calls'], 1, value)
+            self.assertEqual(value['flags'], 4608, value)
+            self.assertEqual(value['errno'], error, value)
+            self.assertEqual(value['requested_bytes'], min(value['abi_max_handle_bytes'], 256), value)
+            self.assertEqual(value['profile'], 'indexed-fid', value)
+            self.assertEqual(value['options'], runner.PROFILES['indexed-fid']['options'], value)
+        entry = self.invoke('capture', 'indexed-fid')[0]
+        runner.entry(entry, require_handle=True, profile='indexed-fid')
+        self.assertEqual(entry['handle']['flags'], 4608)
+        with self.assertRaises(ValueError):
+            runner.entry(entry, require_handle=True)
+
+    def test_native_profile_selection_rejects_unknown_names_and_keeps_ordinary_guard(self):
+        path = self.file()
+        before = (path.stat().st_ino, path.stat().st_mode, path.read_bytes())
+        for profile in ('indexed-fid', 'indexed-export', 'index=off', 'other'):
+            result = subprocess.run([str(self.binary), str(self.root), str(os.getuid()), str(os.getgid()),
+                                     '--profile', profile], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, text=True, timeout=5)
+            self.assertEqual(result.returncode, 2)
+            value = json.loads(result.stdout)
+            self.assertEqual((value['status'], value['stage']), ('blocked', 'privilege-or-arguments'))
+            self.assertFalse(value['child_started'])
+        for profile in ('index=off', 'other'):
+            result = subprocess.run([str(self.helper), 'abi-bound', str(self.root), profile],
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                    text=True, timeout=5)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, '')
+        self.assertEqual((path.stat().st_ino, path.stat().st_mode, path.read_bytes()), before)
 
     def test_capture_preserves_unsupported_and_oversized_handle_results(self):
         self.file()

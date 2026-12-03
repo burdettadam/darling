@@ -1,0 +1,190 @@
+UpdateCTestConfiguration  from :/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/DartConfiguration.tcl
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 66
+    Start 66: darlingserver_filesystem_path_context
+
+66: Test command: /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_filesystem_path_context_test"
+66: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+66: Test timeout computed to be: 60
+66: PASS: native path prerequisite: .
+66: PASS: native path prerequisite: regular
+66: PASS: native path prerequisite: link
+66: PASS: contract control: initial legacy open reads the actual object
+66: PASS: contract control: published legacy ancestor refusal remains unchanged
+66: RETAINED_CONTRACT: open=0 access=0
+66: PASS: new retained contract: untraversed ancestor cannot veto relative data open
+66: PASS: new retained contract: untraversed ancestor cannot veto relative real-ID access
+66: PASS: new context retains the managed root as cwd
+66: PASS: cwd update preserves the selected root
+66: PASS: copied context update leaves earlier context unchanged
+66: PASS: regular cwd refuses without replacing output
+66: PASS: invalid authority cannot replace a context
+66: PASS: cwd update validates current credentials
+66: PASS: cwd update requires effective search permission
+66: PASS: relative data open uses retained cwd
+66: PASS: explicit dirfd replaces cwd for a relative path
+66: PASS: absolute pathname ignores an invalid dirfd
+66: PASS: absolute pathname ignores a regular dirfd
+66: PASS: relative pathname rejects an invalid dirfd
+66: PASS: dotdot cannot normalize away a regular dirfd
+66: PASS: context rejects a reference from another authority
+66: PASS: relative resolver rejects a foreign dirfd
+66: PASS: absolute resolver does not inspect an unused foreign dirfd
+66: PASS: current-parent helper rejects a foreign reference
+66: PASS: rename does not retarget a retained cwd
+66: PASS: cwd dotdot uses its current recorded and native parent after rename
+66: PASS: dirfd dotdot uses the changed parent after rename
+66: PASS: removed old lexical cwd name is not reused
+66: PASS: repeated root dotdot stays at the managed root
+66: PASS: retained cwd open does not recheck an untraversed ancestor
+66: PASS: retained dirfd open does not recheck an untraversed ancestor
+66: PASS: relative real-ID access ignores an untraversed ancestor
+66: PASS: legacy component open retains its explicitly conservative ancestor policy
+66: PASS: legacy component access retains its conservative ancestor policy
+66: PASS: absolute traversal still searches every existing prefix directory
+66: PASS: dotdot followed by a name searches the newly selected parent
+66: PASS: selecting final dotdot does not search inside its target directory
+66: PASS: retained cwd has no cached search grant
+66: PASS: dot still requires current directory search
+66: PASS: dotdot still requires source directory search
+66: PASS: removed retained dot still selects the same zero-link directory
+66: PASS: removed retained directory does not invent child names
+66: PASS: removed directory parent is explicitly unsupported rather than silently root
+66: PASS: unsupported orphan traversal does not poison the authority
+66: PASS: slash-only resolution does not add a root search requirement
+66: PASS: explicit root dot searches root
+66: PASS: root clamping does not bypass explicit dotdot search
+66: PASS: slash-only resolution still validates credentials
+66: PASS: context and selection ownership prevents premature orderly close
+66: PASS: released contexts permit verified orderly close
+66: filesystem_path_context: 50/50 controls passed
+1/2 Test #66: darlingserver_filesystem_path_context ....   Passed    0.02 sec
+test 67
+    Start 67: darlingserver_filesystem_path_resolver
+
+67: Test command: /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/with-temp-dir.sh "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests/dserver_filesystem_path_resolver_test"
+67: Working Directory: /workspace/scratch/4f20db6481f9/kernel-async-cmake/build/server-tests
+67: Test timeout computed to be: 60
+67: PASS: native path prerequisite: .
+67: PASS: native path prerequisite: regular
+67: PASS: native path prerequisite: link
+67: PASS: language-only empty symlink target returns ENOENT without output change
+67: PASS: language-only embedded NUL target cannot produce a different interpreted name
+67: PASS: language-only invalid suffix offset refuses
+67: PASS: language substitution preserves root and slash semantics
+67: PASS: language substitution permits exactly the component path budget
+67: PASS: language substitution checks target plus remaining suffix before publication
+67: PASS: dot and dotdot are evaluated in traversal order
+67: PASS: slash runs retain the single managed-root interpretation
+67: PASS: relative and absolute final links open actual selected data
+67: PASS: relative symlink is based at its containing directory
+67: PASS: absolute symlink resets to retained managed root
+67: PASS: slash-only symlink targets preserve following components
+67: PASS: final no-follow still follows a prefix symlink
+67: PASS: dotdot cannot erase a nondirectory prefix
+67: PASS: dotdot cannot erase a missing prefix
+67: PASS: dotdot cannot erase a denied existing ancestor
+67: PASS: exact-byte name policy does not infer case folding
+67: PASS: host-export spelling is an ordinary recorded name
+67: PASS: absolute links cannot select native host paths
+67: PASS: no compatibility prefix bypass is added
+67: PASS: trailing slash follows directory symlink for final policy 0
+67: PASS: trailing slash accepts a direct directory for final policy 0
+67: PASS: trailing slash refuses a regular file for final policy 0
+67: PASS: trailing slash refuses link-to-file for final policy 0
+67: PASS: trailing slash refuses dangling link for final policy 0
+67: PASS: trailing slash follows directory symlink for final policy 1
+67: PASS: trailing slash accepts a direct directory for final policy 1
+67: PASS: trailing slash refuses a regular file for final policy 1
+67: PASS: trailing slash refuses link-to-file for final policy 1
+67: PASS: trailing slash refuses dangling link for final policy 1
+67: PASS: trailing slash follows directory symlink for final policy 2
+67: PASS: trailing slash accepts a direct directory for final policy 2
+67: PASS: trailing slash refuses a regular file for final policy 2
+67: PASS: trailing slash refuses link-to-file for final policy 2
+67: PASS: trailing slash refuses dangling link for final policy 2
+67: PASS: retain policy selects the final symlink itself
+67: PASS: reject policy reports ELOOP for a final symlink
+67: PASS: literal-link selection does not fabricate regular data access
+67: PASS: readlink returns literal selected target contents
+67: PASS: readlink trailing slash selects a directory and preserves output on refusal
+67: PASS: readlink of regular data refuses
+67: PASS: self and multi-object link loops terminate with ELOOP
+67: PASS: exactly forty symlink follows can select actual data
+67: PASS: forty-one symlink follows refuse
+67: PASS: expanded components obey the name bound
+67: PASS: native symlink target plus pending suffix obeys the expansion budget
+67: PASS: exactly 4096 input bytes are admitted by the development bound
+67: PASS: 4097 input bytes refuse before traversal
+67: PASS: 255-byte native component selects data
+67: PASS: 256-byte component refuses without truncation
+67: PASS: empty pathname refuses without replacing selected output
+67: PASS: embedded pathname NUL is rejected by the internal string interface
+67: PASS: unknown final-link policy refuses
+67: PASS: unknown missing-leaf policy refuses
+67: PASS: unknown credential basis refuses
+67: PASS: selected data open validates its access mode
+67: PASS: authority retained search also rejects an invalid basis
+67: PASS: named lookup cannot bypass the dedicated parent traversal helper
+67: PASS: path component does not activate production authority
+67: PASS: access uses real credentials through symlink prefixes and final object
+67: PASS: data open uses effective credentials through the same link
+67: PASS: effective-only path opens actual data
+67: PASS: real-ID access cannot borrow an effective search grant
+67: PASS: supplementary group grants apply at prefix and final selection
+67: PASS: group permission is rechecked for each credential snapshot
+67: PASS: owner class does not fall through to permissive other bits
+67: PASS: other class works for a different user
+67: PASS: unknown access mask refuses
+67: PASS: credential input validation covers field 0
+67: PASS: credential input validation covers field 1
+67: PASS: credential input validation covers field 2
+67: PASS: credential input validation covers field 3
+67: PASS: credential input validation covers field 4
+67: PASS: credential input validation covers field 5
+67: PASS: openSelected refuses a changed leaf and leaves the output reference alone
+67: PASS: resolution retains the original identity after managed replacement
+67: PASS: old admitted data and new named data remain distinct native objects
+67: PASS: retained data writes cannot retarget the replacement name
+67: PASS: ordinary managed replacement refusal does not poison authority
+67: PASS: openSelected rechecks final permissions instead of using selection as a grant
+67: PASS: retained access rechecks final permissions
+67: PASS: resolved data writes and truncate use actual native data and revision accounting
+67: PASS: missing-final selection returns a retained parent and exact leaf
+67: PASS: general missing-leaf selection composes with actual authority creation and data operations
+67: PASS: missing-final allowance never skips a missing ancestor
+67: PASS: missing-final allowance does not erase an explicit trailing dot
+67: PASS: follow policy selects a missing link target rather than the link name
+67: PASS: retain policy preserves an existing dangling final link
+67: PASS: ordinary missing-final allowance cannot create a nondirectory through trailing slash
+67: PASS: directory-creation selection preserves trailing slash requirement
+67: PASS: directory selection composes with an actual native directory create
+67: PASS: missing-final selection does not grant parent write permission
+67: PASS: refused creation leaves the native namespace unchanged
+67: PASS: retained access rejects a foreign object
+67: PASS: selected open rejects an expected object from another authority
+67: PASS: readonly volume still permits resolved data reads
+67: PASS: resolved access preserves readonly refusal
+67: PASS: resolved writable open preserves readonly refusal
+67: PASS: readonly missing selection is not mutation authorization
+67: PASS: recorded mutation fault remains a real authority refusal
+67: PASS: slash-only resolution cannot use poisoned authority
+67: PASS: named resolution cannot use poisoned authority
+67: PASS: retained directory helper preserves withdrawal
+67: PASS: path consumers preserve poisoned read refusal
+67: filesystem_path_resolver: 107/107 controls passed
+2/2 Test #67: darlingserver_filesystem_path_resolver ...   Passed    0.03 sec
+
+The following tests passed:
+	darlingserver_filesystem_path_context
+	darlingserver_filesystem_path_resolver
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.05 sec

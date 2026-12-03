@@ -1,0 +1,71 @@
+UpdateCTestConfiguration  from :/workspace/scratch/4f20db6481f9/path-image-registration/build/DartConfiguration.tcl
+Test project /workspace/scratch/4f20db6481f9/path-image-registration/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: complete_image_envelope
+
+1: Test command: /workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake "-E" "env" "CMAKE=/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake" "/usr/bin/python3.13" "-I" "-B" "/workspace/scratch/4f20db6481f9/path-image-registration/source/tests/complete-image-envelope.py"
+1: Working Directory: /workspace/scratch/4f20db6481f9/path-image-registration/build
+1: Test timeout computed to be: 60
+1: test_actual_cli_writes_only_envelope (__main__.CompleteEnvelope.test_actual_cli_writes_only_envelope) ... ok
+1: test_actual_cmake_authored_values_remain_separate_from_partial_catalogs (__main__.CompleteEnvelope.test_actual_cmake_authored_values_remain_separate_from_partial_catalogs) ... ok
+1: test_cli_requires_isolated_no_bytecode_context_before_input_access (__main__.CompleteEnvelope.test_cli_requires_isolated_no_bytecode_context_before_input_access) ... ok
+1: test_completed_input_is_consumed_by_actual_development_publisher (__main__.CompleteEnvelope.test_completed_input_is_consumed_by_actual_development_publisher) ... ok
+1: test_configure_alias_arguments_preserve_semicolon_path_data (__main__.CompleteEnvelope.test_configure_alias_arguments_preserve_semicolon_path_data) ... ok
+1: test_configure_rejects_overlapping_or_nonregular_alias_members (__main__.CompleteEnvelope.test_configure_rejects_overlapping_or_nonregular_alias_members) ... ok
+1: test_configure_requires_complete_selected_ancestor_structure (__main__.CompleteEnvelope.test_configure_requires_complete_selected_ancestor_structure) ... ok
+1: test_configure_requires_explicit_root_and_known_component (__main__.CompleteEnvelope.test_configure_requires_explicit_root_and_known_component) ... ok
+1: test_conflicting_authored_alias_metadata_refuses (__main__.CompleteEnvelope.test_conflicting_authored_alias_metadata_refuses) ... ok
+1: test_detached_tree_replacement_is_rejected (__main__.CompleteEnvelope.test_detached_tree_replacement_is_rejected) ... ok
+1: test_duplicate_json_field_refuses (__main__.CompleteEnvelope.test_duplicate_json_field_refuses) ... ok
+1: test_duplicate_or_noncanonical_alias_members_refuse (__main__.CompleteEnvelope.test_duplicate_or_noncanonical_alias_members_refuse) ... ok
+1: test_existing_envelope_or_pending_residue_is_preserved (__main__.CompleteEnvelope.test_existing_envelope_or_pending_residue_is_preserved) ... ok
+1: test_external_regular_link_refuses (__main__.CompleteEnvelope.test_external_regular_link_refuses) ... ok
+1: test_extra_metadata_component_refuses (__main__.CompleteEnvelope.test_extra_metadata_component_refuses) ... ok
+1: test_false_authored_alias_group_refuses_identical_independent_bytes (__main__.CompleteEnvelope.test_false_authored_alias_group_refuses_identical_independent_bytes) ... ok
+1: test_implicit_root_identity_or_all_ones_id_refuses (__main__.CompleteEnvelope.test_implicit_root_identity_or_all_ones_id_refuses) ... ok
+1: test_independent_stage_lock_refuses (__main__.CompleteEnvelope.test_independent_stage_lock_refuses) ... ok
+1: test_literal_symlink_target_mismatch_refuses (__main__.CompleteEnvelope.test_literal_symlink_target_mismatch_refuses) ... ok
+1: test_missing_actual_entry_refuses (__main__.CompleteEnvelope.test_missing_actual_entry_refuses) ... ok
+1: test_missing_explicit_ancestor_refuses_even_when_native_directory_exists (__main__.CompleteEnvelope.test_missing_explicit_ancestor_refuses_even_when_native_directory_exists) ... ok
+1: test_native_symlink_alias_refuses (__main__.CompleteEnvelope.test_native_symlink_alias_refuses) ... ok
+1: test_pending_byte_corruption_is_rejected_before_publication (__main__.CompleteEnvelope.test_pending_byte_corruption_is_rejected_before_publication) ... ok
+1: test_plan_and_metadata_symlinks_are_not_followed (__main__.CompleteEnvelope.test_plan_and_metadata_symlinks_are_not_followed) ... ok
+1: test_plan_catalog_digest_binds_selected_authored_generation (__main__.CompleteEnvelope.test_plan_catalog_digest_binds_selected_authored_generation) ... ok
+1: test_postpublication_failure_retains_envelope_but_never_reports_completion (__main__.CompleteEnvelope.test_postpublication_failure_retains_envelope_but_never_reports_completion) ... ok
+1: test_prepublication_io_failures_remove_owned_file_and_leave_inputs (__main__.CompleteEnvelope.test_prepublication_io_failures_remove_owned_file_and_leave_inputs) ... ok
+1: test_source_or_author_mutation_before_publication_refuses_and_cleans_only_owned_pending (__main__.CompleteEnvelope.test_source_or_author_mutation_before_publication_refuses_and_cleans_only_owned_pending) ... ok
+1: test_stage_or_metadata_permissions_refuse (__main__.CompleteEnvelope.test_stage_or_metadata_permissions_refuse) ... ok
+1: test_stage_path_parent_symlink_refuses (__main__.CompleteEnvelope.test_stage_path_parent_symlink_refuses) ... ok
+1: test_stale_payload_completion_refuses (__main__.CompleteEnvelope.test_stale_payload_completion_refuses) ... ok
+1: test_substituted_pending_name_is_preserved (__main__.CompleteEnvelope.test_substituted_pending_name_is_preserved) ... ok
+1: test_unknown_actual_payload_cannot_be_promoted_from_partial_catalog (__main__.CompleteEnvelope.test_unknown_actual_payload_cannot_be_promoted_from_partial_catalog) ... ok
+1: test_unlisted_actual_hardlink_group_refuses (__main__.CompleteEnvelope.test_unlisted_actual_hardlink_group_refuses) ... ok
+1: 
+1: ----------------------------------------------------------------------
+1: Ran 34 tests in 1.802s
+1: 
+1: OK
+1/2 Test #1: complete_image_envelope ............   Passed    1.94 sec
+test 2
+    Start 2: native_image_publication_control
+
+2: Test command: /usr/bin/python3.13 "-I" "-B" "/workspace/scratch/4f20db6481f9/path-image-registration/source/tools/upstream-sudo/image-generation-native/tests.py"
+2: Working Directory: /workspace/scratch/4f20db6481f9/path-image-registration/build
+2: Test timeout computed to be: 60
+2: {"child_reaped": true, "kind": "ordinary-cli-parent-death-control", "module": "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/native.py", "terminal_after_parent_death": true, "wait_status": 9}
+2: .................
+2: ----------------------------------------------------------------------
+2: Ran 17 tests in 0.231s
+2: 
+2: OK
+2/2 Test #2: native_image_publication_control ...   Passed    0.35 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   2.29 sec

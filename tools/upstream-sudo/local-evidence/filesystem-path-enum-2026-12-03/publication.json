@@ -1,0 +1,64 @@
+{
+  "base_tree": "3deda8ac262a08a05fe655ec08135db7e4be4b67",
+  "branch": "work/sudo-runtime-foundations",
+  "commit": "d1862bba016dc796f13343f98f78fb45390ae612",
+  "expected_tree": "ff0ab5893f9addb81d5d78d10438de62a3f2b9a1",
+  "files": [
+    {
+      "bytes": 2821,
+      "mode": "100644",
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "sha": "9debe47718b51c1365aba2ad510584cf5a8a16c1",
+      "sha256": "906f20aaf7b9166f4ffdd4f011b37aa69979e89ec916abc38c33a333d0f88c5b"
+    },
+    {
+      "bytes": 8235,
+      "mode": "100644",
+      "path": "src/filesystem-path-resolver.cpp",
+      "sha": "306c1ad83aa5f21b54dba0544866615fb48ac2c3",
+      "sha256": "c23681f32f63d9d356a047da711cb0c17fcd3002e28903b8425cf3c55dc46604"
+    },
+    {
+      "bytes": 5432,
+      "mode": "100644",
+      "path": "tests/filesystem-path-enum-results.json",
+      "sha": "bd4105587c0eff830ee016e071875d73c15d4f5f",
+      "sha256": "8aac9f88e355ff0ed45df2b84fdb6a0bf4a7b91004bdf191e85055ab96034538"
+    },
+    {
+      "bytes": 2288,
+      "mode": "100644",
+      "path": "tests/filesystem-path-enum.md",
+      "sha": "3678b687dbeeb42c991f91f4c3d7e756a8428387",
+      "sha256": "27682e270d5f02035a3c859681c54c249cbf2ec5f1f097cabcc5d9d0951498d7"
+    },
+    {
+      "bytes": 14419,
+      "mode": "100644",
+      "path": "tests/filesystem-path.md",
+      "sha": "6294076ed4b79f5512c691fa3daff69d70ab384d",
+      "sha256": "b71f5cfc7e8268787010e11d6e3cf8a18ff5ad173348316eec6e226326b2b744"
+    },
+    {
+      "bytes": 11788,
+      "mode": "100644",
+      "path": "tests/host/filesystem_path_context_test.cpp",
+      "sha": "193d08af2a334eb4e55bd61e3f7a36c407c1b29d",
+      "sha256": "a560a6122bf8974a422868348d7b49b6903e0cbd05dc3627996f067d52046b64"
+    },
+    {
+      "bytes": 22355,
+      "mode": "100644",
+      "path": "tests/host/filesystem_path_resolver_test.cpp",
+      "sha": "737119a1de6a04468fd92fa2e4b340e1204310d5",
+      "sha256": "fbf06ece31d3cfeea111eda94b29a9bd60ae88249bc2f8e7e3b4b2399ad79fb4"
+    }
+  ],
+  "manifest_sha256": "c22a281e77db81ebdb7edc68fb6e9ca3cc8ae35c3a0c4a4050231190d36a8ea4",
+  "old_head": "c5f028e79402a8155c0c9f30e13d1a9788228465",
+  "payload": "/workspace/scratch/4f20db6481f9/filesystem-path-enum-publish-prepared-tree-payload.json",
+  "published_utc": "2026-12-03T14:59:20.265853+00:00",
+  "repository": "burdettadam/darlingserver",
+  "repository_local": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "review": "Independent exact-source review approved the7-file enum-only correction and combined-header regression;157 standalone controls and2actual CTests pass; prior204 authority observations remain unchanged historical evidence."
+}

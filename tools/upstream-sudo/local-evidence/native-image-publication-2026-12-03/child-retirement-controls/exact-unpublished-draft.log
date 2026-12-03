@@ -1,0 +1,16 @@
+test_actual_cli_retires_when_its_ordinary_parent_dies (fixed_native_controls.Controls.test_actual_cli_retires_when_its_ordinary_parent_dies) ... {"child_reaped": true, "kind": "ordinary-cli-parent-death-control", "module": "/workspace/scratch/4f20db6481f9/native-image-publication-evidence/pre-child-retirement/native.py", "terminal_after_parent_death": false, "wait_status": 9}
+FAIL
+
+======================================================================
+FAIL: test_actual_cli_retires_when_its_ordinary_parent_dies (fixed_native_controls.Controls.test_actual_cli_retires_when_its_ordinary_parent_dies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/tests.py", line 235, in test_actual_cli_retires_when_its_ordinary_parent_dies
+    self.assertTrue(terminal, 'real CLI child survived the death of its parent')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : real CLI child survived the death of its parent
+
+----------------------------------------------------------------------
+Ran 1 test in 3.108s
+
+FAILED (failures=1)

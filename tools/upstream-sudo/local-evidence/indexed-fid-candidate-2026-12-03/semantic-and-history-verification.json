@@ -1,0 +1,62 @@
+{
+  "baseline_commit": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+  "constant_ast_sha256": {
+    "FEATURE_NAMES": "d96b15e2b9625c54b2c602acc1e22ad6c12764baead5cf95983f0d6a7991854e",
+    "FIRST": "193a855f59f8cf9a416d36900bb45fda25b5a3e04f17563851cc46397d6c270b",
+    "INITIAL": "a7d212d56ac2c22da9a9e319173f018eafbb7a97f6b9ffb91dfe57091ccb9f16",
+    "MISSING_NAMES": "680da4586df96a630f05be57637e34abeae2fa830fea7acc88fac17251ddcf65",
+    "OPTIONAL_HANDLES": "27f27feb5c65e3fa86262278ffc1e643e25abb3543575a2c1dc7f96546865a14",
+    "SECOND": "43e80d0f8ad9b85d3fbdd403e89f1bc94cbd7b666181d641e78c7691c5572a44",
+    "UNQUALIFIED": "ea4f02b8d5686f2d844dd910d2973a88929e79ae5cdf7cfa6e2be18ccfc0ede0"
+  },
+  "evaluator_ast_sha256": "e216feccb5d2121a89ab874bd35718dd93958572e433f41106991dc97268debd",
+  "evaluator_helpers_and_feature_tail_ast_identical": true,
+  "feature_count": 27,
+  "feature_names": [
+    "initial_distinct_object_handles",
+    "all_created_objects_have_distinct_handles",
+    "initial_regular_alias_handles",
+    "regular_handles_survive_copy_up",
+    "regular_alias_data_after_copy_up",
+    "pre_copy_read_descriptor_data_coherent",
+    "renamed_regular_alias_handles",
+    "renamed_regular_alias_data",
+    "directory_handle_survives_copy_up_and_rename",
+    "lower_leaf_handle_survives_directory_rename",
+    "created_handle_survives_directory_rename",
+    "directory_contents_preserved",
+    "symlink_handle_survives_rename",
+    "symlink_target_preserved",
+    "orphan_handle_survives_copy_up",
+    "orphan_data_after_copy_up",
+    "held_unlinked_object_preserved",
+    "replacement_name_has_distinct_handle",
+    "replacement_name_and_old_descriptor_data_distinct",
+    "required_handles_preserved_across_remount",
+    "contents_preserved_across_remount",
+    "native_modes_and_owners_preserved_across_remount",
+    "native_object_metadata_matches_fixed_operations",
+    "no_regular_copy_up_during_initial_handle_capture",
+    "stopped_upper_regular_aliases_coherent",
+    "stopped_upper_copy_up_objects_distinct_from_lower",
+    "stopped_upper_contents_preserved_across_remount"
+  ],
+  "historical_corrected_replay": {
+    "failed_features": [
+      "native_modes_and_owners_preserved_across_remount",
+      "native_object_metadata_matches_fixed_operations"
+    ],
+    "features_passed": 25,
+    "native_execution_repeated": false,
+    "record_count": 61,
+    "run_id": "47093639026:1",
+    "status": "failed"
+  },
+  "historical_evidence_files_unchanged": 24,
+  "source_sha256": {
+    "README.md": "2cebf7a36e83cb2229117798047895d29cadec0b0a2495dae306def4fe73908a",
+    "probe.c": "45103167af082f2c6e725d48e9bba7028a8181d79c10124135f41bae969f4937",
+    "run.py": "531060f8de7d0033407f7f90c804e4e48c3747f4d5c57c64d631d9fdbbcd6ce2",
+    "tests.py": "5f679636d16dffdab58bd850a56e51caf73f468259cbe64f5f5f57a85894ba53"
+  }
+}

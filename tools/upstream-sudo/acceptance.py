@@ -197,11 +197,15 @@ COMPONENT_HOST_CASES = (
     "darlingserver_filesystem_account",
     "darlingserver_filesystem_authority",
     "darlingserver_filesystem_path_bound",
+    "darlingserver_filesystem_path_context",
+    "darlingserver_filesystem_path_resolver",
     "xnu_vchroot_ancestor_resolution",
     "xnu_credential_pairs_client",
     "package_metadata",
     "package_metadata_triggers",
     "image_generation_publisher",
+    "complete_image_envelope",
+    "native_image_publication_control",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 

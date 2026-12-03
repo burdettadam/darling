@@ -33,6 +33,16 @@ ORPHAN_CHANGED = b'Darling managed-volume orphan changed.\n'
 REUSED = b'Darling managed-volume reused name.\n'
 SYMLINK = b'source'
 OPTIONS = ',index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on'
+DEFAULT_PROFILE = 'indexed-export'
+PROFILES = {
+    DEFAULT_PROFILE: {'ref': REF, 'workflow': WORKFLOW, 'workflow_path': WORKFLOW_PATH,
+                      'options': OPTIONS, 'handle_flags': 4096},
+    'indexed-fid': {'ref': 'refs/heads/test/sudo-generation-fid',
+                    'workflow': 'Native image generation and identity',
+                    'workflow_path': '.github/workflows/native-generation-fid.yaml',
+                    'options': ',index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on',
+                    'handle_flags': 4096 | 512},
+}
 INITIAL = tuple(('initial', name) for name in
                 ('source', 'alias', 'directory', 'leaf', 'symlink', 'orphan', 'held-before-copy'))
 FIRST = (
@@ -73,6 +83,16 @@ UNQUALIFIED = {name: False for name in (
 
 class Unavailable(ValueError):
     """A required execution prerequisite is unavailable, before measurement."""
+
+
+def profile_spec(profile):
+    if not isinstance(profile, str) or profile not in PROFILES:
+        raise ValueError('Choose one of the two fixed native observation profiles')
+    return PROFILES[profile]
+
+
+def source_files(profile=DEFAULT_PROFILE):
+    return SOURCE_FILES[:-2] + (profile_spec(profile)['workflow_path'], '.gitmodules')
 
 
 def digest(path):
@@ -131,7 +151,8 @@ def command(argv, output, timeout, *, stderr=None):
     return result
 
 
-def source_identity(checkout, expected):
+def source_identity(checkout, expected, profile=DEFAULT_PROFILE):
+    bound_files = source_files(profile)
     canonical(checkout)
     if HERE != checkout / MODULE_PATH:
         raise ValueError('The probe must be in the matching candidate checkout')
@@ -142,7 +163,7 @@ def source_identity(checkout, expected):
     if head != expected:
         raise ValueError('The checkout is not the exact requested source candidate')
     files = {}
-    for relative in SOURCE_FILES:
+    for relative in bound_files:
         path = checkout / relative
         if not stat.S_ISREG(path.lstat().st_mode):
             raise ValueError('A bound source is not a regular file: ' + relative)
@@ -152,7 +173,7 @@ def source_identity(checkout, expected):
         if current != committed:
             raise ValueError('A bound source differs from its committed bytes: ' + relative)
         files[relative] = hashlib.sha256(current).hexdigest()
-    return {'commit': head, 'files': files,
+    return {'commit': head, 'files': files, 'profile': profile,
             'recipe': 'The fixed configuration in this exact native probe; not the production launcher recipe'}
 
 
@@ -169,13 +190,14 @@ def invalid_constant(value):
     raise ValueError('Non-JSON numeric constant: ' + value)
 
 
-def context(environment, work):
+def context(environment, work, profile=DEFAULT_PROFILE):
+    selected = profile_spec(profile)
     if (os.getuid() <= 0 or os.getgid() <= 0 or
             len(set(os.getresuid())) != 1 or len(set(os.getresgid())) != 1 or
             platform.machine() != 'x86_64' or environment.get('GITHUB_ACTIONS') != 'true' or
             environment.get('RUNNER_ENVIRONMENT') != 'github-hosted' or
-            environment.get('GITHUB_REPOSITORY') != REPOSITORY or environment.get('GITHUB_REF') != REF or
-            environment.get('GITHUB_WORKFLOW') != WORKFLOW):
+            environment.get('GITHUB_REPOSITORY') != REPOSITORY or environment.get('GITHUB_REF') != selected['ref'] or
+            environment.get('GITHUB_WORKFLOW') != selected['workflow']):
         raise Unavailable('Use the ordinary approved public hosted fork experiment')
     release = dict(line.split('=', 1) for line in Path('/etc/os-release').read_text().splitlines()
                    if '=' in line and not line.startswith('#'))
@@ -186,7 +208,7 @@ def context(environment, work):
     if (not re.fullmatch('[0-9a-f]{40}', sha) or not re.fullmatch('[1-9][0-9]*', run_id) or
             not re.fullmatch('[1-9][0-9]*', attempt)):
         raise ValueError('Exact source and run-attempt identities are required')
-    if environment.get('GITHUB_WORKFLOW_REF') != REPOSITORY + '/' + WORKFLOW_PATH + '@' + REF:
+    if environment.get('GITHUB_WORKFLOW_REF') != REPOSITORY + '/' + selected['workflow_path'] + '@' + selected['ref']:
         raise ValueError('The fixed experimental workflow identity differs')
     if environment.get('GITHUB_EVENT_NAME') not in ('push', 'workflow_dispatch'):
         raise ValueError('Use the fixed public branch event')
@@ -205,10 +227,10 @@ def context(environment, work):
         raise ValueError('The fixed work path cannot be represented by the native mount recipe')
     checkout = Path(environment['GITHUB_WORKSPACE'])
     return {'checkout': str(checkout), 'source_sha': sha, 'run_id': run_id + ':' + attempt,
-            'repository': REPOSITORY, 'ref': REF, 'workflow': WORKFLOW,
+            'repository': REPOSITORY, 'ref': selected['ref'], 'workflow': selected['workflow'], 'profile': profile,
             'event_name': environment['GITHUB_EVENT_NAME'], 'event_sha256': digest(event_path),
             'native_uid': os.getuid(), 'native_gid': os.getgid(), 'runner_os': 'ubuntu-26.04',
-            'source_identity': source_identity(checkout, sha)}
+            'source_identity': source_identity(checkout, sha, profile)}
 
 
 def tool(path, *, system=True):
@@ -277,11 +299,12 @@ def pair(value):
     return isinstance(value, list) and len(value) == 2 and all(integer(item, minimum=1) for item in value)
 
 
-def handle(value):
+def handle(value, profile=DEFAULT_PROFILE):
+    flags = profile_spec(profile)['handle_flags']
     required = {'errno', 'flags', 'type', 'bytes', 'reported_bytes', 'hex', 'mount_id',
                 'requested_bytes', 'abi_max_handle_bytes'}
     if (not isinstance(value, dict) or set(value) != required or
-            not integer(value['errno'], maximum=4095) or value['flags'] != 4096 or
+            not integer(value['errno'], maximum=4095) or value['flags'] != flags or
             type(value['flags']) is not int or type(value['type']) is not int or
             not -(2 ** 31) <= value['type'] < 2 ** 31 or
             not integer(value['bytes'], maximum=256) or
@@ -303,7 +326,7 @@ def handle(value):
     return (value['type'], value['bytes'], value['hex'])
 
 
-def entry(value, *, require_handle=False):
+def entry(value, *, require_handle=False, profile=DEFAULT_PROFILE):
     if not isinstance(value, dict):
         raise ValueError('A native entry must be an object')
     path = value.get('path')
@@ -335,7 +358,7 @@ def entry(value, *, require_handle=False):
     # copied-up object. Preserve that observation; feature checks decide whether
     # its bytes and reported size are coherent, rather than discarding it here.
     if require_handle:
-        handle(value['handle'])
+        handle(value['handle'], profile)
         before = value['before_handle']
         fields = {'kind', 'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'rdev', 'size', 'mtime_ns', 'ctime_ns'}
         if (not isinstance(before, dict) or set(before) != fields or
@@ -432,12 +455,17 @@ EXPECTED_ORDER = (
 
 
 def native_command(root, recorded):
-    return ['/usr/bin/sudo', '-n', '--', '/usr/bin/timeout', '-s', 'KILL', '80',
+    profile = recorded.get('profile', DEFAULT_PROFILE)
+    profile_spec(profile)
+    command = ['/usr/bin/sudo', '-n', '--', '/usr/bin/timeout', '-s', 'KILL', '80',
             str(root.parent / 'managed-volume-probe'), str(root),
             str(recorded['native_uid']), str(recorded['native_gid'])]
+    return command if profile == DEFAULT_PROFILE else command + ['--profile', profile]
 
 
 def verify_native(records, event, recorded, pin, outer, root):
+    profile = recorded.get('profile', DEFAULT_PROFILE)
+    selected = profile_spec(profile)
     if [signature(record) for record in records] != EXPECTED_ORDER:
         raise ValueError('Missing, duplicate or out-of-order native observations')
     supervisor = records[-1]
@@ -485,7 +513,8 @@ def verify_native(records, event, recorded, pin, outer, root):
     for cycle in (1, 2):
         mounting = next(record for record in records if record['event'] == 'mount-attempt' and record['cycle'] == cycle)
         attempts = mounting.get('attempts')
-        if (mounting.get('source') != 'overlay' or mounting.get('type') != 'overlay' or
+        if (mounting.get('profile', DEFAULT_PROFILE) != profile or
+                mounting.get('source') != 'overlay' or mounting.get('type') != 'overlay' or
                 type(mounting.get('flags')) is not int or mounting['flags'] != 0 or
                 not isinstance(mounting.get('target'), str) or not re.fullmatch(procfd, mounting['target']) or
                 not isinstance(attempts, list) or len(attempts) != 1):
@@ -493,7 +522,7 @@ def verify_native(records, event, recorded, pin, outer, root):
         attempt = attempts[0]
         pattern = 'lowerdir=' + procfd + ',upperdir=' + procfd + ',workdir=' + procfd
         if (not isinstance(attempt, dict) or set(attempt) != {'options', 'errno'} or not isinstance(attempt.get('options'), str) or
-                not re.fullmatch(pattern + re.escape(OPTIONS), attempt['options']) or
+                not re.fullmatch(pattern + re.escape(selected['options']), attempt['options']) or
                 type(attempt.get('errno')) is not int or attempt['errno'] != 0):
             raise ValueError('Required indexed overlay options were not accepted exactly')
         for field, label in (('lower_object', 'lower'), ('upper_object', 'upper'),
@@ -507,8 +536,8 @@ def verify_native(records, event, recorded, pin, outer, root):
                 observed['mount_id'] == mounts['merged']['mount_id'] or
                 any(field.startswith(('shared:', 'master:', 'propagate_from:')) for field in observed['optional_fields'])):
             raise ValueError('The private mounted overlay was not independently observed')
-        for key, expected in (('index', 'on'), ('nfs_export', 'on'), ('uuid', 'on'),
-                              ('metacopy', 'off'), ('redirect_dir', 'on'), ('xino', 'on')):
+        for option in selected['options'].lstrip(',').split(','):
+            key, expected = option.split('=', 1)
             if observed['observed_options'][key] not in (None, expected):
                 raise ValueError('An observed mount option contradicts the required request: ' + key)
         unmount = next(record for record in records if record['event'] == 'unmount' and record['cycle'] == cycle)
@@ -581,13 +610,13 @@ def verify_native(records, event, recorded, pin, outer, root):
         if record['event'] != 'object-observation':
             continue
         name = (record['phase'], record['object'])
-        value = entry(record.get('entry'), require_handle=name not in MISSING_NAMES)
+        value = entry(record.get('entry'), require_handle=name not in MISSING_NAMES, profile=profile)
         if value['path'] != record['object'] or (value['errno'] == 2) != (name in MISSING_NAMES):
             raise ValueError('An expected present/absent object observation differs')
         observations[name] = value
         if value['errno']:
             continue
-        key = handle(value['handle'])
+        key = handle(value['handle'], profile)
         keys[name] = key
         cycle = 2 if name[0] == 'remounted' else 1
         if key is not None and value['handle']['mount_id'] != mounts['overlay-' + str(cycle)]['mount_id']:
@@ -769,11 +798,14 @@ def unavailable_native(records, event, recorded, pin, outer, root):
 
 
 def run(work, recorded):
+    profile = recorded.get('profile', DEFAULT_PROFILE)
+    selected = profile_spec(profile)
     work.mkdir(mode=0o700)
     work.chmod(0o700)
     report = {'format': 1, 'kind': 'native-managed-volume-identity-discriminator', 'status': 'failed',
               'measurement_completed': False, 'support_observed': False, 'native_protocol_complete': False,
-              'context': recorded, 'commands': [], 'problems': [],
+              'context': recorded, 'profile': profile, 'requested_options': selected['options'],
+              'handle_flags': selected['handle_flags'], 'commands': [], 'problems': [],
               'features': {name: None for name in FEATURE_NAMES}, 'private_root_removed': False,
               'scope': 'Fixed test-owned native objects; measured indexed OverlayFS identity and data behavior only',
               'kernel': dict(zip(platform.uname()._fields, platform.uname())), **UNQUALIFIED}
@@ -843,7 +875,7 @@ def run(work, recorded):
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
             integrity_failure(error)
         try:
-            source_after = source_identity(Path(recorded['checkout']), recorded['source_sha'])
+            source_after = source_identity(Path(recorded['checkout']), recorded['source_sha'], profile)
             if source_after != recorded['source_identity']:
                 raise ValueError('The exact candidate module/workflow source changed')
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
@@ -885,12 +917,13 @@ def run(work, recorded):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--profile', choices=tuple(PROFILES), default=DEFAULT_PROFILE)
     args = parser.parse_args()
     try:
-        recorded = context(dict(os.environ), args.work)
+        recorded = context(dict(os.environ), args.work, args.profile)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         print(json.dumps({'format': 1, 'kind': 'native-managed-volume-identity-discriminator', 'status': 'blocked',
-                          'measurement_completed': False, 'support_observed': False,
+                          'measurement_completed': False, 'support_observed': False, 'profile': args.profile,
                           'problems': [str(error)], **UNQUALIFIED}))
         return 2
     return run(args.work, recorded)

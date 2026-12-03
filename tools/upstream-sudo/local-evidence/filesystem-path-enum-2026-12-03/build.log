@@ -1,0 +1,7 @@
+[  0%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_path_context_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp.o
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_path_context_test.dir/host/filesystem_path_context_test.cpp.o
+[ 33%] Linking CXX executable dserver_filesystem_path_context_test
+[100%] Built target dserver_filesystem_path_context_test
+[ 33%] Building CXX object server-tests/CMakeFiles/dserver_filesystem_path_resolver_test.dir/host/filesystem_path_resolver_test.cpp.o
+[ 66%] Linking CXX executable dserver_filesystem_path_resolver_test
+[100%] Built target dserver_filesystem_path_resolver_test

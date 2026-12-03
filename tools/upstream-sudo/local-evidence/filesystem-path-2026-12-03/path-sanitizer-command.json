@@ -1,0 +1,11 @@
+{
+  "command": [
+    "sh",
+    "tests/run-filesystem-path.sh"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "environment": {
+    "FILESYSTEM_PATH_SANITIZE": "1",
+    "ASAN_OPTIONS": "detect_leaks=0"
+  }
+}

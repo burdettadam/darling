@@ -1,0 +1,25 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4022,
+      "sha256": "a9c1386fafa9c692fbbe2ca0f5c58e059a34e8755d788c8488a6b000023d9858"
+    },
+    "native.py": {
+      "bytes": 25205,
+      "sha256": "4dfa1e4aeb989aa06239c44e1ede19cfbb0e7188c42020f5f06217ae2ad13ba9"
+    },
+    "run.py": {
+      "bytes": 7694,
+      "sha256": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac"
+    },
+    "spec.py": {
+      "bytes": 3965,
+      "sha256": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+    },
+    "tests.py": {
+      "bytes": 8050,
+      "sha256": "f1f488fea452f5f3dc8607df2287bdb410909b5abb9d222284a33d16a106b1f8"
+    }
+  },
+  "kind": "exact-unpublished-first-native-harness-draft"
+}

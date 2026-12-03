@@ -1,0 +1,27 @@
+{
+  "build": [
+    "c++",
+    "-std=c++17",
+    "-g",
+    "-O1",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pthread",
+    "-DFILESYSTEM_PATH_LEGACY_CONTRACT=1",
+    "-I/workspace/scratch/4f20db6481f9/filesystem-path-evidence/baseline-production/internal-include",
+    "/workspace/scratch/4f20db6481f9/filesystem-path-evidence/baseline-fixture/filesystem_path_context_test.cpp",
+    "/workspace/scratch/4f20db6481f9/filesystem-path-evidence/baseline-production/src/filesystem-authority.cpp",
+    "/workspace/scratch/4f20db6481f9/filesystem-path-evidence/baseline-production/src/filesystem-records.cpp",
+    "/workspace/scratch/4f20db6481f9/filesystem-path-evidence/baseline-production/src/utility.cpp",
+    "-lcrypto",
+    "-o",
+    "/tmp/darling-path-baseline-ms76dz3k/baseline"
+  ],
+  "build_exit": 0,
+  "run": [
+    "/tmp/darling-path-baseline-ms76dz3k/baseline",
+    "/tmp/darling-path-baseline-ms76dz3k/fixture"
+  ],
+  "run_exit": 1
+}

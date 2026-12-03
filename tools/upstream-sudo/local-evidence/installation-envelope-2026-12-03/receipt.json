@@ -1,0 +1,99 @@
+{
+  "cmake": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tests/complete-image-envelope.py"
+  ],
+  "egid": 1000,
+  "elapsed_seconds": 1.513786,
+  "euid": 1000,
+  "exit_code": 0,
+  "format": 1,
+  "gid": 1000,
+  "kind": "darling-installation-envelope-focused-control-receipt",
+  "native_root_executed": false,
+  "native_root_protection_qualified": false,
+  "normal_image_complete": false,
+  "normal_image_staged": false,
+  "qualification": "ordinary actual CMake installation, native file-operation refusals, and development-publisher handoff only",
+  "runtime_admitted": false,
+  "source_root_commit": "791ed6fc6d407308c826287540df94df95e9fdd3",
+  "source_stable": true,
+  "sources": [
+    {
+      "bytes": 11149,
+      "path": "cmake/darling_complete_image.cmake",
+      "role": "authored",
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "bytes": 18161,
+      "path": "tools/install/complete-image-envelope.py",
+      "role": "authored",
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "bytes": 24171,
+      "path": "tests/complete-image-envelope.py",
+      "role": "authored",
+      "sha256": "b7e504717757be98ecaf8e387f3f6f2c605a56f28eebee4847544154ac515796"
+    },
+    {
+      "bytes": 11800,
+      "path": "tools/install/complete-image-envelope.md",
+      "role": "authored",
+      "sha256": "7dda71a510d31abb23ceb30ce340e88691ec71b702d433e986a2d38ff53e1944"
+    },
+    {
+      "bytes": 164851,
+      "path": "tools/install/complete-image-coverage-2026-12-03.json",
+      "role": "authored",
+      "sha256": "165951bf54a872aa18b0cd6fe48d5edaba86a7d55a5f925b3ceb758cadee4be8"
+    },
+    {
+      "bytes": 19230,
+      "path": "tools/install/complete-image-coverage-2026-12-03.md",
+      "role": "authored",
+      "sha256": "bc31e10d206e6b27075b05bab9c12c06d0e60381f5b635bcbc35545482f06c9c"
+    },
+    {
+      "bytes": 18619,
+      "path": "cmake/darling_guest_metadata.cmake",
+      "role": "existing-dependency",
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "bytes": 15160,
+      "path": "cmake/guest-metadata-payloads.py",
+      "role": "existing-dependency",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "bytes": 49227,
+      "path": "tools/install/publish-image-generation.py",
+      "role": "existing-dependency",
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    }
+  ],
+  "started_utc": "2026-12-03T14:37:48.598493+00:00",
+  "test_methods_failed": 0,
+  "test_methods_passed": 34,
+  "test_methods_skipped": 0,
+  "tools": [
+    {
+      "bytes": 31028464,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    },
+    {
+      "bytes": 21993856,
+      "path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "sha256": "17dcf15d92e03ba4f5f642997ee960319b09276e4c58578f49c1fbea67462005",
+      "version": "cmake version 4.5.1"
+    }
+  ],
+  "uid": 1000
+}

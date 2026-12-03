@@ -1,0 +1,17 @@
+{
+  "command": [
+    "c++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pthread",
+    "-fsyntax-only",
+    "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-context.cpp",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/filesystem_path_context_test.cpp"
+  ],
+  "exit_code": 0
+}

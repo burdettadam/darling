@@ -5,14 +5,30 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
-The latest composed implementation is root
+The latest development composition adds retained pathname operations, authored
+complete-image envelopes and separately reviewed native publication/FID
+candidates. Its [results and exact evidence](PATH-AND-IMAGE-DEVELOPMENT-RESULTS-2026-12-03.md)
+record **45/45 focused drivers**, **1,096 unchanged source files**, **75/75
+acceptance controls**, and the expanded **175-name** future host requirement.
+The server is now `d1862bba016dc796f13343f98f78fb45390ae612`; XNU remains
+`59c72a5cbc6a9e666aa321ad0177ed15878c06eb`. Native execution of the two new
+candidates is pending at this source checkpoint. Production activation remains
+unavailable and all broader qualification fields remain false.
+
+A subsequent combined-header audit identified and corrected a duplicate enum
+name that the 45-driver cohort did not cover. The current server pin includes
+the reviewed `PathFinalSymlink` rename, actual baseline/current compiler evidence,
+157 passing corrected path controls and two passing CTests. The original cohort
+remains bound to `c5f028e`; no complete rerun or new sanitizer observation is
+claimed for the mechanical header correction. The superseded root candidate was
+withheld before any root ref update.
+
+The preceding composed implementation was root
 [`42e8b558cad6c8a32184427d1b812282d0101a6d`](https://github.com/burdettadam/darling/commit/42e8b558cad6c8a32184427d1b812282d0101a6d),
-with server `46ca29cc770a4b3866ac5b885e122ad2891343f2` and XNU
-`59c72a5cbc6a9e666aa321ad0177ed15878c06eb`. Its
-[publication receipt](local-evidence/approved-composition-2026-12-03/42e8b55-publication.json)
-and [final independent review](local-evidence/approved-composition-2026-12-03/42e8b55-independent-review.json)
-record the exact join. This continuation's subsequent evidence-only update does
-not change the tested implementation or component pins.
+followed by evidence-only checkpoint `791ed6fc6d407308c826287540df94df95e9fdd3`.
+Its [publication receipt](local-evidence/approved-composition-2026-12-03/42e8b55-publication.json)
+and [independent review](local-evidence/approved-composition-2026-12-03/42e8b55-independent-review.json)
+remain historical records of that earlier join.
 
 ## Authorization and published work
 
@@ -70,6 +86,22 @@ binds the root, server and XNU source files and retains the historical native
 review identity.
 
 ## Path and package progress
+
+The new retained-path server unit is described in the [current results](PATH-AND-IMAGE-DEVELOPMENT-RESULTS-2026-12-03.md#retained-pathname-component).
+It adds retained cwd/dirfd resolution, current-credential searches, current parent
+edges, explicit final-link behavior and selected regular-file open revalidation.
+Its 157 controls and all 204 prior authority controls pass. The older
+whole-ancestry API remains unchanged; public authenticated adapters and complete
+mutation routes remain unjoined.
+
+The complete-envelope input producer now consumes authored root, component and
+alias declarations and verifies an actual completed stage. It does not infer
+intended guest metadata or make existing normal-image authoring complete. The
+[source inventory](../install/complete-image-coverage-2026-12-03.md) records the
+remaining fourteen ancestor declarations and thirteen installation mechanisms.
+Its 34 controls include actual CMake installation and downstream development
+publication. Real native-root publication is the separate reviewed candidate in
+the new bounded workflow.
 
 The resolver now holds each existing ancestor, symlink and final object during
 walking. Relative cwd/dirfd inputs are duplicated before obtaining a display
@@ -176,7 +208,7 @@ by automatic review as recorded below.
 
 ## Combined local checkpoints
 
-The [latest combined focused evidence](local-evidence/final-component-composition-2026-12-03/index.json)
+The [preceding combined focused evidence](local-evidence/final-component-composition-2026-12-03/index.json)
 records **42/42 drivers passed in 92.015 seconds**, with all **1,074 scoped source
 files** unchanged (218 root, 298 server and 558 XNU). Acceptance passed **75/75**
 with the expanded 171-name host requirement. The exact registered filesystem
@@ -206,7 +238,7 @@ guest run.
 
 ## Current qualification and remaining work
 
-Future complete compositions require **171 unique host test names** and
+Future complete compositions require **175 unique host test names** and
 **35 unique sudo recipe names per layout**. The two opt-in recipe input/build
 tests are disabled in a standalone configuration, so it lists 33 names.
 These requirements do not claim a new complete run.

@@ -1,0 +1,84 @@
+{
+  "file_count": 15,
+  "files": [
+    {
+      "bytes": 2763,
+      "path": "child-retirement-controls/current.log",
+      "sha256": "afd45b5b5c78a6baeb07b9ba730ad780d7000d702faf1dff28b625318ea70785"
+    },
+    {
+      "bytes": 1239,
+      "path": "child-retirement-controls/exact-unpublished-draft.log",
+      "sha256": "c9b9d331e02024b5f3b8936d5e8c5b8f090f773e62fbfa0668a3fa4d58d81f56"
+    },
+    {
+      "bytes": 639,
+      "path": "child-retirement-controls/result.json",
+      "sha256": "88d889da542a1923817f11f5fef15dc18234e0d4da327f9400f5028752976e77"
+    },
+    {
+      "bytes": 554,
+      "path": "child-retirement-controls/runner.py",
+      "sha256": "70316276af71a078aa7f4cc800c34f1bc937f34c659b1cfceea2adb153679d20"
+    },
+    {
+      "bytes": 3388,
+      "path": "final-host-controls/controls.json",
+      "sha256": "b194f86250e5d74706ea1510d5e2027bc67de98dca09fc02e8c3fff1bff8325e"
+    },
+    {
+      "bytes": 2542,
+      "path": "final-host-controls/controls.log",
+      "sha256": "85353c3b981a978fa3fff210bda914805ea4520606ee4f98f0d4fd5ec3c1d38a"
+    },
+    {
+      "bytes": 2644,
+      "path": "first-host-controls.json",
+      "sha256": "04d0a08af2413dfa393e3b7b58ce498b2db2ec665c8fa26f9162da1c0d18b628"
+    },
+    {
+      "bytes": 115,
+      "path": "first-host-controls.log",
+      "sha256": "976c1a99f11d2ca7fe50a4b1e7a7799518a08c8f8b7e8ab45d8b8fd90921efec"
+    },
+    {
+      "bytes": 1582,
+      "path": "frozen-files.json",
+      "sha256": "bc197cfe450b806f52e2376db4df6845561c4516626e5d67eb2e8028442deca2"
+    },
+    {
+      "bytes": 4022,
+      "path": "pre-child-retirement/README.md",
+      "sha256": "a9c1386fafa9c692fbbe2ca0f5c58e059a34e8755d788c8488a6b000023d9858"
+    },
+    {
+      "bytes": 25205,
+      "path": "pre-child-retirement/native.py",
+      "sha256": "4dfa1e4aeb989aa06239c44e1ede19cfbb0e7188c42020f5f06217ae2ad13ba9"
+    },
+    {
+      "bytes": 7694,
+      "path": "pre-child-retirement/run.py",
+      "sha256": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac"
+    },
+    {
+      "bytes": 723,
+      "path": "pre-child-retirement/source-manifest.json",
+      "sha256": "92ea9fe110a2fcf794328e98107adaf029bd733db123e60f06862abcb3ba9f50"
+    },
+    {
+      "bytes": 3965,
+      "path": "pre-child-retirement/spec.py",
+      "sha256": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+    },
+    {
+      "bytes": 8050,
+      "path": "pre-child-retirement/tests.py",
+      "sha256": "f1f488fea452f5f3dc8607df2287bdb410909b5abb9d222284a33d16a106b1f8"
+    }
+  ],
+  "kind": "exact-component-evidence-copy",
+  "native_execution_added_by_copy": false,
+  "source": "/workspace/scratch/4f20db6481f9/native-image-publication-evidence",
+  "total_bytes": 65125
+}

@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "bytes": 4895,
+      "path": "controls.log",
+      "sha256": "b1a688469867215eba24fe2ee0e4b5e717b73f764041a4e9bf900737a6e7533b"
+    },
+    {
+      "bytes": 1999,
+      "path": "frozen-files.json",
+      "sha256": "210a44a5aaa4604835f09553a1c0b732e251c20ec33fe9eebbbc406417eb8c4f"
+    },
+    {
+      "bytes": 3384,
+      "path": "receipt.json",
+      "sha256": "a136d577537106be75dbc9d06c1e3450e6a60e9f8a9537380beee90d5dd65f06"
+    },
+    {
+      "bytes": 1744,
+      "path": "source-after.json",
+      "sha256": "3c7157e66914cfc68fa36551c2bff9af5cb1e32eb9d804f05125567990954266"
+    },
+    {
+      "bytes": 1744,
+      "path": "source-before.json",
+      "sha256": "3c7157e66914cfc68fa36551c2bff9af5cb1e32eb9d804f05125567990954266"
+    }
+  ],
+  "format": 1,
+  "kind": "darling-local-evidence-index"
+}

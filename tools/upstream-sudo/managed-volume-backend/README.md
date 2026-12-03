@@ -1,7 +1,7 @@
 # Native managed-volume identity discriminator
 
-This fixed-data Linux control measures one proposed indexed OverlayFS
-configuration. It observes actual opaque kernel file handles and actual data
+This fixed-data Linux control measures two separately selected indexed OverlayFS
+profiles. It observes actual opaque kernel file handles and actual data
 operations across copy-up, aliases, directory and symlink rename, held file
 descriptors, unlink, name reuse, and a normal unmount/remount. It implements no
 guest metadata store, guest permission decision, production launcher change,
@@ -14,23 +14,39 @@ own measurements.
 
 ## Fixed execution and source binding
 
-The separate workflow is **Native managed volume identity**, on the public
-`burdettadam/darling` fork and `test/sudo-managed-volume-backend` branch. It uses
-the standard Ubuntu 26.04 hosted runner, the existing `ci-approval` environment,
-read-only repository permission, a pinned checkout action, and a five-minute
-job limit. This module neither dispatches nor publishes that workflow.
+Each closed profile requires its own exact workflow and branch on the public
+`burdettadam/darling` fork:
 
-The only controller invocation is:
+| Profile | Workflow | Branch |
+| --- | --- | --- |
+| `indexed-export` (default) | **Native managed volume identity**, `managed-volume-backend.yaml` | `test/sudo-managed-volume-backend` |
+| `indexed-fid` | **Native image generation and identity**, `native-generation-fid.yaml` | `test/sudo-generation-fid` |
+
+Both use the standard Ubuntu 26.04 hosted runner and the existing `ci-approval`
+environment. The original workflow retains its read-only repository permission,
+pinned checkout action and five-minute job limit. The combined workflow reports
+its separate image-generation control independently; the fixtures and evidence
+are not shared. This module neither dispatches nor publishes either workflow.
+
+The original controller invocation retains the export profile by default:
 
 ```sh
 timeout -s KILL 180 python3 -I -B tools/upstream-sudo/managed-volume-backend/run.py \
   --work "$RUNNER_TEMP/managed-volume-backend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
 ```
 
+The identity-only profile must be selected explicitly in its matching workflow:
+
+```sh
+timeout -s KILL 180 python3 -I -B tools/upstream-sudo/managed-volume-backend/run.py \
+  --profile indexed-fid \
+  --work "$RUNNER_TEMP/managed-volume-backend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+```
+
 The controller requires an ordinary native UID/GID, the matching public hosted
 event, exact workflow and branch, x86_64 Ubuntu 26.04, a canonical runner
 temporary directory, and that fresh fixed direct child. It binds all four
-module files, `.gitmodules`, and the actual workflow to committed bytes at
+module files, `.gitmodules`, and the selected profile's actual workflow to committed bytes at
 `GITHUB_SHA`, before and after execution. The candidate recipe belongs to this
 probe; it is not described as the current production launcher recipe.
 
@@ -42,6 +58,11 @@ The fixed native helper invocation is:
 /usr/bin/sudo -n -- /usr/bin/timeout -s KILL 80 \
   WORK/managed-volume-probe WORK/fixture ORDINARY_UID ORDINARY_GID
 ```
+
+Only the FID invocation appends `--profile indexed-fid`. The native argument
+parser accepts just the two named profiles; it accepts no mount-option string,
+arbitrary flag mask, command, or alternate fixture. The default native invocation
+and export request remain unchanged.
 
 The controller bounds this command to 90 seconds. The root-owned timeout is
 independent of the ordinary controller's ability to signal the native helper.
@@ -94,12 +115,19 @@ production image, anti-rollback, package admission, or migration protocol.
 ## Candidate mount and observations
 
 Both cycles use the same held namespace-local lower, upper, work and target
-objects. The single requested option set is:
+objects. Each invocation makes one fixed request per mount cycle. The default
+`indexed-export` request is:
 
 ```text
 lowerdir=/proc/self/fd/N,upperdir=/proc/self/fd/N,workdir=/proc/self/fd/N,
 index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on
 ```
+
+The explicit `indexed-fid` request changes only `nfs_export=on` to
+`nfs_export=off`; `index=on` and the other requested options remain required.
+Every native mount-attempt records its profile name. Historical export receipts
+without that new field remain interpretable only as the original export profile;
+a FID receipt must include the explicit native selection in both cycles.
 
 The line break above is presentational. The real options are one bounded
 string, with actual retained descriptor numbers and no fallback. The probe
@@ -111,7 +139,14 @@ and an explicit contradiction is rejected. Required behavior comes from the
 actual operations and handle observations, not an assumed default.
 
 The helper never calls `open_by_handle_at`. Every handle is obtained from the
-held object using the same `name_to_handle_at(..., AT_EMPTY_PATH)` interface.
+held object using `name_to_handle_at` with one fixed flag set throughout its
+selected profile:
+
+| Profile | Exact request flags | Purpose |
+| --- | --- | --- |
+| `indexed-export` | `AT_EMPTY_PATH` (`4096`) | Original exported-handle observation |
+| `indexed-fid` | `AT_EMPTY_PATH \| AT_HANDLE_FID` (`4608`) | Opaque identity comparison without a promise of opening by handle |
+
 It records errno, fixed flags, handle type, returned size, reported buffer size,
 the requested capacity, the native header's `MAX_HANDLE_SZ`, exact bytes and
 mount ID. Both the allocated handle buffer and its request are
@@ -229,7 +264,10 @@ exposes the original 256-byte request in source
 `9999b56f85bdcaf4bc00bf5ef7a0ad8549bdc8be`: with the 128-byte native header
 maximum it is rejected before a handle can be returned. The corrected
 production body requests 128 bytes under that header and makes the same single
-`AT_EMPTY_PATH` call. A separate overflow control ensures that an alleged
+`AT_EMPTY_PATH` call in the export profile. The FID profile makes its own single
+fixed-flag call, including when the syscall reports unsupported functionality.
+The host seam records actual flags and call count and does not emulate native
+OverlayFS support. A separate overflow control ensures that an alleged
 successful size beyond the allocated capacity cannot be copied or accepted.
 
 This observer correction does not change the 27 candidate feature requirements
@@ -240,6 +278,43 @@ affected metadata failures even when all synthetic handles succeed. The first
 run's retained pre-copy readable FD did expose the changed bytes, which remains
 an actual successful data observation. Neither the ABI seam nor that individual
 data observation establishes all required native backend behavior.
+
+## Identity-only candidate and preserved historical result
+
+The corrected export run `47093639026:1`, source
+`9729c2a19a191e4065b97828339d4b5dbf9f03db`, completed the native protocol and
+passed 25 of the 27 required features. Its symlink had native link count 1
+after rename and 2 after remount, failing both
+`native_modes_and_owners_preserved_across_remount` and
+`native_object_metadata_matches_fixed_operations`. Its
+[original observations](../local-evidence/managed-volume-backend-2026-12-03/hosted-corrected/index.json)
+remain unchanged; neither profile removes either requirement.
+
+The public [kernel-team explanation of the indexed link-count
+defect](https://lists.openwall.net/linux-cve-announce/2026/11/19/89) describes
+the same visible-count discrepancy when NFS export creates an additional index
+hard link. The recorded experiment did not inspect the index xattr or verify
+an exact vendor backport, so that causal match remains an inference. It did
+not exercise the explanation's separate opening-by-handle data-loss case.
+
+The public [`AT_HANDLE_FID`
+contract](https://man7.org/linux/man-pages/man2/name_to_handle_at.2.html) permits
+an identity-only request. The upstream
+[commit explanation for non-decodable OverlayFS
+FIDs](https://git.zx2c4.com/wireguard-linux/commit/fs/overlayfs?h=devel&id=16aac5ad1fa94894b798dd522c5c3a6a0628d7f0)
+states that this mode preserves the origin identity across copy-up even for
+non-indexed upper objects. This motivates the new fixed profile; it does not
+establish that the complete fixture, especially rename and remount, succeeds
+on the runner. Actual complete opaque handles and all original data, metadata,
+lower-retention and cleanup requirements still decide that result.
+
+Local profile controls reject wrong or omitted FID selection, mixed handle
+flags, a contradictory mount request or observation, cross-profile workflow
+identities, and attempts to relabel export evidence. They retain the historical
+link-count failure and stale pre-copy descriptor failure under the FID profile.
+The 27 feature predicates and names are unchanged. No server handle-capture
+adapter, existing record key, runtime admission or production mount recipe is
+changed by this experiment.
 
 The implementation follows the public [Linux OverlayFS
 contract](https://docs.kernel.org/filesystems/overlayfs.html), the [opaque file

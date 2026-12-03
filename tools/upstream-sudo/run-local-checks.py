@@ -43,7 +43,8 @@ def source_state(profiles):
         scopes["."] += ["CMakeLists.txt", "cmake", "tests/guest-metadata-declarations.py",
                         "tests/guest-metadata-payloads.py", "tests/direct-uninstall.py",
                         "tests/package-metadata.py", "tests/package-metadata-triggers.py",
-                        "tests/image-generation.py", "tools/install",
+                        "tests/image-generation.py", "tests/complete-image-envelope.py", "tools/install",
+                        "tools/upstream-sudo/image-generation-native", ".github/workflows/native-generation-fid.yaml",
                         "tools/debian", "debian",
                         "tests/shutdown-user-bounded.py", "tools/uninstall", "tools/shutdown-user.sh",
                         "src/launchd/src/CMakeLists.txt", "src/launchd/support/CMakeLists.txt",
@@ -59,7 +60,8 @@ def source_state(profiles):
                         "tools/upstream-sudo/contracts/run-contract.sh"]
     if "filesystem" in profiles:
         scopes["."] += ["tools/upstream-sudo/managed-volume-backend",
-                        ".github/workflows/managed-volume-backend.yaml", ".gitmodules"]
+                        ".github/workflows/managed-volume-backend.yaml",
+                        ".github/workflows/native-generation-fid.yaml", ".gitmodules"]
     if "packages" in profiles:
         scopes["."] += ["tools/upstream-sudo/" + name for name in (
             "CMakeLists.txt", "package_lifecycle.py", "prepare-package-lifecycle.py",
@@ -164,12 +166,16 @@ def cases(profiles, tools, sanitize):
         add("package_metadata", "tests/package-metadata.py")
         add("package_metadata_triggers", "tests/package-metadata-triggers.py")
         add("image_generation_publisher", "tests/image-generation.py")
+        add("complete_image_envelope", "tests/complete-image-envelope.py")
+        add("native_image_publication_control", "tools/upstream-sudo/image-generation-native/tests.py")
     if "filesystem" in profiles:
         add("managed_volume_backend_host_controls", "tools/upstream-sudo/managed-volume-backend/tests.py")
         add("darlingserver_guest_metadata", SERVER + "/tests/run-guest-metadata.sh", cxx)
         add("darlingserver_startup_directories", SERVER + "/tests/run-startup-directories.sh", cxx)
         add("darlingserver_filesystem_object", SERVER + "/tests/run-filesystem-object.sh")
         add("darlingserver_filesystem_authority", SERVER + "/tests/run-filesystem-authority.sh")
+        add("darlingserver_filesystem_path", SERVER + "/tests/run-filesystem-path.sh",
+            environment={"FILESYSTEM_PATH_SANITIZE": "1" if sanitize else "0"})
         add("xnu_vchroot_object_metadata", XNU + "/darling/tests/vchroot-object/run-host.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
         add("xnu_vchroot_ancestor_resolution", XNU + "/darling/tests/vchroot-ancestors/run-host.py",

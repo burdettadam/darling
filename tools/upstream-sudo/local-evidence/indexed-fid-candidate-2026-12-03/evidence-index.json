@@ -1,0 +1,76 @@
+{
+  "file_count": 17,
+  "files": {
+    "baseline-9729c2/README.md": {
+      "bytes": 14359,
+      "sha256": "0a23fb945b640945a02a3acc633f7ef02b6fb0e579246ada3abda3f296bb8086"
+    },
+    "baseline-9729c2/feature-evaluator.ast": {
+      "bytes": 31017,
+      "sha256": "c3dd0341f60b2db9840ceab5d0f39e02f322630f807e1cf17093e05c908260b7"
+    },
+    "baseline-9729c2/manifest.json": {
+      "bytes": 3197,
+      "sha256": "91fa65aeb0a2192e196b39e7f00f5e547a37fbc9f970f86ccb88e26cfd633916"
+    },
+    "baseline-9729c2/probe.c": {
+      "bytes": 62378,
+      "sha256": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b"
+    },
+    "baseline-9729c2/run.py": {
+      "bytes": 55603,
+      "sha256": "141760a8148d11bc6dde0c125584ee56ce2d4f1c72cbae6da5ed358a484f9f80"
+    },
+    "baseline-9729c2/tests.py": {
+      "bytes": 53268,
+      "sha256": "9af6adc7c1441f43c0405d1555665f298d9ab56e37fbd3512e9d5ee2a0104beb"
+    },
+    "candidate.patch": {
+      "bytes": 54135,
+      "sha256": "d05445be05340eddfdaab8e2a90e97fa6107c554055094f0f04934819f92f912"
+    },
+    "draft-1/README.md": {
+      "bytes": 18608,
+      "sha256": "2cebf7a36e83cb2229117798047895d29cadec0b0a2495dae306def4fe73908a"
+    },
+    "draft-1/controls.json": {
+      "bytes": 494,
+      "sha256": "82121a02b60c6b51ef12abc187581d7ffadb2bed8062527e3509e795996e285e"
+    },
+    "draft-1/controls.stderr": {
+      "bytes": 11091,
+      "sha256": "c79b597d040ce11fbb3d8ea9555048a598d4b6007cb3ad727db1f373cfd01719"
+    },
+    "draft-1/controls.stdout": {
+      "bytes": 158,
+      "sha256": "69ddd4e1f75ade94ab8cb399171085f8f67794d544f3ccab0f2fd016bd273866"
+    },
+    "draft-1/probe.c": {
+      "bytes": 63335,
+      "sha256": "45103167af082f2c6e725d48e9bba7028a8181d79c10124135f41bae969f4937"
+    },
+    "draft-1/run.py": {
+      "bytes": 57532,
+      "sha256": "531060f8de7d0033407f7f90c804e4e48c3747f4d5c57c64d631d9fdbbcd6ce2"
+    },
+    "draft-1/source-manifest.json": {
+      "bytes": 489,
+      "sha256": "3ec32b41689760efe84fe2cb2403057679c2886dbcc1e20777d436ccf9b44e31"
+    },
+    "draft-1/tests.py": {
+      "bytes": 66689,
+      "sha256": "5f679636d16dffdab58bd850a56e51caf73f468259cbe64f5f5f57a85894ba53"
+    },
+    "frozen-files.json": {
+      "bytes": 3035,
+      "sha256": "15aabb8c1a43116a927d198afc3be860a1b1942198e6bdfeb6f4a8da3f682148"
+    },
+    "semantic-and-history-verification.json": {
+      "bytes": 2842,
+      "sha256": "76efb8442355de7b3ab7fd589595be61afb23cc1f0202c3df1e46788f9bed61e"
+    }
+  },
+  "format": 1,
+  "scope": "candidate source snapshots, ordinary controls, AST/source/history verification; no native FID execution",
+  "total_bytes": 498230
+}

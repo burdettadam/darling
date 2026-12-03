@@ -309,6 +309,13 @@ if (Python3_Interpreter_FOUND)
 	add_test(NAME image_generation_publisher
 		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/image-generation.py)
 	set_tests_properties(image_generation_publisher PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME complete_image_envelope
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/complete-image-envelope.py)
+	set_tests_properties(complete_image_envelope PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME native_image_publication_control
+		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tools/upstream-sudo/image-generation-native/tests.py)
+	set_tests_properties(native_image_publication_control PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME direct_uninstall
 		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/direct-uninstall.py)
 	set_tests_properties(direct_uninstall PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")

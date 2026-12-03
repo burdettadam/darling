@@ -1,0 +1,8 @@
+{
+  "command": [
+    "sh",
+    "tests/run-filesystem-authority.sh"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "environment": {}
+}

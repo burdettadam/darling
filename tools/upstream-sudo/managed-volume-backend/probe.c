@@ -48,10 +48,27 @@ static const char created_bytes[] = "Darling managed-volume created file.\n";
 static const char orphan_bytes[] = "Darling managed-volume orphan before.\n";
 static const char orphan_changed_bytes[] = "Darling managed-volume orphan changed.\n";
 static const char reused_bytes[] = "Darling managed-volume reused name.\n";
-static const char overlay_features[] = ",index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on";
+struct observation_profile { const char *name, *options; int handle_flags; };
+static const struct observation_profile profiles[] = {
+    {"indexed-export", ",index=on,nfs_export=on,uuid=on,metacopy=off,redirect_dir=on,xino=on", AT_EMPTY_PATH},
+    {"indexed-fid", ",index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on", AT_EMPTY_PATH | AT_HANDLE_FID},
+};
+_Static_assert(AT_EMPTY_PATH == 4096 && AT_HANDLE_FID == 512, "Receipt flags match the public Linux ABI");
+static const struct observation_profile *selected_profile = &profiles[0];
+
+static bool select_profile(int argc, char **argv)
+{
+    selected_profile = &profiles[0];
+    if (argc == 4) return true;
+    if (argc != 6 || strcmp(argv[4], "--profile")) return false;
+    for (size_t i = 0; i < sizeof(profiles) / sizeof(profiles[0]); ++i) {
+        if (!strcmp(argv[5], profiles[i].name)) { selected_profile = &profiles[i]; return true; }
+    }
+    return false;
+}
 
 struct opaque_handle {
-    int error, type, mount_id;
+    int error, type, mount_id, flags;
     unsigned int bytes, reported_bytes, requested_bytes, abi_max_handle_bytes;
     unsigned char data[HANDLE_BYTES];
 };
@@ -238,7 +255,7 @@ static bool unchanged(struct stat a, struct stat b)
 static void capture_handle(int fd, struct opaque_handle *out)
 {
     /* The request must fit both the public ABI maximum and our receipt cap.
-     * The same single AT_EMPTY_PATH call is used for every object; EOVERFLOW
+     * Each profile uses one fixed flag set for every object; EOVERFLOW
      * does not select another buffer size, flag set, or identity API. */
     _Alignas(struct file_handle) unsigned char storage[sizeof(struct file_handle) + HANDLE_REQUEST_BYTES];
     memset(storage, 0, sizeof(storage));
@@ -247,8 +264,9 @@ static void capture_handle(int fd, struct opaque_handle *out)
     value->handle_bytes = HANDLE_REQUEST_BYTES;
     out->requested_bytes = HANDLE_REQUEST_BYTES;
     out->abi_max_handle_bytes = MAX_HANDLE_SZ;
+    out->flags = selected_profile->handle_flags;
     int number = 0;
-    int result = name_to_handle_at(fd, "", value, &number, AT_EMPTY_PATH);
+    int result = name_to_handle_at(fd, "", value, &number, out->flags);
     out->error = result == 0 ? 0 : errno;
     out->reported_bytes = value->handle_bytes;
     out->mount_id = number;
@@ -407,7 +425,7 @@ static void print_entry(const struct entry *entry)
             printf(",\"before_handle\":"); print_metadata(&entry->before_handle);
             printf(",\"handle\":{\"errno\":%d,\"flags\":%d,\"type\":%d,\"bytes\":%u,\"reported_bytes\":%u,"
                    "\"requested_bytes\":%u,\"abi_max_handle_bytes\":%u,\"mount_id\":%d,\"hex\":\"",
-                   h->error, AT_EMPTY_PATH, h->type, h->bytes, h->reported_bytes,
+                   h->error, h->flags, h->type, h->bytes, h->reported_bytes,
                    h->requested_bytes, h->abi_max_handle_bytes, h->mount_id);
             for (unsigned i = 0; i < h->bytes; ++i) printf("%02x", h->data[i]);
             printf("\"}");
@@ -600,13 +618,14 @@ static bool mount_overlay(const struct context *ctx, int cycle)
 {
     char options[512], target[64];
     snprintf(options, sizeof(options), "lowerdir=/proc/self/fd/%d,upperdir=/proc/self/fd/%d,workdir=/proc/self/fd/%d%s",
-             ctx->lower_readonly_fd, ctx->upper_fd, ctx->work_fd, overlay_features);
+             ctx->lower_readonly_fd, ctx->upper_fd, ctx->work_fd, selected_profile->options);
     fd_path(target, sizeof(target), ctx->target_fd);
     struct stat lower, upper, work, point;
     if (fstat(ctx->lower_readonly_fd, &lower) || fstat(ctx->upper_fd, &upper) ||
         fstat(ctx->work_fd, &work) || fstat(ctx->target_fd, &point)) return false;
     int error = mount("overlay", target, "overlay", 0, options) == 0 ? 0 : errno;
     printf("{\"event\":\"mount-attempt\",\"cycle\":%d,\"target\":", cycle); string(target);
+    printf(",\"profile\":"); string(selected_profile->name);
     printf(",\"source\":\"overlay\",\"type\":\"overlay\",\"flags\":0,\"attempts\":[{\"options\":"); string(options);
     printf(",\"errno\":%d}],\"lower_object\":[%ju,%ju],\"upper_object\":[%ju,%ju],\"work_object\":[%ju,%ju],\"target_object\":[%ju,%ju]}\n",
            error, (uintmax_t)lower.st_dev, (uintmax_t)lower.st_ino, (uintmax_t)upper.st_dev, (uintmax_t)upper.st_ino,
@@ -1123,7 +1142,7 @@ int main(int argc, char **argv)
     setvbuf(stdout, NULL, _IONBF, 0);
     uid_t real_uid, effective_uid, saved_uid;
     gid_t real_gid, effective_gid, saved_gid;
-    if (argc != 4 || getresuid(&real_uid, &effective_uid, &saved_uid) ||
+    if (!select_profile(argc, argv) || getresuid(&real_uid, &effective_uid, &saved_uid) ||
         getresgid(&real_gid, &effective_gid, &saved_gid) || real_uid || effective_uid || saved_uid ||
         real_gid || effective_gid || saved_gid || !identity_maps()) {
         puts("{\"event\":\"supervisor\",\"status\":\"blocked\",\"stage\":\"privilege-or-arguments\",\"child_started\":false,\"cleanup_observed\":true}");

@@ -1,0 +1,23 @@
+{
+  "baseline_commit": "c5f028e79402a8155c0c9f30e13d1a9788228465",
+  "blocking_findings": [],
+  "checks": [
+    "All source and archived copies match",
+    "Six baseline headers/dependencies match published objects",
+    "Production header/body and resolver control reverse-normalize byte-for-byte by new enum rename only",
+    "Context adds two includes,three static assertions,two caller renames",
+    "Same combined-header translation unit fails baseline and passes correction",
+    "157 standalone controls and2CTests pass",
+    "Legacy object,authority,registrations and original receipt unchanged"
+  ],
+  "frozen_manifest_sha256": "c22a281e77db81ebdb7edc68fb6e9ca3cc8ae35c3a0c4a4050231190d36a8ea4",
+  "full_build_executed": false,
+  "kind": "independent-path-enum-correction-review",
+  "new_runtime_control_count": 0,
+  "receipt_sha256": "8aac9f88e355ff0ed45df2b84fdb6a0bf4a7b91004bdf191e85055ab96034538",
+  "reruns_by_reviewer": 0,
+  "reviewer": "/root/native_backend_independent_review",
+  "runtime_qualified": false,
+  "verdict": "approved",
+  "verified_files": 7
+}

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.14)
+project(path_image_registration LANGUAGES NONE)
+enable_testing()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+include("${CMAKE_CURRENT_SOURCE_DIR}/registration.cmake")

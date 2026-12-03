@@ -1,0 +1,292 @@
+{
+  "file_count": 57,
+  "files": [
+    {
+      "bytes": 4895,
+      "path": "focused/complete_image_envelope.log",
+      "sha256": "1ba98cab1467072367fa23ec0e69a02307202646036701eae809c0f792337f80"
+    },
+    {
+      "bytes": 1377,
+      "path": "focused/darlingserver_call_fork_checkin.log",
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e"
+    },
+    {
+      "bytes": 1058,
+      "path": "focused/darlingserver_call_thread_owner.log",
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b"
+    },
+    {
+      "bytes": 2618,
+      "path": "focused/darlingserver_credential_pairs.log",
+      "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01"
+    },
+    {
+      "bytes": 12092,
+      "path": "focused/darlingserver_exec_attempts.log",
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    {
+      "bytes": 11955,
+      "path": "focused/darlingserver_exec_protocol_transport.log",
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    {
+      "bytes": 13985,
+      "path": "focused/darlingserver_filesystem_authority.log",
+      "sha256": "9574f52ab76d8d518bf45b72b86ac2ed2a3f0f6173ac65e4cbc9abf7ee48c753"
+    },
+    {
+      "bytes": 2273,
+      "path": "focused/darlingserver_filesystem_object.log",
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    {
+      "bytes": 9472,
+      "path": "focused/darlingserver_filesystem_path.log",
+      "sha256": "b20a9a281a7b6501ef41385dd0b0458994672df113a959e4fbd33a8af1730502"
+    },
+    {
+      "bytes": 4454,
+      "path": "focused/darlingserver_fork_completion.log",
+      "sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60"
+    },
+    {
+      "bytes": 3512,
+      "path": "focused/darlingserver_fork_reservation.log",
+      "sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689"
+    },
+    {
+      "bytes": 4342,
+      "path": "focused/darlingserver_fork_snapshot.log",
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97"
+    },
+    {
+      "bytes": 14829,
+      "path": "focused/darlingserver_guest_metadata.log",
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+    },
+    {
+      "bytes": 5306,
+      "path": "focused/darlingserver_impersonation_admission.log",
+      "sha256": "1bc68346a281f2b302cd0a58cddc610c16ea7610a511ca2eb0fe161489543467"
+    },
+    {
+      "bytes": 4636,
+      "path": "focused/darlingserver_kernel_async.log",
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1"
+    },
+    {
+      "bytes": 3792,
+      "path": "focused/darlingserver_kernel_cleanup.log",
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461"
+    },
+    {
+      "bytes": 721,
+      "path": "focused/darlingserver_logging.log",
+      "sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096"
+    },
+    {
+      "bytes": 1881,
+      "path": "focused/darlingserver_machport_admission.log",
+      "sha256": "dd0b9b50fac290bff4a3dc463098714b850e7e07bb673b4e4188e1ba1368f716"
+    },
+    {
+      "bytes": 1027,
+      "path": "focused/darlingserver_ordinary_lifetime.log",
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956"
+    },
+    {
+      "bytes": 3828,
+      "path": "focused/darlingserver_ordinary_lifetime_scheduler.log",
+      "sha256": "691e0288bc63a3916e81748abe236190fe1a2184650908451f0425e8999427ec"
+    },
+    {
+      "bytes": 3061,
+      "path": "focused/darlingserver_process_fork_architecture.log",
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    {
+      "bytes": 6249,
+      "path": "focused/darlingserver_registry.log",
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39"
+    },
+    {
+      "bytes": 632,
+      "path": "focused/darlingserver_stack_pool.log",
+      "sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26"
+    },
+    {
+      "bytes": 4766,
+      "path": "focused/darlingserver_startup_directories.log",
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    {
+      "bytes": 2859,
+      "path": "focused/darlingserver_thread_registration.log",
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    {
+      "bytes": 739,
+      "path": "focused/darlingserver_workqueue_prepared.log",
+      "sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c"
+    },
+    {
+      "bytes": 132,
+      "path": "focused/direct_uninstall.log",
+      "sha256": "47939acdeb3378c3ab32772011cf4de1d91d84f632f1fa474efa6930e045ed7c"
+    },
+    {
+      "bytes": 140,
+      "path": "focused/guest_metadata_declarations.log",
+      "sha256": "6b761de4aaa36761db7ab817dc0269b5aef6dee80ceedaa0ba0592a2ece4e82a"
+    },
+    {
+      "bytes": 131,
+      "path": "focused/guest_metadata_payloads.log",
+      "sha256": "b2169d974eebf7a05505df8649727532420b532230f835dab75f4bb80efed291"
+    },
+    {
+      "bytes": 6723,
+      "path": "focused/image_generation_publisher.log",
+      "sha256": "5cfca457d3b28cd2c73d9ce7e5261d769eb82e9a5bb0e4647d76076fe44ecd10"
+    },
+    {
+      "bytes": 11249,
+      "path": "focused/managed_volume_backend_host_controls.log",
+      "sha256": "a2e91e06786748286c0be6381de260ca06aa003d741125758ce81a10619cb5da"
+    },
+    {
+      "bytes": 8838,
+      "path": "focused/mldr_exec_transition.log",
+      "sha256": "ec50f40f640c76a230ecf4db80e1236f225f932206e7a1efd75314892801fde0"
+    },
+    {
+      "bytes": 11810,
+      "path": "focused/mldr_xnu_exec_transition.log",
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    {
+      "bytes": 346,
+      "path": "focused/native_image_publication_control.log",
+      "sha256": "ce8e8a8393c15fadef8b359b535d1ec7ab4f9071785274db59e1ca400bd2707f"
+    },
+    {
+      "bytes": 124,
+      "path": "focused/package_metadata.log",
+      "sha256": "cdb38ba0f870c686c66791029db262727fa4ee66f5248ce9fb14e88378651c06"
+    },
+    {
+      "bytes": 948,
+      "path": "focused/package_metadata_triggers.log",
+      "sha256": "53d3d13d46a05a163d8d2541d3afba3e0c2e9b394b355b8369cec5fd55839c12"
+    },
+    {
+      "bytes": 30587,
+      "path": "focused/report.json",
+      "sha256": "90f340f414c5f06dcb38480c628b18eba7ec716d582e9e7cc92170bbbe1c61fc"
+    },
+    {
+      "bytes": 234885,
+      "path": "focused/sources-after.json",
+      "sha256": "8f90f0699ba4b00dfe755af1007c97653ed3afb4fd2bb8291c310a6488b16a16"
+    },
+    {
+      "bytes": 234885,
+      "path": "focused/sources-before.json",
+      "sha256": "8f90f0699ba4b00dfe755af1007c97653ed3afb4fd2bb8291c310a6488b16a16"
+    },
+    {
+      "bytes": 119,
+      "path": "focused/upstream_sudo_package_lifecycle.log",
+      "sha256": "80cc3a5cc132994528c6428284b522579ae7e92b4aff511bb1d97366621e0f9f"
+    },
+    {
+      "bytes": 114,
+      "path": "focused/upstream_sudo_saved_id_decision.log",
+      "sha256": "23a7a2a8082fb0cea24d36304a1e8d37fb1ecf3c0e4115bbad7a88b76a88518b"
+    },
+    {
+      "bytes": 3308,
+      "path": "focused/upstream_sudo_saved_id_fixture.log",
+      "sha256": "856cdeef21e6814f0f6e408aa08f626a309cd958ac0d1958eaf9312822a2995a"
+    },
+    {
+      "bytes": 4463,
+      "path": "focused/xnu_credential_pairs_client.log",
+      "sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d"
+    },
+    {
+      "bytes": 188,
+      "path": "focused/xnu_getattrlist_basic_metadata.log",
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    {
+      "bytes": 43,
+      "path": "focused/xnu_metadata_mutations.log",
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    {
+      "bytes": 85,
+      "path": "focused/xnu_shared_path_operations.log",
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    {
+      "bytes": 2929,
+      "path": "focused/xnu_vchroot_ancestor_resolution.log",
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5"
+    },
+    {
+      "bytes": 26383,
+      "path": "focused/xnu_vchroot_object_metadata.log",
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    },
+    {
+      "bytes": 3223,
+      "path": "independent-reviews.json",
+      "sha256": "6dd8a6f28d5fdc51dcf18ee49ee4e21a3c9d02e13a80d4b8a73a563901201e35"
+    },
+    {
+      "bytes": 3058,
+      "path": "native-publication-independent-review.json",
+      "sha256": "bdf7c996051050fa68d361a7938875b3efaf98c48695e6fe7aff4e69e5726389"
+    },
+    {
+      "bytes": 214,
+      "path": "registration/CMakeLists.txt",
+      "sha256": "38321af61df338fd06d1733ba2146c9faa228c23d1dbd41467584a3d2aa83a22"
+    },
+    {
+      "bytes": 608,
+      "path": "registration/acceptance.log",
+      "sha256": "656ff2b76573f19b11d55e1503ea16b3efcb5e5acaf20a547f0ba958d92d9206"
+    },
+    {
+      "bytes": 245,
+      "path": "registration/configure.log",
+      "sha256": "d2a1b6fb39a8f6ce4d39b42077bcb9ed4aed79dbcb3b88a555a1986183fbd6e9"
+    },
+    {
+      "bytes": 6777,
+      "path": "registration/ctest.log",
+      "sha256": "78b5e328fe112aab060c804579819c9eb8b044fb6435cd9516eaa53b91c29d25"
+    },
+    {
+      "bytes": 1706,
+      "path": "registration/receipt.json",
+      "sha256": "07e6dded08dba43228e46729cc7c19dc698be71728f653515875b4d3428c0340"
+    },
+    {
+      "bytes": 568,
+      "path": "registration/registration.cmake",
+      "sha256": "17ffa8e1ce47e7c94ed72157deafae97c7d546df1dca4277e895ef31dec176a0"
+    },
+    {
+      "bytes": 4394,
+      "path": "server-publication.json",
+      "sha256": "86dd51f166b445483f0697ab83087e70b17861146bb0d613129b21263c4131bc"
+    }
+  ],
+  "kind": "path-image-composition-evidence-index",
+  "total_bytes": 725582
+}
