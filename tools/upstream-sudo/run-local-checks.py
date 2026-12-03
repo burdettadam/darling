@@ -60,8 +60,12 @@ def source_state(profiles):
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/access.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/faccessat.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchmodat.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chmod.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chflags.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchflags.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/common_at.c",
+                       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/file_metadata.c",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/stat",
                        "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/xattr",
                        "darling/src/libsystem_kernel/emulation/src/conversion/errno.c",
@@ -69,6 +73,7 @@ def source_state(profiles):
                        "darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
                        "darling/tests/vchroot-object", "darling/tests/ownership-inputs/include",
                        "darling/tests/shared-path-operations", "darling/tests/getattrlist-basic-metadata",
+                       "darling/tests/metadata-mutations",
                        "darling/tests/getattrlist-basic-metadata.c",
                        "bsd/sys/errno.h"]
     result = {}
@@ -138,9 +143,15 @@ def cases(profiles, tools, sanitize):
         add("xnu_shared_path_operations", XNU + "/darling/tests/shared-path-operations/run-host.sh",
             str(ROOT / SERVER), cc)
         add("xnu_getattrlist_basic_metadata", XNU + "/darling/tests/getattrlist-basic-metadata/run-host.sh", cc)
+        add("xnu_metadata_mutations", XNU + "/darling/tests/metadata-mutations/run-host.py",
+            "--server", str(ROOT / SERVER), "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
     if "exec" in profiles:
         add("darlingserver_exec_attempts", SERVER + "/tests/run-exec-attempts.sh", cxx)
         add("darlingserver_process_fork_architecture", SERVER + "/tests/run-host.sh", "process_fork_architecture",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_registry", SERVER + "/tests/run-host.sh", "registry",
+            environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
+        add("darlingserver_call_fork_checkin", SERVER + "/tests/run-host.sh", "call_fork_checkin",
             environment={"SANITIZE": "address,undefined" if sanitize else "undefined"})
         add("darlingserver_exec_protocol_transport", SERVER + "/tests/run-exec-protocol-transport.sh",
             cc, str(ROOT / SERVER), cxx)

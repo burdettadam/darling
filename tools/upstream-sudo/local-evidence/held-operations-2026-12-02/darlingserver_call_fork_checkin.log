@@ -1,0 +1,13 @@
+PASS a fork child's check-in creates the process as a fork child
+PASS a check-in after exec creates the process as no fork child
+PASS a fork child's check-in hands the process the parent it names
+PASS another first call creates the process as no fork child
+PASS managed exec registration does not interpret its tuple as a fork-parent request
+PASS managed exec registration supplies its actual stack hint to thread discovery
+PASS the actual Call factory transfers its extracted lifetime descriptor into the Process owner
+PASS removing the constructed Process closes the transferred lifetime descriptor
+PASS Process allocation failure after Message extraction closes the transferred descriptor
+PASS the existing constructor-error path releases the supplied lifetime owner
+PASS monitor setup failure releases the completed lifetime owner
+PASS all failure paths preserve the independent native pipe endpoints
+OK (0 failures)

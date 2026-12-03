@@ -25,6 +25,16 @@ host names**, including `xnu_shared_path_operations`. These increments do not
 activate guest ownership/set-ID policy, authenticated native-fork inheritance
 or a new saved-ID rule.
 
+The subsequent [held operations and registration batch](HELD-OPERATIONS-BATCH-2026-12-02.md)
+adds descriptor-based installation membership with retained snapshot identity,
+one-object metadata mutations, bounded long-symlink handling, exception-safe
+Registry publication and move-owned Process lifetime descriptors. Its fourteen
+selected direct drivers passed in 14.863 seconds with 850 stable source objects;
+future complete compositions require **150 unique host names**. The bounded
+native installation control's separate attempts and evidence are preserved;
+these local changes do not supply guest ownership, native-fork authentication
+or ordinary-caller sudo qualification.
+
 **Replacement remains NOT QUALIFIED.** The latest complete composition, the
 eighteenth candidate, passed 9 gates, failed 10 and did not run 5. Full source
 compilation and installation succeeded; all 146 required host tests and both

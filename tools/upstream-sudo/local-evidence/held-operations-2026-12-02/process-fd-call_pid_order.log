@@ -1,0 +1,8 @@
+PASS pid mismatch on a registered thread is rejected
+PASS the rejected message did not replace the thread's reply address
+PASS pid mismatch with a new thread id is rejected
+PASS the rejected message did not register a thread
+PASS a message shorter than the call header is rejected
+PASS an unknown call number is rejected
+PASS a matching message is accepted and updates the reply address
+OK (0 failures)

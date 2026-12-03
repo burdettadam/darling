@@ -1,0 +1,8 @@
+PASS a managed call from another uid is rejected
+PASS it registers no process or thread
+PASS an unmanaged call from another uid is rejected
+PASS an S2C reply from another uid is rejected
+PASS a message without credentials (uid -1) is rejected
+PASS a managed call from the server's uid is accepted
+PASS an unmanaged call from the server's uid is accepted
+OK (0 failures)

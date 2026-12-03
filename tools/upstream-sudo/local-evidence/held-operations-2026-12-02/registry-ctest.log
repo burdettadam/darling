@@ -1,0 +1,75 @@
+Start testing: Dec 02 23:12 MST
+----------------------------------------------------------
+7/60 Testing: darlingserver_registry
+7/60 Test: darlingserver_registry
+Command: "/workspace/scratch/8c7f57c41726/registry-cmake-validation/build/server-tests/dserver_registry_test"
+Directory: /workspace/scratch/8c7f57c41726/registry-cmake-validation/build/server-tests
+"darlingserver_registry" start time: Dec 02 23:12 MST
+Output:
+----------------------------------------------------------
+PASS a throwing factory restores locking for a subsequent lookup
+PASS a throwing factory restores locking for a subsequent lookup
+PASS a throwing factory restores locking for a subsequent lookup
+PASS factory failure preserves the original registry
+PASS a factory cannot skip another instance's native lock
+PASS a factory can look up its own existing entries without relocking
+PASS nested factories preserve every held instance and restore outer scope on return or throw
+PASS a rejected factory result is destroyed after the registry lock is released
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+PASS an allocation failure preserves all indexes, prior values, and the unpublished identity
+PASS a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+56 checks, 0 failures
+<end of output>
+Test time =   0.33 sec
+----------------------------------------------------------
+Test Passed.
+"darlingserver_registry" end time: Dec 02 23:12 MST
+"darlingserver_registry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 02 23:12 MST

@@ -57,8 +57,8 @@ The root invocation is fixed:
 ```
 
 The probe accepts no command or pathname argument. It checks that its numeric
-IDs match sudo's invoking user, creates one new root-owned subtree under `/opt`,
-and performs setup inside a private native mount namespace. `/opt` must already
+IDs match sudo's invoking user, creates one new root-owned subtree under `/usr/lib`,
+and performs setup inside a private native mount namespace. `/usr/lib` must already
 be a protected ext-family directory; unsupported backing fails explicitly.
 The prefix and work directory have the invoking ordinary user's native ownership,
 as in production Root setup. The actual mount helper pins the lower used by the

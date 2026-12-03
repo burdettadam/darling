@@ -88,6 +88,15 @@ The same batch fixes native access flags and binds multi-read metadata queries
 to one held object. Complete guest credential authorization, creation/mutation
 and storage continuity still precede ownership/set-ID activation.
 
+The [held operations batch](HELD-OPERATIONS-BATCH-2026-12-02.md) additionally
+matches a pinned descriptor to an eager snapshot's retained members and exact
+process-local snapshot token. Matching declaration digests do not identify the
+same capture. This membership is independent of the caller's access route and
+remains separate from current permission authority. Supported chmod, flags and
+attribute mutations now retain one native target through the operation; their
+native checks remain in force, and the compatibility ancestor walk is still
+pathname-based.
+
 The proposed host-owner projection is caller-independent and alias-independent.
 The architecture proposal maps the invoking native owner to the prefix account
 and other native owners to guest root. Its group projection and unmapped cases

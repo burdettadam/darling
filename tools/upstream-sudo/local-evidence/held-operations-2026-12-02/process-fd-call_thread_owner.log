@@ -1,0 +1,10 @@
+PASS B naming A's thread is rejected
+PASS A's thread keeps its reply address
+PASS no call is queued on A's thread
+PASS B claiming A's pid and thread is rejected
+PASS A's reply address survives a spoofed pid and tid
+PASS B on its own registered thread is accepted
+PASS B on a new thread id is accepted and the thread is bound to B
+PASS a registered thread detached from its process is rejected
+PASS an unmanaged call does not look up a thread, so it is not affected
+OK (0 failures)

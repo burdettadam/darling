@@ -1,0 +1,59 @@
+FAIL a throwing factory restores locking for a subsequent lookup
+FAIL a throwing factory restores locking for a subsequent lookup
+FAIL a throwing factory restores locking for a subsequent lookup
+PASS factory failure preserves the original registry
+FAIL a factory cannot skip another instance's native lock
+PASS a factory can look up its own existing entries without relocking
+FAIL nested factories preserve every held instance and restore outer scope on return or throw
+terminate called after throwing an instance of 'std::system_error'
+  what():  Resource deadlock avoided
+FAIL a rejected factory result is destroyed after the registry lock is released
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+FAIL an allocation failure preserves all indexes, prior values, and the unpublished identity
+FAIL a failed publication consumes no identity and a clean retry publishes every index
+PASS publication succeeds when no allocation is refused
+PASS allocation injection reached every relevant index publication
+56 checks, 44 failures

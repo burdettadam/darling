@@ -1,0 +1,46 @@
+{
+  "scope": "Actual server tests/CMakeLists registration; only Registry target built and run",
+  "result": "PASS",
+  "seconds": 3.103,
+  "commands": [
+    [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/8c7f57c41726/registry-cmake-validation/source",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/registry-cmake-validation/build",
+      "-DCMAKE_C_COMPILER=/usr/bin/gcc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/g++"
+    ],
+    [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/8c7f57c41726/registry-cmake-validation/build",
+      "--target",
+      "dserver_registry_test",
+      "--parallel",
+      "2"
+    ],
+    [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+      "--test-dir",
+      "/workspace/scratch/8c7f57c41726/registry-cmake-validation/build",
+      "-R",
+      "^darlingserver_registry$",
+      "--output-on-failure",
+      "--timeout",
+      "20"
+    ]
+  ],
+  "project_source": "cmake_minimum_required(VERSION 3.20)\nproject(registry_registration LANGUAGES C CXX)\nenable_testing()\nfind_package(OpenSSL REQUIRED)\ninclude_directories(\"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include\" \"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include\")\nadd_subdirectory(\"/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests\" server-tests)\n",
+  "source_sha256": {
+    "tests/CMakeLists.txt": "5177a8f3323cd47c87e49798e3d9006a6bf52b093b6b7fc78c34ada089f2159d",
+    "tests/host/registry_test.cpp": "2d6e669626d4d9d38fa255ad7a0174ec0b840aa33a8c5b6ed4db0a7a7ea8b19b",
+    "internal-include/darlingserver/registry.hpp": "8e9354b0b913982e3ddad7a295d7802c62639b535938aa542bf1f96cc02c1e7d",
+    "tests/host/registry-stubs/darlingserver/process.hpp": "5f37b12aeeadbc17167643d9ad29607b05ead4b2f58b2f63f6af6e1a7fe2aa57",
+    "tests/host/registry-stubs/darlingserver/thread.hpp": "1d85f433bb7db99b369bcab6624cee45c583fd2185f8da0881db7b824ec8c3a5"
+  },
+  "source_stable": true,
+  "full_server_build": false,
+  "guest_execution": false
+}

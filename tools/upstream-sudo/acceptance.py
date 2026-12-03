@@ -179,6 +179,8 @@ COMPONENT_HOST_CASES = (
     "mldr_xnu_exec_transition",
     "xnu_vchroot_object_metadata",
     "xnu_shared_path_operations",
+    "xnu_metadata_mutations",
+    "darlingserver_registry",
 )
 REQUIRED_HOST_CASES = BASELINE_HOST_CASES + COMPONENT_HOST_CASES
 

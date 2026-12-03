@@ -150,12 +150,22 @@ struct Fixture {
     StartupDirectories startup;
     bool mounted = false, idmapped = false;
     Fixture(uid_t uid, gid_t gid) {
-        FD parent(open("/opt", O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+        FD parent(open("/usr/lib", O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
         struct stat native{}; struct statfs filesystem{};
-        require(parent.fd() >= 0 && fstat(parent.fd(), &native) == 0 && fstatfs(parent.fd(), &filesystem) == 0 &&
-            native.st_uid == 0 && !(native.st_mode & 0022) && filesystem.f_type == EXT4_SUPER_MAGIC,
-            "fixed /opt parent must be protected ext backing");
-        char name[] = "/opt/darling-installation-protection-XXXXXX";
+        require(parent.fd() >= 0 && fstat(parent.fd(), &native) == 0 && fstatfs(parent.fd(), &filesystem) == 0,
+            "observe fixed /usr/lib parent");
+        std::printf("{\"event\":\"fixture-parent\",\"path\":\"/usr/lib\",\"uid\":%u,\"gid\":%u,"
+            "\"mode\":%u,\"filesystem_magic\":%llu}\n", native.st_uid, native.st_gid,
+            static_cast<unsigned>(native.st_mode), static_cast<unsigned long long>(filesystem.f_type));
+        if (native.st_uid != 0 || (native.st_mode & 0022)) {
+            errno = EPERM;
+            require(false, "fixed /usr/lib parent must be protected");
+        }
+        if (filesystem.f_type != EXT4_SUPER_MAGIC) {
+            errno = ENOTSUP;
+            require(false, "fixed /usr/lib parent must use supported ext backing");
+        }
+        char name[] = "/usr/lib/darling-installation-protection-XXXXXX";
         require(mkdtemp(name) != nullptr, "create fresh fixed root");
         base = name;
         require(chmod(base.c_str(), 0755) == 0, "allow ordinary fixture traversal");
@@ -221,12 +231,18 @@ struct Fixture {
                     result.state() == InstallationDeclarations::State::ProtectedSnapshot && result.nativeError() == 0 &&
                     result.generation() && result.size() == 5;
                 if (!expectedError && okay) {
-                    DeclaredObject held, temporaryNode, alias;
+                    DeclaredObject held, temporaryNode, alias, member;
                     bool same = false;
                     okay = result.bind("private/file", held) == 0 && held.protectedInput() && held.generation() &&
                         held.declaration().uid == 123 && held.declaration().gid == 456 && held.declaration().mode == 0600 &&
                         result.bind("private/tmp", temporaryNode) == 0 && temporaryNode.protectedInput() &&
                         result.bind("alias", alias) == 0 && alias.matches(held.object().descriptor(), same) == 0 && same;
+                    auto snapshot = result.snapshot();
+                    okay = okay && snapshot && result.lookup(held.object().descriptor(), snapshot, member) == 0 &&
+                        member.snapshot() == snapshot && member.protectedInput() &&
+                        member.matches(held.object().descriptor(), same) == 0 && same &&
+                        result.lookup(startup.assembledPrefix()->descriptor(), snapshot, member) == -ENOENT &&
+                        member.snapshot() == snapshot;
                     Object childObject;
                     okay = okay && ProtectedInstallation::object(temporaryNode.object().descriptor()) == -EPERM &&
                         ProtectedInstallation::directoryHierarchy(temporaryNode.object().descriptor()) == -EPERM &&

@@ -1,0 +1,26 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.9")
+-- Configuring done (0.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/8c7f57c41726/registry-cmake-validation/build
+[100%] Building CXX object server-tests/CMakeFiles/dserver_registry_test.dir/host/registry_test.cpp.o
+[100%] Linking CXX executable dserver_registry_test
+[100%] Built target dserver_registry_test
+Test project /workspace/scratch/8c7f57c41726/registry-cmake-validation/build
+    Start 7: darlingserver_registry
+1/1 Test #7: darlingserver_registry ...........   Passed    0.33 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.33 sec

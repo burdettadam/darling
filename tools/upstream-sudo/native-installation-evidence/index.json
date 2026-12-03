@@ -1,0 +1,127 @@
+{
+  "files": {
+    "attempt-1.json": {
+      "bytes": 684,
+      "sha256": "019a4b3d0bfa765ac5fac92e6fce62bfce43aecbf97b208aedd6307f25ff7786"
+    },
+    "attempt-1.log": {
+      "bytes": 15273,
+      "sha256": "088afaf0a96649d9142b38dd9549a169f1c55434d51b9eb5edf26bd1d7dfd3a8"
+    },
+    "attempt-2.json": {
+      "bytes": 752,
+      "sha256": "5f02298b399569715c990358a987cb0de35aa875d8c7591d0be16e4465a68b14"
+    },
+    "attempt-2.log": {
+      "bytes": 16636,
+      "sha256": "be4310c583aaf8c7b91d09732011d289d7d9401d1068b5edbbbaa305f888379d"
+    },
+    "attempt-3-build.log": {
+      "bytes": 594,
+      "sha256": "5409ee35a822c8c24dd1ef10848646690517c63e3840401c72de467ad9f25ba1"
+    },
+    "attempt-3-producer.log": {
+      "bytes": 511,
+      "sha256": "1b6fc8c95b8a600f1c80da0043f575c8203d53eaa9d0d937a88d8f54bd4c15f5"
+    },
+    "attempt-3-report.json": {
+      "bytes": 3202,
+      "sha256": "514c4f6d1c72ac2635de40c5f9e48417be5630ba44e2b4c70f2ac996efc15836"
+    },
+    "attempt-3-source-inventory.json": {
+      "bytes": 3009,
+      "sha256": "a774b34f9be6b5f85301595e19c5c8c89e74a50f5c7bc54e999196e395c57b10"
+    },
+    "attempt-3-tool-inventory.json": {
+      "bytes": 2311,
+      "sha256": "cf32e91264188889c70a0268e5d2ad01945630efc0894d709255b9bbc7a0bb5e"
+    },
+    "attempt-3.json": {
+      "bytes": 744,
+      "sha256": "1b90d5365b5788b2dce0940c6bb9f2e7b7931c19d6ac510a75184703311f0f66"
+    },
+    "attempt-3.log": {
+      "bytes": 40510,
+      "sha256": "15e24575b0ce8e0b8bc3f7a4c1db6eb3f510232a24a88be9b2631a746fac18b8"
+    },
+    "attempt-4-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt-4-native.jsonl": {
+      "bytes": 69,
+      "sha256": "a1d89a1517916b91289ba63e1caefc0e96fd6a907d069b8dcfc4cb04bd83fe40"
+    },
+    "attempt-4-native.stderr": {
+      "bytes": 86,
+      "sha256": "8bc72b4d3587db978bc57c41274223a9befa80e62ff9c83f56b46307505d1566"
+    },
+    "attempt-4-producer.log": {
+      "bytes": 511,
+      "sha256": "59ce934416a9eb6aeee6dffcee0a0bd63d3be6576682bd6e22437d9ca7c8b7ae"
+    },
+    "attempt-4-report.json": {
+      "bytes": 3895,
+      "sha256": "cc7525a0b365b0ef5efb33344b5cf0113c4a7b9ab19117faab2c5fdd81b1e3d9"
+    },
+    "attempt-4-source-inventory.json": {
+      "bytes": 5981,
+      "sha256": "8d7b4b5d15c1c1b921625cca4a4750f3d66abc00c86d5f86772dc039d1f05172"
+    },
+    "attempt-4-tool-inventory.json": {
+      "bytes": 4045,
+      "sha256": "f1ae663cfa1f9cfa861ea36ea751be729c87e397121ad919ce548724b844319d"
+    },
+    "attempt-4.json": {
+      "bytes": 857,
+      "sha256": "07cd345b0529264a4bdd9138b480c839afed041415c2eed7f1855a9973906c71"
+    },
+    "attempt-4.log": {
+      "bytes": 47491,
+      "sha256": "5325a1acc8b7da712029b1898e9a1639dc4ed6df889725cc55901757e1ee84da"
+    },
+    "cmake-discovery-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cmake-discovery-local.json": {
+      "bytes": 8288,
+      "sha256": "07a9cd792676fa72ce59d4310c1d5b59b350db974a5e3e00ef2924bb173fc295"
+    },
+    "cmake-discovery-producer.log": {
+      "bytes": 499,
+      "sha256": "30199dce49c19324539d0dbdce42e3d2fc4709592ac31a298377ba2a1676a0ea"
+    },
+    "distribution-cmake-local.json": {
+      "bytes": 562,
+      "sha256": "bc5ab5d631b38c0cd092eb605e9baed9c34df4f24726c9ded8b1423cb4bbb7f5"
+    },
+    "fortified-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fortified-local.json": {
+      "bytes": 5730,
+      "sha256": "aa38923d53da3b7795f35dc9e349d9a57a7b1a5e3de8b0272d66d7af4505c9f2"
+    },
+    "fortified-producer.log": {
+      "bytes": 472,
+      "sha256": "56a5e272b3dca2dbad9d415cd30fa5a7a0d44718831351d9168edf9c874a53ef"
+    },
+    "membership-local-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "membership-local-producer.log": {
+      "bytes": 481,
+      "sha256": "cda94acf5113133439e62383a48b09a1a608e649b1b80c1cf0217e0eabc763ee"
+    },
+    "membership-local.json": {
+      "bytes": 6504,
+      "sha256": "cde63e8c693f23175fa1a279f58ea9faa4da5bffc2d9cc9d6d6b27c9322c17bb"
+    }
+  },
+  "format": 1,
+  "guest_qualification": false,
+  "scope": "Bounded native installation attempts and local harness controls; each attempt retains its own outcome"
+}

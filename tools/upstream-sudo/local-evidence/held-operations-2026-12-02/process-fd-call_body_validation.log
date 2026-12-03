@@ -1,0 +1,187 @@
+request=4 size=16 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=4 size=16 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=4 size=55 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=4 size=55 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=4 size=57 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=4 size=57 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=4 size=79 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=4 size=79 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=1 size=16 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=1 size=16 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=1 size=39 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=1 size=39 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=5 size=16 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=5 size=16 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=5 size=47 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=5 size=47 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=195938833 size=16 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=195938833 size=16 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=195938833 size=31 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=195938833 size=31 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=2 size=15 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=2 size=15 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+request=4660 size=16 registered=0
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS rejected message closes its received pipe writer
+request=4660 size=16 registered=1
+PASS incomplete request is rejected
+PASS request creates no process
+PASS request creates no thread
+PASS request extracts no descriptor
+PASS request preserves the thread reply address
+PASS request installs no pending call
+PASS request saves no pushed reply
+PASS rejected message closes its received pipe writer
+PASS in-flight S2C reply is dispatched without constructing a call
+PASS S2C consumer receives the unchanged reply envelope
+PASS S2C reply creates no pending ordinary call
+PASS in-flight S2C reply is dispatched without constructing a call
+PASS S2C consumer receives the unchanged reply envelope
+PASS S2C reply creates no pending ordinary call
+162 checks, 0 failures

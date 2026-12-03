@@ -243,6 +243,17 @@ passed in 6.171 seconds; the [record](native-installation-evidence/fortified-loc
 binds exact production-source hashes and the executable. Native protection
 criteria remain unchanged.
 
+The fourth attempt, [run 47046407297, attempt 1](https://github.com/burdettadam/darling/actions/runs/47046407297),
+used source `e0f76d8b6dbedfd2ec041c5e3163b1878ca1e874`. Compilation and tool/source
+inventories passed. The executable entered its private mount namespace but
+refused the `/opt` parent prerequisite before creating the fixture. The old
+combined check did not identify which owner/mode/filesystem condition failed;
+no protected snapshot was observed. The [report](native-installation-evidence/attempt-4-report.json)
+and its exact output hashes preserve that failure. The next fixture uses the
+normal system-library parent `/usr/lib`, records its observed native facts,
+and retains all original protection requirements. It cannot produce a positive
+result if the new parent or any held ancestor fails those requirements.
+
 ## Remaining work and qualification
 
 No full Darling build or guest CI was launched for this local increment.

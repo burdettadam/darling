@@ -1,0 +1,33 @@
+{
+  "command": [
+    "sh",
+    "tests/run-host.sh",
+    "registry"
+  ],
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "SANITIZE": "address,undefined"
+  },
+  "guest_execution_qualified": false,
+  "log": "/workspace/scratch/8c7f57c41726/registry-current-asan.log",
+  "log_sha256": "5ac5406364d7fca9897ac9a508df029145b16413257b2e82259087ce9807adac",
+  "seconds": 3.878,
+  "source_after": {
+    "internal-include/darlingserver/registry.hpp": "8e9354b0b913982e3ddad7a295d7802c62639b535938aa542bf1f96cc02c1e7d",
+    "tests/CMakeLists.txt": "2f627d2a56e4e56c00784ff3fa112bcc9696a36aec2c7c979b783c0bdd4a238e",
+    "tests/host/registry-stubs/darlingserver/process.hpp": "5f37b12aeeadbc17167643d9ad29607b05ead4b2f58b2f63f6af6e1a7fe2aa57",
+    "tests/host/registry-stubs/darlingserver/thread.hpp": "1d85f433bb7db99b369bcab6624cee45c583fd2185f8da0881db7b824ec8c3a5",
+    "tests/host/registry_test.cpp": "2d6e669626d4d9d38fa255ad7a0174ec0b840aa33a8c5b6ed4db0a7a7ea8b19b",
+    "tests/run-host.sh": "6d88b57985e0a957b856ffd80b0d198e542471fa144e6b64155bc8723c33ede0"
+  },
+  "source_before": {
+    "internal-include/darlingserver/registry.hpp": "8e9354b0b913982e3ddad7a295d7802c62639b535938aa542bf1f96cc02c1e7d",
+    "tests/CMakeLists.txt": "2f627d2a56e4e56c00784ff3fa112bcc9696a36aec2c7c979b783c0bdd4a238e",
+    "tests/host/registry-stubs/darlingserver/process.hpp": "5f37b12aeeadbc17167643d9ad29607b05ead4b2f58b2f63f6af6e1a7fe2aa57",
+    "tests/host/registry-stubs/darlingserver/thread.hpp": "1d85f433bb7db99b369bcab6624cee45c583fd2185f8da0881db7b824ec8c3a5",
+    "tests/host/registry_test.cpp": "2d6e669626d4d9d38fa255ad7a0174ec0b840aa33a8c5b6ed4db0a7a7ea8b19b",
+    "tests/run-host.sh": "6d88b57985e0a957b856ffd80b0d198e542471fa144e6b64155bc8723c33ede0"
+  },
+  "sources_unchanged": true,
+  "status": 0
+}
