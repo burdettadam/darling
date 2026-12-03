@@ -5,6 +5,15 @@ the user's explicit approval of saved-ID development and delegation of
 architecture choice. The [earlier recovered checkpoint](CONTINUATION-2026-12-03.md)
 and its historical observations remain available.
 
+The latest composed implementation is root
+[`42e8b558cad6c8a32184427d1b812282d0101a6d`](https://github.com/burdettadam/darling/commit/42e8b558cad6c8a32184427d1b812282d0101a6d),
+with server `46ca29cc770a4b3866ac5b885e122ad2891343f2` and XNU
+`59c72a5cbc6a9e666aa321ad0177ed15878c06eb`. Its
+[publication receipt](local-evidence/approved-composition-2026-12-03/42e8b55-publication.json)
+and [final independent review](local-evidence/approved-composition-2026-12-03/42e8b55-independent-review.json)
+record the exact join. This continuation's subsequent evidence-only update does
+not change the tested implementation or component pins.
+
 ## Authorization and published work
 
 The user instructed: “Yes, I approve; continue development. I also approve
@@ -51,6 +60,14 @@ case-specific receipts. Its synthetic host model cannot pass the guest CTest.
 Acceptance also requires unchanged signed probe bytes and identities before
 and after execution, exact component/source inputs, and the separate guest
 status/XML. A development approval cannot fill that gate.
+
+The actual saved-ID decision command was re-executed against published root
+`42e8b558cad6c8a32184427d1b812282d0101a6d` and its matching component pins. It
+returned exit **0** with `development_rule_approved=true`; both
+`runtime_qualified` and `native_target_qualified` remain **false**. The
+[exact decision receipt](local-evidence/approved-composition-2026-12-03/42e8b55-decision.json)
+binds the root, server and XNU source files and retains the historical native
+review identity.
 
 ## Path and package progress
 

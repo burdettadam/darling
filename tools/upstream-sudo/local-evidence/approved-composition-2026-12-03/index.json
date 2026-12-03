@@ -4,6 +4,18 @@
       "bytes": 643,
       "sha256": "32cce4b738834b459489209af234cc48b53a19155d0d29ee151240b704b6abdd"
     },
+    "42e8b55-decision.json": {
+      "bytes": 4239,
+      "sha256": "eaddc6fec2d2a8be05e45b6154443fd4e9b1ef1a235551e391443da81577c3fe"
+    },
+    "42e8b55-independent-review.json": {
+      "bytes": 1866,
+      "sha256": "3808c9490416057dffc130f38b1b980b89bea2aaf3df79bb1c4d41a73b2f4284"
+    },
+    "42e8b55-publication.json": {
+      "bytes": 1059,
+      "sha256": "68a899ac6c68418e92910960ad887b83638d29f77510b5971e508a59ba53f2b9"
+    },
     "6518e00-decision.json": {
       "bytes": 4239,
       "sha256": "dff52b70ecc90c7e11a818d0cbd07e4ee17391e25bcfabf5ae3862be6cdea2d8"
