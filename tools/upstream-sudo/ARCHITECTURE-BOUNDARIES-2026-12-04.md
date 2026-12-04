@@ -40,6 +40,15 @@ standard immutable image before expanding per-entry retained descriptors and
 whole-file hashing on bounded reads into a general runtime strategy.
 The comparison may retain the existing directory backing if that is simpler.
 
+The [completed investigation](EROFS-BACKING-RESULTS-2026-12-04.md) established
+lazy native access through one retained root descriptor for the separate
+readable directory projection. That projection is not a read-only filesystem.
+The fixed direct-source-FD EROFS mount was refused on the approved Linux 7.0
+runner before mounted checks; file-backed support alone did not imply support
+for that newer parameter type. Keep EROFS conditional on an actually supported
+profile, and keep image format separate from the native permission projection.
+Neither new backing is admitted by these results.
+
 The first [EROFS investigation](erofs-backing/README.md) separates permission
 projection from filesystem format using three controls: the production private
 directory, a fixed readable native projection under protected ancestry, and an

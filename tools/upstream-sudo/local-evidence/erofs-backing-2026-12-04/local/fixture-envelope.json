@@ -1,0 +1,96 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/8c7f57c41726/darling/tools/install/complete-image-envelope.py",
+        "--staging",
+        "/workspace/scratch/38e1d250c8b3/erofs-preparation/fixture-envelope-fw6woevf/stage",
+        "--declarations",
+        "/workspace/scratch/38e1d250c8b3/erofs-preparation/fixture-envelope-fw6woevf/declarations.json",
+        "--staging-id",
+        "d0c49d6e89f418ab5d50b8923a3c7733"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"authored_declarations_sha256\":\"855882d2fd5f9a9383b15d46688f4ce5c5e0e768c347fa7458beaa296d84e9c2\",\"completed\":true,\"declarations_sha256\":\"0f2966222a589b8bae550c7e00b93589a1beebbc7798df77128173ac810d02a8\",\"declared_regular_files\":5,\"entry_count\":9,\"envelope_written\":true,\"format\":1,\"guest_execution_qualified\":false,\"image_sha256\":\"9b0544c1caef3f0152dd7c59d9e0bdc77d31a5f7515444f733e12f09f695181e\",\"indexed_overlay_qualified\":false,\"kind\":\"darling-complete-image-envelope-result\",\"migration_qualified\":false,\"native_backing_access_qualified\":false,\"native_root_protection_observed\":false,\"package_lifecycle_qualified\":false,\"payloads_sha256\":\"a1376f934cdc3fe994bca88e516ba998401751cc87940af245785c9176190bc4\",\"pending_cleanup\":\"published-retained\",\"pending_name\":\".image-pending-f0185ab0eece21db4607e47da321263a\",\"power_loss_recovery_qualified\":false,\"publication_attempted\":true,\"runtime_admitted\":false,\"selected\":false,\"staging_id\":\"d0c49d6e89f418ab5d50b8923a3c7733\",\"status\":\"completed-unadmitted\"}\n",
+      "terminal_observed": true
+    }
+  ],
+  "erofs_image_created": false,
+  "gids": [
+    1000,
+    1000,
+    1000
+  ],
+  "kind": "darling-erofs-ordinary-envelope-preparation",
+  "native_root_qualification": false,
+  "observations": {
+    "authored_entries": 9,
+    "declared_alias_pair": true,
+    "equal_bytes_independent_inode": true,
+    "image_sha256": "9b0544c1caef3f0152dd7c59d9e0bdc77d31a5f7515444f733e12f09f695181e",
+    "ordinary_owned_stage": true,
+    "partial_bytes": 4194304,
+    "payload_entries": 5,
+    "regular_aliases": [
+      [
+        "bin/task",
+        "bin/task-alias"
+      ]
+    ],
+    "root_plus_entries": 10,
+    "stage_tree_mode": "0700"
+  },
+  "payload": {
+    "path": "/workspace/scratch/38e1d250c8b3/erofs-preparation/native-payload",
+    "sha256": "2349a81d0e1f0af81ac2fbaed5f84fd9b600c74c085f835d5d71be7da3badf30",
+    "size": 16424
+  },
+  "producer_result": {
+    "authored_declarations_sha256": "855882d2fd5f9a9383b15d46688f4ce5c5e0e768c347fa7458beaa296d84e9c2",
+    "completed": true,
+    "declarations_sha256": "0f2966222a589b8bae550c7e00b93589a1beebbc7798df77128173ac810d02a8",
+    "declared_regular_files": 5,
+    "entry_count": 9,
+    "envelope_written": true,
+    "format": 1,
+    "guest_execution_qualified": false,
+    "image_sha256": "9b0544c1caef3f0152dd7c59d9e0bdc77d31a5f7515444f733e12f09f695181e",
+    "indexed_overlay_qualified": false,
+    "kind": "darling-complete-image-envelope-result",
+    "migration_qualified": false,
+    "native_backing_access_qualified": false,
+    "native_root_protection_observed": false,
+    "package_lifecycle_qualified": false,
+    "payloads_sha256": "a1376f934cdc3fe994bca88e516ba998401751cc87940af245785c9176190bc4",
+    "pending_cleanup": "published-retained",
+    "pending_name": ".image-pending-f0185ab0eece21db4607e47da321263a",
+    "power_loss_recovery_qualified": false,
+    "publication_attempted": true,
+    "runtime_admitted": false,
+    "selected": false,
+    "staging_id": "d0c49d6e89f418ab5d50b8923a3c7733",
+    "status": "completed-unadmitted"
+  },
+  "publication_executed": false,
+  "runtime_admitted": false,
+  "source_sha256": {
+    "cmake/guest-metadata-payloads.py": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+    "tools/install/complete-image-envelope.py": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+    "tools/install/publish-image-generation.py": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "tools/upstream-sudo/erofs-backing/fixture.py": "348b2ed1cc2174fad2807bd6eada1f863527bc52af99951a3ecb91193502688c",
+    "tools/upstream-sudo/image-generation-native/native.py": "6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10",
+    "tools/upstream-sudo/image-generation-native/spec.py": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+  },
+  "source_unchanged": true,
+  "status": "passed",
+  "uids": [
+    1000,
+    1000,
+    1000
+  ],
+  "work_directory": "/workspace/scratch/38e1d250c8b3/erofs-preparation/fixture-envelope-fw6woevf"
+}

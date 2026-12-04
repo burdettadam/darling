@@ -1,6 +1,6 @@
 # Latest sudo development checkpoint
 
-Updated 3 December 2026. Read this first, then verify the live fork heads.
+Updated 4 December 2026. Read this first, then verify the live fork heads.
 **Unchanged upstream sudo remains NOT_QUALIFIED.**
 
 Current work preference: group related implementation, focused local tests and
@@ -8,7 +8,23 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest continuation extends the shared resource installer to XZ/liblzma's
+The latest continuation records the architecture audit's boundaries and runs
+the bounded EROFS investigation. At diagnostic source
+`ce979c8b2045280715424b7e2c823fb409e74aff`, image construction/checking and both
+directory controls completed, but the approved Linux 7.0 runner rejected the
+direct EROFS source-FD parameter with `EINVAL` / `Non-string source` before
+mounting. Both hosted workflows correctly failed; the native comparison is
+blocked. A separate native-readable directory projection did support lazy
+reads, mappings, inert native exec and identity checks through one retained
+directory descriptor after the real privilege drop. It is not a read-only
+filesystem or production admission. EROFS remains a candidate pending a
+supported measured mount profile. See the
+[EROFS results](EROFS-BACKING-RESULTS-2026-12-04.md),
+[receipts](local-evidence/erofs-backing-2026-12-04/README.md), and
+[persistent architecture boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md).
+Runtime/server sources and the earlier OverlayFS qualification are unchanged.
+
+The preceding continuation extends the shared resource installer to XZ/liblzma's
 62 public resource entries, corrects literal names in staged install manifests,
 and qualifies the actual native protected-generation capture/drop component.
 The normal configure, XZ archive build and three selected CTests passed; a
@@ -150,6 +166,18 @@ complete. [Hosted run 47283509707](https://github.com/burdettadam/darling/action
 passed `capture_transition`; the two older jobs skipped. Final checkpoint edits
 add only documentation and the native receipts to that tested source.
 
+The EROFS investigation and diagnostic publications are complete at
+`7f023225c3f5a2f0c0a66202259ca3bb1eb162e6` and
+`ce979c8b2045280715424b7e2c823fb409e74aff`. Their publication journals are
+`publication-erofs-investigation` and `publication-erofs-diagnostics` under the
+same continuation scratch directory; do not replay either completed upload.
+The results publication uses `publication-erofs-results`. Recover the exact
+source and both failed hosted attempts from the committed
+[EROFS evidence](local-evidence/erofs-backing-2026-12-04/README.md), including the
+initial log-retrieval limitation and reconciled diagnostic receipt. No further
+job is justified until a relevant source or supported-profile change resolves
+the observed kernel capability gap.
+
 ## Remaining roadmap and boundaries
 
 The protected reader, validation-only startup handoff and new transaction are
@@ -165,11 +193,14 @@ All 23 captured descriptors retired, the wrong-digest child exited 71, the
 private fixture was removed and both children were reaped. This does not prove
 full-image descriptor capacity or arbitrary startup signal-handler discipline.
 
-Production selection is still empty and activation remains `EOPNOTSUPP`. The
-next coherent implementation is a protected read-only backing within the existing
-filesystem authority, consuming the retained capsule through the shared record,
-path and open-description layers. The private root-owned publication cannot
-simply replace the legacy ordinary native lower. See the
+Production selection is still empty and activation remains `EOPNOTSUPP`.
+Resolve the protected read-only backing and confinement choice before expanding
+the retained-per-entry implementation. The EROFS experiment established the
+separate directory projection's native access behavior, but its direct-FD EROFS
+profile is blocked on the approved host and neither new candidate is admitted.
+The subsequent runtime join belongs in the existing filesystem authority and
+shared record, path and open-description layers. The private root-owned
+publication cannot simply replace the legacy ordinary native lower. See the
 [specific backing and selector handoff](PROTECTED-AUTHORITY-NEXT-2026-12-03.md).
 Complete installation authoring, trusted boot/image selection, binding to the
 actual runtime mount, authenticated filesystem/descriptor routing, native

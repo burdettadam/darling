@@ -1,0 +1,58 @@
+{
+  "kind": "erofs-diagnostic-local-preparation",
+  "native_mounted_comparison_executed": false,
+  "ordinary_native_refusal": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/erofs-backing/native.py",
+      "--checkout",
+      "/workspace/scratch/8c7f57c41726/darling",
+      "--actor-uid",
+      "1000",
+      "--actor-gid",
+      "1000",
+      "--nonce",
+      "11111111111111111111111111111111",
+      "--source-digest",
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "--payload",
+      "/workspace/scratch/38e1d250c8b3/erofs-preparation/native-payload",
+      "--payload-sha256",
+      "2349a81d0e1f0af81ac2fbaed5f84fd9b600c74c085f835d5d71be7da3badf30"
+    ],
+    "exit_code": 2,
+    "receipt": {
+      "actor_gid": 1000,
+      "actor_uid": 1000,
+      "all_children_reaped": false,
+      "continuous_integrity_qualified": false,
+      "error": "ValueError: native comparison requires actual root identities",
+      "guest_execution_qualified": false,
+      "guest_root_authority_qualified": false,
+      "kind": "darling-erofs-backing-native",
+      "migration_qualified": false,
+      "nonce": "11111111111111111111111111111111",
+      "outer_mounts_unchanged": false,
+      "overlay_copy_up_qualified": false,
+      "package_lifecycle_qualified": false,
+      "power_loss_recovery_qualified": false,
+      "production_backing_qualified": false,
+      "root_fixture_removed": false,
+      "runtime_admitted": false,
+      "source_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "blocked",
+      "trusted_selection_qualified": false
+    },
+    "stderr": ""
+  },
+  "python_ast_passed": true,
+  "source_hashes": {
+    "tools/upstream-sudo/erofs-backing/README.md": "9a3e43c3d9596297afab6020d4d585997c22f7b1c41c07fa78d03bf458882511",
+    "tools/upstream-sudo/erofs-backing/fixture.py": "9f657222cee2c423a349c61b49ea80a909277402fa429b141db8fa24efdfaf6a",
+    "tools/upstream-sudo/erofs-backing/native.py": "7796a68f8f46e29008cff140889241e0933753537ee3be0348b9d7d5f0b2cd8f",
+    "tools/upstream-sudo/erofs-backing/payload.c": "fb951b40428e0c39614e0d3c101c9df15539ea12b430daea99d23cb456754151",
+    "tools/upstream-sudo/erofs-backing/run.py": "e42191d5d4657f4d603bfd28127b443aab5ed5ca63a1fa069ec0673270695f4f"
+  }
+}

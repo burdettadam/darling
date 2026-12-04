@@ -1,5 +1,16 @@
 # Next protected filesystem increment
 
+**4 December continuation:** the [storage audit](ARCHITECTURE-BOUNDARIES-2026-12-04.md)
+and [actual EROFS investigation](EROFS-BACKING-RESULTS-2026-12-04.md) refine this
+handoff's backing prescription. A protected native-readable directory projection
+passed lazy access with one retained root FD; the direct-source-FD EROFS profile
+is blocked on the approved Linux 7.0 host. Neither is an admitted immutable
+production backing. Resolve that choice and confinement before extending
+per-entry retained descriptors or whole-file hashing into the runtime design.
+The shared authority/path/description responsibilities and guest acceptance
+requirements below still apply. The 3 December capsule-based construction is a
+candidate, not a directive to bypass the audit's backing comparison.
+
 3 December 2026, America/Denver. This is an implementation handoff, not a claim
 that the following backing or startup selection is implemented. It follows the
 [passing fixed native capture/drop component](local-evidence/native-capture-qualified-2026-12-03/README.md)

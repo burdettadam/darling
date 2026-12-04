@@ -1,0 +1,13 @@
+{
+  ".github/workflows/erofs-backing.yaml": "07e0ff5442032fc03f9467e02d6d0542463c6d45b628d50cc03408336442150f",
+  "cmake/guest-metadata-payloads.py": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+  "tools/install/complete-image-envelope.py": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+  "tools/install/publish-image-generation.py": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+  "tools/upstream-sudo/erofs-backing/README.md": "baa585f678190b52bb304b7ab51738ad81915870d75489f7228c9fd9b91cde6f",
+  "tools/upstream-sudo/erofs-backing/fixture.py": "348b2ed1cc2174fad2807bd6eada1f863527bc52af99951a3ecb91193502688c",
+  "tools/upstream-sudo/erofs-backing/native.py": "da1bd4c9b2fb6e7a915a1fbac8d57cb9ae978ba209e3ecbf638fdf71acbb4e7e",
+  "tools/upstream-sudo/erofs-backing/payload.c": "fb951b40428e0c39614e0d3c101c9df15539ea12b430daea99d23cb456754151",
+  "tools/upstream-sudo/erofs-backing/run.py": "686fba0ca0289913ceddd28f462ddf9220e33ddf2e9d4f02b32c703dc0152137",
+  "tools/upstream-sudo/image-generation-native/native.py": "6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10",
+  "tools/upstream-sudo/image-generation-native/spec.py": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+}

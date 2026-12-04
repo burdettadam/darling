@@ -1,0 +1,57 @@
+{
+  "controller_status": "failed",
+  "files": {
+    "build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "job.log": {
+      "bytes": 67482,
+      "sha256": "58c609e83247eaef9199144db4bb4881a17789ea3ac8aea1b520042a9fca5fa5"
+    },
+    "native.json": {
+      "bytes": 22108,
+      "sha256": "e2c357c8880b0150237bd782b58e7f2c777d8225f1c2ff8be9b82ee179385d58"
+    },
+    "native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "report.json": {
+      "bytes": 3566,
+      "sha256": "1f0d995f847d1d7f00fcd22c56441f1d893193a312a5dd97e90cf4f8cfc3165b"
+    },
+    "sources-after.json": {
+      "bytes": 1283,
+      "sha256": "2acd1d911be1769c60f50dc235cc077c38eb2caa19d1e3bd981ca7ef554cc0e2"
+    },
+    "sources-before.json": {
+      "bytes": 1283,
+      "sha256": "2acd1d911be1769c60f50dc235cc077c38eb2caa19d1e3bd981ca7ef554cc0e2"
+    },
+    "tools-after.json": {
+      "bytes": 2513,
+      "sha256": "e03773581026c67d064bc82fd62c14bda3196f0d34d61120233cb85b65448ea0"
+    },
+    "tools-before.json": {
+      "bytes": 2513,
+      "sha256": "e03773581026c67d064bc82fd62c14bda3196f0d34d61120233cb85b65448ea0"
+    }
+  },
+  "job_id": 144942697537,
+  "native_outputs_match_controller_hashes": {
+    "native.json": true,
+    "native.stderr": true
+  },
+  "native_status": "blocked",
+  "run_id": 47304125564,
+  "source_and_tool_inventories_equal": true,
+  "source_commit": "ce979c8b2045280715424b7e2c823fb409e74aff",
+  "source_files_match_exact_commit": true,
+  "url": "https://github.com/burdettadam/darling/actions/runs/47304125564",
+  "workflow_conclusion": "failure"
+}
