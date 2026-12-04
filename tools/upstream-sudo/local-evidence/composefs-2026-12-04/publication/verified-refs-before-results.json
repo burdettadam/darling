@@ -1,0 +1,32 @@
+[
+  {
+    "branch": "test/sudo-erofs-linux73",
+    "matched": true,
+    "name": "control",
+    "sha": "c7e93bc14734533b999d3bd2baec26f1147a1db1"
+  },
+  {
+    "branch": "integration/sudo-replacement",
+    "matched": true,
+    "name": "integration",
+    "sha": "c5a461469684328fa5fb47a4b9c9c4e192cbf0ba"
+  },
+  {
+    "branch": "fix/sudo-command-listing-path-iteration",
+    "matched": true,
+    "name": "listing",
+    "sha": "e90c7efd507719a14f83a31f6870991bb04a01ad"
+  },
+  {
+    "branch": "test/sudo-composefs-linux73",
+    "matched": true,
+    "name": "composefs",
+    "sha": "8a1dc9e1269e57ef82175270bcb02c698be31890"
+  },
+  {
+    "branch": "work/sudo-metadata-exec-batch",
+    "matched": true,
+    "name": "work",
+    "sha": "8a1dc9e1269e57ef82175270bcb02c698be31890"
+  }
+]

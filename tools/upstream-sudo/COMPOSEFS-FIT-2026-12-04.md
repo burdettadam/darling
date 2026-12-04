@@ -3,6 +3,13 @@
 4 December 2026, America/Denver. Read-only architecture and pinned-source
 investigation; no Composefs native qualification is claimed.
 
+**Follow-up:** the user-authorized
+[native responsibility comparison](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md)
+has now completed at root `8a1dc9e1269e57ef82175270bcb02c698be31890`.
+All five gates passed on the fixed Linux 7.3 VM. This document retains the
+pre-experiment assessment; use the results report for measured storage, actual
+GC/integrity behavior and the required generation-scoped identity binding.
+
 ## Decision
 
 **Evaluate Composefs now, before fixing the image-store and startup-mount design.**

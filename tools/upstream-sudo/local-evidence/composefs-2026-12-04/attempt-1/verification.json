@@ -1,0 +1,119 @@
+{
+  "bindings": {
+    "Cargo.lock": {
+      "bytes": 14534,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "5c09a3a48e78cd36fa91636dc4f3513dbd5467f81b172860774843ad54b3ed8c"
+    },
+    "build-report.json": {
+      "bytes": 1423,
+      "matched_report_binding": false,
+      "removed_display_bytes": 1,
+      "sha256": "c6dcbcd54aa9096ac44cd14347bf2b8f4c91b0934ef9a99dbe02773d785043eb"
+    },
+    "commands.json": {
+      "bytes": 27125,
+      "matched_report_binding": false,
+      "removed_display_bytes": 1,
+      "sha256": "05807720458cd88858af1b46eb1280805d03402afa430bf3ec99e0a9c7929d96"
+    },
+    "guest-input.json": {
+      "bytes": 7225,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "dde5ce8354bca8781e3384d2eaa5afe53414388978f93d52efba5be8cfe89285"
+    },
+    "guest/guest-report.json": {
+      "bytes": 6398,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "86e9e1a6c97834d3c56297c552968d4a6cd4863ef1a5306c2821ae4d5654b7f5"
+    },
+    "guest/native.json": {
+      "bytes": 125355,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "bdf319833941f2254e6c472a6ab8b93629695e424622eef94a12873a1b2471c0"
+    },
+    "guest/native.stderr": {
+      "bytes": 0,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest/sources-after.json": {
+      "bytes": 3713,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "a87ae03cbebb16243120dfc993c918f83db33ee30322ea4dfaf1b7cdefebba80"
+    },
+    "guest/sources-before.json": {
+      "bytes": 3713,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "a87ae03cbebb16243120dfc993c918f83db33ee30322ea4dfaf1b7cdefebba80"
+    },
+    "guest/tools-after.json": {
+      "bytes": 2509,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17"
+    },
+    "guest/tools-before.json": {
+      "bytes": 2509,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17"
+    },
+    "prepare-report.json": {
+      "bytes": 17305,
+      "matched_report_binding": false,
+      "removed_display_bytes": 1,
+      "sha256": "077164c7d316da412813bcf0698455bf97a28caf03e20cefc95b8075ca541b3c"
+    },
+    "probe-runtime.json": {
+      "bytes": 97,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    "report.json": {
+      "bytes": 7616,
+      "matched_report_binding": false,
+      "removed_display_bytes": 1,
+      "sha256": "913a628f615ca031e511b7f7a00e583cc264a5e6bec3f41236ecba41fe724b8e"
+    },
+    "sources-after.json": {
+      "bytes": 3713,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "a87ae03cbebb16243120dfc993c918f83db33ee30322ea4dfaf1b7cdefebba80"
+    },
+    "sources-before.json": {
+      "bytes": 3713,
+      "matched_report_binding": true,
+      "removed_display_bytes": 1,
+      "sha256": "a87ae03cbebb16243120dfc993c918f83db33ee30322ea4dfaf1b7cdefebba80"
+    },
+    "tools-after.json": {
+      "bytes": 5630,
+      "matched_report_binding": false,
+      "removed_display_bytes": 1,
+      "sha256": "1fd6afa7a345efe53ce76bf4a01424ade9138f76b22474e2e16dec45da7fca04"
+    },
+    "tools-before.json": {
+      "bytes": 5630,
+      "matched_report_binding": false,
+      "removed_display_bytes": 1,
+      "sha256": "1fd6afa7a345efe53ce76bf4a01424ade9138f76b22474e2e16dec45da7fca04"
+    }
+  },
+  "decoded_log_bytes": 876557,
+  "decoded_log_sha256": "88e10af93a261097c37a9150d4f6f9370f8bb8433f670c3829b52be7c2ac2b85",
+  "job_id": 145167379569,
+  "kind": "composefs-preserved-native-evidence",
+  "log_representation": "GitHub connector decoded text encoded as UTF-8, gzip mtime=0, base64",
+  "root_commit": "8a1dc9e1269e57ef82175270bcb02c698be31890",
+  "run_id": 47369252062
+}

@@ -8,7 +8,37 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest continuation implements the dormant typed EROFS backing and joins
+The latest continuation completes the
+[Composefs responsibility investigation](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md).
+The first native attempt at root `8a1dc9e1269e57ef82175270bcb02c698be31890`
+passed [run 47369252062](https://github.com/burdettadam/darling/actions/runs/47369252062)
+on actual Linux `7.3.7-070307-generic`. All five gates passed: identity,
+source-FD mounting, strict integrity, attached-mount live GC and the separate
+plain-EROFS control. Thirty-two source inputs are frozen at that tested commit.
+The actual helper calls pinned composefs-rs v0.10.1 for import, image creation,
+content sharing, mounting and GC; it implements no second CAS or collector.
+
+Upstream GC retained A's unopened unique payload after its named reference was
+removed and the mount helper exited. After normal mount/actor retirement it
+collected A's image and unique data while retaining B/shared data. All five
+integrity negatives refused at the required point. The two-generation fixture
+used 7.29 MiB allocated with Composefs versus 11.20 MiB as separate EROFS images;
+adding B used 160 KiB versus 4.16 MiB. These are bounded fixture measurements,
+not general compression or performance rankings. Full evidence and independent
+reviews are in the [evidence index](local-evidence/composefs-2026-12-04/README.md).
+
+Advance a distinct dormant Composefs generation binding into the shared Darling
+authority next. The observed FIDs and mount IDs repeat across images, so bind
+them to validated image selection, explicit guest policy and volume/generation;
+include stale-key refusal. Guest mode-zero policy was preserved but not enforced
+in this native-only comparison. SQLite remains planned mutable-record
+persistence. Startup capture/drop, production activation, guest execution,
+writable copy-up, Darwin exec and unchanged sudo remain unqualified. All ten
+wider fields remain false. The existing EROFS/server source and test branch
+are unchanged; the results checkpoint adds reports and evidence outside the
+frozen inputs.
+
+The preceding continuation implements the dormant typed EROFS backing and joins
 it to the existing filesystem authority, path resolver, Process filesystem
 methods and regular open descriptions. Original explicit guest policy is bound
 to fresh native identity-only FID objects. It retains one idle root descriptor,
@@ -34,17 +64,17 @@ and that separately tested publication fix, outside the frozen native inputs.
 See the [EROFS authority results and diagrams](EROFS-AUTHORITY-RESULTS-2026-12-04.md),
 [complete receipts](local-evidence/erofs-authority-2026-12-04/README.md), and
 [persistent architecture boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md).
-The next coherent increment is a dormant startup owner plus a capture/drop
-transaction for the selected backing with uninterrupted confinement. The present component
+The startup increment remains a dormant owner plus a capture/drop transaction
+for the selected backing with uninterrupted confinement, following the new
+Composefs authority join. The present EROFS component
 fixture captures before changing effective/filesystem IDs and does not qualify
 that production transition. Live selection, authenticated guest routing, Darwin
 exec and unchanged sudo remain unqualified; all ten wider fields remain false.
 
 The user's Composefs question prompted a [pinned-source assessment](COMPOSEFS-FIT-2026-12-04.md).
-Evaluate composefs-rs v0.10.1 alongside the passing plain-EROFS control before
-fixing the startup owner's backing details or extending a custom object store.
-Its secure selection, changed OverlayFS identity profile and mounted-image GC
-contract need actual native comparison. Composefs has not been run or adopted.
+The completed comparison above supplies that assessment's requested native
+evidence. It supports the next bounded authority prototype; it does not adopt
+Composefs into production or qualify its startup transaction.
 
 The preceding [Linux 7.3 backing comparison](EROFS-LINUX73-RESULTS-2026-12-04.md)
 passed at source `042f41aaa3efb138af79e00f5f6c2186aa96f6be`, including read-only

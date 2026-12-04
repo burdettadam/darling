@@ -29,6 +29,10 @@ The audit baseline was root 856d80a07849f8b0615cc91b8f05851219f880c7 and server
   into aliases. Preserve explicit hardlink groups and literal symlinks.
 - Native file handles establish object identity, not read or reopen authority.
   Do not replace a refused required handle with an inode-number fallback.
+  The Composefs comparison observed reused mount IDs and identical opaque FIDs
+  across distinct images. Scope object keys to the validated image, explicit
+  guest policy and logical volume/generation. A live mount ID is not a persistent
+  generation identifier; add stale cross-generation key refusal at the next join.
 - Image integrity, trusted selection and access authorization are separate.
   A read-only filesystem and a measured digest do not provide authenticated
   distribution or continuous verification against privileged backing writes.
@@ -78,16 +82,21 @@ The existing 27-result indexed-FID OverlayFS profile stays unchanged:
 
 A changed lower filesystem needs a separate identity/copy-up comparison.
 The readable immutable fixture does not establish writable native permissions.
-The [current Composefs assessment](COMPOSEFS-FIT-2026-12-04.md) recommends it as
-the next bounded comparison before fixing startup backing and repository design.
-It does not inherit this profile's qualification. Require a concrete reduction
-in custom code and a supported format/version policy before adoption; retain the
-passing plain-EROFS control and explicit guest-policy/object boundaries.
+The [Composefs responsibility comparison](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md)
+now passes its separate native profile: image-local identity, strict integrity,
+source-FD mounting, attached-mount live GC and the plain-EROFS control. Advance a
+distinct dormant Composefs generation binding using pinned upstream repository,
+image, mount and collection mechanisms. It does not inherit the older writable
+OverlayFS profile's qualification. Keep the passing plain-EROFS control and
+explicit guest-policy/object boundaries; keep the supported format/version and
+integrity parameters explicit.
 
 Prefer SQLite for eventual production mutable metadata persistence. Its
 database transaction does not include native filesystem mutations; preserve
 interruption refusal until reconciliation/recovery is deliberately designed.
-Evaluate libostree before extending a custom image repository. Use an
+The measured Composefs route supplies the prospective immutable repository;
+avoid building a second CAS or collector. Revisit a broader deployment framework
+such as libostree only for concrete requirements outside that route. Use an
 established authenticated-update implementation such as TUF when distribution
 enters scope. These choices are independent of the next read-only guest slice.
 
@@ -97,14 +106,17 @@ An inert Linux executable can test native mapping and descriptor retirement,
 but cannot qualify Darwin exec. A mounted native fixture cannot qualify guest
 authorization, saved-ID behavior or unchanged upstream sudo.
 
-With the readonly component join implemented, the next coherent increment is a
-dormant startup owner plus a private EROFS capture/drop adapter using the
-existing transition sequencing. It must own source-FD mounting, private exposure,
-image protection, confinement and mount retirement together. Then place a typed
-handoff before Server workers/socket startup and connect one authenticated guest
-open/read route; the current development handles are not a guest FD ABI. Darwin
-exec remains a later join. Keep EROFS-backed OverlayFS identity/copy-up work as a
-separate comparison.
+With the EROFS component join implemented and the Composefs comparison passing,
+the next coherent increment is a distinct dormant Composefs image/policy/FID
+binding to the existing shared authority, paths and open descriptions. Include
+guest permission denial and cross-generation stale-key refusal. Then complete
+the dormant startup owner and private capture/drop adapter using the existing
+transition sequencing. It must own source-FD mounting, private exposure, image
+protection, uninterrupted confinement and attached-mount/ref/GC retirement
+together. Place the typed handoff before Server workers/socket startup and
+connect one authenticated guest open/read route; the current development handles
+are not a guest FD ABI. Darwin exec remains a later join. Keep writable OverlayFS
+identity/copy-up work as a separate comparison.
 Retain exact source and mount profiles and preserve failures. Keep experiments
 bounded on the public fork's existing approved GitHub runner, with ordinary
 actors independently observed after native privilege drop. No production
