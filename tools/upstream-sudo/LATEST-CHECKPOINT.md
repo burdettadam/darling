@@ -41,8 +41,16 @@ Normal and namespace-pin cases each passed 263 assertions, and every case
 demonstrated the required GC lifetime. Final outer fixture cleanup then exceeded
 the existing 256-object inventory bound, so the combined run correctly failed.
 This correction gives each case its own identity-pinned fixture and retires
-it through the same bounded cleanup, retaining all original limits. A complete
-passing cleanup and host stability result is still required.
+it through the same bounded cleanup, retaining all original limits. The corrected
+root `c24abe5546157d51e299fd9c3477e0ad0435f026` now passes
+[run 47428748590](https://github.com/burdettadam/darling/actions/runs/47428748590),
+including all five individually pinned case roots, the shared outer fixture,
+process/mount/VM retirement and final host/guest stability. All three component
+joins are true through the receipt layers; all ten wider fields remain false.
+Normal and namespace-pin actors each pass 263 assertions; the original
+466/205/273 controls pass again and all 32 same-UID sibling attempts are denied.
+All 116 source inputs and seven guest transport outputs match their exact
+bindings. See the [complete startup results](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md).
 The original authority/capture controls remain in the same workflow, and a
 completed run now additionally requires `startup_owner_joined` at every receipt
 layer. The installed-helper/source-FD-only production contract, trusted selector,
@@ -299,9 +307,14 @@ The matching original root source is
 `publish-composefs-startup-root`. The authored-size correction is complete at
 root `342b978449a3ccea4266199e63c9d934fd4f0274`, with journal
 `publish-composefs-startup-partition-root`. The per-case cleanup continuation
-uses `publish-composefs-startup-cleanup-root`. Read its journal and the live
-branch head before resuming publication. The next native attempt must bind the
-corrected root and unchanged server gitlink; preserve both failed attempts.
+is complete at root `c24abe5546157d51e299fd9c3477e0ad0435f026`, with journal
+`publish-composefs-startup-cleanup-root`. Its native attempt is
+[run 47428748590](https://github.com/burdettadam/darling/actions/runs/47428748590).
+Read the journal and live branch head before resuming publication. The result
+checkpoint uses `publish-composefs-startup-results`; preserve both failed attempts
+and the verified successful third attempt. The test branch remains at the exact
+tested root while the work branch records these results; do not rerun a passing
+native attempt merely to recover its outcome.
 
 The preceding capture/drop source publications are complete: server
 `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2` and root
@@ -385,8 +398,8 @@ native preparation and passes its 12-entry actual native profile above. The
 dormant startup owner and checked parent-only transfer before Server workers are
 implemented. Its fixed fixture launches/reaps the helper, closes temporary
 source descriptors and completes capture/drop in the existing instance namespace
-while a launchd-like child waits. The current five-case observations and the
-remaining outer-cleanup gate are recorded in the
+while a launchd-like child waits. The completed five-case lifecycle and bounded
+cleanup of each case and the shared outer fixture are recorded in the
 [startup results](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md). Full production startup
 is not inferred from the fixture or direct syntax checks.
 

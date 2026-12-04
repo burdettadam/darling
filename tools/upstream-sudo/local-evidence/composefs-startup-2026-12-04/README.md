@@ -62,8 +62,9 @@ handoff while a launchd-like ordinary child waits in the same mount namespace.
 Upstream GC must retain the selected image object, registered image symlink and
 unique payload throughout live/pinned use, then collect them after all
 required references retire while preserving the other generation and shared
-data. The observer stays outside the tested instance namespace. The process,
-descriptor, mount and nested/outer fixture cleanup are part of the result.
+data. The observer stays outside the tested instance namespace. Process,
+descriptor and mount retirement, cleanup of every case fixture and cleanup of
+the shared outer fixture are part of the result.
 Capture-time validation has already hashed the regular payloads. The actor
 retains no data descriptor during GC and reopens A-only afterward; this is not
 a first-ever or cold-cache read. The fixture uses private mount propagation and
@@ -107,7 +108,50 @@ Its [frozen verification](attempt-2/verification.json) binds all 116 source file
 
 This correction retires each individually pinned case fixture through
 the existing bounded cleanup, preserving the original object/byte/depth and
-mount/identity protections. Complete native acceptance remains pending.
+mount/identity protections. Its verified result follows.
+
+## Passing third native attempt
+
+[Run 47428748590](https://github.com/burdettadam/darling/actions/runs/47428748590),
+job `145376116528`, passes at root
+`c24abe5546157d51e299fd9c3477e0ad0435f026` and unchanged server
+`dba11441cdbdeced260b75237bc22e10b6c6ecbc`, on actual Linux
+`7.3.7-070307-generic`. See [verification](attempt-3/verification.json),
+[native result](attempt-3/guest/native.json), [guest result](attempt-3/guest/guest-report.json)
+and [host result](attempt-3/report.json).
+
+| Case | Exit / assertion result | Case fixture removed |
+| --- | --- | --- |
+| Normal | 0; 263 assertions, 12 entries | `true` |
+| Helper refusal | 72; no attachment, capture or readiness | `true` |
+| Capture failure | 71; no ready owner | `true` |
+| Parent kill | -9; adopted child also retires and is reaped | `true` |
+| Namespace pin | 0; 263 assertions, 12 entries; pin outlives both processes | `true` |
+
+Every fixture records its own root-owned `0700` identity pin, original 256-object
+and 64 MiB bounds, and literal removal result. Inodes may be reused after prior
+retirement; identity is checked within each case, not compared across cases.
+The selected image object, image registration and unique payload follow every
+live/pinned/retired GC observation while the other generation and shared data
+remain. All instance children, mounts, namespace and procfs references retire;
+the shared outer fixture is removed too. The original 466/205/273 controls pass
+again, and all 32 same-UID sibling probes receive `EACCES`.
+
+Host, guest, native and namespace receipts are complete and report all three
+component joins true. Final source, tool, consumer, runtime and kernel/boot
+artifact stability checks pass. All seven guest transport outputs reconcile
+their byte counts and hashes. Validators reconstructed from the frozen source
+accept the result; all 37 root and 79 server inputs match exact Git objects and
+the server gitlink. CI runs all 16 VM tests and all 27 startup tests with zero
+skips. All ten wider qualification fields remain false.
+
+| Binding | SHA-256 |
+| --- | --- |
+| Root source inventory | `c63e26cd1b12a5f2f47d0b63054290b7bf0ca18ef54e9c6dc23f3b18c8149a9b` |
+| Server compilation inventory | `86928e3031a57c59533fb8f6c0c0060d122f666d0127999b6db266854d46b93b` |
+| Executed native consumer | `d447cafdf66806c375e08a124cab09b4f1585915919842fb28a6f50794305ecd` |
+| Exact native receipt | `c174856b790e4bddb89dcd37f456b475e740f9ed5e9cfe4b7aa3496f80019203` |
+
 The production
 selection is still empty, and the installed-helper/source-FD-only contract,
 complete Darling guest startup, authenticated guest routing and unchanged sudo

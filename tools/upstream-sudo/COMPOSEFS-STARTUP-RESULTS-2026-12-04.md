@@ -7,14 +7,19 @@ Composefs capture/drop component. It also adds a native fixture that keeps the
 selected image in the established instance mount namespace, reaps the fixed
 mount helper before capture, and measures retirement against upstream GC.
 
-The first native attempt exposed a fixture-size mismatch before a startup actor
-was launched. Its correction has a reproducing regression and 19 passing local
-contract tests. The second attempt completed all five lifecycle cases but failed
-final fixture cleanup: retaining all five repositories together exceeded the
-existing 256-object inventory limit. This is a failed combined result. This
-continuation retires each bounded case separately and adds eight focused cleanup
-controls; all 27 local startup tests pass. Complete native cleanup and host
-stability remain to be verified before a successful combined qualification.
+**The combined fixed native profile passes at root `c24abe5546157d51e299fd9c3477e0ad0435f026`
+and server `dba11441cdbdeced260b75237bc22e10b6c6ecbc`, in
+[run 47428748590](https://github.com/burdettadam/darling/actions/runs/47428748590).**
+All five lifecycle cases, their individually pinned fixture roots, the shared
+outer fixture, and final host/guest stability checks pass. All three component
+joins are true through the accepted receipt layers; all ten wider qualification
+fields remain false.
+
+Both earlier failed attempts are preserved. The first exposed an authored-size
+mismatch before actor startup; the second reached all lifecycle observations but
+failed aggregate fixture cleanup. The corrections bind sizes to the supplied
+authored fixture and retire each case through the original bounded cleanup.
+All 27 local startup contract tests pass, including reproducing regressions.
 
 ## Source and evidence
 
@@ -22,14 +27,58 @@ stability remain to be verified before a successful combined qualification.
 | --- | --- |
 | Server implementation | [`dba11441cdbdeced260b75237bc22e10b6c6ecbc`](https://github.com/burdettadam/darlingserver/commit/dba11441cdbdeced260b75237bc22e10b6c6ecbc) |
 | Original root implementation | [`e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4`](https://github.com/burdettadam/darling/commit/e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4) |
-| Corrected root source | [`342b978449a3ccea4266199e63c9d934fd4f0274`](https://github.com/burdettadam/darling/commit/342b978449a3ccea4266199e63c9d934fd4f0274) |
+| Authored-size correction | [`342b978449a3ccea4266199e63c9d934fd4f0274`](https://github.com/burdettadam/darling/commit/342b978449a3ccea4266199e63c9d934fd4f0274) |
+| Per-case cleanup source | [`c24abe5546157d51e299fd9c3477e0ad0435f026`](https://github.com/burdettadam/darling/commit/c24abe5546157d51e299fd9c3477e0ad0435f026) |
 | Failed first attempt | [Run 47423135236](https://github.com/burdettadam/darling/actions/runs/47423135236), job `145356609140` |
 | Second attempt: lifecycle complete, outer cleanup failed | [Run 47424502956](https://github.com/burdettadam/darling/actions/runs/47424502956), job `145361351384` |
+| Passed cleanup continuation | [Run 47428748590](https://github.com/burdettadam/darling/actions/runs/47428748590), job `145376116528` |
 | Compact receipts and local checks | [Startup evidence index](local-evidence/composefs-startup-2026-12-04/README.md) |
 
-The server tree is `a437b4761ddd2baa7b4c4146b27ee0299463f97b`; the corrected root
-tree is `d2bfb1ccc3b4426b70fca5e168b3d4aad9948abd`. The correction changes the
-Python partition assertion and its focused tests, with no server-source change.
+The server tree is `a437b4761ddd2baa7b4c4146b27ee0299463f97b`; the cleanup root
+tree is `582016c3e561ab451738d6291c3b5756856462e7`. Both corrections change the
+Python harness and focused tests, with no server-source change.
+
+## Verified native result
+
+The executed kernel is Linux `7.3.7-070307-generic`. This is the fixed component
+profile, not a general kernel-version admission rule.
+
+| Case | Observed result |
+| --- | --- |
+| Normal retirement | Exit 0, 263 assertions, 12 entries. The image stays live through GC, A-only reopens afterward, and final process/namespace retirement permits collection. |
+| Helper refusal | Exit 72, waiting child canceled and reaped. No successful mount attachment, capture or owner readiness. |
+| Capture failure | Exit 71 after wrong-image selection, with no owner readiness. The child retires and the selected objects become collectible. |
+| Parent death | Parent receives `SIGKILL` after readiness; parent and child retire with -9. The observer reaps the adopted child and GC collects after instance retirement. |
+| Retained namespace descriptor | Exit 0, 263 assertions, 12 entries. After all instance processes exit, the explicit namespace descriptor still protects the image, registration and unique payload. Closing it permits collection. |
+
+The selected image object, registered-image symlink and A-only payload are
+retained at every required live/pinned observation and absent after each final
+collection. Generation B's image, registration, unique payload and shared data
+remain present. The normal, parent-kill and namespace-pin owners reach ordinary
+UID/GID 1001, supplementary group 1001, zero effective/permitted/inheritable/ambient
+capabilities, no-new-privileges one and dumpability zero. They retain one backing
+root descriptor alongside standard streams and the child-control socket, with
+no retained data descriptor during GC.
+
+The original authority, confinement-loss and capture/drop controls pass again
+with 466, 205 and 273 assertions respectively. Their 20 same-UID sibling denials
+and the startup actors' additional 12 denials give 32 observed `EACCES` results.
+These are fixed native component assertions, not guest sudo acceptance gates.
+
+All five case roots are independently pinned, root-owned and `0700`, and every
+case records literal `root_fixture_removed: true`. The original 256-object,
+64 MiB, per-file, depth, owner, mount, membership and identity protections remain
+in effect. Root inode reuse after completed retirement is allowed; each pin's
+identity is checked only within its own case. Shared-root removal, child and
+namespace reaping, procfs and mount retirement, QEMU retirement, unchanged host
+mounts and final source/tool/runtime stability all pass.
+
+Recovery reconstructs the validators from the exact executed commits and checks
+37 root inputs plus 79 server inputs against Git objects. The server gitlink,
+consumer/build/runtime bindings, all seven guest transport byte counts and
+hashes, and final before/after inventories match. See the
+[third-attempt verification](local-evidence/composefs-startup-2026-12-04/attempt-3/verification.json)
+and its [native receipt](local-evidence/composefs-startup-2026-12-04/attempt-3/guest/native.json).
 
 ## Implemented startup owner
 
@@ -59,7 +108,7 @@ See the [owner implementation](https://github.com/burdettadam/darlingserver/blob
 its [contract](https://github.com/burdettadam/darlingserver/blob/dba11441cdbdeced260b75237bc22e10b6c6ecbc/internal-include/darlingserver/startup-composefs-generation.hpp),
 and the [source-bound fixture](composefs-backing/startup.py).
 
-## Native fixture and required lifetime controls
+## Native fixture and lifetime controls
 
 The observer creates a fresh repository and a private instance mount namespace
 for each case. The native C++ parent then clones a launchd-like child into a new
@@ -75,14 +124,6 @@ proc-path fallback. Tracing applies to the helper, never the capture/drop
 parent. The helper's tracing process uses `--kill-on-exit` to bind its tracees'
 lifetime to the tracer. The Python observer uses bounded output, deadlines,
 exact process descriptors, and a private process group for failure cleanup.
-
-| Case | Required observation |
-| --- | --- |
-| Normal retirement | Reaped helper, confined typed handoff, live image protection after removing A's named ref, A-only payload reopen/read after GC, child and parent retirement, then collection. |
-| Helper refusal | An absent selected digest is refused before capture/readiness; the waiting child is canceled and reaped, no mount is attached, and the selected unused image becomes collectible. |
-| Capture failure | Wrong expected image digest causes terminal status 71 after entering capture; no ready owner is published, and process/namespace retirement releases the mount. |
-| Parent death | The ready parent is killed with `SIGKILL`; its waiting child also retires, and the image becomes collectible after final namespace retirement. |
-| Retained namespace descriptor | The explicit namespace descriptor outlives both instance processes; GC must retain the selected image and unique payload until that descriptor closes. |
 
 For each GC observation the independent helper checks the selected image lock,
 then runs upstream collection. The observer checks the image object, registered
@@ -143,7 +184,7 @@ The [second attempt's verification](local-evidence/composefs-startup-2026-12-04/
 preserves those partial results, exact transport hashes and their limits.
 
 The cleanup continuation gives each case its own pinned fixture root and reuses
-the existing cleanup routine before advancing to the next case. It must keep
+the existing cleanup routine before advancing to the next case. It preserves
 the original 256-object, 64 MiB, depth, owner, mount and identity checks. The
 combined result requires every individual fixture and the shared outer fixture
 to retire, in addition to the original lifetime checks.
@@ -168,6 +209,8 @@ for commands, exact source hashes and the modeled-versus-native scope.
   tests with zero skips. Its GCC 15.2 native consumer build completes with empty
   stdout/stderr, and actual ordinary capture/transition/startup refusals pass.
   These successes do not override that attempt's final cleanup failure.
+- The successful third attempt passes all 16 VM tests and all 27 startup tests
+  with zero skips, plus the complete native lifecycle and cleanup profile.
 - Direct syntax compilation passes for the actual `darlingserver.cpp`,
   `server.cpp` and `startup-composefs-generation.cpp` translation units with
   real production headers and current generated RPC/configuration inputs.

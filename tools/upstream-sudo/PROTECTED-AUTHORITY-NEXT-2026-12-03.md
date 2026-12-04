@@ -30,13 +30,15 @@ fixed upstream mount helper, independently observes source-FD transport before
 capture, and keeps a launchd-like ordinary child waiting in the same existing
 instance mount namespace. No second namespace transition follows capture.
 
-The five-case lifecycle still awaits the corrected source-bound native run:
+The five-case lifecycle passes the corrected source-bound native profile:
 normal retirement, helper refusal, terminal capture failure, parent SIGKILL
 after readiness, and an external namespace descriptor retained after both
-processes exit. The required result includes upstream GC retaining the selected
+processes exit. The observed result includes upstream GC retaining the selected
 image and unique data while the instance or namespace reference lives,
 then collecting them after final retirement while preserving the other generation
-and shared data. Closing the authority root alone does not unmount the image.
+and shared data. Each independently pinned case fixture and the shared outer
+fixture retire through bounded cleanup. Closing the authority root alone does
+not unmount the image.
 Capture has already hashed regular payloads; the actor retains no data FD during
 GC and reopens A-only afterward, without a cold-cache or first-access claim.
 Local model/refusal checks and production-translation-unit syntax checks do not
@@ -44,8 +46,8 @@ qualify this native lifecycle, a full linked Darling build or guest startup.
 
 ## Next coherent implementation
 
-Finish the bounded native lifecycle proof, then close the installed-helper
-admission gap with an enforceable source-FD-only contract. The current helper's
+Close the installed-helper admission gap with an enforceable source-FD-only
+contract. The current helper's
 successful return alone does not exclude the upstream EROFS proc-path fallback;
 the fixture's external trace gate supplies that observation for its experiment.
 Keep upstream `Repo::mount_digest`, image storage and GC responsible for mount

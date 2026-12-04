@@ -30,8 +30,9 @@ sockets. The native component fixture provides the populated-handoff test;
 live production selection remains empty. The fixture launches and reaps the
 fixed upstream helper and gates capture on independent source-FD observation
 while a launchd-like ordinary child waits in the existing instance mount
-namespace. Its five lifecycle cases still await the corrected source-bound
-native run. Local model, ordinary-refusal and direct production-translation-unit
+namespace. Its five lifecycle cases pass the corrected source-bound native
+profile, including bounded retirement of every case and the shared fixture.
+Local model, ordinary-refusal and direct production-translation-unit
 syntax checks do not constitute a full linked Darling build or guest run.
 
 The remaining joins are an installed helper with an enforceable source-FD-only

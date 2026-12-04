@@ -124,9 +124,9 @@ instance mount namespace while a launchd-like ordinary child waits. The helper
 is reaped and temporary source descriptors close before capture. An independent
 observer gates capture on the source-FD trace and measures image lock, registered
 image and payload retention through process and namespace-reference retirement.
-The five lifecycle cases have completed, but final outer fixture cleanup blocked
-combined acceptance at the second attempt; consult the linked report for the
-corrected source and complete cleanup result.
+The corrected native profile passes all five lifecycle cases and required
+fixture retirement. The linked report preserves both earlier failed attempts
+and the exact successful source and receipts.
 
 Installed production mounting still needs an enforceable source-FD-only contract,
 protected ancestry/runtime ownership and trusted policy/image selection. The
