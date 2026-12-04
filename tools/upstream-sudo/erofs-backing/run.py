@@ -89,6 +89,18 @@ def source_files(checkout, *, committed=False):
 
 def tool_inventory():
     result = {'kernel': platform.uname()._asdict()}
+    config = Path('/boot') / ('config-' + result['kernel']['release'])
+    result['kernel_config'] = {'path': str(config), 'status': 'unavailable'}
+    try:
+        descriptor = os.open(config, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        with os.fdopen(descriptor, 'rb') as stream:
+            raw = stream.read(MAX_LOG + 1)
+        require(len(raw) <= MAX_LOG, 'kernel configuration exceeds the inventory bound')
+        result['kernel_config'].update(status='observed', sha256=hashlib.sha256(raw).hexdigest(),
+            erofs_options=[line for line in raw.decode('ascii').splitlines()
+                           if line.startswith(('CONFIG_EROFS_', '# CONFIG_EROFS_'))])
+    except OSError as error:
+        result['kernel_config']['errno'] = error.errno
     for name in ('python3', 'sudo', 'timeout', 'git', 'gcc',
                  'mkfs.erofs', 'fsck.erofs', 'dump.erofs'):
         invocation = shutil.which(name, path=ENVIRONMENT['PATH'])

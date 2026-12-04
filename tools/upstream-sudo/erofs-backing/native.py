@@ -509,25 +509,66 @@ def probe(kind, tree, expected, uid, gid, identity_only=False):
     return result
 
 
+def fscontext_diagnostics(context):
+    # The context error queue is evidence only. Its availability must not
+    # replace the errno from the mount operation that actually failed.
+    result = {'attempted': context is not None, 'messages': [],
+              'max_reads': 8, 'bytes_per_read': 1024, 'limit_reached': False}
+    if context is None:
+        result['stop'] = 'no_context'
+        return result
+    try:
+        os.set_blocking(context, False)
+        for _ in range(result['max_reads']):
+            try:
+                message = os.read(context, result['bytes_per_read'])
+            except OSError as error:
+                result.update(stop='empty' if error.errno in
+                              (errno.ENODATA, errno.EAGAIN, errno.EWOULDBLOCK) else 'read_error',
+                              diagnostic_errno=error.errno, diagnostic_error=str(error))
+                break
+            if not message:
+                result['stop'] = 'eof'
+                break
+            result['messages'].append(message.decode('utf-8', errors='replace'))
+        else:
+            result.update(stop='read_limit', limit_reached=True)
+    except OSError as error:
+        result.update(stop='nonblocking_setup_error', diagnostic_errno=error.errno,
+                      diagnostic_error=str(error))
+    return result
+
+
 def mount_image(image_fd, mountpoint, expected_digest):
     # This same gate serves the negative control and actual mount. The mounted
     # source is this descriptor, never a reopened pathname after hashing.
     require(hash_fd(image_fd) == expected_digest, 'selected image digest differs before mount')
-    handles = []
+    handles, context = [], None
+    stage = 'fsopen-erofs'
     try:
         context = syscall(430, ctypes.c_char_p(b'erofs'), ctypes.c_uint(1))
         handles.append(context)
+        stage = 'fsconfig-set-source-fd'
         syscall(431, context, 5, ctypes.c_char_p(b'source'), ctypes.c_void_p(), image_fd)
+        stage = 'fsconfig-create'
         syscall(431, context, 6, ctypes.c_void_p(), ctypes.c_void_p(), 0)
+        stage = 'fsmount-readonly-nosuid-nodev'
         mounted = syscall(432, context, 1, 7)  # CLOEXEC; readonly, nosuid, nodev. Executable mappings are tested.
         handles.append(mounted)
+        stage = 'open-mount-target'
         target = os.open(mountpoint, os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
         handles.append(target)
+        stage = 'move-mount'
         syscall(429, mounted, ctypes.c_char_p(b''), target, ctypes.c_char_p(b''), 0x44)
     except OSError as error:
-        if error.errno in UNSUPPORTED:
-            raise Blocked(error.errno, 'fixed FD-backed EROFS mount unavailable: ' + str(error)) from error
-        raise
+        failure_type = Blocked if error.errno in UNSUPPORTED else OSError
+        failure = failure_type(error.errno,
+            'fixed FD-backed EROFS mount failed at ' + stage + ': ' + str(error))
+        failure.mount_refusal = {'stage': stage, 'errno': error.errno,
+                                 'errno_name': errno.errorcode.get(error.errno, 'UNKNOWN'),
+                                 'operation_error': str(error),
+                                 'fs_context': fscontext_diagnostics(context)}
+        raise failure from error
     finally:
         for descriptor in reversed(handles):
             os.close(descriptor)
@@ -618,6 +659,8 @@ def namespace_run(root, fixture, uid, gid):
             result['reason'] = 'identity-only FID capture unavailable; no substitute identity was used'
     except (OSError, ValueError, KeyError) as error:
         result.update(status='blocked' if isinstance(error, Blocked) else 'failed', error=type(error).__name__ + ': ' + str(error))
+        if hasattr(error, 'mount_refusal'):
+            result['mount_refusal'] = error.mount_refusal
     finally:
         if image_fd is not None:
             os.close(image_fd)

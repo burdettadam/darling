@@ -70,6 +70,10 @@ native child uses a private mount namespace and explicit child lifetimes.
 Source, tools, image identity, mount observations, native credentials and
 cleanup are preserved in compact JSON. An unavailable fixed mount feature
 is an observed limitation; no loopback or alternate profile is substituted.
+Mount failures include the named API stage and bounded filesystem-context
+diagnostics. The running kernel's EROFS configuration is inventoried when its
+boot configuration is readable. Formatter help receipts retain its hash and
+only the worker-option lines used by this fixture.
 
 Local compilation and ordinary launch refusal are preparation controls only.
 Only an actual mounted native run can establish the backing observations.

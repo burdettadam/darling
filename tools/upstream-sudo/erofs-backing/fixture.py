@@ -107,10 +107,18 @@ def tool(arguments, records, label, legacy, timeout=20):
         selector.close()
         process.stdout.close()
         process.stderr.close()
-        records.append({'label': label, 'argv': arguments, 'returncode': process.returncode,
-                        'stdout': bytes(buffers['stdout'][:MAX_OUTPUT]).decode('utf-8', 'replace'),
-                        'stderr': bytes(buffers['stderr'][:MAX_OUTPUT]).decode('utf-8', 'replace'),
-                        'terminal_observed': process.returncode is not None})
+        record = {'label': label, 'argv': arguments, 'returncode': process.returncode,
+                  'stdout': bytes(buffers['stdout'][:MAX_OUTPUT]).decode('utf-8', 'replace'),
+                  'stderr': bytes(buffers['stderr'][:MAX_OUTPUT]).decode('utf-8', 'replace'),
+                  'terminal_observed': process.returncode is not None}
+        if label == 'erofs-formatter-help':
+            record['output_scope'] = 'workers-option-lines-only'
+            for name in ('stdout', 'stderr'):
+                raw = bytes(buffers[name][:MAX_OUTPUT])
+                record[name + '_bytes'] = len(raw)
+                record[name + '_sha256'] = hashlib.sha256(raw).hexdigest()
+                record[name] = '\n'.join(line for line in record[name].splitlines() if '--workers=' in line)
+        records.append(record)
     require(process.returncode == 0, label + ' returned an unsuccessful status')
     return records[-1]
 
