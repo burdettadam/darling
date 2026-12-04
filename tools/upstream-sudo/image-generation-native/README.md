@@ -82,11 +82,15 @@ informed this control.
 
 The separate `transition.py` runner prepares actual native qualification of the
 server's `StartupProtectedGeneration::captureAndDrop` factory. **Its native-root
-result remains unqualified at this source checkpoint.** The first hosted attempt
-failed during compilation before launching native code. The controller now
+component passed in run 47283509707 at root `7cd2fc6ce4fa85f9e898f02230f23908bd6b88c6`.**
+The first hosted attempt failed during compilation before launching native code. The controller now
 preserves the `clang++` invocation and separately inventories its resolved
 binary; a real C++ standard-library link/run control covers that distinction.
 See [the original failed run and fix evidence](../local-evidence/native-capture-driver-2026-12-03/README.md).
+The [successful native receipt](../local-evidence/native-capture-qualified-2026-12-03/README.md)
+records actual capture, ordinary IDs, retained reads, descriptor retirement and
+wrong-digest termination for the fixed six-entry publication. All broader
+qualification fields remain false.
 It neither activates an image nor
 launches a Darling guest. The existing publisher and FID jobs are unchanged and
 are not rerun by the new branch.

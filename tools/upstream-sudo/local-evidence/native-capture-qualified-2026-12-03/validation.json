@@ -1,0 +1,103 @@
+{
+  "broader_qualification_fields_false": [
+    "runtime_admitted",
+    "guest_execution_qualified",
+    "native_backing_access_qualified",
+    "indexed_overlay_qualified",
+    "package_lifecycle_qualified",
+    "migration_qualified",
+    "power_loss_recovery_qualified"
+  ],
+  "children_reaped": true,
+  "consumer_sha256": "2537d050ffad1796db65cf34d8512d8b4d09d927bdf5c448f8d237b5dd8f5242",
+  "evidence_files": {
+    "build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "job.log": {
+      "bytes": 89413,
+      "sha256": "21d4e409e6a7ca3ec70400d1627d0387e3337d6f5d0c130f4d7b709cbe4aadd6"
+    },
+    "job.log.gz.b64": {
+      "bytes": 20381,
+      "sha256": "3f657b86f4280ac1acc87f0c9221b9e6810a753e73b3de1ced844edb2be73e22"
+    },
+    "jobs.json": {
+      "bytes": 1319,
+      "sha256": "2765b3637707988e571631d991dc52c71a1e71752b8abe95f3d7c66e7bd91479"
+    },
+    "native.json": {
+      "bytes": 14107,
+      "sha256": "300154b7c6b16b806d9d77d75ee33e3f81669196f25f7f64b8aa44a97113735e"
+    },
+    "native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ordinary-refusal.log": {
+      "bytes": 82,
+      "sha256": "b4a7561433d9e7b778f9b98f5c0f5862228413c55c46e00a54de99aa2562d1d6"
+    },
+    "report.json": {
+      "bytes": 10502,
+      "sha256": "7516148c905b5a74f0f75f2c13934e2a14c8a2f5c764344361f6541059d898a7"
+    },
+    "run.json": {
+      "bytes": 12287,
+      "sha256": "c09a9f4680ec6549a47f39015b83a494effd66e0401990088d9cd2dec6417969"
+    },
+    "sources-after.json": {
+      "bytes": 8760,
+      "sha256": "a178866e1653533c8d45efd0b35986ff547a433b3e7e9847fd2266114d72b85d"
+    },
+    "sources-before.json": {
+      "bytes": 8760,
+      "sha256": "a178866e1653533c8d45efd0b35986ff547a433b3e7e9847fd2266114d72b85d"
+    }
+  },
+  "host_suid_dumpable_before_after": [
+    "2",
+    "2"
+  ],
+  "job_conclusion": "success",
+  "job_id": 144874532007,
+  "job_log_bytes": 89413,
+  "job_log_compressed_text_bytes": 20381,
+  "job_log_sha256": "21d4e409e6a7ca3ec70400d1627d0387e3337d6f5d0c130f4d7b709cbe4aadd6",
+  "native_identity": {
+    "capabilities": {
+      "CapAmb": 0,
+      "CapEff": 0,
+      "CapInh": 0,
+      "CapPrm": 0
+    },
+    "gids": [
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "groups": [
+      1001
+    ],
+    "no_new_privileges": 0,
+    "uids": [
+      1001,
+      1001,
+      1001,
+      1001
+    ]
+  },
+  "native_result": "passed",
+  "retained_descriptors": 23,
+  "retired_all_descriptors": true,
+  "root_commit": "7cd2fc6ce4fa85f9e898f02230f23908bd6b88c6",
+  "root_fixture_removed": true,
+  "run_attempt": 1,
+  "run_id": 47283509707,
+  "server_commit": "6cf95cf0b66e6ffee2af93402a830cd52e6af8b0",
+  "source_before_after_equal": true,
+  "source_files_verified_against_git": 60,
+  "wrong_digest_exit": 71
+}

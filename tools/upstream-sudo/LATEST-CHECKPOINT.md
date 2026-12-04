@@ -10,13 +10,17 @@ acceptance-ledger validation as a routine gate.
 
 The latest continuation extends the shared resource installer to XZ/liblzma's
 62 public resource entries, corrects literal names in staged install manifests,
-and prepares an actual native protected-generation capture/drop qualification.
+and qualifies the actual native protected-generation capture/drop component.
 The normal configure, XZ archive build and three selected CTests passed; a
 separate normal archive installation verified 62 entries and five shared core
-ancestors. The first hosted capture job stopped at C++ linking before native
-launch. Its compiler-driver invocation is corrected and all three local driver
-and ordinary-launch controls pass; native-root success remains unqualified
-pending the focused rerun. See [continuation results](XZ-AND-NATIVE-CAPTURE-2026-12-03.md).
+ancestors. After a compiler-driver correction, the focused native job passed at
+root `7cd2fc6ce4fa85f9e898f02230f23908bd6b88c6`: actual capture, permanent native
+identity drop, retained protected reads, descriptor retirement and wrong-digest
+termination all passed. The original failed build and successful rerun are
+preserved. This qualifies only the fixed six-entry native component; live
+selection, filesystem activation, guest execution and sudo remain unqualified.
+See [continuation results](XZ-AND-NATIVE-CAPTURE-2026-12-03.md) and
+[native receipt](local-evidence/native-capture-qualified-2026-12-03/README.md).
 
 The preceding checkpoint replaces the checked-in certificate inventory with shared
 native libarchive installation. Producer-selected entries generate the existing
@@ -139,6 +143,12 @@ The interrupted libarchive upload is now complete at root
 commit receipt are complete; do not replay them. New continuation work and
 publication receipts are under `/workspace/scratch/38e1d250c8b3`. The normal
 continuation implementation is `1a5304717fe45eeb6828f4f230e15a9037c5db5f`.
+Its resource source publication is `96697e54bc9630babe12770b4e761d2d2eae98a6`;
+the compiler-driver correction and successful native test use
+`7cd2fc6ce4fa85f9e898f02230f23908bd6b88c6`. Both publication journals are
+complete. [Hosted run 47283509707](https://github.com/burdettadam/darling/actions/runs/47283509707)
+passed `capture_transition`; the two older jobs skipped. Final checkpoint edits
+add only documentation and the native receipts to that tested source.
 
 ## Remaining roadmap and boundaries
 
@@ -149,20 +159,29 @@ that confinement through the permanent real/saved-ID drop and handoff. Its
 failure paths after mutation retire captured input and terminate. Focused
 evidence includes 45 modeled transaction controls, 28 actual reader/native
 ordinary-preflight controls and 17 existing modeled-capsule ownership controls.
-The normal build confirms composition; it does not qualify native-root success.
+The normal build confirms composition. The separate actual native fixture now
+qualifies the capture/drop component on its observed host and six-entry input.
+All 23 captured descriptors retired, the wrong-digest child exited 71, the
+private fixture was removed and both children were reaped. This does not prove
+full-image descriptor capacity or arbitrary startup signal-handler discipline.
 
-Production selection is still empty and activation remains `EOPNOTSUPP`. Complete
-installation authoring, trusted boot/image selection, binding to the actual
-runtime mount, and successful capture/drop on a supported native environment
-must precede authenticated filesystem/descriptor routing, native fork/exec
-delivery and independent saved-ID guest controls. Full-image descriptor capacity
-and trusted startup/signal-handler discipline remain explicit requirements.
+Production selection is still empty and activation remains `EOPNOTSUPP`. The
+next coherent implementation is a protected read-only backing within the existing
+filesystem authority, consuming the retained capsule through the shared record,
+path and open-description layers. The private root-owned publication cannot
+simply replace the legacy ordinary native lower. See the
+[specific backing and selector handoff](PROTECTED-AUTHORITY-NEXT-2026-12-03.md).
+Complete installation authoring, trusted boot/image selection, binding to the
+actual runtime mount, authenticated filesystem/descriptor routing, native
+fork/exec delivery and independent saved-ID guest controls remain required.
+Full-image descriptor capacity and trusted startup/signal-handler discipline
+remain explicit requirements.
 Unchanged sudo/PAM/policy/PTY behavior and actual delivery/package lifecycle
 remain subsequent acceptance gates.
 
 The last full installation census is still the earlier measured **9,691 authored
-of 11,847 paths, with 2,156 undeclared**. The later 305-path resource addition and
-the current 456 declarations have separate focused evidence. The upstream merge
+of 11,847 paths, with 2,156 undeclared**. The later 305-path resource addition,
+456 declarations and 62-entry XZ family have separate focused evidence. The upstream merge
 also changes producers; no new global total or completion percentage is inferred
 without an installation. Private service/account resources still require their
 distinct ownership and path policy; no blanket root-ownership fallback was added.
@@ -174,6 +193,7 @@ Keep all development on the user's forks. Preserve `integration/sudo-replacement
 at `c5a461469684328fa5fb47a4b9c9c4e192cbf0ba` and PR #2831's branch at
 `e90c7efd507719a14f83a31f6870991bb04a01ad`. The separately held libkqueue receipt
 and native StackPool failure-handling drafts remain excluded. Existing explicit
-installation policy and privilege boundaries still apply. No AWS instance or
-hosted test job was needed; keep any later justified hosted execution within
-the approved runner/environment and cost constraints.
+installation policy and privilege boundaries still apply. No AWS instance was
+used. The two bounded native capture attempts used the existing public GitHub
+runner and `ci-approval` environment, with no caches or artifact uploads. Keep
+later justified hosted execution within the same approved cost constraints.

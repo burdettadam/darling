@@ -31,3 +31,7 @@ removed; it is not a reconstructed result.
 
 No native-root success, guest behavior or sudo acceptance is claimed by this
 correction. The focused hosted rerun is required for the native component.
+
+The subsequent focused run passed; its distinct result is preserved in the
+[native qualification receipt](../native-capture-qualified-2026-12-03/README.md).
+This original failed receipt remains unchanged.

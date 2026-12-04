@@ -56,7 +56,7 @@ service and account trees remain outside this family.
 See [XZ policy and tests](../install/xz-resource-metadata.md) and
 [original producer evidence](local-evidence/xz-resource-installation-2026-12-03/README.md).
 
-## Native capture qualification preparation
+## Native capture qualification
 
 The new native C++ fixture links the actual production reader and calls the
 public `StartupProtectedGeneration::captureAndDrop` factory. There is no
@@ -103,12 +103,44 @@ resolved binary. A real local standard-library link reproduces the preceding
 failure; the corrected driver link/run and both launch refusals pass. The
 original hosted output is retained losslessly in compressed text alongside
 compact [driver correction evidence](local-evidence/native-capture-driver-2026-12-03/README.md).
-Native-root success is still unqualified pending the focused rerun.
+The corrected source is `7cd2fc6ce4fa85f9e898f02230f23908bd6b88c6`.
+
+### Actual native result
+
+[Run 47283509707](https://github.com/burdettadam/darling/actions/runs/47283509707)
+completed successfully. The single `capture_transition` job passed; the older
+publisher and FID jobs skipped. The production-linked fixture compiled with
+Ubuntu Clang 21.1.8, all three ordinary/driver controls passed, and the actual
+native result is `passed` with source stability and cleanup verified.
+
+| Observation | Actual result |
+| --- | --- |
+| Protected generation | Real production publication; six declared entries; unselected |
+| Identity after capture/drop | Real/effective/saved/filesystem UID and GID all 1001; supplementary group exactly 1001 |
+| Capabilities | Effective, permitted, inheritable and ambient sets all zero, independently observed by the root parent |
+| Confinement | Non-dumpable; original nonempty signal mask restored; native root reacquisition refused |
+| Private data | Protected regular/alias/config reads passed; ordinary pathname reopen refused with `EACCES` |
+| Descriptor lifetime | 23 additional retained descriptors, all close-on-exec; every descriptor retired |
+| Wrong independent manifest digest | Actual child terminated with `EX_OSERR` (71), reporting stale input |
+| Cleanup | Both children reaped and only the owned private fixture removed |
+| Host policy | `fs.suid_dumpable` observed as 2 before and after; unchanged |
+| Provenance | All 60 source hashes match the exact published Git objects; before/after maps agree |
+
+The native component is qualified for this fixed input and host. No-new-privileges
+was observed as zero and is retained honestly in the receipt; this test does not
+claim a new process-wide exec admission policy. Every broader runtime, guest,
+backing, overlay, package, migration and power-loss qualification field remains
+false. The six-entry result does not establish full-image descriptor capacity or
+arbitrary startup signal-handler discipline. Independent review matched the
+receipts to the original job output and committed source without rerunning tests.
+See [the complete native receipt](local-evidence/native-capture-qualified-2026-12-03/README.md).
 
 ## Exact source and normal integration
 
 | Scope | Revision |
 | --- | --- |
+| Published resource continuation | `96697e54bc9630babe12770b4e761d2d2eae98a6` |
+| Successful native test root | `7cd2fc6ce4fa85f9e898f02230f23908bd6b88c6` |
 | Frozen composed normal root | `1a5304717fe45eeb6828f4f230e15a9037c5db5f` |
 | Published native fixture/server | `6cf95cf0b66e6ffee2af93402a830cd52e6af8b0` |
 | Server tree | `a9fc01046b70d9ff5c830ac6a15e4f4377060bd0` |
@@ -139,18 +171,24 @@ targets, ownership/modes, exact namespace membership and ancestor policy.
 It is a resource subset, not a new whole-image census or complete-image claim.
 Original outputs and receipts are in
 [normal evidence](local-evidence/xz-and-capture-normal-2026-12-03/README.md).
-The final parent publication adds only documentation and compact evidence to
-the frozen implementation above.
+The initial resource publication adds only documentation and compact evidence to
+the frozen normal implementation above. The subsequent compiler-driver fix
+changes the isolated native harness, not the production resource or server
+implementation. The final result checkpoint adds only documentation and receipts
+to the successful native test root.
 
 ## Remaining runtime work
 
 The protected generation is still unselected by live startup. Production
-activation remains `EOPNOTSUPP`; the legacy mounted lower is unchanged. A real
-native transition result must be recorded separately before claiming that
-gate is qualified. A trusted selector and binding to the actual runtime mount
-remain required, as do complete installation authoring, authenticated guest
+activation remains `EOPNOTSUPP`; the legacy mounted lower is unchanged. Actual
+native capture/drop has passed the bounded component gate. A trusted selector
+and binding to the actual runtime mount remain required, as do complete
+installation authoring, authenticated guest
 filesystem/descriptor routing, native fork/exec and independent saved-ID
 controls, then unchanged sudo/PAM/policy/PTY and delivery/package acceptance.
+The [next implementation handoff](PROTECTED-AUTHORITY-NEXT-2026-12-03.md) identifies
+the protected read-only authority backing and the existing shared path/record/
+open-description APIs it must use before live selection can be joined safely.
 
 The last real guest ledger remains candidate18: **9 passed, 10 failed, five not
 run**. The last whole-image installation census remains the earlier measured
