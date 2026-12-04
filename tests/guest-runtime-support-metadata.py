@@ -10,6 +10,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import subprocess
@@ -114,9 +115,26 @@ class RuntimeSupportMetadata(unittest.TestCase):
         source = (POLICY_ROOT / 'src/CMakeLists.txt').read_text()
         start = source.index('include(PipeWire)\n') + len('include(PipeWire)\n')
         directory = source[start:source.index('add_definitions(', start)]
-        start = source.index('add_subdirectory(external/libedit)\n') + len('add_subdirectory(external/libedit)\n')
-        terminfo = source[start:source.index('add_subdirectory(external/ncurses)\n', start)]
+        # Current core producers use units; archived predecessors use direct
+        # subdirectories. Keep the complete actual hook, including its import guard.
+        producer = r'(?m)^(?:add_subdirectory\(|darling_add_unit\(core )external/{}\)\n'
+        before = re.search(producer.format('libedit'), source)
+        after = re.search(producer.format('ncurses'), source)
+        self.assertIsNotNone(before)
+        self.assertIsNotNone(after)
+        self.assertLess(before.end(), after.start())
+        terminfo = source[before.end():after.start()]
         return directory + '\n', terminfo + '\n'
+
+    def test_imported_core_emits_no_terminfo_metadata(self):
+        source = (POLICY_ROOT / 'src/CMakeLists.txt').read_text()
+        if 'darling_add_unit(core external/ncurses)' not in source:
+            self.skipTest('archived predecessor does not import core units')
+        _, hook = self.hooks()
+        body = ('set(DARLING_BUILD_MACHO TRUE)\nset(DARLING_PREBUILT_UNITS core)\n'
+                'set(CMAKE_MODULE_PATH ' + literal(ROOT / 'cmake') + ')\n' + hook)
+        project = self.fixture.configure(body, minimum='3.14')
+        self.assertFalse(list((project.build / 'guest-metadata').glob('*.json')))
 
     def native_baseline_mig(self):
         source = (ROOT / 'cmake/mig.cmake').read_text()

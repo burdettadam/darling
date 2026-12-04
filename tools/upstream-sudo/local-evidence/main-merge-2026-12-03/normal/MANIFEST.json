@@ -1,0 +1,255 @@
+{
+  "coverage": "Every package file except MANIFEST.json itself; stdout-parts.json maps the one losslessly partitioned original log.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4418,
+      "sha256": "4c37e46cc687b2537cb886e35613bf3b8361f073175d3f177e2afd3f7d2e1ea0"
+    },
+    {
+      "path": "SUMMARY.json",
+      "bytes": 15190,
+      "sha256": "d093d022a0af795e4e604c1a921295272e0d044cf468d36ae7e9bf33231029e1"
+    },
+    {
+      "path": "attempt-1/01-configure.log",
+      "bytes": 1244,
+      "sha256": "448edca2a89bb33ddf6bdc787589a029dead606b54981a97eae6f96274e34aea"
+    },
+    {
+      "path": "attempt-1/02-native-targets.log",
+      "bytes": 9162,
+      "sha256": "64bc4f09323f3a969af68a31ac1d37b497672f95bdf2ebfc4e471cb1e9d330d0"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0000.txt",
+      "bytes": 99881,
+      "sha256": "5f365407efcd5789984c495cdb3bc3d9ae673865fa41856d8b380474f0afb639"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0001.txt",
+      "bytes": 99907,
+      "sha256": "15cdce2a683bc29f9e30ba409b57ca9bb5212c3d40cf70c3e522641fc0050230"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0002.txt",
+      "bytes": 99948,
+      "sha256": "1c1a6a78b4dd32199ffac6f6b46d6948785ef5c8797bf226cd3f0a9ca557dd70"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0003.txt",
+      "bytes": 99779,
+      "sha256": "b08020d700d2019e45472348fa7a118349f8416aa39cc615ca5989186a54da09"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0004.txt",
+      "bytes": 99760,
+      "sha256": "4322e8980a3f9dc97445002abba38dadbbda5fe41e09531577ae29dfba6fd27e"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0005.txt",
+      "bytes": 6224,
+      "sha256": "7ba3dee862b738e2100664b4656c65fa2ae048b3bb680eceb840480866c389ac"
+    },
+    {
+      "path": "attempt-1/04-focused-test-targets.log",
+      "bytes": 1567,
+      "sha256": "a901d7e58fc1634907a98895f428600827e151ec4a23d01a6b81097e08507a92"
+    },
+    {
+      "path": "attempt-1/05-selected-registration.log",
+      "bytes": 10153,
+      "sha256": "43f5957392c79d7002738941920b0edd17020b2669359ed4ed5f1669b514b2b1"
+    },
+    {
+      "path": "attempt-1/06-focused-ctests.log",
+      "bytes": 3303,
+      "sha256": "56f7780e1dc976ce9f87efb69ebd6870376b9996a93cd486beb50e6ad6d16f19"
+    },
+    {
+      "path": "attempt-1/focused-tests.xml",
+      "bytes": 10779,
+      "sha256": "a33c8372623bd61bec290fdf76f42a74c661d482e22aa54a814301ea145c6282"
+    },
+    {
+      "path": "attempt-1/receipt.json",
+      "bytes": 57388,
+      "sha256": "2ba4d5c707e6fe6f610e8e0f0e2d2023a274a055ee1fee5bc6d4da1087409476"
+    },
+    {
+      "path": "attempt-2/01-preserve-tested-root.log",
+      "bytes": 182,
+      "sha256": "67213a889249e258ece2c4302fd15d34fcfa00926d0f17874d08f483b8465fd5"
+    },
+    {
+      "path": "attempt-2/receipt.json",
+      "bytes": 46084,
+      "sha256": "b9998c1a6d3c3f38862108f532e95f7ddc1f7b754123ffbf244287cebf2217cf"
+    },
+    {
+      "path": "attempt-3/02-fetch-fixture-amendment.log",
+      "bytes": 167,
+      "sha256": "3262cc96246992f408c498821072d6d7b300f59d359835eac88bffb9637f38e4"
+    },
+    {
+      "path": "attempt-3/03-checkout-fixture-amendment.log",
+      "bytes": 202,
+      "sha256": "37341e758c197d7e1ba88731ec4fe35a2c251b492d5bc49f37aa3ea95a95ce84"
+    },
+    {
+      "path": "attempt-3/04-three-test-registration.log",
+      "bytes": 3406,
+      "sha256": "27611d78f116b8098602de7a6323f5ba89dfcbb906e0aab86adb939a279f021c"
+    },
+    {
+      "path": "attempt-3/05-three-ctests.log",
+      "bytes": 483,
+      "sha256": "2f50c7e80c756cfc3b998f58f8fdb298f587d5d5d3a44ac8194d64cf476abdaf"
+    },
+    {
+      "path": "attempt-3/ctest-detailed-provenance.json",
+      "bytes": 554,
+      "sha256": "32d8e68cd4ba9009d5843f4ffb83a569a7b8bd52b2bff8ef761636be605aeba4"
+    },
+    {
+      "path": "attempt-3/ctest-detailed.stdout.log",
+      "bytes": 21382,
+      "sha256": "aa0c50757efcb7537fe54a7e8248c69663ae7c2a3596127e96685bf6b5482e92"
+    },
+    {
+      "path": "attempt-3/focused-tests.xml",
+      "bytes": 4054,
+      "sha256": "24ec62eafd3c30f066bc2bde929564524c180291aff4cefe34d92fd4ab613f88"
+    },
+    {
+      "path": "attempt-3/receipt.json",
+      "bytes": 138565,
+      "sha256": "772c738c8568359f662aa6dde8a212094f051467ad2580ea0f3ce2a57dfa8534"
+    },
+    {
+      "path": "build-outputs.json",
+      "bytes": 1541,
+      "sha256": "ac8df8b9ae1d116832add2840976fc4ac8ead98ad3cb2e368be527a4c5c3c7bf"
+    },
+    {
+      "path": "final-generated-config/01-final-generated-targets.log",
+      "bytes": 6623,
+      "sha256": "395ddf567a82a21e4a1eaa46cce0db73aaec7a4864383f9ecd1ce21b8dd600ca"
+    },
+    {
+      "path": "final-generated-config/receipt.json",
+      "bytes": 1765,
+      "sha256": "a77547cca5ee41023396c8e6f3a17dabb94cd83bc2de2f429b8e050d6f2231f7"
+    },
+    {
+      "path": "final-libinfo-link/01-preserve-tested-root.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-libinfo-link/02-fetch-final-root.log",
+      "bytes": 167,
+      "sha256": "7329a32ca7529f896ed227f27c45458266d6edb4a223f3f5b942f267359d7688"
+    },
+    {
+      "path": "final-libinfo-link/receipt.json",
+      "bytes": 2632,
+      "sha256": "e44ad9114d1ed4afebd9b295493328f5427c10bdf0dfa353af8178a3a3cea854"
+    },
+    {
+      "path": "final-libinfo-link-2/02-fetch-final-root.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-libinfo-link-2/03-checkout-final-root.log",
+      "bytes": 202,
+      "sha256": "2c8cba9aa3eb841488db6410dd5557939641d29919c57685544f4e9581e9c2ab"
+    },
+    {
+      "path": "final-libinfo-link-2/04-configure-final-libinfo.log",
+      "bytes": 1244,
+      "sha256": "169f5265c919fb3b3b31bd314444295b8e0229e991d8f9fadeb2cf59de46e70b"
+    },
+    {
+      "path": "final-libinfo-link-2/05-link-final-libinfo.log",
+      "bytes": 7125,
+      "sha256": "1cba11c1d7e8c81cef2eea49c1b21796efec2f3558dc328da7685da9bf4942d4"
+    },
+    {
+      "path": "final-libinfo-link-2/receipt.json",
+      "bytes": 94649,
+      "sha256": "1fd6ff98c941118949d195185626e2ed1099d7b5447399fbbb5ca4eb390e260d"
+    },
+    {
+      "path": "final-libinfo-link.py",
+      "bytes": 7140,
+      "sha256": "e7942a00a1d21e6254d3c31ab167271b10019d6662cfacfe8ff95742d7f1b926"
+    },
+    {
+      "path": "finish-focused.py",
+      "bytes": 7031,
+      "sha256": "edf4dfd7b6c0bff4e04f2144cb32aa3a028a54f0b6ab00d40e241e87f4ba7a75"
+    },
+    {
+      "path": "finish-generated-config.py",
+      "bytes": 4379,
+      "sha256": "c2b5a97a8750eb1f168ee2930df3057d66b768352894758f3427d56c3bc6beb1"
+    },
+    {
+      "path": "fixture-amend-local-merge.log",
+      "bytes": 128,
+      "sha256": "3ab5fd54eda224b86ca030138ffb3d80a2f8e49a748c8490834f5efb972aeb72"
+    },
+    {
+      "path": "fixture-amendment.json",
+      "bytes": 1903,
+      "sha256": "359add33af86a538f3450e925486e5f1cf66dc07b86b4ba44fcd125154145897"
+    },
+    {
+      "path": "fixture-preserve-checkpoint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fixture-stage-only.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 4782,
+      "sha256": "d784b2a6a0b011b4e3146072cda7d6cba03f6fd10ded7e9d23f1e639bf891e20"
+    },
+    {
+      "path": "root-checkout-frozen.log",
+      "bytes": 219,
+      "sha256": "d60dd0c255d7d8428e8335b986384e4bbb22e9e92ddc42fbbc02fbf2b79b8d7e"
+    },
+    {
+      "path": "root-checkpoint-backup.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "root-fetch-local.log",
+      "bytes": 160,
+      "sha256": "88c260ef2a7d33498e29f897d3115ddc8a285e482d7c93ade08036312cbd0495"
+    },
+    {
+      "path": "root-synchronization.json",
+      "bytes": 2149,
+      "sha256": "4c48fb249c57d7262fee1a2421ca9b3eec6d79c4e1b26d8b901429ea6cb1d55d"
+    },
+    {
+      "path": "run-focused.py",
+      "bytes": 12609,
+      "sha256": "d7169401feb7213d4cc2247cf7828e47d2630073fffe94810e1de48e7d3e7c04"
+    },
+    {
+      "path": "stdout-parts.json",
+      "bytes": 1599,
+      "sha256": "d799a92287a5737f2d32423df388838a4bb03a921e7c74b197e6f89409aa8ccf"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:624:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  624 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:642:44: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  642 |                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+27 warnings generated.
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_util.c.o
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/syslog.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/syslog.c:69:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[100%] Linking C shared library libsystem_dnssd_firstpass.dylib
+[100%] Built target system_asl_obj
+[100%] Linking C shared library libresolv-darwin_firstpass.dylib
+[100%] Built target system_dnssd_firstpass
+[100%] Built target resolv-darwin_firstpass
+[100%] Linking C shared library libsystem_kernel_firstpass.dylib
+[100%] Linking C shared library libsystem_asl_firstpass.dylib
+[100%] Built target system_asl_firstpass
+[100%] Built target system_kernel_firstpass
+[100%] Linking C shared library libsystem_info.dylib
+[100%] Built target system_info
+[  0%] Built target migcom
+[  0%] Built target stuff
+[  0%] Built target adhoc-sign
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target rtsig
+[  0%] Built target libc-x86_64
+[  0%] Built target libc-stdio_legacy
+[  0%] Built target libc-compat_legacy
+[  0%] Built target libc-stdlib_legacy
+[  0%] Built target libc-stdtime_legacy
+[  0%] Built target libc-gen_legacy
+[  0%] Built target libc-string_legacy
+[  0%] Built target libc-gdtoa_legacy
+[  0%] Built target libc-regex_legacy
+[  0%] Built target libc-locale_legacy
+[  0%] Built target libc-net_legacy
+[  0%] Built target libc-i386
+[  0%] Built target migexe
+[  0%] Built target lipo
+[  0%] Built target rtsig_h
+[  0%] Built target syslog_generate_mig_headers
+[  0%] Built target asl_ipc_user
+[  0%] Built target aslcommon
+[  0%] Built target system_blocks_obj
+[  0%] Built target system_dnssd_obj
+[  0%] Built target system_malloc_obj
+[  0%] Built target libsyscall_generate_mig_internal_headers
+[  0%] Built target libsyscall_generate_mig_headers
+[  0%] Built target kqueue
+[  0%] Built target libdispatch_shared_obj
+[  0%] Built target libsyscall_64
+[ 18%] Built target emulation
+[ 18%] Built target libsyscall_pre1050
+[ 18%] Built target platform_obj
+[ 18%] Built target platform_x86_64
+[ 18%] Built target system_pthread_obj
+[ 18%] Built target libc-db
+[ 18%] Built target libc-compat
+[ 18%] Built target libc-compat_cancelable
+[ 18%] Built target libc-emulated
+[ 18%] Built target libc-gdtoa
+[ 27%] Built target libc-gen
+[ 63%] Built target libsyscall
+[ 63%] Built target libc-gen_cancelable
+[ 63%] Built target libc-gen_noinode64
+[ 63%] Built target libc-gen_extsn
+[ 63%] Built target libc-gen_pre1050
+[ 63%] Built target libc-gmon
+[ 63%] Built target libc-os
+[ 63%] Built target libc-uuid
+[ 63%] Built target libc-util
+[ 63%] Built target libc-stdtime
+[ 72%] Built target libc-string
+[ 72%] Built target libc-sys
+[ 72%] Built target libc-sys_noinode64
+[ 72%] Built target libc-stdlib_cancelable
+[ 72%] Built target libc-stdlib_extsn
+[ 72%] Built target libc-stdlib
+[ 72%] Built target libc-stdio_extsn
+[ 72%] Built target libc-secure
+[ 72%] Built target libc-regex
+[ 72%] Built target libc-posix1e
+[ 81%] Built target libc-stdio
+[ 81%] Built target libc-nls
+[ 81%] Built target libc-net_cancelable
+[ 81%] Built target libc-net
+[ 81%] Built target libc-darwin
+[ 90%] Built target libc-locale
+[100%] Built target system_dyld_obj
+[100%] Built target compiler_rt_x86_64
+[100%] Built target system_blocks_firstpass
+[100%] Built target system_malloc_firstpass
+[100%] Built target libdispatch_shared_firstpass
+[100%] Built target system_asl_obj
+[100%] Built target libsyscall_dynamic
+[100%] Built target platform_firstpass
+[100%] Built target system_pthread_firstpass
+[100%] Built target system_dyld_firstpass
+[100%] Built target system_asl_firstpass
+[100%] Built target compiler_rt_firstpass
+[100%] Built target system_c_firstpass
+[100%] Built target system_kernel_firstpass
+[100%] Linking C shared library libsystem_dnssd.dylib
+[100%] Built target system_dnssd

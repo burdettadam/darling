@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="9"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="6"
+	timestamp="2026-12-03T17:51:22"
+	>
+	<testcase name="darlingserver_credential_pairs" classname="darlingserver_credential_pairs" time="0.00587182" status="run">
+		<properties/>
+		<system-out>CASE domain=uid name=root-no-op
+CASE domain=uid name=root-effective-to-real
+CASE domain=uid name=root-explicit-current-real
+CASE domain=uid name=root-real-only
+CASE domain=uid name=root-effective-only
+CASE domain=uid name=root-both-different
+CASE domain=uid name=root-both-same
+CASE domain=uid name=unprivileged-no-op
+CASE domain=uid name=unprivileged-swap
+CASE domain=uid name=unprivileged-real-to-effective
+CASE domain=uid name=unprivileged-effective-to-real
+CASE domain=uid name=unprivileged-unrelated-real
+CASE domain=uid name=unprivileged-unrelated-effective
+CASE domain=uid name=unprivileged-partial-rejection
+CASE domain=uid name=unprivileged-saved-only-effective
+CASE domain=gid name=root-no-op
+CASE domain=gid name=root-effective-to-real
+CASE domain=gid name=root-explicit-current-real
+CASE domain=gid name=root-real-only
+CASE domain=gid name=root-effective-only
+CASE domain=gid name=root-both-different
+CASE domain=gid name=root-both-same
+CASE domain=gid name=unprivileged-no-op
+CASE domain=gid name=unprivileged-s...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_microthread_migration" classname="darlingserver_microthread_migration" time="0.0073538" status="run">
+		<properties/>
+		<system-out>PASS migration scenario 0
+PASS migration scenario 1
+PASS migration scenario 2
+PASS migration scenario 3
+PASS migration scenario 4
+PASS migration scenario 5
+PASS migration scenario 6
+PASS suspension lock survives host handoff
+PASS stale continuation is dropped
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_blocking_offload" classname="darlingserver_blocking_offload" time="0.411727" status="run">
+		<properties/>
+		<system-out>PASS results and exceptions come back
+PASS 8 preparation allocations fail before acceptance
+PASS accepted completion and wake allocate nothing
+runBlocking, 400 ms slow     calls 100  p50    0.080 ms  p90    0.093 ms  p99    1.434 ms  max    1.434 ms
+PASS fast calls go on while blocking work runs
+PASS a signal while blocked leaves the call to finish
+PASS discarded Work, result and exception retire without a stale wake
+PASS reused stack completion preserves the replacement wait
+PASS runBlocking() with interrupts disabled runs in place
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_process_info" classname="darlingserver_process_info" time="0.0292494" status="run">
+		<properties/>
+		<system-out>PASS: six distinct IDs and the installed group list describe the same target
+PASS: snapshot identity, bitness and unused fixed capacity are initialized
+PASS: read-only snapshots release their task reference without publishing changes
+PASS: an empty installed group list stays empty
+PASS: the complete maximum group list and unsigned IDs are retained
+PASS: over-capacity state is rejected without a truncated success or modified output
+PASS: dead processes do not return stale state
+PASS: a missing current task does not return initialized-looking credentials
+PASS: after waiting, the observer reselects current task and current groups
+PASS: retired task final release runs after the Process lock is released
+PASS: exit or missing task during wait leaves the caller's output unchanged
+PASS: retired task final release runs after the Process lock is released
+PASS: exit or missing task during wait leaves the caller's output unchanged
+PASS: retired task final release runs after the Process lock is released
+PASS: exit or miss...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_exec_attempts" classname="darlingserver_exec_attempts" time="6.2334" status="run">
+		<properties/>
+		<system-out>PASS: B check-in replaces once and retires the old image's cohort
+PASS: A's delayed failure cannot consume C's checkout
+PASS: C still completes its own replacement and emits its normal exec notification
+PASS: late managed EOF callbacks and worker check-in cannot repeat replacement
+PASS: simultaneous pending attempts have distinct identities
+PASS: cancellation removes only its own current attempt
+PASS: duplicate and unknown cancellation preserve the other attempt
+PASS: successful replacement retires every old-image attempt
+PASS: all retired cohort callbacks leave the new cohort untouched
+PASS: a fully cancelled cohort cannot trigger replacement
+PASS: replacement retires its cohort before unlocked old-task cleanup
+PASS: active replacement explicitly refuses a new checkout during unlocked cleanup
+PASS: a subsequent checkout survives old-image cleanup and delayed cancellation
+PASS: the preserved checkout can complete afterward
+PASS: old attempts are retired before unlocked worker-thread retirement
+PASS: active re...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="darlingserver_exec_protocol_transport" classname="darlingserver_exec_protocol_transport" time="4.43466" status="run">
+		<properties/>
+		<system-out>PASS: the actual private carrier round-trips maximum-width identities canonically
+PASS: a short carrier destination is completely unchanged
+PASS: exact carrier capacity writes one terminator and preserves the following byte
+PASS: zero identity formatting fails without touching the destination
+PASS: missing, wrong-version, zero, noncanonical, overflowing and trailing carrier fields fail unchanged
+PASS: null carrier arguments are rejected
+PASS: carrier recognition matches the exact private environment name
+PASS: an absent environment explicitly identifies initial launch
+PASS: the actual environment parser selects one exact valid carrier
+PASS: duplicate or malformed environment carriers never fall back to initial launch
+PASS: descriptor handoff and acknowledged cancellation use matched protocol three
+PASS: the actual image parser accepts canonical FD zero and INT_MAX
+PASS: invalid or overflowing image numbers leave the caller descriptor untouched
+PASS: a short image-carrier buffer remains completely unchanged
+PA...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="mldr_exec_policy" classname="mldr_exec_policy" time="0.00129213" status="run">
+		<properties/>
+		<system-out>PASS: i386 without MH_NO_HEAP_EXECUTION: executable heap, no executable stack
+PASS: i386 with unrelated flags: executable heap
+PASS: i386 with MH_NO_HEAP_EXECUTION: nothing executable
+PASS: i386 NO_HEAP_EXECUTION|PIE: nothing executable
+PASS: x86_64 without MH_NO_HEAP_EXECUTION: nothing executable
+PASS: x86_64 with MH_NO_HEAP_EXECUTION: nothing executable
+PASS: i386 MH_ALLOW_STACK_EXECUTION: data and stack executable
+PASS: i386 MH_ALLOW_STACK_EXECUTION with MH_NO_HEAP_EXECUTION: data and stack executable
+PASS: x86_64 MH_ALLOW_STACK_EXECUTION: data and stack executable
+PASS: x86_64 MH_ALLOW_STACK_EXECUTION with MH_NO_HEAP_EXECUTION: data and stack executable
+</system-out>
+	</testcase>
+	<testcase name="mldr_exec_transition" classname="mldr_exec_transition" time="1.055" status="run">
+		<properties/>
+		<system-out>mldr: managed exec is missing its process lifetime pipe
+Failed to complete exec transition with darlingserver
+Failed to tell darlingserver about our dyld info
+Failed to tell darlingserver about our executable path
+Failed to tell darlingserver about our executable UUID
+Failed to checkin with darlingserver
+Failed to checkin with darlingserver
+Failed to checkin with darlingserver
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or duplicate __mldr_exec transition
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd descriptor
+mldr: invalid or unbound __mldr_exec_fd d...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="mldr_xnu_exec_transition" classname="mldr_xnu_exec_transition" time="0.163643" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>SOURCE /workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c sha256=b704beb12737faa0135897549660b0e4c36f8f41ad6ae08cb2ad01a7a4226188 protocol_adapter=3
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/xnu_exec_transition.c:411:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c:413:19: error: use of undeclared identifier 'SIGNAL_RESTARTABLE_SYNC'
+  413 |         set |= (1ull &lt;&lt; (SIGNAL_RESTARTABLE_SYNC-1));
+      |                          ^
+1 error generated.
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/run-xnu-exec-transition.py", line 77, in &lt;module&gt;
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/run-xnu-exec-transition.py", line 72, in main
+    subprocess.run(command, check=True, timeout=30)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang', '-std=gnu11', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-Wno-unused-function', '-Wno-unused-parameter', '-DXNU_EXECVE_INC="/tmp/darling-xnu-exec-y9txamlh/execve.inc"', '-DXNU_EXEC_PROTOCOL=3', '-I/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/include', '-I/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/include', '/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/xnu_exec_transition.c', '-o', '/tmp/darling-xnu-exec-y9txamlh/test']' returned non-zero exit status 1.
+</system-out>
+	</testcase>
+</testsuite>

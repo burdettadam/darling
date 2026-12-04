@@ -60,6 +60,7 @@ def main():
         (work / 'environment.inc').write_text(function(source, 'process_special_env') + function(source, 'unset_special_env'))
         checkin = function(source, 'checkin_process', optional=True)
         image_protocol = bool(function(source, 'load_from_fd', optional=True))
+        ptrauth_result = bool(re.search(r'static\s+bool\s+maybe_disable_ptrauth\(bool\s+arm64e\)', source))
         (work / 'registration.inc').write_text(checkin + function(source, 'setup_space'))
         (work / 'retry.inc').write_text(function(source, 'ensure_top_range_free') + function(source, 'reexec32'))
         (work / 'main.inc').write_text(function(source, 'main'))
@@ -75,7 +76,8 @@ def main():
         command = shlex.split(args.cc) + ['-std=gnu11', '-g', '-O1', '-Wall', '-Wextra', '-Werror',
                    '-pthread', '-I' + str(work), '-I' + str(staged), '-I' + str(server / 'include'),
                    '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0'),
-                   '-DMLDR_HAS_IMAGE_PROTOCOL=' + ('1' if image_protocol else '0')]
+                   '-DMLDR_HAS_IMAGE_PROTOCOL=' + ('1' if image_protocol else '0'),
+                   '-DMLDR_HAS_PTRAUTH_RESULT=' + ('1' if ptrauth_result else '0')]
         if args.sanitize:
             command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
         subprocess.run(command + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)

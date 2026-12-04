@@ -1,0 +1,405 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test",
+      "dserver_host_test"
+    ],
+    "files" : 
+    [
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/CMakeLists.txt",
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/CMakeLists.txt",
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 50,
+        "parent" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 20,
+        "parent" : 1
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 455,
+        "parent" : 3
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 20,
+        "parent" : 4
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 472,
+        "parent" : 6
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 20,
+        "parent" : 7
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 1,
+        "file" : 0,
+        "line" : 595,
+        "parent" : 9
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 20,
+        "parent" : 10
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 706,
+        "parent" : 12
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 727,
+        "parent" : 14
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 178,
+        "parent" : 16
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 181,
+        "parent" : 18
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 187,
+        "parent" : 20
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 0,
+        "file" : 2,
+        "line" : 509,
+        "parent" : 22
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 0,
+        "file" : 2,
+        "line" : 515,
+        "parent" : 24
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 2,
+      "command" : 
+      [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/dserver_credential_pairs_test"
+      ],
+      "name" : "darlingserver_credential_pairs",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 25.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 5,
+      "command" : 
+      [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/dserver_microthread_migration_test"
+      ],
+      "name" : "darlingserver_microthread_migration",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 8,
+      "command" : 
+      [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/dserver_blocking_offload_test"
+      ],
+      "name" : "darlingserver_blocking_offload",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 11,
+      "command" : 
+      [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/dserver_process_info_test"
+      ],
+      "name" : "darlingserver_process_info",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 25.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 13,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/run-exec-attempts.sh",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+      ],
+      "name" : "darlingserver_exec_attempts",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 30.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 15,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/run-exec-protocol-transport.sh",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/..",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+      ],
+      "name" : "darlingserver_exec_protocol_transport",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 30.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 17,
+      "command" : 
+      [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/startup/mldr/mldr_exec_policy_test"
+      ],
+      "name" : "mldr_exec_policy",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/startup/mldr"
+        }
+      ]
+    },
+    {
+      "backtrace" : 19,
+      "command" : 
+      [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/run-exec-transition.py",
+        "--source-root",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "--cc",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "name" : "mldr_exec_transition",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 30.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/startup/mldr"
+        }
+      ]
+    },
+    {
+      "backtrace" : 21,
+      "command" : 
+      [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/run-xnu-exec-transition.py",
+        "--cc",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "name" : "mldr_xnu_exec_transition",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/startup/mldr"
+        }
+      ]
+    },
+    {
+      "backtrace" : 23,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/../../../tests/credential-client/run-host.sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "pairs"
+      ],
+      "name" : "xnu_credential_pairs_client",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/xnu/darling/src/libsystem_kernel/emulation"
+        }
+      ]
+    },
+    {
+      "backtrace" : 25,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/../../../tests/process-info/run-host.sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "name" : "xnu_process_info_credentials",
+      "properties" : 
+      [
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/xnu/darling/src/libsystem_kernel/emulation"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

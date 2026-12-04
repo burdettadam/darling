@@ -1,0 +1,106 @@
+[  0%] Built target rtsig
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target rtsig_h
+[  0%] Built target migcom
+[  0%] Built target migexe
+[  0%] Built target kernel_mig_generate
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/init.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/misc.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/locks.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/memory.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task-credentials.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/thread.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/traps.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/src/thread.c:19:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/systm.h:110:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/kqchan.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/semaphore.c.o
+1 warning generated.
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/psynch.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/condvar.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/src/psynch.c:8:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+1 warning generated.
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/debug.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/fileport.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/mach_sq.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_kobject.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/sync_sema.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_kmsg.c.o
+[  0%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_msg.c.o
+[  0%] Linking CXX static library libdarlingserver_duct_tape.a
+[100%] Built target darlingserver_duct_tape
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/registry.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-filesystem.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-fork.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/thread.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/kqchan.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/async-writer.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/system-config.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/platform-identity.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/iosurface.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/code-signing.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/run-mode.cpp.o
+[100%] Linking CXX executable darlingserver
+[100%] Built target darlingserver
+Built target generate_dserver_rpc_wrappers
+Built target rtsig
+Built target rtsig_h
+Building C object src/startup/mldr/CMakeFiles/mldr_dserver_rpc.dir/__/__/external/darlingserver/src/rpc.c.o
+Linking C static library libmldr_dserver_rpc.a
+Built target mldr_dserver_rpc
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/mldr.c.o
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/socket_bitmap.c.o
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/interpreter_path.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/mldr.c:548:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/exec_policy.c.o
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/elfcalls/elfcalls.c.o
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/elfcalls/threads.c.o
+4 warnings generated.
+Linking C executable mldr
+Built target mldr

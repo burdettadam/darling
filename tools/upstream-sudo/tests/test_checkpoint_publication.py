@@ -13,6 +13,8 @@ import unittest
 
 
 HELPER = Path(__file__).resolve().parents[1] / "prepare-checkpoint-publication.py"
+FACTORY = HELPER.with_name("publish-checkpoint.js")
+DRIVER = Path(__file__).with_name("checkpoint_publication_driver.js")
 
 
 class CheckpointPublication(unittest.TestCase):
@@ -72,6 +74,76 @@ class CheckpointPublication(unittest.TestCase):
         return self.cli("advance", self.plan_path, "--batch", number,
                         "--plan-sha256", plan["plan_sha256"], "--tree",
                         tree or plan["payloads"][number]["expected_tree"], succeeds=succeeds)
+
+    def merge_candidate(self, zero_change=False):
+        # Put the earlier file/directory transition in shared history; this
+        # fixture tests merge transport, not Git's octopus strategy for D/F conflicts.
+        fork = self.commit
+        (self.repo / "active-branch-note").write_text("First-parent work.\n")
+        self.git("add", "--", "active-branch-note")
+        self.git("commit", "-qm", "active branch")
+        first = self.git("rev-parse", "HEAD").decode().strip()
+        incoming = []
+        for number in range(2):
+            self.git("checkout", "-qb", "incoming-" + str(number), fork)
+            if number == 0:
+                (self.repo / "upstream-binary").write_bytes(b"\xff\x00\x80upstream\n" * 64)
+                (self.repo / "upstream-large").write_bytes(b"upstream large body\n" * 70000)
+                self.git("add", "--", "upstream-binary", "upstream-large")
+            else:
+                (self.repo / "second-parent-only").write_text("Only the third parent has this blob.\n")
+                self.git("add", "--", "second-parent-only")
+            self.git("commit", "-qm", "upstream " + str(number))
+            incoming.append(self.git("rev-parse", "HEAD").decode().strip())
+        self.git("checkout", "-qb", "active", first)
+        strategy = ["-s", "ours"] if zero_change else []
+        self.git("merge", "--no-ff", "-qm", "Merge upstream parents", *strategy, *incoming)
+        if not zero_change:
+            (self.repo / "merge-note").write_text("Authored merge resolution.\n")
+            self.git("add", "merge-note")
+            self.git("commit", "--amend", "--no-edit", "-q")
+        self.parent = first
+        self.commit = self.git("rev-parse", "HEAD").decode().strip()
+        self.assertEqual(self.git("show", "-s", "--format=%P", self.commit).decode().split(), [first, *incoming])
+        return incoming
+
+    def remote(self, plan, all_parents=True):
+        remote = self.directory / "remote.git"
+        subprocess.check_call(["git", "init", "--bare", "-q", str(remote)])
+        self.git("config", "user.name", "Publication remote", directory=remote)
+        self.git("config", "user.email", "remote@example.invalid", directory=remote)
+        parents = plan.get("parents", [{"sha": plan["parent"]}])
+        for parent in parents if all_parents else parents[:1]:
+            self.git("fetch", "-q", str(self.repo), parent["sha"], directory=remote)
+        self.git("update-ref", "refs/heads/active", plan["parent"], directory=remote)
+        return remote
+
+    def orchestrate(self, remote, plan, fault=None):
+        parents = plan.get("parents", [])
+        config = {"repository": "fixture/publication", "branch": "active",
+                  "directory": str(self.plan_path), "remote": str(remote),
+                  "helper": str(HELPER), "factory": str(FACTORY), "fault": fault}
+        if len(parents) > 1:
+            config.update(extraParent=parents[1]["sha"], extraTree=parents[1]["tree"])
+        filename = self.directory / "driver-config.json"
+        filename.write_text(json.dumps(config))
+        result = subprocess.run(["node", str(DRIVER), str(filename)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def replace_plan(self, plan):
+        plan.pop("plan_sha256", None)
+        raw = json.dumps(plan, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+        plan["plan_sha256"] = hashlib.sha256(raw).hexdigest()
+        (self.plan_path / "prepared.json").write_text(json.dumps(plan))
+        journal_path = self.plan_path / "tree-progress.json"
+        journal = json.loads(journal_path.read_bytes())
+        journal.update(version=plan["version"], plan_sha256=plan["plan_sha256"])
+        journal_path.write_text(json.dumps(journal))
+
+    def assert_no_mutations(self, result):
+        self.assertFalse(result["ok"], result)
+        self.assertFalse([call for call in result["calls"] if call["kind"] != "fetch"], result)
 
     def test_real_tree_transport_and_resume(self):
         plan = self.prepare("--batch-bytes", 16384)
@@ -186,6 +258,141 @@ class CheckpointPublication(unittest.TestCase):
                     joined.extend(decoded)
                 self.assertEqual(hashlib.sha256(joined).hexdigest(), metadata["sha256"])
             self.acknowledgment(plan, number)
+
+    def test_merge_reuses_all_parent_blobs_and_publishes_ordered_parents(self):
+        self.merge_candidate()
+        plan = self.prepare("--max-payload-bytes", 16384)
+        self.assertEqual(plan["version"], 3)
+        self.assertEqual(len(plan["parents"]), 3)
+        self.assertGreater(plan["content_bytes_without_reuse"], 1048576)
+        self.assertEqual(plan["unique_new_blobs"], 1)
+        self.assertEqual(plan["content_bytes_transmitted"], len(b"Authored merge resolution.\n"))
+        contents = [entry["path"] for payload in plan["payloads"]
+                    for entry in json.loads((self.plan_path / payload["file"]).read_bytes()) if "content" in entry]
+        self.assertEqual(contents, ["merge-note"])
+        remote = self.remote(plan)
+        result = self.orchestrate(remote, plan)
+        self.assertTrue(result["ok"], result)
+        sha = result["value"]["published"]
+        self.assertEqual(self.git("rev-parse", sha + "^{tree}", directory=remote).decode().strip(), plan["expected_tree"])
+        self.assertEqual(self.git("show", "-s", "--format=%P", sha, directory=remote).decode().split(),
+                         [parent["sha"] for parent in plan["parents"]])
+        self.assertEqual(self.git("show", sha + ":upstream-binary", directory=remote), b"\xff\x00\x80upstream\n" * 64)
+        self.assertEqual(result["value"]["parents"], plan["parents"])
+        receipt = json.loads((self.plan_path / "remote-commit.json").read_bytes())
+        self.assertEqual(receipt["parents"], plan["parents"])
+        self.assertEqual([call["expected_sha"] for call in result["calls"] if call["kind"] == "ref"], [plan["parent"]])
+        resumed = self.orchestrate(remote, plan)
+        self.assertTrue(resumed["ok"], resumed)
+        self.assertTrue(all(call["kind"] == "fetch" for call in resumed["calls"]), resumed)
+
+    def test_wrong_first_parent_refuses_before_creating_plan(self):
+        incoming = self.merge_candidate()
+        message = self.cli("prepare", self.repo, self.commit, incoming[0], self.plan_path, succeeds=False)
+        self.assertIn("supplied first parent", message)
+        self.assertFalse(self.plan_path.exists())
+
+    def test_zero_change_merge_creates_commit_without_tree_transfer(self):
+        self.merge_candidate(zero_change=True)
+        plan = self.prepare()
+        self.assertEqual((plan["files"], plan["chunks"], plan["payload_bytes"]), (0, 0, 0))
+        self.assertEqual(plan["base_tree"], plan["expected_tree"])
+        remote = self.remote(plan)
+        result = self.orchestrate(remote, plan)
+        self.assertTrue(result["ok"], result)
+        self.assertFalse(any(call["kind"] == "tree" for call in result["calls"]), result)
+        self.assertEqual([call["parents"] for call in result["calls"] if call["kind"] == "commit"],
+                         [[parent["sha"] for parent in plan["parents"]]])
+
+    def test_parent_binding_tamper_and_structural_errors_refuse(self):
+        self.merge_candidate()
+        plan = self.prepare()
+        original = json.dumps(plan)
+        changed = json.loads(original)
+        changed["parents"][1:] = reversed(changed["parents"][1:])
+        (self.plan_path / "prepared.json").write_text(json.dumps(changed))
+        self.assertIn("fingerprint", self.cli("status", self.plan_path, succeeds=False))
+        variants = [None, [], list(reversed(plan["parents"])),
+                    [plan["parents"][0], plan["parents"][0]],
+                    [{"sha": plan["parent"]}],
+                    [dict(plan["parents"][0], tree="0" * 40)]]
+        for bindings in variants:
+            with self.subTest(bindings=bindings):
+                changed = json.loads(original)
+                if bindings is None:
+                    changed.pop("parents")
+                else:
+                    changed["parents"] = bindings
+                self.replace_plan(changed)
+                before = (self.plan_path / "tree-progress.json").read_bytes()
+                self.cli("status", self.plan_path, succeeds=False)
+                self.acknowledgment(changed, 0, succeeds=False)
+                self.assertEqual((self.plan_path / "tree-progress.json").read_bytes(), before)
+        changed = json.loads(original)
+        changed["version"] = 2
+        self.replace_plan(changed)
+        self.assertIn("cannot declare merge parents", self.cli("status", self.plan_path, succeeds=False))
+
+    def test_destination_parent_preflight_precedes_every_mutation(self):
+        self.merge_candidate()
+        plan = self.prepare()
+        remote = self.remote(plan, all_parents=False)
+        journal = (self.plan_path / "tree-progress.json").read_bytes()
+        self.assert_no_mutations(self.orchestrate(remote, plan))
+        for parent in plan["parents"][1:]:
+            self.git("fetch", "-q", str(self.repo), parent["sha"], directory=remote)
+        for fault in ("parent-tree", "missing-tree"):
+            with self.subTest(fault=fault):
+                self.assert_no_mutations(self.orchestrate(remote, plan, fault))
+        self.git("update-ref", "refs/heads/active", plan["parents"][1]["sha"], directory=remote)
+        self.assert_no_mutations(self.orchestrate(remote, plan))
+        self.assertEqual((self.plan_path / "tree-progress.json").read_bytes(), journal)
+        self.assertFalse((self.plan_path / "remote-commit.json").exists())
+
+    def test_commit_readback_and_receipt_require_exact_ordered_parents(self):
+        self.merge_candidate()
+        plan = self.prepare()
+        remote = self.remote(plan)
+        receipt_file = self.plan_path / "remote-commit.json"
+        for fault in ("reordered-readback", "missing-readback", "wrong-readback"):
+            with self.subTest(fault=fault):
+                receipt_file.unlink(missing_ok=True)
+                result = self.orchestrate(remote, plan, fault)
+                self.assertFalse(result["ok"], result)
+                self.assertIn("ordered parents", result["error"])
+                self.assertFalse(any(call["kind"] == "ref" for call in result["calls"]), result)
+                self.assertEqual(self.git("rev-parse", "refs/heads/active", directory=remote).decode().strip(), plan["parent"])
+        receipt = json.loads(receipt_file.read_bytes())
+        for bindings in (None, [receipt["parents"][0], *reversed(receipt["parents"][1:])]):
+            changed = dict(receipt)
+            if bindings is None:
+                changed.pop("parents")
+            else:
+                changed["parents"] = bindings
+            receipt_file.write_text(json.dumps(changed))
+            self.assert_no_mutations(self.orchestrate(remote, plan))
+        receipt_file.write_text(json.dumps(receipt))
+        result = self.orchestrate(remote, plan)
+        self.assertTrue(result["ok"], result)
+        self.assertFalse(any(call["kind"] in ("tree", "commit") for call in result["calls"]), result)
+
+    def test_legacy_v2_plan_and_receipt_resume_without_rewriting_plan(self):
+        plan = self.prepare()
+        plan["version"] = 2
+        plan.pop("parents")
+        self.replace_plan(plan)
+        original = (self.plan_path / "prepared.json").read_bytes()
+        remote = self.remote(plan)
+        result = self.orchestrate(remote, plan, "update")
+        self.assertFalse(result["ok"], result)
+        receipt_path = self.plan_path / "remote-commit.json"
+        receipt = json.loads(receipt_path.read_bytes())
+        receipt.pop("parents")  # Exact shape written by the previous v2 factory.
+        receipt_path.write_text(json.dumps(receipt))
+        result = self.orchestrate(remote, plan)
+        self.assertTrue(result["ok"], result)
+        self.assertFalse(any(call["kind"] in ("tree", "commit") for call in result["calls"]), result)
+        self.assertEqual((self.plan_path / "prepared.json").read_bytes(), original)
 
     def test_legacy_plan_is_never_rewritten(self):
         self.plan_path.mkdir()

@@ -1,0 +1,11 @@
+{
+  "name": "loader-initial",
+  "argv": [
+    "python3",
+    "-B",
+    "tests/mldr/run-exec-transition.py"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 0.316,
+  "log_sha256": "38204544b39e7f4311b013b9a2b15f0b78f9bcd3e297a0e879b936251c7088ac"
+}

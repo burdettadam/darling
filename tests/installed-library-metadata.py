@@ -16,6 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 # A test-only source selector permits an exact archived predecessor comparison.
 # The installation harness and API controls still use the current modules.
 SOURCE_ROOT = Path(os.environ.get('DARLING_LIBRARY_INSTALL_SOURCE_ROOT', ROOT)).resolve()
+SOURCE_BUILD = (SOURCE_ROOT / 'src/CMakeLists.txt').read_text()
+# The selected root now replaces the local shim with the public Bonjour client.
+# Archived predecessor comparisons retain their actual local shim producer.
+DNSSD_PRODUCER = ('external/mDNSResponder' if re.search(
+    r'(?m)^darling_add_unit\(core external/mDNSResponder\)', SOURCE_BUILD)
+    else 'lib/system/dnssd')
+DNSSD_SOURCE = Path(os.environ.get('DARLING_DNSSD_SOURCE_ROOT',
+                                 SOURCE_ROOT / 'src' / DNSSD_PRODUCER)).resolve()
 
 
 def load(name, path):
@@ -35,7 +43,7 @@ LIBRARIES = (
     ('duct/src', 'core', 'system_duct', 'libsystem_duct.dylib', 'usr/lib/system'),
     ('launchd/liblaunch', 'core', 'launch', 'liblaunch.dylib', 'usr/lib/system'),
     ('lib/libdiskunlock', 'core', 'DiskUnlock', 'libDiskUnlock.dylib', 'usr/lib'),
-    ('lib/system/dnssd', 'core', 'system_dnssd', 'libsystem_dnssd.dylib', 'usr/lib/system'),
+    (DNSSD_PRODUCER, 'core', 'system_dnssd', 'libsystem_dnssd.dylib', 'usr/lib/system'),
     ('libcache', 'core', 'libcache', 'libcache.dylib', 'usr/lib/system'),
     ('libgcc', 'core', 'gcc_s', 'libgcc_s.1.dylib', 'usr/lib'),
     ('libm', 'core', 'system_m', 'libsystem_m.dylib', 'usr/lib/system'),
@@ -146,6 +154,12 @@ class InstalledLibraryMetadata(unittest.TestCase):
         end = source.index('\n# Optional:', start)
         return source[start:end] + '\n'
 
+    def dnssd_hook(self):
+        start = SOURCE_BUILD.index('darling_add_unit(core external/mDNSResponder)\n')
+        start += len('darling_add_unit(core external/mDNSResponder)\n')
+        end = SOURCE_BUILD.index('darling_add_unit(core external/libsystem)\n', start)
+        return SOURCE_BUILD[start:end] + '\n'
+
     def wrapper_prelude(self):
         # Keep wrap_elf's actual generated-source command. A tiny native wrapgen
         # writes compilable C instead of inspecting a host ELF library.
@@ -172,7 +186,8 @@ class InstalledLibraryMetadata(unittest.TestCase):
             component = selected[0][1]
             if not macho or (component != 'core' and not cli):
                 continue
-            text = (SOURCE_ROOT / 'src' / producer / 'CMakeLists.txt').read_text()
+            source = DNSSD_SOURCE if producer == DNSSD_PRODUCER else SOURCE_ROOT / 'src' / producer
+            text = (source / 'CMakeLists.txt').read_text()
             targets = {row[2] for row in selected}
             body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ' + component + ')\n'
             if producer == 'xtrace':
@@ -198,6 +213,10 @@ class InstalledLibraryMetadata(unittest.TestCase):
                     found |= installed
                     body += command + '\n'
             self.assertEqual(found, targets)
+            if producer == 'external/mDNSResponder':
+                # Its unchanged native TARGETS install remains the producer;
+                # exercise the actual root policy hook after that install.
+                body += self.dnssd_hook()
             # Only these two producers' aliases belong to the selected library
             # family. xcselect's neighboring compiler-shim aliases are separate
             # outputs, just like its neighboring programs and xtrace's script.
@@ -258,7 +277,14 @@ class InstalledLibraryMetadata(unittest.TestCase):
                                 self.assertFalse(native_path.exists() or native_path.is_symlink())
                             continue
                         observed = native_path.lstat()
-                        self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+                        # The external Bonjour producer uses CMake's ordinary
+                        # shared-library install permissions, unlike the old
+                        # explicit-mode shim helper. Guest mode 0755 remains authored
+                        # independently and is checked against the catalog below.
+                        native_mode = (0o644 if DNSSD_PRODUCER == 'external/mDNSResponder'
+                                       and path == 'usr/lib/system/libsystem_dnssd.dylib'
+                                       else int(entry['mode'], 8))
+                        self.assertEqual(stat.S_IMODE(observed.st_mode), native_mode, path)
                         self.assertEqual((observed.st_uid, observed.st_gid), (os.getuid(), os.getgid()))
                         if entry['type'] == 'file':
                             self.assertTrue(stat.S_ISREG(observed.st_mode))
@@ -470,6 +496,13 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 self.assertEqual(len(all_entries), count)
                 self.assertEqual('usr/lib/darling/libxtrace.dylib' in all_entries, cli and x86 and macho)
                 self.assertEqual('usr/lib/native/libdbus.dylib' in all_entries, cli and macho)
+
+    def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
+        if DNSSD_PRODUCER != 'external/mDNSResponder':
+            self.skipTest('archived predecessor has no imported Bonjour producer')
+        body = 'set(DARLING_PREBUILT_UNITS core)\n' + self.dnssd_hook()
+        project = self.configure(body)
+        self.assertFalse(list((project.build / 'guest-metadata').glob('*.json')))
 
     def test_wrapper_custom_destination_and_generated_source_keep_component(self):
         body = (self.wrapper_prelude() + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME custom)\n'

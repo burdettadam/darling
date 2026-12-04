@@ -1,0 +1,21 @@
+Building C object src/startup/mldr/CMakeFiles/mldr_exec_policy_test.dir/exec_policy.c.o
+Linking C executable mldr_exec_policy_test
+Built target mldr_exec_policy_test
+Generating generated/blocking_offload.inc
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_blocking_offload_test.dir/host/blocking_offload_test.cpp.o
+Linking CXX executable dserver_blocking_offload_test
+Built target dserver_blocking_offload_test
+Generating generated/microthread.inc
+Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_microthread_migration_test.dir/host/microthread_migration_test.cpp.o
+Linking CXX executable dserver_microthread_migration_test
+Built target dserver_microthread_migration_test
+[100%] Built target dserver_test_rpc
+[100%] Generating generated/process_info_snapshot.inc, generated/process_info_call.inc
+[100%] Building CXX object src/external/darlingserver/tests/CMakeFiles/dserver_process_info_test.dir/host/process_info_test.cpp.o
+[100%] Building C object src/external/darlingserver/tests/CMakeFiles/dserver_process_info_test.dir/__/duct-tape/src/task-credentials.c.o
+[100%] Linking CXX executable dserver_process_info_test
+[100%] Built target dserver_process_info_test
+Building C object src/external/darlingserver/tests/CMakeFiles/dserver_credential_pairs_test.dir/host/credential_pairs_test.c.o
+Building C object src/external/darlingserver/tests/CMakeFiles/dserver_credential_pairs_test.dir/__/duct-tape/src/task-credentials.c.o
+Linking C executable dserver_credential_pairs_test
+Built target dserver_credential_pairs_test

@@ -122,7 +122,9 @@ class ResourceMetadata(unittest.TestCase):
         producer = 'libc' if family == 'libc-locales' else FAMILIES[family][1]
         expression = (r'(?m)^([ \t]*darling_declare_guest_resource_metadata\(FAMILY '
                       + re.escape(family) + r' COMPONENT "\$\{CMAKE_INSTALL_DEFAULT_COMPONENT_NAME\}"\)\n)'
-                      + r'[ \t]*add_subdirectory\(external/' + re.escape(producer) + r'\)')
+                      + r'(?:[ \t]*endif\(\)\n)?'
+                      + r'[ \t]*(?:add_subdirectory\(|darling_add_unit\(core )external/'
+                      + re.escape(producer) + r'\)')
         match = re.search(expression, source)
         # An exact previous root has no hook. Let it install the real producer
         # and reach missing-declaration assertions, not a fixture setup error.

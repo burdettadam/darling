@@ -1,0 +1,1625 @@
+{
+  "root_worktree": "/workspace/scratch/8c7f57c41726/darling",
+  "root_head_at_inventory": "db8e943651d6d0407481b6401b5c73d8870c0de5",
+  "normal_source": "/workspace/scratch/77906fa79d60/normal-cli-source",
+  "normal_root_fixed": "5658f64c8a107b379f1a7426ffc3e418883270e2",
+  "reserve_bytes": 3221225472,
+  "minimum_free_bytes": 5012774912,
+  "excluded": [
+    "darlingserver",
+    "xnu",
+    "Libinfo",
+    "swift",
+    "WebKit",
+    "metal",
+    "iokitd"
+  ],
+  "providers": [
+    {
+      "name": "IOKitUser",
+      "path": "src/external/IOKitUser",
+      "before": "e801ff94c435ea81edfae95109e07c2e571fd8a1",
+      "selected": "10e3f17273f566b66d0cb8a6b6c5728931dff80c",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "e801ff94c435ea81edfae95109e07c2e571fd8a1",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/IOKitUser-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "10e3f17273f566b66d0cb8a6b6c5728931dff80c:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/IOKitUser-fetch.log",
+          "exit_code": 0,
+          "seconds": 7.76,
+          "sha256": "1ac0663f6bf78890d00276b88ae96b9f9391b54d58b15bccf6e9da7e0fe10a53"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "10e3f17273f566b66d0cb8a6b6c5728931dff80c"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/IOKitUser-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "99afd9f38c383497edcdd3bb25b0c62dc1be0b37",
+      "selected_tree": "255231b2ca94072611ef2afefad9437c12edccd8",
+      "free_bytes_after": 5048922112
+    },
+    {
+      "name": "cfnetwork",
+      "path": "src/external/cfnetwork",
+      "before": "5eab10f18d0e5e26ea24acfb3d33b6ae4d8608b0",
+      "selected": "3c2b186a8dcec6afdacfe786ce865c0d5252ffb0",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cfnetwork",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "5eab10f18d0e5e26ea24acfb3d33b6ae4d8608b0",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/cfnetwork-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cfnetwork",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "3c2b186a8dcec6afdacfe786ce865c0d5252ffb0:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/cfnetwork-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.506,
+          "sha256": "6b25d9a865769ab10796265030fd6b53b6298e4e08e17fc170f6940d9a241a7f"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cfnetwork",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "3c2b186a8dcec6afdacfe786ce865c0d5252ffb0"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/cfnetwork-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.254,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "db5a76b065bac5f7a8eb38dbee465c69341890b3",
+      "selected_tree": "a50736d187d21ab0d1d7708f1318798b6b54bb55",
+      "free_bytes_after": 5048459264
+    },
+    {
+      "name": "cocotron",
+      "path": "src/external/cocotron",
+      "before": "06111ac2249cedbc50247d06f35e6a8fe023f78d",
+      "selected": "6d1e804505bc931bd71e7a61ce5ae9219d0eca6e",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cocotron",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "06111ac2249cedbc50247d06f35e6a8fe023f78d",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/cocotron-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cocotron",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "6d1e804505bc931bd71e7a61ce5ae9219d0eca6e:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/cocotron-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.506,
+          "sha256": "707561891a7a0cbaf6153ed828ec27555c6fedbe13e3021231bc332d30be7adf"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cocotron",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "6d1e804505bc931bd71e7a61ce5ae9219d0eca6e"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/cocotron-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "6881a24625c0ea2a72395923941e5b9770d88f07",
+      "selected_tree": "1856c34de789d6255f49b6f8d3272c68c4d68bd9",
+      "free_bytes_after": 5045469184
+    },
+    {
+      "name": "configd",
+      "path": "src/external/configd",
+      "before": "77cd0bfe4b201454a9997dad344d1e9f769057ad",
+      "selected": "b9749ed01e67a3a79a1ce3b4163aea0645dd0762",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/configd",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "77cd0bfe4b201454a9997dad344d1e9f769057ad",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/configd-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/configd",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "b9749ed01e67a3a79a1ce3b4163aea0645dd0762:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/configd-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.506,
+          "sha256": "41a38b8d387386dfe9090ccc2441e5db30be8f7cc7110ae2e76aee2fdfef227a"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/configd",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "b9749ed01e67a3a79a1ce3b4163aea0645dd0762"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/configd-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "e86c19f938b9d502a112fc65ad0dfd9ec9866a63",
+      "selected_tree": "8c2adcbb6aa6a0f6b20b14c5230aad30d89bdac7",
+      "free_bytes_after": 5045366784
+    },
+    {
+      "name": "corecrypto",
+      "path": "src/external/corecrypto",
+      "before": "48bcf3f2f4df8a45db93672aedfe35c95ff0bc9a",
+      "selected": "00f15f513d629a39b7986b2772b36778d8809d5d",
+      "state": "complete",
+      "source_use": "opaque-checkout-only",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corecrypto",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "48bcf3f2f4df8a45db93672aedfe35c95ff0bc9a",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/corecrypto-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corecrypto",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "00f15f513d629a39b7986b2772b36778d8809d5d:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/corecrypto-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.755,
+          "sha256": "ee1ad43b548e2100304738abd929409254ca8cdd41582c1e45c1d8c0d4f7867f"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corecrypto",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "00f15f513d629a39b7986b2772b36778d8809d5d"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/corecrypto-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "cd8a72714e3745d7b25a396a882a67ecde65e394",
+      "selected_tree": "13f812acef6ab4147c0790dfea7d09913e0b0183",
+      "free_bytes_after": 5043044352
+    },
+    {
+      "name": "corefoundation",
+      "path": "src/external/corefoundation",
+      "before": "59d8b2beae29fe1a3091ee7d5407569331bbc294",
+      "selected": "ff2f0f8ea739198e729494f55054241b0a941226",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "59d8b2beae29fe1a3091ee7d5407569331bbc294",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/corefoundation-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "ff2f0f8ea739198e729494f55054241b0a941226:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/corefoundation-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.755,
+          "sha256": "afdb71bbaf5650a692f73bd79f326c23c1754a2976674ece43a9e5d17f965617"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/corefoundation",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "ff2f0f8ea739198e729494f55054241b0a941226"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/corefoundation-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "c15841dfcf1705a43b306a89f0775141ba194a83",
+      "selected_tree": "d0ef9c15ef458b1325ee99ca5fbfd3981b6b19b0",
+      "free_bytes_after": 5042364416
+    },
+    {
+      "name": "dyld",
+      "path": "src/external/dyld",
+      "before": "1f72be0e56a935db2ac2c92f2355f9707a2b3fac",
+      "selected": "ab752f9424917d2ea0faecc563c354a15ad4c3c2",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "1f72be0e56a935db2ac2c92f2355f9707a2b3fac",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/dyld-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "ab752f9424917d2ea0faecc563c354a15ad4c3c2:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/dyld-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.757,
+          "sha256": "b545ce5221fbb6beb708804220549f41cf5ab5ad8c2c7fbf7f7bc5c95ab9ba9a"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dyld",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "ab752f9424917d2ea0faecc563c354a15ad4c3c2"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/dyld-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.252,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "9780669525f411abc98921c3de90a83dec2c838a",
+      "selected_tree": "1ec066c6a4e590c2fb3221555c4b9e6d442904cc",
+      "free_bytes_after": 5041676288
+    },
+    {
+      "name": "file_cmds",
+      "path": "src/external/file_cmds",
+      "before": "92fa2c276519b7d9446e8f5fb975081fdbfd04df",
+      "selected": "faa0d0e8b55a34a5d0ef262e68470ac4053995c3",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "92fa2c276519b7d9446e8f5fb975081fdbfd04df",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/file_cmds-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "faa0d0e8b55a34a5d0ef262e68470ac4053995c3:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/file_cmds-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.006,
+          "sha256": "909a6ff41a5b134fab2b89f9c85f1226feddf35b20b73f868ca81a078e5fd174"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/file_cmds",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "faa0d0e8b55a34a5d0ef262e68470ac4053995c3"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/file_cmds-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "c86959dfc2d0bee77e7e1b0bd13ac195459b5eb5",
+      "selected_tree": "9b9c7a304fcdab1b610867766b23286112c68994",
+      "free_bytes_after": 5040242688
+    },
+    {
+      "name": "foundation",
+      "path": "src/external/foundation",
+      "before": "df3da5671e48229653108b40f1164d7a2dcff7ef",
+      "selected": "41f55810cae6bf504ea65640960d484188b63aff",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "df3da5671e48229653108b40f1164d7a2dcff7ef",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/foundation-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "41f55810cae6bf504ea65640960d484188b63aff:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/foundation-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.006,
+          "sha256": "0d4453394fda7427198bb2f2112590bf3ead306445fbc0954555cb8303d0ed57"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/foundation",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "41f55810cae6bf504ea65640960d484188b63aff"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/foundation-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "37590d68acfd1d966e3d88d88999e096b73cb800",
+      "selected_tree": "fc802392bbd037471bb8b9bc6cd1cb5933ba1548",
+      "free_bytes_after": 5039923200
+    },
+    {
+      "name": "less",
+      "path": "src/external/less",
+      "before": "a6bc77c8e72aaa35da92b903172a70eaa4ef78fa",
+      "selected": "e7bc6ea753e554b1672c6284a754e0b32382ab45",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "a6bc77c8e72aaa35da92b903172a70eaa4ef78fa",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/less-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "e7bc6ea753e554b1672c6284a754e0b32382ab45:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/less-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.008,
+          "sha256": "06c8be03483d3271026158e43780c2e56b885ebd38732fb88d31881509e5a550"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/less",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "e7bc6ea753e554b1672c6284a754e0b32382ab45"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/less-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "b398fff6d2fc35a84e63e1c9addc641ba919eeff",
+      "selected_tree": "cc163fac0e4b5bfaf2cca2b6cb1e07be712c853b",
+      "free_bytes_after": 5029089280
+    },
+    {
+      "name": "libc",
+      "path": "src/external/libc",
+      "before": "9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+      "selected": "47cb739db04b209e0f6d981dbaaadc3f685dc363",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libc",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libc-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libc",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "47cb739db04b209e0f6d981dbaaadc3f685dc363:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libc-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.758,
+          "sha256": "fcaf8a37f188bbe770986cd4252c83a23bd867b85615a5e590c065f18c7a2d36"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libc",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "47cb739db04b209e0f6d981dbaaadc3f685dc363"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libc-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "344cd93ebdff0095e777aa0104db212fed595aa2",
+      "selected_tree": "7159489afe00b0f0c98103a0b2c605dc360926ea",
+      "free_bytes_after": 5028814848
+    },
+    {
+      "name": "libclosure",
+      "path": "src/external/libclosure",
+      "before": "34adc6a6ae0e77644c8dc7bf3055d2d542db9b22",
+      "selected": "edf9cfe6580f5a73278453112504457bba5286e9",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "34adc6a6ae0e77644c8dc7bf3055d2d542db9b22",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libclosure-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "edf9cfe6580f5a73278453112504457bba5286e9:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libclosure-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.255,
+          "sha256": "2a054c524f3b34e1d6fea97aafc963a4fd3c9dd5f010b5425bab25d8d5f1ea01"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "edf9cfe6580f5a73278453112504457bba5286e9"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libclosure-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "e92e0002f0ba56b97a232b2f0a4665740b50ba4f",
+      "selected_tree": "bdaedce4967cd8cd3024bc3ea0f4398eb8aae2bc",
+      "free_bytes_after": 5028753408
+    },
+    {
+      "name": "libdispatch",
+      "path": "src/external/libdispatch",
+      "before": "15861eab00bd0479a263be4688aa20b2b5be1013",
+      "selected": "68a6c66eb8ace7b0ba0cdf3616c16662e2f60f73",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "15861eab00bd0479a263be4688aa20b2b5be1013",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libdispatch-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "68a6c66eb8ace7b0ba0cdf3616c16662e2f60f73:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libdispatch-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.255,
+          "sha256": "788c1dd34daf4680fc15a969df19d535df511f4df241b896a42890b3f82e6f51"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "68a6c66eb8ace7b0ba0cdf3616c16662e2f60f73"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libdispatch-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.254,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "cebf82efb8792a887a2e9a1822313476b7fb661f",
+      "selected_tree": "a443d4cc7ee0c8bdc9d7311dd2b6404d211fa040",
+      "free_bytes_after": 5028696064
+    },
+    {
+      "name": "libnetwork",
+      "path": "src/external/libnetwork",
+      "before": "f6fad30d74d0d00cb70bdc00f31521556097c94d",
+      "selected": "c49b1cac7422f5721cfd7a462e73dd31a8b273ce",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libnetwork",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "f6fad30d74d0d00cb70bdc00f31521556097c94d",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libnetwork-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libnetwork",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "c49b1cac7422f5721cfd7a462e73dd31a8b273ce:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libnetwork-fetch.log",
+          "exit_code": 128,
+          "seconds": 0.251,
+          "sha256": "e756a44b68d6f20453c537081bcae75ba4e72885480cf39d3e4a42f6ab7bed4a"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libnetwork",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/incoming",
+            "c49b1cac7422f5721cfd7a462e73dd31a8b273ce",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libnetwork-incoming-ref.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libnetwork",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "c49b1cac7422f5721cfd7a462e73dd31a8b273ce"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libnetwork-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "5c7298e34b67d0fa9f15814f43900bd7d1d53c09",
+      "selected_tree": "b42c3e5c70b6733f2db6b64e8aefa7678ece0f14",
+      "free_bytes_after": 5012774912
+    },
+    {
+      "name": "libplatform",
+      "path": "src/external/libplatform",
+      "before": "0a347d9748a970c0fe2fdb7c5fb271c475bee44b",
+      "selected": "b963c7bc677da887693db5b7fbb6c2ae8ebe22ee",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "0a347d9748a970c0fe2fdb7c5fb271c475bee44b",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libplatform-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "b963c7bc677da887693db5b7fbb6c2ae8ebe22ee:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libplatform-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.525,
+          "sha256": "5f6cd419fdc429e3332cafec813056f05085559714cef4d498e403c3e223efe1"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libplatform",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "b963c7bc677da887693db5b7fbb6c2ae8ebe22ee"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libplatform-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "da492f842709c53cc1558dd62d84321df9474dcd",
+      "selected_tree": "d8f4ee4a9b43c49c6b526cb85ae48cb1e6edd3e3",
+      "free_bytes_after": 5028564992
+    },
+    {
+      "name": "libpthread",
+      "path": "src/external/libpthread",
+      "before": "f0ec3a35342741bfb32d308ebc3e943ba9af0c52",
+      "selected": "a19a89daeb2dcc26bf98287830bbae15cf5d1277",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "f0ec3a35342741bfb32d308ebc3e943ba9af0c52",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libpthread-backup.log",
+          "exit_code": 0,
+          "seconds": 0.253,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "a19a89daeb2dcc26bf98287830bbae15cf5d1277:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libpthread-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.005,
+          "sha256": "dc376016461d304c151d0f585e4ee0de1792b7519c3166ce183f0c2692d8d3d8"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libpthread",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "a19a89daeb2dcc26bf98287830bbae15cf5d1277"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libpthread-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.252,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "bcfe840b8800924d7df7a6f2b810981eef014d16",
+      "selected_tree": "d7b78b545e764dbee1291e39d10ec3916a23a90a",
+      "free_bytes_after": 5028450304
+    },
+    {
+      "name": "libsystem",
+      "path": "src/external/libsystem",
+      "before": "7a661e5807c950d7f8614911579ca6101a29fc96",
+      "selected": "341fcb5fa25e0890fb06f1036ad6ae0e0c7f66e0",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libsystem",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "7a661e5807c950d7f8614911579ca6101a29fc96",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libsystem-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libsystem",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "341fcb5fa25e0890fb06f1036ad6ae0e0c7f66e0:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libsystem-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.261,
+          "sha256": "8fec2e5ed33201a29e8c3a4321ea130d9bdf804e29922bc50a6906a4fc4e6a20"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libsystem",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "341fcb5fa25e0890fb06f1036ad6ae0e0c7f66e0"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libsystem-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "03fc2f8db1c5fa180614658adb586463bc5a9a80",
+      "selected_tree": "a6aa2a0c15df85728da2ab7f3903038aea09f069",
+      "free_bytes_after": 5028364288
+    },
+    {
+      "name": "libtrace",
+      "path": "src/external/libtrace",
+      "before": "2fbb641da125e927d6abb01a2c3bbd2c3d471503",
+      "selected": "31e66544a701323348f9e156535b7d8cc5d2261a",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "2fbb641da125e927d6abb01a2c3bbd2c3d471503",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libtrace-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "31e66544a701323348f9e156535b7d8cc5d2261a:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libtrace-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.754,
+          "sha256": "70379b2ffba6f7c7cbedb7e6cef4d79aaddf106dda48c6c7c62fd77167a13668"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libtrace",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "31e66544a701323348f9e156535b7d8cc5d2261a"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libtrace-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.253,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "43db0006593165b94ed5daac4d5828e0c83638be",
+      "selected_tree": "3e2594705fdcab9d2215904e979afcc75e5ebb36",
+      "free_bytes_after": 5028147200
+    },
+    {
+      "name": "libunwind",
+      "path": "src/external/libunwind",
+      "before": "7dca80052f7bb08190ee02e01953437a7efa9393",
+      "selected": "25178d1991d1cf022daf27ea1e58e38783343036",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libunwind",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "7dca80052f7bb08190ee02e01953437a7efa9393",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libunwind-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libunwind",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "25178d1991d1cf022daf27ea1e58e38783343036:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libunwind-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.505,
+          "sha256": "0db88ef512fe2be6527b57ca12830b6f600a7bc97d544c6a23eb4a6b5527ba4f"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libunwind",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "25178d1991d1cf022daf27ea1e58e38783343036"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libunwind-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "0d5e53517bd740094e9f507da71aa5bb22cb55d3",
+      "selected_tree": "df774da673f61b4300be330f723f12519b2911c2",
+      "free_bytes_after": 5028024320
+    },
+    {
+      "name": "libutil",
+      "path": "src/external/libutil",
+      "before": "1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955",
+      "selected": "423b1cc3da30228714511ba1deca8d228401a697",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libutil",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "1f2161f28aef245bb54d8fa2b1d7f8d4f8f99955",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libutil-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libutil",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/incoming",
+            "423b1cc3da30228714511ba1deca8d228401a697",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libutil-incoming-ref.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libutil",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "423b1cc3da30228714511ba1deca8d228401a697"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libutil-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": false,
+      "before_tree": "0003fd76af08fb7d435d915c9653222f33fca797",
+      "selected_tree": "0003fd76af08fb7d435d915c9653222f33fca797",
+      "free_bytes_after": 5028003840
+    },
+    {
+      "name": "libxpc",
+      "path": "src/external/libxpc",
+      "before": "5bb660c49b03d8436e7fcbbdd5182f9603a6dea4",
+      "selected": "737a2e560519338cced4cb6c636730d938fcf01a",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "5bb660c49b03d8436e7fcbbdd5182f9603a6dea4",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libxpc-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "737a2e560519338cced4cb6c636730d938fcf01a:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libxpc-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.006,
+          "sha256": "7644c089490c3e7634206de91b633cca6fe0480214de0249b41cc1729e771f09"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "737a2e560519338cced4cb6c636730d938fcf01a"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libxpc-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "83b8b3a2c0f1284eabd30f24db5931e22d0b59f9",
+      "selected_tree": "22f7c5c3472fa8058abf8591fc29b6c8eab5dc93",
+      "free_bytes_after": 5027389440
+    },
+    {
+      "name": "mDNSResponder",
+      "path": "src/external/mDNSResponder",
+      "before": "7e38ef562b4f3d41bffabb3e30d844d8042d3bbd",
+      "selected": "3db63f1438ed0c9b987edef87f4926af182486b0",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/mDNSResponder",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "7e38ef562b4f3d41bffabb3e30d844d8042d3bbd",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/mDNSResponder-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/mDNSResponder",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/incoming",
+            "3db63f1438ed0c9b987edef87f4926af182486b0",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/mDNSResponder-incoming-ref.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/mDNSResponder",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "3db63f1438ed0c9b987edef87f4926af182486b0"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/mDNSResponder-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "719e50408a1a00ca0a254266ac38c2ec98ba6b18",
+      "selected_tree": "89e23803bec624ad9f0e9794eb347c34355824e7",
+      "free_bytes_after": 5027332096
+    },
+    {
+      "name": "mail_cmds",
+      "path": "src/external/mail_cmds",
+      "before": "4afbcf4b9b8a6c33acaf7e9025e51ce72b3725a7",
+      "selected": "b6efc8a78f31392bb0d152f1301fe6d0414bad21",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/mail_cmds",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "4afbcf4b9b8a6c33acaf7e9025e51ce72b3725a7",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/mail_cmds-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/mail_cmds",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "b6efc8a78f31392bb0d152f1301fe6d0414bad21:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/mail_cmds-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.504,
+          "sha256": "3957a2aed1e4889f5612054450a7711a7b1751ba6111dd57dfebb84c008d2f84"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/mail_cmds",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "b6efc8a78f31392bb0d152f1301fe6d0414bad21"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/mail_cmds-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "c46bbaba9ec1391fae674b4e3876118ead70f131",
+      "selected_tree": "4a00b60d11556f67c9aecfd1ebe302cf81c95d28",
+      "free_bytes_after": 5026914304
+    },
+    {
+      "name": "objc4",
+      "path": "src/external/objc4",
+      "before": "c24bdc49e5dc2382f1867c35b5d58d4b828e6f7e",
+      "selected": "cd6df99530170458444640fb4632d8f7a702d987",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "c24bdc49e5dc2382f1867c35b5d58d4b828e6f7e",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/objc4-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "cd6df99530170458444640fb4632d8f7a702d987:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/objc4-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.254,
+          "sha256": "2b603900c928b642671bf3d132504b6c265929271e0dd7982c89c7a9e9dcab8a"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/objc4",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "cd6df99530170458444640fb4632d8f7a702d987"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/objc4-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "039c80f2a27ccfe274544a13be062a6f394ddaf3",
+      "selected_tree": "ec6a9c7010e40fffcca8245ac1bf991eca668694",
+      "free_bytes_after": 5026824192
+    },
+    {
+      "name": "openssl_certificates",
+      "path": "src/external/openssl_certificates",
+      "before": "1606a45e245632c756774b1917d3f7553702e9b4",
+      "selected": "134cc530f87754ef98b009ed2a2215689ab4a390",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "1606a45e245632c756774b1917d3f7553702e9b4",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/openssl_certificates-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "134cc530f87754ef98b009ed2a2215689ab4a390:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/openssl_certificates-fetch.log",
+          "exit_code": 0,
+          "seconds": 4.006,
+          "sha256": "76c77a4cb7b0d5d86541e7fa472d440153e41e16ecae389ca9873b0372b40de7"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openssl_certificates",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "134cc530f87754ef98b009ed2a2215689ab4a390"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/openssl_certificates-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "d1350709201021d33a17d35e4e312f7b90915bef",
+      "selected_tree": "7e5172e4c2e7577f8f9ddc33b0df9492e2c35184",
+      "free_bytes_after": 5026742272
+    },
+    {
+      "name": "shell_cmds",
+      "path": "src/external/shell_cmds",
+      "before": "219550b9509c704c99657bc3239b0022a6bca9b4",
+      "selected": "0898ceef526c0275cba3a893c21547f5979af88d",
+      "state": "complete",
+      "source_use": "provider-checkout",
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds",
+            "update-ref",
+            "refs/normal-main-merge/2026-12-04/before",
+            "219550b9509c704c99657bc3239b0022a6bca9b4",
+            "0000000000000000000000000000000000000000"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/shell_cmds-backup.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds",
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "origin",
+            "0898ceef526c0275cba3a893c21547f5979af88d:refs/normal-main-merge/2026-12-04/incoming"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/shell_cmds-fetch.log",
+          "exit_code": 0,
+          "seconds": 3.504,
+          "sha256": "ecdc3780add3012d4ba9e6d263e67edbcc8523ffb27ddcd7c36a3afe284d7cce"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/shell_cmds",
+            "checkout",
+            "--detach",
+            "--quiet",
+            "0898ceef526c0275cba3a893c21547f5979af88d"
+          ],
+          "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/shell_cmds-checkout.log",
+          "exit_code": 0,
+          "seconds": 0.251,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "backup_ref": "refs/normal-main-merge/2026-12-04/before",
+      "forward_ancestry": true,
+      "before_tree": "62fba8da12aaf32b850e8fb9c9f85422097955aa",
+      "selected_tree": "9aa61c9de77a50e71dbf3ede9f2228c71e4fc498",
+      "free_bytes_after": 5025202176
+    }
+  ],
+  "state": "complete",
+  "normal_root_after": "5658f64c8a107b379f1a7426ffc3e418883270e2",
+  "normal_tracked_nonprovider_changes": "",
+  "free_bytes_after": 5012774912,
+  "recovered_errors": [
+    "libnetwork fetch failed; retained /workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/libnetwork-fetch.log"
+  ]
+}

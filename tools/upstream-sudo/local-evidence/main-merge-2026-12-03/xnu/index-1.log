@@ -1,0 +1,8 @@
+pass 0: 204 getdents64 calls for 10000 lookups
+pass 1: 0 getdents64 calls for 10000 lookups
+pass 2: 0 getdents64 calls for 10000 lookups
+PASS vchroot icase index
+pass 0: 193836 getdents64 calls for 10000 lookups
+pass 1: 193824 getdents64 calls for 10000 lookups
+pass 2: 193824 getdents64 calls for 10000 lookups
+PASS vchroot icase index

@@ -1,0 +1,400 @@
+{
+  "commit": "575f86d92c70617214d5920ea60d602664c394b6",
+  "tree": "7249f918a374ef0420988bb80af158522c19f02a",
+  "ordered_parents": [
+    "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+    "36ca2097a522915409b871af976c695dca2bcde0"
+  ],
+  "worktree": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+  "status": "",
+  "validation": [
+    {
+      "test": "blocking_offload",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "blocking_offload"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 5.068
+    },
+    {
+      "test": "blocking_offload_multi",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "blocking_offload"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SINGLE_THREADED": "0",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 5.17
+    },
+    {
+      "command": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "-DDARLING",
+        "-DDARLINGSERVER_INIT_PROCESS=\"/sbin/launchd\"",
+        "-DDARLING_GUEST_METADATA_PATH=\"/usr/share/darling/guest-metadata\"",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_UBSAN=0",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/startup",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/duct-tape/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/libsimple/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/codesign-include",
+        "-I/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/include/libxml2",
+        "-isystem",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include",
+        "-Wno-nullability-completeness",
+        "-Wno-deprecated-declarations",
+        "-Wno-availability",
+        "-Wno-expansion-to-defined",
+        "-Wno-elaborated-enum-base",
+        "-Wno-undef-prefix",
+        "-Wno-error=implicit-function-declaration",
+        "-Wno-error=implicit-int",
+        "-Wno-error=int-conversion",
+        "-Wno-error=incompatible-function-pointer-types",
+        "-O3",
+        "-pthread",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/workspace/scratch/79e0bb195ad2/server-main-merge/src/call.cpp"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "exit": 0,
+      "seconds": 3.219
+    },
+    {
+      "test": "call_fork_checkin",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_fork_checkin"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 2.024
+    },
+    {
+      "test": "exec_attempts",
+      "command": [
+        "sh",
+        "tests/run-exec-attempts.sh"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 5.021
+    },
+    {
+      "command": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "-DDARLING",
+        "-DDARLINGSERVER_INIT_PROCESS=\"/sbin/launchd\"",
+        "-DDARLING_GUEST_METADATA_PATH=\"/usr/share/darling/guest-metadata\"",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_UBSAN=0",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/startup",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/duct-tape/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/libsimple/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/codesign-include",
+        "-I/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/include/libxml2",
+        "-isystem",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include",
+        "-Wno-nullability-completeness",
+        "-Wno-deprecated-declarations",
+        "-Wno-availability",
+        "-Wno-expansion-to-defined",
+        "-Wno-elaborated-enum-base",
+        "-Wno-undef-prefix",
+        "-Wno-error=implicit-function-declaration",
+        "-Wno-error=implicit-int",
+        "-Wno-error=int-conversion",
+        "-Wno-error=incompatible-function-pointer-types",
+        "-O3",
+        "-pthread",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/workspace/scratch/79e0bb195ad2/server-main-merge/src/iosurface.cpp"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "exit": 0,
+      "seconds": 0.602
+    },
+    {
+      "test": "iosurface_registry",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "iosurface_registry"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 2.001
+    },
+    {
+      "test": "logging",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "logging"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 1.991
+    },
+    {
+      "test": "microthread_migration",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "microthread_migration"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 2.159
+    },
+    {
+      "command": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "-DDARLING",
+        "-DDARLINGSERVER_INIT_PROCESS=\"/sbin/launchd\"",
+        "-DDARLING_GUEST_METADATA_PATH=\"/usr/share/darling/guest-metadata\"",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_UBSAN=0",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/startup",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/duct-tape/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/libsimple/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/codesign-include",
+        "-I/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/include/libxml2",
+        "-isystem",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include",
+        "-Wno-nullability-completeness",
+        "-Wno-deprecated-declarations",
+        "-Wno-availability",
+        "-Wno-expansion-to-defined",
+        "-Wno-elaborated-enum-base",
+        "-Wno-undef-prefix",
+        "-Wno-error=implicit-function-declaration",
+        "-Wno-error=implicit-int",
+        "-Wno-error=int-conversion",
+        "-Wno-error=incompatible-function-pointer-types",
+        "-O3",
+        "-pthread",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/workspace/scratch/79e0bb195ad2/server-main-merge/src/process.cpp"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "exit": 0,
+      "seconds": 1.399
+    },
+    {
+      "test": "process_fork_architecture",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "process_fork_architecture"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 2.099
+    },
+    {
+      "test": "process_region_lookup",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "process_region_lookup"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 2.15
+    },
+    {
+      "test": "registry",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "registry"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 3.021
+    },
+    {
+      "test": "stack_pool",
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "stack_pool"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+      "env": {
+        "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "SANITIZE": "undefined -fsanitize-trap=all"
+      },
+      "exit": 0,
+      "seconds": 1.007
+    },
+    {
+      "command": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "-DDARLING",
+        "-DDARLINGSERVER_INIT_PROCESS=\"/sbin/launchd\"",
+        "-DDARLING_GUEST_METADATA_PATH=\"/usr/share/darling/guest-metadata\"",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_UBSAN=0",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/include",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/startup",
+        "-I/workspace/scratch/79e0bb195ad2/server-main-merge/duct-tape/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-source/src/libsimple/include",
+        "-I/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/codesign-include",
+        "-I/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/include/libxml2",
+        "-isystem",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include",
+        "-Wno-nullability-completeness",
+        "-Wno-deprecated-declarations",
+        "-Wno-availability",
+        "-Wno-expansion-to-defined",
+        "-Wno-elaborated-enum-base",
+        "-Wno-undef-prefix",
+        "-Wno-error=implicit-function-declaration",
+        "-Wno-error=implicit-int",
+        "-Wno-error=int-conversion",
+        "-Wno-error=incompatible-function-pointer-types",
+        "-O3",
+        "-pthread",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/workspace/scratch/79e0bb195ad2/server-main-merge/src/thread.cpp"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "exit": 0,
+      "seconds": 2.593
+    }
+  ],
+  "source_sha256": {
+    "duct-tape/internal-include/darlingserver/duct-tape/thread.h": "23ac0d0a3f33e5c0ce965b5eff8f1b98635fb5bf571e10c93d1fcf86ac369ceb",
+    "duct-tape/src/task.c": "45537dd480227bb1010d424464aaac5ac9656dc7a7a93f84e8710370851b1f06",
+    "duct-tape/src/thread.c": "a29b67e563a53024a6e2eeaa5b762d7e5fececd6a90d68f6128ed7043a9217de",
+    "duct-tape/xnu/osfmk/ipc/ipc_kmsg.c": "c3d4cf1a35128937049e31d952eb9e314ad8a9b9e0cc5d20c62a408d49d9b900",
+    "duct-tape/xnu/osfmk/ipc/mach_msg.c": "d5b7989562ce313848196b6179ad082f43915564dee77133cf7423cad20962e9",
+    "include/darlingserver/rpc-supplement.h": "b26123896aa30abaf2abcbc50b32bd8528fa50479e93e55dbadcc5f5ccdac985",
+    "internal-include/darlingserver/blocking-work.hpp": "0bca692ebb06b139daccfa1033f0740ecc7d30d52a6611104c20bde4d7485115",
+    "internal-include/darlingserver/iosurface.hpp": "28f8c8488f1125c5ce90364b00314eef9ee4828f1cc84c9868674b458601cce5",
+    "internal-include/darlingserver/process.hpp": "f3ed4802f4cdf3943b8371b2214fcca9150ab1f2841c81c943f55bca11970032",
+    "internal-include/darlingserver/thread.hpp": "9cb630b7df30860b60a87bdabeda0349a39f68debadb06e8fde8d2c142a35728",
+    "src/iosurface.cpp": "396dc0fc205ebaed7708ff026d529bf8353c137cb98d0481b2e14782d63c7a06",
+    "src/process.cpp": "9879e52bd1926c096d6ec72290854b4aa7cf4008b8fbb1142327ef8498ab670f",
+    "src/thread.cpp": "8f0758e893977eba129d5e314d6c34b83f4c534b5a93e249206f829e034b08b1",
+    "tests/CMakeLists.txt": "8de2eeba36e815b632094e3bde873a48985b8a143724408199cd9915f91d981e",
+    "tests/blocking-offload.md": "ff656f615b8979de79b23c0c714d439866d6adf06cc47ae8c5605d5d6cb9271a",
+    "tests/host/blocking-offload-inc.sh": "d8f593c4c7fb99dc8da2acd662c8b950a748e5385e31b054cf8602268ffcfce4",
+    "tests/host/blocking_offload_test.cpp": "a06d7122598aff8ad80462df1cc0f6927795dbcdc0b75678d1d44428d60380ca",
+    "tests/host/call_fork_checkin_test.cpp": "aa018f780d700775ba376f955945faf41d388459b90391a9174714fffa854936",
+    "tests/host/call_stubs.hpp": "53a00c03de0cebadfdba96ecac1e61ec8eaf848966babe8a78c2931a19f2f965",
+    "tests/host/exec_attempts_test.cpp": "c151465b18ef1764981aad577579e53c57fa736d6683bc1f0599331d3a20b246",
+    "tests/host/iosurface_registry_test.cpp": "13484d4103140ddd366a8c494ba1e96a4f537f47e9477ce1e88a7579cd355b63",
+    "tests/host/logging_test.cpp": "57877e607d45f975540d9c2757c4c79be2a8a02b29f77a5f0d2c60f06c737ddd",
+    "tests/host/microthread_stubs.hpp": "1aadd2a1efb99b9140dc03fb39a99d667c6ac060a31d6dad0f14c5f640a4e106",
+    "tests/host/process_fork_architecture_test.cpp": "5cd3f47ca959541fdad53b1607269eb930647a1801f5ef00d049b953eca3dde7",
+    "tests/host/process_region_lookup_test.cpp": "4a2966cf30fe1983782e819ef3c367e169350bb2403d7ad9b9f3ea6425e8bcdc",
+    "tests/host/registry_test.cpp": "1eb6942e1aad262520eed62e248850690553cfd4492dadf965f4de410a2d50eb",
+    "tests/host/stack_pool_test.cpp": "78f5795d5d032b95307e23438121d5d067fd584b3ee133a63695c5c3bda5586d",
+    "tests/process-region-lookup.md": "dadd77cca853919cdfc7fdc21d653ea5eb11f1b660d0eed08d4c4b02a6ecbf6e",
+    "tests/run-host.sh": "3cdef8f6c7b66805867f50bbaa65e6cb636e2a9957e019112b2a2a76dc5dbfb8"
+  },
+  "qualifications": [
+    "Focused local checks only; no guest or historical acceptance/log replay.",
+    "Initial generic-host linking was blocked by missing Clang19 ASan archives. Generic controls used UBSan trap mode; stack-switching controls intentionally use no sanitizer.",
+    "WorkQueue native bootstrap is outside the warmed prepared-admission allocation sweep.",
+    "Stack-address reuse is forced by the fixture StackPool model; held native StackPool failure drafts were not imported.",
+    "Peer review found a stale same-address retirement bug; exact Work identity retirement and forced-reuse control fix it.",
+    "Existing migration control found a post-gate lock-reacquisition deadlock; drainAndUnlock fixes it and final migration plus both offload modes passed.",
+    "The final source hashes identify the frozen merge tree; original per-command stdout and invocation receipts are adjacent."
+  ]
+}

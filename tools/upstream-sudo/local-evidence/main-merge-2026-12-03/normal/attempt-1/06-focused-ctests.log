@@ -1,0 +1,43 @@
+Test project /workspace/scratch/77906fa79d60/normal-cli-build
+      Start 110: darlingserver_exec_attempts
+      Start  45: darlingserver_credential_pairs
+ 1/11 Test  #45: darlingserver_credential_pairs ..........   Passed    0.01 sec
+      Start  86: darlingserver_microthread_migration
+ 2/11 Test  #86: darlingserver_microthread_migration .....   Passed    0.01 sec
+      Start  89: darlingserver_blocking_offload
+ 3/11 Test  #89: darlingserver_blocking_offload ..........   Passed    0.41 sec
+      Start 107: darlingserver_process_info
+ 4/11 Test #107: darlingserver_process_info ..............   Passed    0.03 sec
+      Start 114: darlingserver_exec_protocol_transport
+ 5/11 Test #114: darlingserver_exec_protocol_transport ...   Passed    4.43 sec
+      Start 172: mldr_exec_policy
+ 6/11 Test #172: mldr_exec_policy ........................   Passed    0.00 sec
+      Start 173: mldr_exec_transition
+ 7/11 Test #173: mldr_exec_transition ....................   Passed    1.05 sec
+      Start 174: mldr_xnu_exec_transition
+ 8/11 Test #174: mldr_xnu_exec_transition ................***Failed    0.16 sec
+SOURCE /workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c sha256=b704beb12737faa0135897549660b0e4c36f8f41ad6ae08cb2ad01a7a4226188 protocol_adapter=3
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/xnu_exec_transition.c:411:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c:413:19: error: use of undeclared identifier 'SIGNAL_RESTARTABLE_SYNC'
+  413 |         set |= (1ull << (SIGNAL_RESTARTABLE_SYNC-1));
+      |                          ^
+1 error generated.
+Traceback (most recent call last):
+  File "/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/run-xnu-exec-transition.py", line 77, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/run-xnu-exec-transition.py", line 72, in main
+    subprocess.run(command, check=True, timeout=30)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang', '-std=gnu11', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-Wno-unused-function', '-Wno-unused-parameter', '-DXNU_EXECVE_INC="/tmp/darling-xnu-exec-y9txamlh/execve.inc"', '-DXNU_EXEC_PROTOCOL=3', '-I/workspace/scratch/77906fa79d60/normal-cli-source/src/external/xnu/darling/src/libsystem_kernel/emulation/include', '-I/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/include', '/workspace/scratch/77906fa79d60/normal-cli-source/tests/mldr/xnu_exec_transition.c', '-o', '/tmp/darling-xnu-exec-y9txamlh/test']' returned non-zero exit status 1.
+
+ 9/11 Test #110: darlingserver_exec_attempts .............   Passed    6.23 sec
+
+89% tests passed, 1 tests failed out of 9
+
+Total Test time (real) =   6.25 sec
+
+The following tests FAILED:
+	174 - mldr_xnu_exec_transition (Failed)
+Errors while running CTest

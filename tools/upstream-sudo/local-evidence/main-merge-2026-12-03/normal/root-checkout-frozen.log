@@ -1,0 +1,4 @@
+Previous HEAD position was 5658f64c8 Integrate protected generation capture and system resource policy
+HEAD is now at 9957dfe49 Merge upstream master into sudo integration work
+M	src/external/metal
+M	src/external/swift

@@ -1,0 +1,1529 @@
+{
+  "kind": "focused-normal-main-merge-integration",
+  "state": "failed",
+  "plan": {
+    "normal_source": "/workspace/scratch/77906fa79d60/normal-cli-source",
+    "normal_build": "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "jobs": 2,
+    "reserve_bytes": 3221225472,
+    "commands": [
+      {
+        "name": "01-configure",
+        "argv": [
+          "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+          "-S",
+          "/workspace/scratch/77906fa79d60/normal-cli-source",
+          "-B",
+          "/workspace/scratch/77906fa79d60/normal-cli-build",
+          "-DHOST_CC:FILEPATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+        ],
+        "timeout_seconds": 600
+      },
+      {
+        "name": "02-native-targets",
+        "argv": [
+          "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+          "--build",
+          "/workspace/scratch/77906fa79d60/normal-cli-build",
+          "--parallel",
+          "2",
+          "--target",
+          "darlingserver",
+          "mldr"
+        ],
+        "timeout_seconds": 900
+      },
+      {
+        "name": "03-guest-library-targets",
+        "argv": [
+          "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+          "--build",
+          "/workspace/scratch/77906fa79d60/normal-cli-build",
+          "--parallel",
+          "2",
+          "--target",
+          "system_kernel",
+          "system_info",
+          "system_dnssd"
+        ],
+        "timeout_seconds": 1500
+      },
+      {
+        "name": "04-focused-test-targets",
+        "argv": [
+          "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+          "--build",
+          "/workspace/scratch/77906fa79d60/normal-cli-build",
+          "--parallel",
+          "2",
+          "--target",
+          "mldr_exec_policy_test",
+          "dserver_blocking_offload_test",
+          "dserver_microthread_migration_test",
+          "dserver_process_info_test",
+          "dserver_credential_pairs_test"
+        ],
+        "timeout_seconds": 600
+      },
+      {
+        "name": "05-selected-registration",
+        "argv": [
+          "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+          "--test-dir",
+          "/workspace/scratch/77906fa79d60/normal-cli-build",
+          "--show-only=json-v1",
+          "-R",
+          "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$"
+        ],
+        "timeout_seconds": 30
+      },
+      {
+        "name": "06-focused-ctests",
+        "argv": [
+          "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+          "--test-dir",
+          "/workspace/scratch/77906fa79d60/normal-cli-build",
+          "--output-on-failure",
+          "--no-tests=error",
+          "--stop-on-failure",
+          "--timeout",
+          "120",
+          "--parallel",
+          "2",
+          "-R",
+          "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$",
+          "--output-junit",
+          "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/focused-tests.xml"
+        ],
+        "timeout_seconds": 450
+      }
+    ],
+    "tests": [
+      "mldr_exec_policy",
+      "mldr_exec_transition",
+      "mldr_xnu_exec_transition",
+      "darlingserver_blocking_offload",
+      "darlingserver_microthread_migration",
+      "darlingserver_process_info",
+      "xnu_process_info_credentials",
+      "darlingserver_credential_pairs",
+      "xnu_credential_pairs_client",
+      "darlingserver_exec_attempts",
+      "darlingserver_exec_protocol_transport"
+    ],
+    "test_targets": [
+      "mldr_exec_policy_test",
+      "dserver_blocking_offload_test",
+      "dserver_microthread_migration_test",
+      "dserver_process_info_test",
+      "dserver_credential_pairs_test"
+    ],
+    "excluded_providers": [
+      "src/external/WebKit",
+      "src/external/iokitd",
+      "src/external/metal",
+      "src/external/swift"
+    ],
+    "exclusions": [
+      "No full CLI build or install",
+      "No guest/hosted runs",
+      "No broad log validation or old-log audit",
+      "No native StackPool failure handling or held libkqueue receipt validation",
+      "No protected/startup rerun: corresponding actual startup and reader files unchanged in the server merge"
+    ],
+    "configuration_note": "Reuse normal CMake cache and compilers; bind HOST_CC explicitly so paired XNU CTests use the same normal Clang.",
+    "source_note": "The runner does not change source checkouts. Every initialized selected provider must exactly match the frozen root Gitlink."
+  },
+  "expected": {
+    "root": "9957dfe4971b103d5b8deac6d2ad1c4b7480194e",
+    "darlingserver": "04fca0b245fa390097d953e4212bb5284856433d",
+    "xnu": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+    "Libinfo": "52801f36331f16328d8c532684b207933196ff8a"
+  },
+  "commands": [
+    {
+      "name": "01-configure",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "-DHOST_CC:FILEPATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 600,
+      "minimum_free_bytes": 4924633088,
+      "free_bytes_before": 5005778944,
+      "state": "passed",
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/01-configure.log",
+      "exit_code": 0,
+      "elapsed_seconds": 25.52,
+      "free_bytes_after": 4977311744,
+      "log_sha256": "448edca2a89bb33ddf6bdc787589a029dead606b54981a97eae6f96274e34aea"
+    },
+    {
+      "name": "02-native-targets",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "darlingserver",
+        "mldr"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 900,
+      "minimum_free_bytes": 4965851136,
+      "free_bytes_before": 4977311744,
+      "state": "passed",
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/02-native-targets.log",
+      "exit_code": 0,
+      "elapsed_seconds": 33.036,
+      "free_bytes_after": 4966989824,
+      "log_sha256": "64bc4f09323f3a969af68a31ac1d37b497672f95bdf2ebfc4e471cb1e9d330d0"
+    },
+    {
+      "name": "03-guest-library-targets",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "system_kernel",
+        "system_info",
+        "system_dnssd"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 1500,
+      "minimum_free_bytes": 4863483904,
+      "free_bytes_before": 4966989824,
+      "state": "passed",
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/03-guest-library-targets.log",
+      "exit_code": 0,
+      "elapsed_seconds": 64.072,
+      "free_bytes_after": 4863483904,
+      "log_sha256": "1570814755bffce1ac8088ab8f033b64fc31756864aa6acbe2fd283e11f9b142"
+    },
+    {
+      "name": "04-focused-test-targets",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "mldr_exec_policy_test",
+        "dserver_blocking_offload_test",
+        "dserver_microthread_migration_test",
+        "dserver_process_info_test",
+        "dserver_credential_pairs_test"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 600,
+      "minimum_free_bytes": 4862799872,
+      "free_bytes_before": 4863479808,
+      "state": "passed",
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/04-focused-test-targets.log",
+      "exit_code": 0,
+      "elapsed_seconds": 9.512,
+      "free_bytes_after": 4862799872,
+      "log_sha256": "a901d7e58fc1634907a98895f428600827e151ec4a23d01a6b81097e08507a92"
+    },
+    {
+      "name": "05-selected-registration",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--show-only=json-v1",
+        "-R",
+        "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 30,
+      "minimum_free_bytes": 4862791680,
+      "free_bytes_before": 4862799872,
+      "state": "passed",
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/05-selected-registration.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.501,
+      "free_bytes_after": 4862791680,
+      "log_sha256": "43f5957392c79d7002738941920b0edd17020b2669359ed4ed5f1669b514b2b1"
+    },
+    {
+      "name": "06-focused-ctests",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--stop-on-failure",
+        "--timeout",
+        "120",
+        "--parallel",
+        "2",
+        "-R",
+        "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$",
+        "--output-junit",
+        "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/focused-tests.xml"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 450,
+      "minimum_free_bytes": 4862726144,
+      "free_bytes_before": 4862791680,
+      "state": "failed",
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/06-focused-ctests.log",
+      "exit_code": 8,
+      "elapsed_seconds": 6.504,
+      "free_bytes_after": 4862726144,
+      "log_sha256": "56f7780e1dc976ce9f87efb69ebd6870376b9996a93cd486beb50e6ad6d16f19"
+    }
+  ],
+  "runner_sha256": "d7169401feb7213d4cc2247cf7828e47d2630073fffe94810e1de48e7d3e7c04",
+  "toolchain": {
+    "CMAKE_COMMAND": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "CMAKE_C_COMPILER": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "CMAKE_CXX_COMPILER": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_MAKE_PROGRAM": "/usr/bin/gmake",
+    "CMAKE_PREFIX_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr",
+    "DARLING_ARCHS": "x86_64",
+    "COMPONENTS": "cli",
+    "SWIFT_TOOLCHAIN": "OFF"
+  },
+  "environment_overrides": {
+    "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+    "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+  },
+  "before": {
+    "root": {
+      "head": "9957dfe4971b103d5b8deac6d2ad1c4b7480194e",
+      "tree": "98a81306b3b0f1d7564bd33850510634c90b5022"
+    },
+    "providers": {
+      "src/external/AvailabilityVersions": {
+        "pin": "e28c029a8fa46fa933cbf6d6d9a1c00978c5fad1",
+        "initialized": true,
+        "excluded": false,
+        "head": "e28c029a8fa46fa933cbf6d6d9a1c00978c5fad1",
+        "tree": "b2ab1495f9ecfc89c37c133293ba012c0ca07af3",
+        "clean": true
+      },
+      "src/external/BerkeleyDB": {
+        "pin": "1411173f0eb71f96ab6134de4e052d16acb8c673",
+        "initialized": true,
+        "excluded": false,
+        "head": "1411173f0eb71f96ab6134de4e052d16acb8c673",
+        "tree": "8c7e6bdc5a0874beaa04702d038d89e73038f72f",
+        "clean": true
+      },
+      "src/external/Console": {
+        "pin": "cfcdeada6ad2eee12c08418691125443925dd25e",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/DSTools": {
+        "pin": "e015256b16965ac032412f2277c608c7213c03b3",
+        "initialized": true,
+        "excluded": false,
+        "head": "e015256b16965ac032412f2277c608c7213c03b3",
+        "tree": "509aca6ba020c567ee4c2528bc4be3b2d51d1d8b",
+        "clean": true
+      },
+      "src/external/DirectoryService": {
+        "pin": "feb9742f574ab812a210634fd3997f19b645095f",
+        "initialized": true,
+        "excluded": false,
+        "head": "feb9742f574ab812a210634fd3997f19b645095f",
+        "tree": "626a9bc00b838ece8c430f757fa305bc8a9b9b32",
+        "clean": true
+      },
+      "src/external/Heimdal": {
+        "pin": "31ff623464d66f6fbdb2cc343d2c1dad455d8b62",
+        "initialized": true,
+        "excluded": false,
+        "head": "31ff623464d66f6fbdb2cc343d2c1dad455d8b62",
+        "tree": "936fa1d187dea9fe6456857f5012f77d630baa75",
+        "clean": true
+      },
+      "src/external/IOKitTools": {
+        "pin": "df58be2f134f7adbdd3c760a165ad3501ee82fb5",
+        "initialized": true,
+        "excluded": false,
+        "head": "df58be2f134f7adbdd3c760a165ad3501ee82fb5",
+        "tree": "324ace25c615bdea4c8a17f9fde934d1a6a10ab6",
+        "clean": true
+      },
+      "src/external/IOKitUser": {
+        "pin": "10e3f17273f566b66d0cb8a6b6c5728931dff80c",
+        "initialized": true,
+        "excluded": false,
+        "head": "10e3f17273f566b66d0cb8a6b6c5728931dff80c",
+        "tree": "255231b2ca94072611ef2afefad9437c12edccd8",
+        "clean": true
+      },
+      "src/external/IONetworkingFamily": {
+        "pin": "28afb431947b8e8dbbb120db7632ba6de229bf23",
+        "initialized": true,
+        "excluded": false,
+        "head": "28afb431947b8e8dbbb120db7632ba6de229bf23",
+        "tree": "700ab761e645d6d5e9ed8fece1384754e8c39a22",
+        "clean": true
+      },
+      "src/external/IOStorageFamily": {
+        "pin": "33178aef923d9c99f1819db2ada253054f4dd812",
+        "initialized": true,
+        "excluded": false,
+        "head": "33178aef923d9c99f1819db2ada253054f4dd812",
+        "tree": "c2e077b254c75b2aa98296d1794cf62b1455c683",
+        "clean": true
+      },
+      "src/external/Libinfo": {
+        "pin": "52801f36331f16328d8c532684b207933196ff8a",
+        "initialized": true,
+        "excluded": false,
+        "head": "52801f36331f16328d8c532684b207933196ff8a",
+        "tree": "c36c3fc585f84fc502f801feac4dcacd68cc4b66",
+        "clean": true
+      },
+      "src/external/MITKerberosShim": {
+        "pin": "39c014d0c54f9ae922be0d697aa6cc1b19c117b6",
+        "initialized": true,
+        "excluded": false,
+        "head": "39c014d0c54f9ae922be0d697aa6cc1b19c117b6",
+        "tree": "a95e0d1f0d1b3db8b059d9f1573533cac52a208c",
+        "clean": true
+      },
+      "src/external/OpenAL": {
+        "pin": "7c60cf7109b7a3a8f5d41ed8b84d340a8d768525",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/OpenCombine": {
+        "pin": "1c6f02c7ed8140c0ba7a783aaddb6e0685a0037b",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/OpenDirectory": {
+        "pin": "b3189fc579216ae3eff9ac117974ecfa82b9e50a",
+        "initialized": true,
+        "excluded": false,
+        "head": "b3189fc579216ae3eff9ac117974ecfa82b9e50a",
+        "tree": "23ccfc838aff476662bc5d77f9fc9274e80f0316",
+        "clean": true
+      },
+      "src/external/OpenLDAP": {
+        "pin": "3b15390bbcad8234aabb3246b0552105b17118d0",
+        "initialized": true,
+        "excluded": false,
+        "head": "3b15390bbcad8234aabb3246b0552105b17118d0",
+        "tree": "f42d057934d29c0f58c16f472e33e8f1dee04cb1",
+        "clean": true
+      },
+      "src/external/SecurityTokend": {
+        "pin": "c826860db4061667af6f0c3aa55282aab0924e1a",
+        "initialized": true,
+        "excluded": false,
+        "head": "c826860db4061667af6f0c3aa55282aab0924e1a",
+        "tree": "30dce4cede0e4cf8989bd7b5d5e06652a499c59c",
+        "clean": true
+      },
+      "src/external/SmartCardServices": {
+        "pin": "ec53ce56972565047a716ab166176f203f520393",
+        "initialized": true,
+        "excluded": false,
+        "head": "ec53ce56972565047a716ab166176f203f520393",
+        "tree": "4c2050a984f6d9c59356c5b14bfd443bbef69a9b",
+        "clean": true
+      },
+      "src/external/TextEdit": {
+        "pin": "22a7d06fa0edd0dd9f17210338ab0ff6f0f155f6",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/WebKit": {
+        "pin": "d591fe58916d3264ea699b1dab511754a1d6c448",
+        "initialized": true,
+        "excluded": true,
+        "head": "d591fe58916d3264ea699b1dab511754a1d6c448"
+      },
+      "src/external/adv_cmds": {
+        "pin": "56dcf5ebeb822650d7929f666be58544b2391f6e",
+        "initialized": true,
+        "excluded": false,
+        "head": "56dcf5ebeb822650d7929f666be58544b2391f6e",
+        "tree": "8e3407e2e5d59ae3f1ce84ff2ca204a0a5e0fc17",
+        "clean": true
+      },
+      "src/external/apr": {
+        "pin": "5aa6eba89e497a67f1b9db7842371141a8616674",
+        "initialized": true,
+        "excluded": false,
+        "head": "5aa6eba89e497a67f1b9db7842371141a8616674",
+        "tree": "432679a0da3ca1d63ed36b0bec5f0ff27fc4d113",
+        "clean": true
+      },
+      "src/external/architecture": {
+        "pin": "63162c4744e9bd07673d4c29f8825f105f670e44",
+        "initialized": true,
+        "excluded": false,
+        "head": "63162c4744e9bd07673d4c29f8825f105f670e44",
+        "tree": "6d31151d1677f24fcaca941067cf3bf40e549fa8",
+        "clean": true
+      },
+      "src/external/awk": {
+        "pin": "5d46e527461bce5fa10b89320a1c6ce5f1ae38b6",
+        "initialized": true,
+        "excluded": false,
+        "head": "5d46e527461bce5fa10b89320a1c6ce5f1ae38b6",
+        "tree": "e63d91fe4966a37a92729325ec312fde24564731",
+        "clean": true
+      },
+      "src/external/bash": {
+        "pin": "24947de540107da49a8e764c30ea53df361f0734",
+        "initialized": true,
+        "excluded": false,
+        "head": "24947de540107da49a8e764c30ea53df361f0734",
+        "tree": "7583ba913193db2dc8bc27dd1e57a5f1ad8147bd",
+        "clean": true
+      },
+      "src/external/basic_cmds": {
+        "pin": "b1ed4f0f6a981590542071d8b36535cf3e441be0",
+        "initialized": true,
+        "excluded": false,
+        "head": "b1ed4f0f6a981590542071d8b36535cf3e441be0",
+        "tree": "8a13d388b72bc7b39f94dd5fe6625fb19159fdc7",
+        "clean": true
+      },
+      "src/external/bc": {
+        "pin": "666e93c8223f509ae9c3c69e3c20af45d49a749c",
+        "initialized": true,
+        "excluded": false,
+        "head": "666e93c8223f509ae9c3c69e3c20af45d49a749c",
+        "tree": "8537b70e81472996ff62f5ede813caea6ea3754c",
+        "clean": true
+      },
+      "src/external/bind9": {
+        "pin": "7542d50b3087edb4a46a2bdb11ba75034aa2bffa",
+        "initialized": true,
+        "excluded": false,
+        "head": "7542d50b3087edb4a46a2bdb11ba75034aa2bffa",
+        "tree": "2d98b9e7a54c4a876f1b7c68bcfcbbd73a175fd4",
+        "clean": true
+      },
+      "src/external/bomutils": {
+        "pin": "c2796cb074aa81e122b16a42164b62945de9a293",
+        "initialized": true,
+        "excluded": false,
+        "head": "c2796cb074aa81e122b16a42164b62945de9a293",
+        "tree": "c7dc42c816423a8fc1be39f4d995170ac4366a89",
+        "clean": true
+      },
+      "src/external/bootstrap_cmds": {
+        "pin": "85ad4719da80171d0850e983430a214f073fb523",
+        "initialized": true,
+        "excluded": false,
+        "head": "85ad4719da80171d0850e983430a214f073fb523",
+        "tree": "e95ff2ef7518882974cccb45ae2427c4514e683e",
+        "clean": true
+      },
+      "src/external/brotli": {
+        "pin": "717514a67b3f8abf53365d4471a102a60fff8ef5",
+        "initialized": true,
+        "excluded": false,
+        "head": "717514a67b3f8abf53365d4471a102a60fff8ef5",
+        "tree": "19a4f7e01141aebae0a20797ec9359c7239f714a",
+        "clean": true
+      },
+      "src/external/bsm": {
+        "pin": "bec0dd61bb07469d1fcb3985822d350abc9934f7",
+        "initialized": true,
+        "excluded": false,
+        "head": "bec0dd61bb07469d1fcb3985822d350abc9934f7",
+        "tree": "90a993e66681302f9af48f374d1315a79558a3ea",
+        "clean": true
+      },
+      "src/external/bzip2": {
+        "pin": "f5d283e9316e3f6aaa88b07afb81d63a8503b130",
+        "initialized": true,
+        "excluded": false,
+        "head": "f5d283e9316e3f6aaa88b07afb81d63a8503b130",
+        "tree": "a096b66a32914d5c70b299343454fe3c911e0a70",
+        "clean": true
+      },
+      "src/external/cctools": {
+        "pin": "8777b6dc7c4de87087c028e17db075795b3684d3",
+        "initialized": true,
+        "excluded": false,
+        "head": "8777b6dc7c4de87087c028e17db075795b3684d3",
+        "tree": "9019c8dc8257e1696f856a256562b878a4347dcc",
+        "clean": true
+      },
+      "src/external/cctools-port": {
+        "pin": "07b437a8f9105f697db95460589bfb3b2cf54a2a",
+        "initialized": true,
+        "excluded": false,
+        "head": "07b437a8f9105f697db95460589bfb3b2cf54a2a",
+        "tree": "680e521917a221762badb4097b1b017cdf76250c",
+        "clean": true
+      },
+      "src/external/cfnetwork": {
+        "pin": "3c2b186a8dcec6afdacfe786ce865c0d5252ffb0",
+        "initialized": true,
+        "excluded": false,
+        "head": "3c2b186a8dcec6afdacfe786ce865c0d5252ffb0",
+        "tree": "a50736d187d21ab0d1d7708f1318798b6b54bb55",
+        "clean": true
+      },
+      "src/external/cocotron": {
+        "pin": "6d1e804505bc931bd71e7a61ce5ae9219d0eca6e",
+        "initialized": true,
+        "excluded": false,
+        "head": "6d1e804505bc931bd71e7a61ce5ae9219d0eca6e",
+        "tree": "1856c34de789d6255f49b6f8d3272c68c4d68bd9",
+        "clean": true
+      },
+      "src/external/commoncrypto": {
+        "pin": "48d18ddb12f52019858013707e1df46400c89b9e",
+        "initialized": true,
+        "excluded": false,
+        "head": "48d18ddb12f52019858013707e1df46400c89b9e",
+        "tree": "679cd12234cc9c66fa72209b609b669e271ce5b2",
+        "clean": true
+      },
+      "src/external/compiler-rt": {
+        "pin": "665038654451384469f37c6a28e04c19573b92b0",
+        "initialized": true,
+        "excluded": false,
+        "head": "665038654451384469f37c6a28e04c19573b92b0",
+        "tree": "e1bb87f6f2ffceeeaae8ca07efea9e0b464bbc08",
+        "clean": true
+      },
+      "src/external/configd": {
+        "pin": "b9749ed01e67a3a79a1ce3b4163aea0645dd0762",
+        "initialized": true,
+        "excluded": false,
+        "head": "b9749ed01e67a3a79a1ce3b4163aea0645dd0762",
+        "tree": "8c2adcbb6aa6a0f6b20b14c5230aad30d89bdac7",
+        "clean": true
+      },
+      "src/external/copyfile": {
+        "pin": "293e6fad9015f4d682b9cc4e366b516b1e640703",
+        "initialized": true,
+        "excluded": false,
+        "head": "293e6fad9015f4d682b9cc4e366b516b1e640703",
+        "tree": "5f08697b644fc6cd7bb48c248c21d7957868966d",
+        "clean": true
+      },
+      "src/external/corecrypto": {
+        "pin": "00f15f513d629a39b7986b2772b36778d8809d5d",
+        "initialized": true,
+        "excluded": false,
+        "head": "00f15f513d629a39b7986b2772b36778d8809d5d",
+        "tree": "13f812acef6ab4147c0790dfea7d09913e0b0183",
+        "clean": true
+      },
+      "src/external/corefoundation": {
+        "pin": "ff2f0f8ea739198e729494f55054241b0a941226",
+        "initialized": true,
+        "excluded": false,
+        "head": "ff2f0f8ea739198e729494f55054241b0a941226",
+        "tree": "d0ef9c15ef458b1325ee99ca5fbfd3981b6b19b0",
+        "clean": true
+      },
+      "src/external/coretls": {
+        "pin": "b61a4f075726e7d5ef4652033f8d7b829c008d06",
+        "initialized": true,
+        "excluded": false,
+        "head": "b61a4f075726e7d5ef4652033f8d7b829c008d06",
+        "tree": "54f98fab6143d8bda33e525675be77cb7b9419bc",
+        "clean": true
+      },
+      "src/external/crontabs": {
+        "pin": "70623f4f192da75364ed854d8bb03ed13a4a91f5",
+        "initialized": true,
+        "excluded": false,
+        "head": "70623f4f192da75364ed854d8bb03ed13a4a91f5",
+        "tree": "c004e570f34f7d2c26a7ceba8dfff4ac074109dd",
+        "clean": true
+      },
+      "src/external/csu": {
+        "pin": "93b25cf0930a727b44fa50893bffd71056ad032f",
+        "initialized": true,
+        "excluded": false,
+        "head": "93b25cf0930a727b44fa50893bffd71056ad032f",
+        "tree": "46c14bc0d040b781b594c1e518ba131402479f1f",
+        "clean": true
+      },
+      "src/external/cups": {
+        "pin": "0dee179650a0abc27fc586bf2a23c47dbd83d132",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/curl": {
+        "pin": "098513685a84ac6a7c1500ef448017b265694e20",
+        "initialized": true,
+        "excluded": false,
+        "head": "098513685a84ac6a7c1500ef448017b265694e20",
+        "tree": "b948099c56567583538fb389655ebac1d3d7a7f1",
+        "clean": true
+      },
+      "src/external/darling-dmg": {
+        "pin": "6f719cd829014259cd8c52c1e9e7c86cff620020",
+        "initialized": true,
+        "excluded": false,
+        "head": "6f719cd829014259cd8c52c1e9e7c86cff620020",
+        "tree": "44d9376d92f49f4c0117efde3d849647381b5190",
+        "clean": true
+      },
+      "src/external/darlingserver": {
+        "pin": "04fca0b245fa390097d953e4212bb5284856433d",
+        "initialized": true,
+        "excluded": false,
+        "head": "04fca0b245fa390097d953e4212bb5284856433d",
+        "tree": "7249f918a374ef0420988bb80af158522c19f02a",
+        "clean": true
+      },
+      "src/external/dbuskit": {
+        "pin": "c1333df9dcfee1fcbe2a4ada598d6109847d9418",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/doc_cmds": {
+        "pin": "60c6a2b858abe1f27b441f479aad2b0a9d0f9ba2",
+        "initialized": true,
+        "excluded": false,
+        "head": "60c6a2b858abe1f27b441f479aad2b0a9d0f9ba2",
+        "tree": "3aeb9f264466ae1d99ab49a1927f968a54f70bf1",
+        "clean": true
+      },
+      "src/external/dtrace": {
+        "pin": "fd2a404c772e8ce1d29f210032e9831fa845f688",
+        "initialized": true,
+        "excluded": false,
+        "head": "fd2a404c772e8ce1d29f210032e9831fa845f688",
+        "tree": "0e9d5bcd68399907b7b6398579d7360462c2832f",
+        "clean": true
+      },
+      "src/external/dyld": {
+        "pin": "ab752f9424917d2ea0faecc563c354a15ad4c3c2",
+        "initialized": true,
+        "excluded": false,
+        "head": "ab752f9424917d2ea0faecc563c354a15ad4c3c2",
+        "tree": "1ec066c6a4e590c2fb3221555c4b9e6d442904cc",
+        "clean": true
+      },
+      "src/external/energytrace": {
+        "pin": "e277fcfd430ddab2d8b52187cf480f2857629104",
+        "initialized": true,
+        "excluded": false,
+        "head": "e277fcfd430ddab2d8b52187cf480f2857629104",
+        "tree": "9d3c9def8650fd6bf068418d364becf247cc1ed4",
+        "clean": true
+      },
+      "src/external/expat": {
+        "pin": "4cf032f8a0158111f5cc3e8f9a4bcef55b58cf68",
+        "initialized": true,
+        "excluded": false,
+        "head": "4cf032f8a0158111f5cc3e8f9a4bcef55b58cf68",
+        "tree": "acafcf51905cab283fc578e5786bcaca04497c60",
+        "clean": true
+      },
+      "src/external/file": {
+        "pin": "c6ee65265d253d24b1a496f8ca54b5e449fe108c",
+        "initialized": true,
+        "excluded": false,
+        "head": "c6ee65265d253d24b1a496f8ca54b5e449fe108c",
+        "tree": "996579fb986275db1f1544b50d80570eb6fa2970",
+        "clean": true
+      },
+      "src/external/file_cmds": {
+        "pin": "faa0d0e8b55a34a5d0ef262e68470ac4053995c3",
+        "initialized": true,
+        "excluded": false,
+        "head": "faa0d0e8b55a34a5d0ef262e68470ac4053995c3",
+        "tree": "9b9c7a304fcdab1b610867766b23286112c68994",
+        "clean": true
+      },
+      "src/external/files": {
+        "pin": "1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263",
+        "initialized": true,
+        "excluded": false,
+        "head": "1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263",
+        "tree": "b0748740322c66ca68db2bd3c9257704bd9bd898",
+        "clean": true
+      },
+      "src/external/fmdb": {
+        "pin": "f66021f6a09925fc8485a0fbd19d20e65cdf85cd",
+        "initialized": true,
+        "excluded": false,
+        "head": "f66021f6a09925fc8485a0fbd19d20e65cdf85cd",
+        "tree": "86d84491a047fc3b1fd48022ab35faca15ac9d9c",
+        "clean": true
+      },
+      "src/external/foundation": {
+        "pin": "41f55810cae6bf504ea65640960d484188b63aff",
+        "initialized": true,
+        "excluded": false,
+        "head": "41f55810cae6bf504ea65640960d484188b63aff",
+        "tree": "fc802392bbd037471bb8b9bc6cd1cb5933ba1548",
+        "clean": true
+      },
+      "src/external/glut": {
+        "pin": "b53a2d8f0c6dc0c2052aef410a120d14ee553056",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/gnudiff": {
+        "pin": "ae0ab716658296164a032be7406f082cdc31c954",
+        "initialized": true,
+        "excluded": false,
+        "head": "ae0ab716658296164a032be7406f082cdc31c954",
+        "tree": "61bc83a59f20c58f9cb7e0aea3405d506332c9f0",
+        "clean": true
+      },
+      "src/external/gnutar": {
+        "pin": "1414bc8a8bd2e9dae701831e749febe2e2e84d68",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/gpatch": {
+        "pin": "49acc897e8cb832a26b7ac4d2f7db51d3c6ba037",
+        "initialized": true,
+        "excluded": false,
+        "head": "49acc897e8cb832a26b7ac4d2f7db51d3c6ba037",
+        "tree": "17eafc3819274141b36f1293a38616fe0ce0194c",
+        "clean": true
+      },
+      "src/external/grep": {
+        "pin": "62d70fada3a01de87aff927a86b8df0f7f2a837a",
+        "initialized": true,
+        "excluded": false,
+        "head": "62d70fada3a01de87aff927a86b8df0f7f2a837a",
+        "tree": "49dc02ab39bb3445a0f104f85baee8b3a5427a1a",
+        "clean": true
+      },
+      "src/external/groff": {
+        "pin": "10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714",
+        "initialized": true,
+        "excluded": false,
+        "head": "10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714",
+        "tree": "13432a73f32ff7fef91a26a516638db22d52e4d7",
+        "clean": true
+      },
+      "src/external/icu": {
+        "pin": "a1fc7b7e2ee72122da752f291b6932a90d08b1ef",
+        "initialized": true,
+        "excluded": false,
+        "head": "a1fc7b7e2ee72122da752f291b6932a90d08b1ef",
+        "tree": "58ddff1d75b0ae745f1b217fbb729759bf20b697",
+        "clean": true
+      },
+      "src/external/installer": {
+        "pin": "68f882d206903d7c135c49b93fe51c9dffbf0c10",
+        "initialized": true,
+        "excluded": false,
+        "head": "68f882d206903d7c135c49b93fe51c9dffbf0c10",
+        "tree": "73f6e68eb4d9abcf0072311d7b5879801a60fb3f",
+        "clean": true
+      },
+      "src/external/iokitd": {
+        "pin": "d468cb02b50bc11a287f42f27efe7274089f0251",
+        "initialized": false,
+        "excluded": true
+      },
+      "src/external/keymgr": {
+        "pin": "43b4230aec2e9018b0ffd3069b8b23a34ba257fb",
+        "initialized": true,
+        "excluded": false,
+        "head": "43b4230aec2e9018b0ffd3069b8b23a34ba257fb",
+        "tree": "d2c6ea04cfdb82e33eebb32736ba472047af4045",
+        "clean": true
+      },
+      "src/external/less": {
+        "pin": "e7bc6ea753e554b1672c6284a754e0b32382ab45",
+        "initialized": true,
+        "excluded": false,
+        "head": "e7bc6ea753e554b1672c6284a754e0b32382ab45",
+        "tree": "cc163fac0e4b5bfaf2cca2b6cb1e07be712c853b",
+        "clean": true
+      },
+      "src/external/libarchive": {
+        "pin": "998d739c602a1b35e2377ec9161e9c13d1d8604d",
+        "initialized": true,
+        "excluded": false,
+        "head": "998d739c602a1b35e2377ec9161e9c13d1d8604d",
+        "tree": "afb6fc0d3d72b46a1688e4e438925807c31f94af",
+        "clean": true
+      },
+      "src/external/libauto": {
+        "pin": "2be7312b25736a8e9fc12058d63cbb79eb5f4e25",
+        "initialized": true,
+        "excluded": false,
+        "head": "2be7312b25736a8e9fc12058d63cbb79eb5f4e25",
+        "tree": "2a085678b2fb186f8b0c45353ad866ca5a9a05f3",
+        "clean": true
+      },
+      "src/external/libc": {
+        "pin": "47cb739db04b209e0f6d981dbaaadc3f685dc363",
+        "initialized": true,
+        "excluded": false,
+        "head": "47cb739db04b209e0f6d981dbaaadc3f685dc363",
+        "tree": "7159489afe00b0f0c98103a0b2c605dc360926ea",
+        "clean": true
+      },
+      "src/external/libclosure": {
+        "pin": "edf9cfe6580f5a73278453112504457bba5286e9",
+        "initialized": true,
+        "excluded": false,
+        "head": "edf9cfe6580f5a73278453112504457bba5286e9",
+        "tree": "bdaedce4967cd8cd3024bc3ea0f4398eb8aae2bc",
+        "clean": true
+      },
+      "src/external/libcxx": {
+        "pin": "43a964e4aaac6a050d20cb07f6a6b537674c867f",
+        "initialized": true,
+        "excluded": false,
+        "head": "43a964e4aaac6a050d20cb07f6a6b537674c867f",
+        "tree": "fb49d8bfb5d7e81d96d64ef6b197e46bae2b23a6",
+        "clean": true
+      },
+      "src/external/libcxxabi": {
+        "pin": "e39adff5ef119bc52e66290a87b19c2459fd494e",
+        "initialized": true,
+        "excluded": false,
+        "head": "e39adff5ef119bc52e66290a87b19c2459fd494e",
+        "tree": "47c1d1e9c91a7fbeec90bf0d0a1ddca8746a8652",
+        "clean": true
+      },
+      "src/external/libdispatch": {
+        "pin": "68a6c66eb8ace7b0ba0cdf3616c16662e2f60f73",
+        "initialized": true,
+        "excluded": false,
+        "head": "68a6c66eb8ace7b0ba0cdf3616c16662e2f60f73",
+        "tree": "a443d4cc7ee0c8bdc9d7311dd2b6404d211fa040",
+        "clean": true
+      },
+      "src/external/libedit": {
+        "pin": "f9b44b8541614e33b09451fc2847f7e30bfb9b70",
+        "initialized": true,
+        "excluded": false,
+        "head": "f9b44b8541614e33b09451fc2847f7e30bfb9b70",
+        "tree": "56407e08132fa8b94290af0b986d9ecbb671faf5",
+        "clean": true
+      },
+      "src/external/libffi": {
+        "pin": "8acf2b465f9606945652047f706f4282ad058546",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/libiconv": {
+        "pin": "0d6f47d33a7cc97e468e864099fff74875b41937",
+        "initialized": true,
+        "excluded": false,
+        "head": "0d6f47d33a7cc97e468e864099fff74875b41937",
+        "tree": "8d4eb46dee48d9d4e54e6494f5f06dfe2b23c48f",
+        "clean": true
+      },
+      "src/external/libkqueue": {
+        "pin": "472cd5020841035546d6658fb713c6dc8e30811d",
+        "initialized": true,
+        "excluded": false,
+        "head": "472cd5020841035546d6658fb713c6dc8e30811d",
+        "tree": "fdb0b2564513cc663c1845c2aba7227e1843df9b",
+        "clean": true
+      },
+      "src/external/liblzma": {
+        "pin": "9f53b9bcc4c8abf5d5a439d0bd21c34a62fb937f",
+        "initialized": true,
+        "excluded": false,
+        "head": "9f53b9bcc4c8abf5d5a439d0bd21c34a62fb937f",
+        "tree": "49c760c4f8455684c1a310f79170c996b3cee1aa",
+        "clean": true
+      },
+      "src/external/libmalloc": {
+        "pin": "8cfc162ed4445e56afdad5a4d49c47b9a810cfd0",
+        "initialized": true,
+        "excluded": false,
+        "head": "8cfc162ed4445e56afdad5a4d49c47b9a810cfd0",
+        "tree": "038437a8e37eb4e81306b0592f82c41f3c353e78",
+        "clean": true
+      },
+      "src/external/libnetwork": {
+        "pin": "c49b1cac7422f5721cfd7a462e73dd31a8b273ce",
+        "initialized": true,
+        "excluded": false,
+        "head": "c49b1cac7422f5721cfd7a462e73dd31a8b273ce",
+        "tree": "b42c3e5c70b6733f2db6b64e8aefa7678ece0f14",
+        "clean": true
+      },
+      "src/external/libnotify": {
+        "pin": "c3c3b83d4ae7aca5aa54c4fee29ac98d7044bc4c",
+        "initialized": true,
+        "excluded": false,
+        "head": "c3c3b83d4ae7aca5aa54c4fee29ac98d7044bc4c",
+        "tree": "8cf8912c62318d3f4957e9b4fbea5817a79a4eaf",
+        "clean": true
+      },
+      "src/external/libpcap": {
+        "pin": "bd2c4e2e4abfee596fb88a25082db5ddda60f490",
+        "initialized": true,
+        "excluded": false,
+        "head": "bd2c4e2e4abfee596fb88a25082db5ddda60f490",
+        "tree": "3a9d353d31b6504235d7fb8d665af899fee77de6",
+        "clean": true
+      },
+      "src/external/libplatform": {
+        "pin": "b963c7bc677da887693db5b7fbb6c2ae8ebe22ee",
+        "initialized": true,
+        "excluded": false,
+        "head": "b963c7bc677da887693db5b7fbb6c2ae8ebe22ee",
+        "tree": "d8f4ee4a9b43c49c6b526cb85ae48cb1e6edd3e3",
+        "clean": true
+      },
+      "src/external/libpthread": {
+        "pin": "a19a89daeb2dcc26bf98287830bbae15cf5d1277",
+        "initialized": true,
+        "excluded": false,
+        "head": "a19a89daeb2dcc26bf98287830bbae15cf5d1277",
+        "tree": "d7b78b545e764dbee1291e39d10ec3916a23a90a",
+        "clean": true
+      },
+      "src/external/libresolv": {
+        "pin": "03e65dc1181401c28921e095b81399ae0b8a2d14",
+        "initialized": true,
+        "excluded": false,
+        "head": "03e65dc1181401c28921e095b81399ae0b8a2d14",
+        "tree": "fb9e4c37fda04368059893d523881e388671f366",
+        "clean": true
+      },
+      "src/external/libressl-2.2.9": {
+        "pin": "f127dfef1675c4c664c5b6e504170838b0c1732a",
+        "initialized": true,
+        "excluded": false,
+        "head": "f127dfef1675c4c664c5b6e504170838b0c1732a",
+        "tree": "6c9c8b7d8cd3c7bb67f3a57641c16fd7196194f1",
+        "clean": true
+      },
+      "src/external/libressl-2.5.5": {
+        "pin": "a02f54936f7d3dbbe6d8711aca114f93af6da151",
+        "initialized": true,
+        "excluded": false,
+        "head": "a02f54936f7d3dbbe6d8711aca114f93af6da151",
+        "tree": "72f1314591ee66761521c046309b066e68c7806b",
+        "clean": true
+      },
+      "src/external/libressl-2.6.5": {
+        "pin": "17ca3236ec81827fec37cb5badd5e43019e63a84",
+        "initialized": true,
+        "excluded": false,
+        "head": "17ca3236ec81827fec37cb5badd5e43019e63a84",
+        "tree": "af44496ecd698741e214dc78d0bda04569896753",
+        "clean": true
+      },
+      "src/external/libressl-2.8.3": {
+        "pin": "59229b26fa6d9c3753194fcbfaa1f529900825dd",
+        "initialized": true,
+        "excluded": false,
+        "head": "59229b26fa6d9c3753194fcbfaa1f529900825dd",
+        "tree": "82da2971f027a151b094a1c1daa394d9a9e01445",
+        "clean": true
+      },
+      "src/external/libressl-3.3.6": {
+        "pin": "d613d5d9ce90f99e48fecd888fc3373684dd7647",
+        "initialized": true,
+        "excluded": false,
+        "head": "d613d5d9ce90f99e48fecd888fc3373684dd7647",
+        "tree": "f5f5c6012b319abdc6a65ece544f6262e427252c",
+        "clean": true
+      },
+      "src/external/librpcsvc": {
+        "pin": "0cc1d42e53c61446616719597e96b29aeda51eb3",
+        "initialized": true,
+        "excluded": false,
+        "head": "0cc1d42e53c61446616719597e96b29aeda51eb3",
+        "tree": "ddf64c718eb03f0b0920f606efe88a4f15231b70",
+        "clean": true
+      },
+      "src/external/libstdcxx": {
+        "pin": "73eb757fe23170c372bef17d6de41787c1271c80",
+        "initialized": true,
+        "excluded": false,
+        "head": "73eb757fe23170c372bef17d6de41787c1271c80",
+        "tree": "5a6c662e680d2cb9be4aad0ae188e96de5c528da",
+        "clean": true
+      },
+      "src/external/libsystem": {
+        "pin": "341fcb5fa25e0890fb06f1036ad6ae0e0c7f66e0",
+        "initialized": true,
+        "excluded": false,
+        "head": "341fcb5fa25e0890fb06f1036ad6ae0e0c7f66e0",
+        "tree": "a6aa2a0c15df85728da2ab7f3903038aea09f069",
+        "clean": true
+      },
+      "src/external/libtelnet": {
+        "pin": "1ebd4eef48d06e6411ed2a0f60ba5d3fce5ab455",
+        "initialized": true,
+        "excluded": false,
+        "head": "1ebd4eef48d06e6411ed2a0f60ba5d3fce5ab455",
+        "tree": "a03bb8a1ae218fc0b21ca54cbb29453f504ce844",
+        "clean": true
+      },
+      "src/external/libtrace": {
+        "pin": "31e66544a701323348f9e156535b7d8cc5d2261a",
+        "initialized": true,
+        "excluded": false,
+        "head": "31e66544a701323348f9e156535b7d8cc5d2261a",
+        "tree": "3e2594705fdcab9d2215904e979afcc75e5ebb36",
+        "clean": true
+      },
+      "src/external/libunwind": {
+        "pin": "25178d1991d1cf022daf27ea1e58e38783343036",
+        "initialized": true,
+        "excluded": false,
+        "head": "25178d1991d1cf022daf27ea1e58e38783343036",
+        "tree": "df774da673f61b4300be330f723f12519b2911c2",
+        "clean": true
+      },
+      "src/external/libutil": {
+        "pin": "423b1cc3da30228714511ba1deca8d228401a697",
+        "initialized": true,
+        "excluded": false,
+        "head": "423b1cc3da30228714511ba1deca8d228401a697",
+        "tree": "0003fd76af08fb7d435d915c9653222f33fca797",
+        "clean": true
+      },
+      "src/external/libxml2": {
+        "pin": "d4f2967c8ca84a23a886978098c0520fe2963b92",
+        "initialized": true,
+        "excluded": false,
+        "head": "d4f2967c8ca84a23a886978098c0520fe2963b92",
+        "tree": "83f4ced605746e07acaa55d770fb27804c11928d",
+        "clean": true
+      },
+      "src/external/libxpc": {
+        "pin": "737a2e560519338cced4cb6c636730d938fcf01a",
+        "initialized": true,
+        "excluded": false,
+        "head": "737a2e560519338cced4cb6c636730d938fcf01a",
+        "tree": "22f7c5c3472fa8058abf8591fc29b6c8eab5dc93",
+        "clean": true
+      },
+      "src/external/libxslt": {
+        "pin": "50d22bd5b761a1885009b690e48d858ff73e768b",
+        "initialized": true,
+        "excluded": false,
+        "head": "50d22bd5b761a1885009b690e48d858ff73e768b",
+        "tree": "8d9abdb0e8a40f4d4dd8bea69769625dfff35ebc",
+        "clean": true
+      },
+      "src/external/lsof": {
+        "pin": "624f12f29eda02b05c4038ee87c10a1cd3800f27",
+        "initialized": true,
+        "excluded": false,
+        "head": "624f12f29eda02b05c4038ee87c10a1cd3800f27",
+        "tree": "e18c98d8b80ffbdb6f68b721d7ba64c9095f80b4",
+        "clean": true
+      },
+      "src/external/lzfse": {
+        "pin": "451f291743bb919cb1b78ced4110402fca52cf97",
+        "initialized": true,
+        "excluded": false,
+        "head": "451f291743bb919cb1b78ced4110402fca52cf97",
+        "tree": "a03c1b86b3e12e64002737cadf8ea62a605a3eab",
+        "clean": true
+      },
+      "src/external/mDNSResponder": {
+        "pin": "3db63f1438ed0c9b987edef87f4926af182486b0",
+        "initialized": true,
+        "excluded": false,
+        "head": "3db63f1438ed0c9b987edef87f4926af182486b0",
+        "tree": "89e23803bec624ad9f0e9794eb347c34355824e7",
+        "clean": true
+      },
+      "src/external/mail_cmds": {
+        "pin": "b6efc8a78f31392bb0d152f1301fe6d0414bad21",
+        "initialized": true,
+        "excluded": false,
+        "head": "b6efc8a78f31392bb0d152f1301fe6d0414bad21",
+        "tree": "4a00b60d11556f67c9aecfd1ebe302cf81c95d28",
+        "clean": true
+      },
+      "src/external/man": {
+        "pin": "9af6690f3c7c3c713bb0a20ba1163d3c4278257d",
+        "initialized": true,
+        "excluded": false,
+        "head": "9af6690f3c7c3c713bb0a20ba1163d3c4278257d",
+        "tree": "96661259df096d5501e3d1291409ce068397d343",
+        "clean": true
+      },
+      "src/external/metal": {
+        "pin": "1180440ca19c3f60823a8df2ccd511e3d1dc55b2",
+        "initialized": true,
+        "excluded": true,
+        "head": "aa0bdbcbfa4362cd32732696f67ae070485d4cbb"
+      },
+      "src/external/misc_cmds": {
+        "pin": "85b24ec0e2625d75e7ee75b597b9134a49d18b1f",
+        "initialized": true,
+        "excluded": false,
+        "head": "85b24ec0e2625d75e7ee75b597b9134a49d18b1f",
+        "tree": "7cefce82f014992b1033efa780b50ed569143946",
+        "clean": true
+      },
+      "src/external/nano": {
+        "pin": "7514f5f1115fffedd8fc2095107ca86ff82c54d6",
+        "initialized": true,
+        "excluded": false,
+        "head": "7514f5f1115fffedd8fc2095107ca86ff82c54d6",
+        "tree": "911c92c2f2de8ab8efe02a11b85fcdd9f987d382",
+        "clean": true
+      },
+      "src/external/ncurses": {
+        "pin": "8aab5f656c0f7a655180a4a4090d560d4e4f1b5d",
+        "initialized": true,
+        "excluded": false,
+        "head": "8aab5f656c0f7a655180a4a4090d560d4e4f1b5d",
+        "tree": "2fe7f7b62da532124bf356ea67c01e4152071da9",
+        "clean": true
+      },
+      "src/external/netcat": {
+        "pin": "fd29177d56d84f88406e33784c327ebabfe7be58",
+        "initialized": true,
+        "excluded": false,
+        "head": "fd29177d56d84f88406e33784c327ebabfe7be58",
+        "tree": "594cd914d153f9f09ace0cb83463f529680faf38",
+        "clean": true
+      },
+      "src/external/network_cmds": {
+        "pin": "9a0a90e2021ecdde91986b91f65a236eda158023",
+        "initialized": true,
+        "excluded": false,
+        "head": "9a0a90e2021ecdde91986b91f65a236eda158023",
+        "tree": "09df9d533dd8267b9b3bedc9adce362e5416a31e",
+        "clean": true
+      },
+      "src/external/nghttp2": {
+        "pin": "1a1853837b4350d4393bd25e1e4cb6018ab2d918",
+        "initialized": true,
+        "excluded": false,
+        "head": "1a1853837b4350d4393bd25e1e4cb6018ab2d918",
+        "tree": "78e02e1fd9b121cb09ae01f4f89edbf4b4ff7c05",
+        "clean": true
+      },
+      "src/external/objc4": {
+        "pin": "cd6df99530170458444640fb4632d8f7a702d987",
+        "initialized": true,
+        "excluded": false,
+        "head": "cd6df99530170458444640fb4632d8f7a702d987",
+        "tree": "ec6a9c7010e40fffcca8245ac1bf991eca668694",
+        "clean": true
+      },
+      "src/external/openal-soft": {
+        "pin": "21fb637723111dc156680627951845576ceec7ad",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/openjdk": {
+        "pin": "5a541c1844a9508e48b3addaf2d38775683abb38",
+        "initialized": true,
+        "excluded": false,
+        "head": "5a541c1844a9508e48b3addaf2d38775683abb38",
+        "tree": "9a6a01366cec2bdd682d1010e35033cbce04964e",
+        "clean": true
+      },
+      "src/external/openpam": {
+        "pin": "8362545bac04032fcf59287cd66e6f4662a3692b",
+        "initialized": true,
+        "excluded": false,
+        "head": "8362545bac04032fcf59287cd66e6f4662a3692b",
+        "tree": "985306614e31556a95bac6835ec8073046d5d579",
+        "clean": true
+      },
+      "src/external/openssh": {
+        "pin": "7030f223c5fe24b97f89da65cf83a10967839eed",
+        "initialized": true,
+        "excluded": false,
+        "head": "7030f223c5fe24b97f89da65cf83a10967839eed",
+        "tree": "36fa8bc8b4948579941466128188392134795880",
+        "clean": true
+      },
+      "src/external/openssl": {
+        "pin": "bcd14905aaa9d65ff8676e272390fabd9535f089",
+        "initialized": true,
+        "excluded": false,
+        "head": "bcd14905aaa9d65ff8676e272390fabd9535f089",
+        "tree": "b1856d1d3b49f369d59f1318c9835bc591d74052",
+        "clean": true
+      },
+      "src/external/openssl_certificates": {
+        "pin": "134cc530f87754ef98b009ed2a2215689ab4a390",
+        "initialized": true,
+        "excluded": false,
+        "head": "134cc530f87754ef98b009ed2a2215689ab4a390",
+        "tree": "7e5172e4c2e7577f8f9ddc33b0df9492e2c35184",
+        "clean": true
+      },
+      "src/external/passwordserver_sasl": {
+        "pin": "45019fa25adf5ad5713d9e39df3b72e420dccc96",
+        "initialized": true,
+        "excluded": false,
+        "head": "45019fa25adf5ad5713d9e39df3b72e420dccc96",
+        "tree": "e51a0db7bb8f79739270c3964d13fd015e5d0252",
+        "clean": true
+      },
+      "src/external/patch_cmds": {
+        "pin": "0670c7fbadfd715ac78d5476552788416cad0020",
+        "initialized": true,
+        "excluded": false,
+        "head": "0670c7fbadfd715ac78d5476552788416cad0020",
+        "tree": "674c4d70ee7f77216734e2f423ac789a9f052030",
+        "clean": true
+      },
+      "src/external/pcre": {
+        "pin": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+        "initialized": true,
+        "excluded": false,
+        "head": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+        "tree": "20ff550d54446d0d7a8bc9d87850e08539001f3b",
+        "clean": true
+      },
+      "src/external/perl": {
+        "pin": "5ddb51e52b76993de2aa2d36732fc66f03c5d4b9",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/pyobjc": {
+        "pin": "d1a7440efe1c1090b256273ae91831186f7afde4",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/python": {
+        "pin": "24800cec23749653800350b765f5c90d0acf9601",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/python_modules": {
+        "pin": "ec17f9d181a31165e7bf3054af2663b7ab6436a4",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/remote_cmds": {
+        "pin": "3bb9f88724726d0d3073c04dfdc4785564113341",
+        "initialized": true,
+        "excluded": false,
+        "head": "3bb9f88724726d0d3073c04dfdc4785564113341",
+        "tree": "2e455a143ee00655400410266d4c78a36321cf04",
+        "clean": true
+      },
+      "src/external/removefile": {
+        "pin": "3cd493871f27130f9cf64c31daab9cca2ee17726",
+        "initialized": true,
+        "excluded": false,
+        "head": "3cd493871f27130f9cf64c31daab9cca2ee17726",
+        "tree": "657cd435dd85026becbda81cfb756e16286e4df8",
+        "clean": true
+      },
+      "src/external/rsync": {
+        "pin": "316c5b6b2780a28179f692f3fc0d63ebc2985705",
+        "initialized": true,
+        "excluded": false,
+        "head": "316c5b6b2780a28179f692f3fc0d63ebc2985705",
+        "tree": "d19009fa93cb7aacbf9d71844e113f4c25319c24",
+        "clean": true
+      },
+      "src/external/ruby": {
+        "pin": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+        "initialized": true,
+        "excluded": false,
+        "head": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+        "tree": "fba00d96c9ac6059f5dd9d215acbaf12dbcedff6",
+        "clean": true
+      },
+      "src/external/screen": {
+        "pin": "4bed52587563ede850bf9ff834567478ac1e616b",
+        "initialized": true,
+        "excluded": false,
+        "head": "4bed52587563ede850bf9ff834567478ac1e616b",
+        "tree": "ae0c09ba5ab11da700be630911a6e921ebfcbb04",
+        "clean": true
+      },
+      "src/external/security": {
+        "pin": "e4a73231c0b12ea89661e3f463ab2cdc946b3d5c",
+        "initialized": true,
+        "excluded": false,
+        "head": "e4a73231c0b12ea89661e3f463ab2cdc946b3d5c",
+        "tree": "51ab70507d925f58285052764cda67e3f60f72af",
+        "clean": true
+      },
+      "src/external/shell_cmds": {
+        "pin": "0898ceef526c0275cba3a893c21547f5979af88d",
+        "initialized": true,
+        "excluded": false,
+        "head": "0898ceef526c0275cba3a893c21547f5979af88d",
+        "tree": "9aa61c9de77a50e71dbf3ede9f2228c71e4fc498",
+        "clean": true
+      },
+      "src/external/sqlite": {
+        "pin": "3de15420ee7cbcb003bbf752d65e358b7e8787c1",
+        "initialized": true,
+        "excluded": false,
+        "head": "3de15420ee7cbcb003bbf752d65e358b7e8787c1",
+        "tree": "7217b947edbb40e04bd9a038ce7a923943c5db1e",
+        "clean": true
+      },
+      "src/external/stanford-srp": {
+        "pin": "953671e1600801bf4133f64f185080e7a60ac00e",
+        "initialized": true,
+        "excluded": false,
+        "head": "953671e1600801bf4133f64f185080e7a60ac00e",
+        "tree": "c1fee41d7894caf0f885645011d094c716291802",
+        "clean": true
+      },
+      "src/external/swift": {
+        "pin": "dadb892a8617b24fda22890ee969175d6eca16ca",
+        "initialized": true,
+        "excluded": true,
+        "head": "ca8637bada861f026b298fcd873fb5c11e3e2052"
+      },
+      "src/external/swift-cmark": {
+        "pin": "924936d0427cb25a61169739a7660230bffa6ea6",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/swift-crypto": {
+        "pin": "3280a5f72874d2f73bf25551bbb64f524c76d834",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/swift-foundation": {
+        "pin": "d72ae913dc24638420d319df8d6805b8b7f55592",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/syslog": {
+        "pin": "9120881b0b195114b3d7b68ba396220a01034921",
+        "initialized": true,
+        "excluded": false,
+        "head": "9120881b0b195114b3d7b68ba396220a01034921",
+        "tree": "d8b61f833a6c328fe19d71b51b8113ff03a49c42",
+        "clean": true
+      },
+      "src/external/system_cmds": {
+        "pin": "e22d641c2b96a14d5e3f880ddaa18ac2d43ccaec",
+        "initialized": true,
+        "excluded": false,
+        "head": "e22d641c2b96a14d5e3f880ddaa18ac2d43ccaec",
+        "tree": "981bb4ca0fe85505421e561ae646dd8c221ae658",
+        "clean": true
+      },
+      "src/external/tcsh": {
+        "pin": "7737644ec31303be19c533aab093209f3458e060",
+        "initialized": true,
+        "excluded": false,
+        "head": "7737644ec31303be19c533aab093209f3458e060",
+        "tree": "77ef9f387a04f6500cda8d45351cae02ba495914",
+        "clean": true
+      },
+      "src/external/text_cmds": {
+        "pin": "3edd740c82b8b87c17ec9cfaae7606f6176626df",
+        "initialized": true,
+        "excluded": false,
+        "head": "3edd740c82b8b87c17ec9cfaae7606f6176626df",
+        "tree": "578e54536aab3e328ab0a2b7b0142ab3dff3e8ff",
+        "clean": true
+      },
+      "src/external/top": {
+        "pin": "4e27f81b5cfeef9d31d8fe5d938a80d26cca9ab5",
+        "initialized": true,
+        "excluded": false,
+        "head": "4e27f81b5cfeef9d31d8fe5d938a80d26cca9ab5",
+        "tree": "0f32660bcd30f014c70f39ad79e22537eeb59a50",
+        "clean": true
+      },
+      "src/external/usertemplate": {
+        "pin": "5f8cca97aa03ff9290d6ccc0a4d185aa1a913875",
+        "initialized": true,
+        "excluded": false,
+        "head": "5f8cca97aa03ff9290d6ccc0a4d185aa1a913875",
+        "tree": "9a3881d1c27f2f7b7fe25bad7e43c282f476c45b",
+        "clean": true
+      },
+      "src/external/vim": {
+        "pin": "7f8da1dd66fc8f0654ebfa597b6013c8cf15185a",
+        "initialized": true,
+        "excluded": false,
+        "head": "7f8da1dd66fc8f0654ebfa597b6013c8cf15185a",
+        "tree": "dcf3f7f713641c1d0a54d8777b8c761c33592575",
+        "clean": true
+      },
+      "src/external/xar": {
+        "pin": "887bd4f42eb4ac9139a7f621b5811065aa86f3e3",
+        "initialized": true,
+        "excluded": false,
+        "head": "887bd4f42eb4ac9139a7f621b5811065aa86f3e3",
+        "tree": "7a72761c9b9f6bfd4267a45cc902f802c87e673b",
+        "clean": true
+      },
+      "src/external/xcbuild": {
+        "pin": "a903c6952fc5617816113cbb7b551ac701dba2ff",
+        "initialized": false,
+        "excluded": false
+      },
+      "src/external/xnu": {
+        "pin": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+        "initialized": true,
+        "excluded": false,
+        "head": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+        "tree": "1c30adf84330cf4dbd77559471f52abcb43aa319",
+        "clean": true
+      },
+      "src/external/zip": {
+        "pin": "caf41ebbc3ebab0250e4d13aa42221ef91a9802c",
+        "initialized": true,
+        "excluded": false,
+        "head": "caf41ebbc3ebab0250e4d13aa42221ef91a9802c",
+        "tree": "0aa07319ea447f66f1937eae49385b3558d46ff8",
+        "clean": true
+      },
+      "src/external/zlib": {
+        "pin": "95a9e487c9cfde71488cccfb5f1fbf451a4366b7",
+        "initialized": true,
+        "excluded": false,
+        "head": "95a9e487c9cfde71488cccfb5f1fbf451a4366b7",
+        "tree": "9be068366b9e3e1e217091eb0e0194c423084fc5",
+        "clean": true
+      },
+      "src/external/zsh": {
+        "pin": "e1a4d4f4d228e97e6e92e1e87832a39339717ef8",
+        "initialized": true,
+        "excluded": false,
+        "head": "e1a4d4f4d228e97e6e92e1e87832a39339717ef8",
+        "tree": "a3b3205bb845393af4766ac7e60d4cf5f70377b6",
+        "clean": true
+      }
+    }
+  },
+  "registered_tests": [
+    "darlingserver_blocking_offload",
+    "darlingserver_credential_pairs",
+    "darlingserver_exec_attempts",
+    "darlingserver_exec_protocol_transport",
+    "darlingserver_microthread_migration",
+    "darlingserver_process_info",
+    "mldr_exec_policy",
+    "mldr_exec_transition",
+    "mldr_xnu_exec_transition",
+    "xnu_credential_pairs_client",
+    "xnu_process_info_credentials"
+  ],
+  "failure": "nonzero exit: 06-focused-ctests; see /workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/06-focused-ctests.log"
+}

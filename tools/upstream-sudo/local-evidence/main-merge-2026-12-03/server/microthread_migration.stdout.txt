@@ -1,0 +1,9 @@
+PASS migration scenario 0
+PASS migration scenario 1
+PASS migration scenario 2
+PASS migration scenario 3
+PASS migration scenario 4
+PASS migration scenario 5
+PASS migration scenario 6
+PASS suspension lock survives host handoff
+PASS stale continuation is dropped

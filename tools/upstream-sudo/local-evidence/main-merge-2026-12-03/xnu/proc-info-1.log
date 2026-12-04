@@ -1,0 +1,27 @@
+PASS: short process info reports six distinct target IDs
+PASS: target identity is checked before and after native metadata reads
+PASS: 64-bit short process info uses the public LP64 flag without marking the process exiting
+PASS: 32-bit short process info clears both public LP64 and exit flags
+PASS: later queries observe committed changes instead of caller-cached IDs
+PASS: registered PID replacement during a native read cannot combine targets
+PASS: observer permission errors propagate without substituting caller IDs
+PASS: an unavailable target is not presented with plausible cached IDs
+PASS: server identity does not bypass native metadata availability
+PASS: the short public record still requires sufficient buffer space
+PASS: a null public output pointer fails before projection
+PASS: full BSD info reports the target credentials through its existing short-info route
+PASS: full BSD info rejects registered replacement during its additional stat read
+PASS: combined task/BSD info projects all six target IDs
+PASS: combined task/BSD info requires the same registered identity through the final helper
+PASS: combined task/BSD info rejects a terminal lifetime reported at its final observation
+PASS: sysctl credentials describe the requested target
+PASS: sysctl publishes effective GID plus complete installed membership
+PASS: effective-UID selection uses target effective UID
+PASS: real-UID selection uses target real UID
+PASS: caller UID does not select an unrelated target
+PASS: sysctl retains effective GID when supplementary groups are empty
+PASS: maximum public group capacity is fully represented
+PASS: a group view that cannot fit fails explicitly instead of reporting truncation as complete
+PASS: sysctl discards metadata across registered PID replacement
+PASS: sysctl retains target observation errors
+26 process adapter checks, 0 failures

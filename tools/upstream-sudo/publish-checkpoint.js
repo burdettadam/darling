@@ -9,15 +9,40 @@ return async function publishCheckpoint(config) {
  const plan=JSON.parse(await run("cat "+sq(config.directory+"/prepared.json"),6000));
  const base="https://api.github.com/repos/"+config.repository;
  const refURL=base+"/git/ref/heads/"+config.branch.split("/").map(encodeURIComponent).join("/");
+ let status=JSON.parse(await run("python3 "+sq(config.helper)+" status "+sq(config.directory),3500));
+ if(status.plan_sha256!==plan.plan_sha256)throw Error("Validated journal differs from the loaded plan");
+ const sameParents=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((p,i)=>p&&Object.keys(p).sort().join(",")==="sha,tree"&&p.sha===b[i].sha&&p.tree===b[i].tree);
+ const parents=plan.version===2?[{sha:plan.parent,tree:plan.base_tree}]:plan.parents;
+ if(!sameParents(parents,status.parents))throw Error("Validated parent bindings differ from the loaded plan");
  const head=await get(refURL);
  const receiptPath=config.directory+"/remote-commit.json";
  const priorText=await run("python3 -c "+sq("from pathlib import Path; import sys; p=Path(sys.argv[1]); print(p.read_text() if p.exists() else 'null')")+" "+sq(receiptPath));
  let receipt=JSON.parse(priorText);
  if(receipt && receipt.plan_sha256!==plan.plan_sha256)throw Error("Commit receipt is from another plan");
  if(receipt && (receipt.repository!==config.repository || receipt.branch!==config.branch))throw Error("Commit receipt destination differs or lacks a repository binding; inspect the saved publication");
+ if(receipt){
+  const recorded=receipt.parents===undefined&&plan.version===2?[{sha:receipt.parent,tree:plan.base_tree}]:receipt.parents;
+  if(receipt.parent!==plan.parent||receipt.tree!==plan.expected_tree||receipt.local_candidate!==plan.local_commit||!sameParents(recorded,parents))throw Error("Commit receipt parent/tree bindings do not match candidate");
+ }
  if(head.object.sha!==plan.parent && head.object.sha!==receipt?.sha)throw Error("Remote branch no longer matches planned parent");
- let status=JSON.parse(await run("python3 "+sq(config.helper)+" status "+sq(config.directory),2500));
- if(status.plan_sha256!==plan.plan_sha256)throw Error("Validated journal differs from the loaded plan");
+ // Parent blobs may be referenced without sending their bodies. Verify every
+ // parent commit and bound tree at this destination before any remote mutation,
+ // including on resume and for a merge whose tree equals its first parent's.
+ const verifiedTrees=new Set();
+ for(const parent of parents){
+  const commit=await get(base+"/git/commits/"+parent.sha);
+  if(commit.sha!==parent.sha||commit.tree?.sha!==parent.tree)throw Error("Destination parent commit/tree binding mismatch");
+  if(!verifiedTrees.has(parent.tree)){
+   const tree=await get(base+"/git/trees/"+parent.tree);
+   if(tree.sha!==parent.tree||!Array.isArray(tree.tree))throw Error("Destination parent tree is unavailable or mismatched");
+   verifiedTrees.add(parent.tree);
+  }
+ }
+ const verifyCommit=async sha=>{
+  const commit=await get(base+"/git/commits/"+sha);
+  if(commit.sha!==sha||commit.tree?.sha!==plan.expected_tree||!Array.isArray(commit.parents)||commit.parents.length!==parents.length||commit.parents.some((parent,i)=>parent.sha!==parents[i].sha))throw Error("Remote commit does not match candidate tree and ordered parents");
+ };
+ if(receipt)await verifyCommit(receipt.sha);
  const decode64=value=>{const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let acc=0,bits=0,out=[];for(const c of value){if(c==="=")break;const n=alphabet.indexOf(c);if(n<0)throw Error("Invalid base64");acc=(acc<<6)|n;bits+=6;if(bits>=8){bits-=8;out.push(String.fromCharCode((acc>>>bits)&255));}}return out.join("");};
  for(let batch=status.next;batch<plan.chunks;batch++){
   const meta=plan.payloads[batch];
@@ -47,21 +72,20 @@ return async function publishCheckpoint(config) {
  const before=await get(refURL);
  if(before.object.sha!==plan.parent && before.object.sha!==receipt?.sha)throw Error("Branch advanced during transport; inspect before ref update");
  if(!receipt){
-  const created=await tools.mcp__codex_apps__github_create_commit({repository_full_name:config.repository,message:plan.message,parent_sha:plan.parent,tree_sha:plan.expected_tree});
+  const created=await tools.mcp__codex_apps__github_create_commit({repository_full_name:config.repository,message:plan.message,parent_sha:plan.parent,tree_sha:plan.expected_tree,...(parents.length>1?{additional_parent_shas:parents.slice(1).map(parent=>parent.sha)}:{})});
   store("last_publication_commit",created);
   const sha=created.structuredContent?.sha;
   if(created.isError||!sha)throw Error("Commit creation returned no SHA; saved response for recovery");
-  receipt={repository:config.repository,sha,parent:plan.parent,tree:plan.expected_tree,local_candidate:plan.local_commit,plan_sha256:plan.plan_sha256,branch:config.branch,ref_updated:false};
+  receipt={repository:config.repository,sha,parent:plan.parent,parents,tree:plan.expected_tree,local_candidate:plan.local_commit,plan_sha256:plan.plan_sha256,branch:config.branch,ref_updated:false};
   await save();
  }
- const commit=await get(base+"/git/commits/"+receipt.sha);
- if(commit.tree.sha!==plan.expected_tree||commit.parents.length!==1||commit.parents[0].sha!==plan.parent)throw Error("Remote commit does not match candidate");
+ await verifyCommit(receipt.sha);
  if(before.object.sha!==receipt.sha){
   const update=await tools.mcp__codex_apps__github_update_ref({repository_full_name:config.repository,branch_name:config.branch,sha:receipt.sha,expected_sha:plan.parent,force:false});
   store("last_publication_update",update);if(update.isError)throw Error("Leased update failed");
  }
  const after=await get(refURL);if(after.object.sha!==receipt.sha)throw Error("Remote head readback differs");
  receipt.ref_updated=true;receipt.remote_readback=after.object.sha;await save();
- return {published:receipt.sha,parent:plan.parent,tree:plan.expected_tree,repository:config.repository,branch:config.branch,files:plan.files,batches:plan.chunks,bytes:plan.payload_bytes};
+ return {published:receipt.sha,parent:plan.parent,parents,tree:plan.expected_tree,repository:config.repository,branch:config.branch,files:plan.files,batches:plan.chunks,bytes:plan.payload_bytes};
 };
 

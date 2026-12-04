@@ -1,0 +1,43 @@
+{
+  "state": "passed",
+  "scope": "Incremental darlingserver/mldr/system_kernel build after final configure regenerated the Git revision header. The final system_info/system_dnssd targets already passed under that same configuration. No CTest or configure repetition.",
+  "source_reference": "/workspace/scratch/79e0bb195ad2/main-merge-normal/final-libinfo-link-2/receipt.json",
+  "expected": {
+    "root": "784cccc30a49f49cb583a809a46abecd651bcb96",
+    "darlingserver": "04fca0b245fa390097d953e4212bb5284856433d",
+    "xnu": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+    "Libinfo": "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8"
+  },
+  "generated_header": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/include/darling-config.h",
+    "sha256": "1c9c2c8a13a4333abd8f8d69981c5c89f47ccfde9127995c991edd3fab8078e6",
+    "git_revision": "784cccc30"
+  },
+  "jobs": 2,
+  "reserve_bytes": 3221225472,
+  "commands": [
+    {
+      "name": "01-final-generated-targets",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "darlingserver",
+        "mldr",
+        "system_kernel"
+      ],
+      "cwd": "/workspace/scratch/77906fa79d60/normal-cli-build",
+      "timeout_seconds": 900,
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/final-generated-config/01-final-generated-targets.log",
+      "minimum_free_bytes": 4859318272,
+      "state": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 22.788,
+      "free_bytes_after": 4859371520,
+      "log_sha256": "395ddf567a82a21e4a1eaa46cce0db73aaec7a4864383f9ecd1ce21b8dd600ca"
+    }
+  ]
+}

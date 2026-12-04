@@ -1,0 +1,47 @@
+{
+  "kind": "selected normal configuration prerequisites; not a configure or build run",
+  "root_head_at_review": "db8e943651d6d0407481b6401b5c73d8870c0de5",
+  "root_working_cmake_blob": "bc36ae0ea18098d236c1c26fa64c130a867e9351",
+  "root_add_circular_blob": "810ac232f2c59d0104444294064fb32bffd0c41a",
+  "profile": {
+    "COMPONENTS": "cli",
+    "SWIFT_TOOLCHAIN": "OFF",
+    "DARLING_CROSS_BUILD": "OFF"
+  },
+  "findings": [
+    {
+      "provider": "mDNSResponder",
+      "selected": "3db63f1438ed0c9b987edef87f4926af182486b0",
+      "change": "New selected core system_dnssd and daemon targets require actual source beyond old header-only sparse patterns.",
+      "resolution": "Expanded selected provider sparse paths only; see mdns-selected-sparse.json.",
+      "dependency": "PkgConfig/dbus-1 already present in normal cache (PC_DBUS_FOUND=1)."
+    },
+    {
+      "provider": "Libinfo",
+      "selected": "52801f36331f16328d8c532684b207933196ff8a",
+      "change": "Keep published provider while fork write authorization is unavailable. Root links system_info PRIVATE system_dnssd_firstpass when core is not imported.",
+      "review": "Exactly matches add_circular SIBLINGS expansion. No additional firstpass dependency is implied. Final normal system_info link remains required."
+    },
+    {
+      "provider": "normal host tests",
+      "change": "Existing XNU paired-client registration has empty HOST_CC and would default to cc.",
+      "resolution": "Prepared configure sets HOST_CC to the already configured normal Clang C compiler."
+    }
+  ],
+  "no_additional_selected_toolchain_requirement_found": true,
+  "notes": [
+    "Core unit import/export and prebuilt host tools remain disabled by default.",
+    "Swift minimum change does not apply with SWIFT_TOOLCHAIN=OFF.",
+    "Metal, iokitd, Swift and WebKit were not fetched or activated.",
+    "Corecrypto synchronization was opaque Git checkout only; no implementation inspection.",
+    "Server startup/reader files listed are unchanged by this merge, so prior focused protected controls are not repeated."
+  ],
+  "unchanged_startup_files": [
+    "src/darlingserver.cpp",
+    "src/server.cpp",
+    "internal-include/darlingserver/server.hpp",
+    "internal-include/darlingserver/startup-protected-generation.hpp",
+    "src/image-generation.cpp",
+    "internal-include/darlingserver/image-generation.hpp"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libnetwork",
+  "target": "c49b1cac7422f5721cfd7a462e73dd31a8b273ce",
+  "tree": "b42c3e5c70b6733f2db6b64e8aefa7678ece0f14",
+  "parents": [
+    "f6fad30d74d0d00cb70bdc00f31521556097c94d",
+    "73b0da4397983f179d5608b85d23ca05e762e882"
+  ],
+  "head_unchanged": "f6fad30d74d0d00cb70bdc00f31521556097c94d",
+  "worktree_unchanged": true,
+  "refs_written": false,
+  "api_reads": [
+    {
+      "file": "target-commit.api.json",
+      "url": "https://api.github.com/repos/darlinghq/darling-libnetwork/git/commits/c49b1cac7422f5721cfd7a462e73dd31a8b273ce",
+      "bytes": 2742,
+      "sha256": "c326faba48ee41aef41fe213b74e62c6010b63754fa4d7237587fd076a8a7d13"
+    },
+    {
+      "file": "second-commit.api.json",
+      "url": "https://api.github.com/repos/darlinghq/darling-libnetwork/git/commits/73b0da4397983f179d5608b85d23ca05e762e882",
+      "bytes": 1472,
+      "sha256": "b1b498cc8b031fecc80d15603d8e0d29a18c0d5535d3ea414264227b57f6b5b6"
+    },
+    {
+      "file": "tree.api.json",
+      "url": "https://api.github.com/repos/darlinghq/darling-libnetwork/git/trees/b42c3e5c70b6733f2db6b64e8aefa7678ece0f14?recursive=1",
+      "bytes": 72659,
+      "sha256": "68a8aff80ccb4105cfd6fbd63ba387647abdc63c87d874123e8eadcb31a9a217"
+    },
+    {
+      "file": "2662f934d76e33f47ddeecc634f06c50ced5a859.text.json",
+      "url": "https://api.github.com/repos/darlinghq/darling-libnetwork/git/blobs/2662f934d76e33f47ddeecc634f06c50ced5a859",
+      "transport": "connector-decoded-utf8",
+      "bytes": 34208,
+      "sha256": "20ec12e7a08e0db035528bd31dea015a55729589a2b8acd61e8e54066b7b510e"
+    }
+  ],
+  "api_tree_entries": 295,
+  "verified_available_objects": 299,
+  "imported": [
+    {
+      "sha": "7c9e8ae395b6233dae6981b6d425ed51c088a873",
+      "type": "tree",
+      "bytes": 4405
+    },
+    {
+      "sha": "b42c3e5c70b6733f2db6b64e8aefa7678ece0f14",
+      "type": "tree",
+      "bytes": 285
+    },
+    {
+      "sha": "6449e679cc63bcfe55dcab5b643489cc1316f2ff",
+      "type": "tree",
+      "bytes": 29
+    },
+    {
+      "sha": "2662f934d76e33f47ddeecc634f06c50ced5a859",
+      "type": "blob",
+      "bytes": 31995
+    },
+    {
+      "sha": "c49b1cac7422f5721cfd7a462e73dd31a8b273ce",
+      "type": "commit",
+      "bytes": 1203
+    },
+    {
+      "sha": "73b0da4397983f179d5608b85d23ca05e762e882",
+      "type": "commit",
+      "bytes": 550
+    }
+  ],
+  "already_present_reconstructed_trees": 5,
+  "signed_commit_reconstruction_attempts": 7,
+  "unsigned_commit_reconstruction_attempts": 5,
+  "unsigned_original_author_committer_timezones": [
+    "+0000",
+    "+0000"
+  ],
+  "all_imported_bodies_hash_verified_before_write": true,
+  "local_signature_validation_performed": false
+}

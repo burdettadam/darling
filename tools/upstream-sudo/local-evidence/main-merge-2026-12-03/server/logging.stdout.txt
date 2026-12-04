@@ -1,0 +1,15 @@
+PASS debug messages are disabled at level info
+PASS info messages are enabled at level info
+PASS warning messages are enabled at level info
+PASS error messages are enabled at level info
+PASS a Loggable written to a disabled level is not formatted
+PASS a value written to a disabled level is not formatted
+PASS a Loggable written to an enabled level is formatted once
+PASS a value written to an enabled level is formatted once
+PASS the enabled message reaches the log file
+PASS the disabled message does not reach the log file
+PASS a successful implicit flush reaches the log file
+PASS an implicit flush allocation failure does not terminate destruction
+PASS an explicit flush exception propagates despite a failed destructor flush
+PASS an active exception survives a failed destructor flush
+OK (0 failures)

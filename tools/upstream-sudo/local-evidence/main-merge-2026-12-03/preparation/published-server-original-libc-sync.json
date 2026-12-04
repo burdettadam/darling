@@ -1,0 +1,189 @@
+{
+  "state": "complete",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-server-before",
+        "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+        "0000000000000000000000000000000000000000"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-server-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.008,
+      "exit_code": 0,
+      "free_bytes_after": 5011382272
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "04fca0b245fa390097d953e4212bb5284856433d:refs/normal-main-merge/2026-12-04/root-server-incoming"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-server-fetch.log",
+      "log_sha256": "81d7c96a948f1c8f6ddf13164d69cb39099f50180ec6c513ab9ecf3400451551",
+      "seconds": 8.241,
+      "exit_code": 0,
+      "free_bytes_after": 5011361792
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "merge",
+        "--ff-only",
+        "04fca0b245fa390097d953e4212bb5284856433d"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-server-fast-forward.log",
+      "log_sha256": "d21a7754f083ae8593e42d810a0f52d39bfeb51798ee71261885a54a015738d3",
+      "seconds": 0.066,
+      "exit_code": 0,
+      "free_bytes_after": 5011279872
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/normal-server-before",
+        "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+        "0000000000000000000000000000000000000000"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/normal-server-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.004,
+      "exit_code": 0,
+      "free_bytes_after": 5011267584
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+        "04fca0b245fa390097d953e4212bb5284856433d:refs/normal-main-merge/2026-12-04/normal-server-incoming"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/normal-server-fetch.log",
+      "log_sha256": "41d3e92a5ad73df844986df9e31f9df3d3a2bb743b6fc418b638a2d459af8053",
+      "seconds": 0.165,
+      "exit_code": 0,
+      "free_bytes_after": 5010886656
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+        "merge",
+        "--ff-only",
+        "04fca0b245fa390097d953e4212bb5284856433d"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/normal-server-fast-forward.log",
+      "log_sha256": "d21a7754f083ae8593e42d810a0f52d39bfeb51798ee71261885a54a015738d3",
+      "seconds": 0.064,
+      "exit_code": 0,
+      "free_bytes_after": 5010944000
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/libc",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-libc-before",
+        "9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+        "0000000000000000000000000000000000000000"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-libc-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.004,
+      "exit_code": 0,
+      "free_bytes_after": 5010927616
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/libc",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libc",
+        "47cb739db04b209e0f6d981dbaaadc3f685dc363:refs/normal-main-merge/2026-12-04/root-libc-incoming"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-libc-fetch.log",
+      "log_sha256": "cf565131066554cf8144ac235bc3c0796074a781b1773b6660d7e20ab8b6abda",
+      "seconds": 0.064,
+      "exit_code": 0,
+      "free_bytes_after": 5010669568
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/libc",
+        "merge",
+        "--ff-only",
+        "47cb739db04b209e0f6d981dbaaadc3f685dc363"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-provider-preparation/logs/root-libc-fast-forward.log",
+      "log_sha256": "6a8ce5898a80b410fafd18ea4e82f7651306f73bc92cd9d6473db957318f98f2",
+      "seconds": 0.016,
+      "exit_code": 0,
+      "free_bytes_after": 5010661376
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+      "before": "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+      "after": "04fca0b245fa390097d953e4212bb5284856433d",
+      "branch_before": "work/sudo-runtime-foundations",
+      "branch_after": "work/sudo-runtime-foundations",
+      "tree": "7249f918a374ef0420988bb80af158522c19f02a",
+      "clean": true
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver",
+      "before": "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+      "after": "04fca0b245fa390097d953e4212bb5284856433d",
+      "branch_before": "HEAD",
+      "branch_after": "HEAD",
+      "tree": "7249f918a374ef0420988bb80af158522c19f02a",
+      "clean": true
+    },
+    {
+      "path": "/workspace/scratch/8c7f57c41726/darling/src/external/libc",
+      "before": "9f761b94f48513692bb0dd7c30b948ceb7bd6843",
+      "after": "47cb739db04b209e0f6d981dbaaadc3f685dc363",
+      "branch_before": "HEAD",
+      "branch_after": "HEAD",
+      "tree": "7159489afe00b0f0c98103a0b2c605dc360926ea",
+      "clean": true
+    }
+  ],
+  "reserve_bytes": 3221225472,
+  "published_server": {
+    "sha": "04fca0b245fa390097d953e4212bb5284856433d",
+    "tree": "7249f918a374ef0420988bb80af158522c19f02a",
+    "ordered_parents": [
+      "9b4815e1d9508415a6ea0ae09f876661cb4a3915",
+      "36ca2097a522915409b871af976c695dca2bcde0"
+    ]
+  },
+  "normal_root_unchanged": "5658f64c8a107b379f1a7426ffc3e418883270e2",
+  "local_server_evidence_branch_preserved": "575f86d92c70617214d5920ea60d602664c394b6"
+}

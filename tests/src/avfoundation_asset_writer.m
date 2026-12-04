@@ -57,7 +57,11 @@ static AVAssetWriterStatus writeMovie(NSURL *url, AVFileType type, NSString *cod
 		sourcePixelBufferAttributes:@{ (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA) }];
 	CHECK([writer canAddInput:input]);
 	[writer addInput:input];
-	CHECK([writer startWriting]);
+	if (![writer startWriting]) {
+		if (error != NULL)
+			*error = writer.error;
+		return writer.status;
+	}
 	CHECK(writer.status == AVAssetWriterStatusWriting);
 	[writer startSessionAtSourceTime:kCMTimeZero];
 	CHECK(adaptor.pixelBufferPool != NULL);
@@ -102,11 +106,43 @@ static void checkMovie(NSURL *url, CMVideoCodecType expected)
 	CGSize size = [tracks[0] naturalSize];
 	CHECK((int)size.width == kWidth && (int)size.height == kHeight);
 	double seconds = CMTimeGetSeconds(asset.duration);
-	CHECK(seconds > 0.9 && seconds < 1.2);
+	CHECK(seconds > 0.99 && seconds < 1.05); // all 24 frames, the last one included
 	NSArray *descriptions = [tracks[0] formatDescriptions];
 	CHECK(descriptions.count == 1);
 	if (descriptions.count == 1)
 		CHECK(CMFormatDescriptionGetMediaSubType((CMFormatDescriptionRef)descriptions[0]) == expected);
+}
+
+// Appends `count` frames with no duration, one every 1/kFps s from time zero, to a new MP4 file, and ends the session
+// at `end` when it is valid. Returns the duration of the file in seconds, or -1 when the file was not written.
+static double writeFewFrames(NSURL *url, int count, CMTime end)
+{
+	[[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
+	NSError *error = nil;
+	AVAssetWriter *writer = [AVAssetWriter assetWriterWithURL:url fileType:AVFileTypeMPEG4 error:&error];
+	AVAssetWriterInput *input = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeVideo outputSettings:@{
+		AVVideoCodecKey: AVVideoCodecTypeH264, AVVideoWidthKey: @(kWidth), AVVideoHeightKey: @(kHeight) }];
+	AVAssetWriterInputPixelBufferAdaptor *adaptor = [AVAssetWriterInputPixelBufferAdaptor
+		assetWriterInputPixelBufferAdaptorWithAssetWriterInput:input sourcePixelBufferAttributes:nil];
+	[writer addInput:input];
+	if (![writer startWriting])
+		return -1;
+	[writer startSessionAtSourceTime:kCMTimeZero];
+	for (int i = 0; i < count; i++) {
+		CVPixelBufferRef frame = makeFrame(adaptor.pixelBufferPool, i);
+		CHECK([adaptor appendPixelBuffer:frame withPresentationTime:CMTimeMake(i, kFps)]);
+		CVPixelBufferRelease(frame);
+	}
+	if (CMTIME_IS_VALID(end))
+		[writer endSessionAtSourceTime:end];
+	[input markAsFinished];
+	dispatch_semaphore_t done = dispatch_semaphore_create(0);
+	[writer finishWritingWithCompletionHandler:^{ dispatch_semaphore_signal(done); }];
+	dispatch_semaphore_wait(done, DISPATCH_TIME_FOREVER);
+	CHECK(writer.status == AVAssetWriterStatusCompleted);
+	double seconds = writer.status == AVAssetWriterStatusCompleted ? CMTimeGetSeconds([AVURLAsset URLAssetWithURL:url options:nil].duration) : -1;
+	[[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
+	return seconds;
 }
 
 int main(void)
@@ -120,7 +156,8 @@ int main(void)
 
 		NSError *error = nil;
 		AVAssetWriterStatus status = writeMovie(mp4, AVFileTypeMPEG4, AVVideoCodecTypeH264, &error);
-		if (status == AVAssetWriterStatusFailed && error != nil && [[error localizedDescription] containsString:@"encoder"]) {
+		if (status == AVAssetWriterStatusFailed && error != nil && ([[error localizedDescription] containsString:@"encoder"] ||
+			[[error localizedDescription] containsString:@"FFmpeg"])) {
 			printf("SKIP: %s\n", [[error localizedDescription] UTF8String]);
 			return 77;
 		}
@@ -141,6 +178,40 @@ int main(void)
 		NSURL *other = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:@"asset-writer-test.m4a"]];
 		CHECK([AVAssetWriter assetWriterWithURL:other fileType:AVFileTypeAppleM4A error:&error] == nil);
 		CHECK(error != nil);
+
+		// One frame only: the writer still finishes, with that frame.
+		NSURL *single = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:@"asset-writer-single.mp4"]];
+		[[NSFileManager defaultManager] removeItemAtURL:single error:NULL];
+		AVAssetWriter *oneWriter = [AVAssetWriter assetWriterWithURL:single fileType:AVFileTypeMPEG4 error:&error];
+		AVAssetWriterInput *oneInput = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeVideo outputSettings:@{
+			AVVideoCodecKey: AVVideoCodecTypeH264, AVVideoWidthKey: @(kWidth), AVVideoHeightKey: @(kHeight) }];
+		AVAssetWriterInputPixelBufferAdaptor *oneAdaptor = [AVAssetWriterInputPixelBufferAdaptor
+			assetWriterInputPixelBufferAdaptorWithAssetWriterInput:oneInput sourcePixelBufferAttributes:nil];
+		[oneWriter addInput:oneInput];
+		CHECK([oneWriter startWriting]);
+		[oneWriter startSessionAtSourceTime:kCMTimeZero];
+		CVPixelBufferRef frame = makeFrame(oneAdaptor.pixelBufferPool, 3);
+		CHECK([oneAdaptor appendPixelBuffer:frame withPresentationTime:kCMTimeZero]);
+		CVPixelBufferRelease(frame);
+		[oneInput markAsFinished];
+		dispatch_semaphore_t oneDone = dispatch_semaphore_create(0);
+		[oneWriter finishWritingWithCompletionHandler:^{ dispatch_semaphore_signal(oneDone); }];
+		dispatch_semaphore_wait(oneDone, DISPATCH_TIME_FOREVER);
+		CHECK(oneWriter.status == AVAssetWriterStatusCompleted);
+		CHECK([[[AVURLAsset URLAssetWithURL:single options:nil] tracksWithMediaType:AVMediaTypeVideo] count] == 1);
+		[[NSFileManager defaultManager] removeItemAtURL:single error:NULL];
+
+		// A frame without a duration: the only frame of a movie lasts the default (a movie of zero length otherwise), and
+		// endSessionAtSourceTime: ends the last frame, one frame or many.
+		NSURL *few = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:@"asset-writer-few.mp4"]];
+		double seconds = writeFewFrames(few, 1, kCMTimeInvalid);
+		CHECK(seconds > 0.02 && seconds < 0.05); // 1/30 s
+		seconds = writeFewFrames(few, 1, CMTimeMake(2, 1));
+		CHECK(seconds > 1.95 && seconds < 2.05);
+		seconds = writeFewFrames(few, kFrames, CMTimeMake(3, 2));
+		CHECK(seconds > 1.45 && seconds < 1.55);
+		seconds = writeFewFrames(few, kFrames, kCMTimeInvalid);
+		CHECK(seconds > 0.99 && seconds < 1.05); // without an end time the last frame has the step of the one before
 
 		// cancelWriting leaves no file behind.
 		NSURL *cancelled = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:@"asset-writer-cancel.mp4"]];

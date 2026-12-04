@@ -1,0 +1,40 @@
+{
+  "kind": "lossless-stdout-parts",
+  "original_path": "attempt-1/03-guest-library-targets.log",
+  "bytes": 505499,
+  "sha256": "1570814755bffce1ac8088ab8f033b64fc31756864aa6acbe2fd283e11f9b142",
+  "parts": [
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0000.txt",
+      "bytes": 99881,
+      "sha256": "5f365407efcd5789984c495cdb3bc3d9ae673865fa41856d8b380474f0afb639"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0001.txt",
+      "bytes": 99907,
+      "sha256": "15cdce2a683bc29f9e30ba409b57ca9bb5212c3d40cf70c3e522641fc0050230"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0002.txt",
+      "bytes": 99948,
+      "sha256": "1c1a6a78b4dd32199ffac6f6b46d6948785ef5c8797bf226cd3f0a9ca557dd70"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0003.txt",
+      "bytes": 99779,
+      "sha256": "b08020d700d2019e45472348fa7a118349f8416aa39cc615ca5989186a54da09"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0004.txt",
+      "bytes": 99760,
+      "sha256": "4322e8980a3f9dc97445002abba38dadbbda5fe41e09531577ae29dfba6fd27e"
+    },
+    {
+      "path": "attempt-1/03-guest-library-targets.log.parts/0005.txt",
+      "bytes": 6224,
+      "sha256": "7ba3dee862b738e2100664b4656c65fa2ae048b3bb680eceb840480866c389ac"
+    }
+  ],
+  "full_original_retained_at": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/03-guest-library-targets.log",
+  "purpose": "Keep every newly uploaded UTF-8 blob within the existing 256KiB JSON hard cap; no stdout removed or summarized."
+}

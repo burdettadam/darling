@@ -56,6 +56,17 @@ static char** original_environ;
 
 static jmp_buf outcome;
 static char events[128];
+#if MLDR_HAS_PTRAUTH_RESULT
+// Upstream reports PAC state before constructing the apple vector. Keep the
+// complete ordered path checked for both that ABI and older source controls.
+#define IMAGE_SETUP_EVENTS "ASDNU"
+#define INITIAL_LAUNCH_EVENTS "LKVRQIASDNUG"
+#define MANAGED_LAUNCH_EVENTS "LVBRQIASDNUCG"
+#else
+#define IMAGE_SETUP_EVENTS "DNUA"
+#define INITIAL_LAUNCH_EVENTS "LKVRQISDNUAG"
+#define MANAGED_LAUNCH_EVENTS "LVBRQISDNUACG"
+#endif
 static size_t event_count;
 static unsigned legacy_calls, begin_calls, complete_calls, lifetime_creations, close_calls;
 static uint32_t advertised_version;
@@ -106,7 +117,7 @@ int dserver_rpc_exec_checkin(uint64_t process, uint64_t attempt, void* stack, in
 int dserver_rpc_exec_complete(uint64_t process, uint64_t attempt) {
     event('C'); ++complete_calls;
     arguments_ok &= process == expected_process && attempt == expected_attempt && image_loaded && stack_ready &&
-        strstr(events, "DNUA") != NULL;
+        strstr(events, IMAGE_SETUP_EVENTS) != NULL;
     return complete_error;
 }
 int dserver_rpc_vchroot_path(char* buffer, uint64_t capacity, uint64_t* length) {
@@ -233,7 +244,15 @@ static void load(const char* path, int architecture, bool dylinker, char** argv,
     event('I');
 }
 static void vchroot_unexpand_interpreter(struct load_results* lr) { (void)lr; }
+#if MLDR_HAS_PTRAUTH_RESULT
+static bool maybe_disable_ptrauth(bool arm64e) {
+    arguments_ok &= arm64e == mldr_load_results.arm64e && !stack_ready;
+    event('A');
+    return false;
+}
+#else
 static void maybe_disable_ptrauth(void) { event('A'); }
+#endif
 static _Noreturn void start_thread(struct load_results* lr) {
     event('G'); guest_started = true;
     unsigned long* words = (unsigned long*)lr->stack_top;
@@ -376,10 +395,10 @@ static void registration_controls(void) {
 static void startup_controls(void) {
     const char* token = "__mldr_exec=3:99:7";
     reset(NULL, false); invoke();
-    CHECK(guest_started && !strcmp(events, "LKVRQISDNUAG") && !complete_calls && arguments_ok,
+    CHECK(guest_started && !strcmp(events, INITIAL_LAUNCH_EVENTS) && !complete_calls && arguments_ok,
           "initial launch keeps legacy registration and never completes an exec attempt");
     reset(token, false); invoke();
-    CHECK(guest_started && !strcmp(events, "LVBRQISDNUACG") && complete_calls == 1 && !legacy_calls && arguments_ok,
+    CHECK(guest_started && !strcmp(events, MANAGED_LAUNCH_EVENTS) && complete_calls == 1 && !legacy_calls && arguments_ok,
           "managed completion follows loading, real stack construction and per-image metadata");
     CHECK(!guest_carrier && !native_carrier && !original_carrier && ordinary_env_preserved,
           "carrier is absent from native and original environments and the actual guest stack");

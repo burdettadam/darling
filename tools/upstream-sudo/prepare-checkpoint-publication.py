@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -32,6 +33,28 @@ def fingerprint(plan):
                                   if k != "plan_sha256"})).hexdigest()
 
 
+def parent_bindings(plan):
+    """Normalize legacy single-parent plans and validate ordered merge bindings."""
+    if plan["version"] == 2:
+        if any(key in plan for key in ("parents", "additional_parent_shas", "parent_trees")):
+            raise ValueError("Version 2 plans cannot declare merge parents; prepare a version 3 plan")
+        parents = [{"sha": plan["parent"], "tree": plan["base_tree"]}]
+    else:
+        parents = plan.get("parents")
+    if not isinstance(parents, list) or not parents:
+        raise ValueError("Prepared plan requires ordered parent commit/tree bindings")
+    for parent in parents:
+        if (not isinstance(parent, dict) or set(parent) != {"sha", "tree"} or
+                any(not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value)
+                    for value in parent.values())):
+            raise ValueError("Prepared plan parent binding is invalid")
+    if len({parent["sha"] for parent in parents}) != len(parents):
+        raise ValueError("Prepared plan repeats a parent")
+    if parents[0] != {"sha": plan["parent"], "tree": plan["base_tree"]}:
+        raise ValueError("Prepared plan first parent or tree does not match the branch lease")
+    return parents
+
+
 def atomic_json(path, value):
     descriptor, temporary = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
     try:
@@ -47,10 +70,11 @@ def atomic_json(path, value):
 
 def load_plan(directory):
     plan = json.loads((directory / "prepared.json").read_bytes())
-    if not isinstance(plan, dict) or plan.get("version") != 2:
+    if not isinstance(plan, dict) or plan.get("version") not in (2, 3):
         raise ValueError("Version 1 or unsupported plan: preserve it and use its original manual workflow")
     if plan.get("plan_sha256") != fingerprint(plan):
         raise ValueError("Prepared plan fingerprint mismatch")
+    parent_bindings(plan)
     if plan["chunks"] != len(plan["payloads"]):
         raise ValueError("Prepared plan payload count mismatch")
     tree = plan["base_tree"]
@@ -63,7 +87,7 @@ def load_plan(directory):
     journal = json.loads((directory / "tree-progress.json").read_bytes())
     if not isinstance(journal, dict) or set(journal) != {"version", "plan_sha256", "next", "tree"}:
         raise ValueError("Unexpected journal fields")
-    if journal["version"] != 2 or journal["plan_sha256"] != plan["plan_sha256"]:
+    if journal["version"] != plan["version"] or journal["plan_sha256"] != plan["plan_sha256"]:
         raise ValueError("Journal belongs to a different plan")
     number = journal["next"]
     if type(number) is not int or not 0 <= number <= plan["chunks"]:
@@ -120,7 +144,8 @@ def advance(args):
 def status(args):
     plan, journal = load_plan(args.directory)
     result = dict(journal, chunks=plan["chunks"], parent=plan["parent"],
-                  local_commit=plan["local_commit"], expected_tree=plan["expected_tree"])
+                  parents=parent_bindings(plan), local_commit=plan["local_commit"],
+                  expected_tree=plan["expected_tree"])
     if journal["next"] < plan["chunks"]:
         metadata, _ = current_payload(args.directory, plan, journal, journal["next"])
         result["next_payload"] = metadata
@@ -141,9 +166,12 @@ def prepare(args):
 
     commit = git("rev-parse", args.commit + "^{commit}").decode().strip()
     parent = git("rev-parse", args.parent + "^{commit}").decode().strip()
-    if git("show", "-s", "--format=%P", commit).decode().split() != [parent]:
-        raise ValueError("Candidate must have exactly the supplied parent")
-    base_tree = git("rev-parse", parent + "^{tree}").decode().strip()
+    parents = git("show", "-s", "--format=%P", commit).decode().split()
+    if not parents or parents[0] != parent:
+        raise ValueError("Candidate must have the supplied first parent (branch lease)")
+    bindings = [{"sha": sha, "tree": git("rev-parse", sha + "^{tree}").decode().strip()}
+                for sha in parents]
+    base_tree = bindings[0]["tree"]
     expected_tree = git("rev-parse", commit + "^{tree}").decode().strip()
 
     def entries(revision):
@@ -155,8 +183,11 @@ def prepare(args):
                 result[path.decode("utf-8")] = (mode, kind, oid, int(size) if size != "-" else 0)
         return result
 
-    base, target = entries(parent), entries(commit)
-    known = {entry[2] for entry in base.values() if entry[1] == "blob"}
+    target = entries(commit)
+    # Every parent is bound into the plan and must be verified at the destination
+    # before transport. Reuse their blobs without decoding binary or large bodies.
+    known = {entry[2] for binding in bindings for entry in entries(binding["tree"]).values()
+             if entry[1] == "blob"}
     changed = [name.decode("utf-8") for name in
                git("diff-tree", "--no-renames", "--no-commit-id", "--name-only", "-r", "-z", parent, commit).split(b"\0") if name]
     deletions, content_entries, reference_entries = [], [], []
@@ -239,7 +270,8 @@ def prepare(args):
             raise ValueError("Prepared payloads do not reconstruct the candidate tree")
 
     summary = {
-        "version": 2, "local_commit": commit, "parent": parent, "base_tree": base_tree,
+        "version": 3, "local_commit": commit, "parent": parent, "base_tree": base_tree,
+        "parents": bindings,
         "expected_tree": expected_tree, "files": len(changed), "chunks": len(chunks),
         "message": git("show", "-s", "--format=%B", commit).decode().strip(),
         "payload_bytes": sum(item["bytes"] for item in payloads),
@@ -250,6 +282,7 @@ def prepare(args):
         "content_bytes_transmitted": transmitted_content_bytes,
         "local_tree_replay_verified": True, "payloads": payloads,
     }
+    parent_bindings(summary)
     summary["plan_sha256"] = fingerprint(summary)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=args.output.name + ".prepare-", dir=args.output.parent))
@@ -258,7 +291,8 @@ def prepare(args):
             (temporary / metadata["file"]).write_bytes(encoded(chunk))
         atomic_json(temporary / "prepared.json", summary)
         atomic_json(temporary / "tree-progress.json", {
-            "version": 2, "plan_sha256": summary["plan_sha256"], "next": 0, "tree": base_tree})
+            "version": summary["version"], "plan_sha256": summary["plan_sha256"],
+            "next": 0, "tree": base_tree})
         if args.output.exists():
             raise ValueError("Output appeared during preparation; preserve its journal")
         os.rename(temporary, args.output)
@@ -274,7 +308,7 @@ def main():
     preparation = commands.add_parser("prepare", help="Freeze payloads and their expected trees")
     preparation.add_argument("repository", type=Path)
     preparation.add_argument("commit")
-    preparation.add_argument("parent")
+    preparation.add_argument("parent", help="Candidate's first parent and expected branch head")
     preparation.add_argument("output", type=Path)
     preparation.add_argument("--batch-bytes", type=int, default=65536,
                              help="Soft target; an individual Git blob stays whole")

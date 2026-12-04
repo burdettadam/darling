@@ -1,0 +1,17 @@
+{
+  "phase": "create_tree",
+  "repository": "burdettadam/darling-Libinfo",
+  "branch": "fix/cold-account-initialization",
+  "expected_head": "52801f36331f16328d8c532684b207933196ff8a",
+  "plan_sha256": "1e19db9f94b0c1612837127796931824c2fcd3a96deb5df038462f9dc47fec6f",
+  "error": {
+    "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#create-a-tree\",\"status\":\"403\"}",
+    "error_code": "FORBIDDEN",
+    "error_data": {
+      "message": "Resource not accessible by integration",
+      "documentation_url": "https://docs.github.com/rest/git/trees#create-a-tree",
+      "status": "403"
+    }
+  },
+  "error_before_first_batch_acknowledgment": true
+}

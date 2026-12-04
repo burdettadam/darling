@@ -1,0 +1,64 @@
+{
+  "before": "5658f64c8a107b379f1a7426ffc3e418883270e2",
+  "after": "9957dfe4971b103d5b8deac6d2ad1c4b7480194e",
+  "expected_tree": "98a81306b3b0f1d7564bd33850510634c90b5022",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-before",
+        "5658f64c8a107b379f1a7426ffc3e418883270e2",
+        "0000000000000000000000000000000000000000"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/root-checkpoint-backup.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "free_bytes_after": 5010038784
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "9957dfe4971b103d5b8deac6d2ad1c4b7480194e:refs/normal-main-merge/2026-12-04/root-frozen"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/root-fetch-local.log",
+      "log_sha256": "88c260ef2a7d33498e29f897d3115ddc8a285e482d7c93ade08036312cbd0495",
+      "exit_code": 0,
+      "seconds": 0.016,
+      "free_bytes_after": 5010026496
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "-c",
+        "submodule.recurse=false",
+        "checkout",
+        "--detach",
+        "9957dfe4971b103d5b8deac6d2ad1c4b7480194e"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/root-checkout-frozen.log",
+      "log_sha256": "d60dd0c255d7d8428e8335b986384e4bbb22e9e92ddc42fbbc02fbf2b79b8d7e",
+      "exit_code": 0,
+      "seconds": 3.126,
+      "free_bytes_after": 5005836288
+    }
+  ],
+  "state": "complete",
+  "reserve_bytes": 3221225472,
+  "ordered_parents": [
+    "db8e943651d6d0407481b6401b5c73d8870c0de5",
+    "1afb443bc60b6fdcc67ec8afbbdad891d7226462"
+  ],
+  "fast_forward_possible": false
+}

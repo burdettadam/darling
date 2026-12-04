@@ -1,0 +1,19 @@
+PASS [setup] map the area
+setup: 8040 mappings, 8000 holes
+PASS [setup] the process has thousands of mappings
+PASS a mapped address is reported with its region's start and size
+PASS an address in a hole is reported as EFAULT
+hole lookups: 400 in 1.1 ms (2.8 us each), 97 bytes read from procfs
+PASS every hole lookup is EFAULT
+PASS hole lookups read no maps text
+PASS hole lookups answered by PROCMAP_QUERY are not handed to runBlocking()
+PASS without PROCMAP_QUERY a mapped address is still found in the text
+PASS the maps text is read through runBlocking()
+PASS without PROCMAP_QUERY a hole is still EFAULT
+PASS an address in the top half that nothing maps is EFAULT
+PASS an address in the top half is still looked up in the maps text
+PASS the region after a hole is the next mapping
+PASS a next-region lookup answered by PROCMAP_QUERY is not handed to runBlocking()
+PASS past the last region, the text answers
+PASS the next-region text lookup is handed to runBlocking()
+all checks passed

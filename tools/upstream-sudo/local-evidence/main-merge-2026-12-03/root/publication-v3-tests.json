@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "tools/upstream-sudo/tests/test_checkpoint_publication.py"
+  ],
+  "result": "11 tests passed",
+  "elapsed_seconds": 11.921,
+  "source_sha256": {
+    "tools/upstream-sudo/prepare-checkpoint-publication.py": "80bfcd2d748a4cd8488a367aad744e09da8a0e9d99dc91562d1be74b172ca7b7",
+    "tools/upstream-sudo/publish-checkpoint.js": "0e181b8c92d253994577992e84b7ccfb2f962bf2782d9d539fee77d86b550e6f",
+    "tools/upstream-sudo/CHECKPOINT-PUBLICATION.md": "c03038f67ad0188673a395d03387d25a3e5aa80f7b2705a5a4b328ea7f49e597",
+    "tools/upstream-sudo/tests/test_checkpoint_publication.py": "ea2d5f540324e70a1b2ccee965e11bbbb319e13887a380a215e75dc2a71beb39",
+    "tools/upstream-sudo/tests/checkpoint_publication_driver.js": "f727c1bec3531512413c891c6ee918e6939693b82f441563fe7733e89a86ba3e"
+  },
+  "log_sha256": "5744726673da93beb5260612eea456cc8a6a1a8c89073619ccab04c456b617ac"
+}

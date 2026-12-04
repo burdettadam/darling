@@ -1,0 +1,23 @@
+E
+======================================================================
+ERROR: test_terminfo_install_rechecks_selected_source_before_copy (__main__.RuntimeSupportMetadata.test_terminfo_install_rechecks_selected_source_before_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 297, in test_terminfo_install_rechecks_selected_source_before_copy
+    project = self.configure(mig=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 208, in configure
+    return self.fixture.configure(self.body(**options), minimum='3.14', finalize=not options.get('complete', False))
+                                  ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 133, in body
+    directory_hook, terminfo_hook = self.hooks()
+                                    ^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-runtime-support-metadata.py", line 117, in hooks
+    start = source.index('add_subdirectory(external/libedit)\n') + len('add_subdirectory(external/libedit)\n')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

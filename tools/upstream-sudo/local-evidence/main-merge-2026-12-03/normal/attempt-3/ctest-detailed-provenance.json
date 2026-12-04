@@ -1,0 +1,12 @@
+{
+  "source": "/workspace/scratch/77906fa79d60/normal-cli-build/Testing/Temporary/LastTest.log",
+  "destination": "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-3/ctest-detailed.stdout.log",
+  "sha256": "aa0c50757efcb7537fe54a7e8248c69663ae7c2a3596127e96685bf6b5482e92",
+  "tests": [
+    "mldr_xnu_exec_transition",
+    "xnu_credential_pairs_client",
+    "xnu_process_info_credentials"
+  ],
+  "tested_root": "d750c6a7ea0fa76b92c2755592706051ebfa4a07",
+  "capture": "CTest-generated LastTest.log copied after the final build; no test rerun"
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "root-merge-conflict-resolution-scope",
+  "first_parent": "db8e943651d6d0407481b6401b5c73d8870c0de5",
+  "upstream_parent": "1afb443bc60b6fdcc67ec8afbbdad891d7226462",
+  "source_sha256": {
+    "src/startup/mldr/mldr.c": "267ee53ba708b4454c6b0ea1d8084736ae1322739b976b9f256ac2298f7644e9",
+    "src/startup/mldr/loader.h": "f58c5321c6c5f94afd4448c0517e4ed06f95aacc441e145f78f0e148f766be74",
+    "src/startup/mldr/stack.c": "605bfa39b7fb8a065a7558452506acbee321e3b22aa0c269776ce737b67f41b3",
+    "tests/mldr/exec_transition.c": "8f727bd29f105b41ae628b6981a610140619aa8814d522a8f6d32277fd567483",
+    "tests/mldr/run-exec-transition.py": "d79ac596a70992c30aa8a1ce231248fffe44cc32ec1ac5c63589f5d4dc71ef52",
+    "src/CMakeLists.txt": "7ce83fa962ea0e5b6b935bf24116818c3dd6b193a368151c89028deebbdc1842",
+    "tests/guest-resource-metadata.py": "df0e1a195edca8081756ecc0eab5b9830f6fc95476d6070e07acea32264c15e8",
+    ".github/workflows/webkit.yaml": "7f26d708d436f91d5799bb723e2ce3afa3bb19af0713181197340c58576ba928",
+    "debian/rules": "d24bbdf0c69ffd8d50d275b6ad4d01bc5fb09862f9746a7b1b26d7e86184bbd6",
+    "debian/control": "6b1f8ad9b019a1c0661ea32b77dc3fa5cae4652347eb067c0726e484b0f14e00",
+    "tests/rpm-packaging.py": "7e7df9734b64beb4ade97fbc6ca8be49ced944da5abbfb2e77b11ebe306d1130",
+    "tools/debian/make-deb": "cab46e2ed68525f6754ba308d95fb4e65e1caa267f28cce131cbb7d49a07db05"
+  }
+}

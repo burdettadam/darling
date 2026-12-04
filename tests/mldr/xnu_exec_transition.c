@@ -33,6 +33,7 @@
 #define LINUX_AT_FDCWD AT_FDCWD
 #define SIGNAL_SIGEXC_SUSPEND 35
 #define SIGNAL_S2C 36
+#define SIGNAL_RESTARTABLE_SYNC (SIGNAL_SIGEXC_SUSPEND + 2)
 typedef uint64_t linux_sigset_t;
 struct linux_sockaddr_un { unsigned short sun_family; char sun_path[108]; };
 
@@ -633,9 +634,11 @@ static void cancellation_rpc_errors(void) {
 
 static void returned_state_rollback(void) {
     const uint64_t exec_mask = (UINT64_C(1) << (SIGNAL_SIGEXC_SUSPEND - 1)) |
-        (UINT64_C(1) << (SIGNAL_S2C - 1));
+        (UINT64_C(1) << (SIGNAL_S2C - 1)) |
+        (UINT64_C(1) << (SIGNAL_RESTARTABLE_SYNC - 1));
     const uint64_t prior_masks[] = {0, UINT64_C(1) << (SIGNAL_SIGEXC_SUSPEND - 1),
-        UINT64_C(1) << (SIGNAL_S2C - 1), exec_mask | (UINT64_C(1) << 11)};
+        UINT64_C(1) << (SIGNAL_S2C - 1), UINT64_C(1) << (SIGNAL_RESTARTABLE_SYNC - 1),
+        exec_mask | (UINT64_C(1) << 11)};
     for (unsigned index = 0; index < sizeof(prior_masks) / sizeof(prior_masks[0]); ++index) {
         reset_macho();
         observed.initial_signal_mask = observed.signal_mask = prior_masks[index];
