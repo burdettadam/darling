@@ -8,6 +8,13 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
+The latest root batch adds **456 explicit installation declarations** for
+certificate resources, command manuals, the shared section-6 manual directory,
+and the host-certificate importer/backup resources. Component pins below remain
+unchanged. See [installation resource results](INSTALLATION-RESOURCE-RESULTS-2026-12-03.md)
+for source scope, focused tests, preserved failures and remaining gates. The
+main-merge build scope below remains historical to that preceding checkpoint.
+
 ## Current source
 
 | Repository | Branch | Current source |
@@ -17,14 +24,15 @@ acceptance-ledger validation as a routine gate.
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 
-Root merges upstream `master` at `1afb443bc60b6fdcc67ec8afbbdad891d7226462`
+The preceding root merge `d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120` combined
+upstream `master` at `1afb443bc60b6fdcc67ec8afbbdad891d7226462`
 with first parent `db8e943651d6d0407481b6401b5c73d8870c0de5`. Server, XNU and
 Libinfo each preserve both ordered parents from their respective upstream
 `main` merges. Libutil now selects `423b1cc3da30228714511ba1deca8d228401a697`,
 whose tree equals the prior PTY fix. PCRE remains
 `6f67e33869a2b08da9465034c41e64e16fc7faf9`.
 
-The final local implementation/build scope is
+That preceding merge's final local implementation/build scope is
 `784cccc30a49f49cb583a809a46abecd651bcb96`, tree
 `14869ff9e975da5e83e3d042e5a1f98908b73c2a`. This is a local test scope,
 not a separately published branch head. The final root publication differs
@@ -32,7 +40,13 @@ only in reports and compact evidence. See the
 [main merge and roadmap report](MAIN-MERGE-RESULTS-2026-12-03.md) for exact
 source scopes, failures, repairs, qualifications and normal-build receipts.
 
-## What this checkpoint completes
+The new resource implementation was configured normally at local commit
+`097779f2d829c3bd7de91643e0bcae2d5c9ef3e4`, tree
+`a3543420332c50862fd1d10d89242c25985636f0`. Its 456 declarations have focused
+actual-producer evidence. Publication adds configuration receipts and report
+updates; it does not assert a new whole-image census or guest qualification.
+
+## What the preceding merge completes
 
 The merge retains authored resource policy and the loader's managed exec gate,
 adopts upstream core build units and the real DNS-SD producer, and joins both

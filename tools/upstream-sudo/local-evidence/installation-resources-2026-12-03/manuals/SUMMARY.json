@@ -1,0 +1,66 @@
+{
+  "schema": "darling.command-manual-metadata-checkpoint/v1",
+  "root_parent": "d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120",
+  "family_outputs": 139,
+  "new_core_directories": 1,
+  "total_added_declarations": 140,
+  "fixture_entries": 151,
+  "fixture_regular_files": 138,
+  "new_distinct_cases_passed": 5,
+  "affected_existing_cases_passed": 5,
+  "first_attempt": {
+    "cases_run": 5,
+    "passing_cases": 3,
+    "failing_cases": 2,
+    "cause": "Fixture flattened individual CMake arguments into a list and lost the unmatched bracket in test/[.1; producer source was unchanged."
+  },
+  "repair": "Forward each ARGVn with a separately quoted CMake bracket literal; rerun only the two failed cases.",
+  "core_owner": "Add section-6 directory to the actual existing core owner; update explicit expected records and counts in only its affected fixture.",
+  "whole_image_census": false,
+  "guest_execution": false,
+  "runtime_activation": false,
+  "sudo_replacement": "NOT_QUALIFIED",
+  "original_full_outputs": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence",
+  "files": [
+    {
+      "path": "attempt-1/stdout.txt",
+      "bytes": 34996,
+      "sha256": "3e59e074584b2bfe50751193732949a6453b78080de03dee078c26b1bb9b3807"
+    },
+    {
+      "path": "attempt-1/receipt.json",
+      "bytes": 2660,
+      "sha256": "1e87d227f0e2b0b11cec7d078de1c3095225ad4937fd71593691fb327b72639f"
+    },
+    {
+      "path": "attempt-1/child-command-receipts.json",
+      "bytes": 23523,
+      "sha256": "d03a13930010e55aad4e3ffa8188444ab3ef2b6fdb33d717a4e95a6d3d1f0f0e"
+    },
+    {
+      "path": "attempt-2/stdout.txt",
+      "bytes": 460,
+      "sha256": "1874684ffb8c5a2951b2f81872f5590572e4019bfef24b9ab34a2124fd12d3d7"
+    },
+    {
+      "path": "attempt-2/receipt.json",
+      "bytes": 1825,
+      "sha256": "36a6bfc1a38fc8b1a06d03a126be916c4a2b4937bea1db805d8ea2e970705a9e"
+    },
+    {
+      "path": "attempt-2/child-command-receipts.json",
+      "bytes": 7229,
+      "sha256": "a74f86260bb01058a51b205530ca7f8e60e66ae11456ad931acb8da539b98aef"
+    },
+    {
+      "path": "core-owner/stdout.txt",
+      "bytes": 1032,
+      "sha256": "1aeb55c37fa096814f2b8d8a1e0d7b96678343ac0c93243efd0db704a88697fd"
+    },
+    {
+      "path": "core-owner/receipt.json",
+      "bytes": 1047,
+      "sha256": "cc7d4a98990c2d34611b45bf8448f255e86f44e2ff06577b347cae9fdc6fa0dc"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-resource-metadata.py",
+    "-v",
+    "ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6868_entries"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "returncode": 0,
+  "seconds": 35.067,
+  "source_sha256_before": {
+    "tests/guest-resource-metadata.py": "b0db97efcb2c082957fccf08da9cb06294cf9491c4d0da3fd1f27b2d008dac5d",
+    "cmake/darling_resource_metadata.cmake": "360355b9d4d11af00f7e3c09deb14b45ac35bd68650f9e300bafd4c86deb5f47",
+    "cmake/verify-resource-source.py": "d762022f4e46669484c2a8b7e881b890790cf41f5ecaa65816cf525338a11277",
+    "src/CMakeLists.txt": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919",
+    "src/launchd/CMakeLists.txt": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b"
+  },
+  "source_sha256_after": {
+    "tests/guest-resource-metadata.py": "b0db97efcb2c082957fccf08da9cb06294cf9491c4d0da3fd1f27b2d008dac5d",
+    "cmake/darling_resource_metadata.cmake": "360355b9d4d11af00f7e3c09deb14b45ac35bd68650f9e300bafd4c86deb5f47",
+    "cmake/verify-resource-source.py": "d762022f4e46669484c2a8b7e881b890790cf41f5ecaa65816cf525338a11277",
+    "src/CMakeLists.txt": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919",
+    "src/launchd/CMakeLists.txt": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b"
+  },
+  "output_sha256": "f02aebe428a4ec58e332e483ba7ed42a88589d4e579cab5c8532bf967765a7d7",
+  "purpose": "Use a valid generation ID and reason-specific assertions so the changed symlink must be rejected by the literal-link check."
+}

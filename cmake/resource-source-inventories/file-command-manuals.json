@@ -1,0 +1,588 @@
+{
+  "format": 1,
+  "kind": "darling-resource-source-inventory",
+  "family": "file-command-manuals",
+  "source_repository": "https://github.com/darlinghq/darling-file_cmds.git",
+  "source_commit": "faa0d0e8b55a34a5d0ef262e68470ac4053995c3",
+  "policy": {
+    "directory": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "file": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644"
+    },
+    "symlink": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777"
+    }
+  },
+  "trees": [],
+  "inputs": [
+    {
+      "path": "CMakeLists.txt",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b6179c36e82cf8b6cc993f9dac91e6877d6f9293",
+      "sha256": "3e72f9dfffeaa7d58f024876c1e8f5d5114044df67b781371ab1e2ed498e6550",
+      "size": 5464
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "1d354e932da86f30c0e821ac755af6ed3d609a24",
+      "sha256": "e86dfe86b75610e22130c23a6c4053fd1d1597aa501a06ffe49bdccb1c193367",
+      "size": 452
+    },
+    {
+      "path": "base64/base64.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "e6e333e8372e83f1e5a522fd97bbca4cd75ffe72",
+      "sha256": "9d0a2c5ca176ba087d88603d29d03cbc67c8f234eaffe78a239b6daf09974d19",
+      "size": 3659
+    },
+    {
+      "path": "chflags/chflags.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "454d971fdebcf002ef667d95e991392adf7e148c",
+      "sha256": "5b6d89e83a3cc050c1c9be2a16968b0eb1b5fd4da452cf64f91456d37d34db79",
+      "size": 6238
+    },
+    {
+      "path": "chmod/chmod.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b39d25db4eac34e47d06f3f6ed0c6f91710de79c",
+      "sha256": "47f3e85a048dfb26d28419797c2fb1b63ef4476cd4b20353f80efc81443ea8a3",
+      "size": 16975
+    },
+    {
+      "path": "chown/chgrp.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "cbd5912488b623768a6acd64b02055bc83c3e9e8",
+      "sha256": "1b5808b51066c13541b9f45633ae3f721b33cb2edad9fd9e708996b24bb06316",
+      "size": 4575
+    },
+    {
+      "path": "chown/chown.8",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "6b5fb3e664082249a7ea9957dd4b0b2b2c6d3567",
+      "sha256": "3d36a6691b1c6264e51ef871102d1c2059d6dbec5410af6ebf2f203299455084",
+      "size": 5325
+    },
+    {
+      "path": "cksum/cksum.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b7c4567f32e3bbc1722a3cca2edf94f157c04b77",
+      "sha256": "787df48efe180faae69cf127141a4ef6c80a70bf080c01271232a596373a1aa5",
+      "size": 5311
+    },
+    {
+      "path": "cksum/sum.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "db0480087291db8493a0877e60110781ebe750fb",
+      "sha256": "3ec26f307aa0b284b92bf5dc93934cc47a828afcddc0c0a11fb54650c8880849",
+      "size": 17
+    },
+    {
+      "path": "compress/compress.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0b1dde1e71472de900f210050764528cbc79a898",
+      "sha256": "a86743beea5b61e960e3be7926988e424886b146dda6f36028a9047a6a62ed7f",
+      "size": 8404
+    },
+    {
+      "path": "compress/uncompress.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "8e30fbfa0f8ae91b9031340f5543a280faad194b",
+      "sha256": "772512316c795f6ed79eaa96861d3a0b47b361a7acaa073876580eaa7de53301",
+      "size": 20
+    },
+    {
+      "path": "cp/cp.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "634dc1cf1bbf549df20c84d72f47b45519b5b779",
+      "sha256": "70f355b4d7358c411f4fdf71501a5b3282ffa74a590eb88c86a9ef36d3fac9ec",
+      "size": 9510
+    },
+    {
+      "path": "dd/dd.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "9131ac13d6750e8d612dddd1f09b3fcf6a48ffd5",
+      "sha256": "e7755bc11c9517ba573e73ccd53c787c80ce887395a2bbead540b41273dd6f6d",
+      "size": 14038
+    },
+    {
+      "path": "df/df.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "4560ab9582dbed95e103a591da26d476a989dac0",
+      "sha256": "229f3d5db437737cdf49fed7be3e0e70825807f5271f7bdaa275da22254a9650",
+      "size": 6425
+    },
+    {
+      "path": "du/du.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "57618b12bc62a62eb5851283076763efb3f9c5ca",
+      "sha256": "ece8ec6a0b77a072f05fc469de657d3b2c24de0fd89cf03066865dba7b470049",
+      "size": 7174
+    },
+    {
+      "path": "gzip/gzexe.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "019503747ba6cf658b9820c5abf3b795143cf388",
+      "sha256": "20e27b2225a745b12fd43a8686b1f927a8cf6bf9f869de7812737b8618821b64",
+      "size": 2118
+    },
+    {
+      "path": "gzip/gzip.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "a8293b74883233c13e164c7001df5383904067d7",
+      "sha256": "f3b4fbaedd0bb7895bd3a038ff0b364653e3e9500f241c7462d2c5448400e167",
+      "size": 6351
+    },
+    {
+      "path": "gzip/zdiff.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "52b5fbd100e03eaf073f67b1a1c1c63d94e7cbe4",
+      "sha256": "b47716a38ae1a47aff261cd4145f27a6878a83b387a095017625a86adad605ac",
+      "size": 2785
+    },
+    {
+      "path": "gzip/zforce.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "efcc4215e2b9d24daba70775333b85458cc6957e",
+      "sha256": "a6d6e828238baf3c61c5c4e1f2498567aca7a93e6299d2411c7b288edb095c2e",
+      "size": 1499
+    },
+    {
+      "path": "gzip/zmore.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "f8be1acbae7f2ad88ebcda539a9a6d2f6aff5d21",
+      "sha256": "fde30ff844162c78b2e6e0db09f51f2c7a112af5752aac7481b60dbaa4f78927",
+      "size": 2664
+    },
+    {
+      "path": "gzip/znew.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0da5a6281f6cecd2e8d3a997036f6f8535e84dc1",
+      "sha256": "eec38937f55897b0d83c9256b649184db8cb996e047324f1210af2d9e9e6430c",
+      "size": 1995
+    },
+    {
+      "path": "install/install.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "76f36978cfc71b1c5e157a8fa5e02ddf6609e6dd",
+      "sha256": "32ce0a7d5d70c1d539f54cf924d9473e7fdadbe74f5f63b034b6ed2c249bc2de",
+      "size": 6185
+    },
+    {
+      "path": "ipcrm/ipcrm.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "c932f37104c2e355709ed81a31e48adaf3b90618",
+      "sha256": "fbe89cdfde2a9ce649bd09c77ca106dd9232ba076e75a24b0079619791e8a08e",
+      "size": 3801
+    },
+    {
+      "path": "ipcs/ipcs.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "201e7a2bcf30b2f84b41c1e9e0798e82bd8805b7",
+      "sha256": "3b54e5c8d4f215fb91f89d8066aca8c00d26bdf6667c633ccfe6dec45a8c9bdf",
+      "size": 4617
+    },
+    {
+      "path": "ln/link.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "bfb5b6e2add9d8b9538aae7d296fa3dee4bda09f",
+      "sha256": "e7fa1b2c5bfe3d6281366871beb0364a8da0b7a408b16e9d34dac438c7742a6b",
+      "size": 14
+    },
+    {
+      "path": "ln/ln.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "fa92889e00026b42b9a132f5ac1e31c72fc500a3",
+      "sha256": "e3dc0158afa396a6753b33a8eafada9347670310887317b29fe2b44d497de0f3",
+      "size": 7494
+    },
+    {
+      "path": "ln/symlink.7",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "fc8cbe0707ecfaf71f0252fe23789cf397601587",
+      "sha256": "3d7507a11b7af419b27ceeec0ed459f100488de27c0975a80941e27f23308aeb",
+      "size": 13100
+    },
+    {
+      "path": "ls/ls.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "742bdee0f9e024c7ba36856a83754c264368b08b",
+      "sha256": "12a73fd22c970011b17fd3b27db3e371151171a6e8ceb0b0719973f00342b4e6",
+      "size": 23122
+    },
+    {
+      "path": "mkdir/mkdir.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0b6c2cbfff9768929672b018f09ca03050aeef95",
+      "sha256": "b14bd29b26aaf78beeef6163ae5161ae5900351654eed7ac6a87b6fadb82362a",
+      "size": 3701
+    },
+    {
+      "path": "mkfifo/mkfifo.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "5c0b5e23bc228dd7be9e3aefec78b6670a14a8ee",
+      "sha256": "ef3c59beac25c869c9f69c9955fccfd91b0e02116e13f6ac3b334ea69b374044",
+      "size": 2952
+    },
+    {
+      "path": "mknod/mknod.8",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "e61309f22347f55b8714283e9fd81cc374522852",
+      "sha256": "da594d9b472680ea92500c8e4c73b939f3325142afde61d6b89a13118650101f",
+      "size": 6135
+    },
+    {
+      "path": "mtree/mtree.8",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "f8f5c8ee8015a45e9a2d2bd03a3cc154e7564987",
+      "sha256": "21490e47082789f11b0358dc917a1deb7d7e7db0a7f82ae8c26112e5bce56952",
+      "size": 11240
+    },
+    {
+      "path": "mv/mv.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "ca803f45e074a1709db83a48c06511f1d44c0c3a",
+      "sha256": "1ad531c8c94424d7a75e3d2172f78c18ba00ff9fcdd16c51d3931d83db90f838",
+      "size": 4914
+    },
+    {
+      "path": "pathchk/pathchk.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "931f82f47e61e19c5eb9cbf0c8e3bd88e404f744",
+      "sha256": "944d3a7292f3426d322b17e28d15f658db031037f9778c4d89f61057aff04bf1",
+      "size": 3268
+    },
+    {
+      "path": "pax/pax.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "e79cc4bae56e2094fe72366eed004789373f44af",
+      "sha256": "5787113fdf74d2effcc6272ac2b41c8df76881778f649fc318e65f4c17116108",
+      "size": 31515
+    },
+    {
+      "path": "rm/rm.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "577432eb9b34153919c9a93e52e19a1ce3232517",
+      "sha256": "1850db92ebe2c731382b78d1c2c7991100915f497d969d58f62a154a25950b0e",
+      "size": 6341
+    },
+    {
+      "path": "rm/unlink.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "6764e6d1c56ee6650962244ebd1f54d2757cddb6",
+      "sha256": "c7fabd165d216b3c6c432e2020912abc20ff28669d931ea942b006d4a4065f1a",
+      "size": 14
+    },
+    {
+      "path": "rmdir/rmdir.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "f71f4bb404f4c37c9fe220587093a7b4de95f67b",
+      "sha256": "85f15df88b99d3aeec0d52d035d30acb943c6135231d6ca6556c3a4df336987a",
+      "size": 3267
+    },
+    {
+      "path": "shar/shar.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "c3153821250ce09ba246964b6773497f32d21e71",
+      "sha256": "92f0fbfbf56af4e8560629069cc3e0b222fe8a46bee46121f1e4f3734dc81f89",
+      "size": 3128
+    },
+    {
+      "path": "stat/readlink.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "968704b13f9f599f5a36d05ee7c339b2a6a77c87",
+      "sha256": "71d9b90eb0ca3282cf488bbeb33d9c3f57e560a87715785e3c69380573892d04",
+      "size": 16
+    },
+    {
+      "path": "stat/stat.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "19291a85f335925cd67d5773d31394d640f5cac8",
+      "sha256": "96f1e91c9a56b877886c2d07d655255a795547e6d20cfd144df4e7739963ee27",
+      "size": 13703
+    },
+    {
+      "path": "touch/touch.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "10ac13d75ab6005ec9dbb145d3ad06de4312fe50",
+      "sha256": "f281cf44fdd355ee8904e71da01965a7430aac2b7bc648c814f2e8595fee5dc2",
+      "size": 6765
+    },
+    {
+      "path": "truncate/truncate.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "2f867e326a8937c7792e0d8b83578006cb2e1a85",
+      "sha256": "1d993e1f8d7375327ad05161eb2270516f6b1479fdb3c5fe21dca41ef83032c2",
+      "size": 6453
+    }
+  ],
+  "outputs": [
+    {
+      "path": "usr/share/man/man1/base64.1",
+      "type": "file",
+      "source": "base64/base64.1"
+    },
+    {
+      "path": "usr/share/man/man1/chflags.1",
+      "type": "file",
+      "source": "chflags/chflags.1"
+    },
+    {
+      "path": "usr/share/man/man1/chgrp.1",
+      "type": "file",
+      "source": "chown/chgrp.1"
+    },
+    {
+      "path": "usr/share/man/man1/chmod.1",
+      "type": "file",
+      "source": "chmod/chmod.1"
+    },
+    {
+      "path": "usr/share/man/man1/cksum.1",
+      "type": "file",
+      "source": "cksum/cksum.1"
+    },
+    {
+      "path": "usr/share/man/man1/compress.1",
+      "type": "file",
+      "source": "compress/compress.1"
+    },
+    {
+      "path": "usr/share/man/man1/cp.1",
+      "type": "file",
+      "source": "cp/cp.1"
+    },
+    {
+      "path": "usr/share/man/man1/dd.1",
+      "type": "file",
+      "source": "dd/dd.1"
+    },
+    {
+      "path": "usr/share/man/man1/df.1",
+      "type": "file",
+      "source": "df/df.1"
+    },
+    {
+      "path": "usr/share/man/man1/du.1",
+      "type": "file",
+      "source": "du/du.1"
+    },
+    {
+      "path": "usr/share/man/man1/gzexe.1",
+      "type": "file",
+      "source": "gzip/gzexe.1"
+    },
+    {
+      "path": "usr/share/man/man1/gzip.1",
+      "type": "file",
+      "source": "gzip/gzip.1"
+    },
+    {
+      "path": "usr/share/man/man1/install.1",
+      "type": "file",
+      "source": "install/install.1"
+    },
+    {
+      "path": "usr/share/man/man1/ipcrm.1",
+      "type": "file",
+      "source": "ipcrm/ipcrm.1"
+    },
+    {
+      "path": "usr/share/man/man1/ipcs.1",
+      "type": "file",
+      "source": "ipcs/ipcs.1"
+    },
+    {
+      "path": "usr/share/man/man1/link.1",
+      "type": "file",
+      "source": "ln/link.1"
+    },
+    {
+      "path": "usr/share/man/man1/ln.1",
+      "type": "file",
+      "source": "ln/ln.1"
+    },
+    {
+      "path": "usr/share/man/man1/ls.1",
+      "type": "file",
+      "source": "ls/ls.1"
+    },
+    {
+      "path": "usr/share/man/man1/mkdir.1",
+      "type": "file",
+      "source": "mkdir/mkdir.1"
+    },
+    {
+      "path": "usr/share/man/man1/mkfifo.1",
+      "type": "file",
+      "source": "mkfifo/mkfifo.1"
+    },
+    {
+      "path": "usr/share/man/man1/mv.1",
+      "type": "file",
+      "source": "mv/mv.1"
+    },
+    {
+      "path": "usr/share/man/man1/pathchk.1",
+      "type": "file",
+      "source": "pathchk/pathchk.1"
+    },
+    {
+      "path": "usr/share/man/man1/pax.1",
+      "type": "file",
+      "source": "pax/pax.1"
+    },
+    {
+      "path": "usr/share/man/man1/readlink.1",
+      "type": "file",
+      "source": "stat/readlink.1"
+    },
+    {
+      "path": "usr/share/man/man1/rm.1",
+      "type": "file",
+      "source": "rm/rm.1"
+    },
+    {
+      "path": "usr/share/man/man1/rmdir.1",
+      "type": "file",
+      "source": "rmdir/rmdir.1"
+    },
+    {
+      "path": "usr/share/man/man1/shar.1",
+      "type": "file",
+      "source": "shar/shar.1"
+    },
+    {
+      "path": "usr/share/man/man1/stat.1",
+      "type": "file",
+      "source": "stat/stat.1"
+    },
+    {
+      "path": "usr/share/man/man1/sum.1",
+      "type": "file",
+      "source": "cksum/sum.1"
+    },
+    {
+      "path": "usr/share/man/man1/touch.1",
+      "type": "file",
+      "source": "touch/touch.1"
+    },
+    {
+      "path": "usr/share/man/man1/truncate.1",
+      "type": "file",
+      "source": "truncate/truncate.1"
+    },
+    {
+      "path": "usr/share/man/man1/uncompress.1",
+      "type": "file",
+      "source": "compress/uncompress.1"
+    },
+    {
+      "path": "usr/share/man/man1/unlink.1",
+      "type": "file",
+      "source": "rm/unlink.1"
+    },
+    {
+      "path": "usr/share/man/man1/zdiff.1",
+      "type": "file",
+      "source": "gzip/zdiff.1"
+    },
+    {
+      "path": "usr/share/man/man1/zforce.1",
+      "type": "file",
+      "source": "gzip/zforce.1"
+    },
+    {
+      "path": "usr/share/man/man1/zmore.1",
+      "type": "file",
+      "source": "gzip/zmore.1"
+    },
+    {
+      "path": "usr/share/man/man1/znew.1",
+      "type": "file",
+      "source": "gzip/znew.1"
+    },
+    {
+      "path": "usr/share/man/man7/symlink.7",
+      "type": "file",
+      "source": "ln/symlink.7"
+    },
+    {
+      "path": "usr/share/man/man8/chown.8",
+      "type": "file",
+      "source": "chown/chown.8"
+    },
+    {
+      "path": "usr/share/man/man8/mknod.8",
+      "type": "file",
+      "source": "mknod/mknod.8"
+    },
+    {
+      "path": "usr/share/man/man8/mtree.8",
+      "type": "file",
+      "source": "mtree/mtree.8"
+    }
+  ],
+  "excluded_sources": [],
+  "existing_ancestors": [
+    "usr",
+    "usr/share",
+    "usr/share/man",
+    "usr/share/man/man1",
+    "usr/share/man/man7",
+    "usr/share/man/man8"
+  ],
+  "alias_rule": null
+}

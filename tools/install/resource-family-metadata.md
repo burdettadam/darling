@@ -18,9 +18,15 @@ or derive guest ownership and permissions from native filesystem observations.
 | file magic data and manuals | 323 | 2 | 0 | 325 | `cli` |
 | PCRE explicitly selected manuals | 51 | 0 | 0 | 51 | `cli` |
 | darling-files static Library, System and usr resources | 292 | 13 | 0 | 305 | `system` |
-| **Family declarations** | **5,126** | **572** | **844** | **6,542** | |
+| Certificate files, literal subject aliases and generated bundle | 157 | 6 | 147 | 310 | `system` |
+| shell command manuals | 59 | 0 | 0 | 59 | `cli` |
+| file command manuals | 41 | 0 | 0 | 41 | `cli` |
+| text command manuals | 33 | 0 | 0 | 33 | `cli` |
+| miscellaneous command manuals and calendar alias | 5 | 0 | 1 | 6 | `cli` |
+| **Family declarations** | **5,421** | **578** | **992** | **6,991** | |
 
-All declarations explicitly select guest UID/GID `0:0`. Ordinary directories use `0755`,
+All declarations explicitly select guest UID/GID `0:0`. The four command-manual
+families are described and tested separately in [command manual metadata](command-manual-metadata.md). Ordinary directories use `0755`,
 ordinary resource files use `0644`, and symbolic links use `0777` with their
 exact literal target text. Eleven named groff scripts use explicit `0755`:
 
@@ -55,6 +61,42 @@ add 305 declarations and reuse nine existing core ancestors, including `Library`
 `System` and `System/Library`. The root's fourteen-directory policy is unchanged. The families
 do not redeclare their parents. Vim's manual is copied to two separate regular
 paths by the existing producer; equal bytes do not imply a hard-link group.
+
+## Certificate resources and generated outputs
+
+The `certificate-resources` family authors 310 paths using the same explicit
+root:wheel data policy: 147 certificate files, 147 literal subject-hash aliases,
+ten bundle files and six directories. Three directories are the previously
+undeclared `System/Library/OpenSSL`, `System/Library/OpenSSL/certs` and
+`System/Library/Security` parents. Existing core owns `System` and
+`System/Library`. The certificate family follows the actual inherited `system`
+component and remains selected when executable construction is disabled.
+
+The inventory binds the complete `certs` and `security-bundle-resources` source
+trees, the exact unchanged CMake producer and its existing generator script.
+The verifier checks each authored alias against already-verified certificate
+bytes with the public `openssl x509 -subject_hash_old` command, the same option
+selected by that producer. Certificate names follow the producer's ordered glob;
+collision suffixes follow that order. This preserves the existing index format
+without implementing certificate parsing or hash algorithms here.
+
+Before any selected certificate copy, the install guard also checks the entire
+build `certs` directory against 160 expected generated paths: the 147 aliases
+and thirteen bundle entries. Unknown or missing names, symlinked directories,
+wrong file kinds and changed literal targets refuse installation. The seven
+copied plist files must match their bound source hashes. The three generated
+files (`certsIndex.data`, `certsTable.data` and `EVRoots.plist`) must be bounded
+regular files at their exact declared paths. Their internal formats and trust
+semantics remain the unchanged generator's responsibility; this metadata
+verification does not certify those semantics or a particular trust store.
+The complete-image publisher separately binds their actual installed bytes.
+
+The existing producer remains the only installer and generator. Native copy
+permissions, certificate membership and contents, generated-table code and
+certificate trust behavior do not change. A source or generator change requires
+an explicit inventory review; observing a new source or build pathname never
+gives it guest policy. The namespace check and subsequent producer copy are
+ordinary sequential build operations, not an atomic protected publication.
 
 ## Selection and component ownership
 
@@ -143,13 +185,14 @@ python3 -I -B tests/guest-resource-metadata.py -v
 ```
 
 The driver reuses the ordinary declaration and complete-envelope APIs. It
-includes each unchanged selected producer, suppresses unrelated target
+includes each unchanged selected producer, builds only the certificate bundle
+generator when that family is selected, and suppresses unrelated target
 construction, compiler detection and the unselected darling-files `private`
 clause, and installs privately through `DESTDIR`
 with a prefix containing spaces. Nothing installed is executed.
 
-The all-family fixture has 6,557 non-root entries: 6,542 family declarations
-plus fifteen shared directories. It consumes the actual core directory-owner
+The resource fixture has 6,868 non-root entries: 6,852 declarations for its nine selected families
+plus sixteen shared directories, including the core owner's `man6`. It consumes the actual core directory-owner
 block, including the three newly authored manual parents, instead of creating
 synthetic manual-parent declarations. It compares native bytes, kinds, modes and literal
 links with an unchanged-producer baseline and checks full and component-only
@@ -188,10 +231,28 @@ Core-only installation ignores damaged unselected system resources. The native
 copy comparison covers bytes, names, kinds and permissions; it does not execute
 the installed templates or establish whole-image or runtime qualification.
 
+The focused certificate controls run the unchanged native producer and actual
+bundle target, compare the result with a producer-only baseline, and verify
+all 310 declarations in full and `system`-only installs. They exercise
+no-executable selection, ordinary native ownership independent of guest policy,
+source and generator drift, malformed copy and alias mappings, generated-path
+membership, literal alias targets, copied plist bytes and file/directory kinds.
+A `core`-only install ignores damaged unselected certificate inputs and outputs.
+The combined resource fixture completes a 6,868-entry envelope and retains the
+existing extra-path, changed-payload and rewritten-link refusal controls.
+
+Private account and service resources remain outside these families. Public
+producer policy specifies distinct service IDs for `appinstalld`,
+`installcoordinationd` and `diskimagesiod`; blanket root ownership would be
+incorrect. The selected producer also includes platform-specific `mobile`,
+`frontrow` and `sysdiagnose` paths, while its public root-home directory policy
+must be reconciled with the existing core directory owner. This checkpoint
+adds no guessed private-resource declarations.
+
 ## Provenance
 
-The mappings follow these public, unchanged Darling producer commits and their
-declared licenses. No installed Apple implementation, restricted source or
+The mappings bind these public, unchanged Darling producer commits. Declared
+licenses are listed below where the source supplies them. No installed Apple implementation, restricted source or
 native owner/mode inference is used:
 
 - [Vim](https://github.com/darlinghq/darling-vim/tree/7f8da1dd66fc8f0654ebfa597b6013c8cf15185a): root and runtime CMake producers, selected runtime trees, explicit leaves, `local/vimrc` and `LICENSE`.
@@ -202,3 +263,6 @@ native owner/mode inference is used:
 - [file](https://github.com/darlinghq/darling-file/tree/c6ee65265d253d24b1a496f8ca54b5e449fe108c): selected producer, magic source tree, committed database/manuals and `file/COPYING`.
 - [PCRE](https://github.com/darlinghq/darling-pcre/tree/6f67e33869a2b08da9465034c41e64e16fc7faf9): root producer, its 51 explicitly listed manuals and `pcre/LICENCE`. The BSD license applies to the documentation; no manual text is copied into this root repository.
 - [darling-files](https://github.com/darlinghq/darling-files/tree/1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263): root producer, selected `Library`, `System` and `usr` trees, `hierarchy.osx`, `README.md` and `APPLE_LICENSE` (APSL 2.0). The root inventory records names and object hashes; no template or manual contents are copied into this repository.
+
+- [OpenSSL certificate producer](https://github.com/darlinghq/darling-openssl_certificates/tree/134cc530f87754ef98b009ed2a2215689ab4a390): exact CMake producer, existing generator script, certificate tree and bundle resource tree. This root change records only paths, object hashes and independent installation metadata; it does not copy the generator or certificate payloads. The existing script does not supply a license header, so no claim of a newly licensed algorithm implementation is made.
+- [OpenSSL public x509 interface](https://docs.openssl.org/3.4/man1/openssl-x509/): the documented `-subject_hash_old` option. No OpenSSL or Apple crypto implementation source was used or reproduced.

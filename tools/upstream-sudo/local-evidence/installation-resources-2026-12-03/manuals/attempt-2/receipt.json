@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-command-manual-metadata.py",
+    "-v",
+    "CommandManualMetadata.test_actual_manual_producers_preserve_bytes_modes_and_component_selection",
+    "CommandManualMetadata.test_complete_fixture_rejects_extra_changed_and_retargeted_outputs"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "returncode": 0,
+  "seconds": 4.15,
+  "source_sha256_before": {
+    "tests/guest-command-manual-metadata.py": "0ecf29f33b46e357f791d1518246a6dd4988e1903d4bbf3d67f75638cd0b8541",
+    "tests/guest-resource-metadata.py": "a21144d9728fa5d12f71aa402b0f4ac1a7d9268fbbf86dcd706b271d932bd91e",
+    "cmake/darling_resource_metadata.cmake": "360355b9d4d11af00f7e3c09deb14b45ac35bd68650f9e300bafd4c86deb5f47",
+    "cmake/verify-resource-source.py": "d762022f4e46669484c2a8b7e881b890790cf41f5ecaa65816cf525338a11277",
+    "src/CMakeLists.txt": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919",
+    "src/launchd/CMakeLists.txt": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b"
+  },
+  "source_sha256_after": {
+    "tests/guest-command-manual-metadata.py": "0ecf29f33b46e357f791d1518246a6dd4988e1903d4bbf3d67f75638cd0b8541",
+    "tests/guest-resource-metadata.py": "a21144d9728fa5d12f71aa402b0f4ac1a7d9268fbbf86dcd706b271d932bd91e",
+    "cmake/darling_resource_metadata.cmake": "360355b9d4d11af00f7e3c09deb14b45ac35bd68650f9e300bafd4c86deb5f47",
+    "cmake/verify-resource-source.py": "d762022f4e46669484c2a8b7e881b890790cf41f5ecaa65816cf525338a11277",
+    "src/CMakeLists.txt": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919",
+    "src/launchd/CMakeLists.txt": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b"
+  },
+  "output_sha256": "1874684ffb8c5a2951b2f81872f5590572e4019bfef24b9ab34a2124fd12d3d7"
+}

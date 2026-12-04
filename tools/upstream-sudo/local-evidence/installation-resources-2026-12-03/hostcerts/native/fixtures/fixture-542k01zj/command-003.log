@@ -1,0 +1,19 @@
+-- Install configuration: ""
+-- Install component: "core"
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/System
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/System/Library
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/usr
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/usr/libexec
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/usr/libexec/darling-hostcerts-import
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons/org.darlinghq.hostcerts.plist
+-- Installing: /workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/refused-1/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/prefix with spaces/libexec/darling/usr/libexec/darling-hostcerts/certsIndex.data
+CMake Error at project-1/build/src/hostcerts/cmake_install.cmake:70 (file):
+  file INSTALL cannot find
+  "/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures/fixture-542k01zj/project-1/build/certs/Certificates.bundle/Contents/Resources/certsTable.data":
+  No such file or directory.
+Call Stack (most recent call first):
+  project-1/build/src/cmake_install.cmake:47 (include)
+  project-1/build/cmake_install.cmake:67 (include)
+
+

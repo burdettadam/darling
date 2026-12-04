@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-hostcerts-metadata.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "environment": {
+    "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "DARLING_HOSTCERTS_SOURCE_ROOT": "/workspace/scratch/77906fa79d60/normal-cli-source",
+    "DARLING_HOSTCERTS_METADATA_EVIDENCE": "/workspace/scratch/79e0bb195ad2/hostcerts-metadata-evidence/fixtures"
+  },
+  "exit": 0,
+  "elapsed_seconds": 3.488,
+  "stdout_sha256": "0a10dece1fa63ddba8702b0c460fc365da9bd8d857f768c8e2355015e9387cb2"
+}

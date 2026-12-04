@@ -1,0 +1,44 @@
+{
+  "root_parent": "d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120",
+  "files": {
+    "src/hostcerts/CMakeLists.txt": {
+      "bytes": 2174,
+      "sha256": "9abd2b551d4136465d0cbc20a030302d1842e31838d153db69ee7be22c9877ca"
+    },
+    "tests/guest-hostcerts-metadata.py": {
+      "bytes": 13729,
+      "sha256": "59cdb97e15806c13e2ab321f8730bd1f1f61018d89efdb33463d300a4193d8a1"
+    },
+    "tools/install/hostcerts-metadata.md": {
+      "bytes": 4164,
+      "sha256": "0499c32281c28739cd281da3903d6c6037e3da3252c4788876b7cf5cabde0819"
+    },
+    "src/CMakeLists.txt": {
+      "bytes": 30085,
+      "sha256": "2c73e22696f2b3c3878ca0e9dadd9b0f70b19e920c870e5c8e30585123dce919"
+    },
+    "tests/guest-metadata-declarations.py": {
+      "bytes": 114588,
+      "sha256": "d00172c148b916ddeca5493e1889d2f0e89f5a7b3a432754724e9f7bdd4a121a"
+    },
+    "tools/install/complete-image-envelope.py": {
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    "tools/install/publish-image-generation.py": {
+      "bytes": 49228,
+      "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9"
+    }
+  },
+  "real_data_inputs": {
+    "src/hostcerts/org.darlinghq.hostcerts.plist": {
+      "bytes": 460,
+      "sha256": "3fb048a7490f4c6cb0d1ca70a480044f14fdd02787d54030aa2fe0bae906c9c2"
+    },
+    "src/external/libressl-3.3.6/cert.pem": {
+      "bytes": 315784,
+      "sha256": "976781c7a2341d65f8e884e8f9ab1cce61b5be431388784c73c1a0e3e7a63a47"
+    }
+  },
+  "libressl_source_commit": "d613d5d9ce90f99e48fecd888fc3373684dd7647"
+}

@@ -1,0 +1,8 @@
+test_certificate_resources_keep_native_outputs_components_and_policy (__main__.ResourceMetadata.test_certificate_resources_keep_native_outputs_components_and_policy) ... ok
+test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) ... ok
+test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 50.101s
+
+OK

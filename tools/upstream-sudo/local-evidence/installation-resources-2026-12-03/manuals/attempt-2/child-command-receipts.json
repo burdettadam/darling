@@ -1,0 +1,138 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-9ub_bg4y/project-1/source",
+      "-B",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-9ub_bg4y/project-1/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-9ub_bg4y/project-1/prefix with spaces"
+    ],
+    "returncode": 0,
+    "output_sha256": "9a1660bb7749b1b9a303229e31e1fd877cf54bfbc14caea5d067de84c2c3010f",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-9ub_bg4y/command-000.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-9ub_bg4y/project-1/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "203a8d818fcdd07daaf98a8e7a40b205bed84bc8a8cafdf4758094811d52a227",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-9ub_bg4y/command-001.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-1/source",
+      "-B",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-1/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-1/prefix with spaces"
+    ],
+    "returncode": 0,
+    "output_sha256": "9cadc200a045941d985c222253bc1a00bfe29b4df02d53ec159becb3025b7ab5",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-000.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-1/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "37b6cef0d87fb625c2da3a9121860db0a40f31e395e61343a8bfb7208b610646",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-001.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-2/source",
+      "-B",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-2/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-2/prefix with spaces"
+    ],
+    "returncode": 0,
+    "output_sha256": "572159eaa46c1f39960d60492fbfb860b061b651c76ce600ceb05e8a7faa60e4",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-002.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "c1fe22efbc03335b6afc3e610bc750a7663bd542f3ac293423d314671d9fdd51",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-003.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "456dd3c15b280c143de2e4baf6e8c1b394eeccfc8b6d43a66d08b90a5c658080",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-004.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=core",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "9566972ca6023d9cf81a8055106c914eb1de14b8af8ec3e8f204971b9beeacf6",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-005.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-3/source",
+      "-B",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-3/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-3/prefix with spaces"
+    ],
+    "returncode": 0,
+    "output_sha256": "f0d7e47cb6347a463bcfd76584ee9945e1822462f70653a58b029d9b1ef706f4",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-006.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-3/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "fcaf6f0ea0e446273b805255681b99f114d24ed18037752ff4b53fb541945cee",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-007.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-3/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "cb42c3a03201d0cf7badbc925ddd247293c50ec955bc9f39bb93a7845b793bb8",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-008.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=core",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/project-3/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "aa47bd092f79439351a8b04af1adf844ee5792f2a528370cf813cab214d72e61",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-manuals-evidence/attempt-2/commands/fixture-alx8l2ce/command-009.log"
+  }
+]

@@ -1,0 +1,483 @@
+{
+  "format": 1,
+  "kind": "darling-resource-source-inventory",
+  "family": "text-manuals",
+  "source_repository": "https://github.com/darlinghq/darling-text_cmds.git",
+  "source_commit": "3edd740c82b8b87c17ec9cfaae7606f6176626df",
+  "policy": {
+    "directory": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "file": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644"
+    },
+    "symlink": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777"
+    }
+  },
+  "trees": [],
+  "inputs": [
+    {
+      "path": "CMakeLists.txt",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "1d84350f588a1a48ca62daaf8ff080e353aee42b",
+      "sha256": "4371ce83a4886c49d11c3ab4eacaab7eeccb2b5fc1e197cec5bbf40058b2414a",
+      "size": 3421
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "90fd896547c24a5e37411108d8c110bc81607d81",
+      "sha256": "f53658b1f3e9784a84af5ab4cbc2c49e96529bab35a878683a58f58291f2ead3",
+      "size": 445
+    },
+    {
+      "path": "banner/banner.6",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b5e8cf57c512e9480afac677478b90ec6e9d60c8",
+      "sha256": "e22917531aaf46849461067b2513873613cffe6b8838071c08e2f76c3b252bec",
+      "size": 3054
+    },
+    {
+      "path": "cat/cat.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "892c99087d6aa7e8809e181d65432c7f6f206b6a",
+      "sha256": "ca59a89d5109e1c40ad291e8dc2ae97dfd5161d7d674c0b7cb5b4633b47d751a",
+      "size": 5013
+    },
+    {
+      "path": "col/col.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "2bac8b8cddc1d763fe5e35a759ce611d82c08952",
+      "sha256": "72e825d04df0346a7bcf1814286f30533ac0000bb45c5fc4925f5452fa70dfa1",
+      "size": 4689
+    },
+    {
+      "path": "colrm/colrm.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "f97a8c4bb9e1464d58ca5313728a0fefaadcde80",
+      "sha256": "462e083af3298ee5a05e01ea5d17156a4819b0789c4ba04635b72efbdad6f9e8",
+      "size": 3049
+    },
+    {
+      "path": "column/column.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b87eaa4bfba8d2ae8f1b7795c687e3e43fa7fb71",
+      "sha256": "3f52e23467a628f16931d82e18a486d29e0c030900982d3daff7014414f2d14d",
+      "size": 3108
+    },
+    {
+      "path": "comm/comm.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "45a726d80ba2d93c82a22adb6e0e1830acd617d0",
+      "sha256": "e2e0fdd705fc3fbc5bd7bf515b81a4bb85a5e8f19e0e10b8027d7c1b2f747089",
+      "size": 3705
+    },
+    {
+      "path": "csplit/csplit.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "98b834f9772c1937f521dadcc7dddbcdedece19f",
+      "sha256": "2a4fd4130267a60fc96592cb4c3e987d49b59e2ddfcc44c51fef0927e5502ddf",
+      "size": 4061
+    },
+    {
+      "path": "cut/cut.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "1565876ade050c5f9461a159410106ded59abe33",
+      "sha256": "8a2f65eb9246cf664c0e8f02928ff76f1139556e61c595473fabfca75e3fbc3a",
+      "size": 4949
+    },
+    {
+      "path": "ed/ed.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "8c4b6b2182c6dbffde6bbab7b4c8d96293973a32",
+      "sha256": "151d0c724822e3f3a4ec8d08289768e24b1ff3ca996b76137520f88f79c0bc19",
+      "size": 22356
+    },
+    {
+      "path": "ed/red.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "708251abaf7dfed7ce627e43ca596046bc892fa3",
+      "sha256": "5acae9c271e100f2f10dfd0d1ce9005564b55fabe0efb922d4fae1d336622b41",
+      "size": 14
+    },
+    {
+      "path": "expand/expand.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "4fb5b07ceb3cc3b27feac6a4a11390935fa7986c",
+      "sha256": "1f702498990fa34e0d7609166444c03f945d99073bca6c3894a23d18e81bfb82",
+      "size": 3667
+    },
+    {
+      "path": "fmt/fmt.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "6480c82efe9767be04fbcbbf4338f06552809208",
+      "sha256": "4499b6ba34b06f3c5d78f653a5aa1d78d46f484b95dcfe5da9f9211619046c9b",
+      "size": 5558
+    },
+    {
+      "path": "fold/fold.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "b9f206d1b90384b6b2be76e2c742d86f1dd68dc9",
+      "sha256": "cf0266f0a02565f65f0b624c97c0edf0415559171fe8ff199fe459c9902505cf",
+      "size": 3065
+    },
+    {
+      "path": "head/head.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "f0021c9e7275d533f05f4669c653a938ed67aa0a",
+      "sha256": "7e7a3b8a299525d9cad0accd73728387bce35873b4ead28d449ae6b53614643d",
+      "size": 2582
+    },
+    {
+      "path": "join/join.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "0ab7a9322a9bfe8c01764b210f4981ebe5ebe293",
+      "sha256": "a8f45c7176fb0f8178917c774677a53e9dfd8ba7f7c6fe1e06751fa21a0d9a2f",
+      "size": 6524
+    },
+    {
+      "path": "lam/lam.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "9986577373beccae87cf339545faa613491830b4",
+      "sha256": "19006eef7560ab05821cf9f7ca45c487cf531ee2702c6aebae02858c2a53796d",
+      "size": 4196
+    },
+    {
+      "path": "look/look.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "fb8bc8515b43255d3041d58949663d5e29593523",
+      "sha256": "6718df95dea2f59a6b91f9e8767225bccd347453b5306c6c0f052ba63fc735cf",
+      "size": 3724
+    },
+    {
+      "path": "md5/md5.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "01df82b135ac89a2613cbd85bd834d289c0b3357",
+      "sha256": "1857baac4b8dc4cd6b43efea125964e96699b9d33ca779ee3e20eee491bd0350",
+      "size": 2313
+    },
+    {
+      "path": "nl/nl.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "50708fbad56ee2dfee2043a8fdcaace68d580f0d",
+      "sha256": "13d39038405958c0ba0ec0df572e9b1470b5ecf8fc6dfb4bea07ec81c8cee94a",
+      "size": 6412
+    },
+    {
+      "path": "paste/paste.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "f5a4aa6c409d80938eb81c5621624b45b64a4c72",
+      "sha256": "dfecfb3bf7ce0dca4188e568965c032b4f3fe70e4f4723511d23ebab5eb50609",
+      "size": 4609
+    },
+    {
+      "path": "pr/pr.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "d5b08849b947eafd1b36cfc2b04899e8d6f6cd41",
+      "sha256": "a6c5e6c456cb58a648e79f93d08b29d7cf731fab0474e4393f0c84d7db97e90d",
+      "size": 9532
+    },
+    {
+      "path": "rev/rev.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "a1e9eb53eff73353ef2df22003abbe987bd2384e",
+      "sha256": "9b1345c11bd2be6843fd2fd2fbf7cad633aa522afa5deac16d5a6476a05d2040",
+      "size": 2262
+    },
+    {
+      "path": "rs/rs.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "5e27815af8b5d7122e06d51490fa440f1d926175",
+      "sha256": "2db895d6deae22f67053dcab1d42676e8fd3c1d14f3f5ffafcb5268ca67363b7",
+      "size": 6910
+    },
+    {
+      "path": "sed/sed.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "3f36bd0b84afa59d4e107ba0162ccf2228c4b58b",
+      "sha256": "f4892ad12e7aaa75daf8190372950fd2fd9951ec92c0f618fbe63fcf23184e57",
+      "size": 17936
+    },
+    {
+      "path": "sort/gen/sort.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "85fbe3738ecb05eddc14d5a54e6a9e04b9393c1d",
+      "sha256": "30b7498c3f050383d4e9d7fbb2ae56704ea14aa1952d36f714df6e030cb75bd0",
+      "size": 18078
+    },
+    {
+      "path": "split/split.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "39818e068849584793db696b65bf5d365b57b20e",
+      "sha256": "3e662ce6f328249c13d1eac15cada7fdf92ef69c30d72b2daaa03627ca20e4b0",
+      "size": 4176
+    },
+    {
+      "path": "tail/tail.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "251511a86eb8fc2292397a3f6ff11de02e365eb9",
+      "sha256": "14d6fef0b789ab747c6f15913eec39f69194709434a6efb0a7ab27ef72991959",
+      "size": 5230
+    },
+    {
+      "path": "tr/tr.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "6513674864566b57124bf3e48a5b645e671cd6ec",
+      "sha256": "df93488db7799f73b1433712dd83e536e2d380753655f1c17d58b70e09aef7ff",
+      "size": 10827
+    },
+    {
+      "path": "ul/ul.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "847b958abe6275b57bb36706e415f30078646051",
+      "sha256": "ae387e64e0a21b99c500eccf75be17ab0fb331cd19f3becd29b75f7b6f146071",
+      "size": 3543
+    },
+    {
+      "path": "uniq/uniq.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "2baaee1e1761f1637a8ceb83c5f83cdcb15f04ee",
+      "sha256": "3843dea3c59dbd6d8804699b8dad450c273c9ecd40f45a8b7a49cef1a1322ade",
+      "size": 4454
+    },
+    {
+      "path": "unvis/unvis.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "21e3485da62541cbe9bce72a0ceebad2ae06d74c",
+      "sha256": "2ec0c9faf4260d05c26a5a3fd07ec0e387c82a88074261e87ce270ecd7885648",
+      "size": 2393
+    },
+    {
+      "path": "vis/vis.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "093e3820d54127f10612f0b65511c54604e7f8c5",
+      "sha256": "ceb54e970ed1192f188dcdd435db0f193bca335dbc9caa88f7032613aae9afe7",
+      "size": 4554
+    },
+    {
+      "path": "wc/wc.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "d0902e9eeda8d79e2d703c16d9e978a997a66672",
+      "sha256": "4913ccaedb4ac67fb69f2f04609dadf1bbc1779afe5398337898e1ae6061b0cf",
+      "size": 5002
+    }
+  ],
+  "outputs": [
+    {
+      "path": "usr/share/man/man1/cat.1",
+      "type": "file",
+      "source": "cat/cat.1"
+    },
+    {
+      "path": "usr/share/man/man1/col.1",
+      "type": "file",
+      "source": "col/col.1"
+    },
+    {
+      "path": "usr/share/man/man1/colrm.1",
+      "type": "file",
+      "source": "colrm/colrm.1"
+    },
+    {
+      "path": "usr/share/man/man1/column.1",
+      "type": "file",
+      "source": "column/column.1"
+    },
+    {
+      "path": "usr/share/man/man1/comm.1",
+      "type": "file",
+      "source": "comm/comm.1"
+    },
+    {
+      "path": "usr/share/man/man1/csplit.1",
+      "type": "file",
+      "source": "csplit/csplit.1"
+    },
+    {
+      "path": "usr/share/man/man1/cut.1",
+      "type": "file",
+      "source": "cut/cut.1"
+    },
+    {
+      "path": "usr/share/man/man1/ed.1",
+      "type": "file",
+      "source": "ed/ed.1"
+    },
+    {
+      "path": "usr/share/man/man1/expand.1",
+      "type": "file",
+      "source": "expand/expand.1"
+    },
+    {
+      "path": "usr/share/man/man1/fmt.1",
+      "type": "file",
+      "source": "fmt/fmt.1"
+    },
+    {
+      "path": "usr/share/man/man1/fold.1",
+      "type": "file",
+      "source": "fold/fold.1"
+    },
+    {
+      "path": "usr/share/man/man1/head.1",
+      "type": "file",
+      "source": "head/head.1"
+    },
+    {
+      "path": "usr/share/man/man1/join.1",
+      "type": "file",
+      "source": "join/join.1"
+    },
+    {
+      "path": "usr/share/man/man1/lam.1",
+      "type": "file",
+      "source": "lam/lam.1"
+    },
+    {
+      "path": "usr/share/man/man1/look.1",
+      "type": "file",
+      "source": "look/look.1"
+    },
+    {
+      "path": "usr/share/man/man1/md5.1",
+      "type": "file",
+      "source": "md5/md5.1"
+    },
+    {
+      "path": "usr/share/man/man1/nl.1",
+      "type": "file",
+      "source": "nl/nl.1"
+    },
+    {
+      "path": "usr/share/man/man1/paste.1",
+      "type": "file",
+      "source": "paste/paste.1"
+    },
+    {
+      "path": "usr/share/man/man1/pr.1",
+      "type": "file",
+      "source": "pr/pr.1"
+    },
+    {
+      "path": "usr/share/man/man1/red.1",
+      "type": "file",
+      "source": "ed/red.1"
+    },
+    {
+      "path": "usr/share/man/man1/rev.1",
+      "type": "file",
+      "source": "rev/rev.1"
+    },
+    {
+      "path": "usr/share/man/man1/rs.1",
+      "type": "file",
+      "source": "rs/rs.1"
+    },
+    {
+      "path": "usr/share/man/man1/sed.1",
+      "type": "file",
+      "source": "sed/sed.1"
+    },
+    {
+      "path": "usr/share/man/man1/sort.1",
+      "type": "file",
+      "source": "sort/gen/sort.1"
+    },
+    {
+      "path": "usr/share/man/man1/split.1",
+      "type": "file",
+      "source": "split/split.1"
+    },
+    {
+      "path": "usr/share/man/man1/tail.1",
+      "type": "file",
+      "source": "tail/tail.1"
+    },
+    {
+      "path": "usr/share/man/man1/tr.1",
+      "type": "file",
+      "source": "tr/tr.1"
+    },
+    {
+      "path": "usr/share/man/man1/ul.1",
+      "type": "file",
+      "source": "ul/ul.1"
+    },
+    {
+      "path": "usr/share/man/man1/uniq.1",
+      "type": "file",
+      "source": "uniq/uniq.1"
+    },
+    {
+      "path": "usr/share/man/man1/unvis.1",
+      "type": "file",
+      "source": "unvis/unvis.1"
+    },
+    {
+      "path": "usr/share/man/man1/vis.1",
+      "type": "file",
+      "source": "vis/vis.1"
+    },
+    {
+      "path": "usr/share/man/man1/wc.1",
+      "type": "file",
+      "source": "wc/wc.1"
+    },
+    {
+      "path": "usr/share/man/man6/banner.6",
+      "type": "file",
+      "source": "banner/banner.6"
+    }
+  ],
+  "excluded_sources": [],
+  "existing_ancestors": [
+    "usr",
+    "usr/share",
+    "usr/share/man",
+    "usr/share/man/man1",
+    "usr/share/man/man6"
+  ],
+  "alias_rule": null
+}

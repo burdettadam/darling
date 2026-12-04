@@ -1,0 +1,20 @@
+{
+  "new_declarations": 6,
+  "files": 5,
+  "directories": 1,
+  "guest_uid": 0,
+  "guest_gid": 0,
+  "inherited_component": "core",
+  "root_selection": "DARLING_BUILD_MACHO and COMPONENT_system",
+  "current_unique_passing_tests": 4,
+  "initial_tests": 4,
+  "affected_discriminator_case_rerun": 1,
+  "prior_producer_expected_failure": 1,
+  "complete_fixture_entries": 11,
+  "modeled": "A tiny native executable and explicit generated backup table bytes; actual producer/root selection, plist and cert.pem are used.",
+  "native_command_count": 33,
+  "native_nonzero_count": 3,
+  "guest_qualification": false,
+  "certificate_semantics_tested": false,
+  "whole_install_census": false
+}

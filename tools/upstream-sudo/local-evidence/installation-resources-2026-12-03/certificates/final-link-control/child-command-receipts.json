@@ -1,0 +1,131 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-1/source",
+      "-B",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-1/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-1/prefix with spaces"
+    ],
+    "returncode": 0,
+    "output_sha256": "7e0b20070ba12b1cbc98fdd4789466ba2a899c5b56e5b7994814302583f51c6d",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-000.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-1/build",
+      "--target",
+      "build-security-certificates",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "output_sha256": "07ff07f08a3bccfb928a719711b993a221f6448b7932bedd4aadbc09490d1d9d",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-001.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-1/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "37fbdb43ea87138bcfde6909f9322bae35188497b9decef5223e34a35df88168",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-002.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/source",
+      "-B",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build",
+      "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/prefix with spaces"
+    ],
+    "returncode": 0,
+    "output_sha256": "757782b63e24a6a4f76a851dfaaf9e2a512d61d1da3ba7592d4079936ab6e67f",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-003.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build",
+      "--target",
+      "build-security-certificates",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "output_sha256": "07ff07f08a3bccfb928a719711b993a221f6448b7932bedd4aadbc09490d1d9d",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-004.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "9e36bed536bb269078c2d89b95f4292e27aeea61c7d55861ac6bfe3d0cdb0873",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-005.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=core",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "34aa185ff6cf94e400c51d8444869707d5384f596bc05d79955ecd04073a7a40",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-006.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=system",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "dd975210270c2337cfea74ac0aff3a2af93017d9544f35fafc8668a5aad1c174",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-007.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli_python_common",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "37f7bc194a71e622cdab28bdfd1bcf6e75265b86fee41fa28432c2c5ba529be9",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-008.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=cli",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "f76e6c9254c36b329c99111dca2fba366db06246f4e72c5ed542f4abb6df77a5",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-009.log"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+      "-DCOMPONENT=unrelated",
+      "-P",
+      "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/project-2/build/cmake_install.cmake"
+    ],
+    "returncode": 0,
+    "output_sha256": "666e7e982b4727d7f38a467140c8a785241ac5f8839e822d65a9e7b3512d793c",
+    "original_output": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/final-link-control/commands/fixture-gss9kc2l/command-010.log"
+  }
+]

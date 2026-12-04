@@ -1,0 +1,128 @@
+test_certificate_resources_keep_native_outputs_components_and_policy (__main__.ResourceMetadata.test_certificate_resources_keep_native_outputs_components_and_policy) ... FAIL
+test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) ... 
+  test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='bytes') ... FAIL
+  test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='missing') ... FAIL
+  test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='symlink') ... FAIL
+  test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='new-name') ... FAIL
+  test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='generator') ... FAIL
+test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) ... 
+  test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='extra') ... FAIL
+  test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='missing') ... FAIL
+  test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='alias') ... FAIL
+  test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='copy') ... FAIL
+  test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='file-kind') ... FAIL
+  test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='directory-kind') ... FAIL
+test_certificate_mappings_cannot_change_or_add_generated_outputs (__main__.ResourceMetadata.test_certificate_mappings_cannot_change_or_add_generated_outputs) ... ok
+
+======================================================================
+FAIL: test_certificate_resources_keep_native_outputs_components_and_policy (__main__.ResourceMetadata.test_certificate_resources_keep_native_outputs_components_and_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 499, in test_certificate_resources_keep_native_outputs_components_and_policy
+    self.assertEqual(set(native), expected | set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 550, in test_certificate_source_changes_refuse_before_selected_copy
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 550, in test_certificate_source_changes_refuse_before_selected_copy
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='symlink')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 550, in test_certificate_source_changes_refuse_before_selected_copy
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='new-name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 550, in test_certificate_source_changes_refuse_before_selected_copy
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_source_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy) (kind='generator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 550, in test_certificate_source_changes_refuse_before_selected_copy
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='extra')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 592, in test_certificate_generated_membership_kind_and_copies_are_checked
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 592, in test_certificate_generated_membership_kind_and_copies_are_checked
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 592, in test_certificate_generated_membership_kind_and_copies_are_checked
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='copy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 592, in test_certificate_generated_membership_kind_and_copies_are_checked
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='file-kind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 592, in test_certificate_generated_membership_kind_and_copies_are_checked
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+======================================================================
+FAIL: test_certificate_generated_membership_kind_and_copies_are_checked (__main__.ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked) (kind='directory-kind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-resource-metadata.py", line 592, in test_certificate_generated_membership_kind_and_copies_are_checked
+    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
+AssertionError: Items in the second set but not the first:
+'usr/share/man/man6'
+
+----------------------------------------------------------------------
+Ran 4 tests in 31.225s
+
+FAILED (failures=12)

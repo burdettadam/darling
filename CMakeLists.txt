@@ -323,6 +323,14 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-resource-metadata.py)
 	set_tests_properties(guest_resource_metadata PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_command_manual_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-command-manual-metadata.py)
+	set_tests_properties(guest_command_manual_metadata PROPERTIES TIMEOUT 90 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_hostcerts_metadata
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-hostcerts-metadata.py)
+	set_tests_properties(guest_hostcerts_metadata PROPERTIES TIMEOUT 90 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME framework_install_ownership
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-install-ownership.py)

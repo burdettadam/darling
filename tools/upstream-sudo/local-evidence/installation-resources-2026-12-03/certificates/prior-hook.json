@@ -1,0 +1,22 @@
+{
+  "scope": "Previous root certificate hook with current core directory owner, isolating missing certificate declarations; not an entire prior composition.",
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-resource-metadata.py",
+    "-v",
+    "ResourceMetadata.test_certificate_resources_keep_native_outputs_components_and_policy"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "environment": {
+    "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "DARLING_RESOURCE_SOURCE_ROOT": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external",
+    "DARLING_RESOURCE_METADATA_EVIDENCE": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/fixtures-prior-hook",
+    "DARLING_RESOURCE_POLICY_SOURCE_ROOT": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/prior-certificate-hook"
+  },
+  "exit": 1,
+  "expected_exit": 1,
+  "elapsed_seconds": 9.342,
+  "stdout_sha256": "764db3c7a40e957e3c3769ecd43afa0062b3bf8eda2759611d6c3bcf540efa30"
+}

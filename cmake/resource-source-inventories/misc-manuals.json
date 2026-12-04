@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "kind": "darling-resource-source-inventory",
+  "family": "misc-manuals",
+  "source_repository": "https://github.com/darlinghq/darling-misc_cmds.git",
+  "source_commit": "85b24ec0e2625d75e7ee75b597b9134a49d18b1f",
+  "policy": {
+    "directory": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "file": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644"
+    },
+    "symlink": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777"
+    }
+  },
+  "trees": [],
+  "inputs": [
+    {
+      "path": "CMakeLists.txt",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "6c082efd34da102cf2598b8e76fdc95fa988545d",
+      "sha256": "d897ae3073c2efd68cebe82ee1df12d67208243b480b655aa64f7dc48e3c9d56",
+      "size": 1782
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "12dabec15b4979c1a0b94943bcb6b4a6684fb50c",
+      "sha256": "df75c26bc65cfdae431ba970ce4a0f670439c0ea968f20849292445435466683",
+      "size": 33
+    },
+    {
+      "path": "calendar/calendar.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "1d82f715edccacac64a6fb7b7e01ca1d31ff466e",
+      "sha256": "366fb4a21f15b5fb027b4d6a97e569c3027254194ec7176aeebf5f568a0a743f",
+      "size": 8335
+    },
+    {
+      "path": "leave/leave.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "ada7c3f5f5335d7a307daec2faf4cf59d4f6a9ec",
+      "sha256": "72f13c3d6b1e63686e25d32bd2441f6c75006a227c39a6c41db9083c5d07c9d3",
+      "size": 3220
+    },
+    {
+      "path": "ncal/ncal.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "329db6d7687a3d37d3c65cd254001125c9b35421",
+      "sha256": "3242d6da6086af3f6690258f037c9abe2735ec8d7ce32d0fe634d6598b5e5a4c",
+      "size": 5311
+    },
+    {
+      "path": "tsort/tsort.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "a95793de8288e0cf3899fa151fd157ca7e39de2c",
+      "sha256": "fdf9699ee9f67bbad6a2fc187cdea53becc1d97b0a01e56043a079b3c66eeaf9",
+      "size": 3439
+    },
+    {
+      "path": "units/units.1",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "80b1333a635f57b42bfd2f34ffc9895b215b0193",
+      "sha256": "f9ecd1765ad2bfdfad1417c0cb8e07cf6ca18b85f933ccafc84c059336d51ad9",
+      "size": 5299
+    }
+  ],
+  "outputs": [
+    {
+      "path": "usr/share/man/man1/cal.1",
+      "type": "symlink",
+      "source": "CMakeLists.txt",
+      "target": "ncal.1",
+      "alias": true
+    },
+    {
+      "path": "usr/share/man/man1/calendar.1",
+      "type": "file",
+      "source": "calendar/calendar.1"
+    },
+    {
+      "path": "usr/share/man/man1/leave.1",
+      "type": "file",
+      "source": "leave/leave.1"
+    },
+    {
+      "path": "usr/share/man/man1/ncal.1",
+      "type": "file",
+      "source": "ncal/ncal.1"
+    },
+    {
+      "path": "usr/share/man/man1/tsort.1",
+      "type": "file",
+      "source": "tsort/tsort.1"
+    },
+    {
+      "path": "usr/share/man/man1/units.1",
+      "type": "file",
+      "source": "units/units.1"
+    }
+  ],
+  "excluded_sources": [],
+  "existing_ancestors": [
+    "usr",
+    "usr/share",
+    "usr/share/man",
+    "usr/share/man/man1"
+  ],
+  "alias_rule": {
+    "source": "CMakeLists.txt",
+    "aliases": [
+      {
+        "path": "usr/share/man/man1/cal.1",
+        "target": "ncal.1"
+      }
+    ]
+  }
+}

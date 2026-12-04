@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-metadata-declarations.py",
+    "-v",
+    "GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary",
+    "GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations",
+    "GuestMetadataDeclarations.test_direct_producer_shared_directories_refuse_duplicate_authoring",
+    "GuestMetadataDeclarations.test_direct_producer_complete_fixture_requires_exact_declared_namespace",
+    "GuestMetadataDeclarations.test_direct_producer_complete_child_selection_requires_core_directories"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "returncode": 0,
+  "seconds": 4.061,
+  "source_sha256": {
+    "tests/guest-metadata-declarations.py": "d00172c148b916ddeca5493e1889d2f0e89f5a7b3a432754724e9f7bdd4a121a",
+    "src/launchd/CMakeLists.txt": "7661e102e1802b885ab2c51e256befade88a4182296004e0ce4eeeec79489e1b"
+  },
+  "output_sha256": "1aeb55c37fa096814f2b8d8a1e0d7b96678343ac0c93243efd0db704a88697fd"
+}

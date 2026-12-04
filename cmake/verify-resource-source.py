@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 
 
@@ -48,7 +49,20 @@ FAMILIES = {
     'pcre-manuals': ('https://github.com/darlinghq/darling-pcre.git', ()),
     'system-resources': ('https://github.com/darlinghq/darling-files.git',
                          ('Library', 'System', 'usr')),
+    'certificate-resources': ('https://github.com/darlinghq/darling-openssl_certificates.git',
+                              ('certs', 'security-bundle-resources')),
+    'shell-manuals': ('https://github.com/darlinghq/darling-shell_cmds.git', ()),
+    'file-command-manuals': ('https://github.com/darlinghq/darling-file_cmds.git', ()),
+    'text-manuals': ('https://github.com/darlinghq/darling-text_cmds.git', ()),
+    'misc-manuals': ('https://github.com/darlinghq/darling-misc_cmds.git', ()),
 }
+COMMAND_MANUAL_ANCESTORS = {
+    'shell-manuals': ['usr/share/man/man8'],
+    'file-command-manuals': ['usr/share/man/man7', 'usr/share/man/man8'],
+    'text-manuals': ['usr/share/man/man6'],
+    'misc-manuals': [],
+}
+MISC_ALIASES = [{'path': 'usr/share/man/man1/cal.1', 'target': 'ncal.1'}]
 # This is explicit guest executable policy for the pinned static-content
 # producer. Git and native mode bits never select guest permissions.
 GROFF_EXECUTABLES = {
@@ -74,6 +88,26 @@ SYSTEM_ANCESTORS = ['Library', 'System', 'System/Library', 'usr', 'usr/share',
 SYSTEM_DEFAULT_ROOT = 'System/Library/DirectoryServices/DefaultLocalDB/Default'
 SYSTEM_DEFAULT_CHILDREN = {SYSTEM_DEFAULT_ROOT + '/' + name
                            for name in ('aliases', 'computers', 'groups', 'networks', 'users')}
+CERTIFICATE_DIRECTORY = 'System/Library/OpenSSL/certs'
+CERTIFICATE_BUNDLE = 'System/Library/Security/Certificates.bundle'
+CERTIFICATE_CONTENTS = CERTIFICATE_BUNDLE + '/Contents'
+CERTIFICATE_RESOURCES = CERTIFICATE_CONTENTS + '/Resources'
+CERTIFICATE_DIRECTORIES = {
+    'System/Library/OpenSSL', CERTIFICATE_DIRECTORY, 'System/Library/Security',
+    CERTIFICATE_BUNDLE, CERTIFICATE_CONTENTS, CERTIFICATE_RESOURCES,
+}
+CERTIFICATE_COPIES = {
+    **{CERTIFICATE_RESOURCES + '/' + name: 'security-bundle-resources/' + name
+       for name in ('Allowed.plist', 'AppleESCertificates.plist', 'AssetVersion.plist',
+                    'Blocked.plist', 'GrayListedKeys.plist')},
+    **{CERTIFICATE_CONTENTS + '/' + name: 'security-bundle-resources/' + name
+       for name in ('Info.plist', 'version.plist')},
+}
+CERTIFICATE_GENERATED = {
+    CERTIFICATE_RESOURCES + '/certsIndex.data': 'scripts/generate-ca-bundle.py',
+    CERTIFICATE_RESOURCES + '/certsTable.data': 'scripts/generate-ca-bundle.py',
+    CERTIFICATE_RESOURCES + '/EVRoots.plist': 'security-bundle-resources/EVRoots.json',
+}
 
 
 def authored_mode(family, name, kind):
@@ -254,6 +288,10 @@ def load_inventory(filename, family):
         expected_ancestors = expected_ancestors + ['usr/bin', 'usr/lib']
     if family == 'system-resources':
         expected_ancestors = SYSTEM_ANCESTORS
+    if family == 'certificate-resources':
+        expected_ancestors = ['System', 'System/Library']
+    if family in COMMAND_MANUAL_ANCESTORS:
+        expected_ancestors = BASE_ANCESTORS + COMMAND_MANUAL_ANCESTORS[family]
     require(ancestors == expected_ancestors, 'unknown shared ancestor policy')
     alias_rule = value['alias_rule']
     expected_alias = {'source': 'zsh/Doc/help.txt', 'destination': 'usr/share/zsh/5.7.1/help'} if family == 'zsh-shared' else None
@@ -261,6 +299,11 @@ def load_inventory(filename, family):
         # These literal aliases are bound to the exact CMake producer input.
         # The actual-producer test exercises its unchanged InstallSymlink calls.
         expected_alias = {'source': 'CMakeLists.txt', 'aliases': GROFF_ALIASES}
+    if family == 'certificate-resources':
+        expected_alias = {'source': 'CMakeLists.txt', 'kind': 'openssl-subject-hash-old',
+                          'destination': CERTIFICATE_DIRECTORY}
+    if family == 'misc-manuals':
+        expected_alias = {'source': 'CMakeLists.txt', 'aliases': MISC_ALIASES}
     require(alias_rule == expected_alias, 'unsupported alias producer')
     outputs = value['outputs']
     require(isinstance(outputs, list) and 0 < len(outputs) <= ENTRY_LIMIT, 'output count exceeds its bound')
@@ -275,6 +318,10 @@ def load_inventory(filename, family):
             fields.add('alias')
         if 'mode' in entry:
             fields.add('mode')
+        if 'generated' in entry:
+            fields.add('generated')
+            require(family == 'certificate-resources' and entry['generated'] is True
+                    and kind == 'file' and 'alias' not in entry, 'invalid generated resource')
         require(set(entry) == fields and path(entry['path']) and entry['path'] not in names
                 and entry['path'] not in ancestors, 'invalid or duplicate output path')
         override = authored_mode(family, entry['path'], kind)
@@ -286,7 +333,8 @@ def load_inventory(filename, family):
             source = sources[entry['source']]
             if 'alias' in entry:
                 require(entry['alias'] is True and kind == 'symlink' and alias_rule is not None
-                        and entry['source'] == alias_rule['source'] and source['type'] == 'file'
+                        and (family == 'certificate-resources' or entry['source'] == alias_rule['source'])
+                        and source['type'] == 'file'
                         and text(entry['target']), 'invalid generated alias')
             else:
                 require(source['type'] == kind, 'output/source kind differs')
@@ -308,6 +356,21 @@ def load_inventory(filename, family):
         actual_aliases = {entry['path']: entry['target'] for entry in outputs if entry.get('alias')}
         require(actual_aliases == {entry['path']: entry['target'] for entry in GROFF_ALIASES},
                 'authored aliases differ from the bound producer')
+    if family == 'certificate-resources':
+        verify_certificate_mapping(value, sources, names)
+    if family in COMMAND_MANUAL_ANCESTORS:
+        manual_sources = {name for name in sources if re.search(r'\.[1-8]$', name)}
+        expected = {}
+        for name in manual_sources:
+            require(sources[name]['type'] == 'file', 'manual source kind differs')
+            destination = 'usr/share/man/man' + name[-1] + '/' + name.rpartition('/')[2]
+            require(destination not in expected, 'duplicate manual basename')
+            expected[destination] = {'path': destination, 'type': 'file', 'source': name}
+        if family == 'misc-manuals':
+            expected.update((alias['path'], {'path': alias['path'], 'type': 'symlink',
+                            'source': 'CMakeLists.txt', 'target': alias['target'], 'alias': True})
+                            for alias in MISC_ALIASES)
+        require(manual_sources and names == expected, 'command manual copy mapping differs')
     require(selected == (used & selected) | set(exclusions) and not used.intersection(exclusions),
             'selected source output mapping is incomplete')
     for name in names:
@@ -315,6 +378,31 @@ def load_inventory(filename, family):
         require(parent in ancestors or (parent in names and names[parent]['type'] == 'directory'),
                 'output lacks an authored directory ancestor')
     return value, sources, trees
+
+
+def verify_certificate_mapping(inventory, sources, names):
+    """Bind the existing producer's output names without copying its generator."""
+    require({entry['path'] for entry in inventory['inputs']} ==
+            {'CMakeLists.txt', 'scripts/generate-ca-bundle.py'}, 'certificate producer inputs differ')
+    certificates = {name for name in sources if name.startswith('certs/')}
+    require(certificates and all(sources[name]['type'] == 'file' and name.count('/') == 1
+                                and name.endswith('.crt') for name in certificates),
+            'certificate source membership differs')
+    copies = {CERTIFICATE_DIRECTORY + '/' + name.split('/')[1]: name for name in certificates}
+    copies.update(CERTIFICATE_COPIES)
+    expected = {name: {'path': name, 'type': 'directory'} for name in CERTIFICATE_DIRECTORIES}
+    expected.update((name, {'path': name, 'type': 'file', 'source': source})
+                    for name, source in copies.items())
+    expected.update((name, {'path': name, 'type': 'file', 'source': source, 'generated': True})
+                    for name, source in CERTIFICATE_GENERATED.items())
+    actual = {name: entry for name, entry in names.items() if not entry.get('alias')}
+    require(actual == expected, 'certificate resource copy mapping differs')
+    aliases = [entry for entry in names.values() if entry.get('alias')]
+    require(len(aliases) == len(certificates) and {entry['source'] for entry in aliases} == certificates
+            and all(entry['path'].rpartition('/')[0] == CERTIFICATE_DIRECTORY
+                    and re.fullmatch('[0-9a-f]{8}\\.[0-9]+', entry['path'].rpartition('/')[2])
+                    and entry['target'] == entry['source'].split('/')[1] for entry in aliases),
+            'certificate alias mapping differs')
 
 
 def open_directory(root, name):
@@ -350,6 +438,7 @@ def verify_leaf(directory, name, entry):
 def verify(source, inventory, sources, trees):
     root = os.open(source, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC | os.O_NOFOLLOW)
     aliases = None
+    certificate_hashes = {}
     try:
         for entry in inventory['inputs']:
             parent, _, name = entry['path'].rpartition('/')
@@ -375,7 +464,16 @@ def verify(source, inventory, sources, trees):
                             finally:
                                 os.close(child)
                         else:
-                            verify_leaf(directory, leaf, entries[name])
+                            data = verify_leaf(directory, leaf, entries[name])
+                            if inventory['family'] == 'certificate-resources' and tree['path'] == 'certs':
+                                # Use the same public command contract as the
+                                # unchanged producer, on already-verified bytes.
+                                result = subprocess.run(['openssl', 'x509', '-noout', '-subject_hash_old'],
+                                                        input=data, stdout=subprocess.PIPE,
+                                                        stderr=subprocess.PIPE, timeout=10)
+                                require(result.returncode == 0 and re.fullmatch(b'[0-9a-f]{8}\n', result.stdout),
+                                        'certificate subject hash command failed')
+                                certificate_hashes['certs/' + name] = result.stdout.decode().strip()
                 visit(base, '')
             finally:
                 os.close(base)
@@ -395,6 +493,69 @@ def verify(source, inventory, sources, trees):
             expected[guest] = target
         actual = {entry['path']: entry['target'] for entry in inventory['outputs'] if entry.get('alias')}
         require(actual == expected, 'authored aliases differ from the bound producer')
+    if inventory['family'] == 'certificate-resources':
+        # CMake GLOB is lexically ordered for the bound producer's minimum
+        # version. Collision suffixes follow that existing producer order.
+        expected, counts = {}, {}
+        for name, subject in sorted(certificate_hashes.items()):
+            suffix = counts.get(subject, 0)
+            counts[subject] = suffix + 1
+            expected[CERTIFICATE_DIRECTORY + '/' + subject + '.' + str(suffix)] = (name, name.split('/')[1])
+        actual = {entry['path']: (entry['source'], entry['target']) for entry in inventory['outputs'] if entry.get('alias')}
+        require(actual == expected, 'certificate subject hash aliases differ from the bound producer')
+
+
+def verify_generated(directory, inventory, sources):
+    """Check the whole generated namespace before the producer's install.
+
+    Copied plist bytes are source-bound. The three generated data files are
+    bounded regular objects whose semantics remain the existing generator's
+    responsibility; the complete-image publisher binds their actual payloads.
+    No new pathname receives policy from an observed build output.
+    """
+    require(inventory['family'] == 'certificate-resources', 'unsupported generated resource family')
+    expected = {'': {'type': 'directory'}}
+    for entry in inventory['outputs']:
+        if entry.get('alias'):
+            expected[entry['path'].rpartition('/')[2]] = entry
+        elif entry['path'] == CERTIFICATE_BUNDLE or entry['path'].startswith(CERTIFICATE_BUNDLE + '/'):
+            expected[entry['path'].removeprefix('System/Library/Security/')] = entry
+    children = {name: {} for name, entry in expected.items() if entry['type'] == 'directory'}
+    for name, entry in expected.items():
+        if name:
+            parent, _, leaf = name.rpartition('/')
+            children[parent][leaf] = (name, entry)
+    used = 0
+    root = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC | os.O_NOFOLLOW)
+    try:
+        def visit(descriptor, relative):
+            nonlocal used
+            require(set(os.listdir(descriptor)) == set(children[relative]),
+                    'generated resource membership differs: ' + relative)
+            for leaf, (name, entry) in children[relative].items():
+                if entry['type'] == 'directory':
+                    child = open_directory(descriptor, leaf)
+                    try:
+                        visit(child, name)
+                    finally:
+                        os.close(child)
+                elif entry['type'] == 'symlink':
+                    value = os.stat(leaf, dir_fd=descriptor, follow_symlinks=False)
+                    require(stat.S_ISLNK(value.st_mode)
+                            and os.readlink(leaf, dir_fd=descriptor) == entry['target']
+                            and observation(value) == observation(os.stat(leaf, dir_fd=descriptor, follow_symlinks=False)),
+                            'generated resource alias differs: ' + name)
+                else:
+                    bound = None if entry.get('generated') else sources[entry['source']]
+                    data = read_regular(leaf, descriptor, maximum=SOURCE_LIMIT if bound is None else bound['size'])
+                    used += len(data)
+                    require(used <= TOTAL_LIMIT, 'generated resources exceed their byte bound')
+                    if bound is not None:
+                        require(len(data) == bound['size'] and hashlib.sha256(data).hexdigest() == bound['sha256'],
+                                'generated resource copy differs: ' + name)
+        visit(root, '')
+    finally:
+        os.close(root)
 
 
 def literal(value):
@@ -425,10 +586,13 @@ def main():
     parser.add_argument('--family', choices=sorted(FAMILIES), required=True)
     parser.add_argument('--component', required=True)
     parser.add_argument('--emit-cmake', type=Path)
+    parser.add_argument('--generated-root', type=Path)
     args = parser.parse_args()
     require(component(args.component), 'invalid installation component')
     inventory, sources, trees = load_inventory(args.inventory, args.family)
     verify(args.source_root, inventory, sources, trees)
+    if args.generated_root:
+        verify_generated(args.generated_root, inventory, sources)
     if args.emit_cmake:
         args.emit_cmake.write_text(declarations(inventory, args.component))
     return 0
@@ -437,6 +601,6 @@ def main():
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (InvalidSource, OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+    except (InvalidSource, OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError) as error:
         print('Resource source inventory: ' + str(error), file=sys.stderr)
         sys.exit(1)

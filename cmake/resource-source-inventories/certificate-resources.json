@@ -1,0 +1,3157 @@
+{
+  "format": 1,
+  "kind": "darling-resource-source-inventory",
+  "family": "certificate-resources",
+  "source_repository": "https://github.com/darlinghq/darling-openssl_certificates.git",
+  "source_commit": "134cc530f87754ef98b009ed2a2215689ab4a390",
+  "policy": {
+    "directory": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "file": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644"
+    },
+    "symlink": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777"
+    }
+  },
+  "trees": [
+    {
+      "path": "certs",
+      "git_tree": "c63b58134f00e49d8e058ee1c6adc96ec045523a",
+      "entries": [
+        {
+          "path": "",
+          "type": "directory"
+        },
+        {
+          "path": "ACCVRAIZ1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "baf74db793ec9c8c2516b13e25f43c889428c79e",
+          "sha256": "04846f73d9d0421c60076fd02bad7f0a81a3f11a028d653b0de53290e41dcead",
+          "size": 2772
+        },
+        {
+          "path": "ACRAIZFNMT-RCM.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "666cf67c32bed3bc8c46bfecb659e5b00cce2447",
+          "sha256": "aa18ea4c9a8441a461bb436a1c90beb994ac841980b8fd62c72de9a62ddf8ae3",
+          "size": 1972
+        },
+        {
+          "path": "Actalis Authentication Root CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5762f37e69f2baf7db946ecd824eb6655083dc58",
+          "sha256": "c6d25347727f267774611677588d76f8a54a6e14d3e99dd69ef2c20612ed87c5",
+          "size": 2049
+        },
+        {
+          "path": "AffirmTrust-Commercial.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "73a3367437d922ddec99ac3fd932c9da90115ef5",
+          "sha256": "7108110fdaf19e3e5a7ed8fa38557248e79fe78bb2e9eefe7a0bb801cbfd2db7",
+          "size": 1204
+        },
+        {
+          "path": "AffirmTrust-Networking.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "04f4a812b205458d38ec2d9c922627b38c78511d",
+          "sha256": "b68109f50ba0abed3b938afebd2ab42a2f5089062c59e9fc74425e2742d894bc",
+          "size": 1204
+        },
+        {
+          "path": "AffirmTrust-Premium-ECC.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4bcc6a4336d5b507c58081303cc3a42821d7da4d",
+          "sha256": "42f0e946149ae0e0c6a1fb0e33150ce863479b2ef7b3c700161102ad1dcb34c1",
+          "size": 753
+        },
+        {
+          "path": "AffirmTrust-Premium.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "516ecf55ab5e496de2b60f10ea16ed31162a7b9b",
+          "sha256": "94c88202bf2c13c68b90d124f93f62374f36776b0bfbc110c6d06f829290b580",
+          "size": 1891
+        },
+        {
+          "path": "AmazonRootCA1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a6f3e92af58ab857bfb8b8659de897ba069768a2",
+          "sha256": "2c43952ee9e000ff2acc4e2ed0897c0a72ad5fa72c3d934e81741cbd54f05bd1",
+          "size": 1188
+        },
+        {
+          "path": "AmazonRootCA2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "efe3c9fedf94444b5d82a841fa601bd0dc1ed5cc",
+          "sha256": "a3a7fe25439d9a9b50f60af43684444d798a4c869305bf615881e5c84a44c1a2",
+          "size": 1883
+        },
+        {
+          "path": "AmazonRootCA3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a45da7074f06fcb5f0f2bdd1a7c063c942f4eed8",
+          "sha256": "3eb7c3258f4af9222033dc1bb3dd2c7cfa0982b98e39fb8e9dc095cfeb38126c",
+          "size": 656
+        },
+        {
+          "path": "AmazonRootCA4.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fcbdeccd4c630a47a9d7a9493739f0d9010a8e6f",
+          "sha256": "b0b7961120481e33670315b2f843e643c42f693c7a1010eb9555e06ddc730214",
+          "size": 737
+        },
+        {
+          "path": "Apple Root CA - G2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b18fdb6f81debf257089bfb7251251377947d4c0",
+          "sha256": "92dc29e9aa21ea21837ceb343174deeb7d73749c1259345990d24b1e09ad48e0",
+          "size": 1992
+        },
+        {
+          "path": "Apple Root CA - G3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "561fc80d23e1a9a67a33e1f9f340f2ee08f511d0",
+          "sha256": "9a30e66217898cbc3fff23756803bb135c486b62b5d102e89338f39a3043c54f",
+          "size": 847
+        },
+        {
+          "path": "AppleDEVID.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f94cca331a8c9a839e1d0b6d65a1b000030fbefc",
+          "sha256": "6b6d7d8c79cda8ed74feee2ad7e35403d7055ee0191d3e932dd1e203a99ad35d",
+          "size": 1452
+        },
+        {
+          "path": "AppleIncRoot042506.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a27252d0a1d777569a079ce9829a79112309708c",
+          "sha256": "f476b5c8ebe6468094981fb6a986e3d930fd020f6f379248000395a1a854c125",
+          "size": 1700
+        },
+        {
+          "path": "Atos TrustedRoot Root CA ECC G2 2020.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "dccc18149af0319baa719fa939104e4f6479647a",
+          "sha256": "df5963a475b3eb35aae3d747568066f381c228b2265117dd175f34671035b72b",
+          "size": 822
+        },
+        {
+          "path": "Atos TrustedRoot Root CA ECC TLS 2021.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "aa1615f26e5a7cdd6a0b278bfd0ed4aa73d848af",
+          "sha256": "970d70366b2f8c29ac71c8f71689ddd8fd321208a5ededbb2d784af33799a0f6",
+          "size": 782
+        },
+        {
+          "path": "Atos TrustedRoot Root CA RSA G2 2020.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a6991b531070ea79f882f8e12445c28f1e78df40",
+          "sha256": "b5f185307f2f58f70c803446265481748c481779bf5849e1b1e67c9de8d12dce",
+          "size": 1968
+        },
+        {
+          "path": "Atos TrustedRoot Root CA RSA TLS 2021.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b3d6014e3a232fe2a57a6aa4ea58b9227db30d0e",
+          "sha256": "980dc408dd2def2d7930bec10c48e256d115f636c403b631ffb93558dacf5571",
+          "size": 1931
+        },
+        {
+          "path": "AtosTrustedRoot2011.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "988cc68aac22350f1ba2da467382d39aef883c8a",
+          "sha256": "79e9f88ab505186e36f440c88bc37e103e1a9369a0ebe382c4a04bd70b91c027",
+          "size": 1261
+        },
+        {
+          "path": "Buypass Class 2 Root CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9daec241d9fa5203194e833e64b93a073b96a170",
+          "sha256": "9c2a7510e01aec2c9b8cc2c9d03b16576858a93863a6d0a31a2ac05f47f5dbe1",
+          "size": 1915
+        },
+        {
+          "path": "Buypass Class 3 Root CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "23b53062925fe7d262c90dd9a96468c9c0e0008b",
+          "sha256": "8db5b7c8f058c56a8d033c2443d34fdfd3656150eaa73fe63c65161e7063ce99",
+          "size": 1915
+        },
+        {
+          "path": "CA Disig Root R2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0d94600e00b8cb27e9a8d90847006353019e2dfd",
+          "sha256": "8adefca890c92e6d0877fdcba07655296852217da657026aea69ee547642528c",
+          "size": 1935
+        },
+        {
+          "path": "CFCA_EV_root.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "198d1bf27df1d1fdfd63eaa3e5bca8c1e496b863",
+          "sha256": "94e4ab21333740d7ed0f2b5007744e5cf6792c0ddf4c6bdfb3ce8333010e7306",
+          "size": 1984
+        },
+        {
+          "path": "COMODOCertificationAuthority.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6146dcb571bcd3266e7f7e9db0101da98ec15fcb",
+          "sha256": "e273097c7c57cb7cbb908057991ae1774d4e1e8c6a062fb6be9e6645b32fb431",
+          "size": 1489
+        },
+        {
+          "path": "COMODOECCCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "546c95e30de784f7c392160cf5199b914169facc",
+          "sha256": "d69f7b57250536f57ffba92cffe82a8bbcb16e03a9a2607ec967f362ce83f9ce",
+          "size": 940
+        },
+        {
+          "path": "COMODORSACA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6508d1e8c395a2dbfce0f95d714a5dce09be4095",
+          "sha256": "24b0d4292dacb02efc38542838e378bc35f040dcd21bebfddbc82dc7feb2876d",
+          "size": 2086
+        },
+        {
+          "path": "Certainly Root E1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e0e6251e84a9f48164d6985d314083f444840489",
+          "sha256": "1b28a5568648fef0d3faeb916cb7bdb054724cb3b5a00c6bfd3d8a2fba7a8bba",
+          "size": 741
+        },
+        {
+          "path": "Certainly Root R1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d62495ebec03d1d8cbd1a9f86b3fb8f2fbf1e80f",
+          "sha256": "0c78902126532fde9eed4b2d8b6a2c9bbaa8b3abc59f233c45c6cb5514a9f808",
+          "size": 1891
+        },
+        {
+          "path": "Certigna.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "220d95f9f49ec8d1179223e3971ea61462cb602b",
+          "sha256": "d1e1969cdbc656bb4c568116fe2d9b4f8b02b170dc20193b86a26c046f4b35a7",
+          "size": 1330
+        },
+        {
+          "path": "Certum EC-384 CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "81f8a2ec173c3233121c753539b005de41bc9bd0",
+          "sha256": "c4a426fe57a7e4e6966e2103f2941eb7263e7c35727dd0f412bd593467304999",
+          "size": 891
+        },
+        {
+          "path": "Certum Trusted Network CA 2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "126e948aafc9d576dff325fb4a3c4061eb7be4c2",
+          "sha256": "9dd4cbb6d2c29cbb3ca98da02c042a690c0ef4c0521d98aae37e0a704c4bf210",
+          "size": 2078
+        },
+        {
+          "path": "Certum Trusted Root CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fa7fa743078c0c8b9e887f65d6413d7a70c93c43",
+          "sha256": "e6c62d3f63ba03f4dac458b7dac6c09eb4d71cc3c6621769c3883ed51677c01c",
+          "size": 2053
+        },
+        {
+          "path": "Chunghwa-ROOTeCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4b5425697dc66ef88716b1d7000411983b2debaf",
+          "sha256": "d22b235421616835f68d15801d82b44e7c463433f8bbdcc92f9c023fafcb2bf2",
+          "size": 2033
+        },
+        {
+          "path": "ComSign-Global.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3b595fa6314fd827b5f036a6ff553997340e1951",
+          "sha256": "3fd9df2459c11d8c823b753dd5d270c6a1878384d3b7baaccb1aa33dbb1d1fa0",
+          "size": 2143
+        },
+        {
+          "path": "Comodo_AAA_Certificate_Services.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "33c71ba9db77f9efbd296eeb3e2c948ffaa25c17",
+          "sha256": "a5ddabd1602ae1c66ce11ad078e734cc473dcb8e9f573037832d8536ae3de90b",
+          "size": 1517
+        },
+        {
+          "path": "D-TRUST_Root_Class_3_CA_2_2009.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e084d98b3d0301f835d68274ecaba9f5e9faf383",
+          "sha256": "a00b8aa918457f5e7e58457b5e2f80d640fa77cc290572aaab1ae7b4734a9528",
+          "size": 1517
+        },
+        {
+          "path": "D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0a1a2b2dd6931b0813391a81396c868a1d51ae36",
+          "sha256": "f81ceeaf6341513ef391ab3ea3302e8b2fb2c1527752797bba9b20ca22048b3c",
+          "size": 1537
+        },
+        {
+          "path": "DTrustRootCA3_2013.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8373314c54dc930a1a77b72a1c81690d4da8a8e3",
+          "sha256": "24cf27f7951fd887783f9a84a5362e2f1999c1a9066b65a717b4904f2afa5d93",
+          "size": 1468
+        },
+        {
+          "path": "DigiCert SMIME ECC P384 Root G5.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c5f251f4776965bf2d9930260ee75765f3c42c45",
+          "sha256": "1833165a58acd0a75c4395e79c8bc3e031527da6f8ea8d82c881f71165b72f42",
+          "size": 794
+        },
+        {
+          "path": "DigiCert SMIME RSA4096 Root G5.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b23d4edb6acc9bdb8f581bb810733d08bdbcbf02",
+          "sha256": "e80675c0ebfda0f09c09d2e422ed1a2fe06c7689685005ad56faced981cbe9ac",
+          "size": 1939
+        },
+        {
+          "path": "DigiCert TLS ECC P384 Root G5.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "802c4c8dfdaedb19bb8256da0f92e3e817914270",
+          "sha256": "05161ad2ac04a0df956ef803e127aa877cc5131e0a727ed8e5de43f02e8868c4",
+          "size": 790
+        },
+        {
+          "path": "DigiCert TLS RSA4096 Root G5.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b007dffdec2d59a583bf7415f984fd35ff976bfd",
+          "sha256": "fe64d4b3ae749db5ec57b04ed9203c748fff446f57b9665fad988435d89c9e43",
+          "size": 1931
+        },
+        {
+          "path": "DigiCertAssuredIDRootCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2731638b6ead85e63842e6b5e5ec3e839e25e524",
+          "sha256": "b52fae9cd8dcf49285f0337cd815deca13fedd31f653bf07f61579451517e18c",
+          "size": 1350
+        },
+        {
+          "path": "DigiCertAssuredIDRootG2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fc60fb518fe9f94ad4e07ee0e84062acc92fc71f",
+          "sha256": "660b5aa96668c5162f4af6b0a01241d8527aef8fa8a5307a7033b83c3de4a72d",
+          "size": 1306
+        },
+        {
+          "path": "DigiCertAssuredIDRootG3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "244c99b2ee7acae02e9e29a67bcbff7fd00b1298",
+          "sha256": "c4fa4cc30be6aee0a4c0dff81f28768eedd83e8d4934a42f82179cbfa61f13ad",
+          "size": 851
+        },
+        {
+          "path": "DigiCertGlobalRootCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fd4341df26631d749ae1bd891e5b8780dac8c8bf",
+          "sha256": "39fdcf28aeffe08d03251fccaf645e3c5de19fa4ebbafc89b4ede2a422148bab",
+          "size": 1338
+        },
+        {
+          "path": "DigiCertGlobalRootG2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "798e002751375098b561b859e180f2f9a9b5d319",
+          "sha256": "5d550643b6400d4341550a9b14aedd0b4fac33ae5deb7d8247b6b4f799c13306",
+          "size": 1294
+        },
+        {
+          "path": "DigiCertGlobalRootG3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bc20c1e149d3371640017b053e7ed007b6b6480f",
+          "sha256": "1914cd2d4cde263315f9e32c7683fc0e1b921919ad12b256d49bf782011c03cc",
+          "size": 839
+        },
+        {
+          "path": "DigiCertHighAssuranceEVRootCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9e6810ab70cfa112fe066ec8b2122fbf76586317",
+          "sha256": "d98f681c3a7dce812b90bf7c68046827f3bf5607357f1e4918c5dc813b359bf1",
+          "size": 1367
+        },
+        {
+          "path": "DigiCertTrustedRootG4.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "421422743ac38df31d1e1eddd62340d91ac29b92",
+          "sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+          "size": 1988
+        },
+        {
+          "path": "Entrust Root Certification Authority - G4.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7ac10cc3b59b3b5efd67a51f485607823ee62853",
+          "sha256": "9e01d7bbaaf5ebd3e4ff9c02e3c3a12aaa421574ca86ddb0cb3a21880f2e283d",
+          "size": 2244
+        },
+        {
+          "path": "EntrustEVRoot.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "855485cfd028ff1ed913061ccac28b3f1d6aecbf",
+          "sha256": "745bd29be45667514b4000e9cdb70cdecad0f02c78232ed722f64f7f80436e35",
+          "size": 1643
+        },
+        {
+          "path": "EntrustRoot-EC1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b2043ac318fa50f22ff4341d8c5aa777f76b7c64",
+          "sha256": "a0d7e56b32b767e076bd7d05ce1779dbe3656d0a02a9abe711fc79640b9f7fbe",
+          "size": 1090
+        },
+        {
+          "path": "EntrustRoot-G2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2e23a60555d24a00dd6246ba7b737ac036c9f339",
+          "sha256": "646db48fa7794bcab4581f264ff3fad4cff7bbd24f5e8bb170d4f602b6caf828",
+          "size": 1533
+        },
+        {
+          "path": "Firmaprofesional-CIF-A62634068.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "de97f841cbfa82a26131530bc5a9e853506458e0",
+          "sha256": "283fd555713ed4ecfcb4935f5ed5d4a9bb776236803e2910eb46e70903a3511f",
+          "size": 2167
+        },
+        {
+          "path": "GD-Class2-root.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "42e8d1eef9d055e4d7a368d2b3152136ab95bc75",
+          "sha256": "47f15a52a984ab1f9cd92b6c1849c0465c1b3c9c6837d54e5d2c004fa01b69b7",
+          "size": 1448
+        },
+        {
+          "path": "GDCATrustAuthR5RootCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "4dd1c71835d5b9b58711371d1311328b8d89611a",
+          "sha256": "b0bf3a444f89d8be7db120bfecaa2f94d9e49ede21f680d674c1e8d839d8a9a2",
+          "size": 1980
+        },
+        {
+          "path": "GLOBALTRUST 2020.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c80b4e8be1ba1d406dcded6d33956be1c1416b1f",
+          "sha256": "b3bcd05e1b177130f6888fcc1cff4e01cff44ef8e6b0d035f04ad6a71dd0879c",
+          "size": 1972
+        },
+        {
+          "path": "GTS Root R1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a13aa05641175091cdbbe93eb8c9a0466cfe7c4d",
+          "sha256": "4195ea007a7ef8d3e2d338e8d9ff0083198e36bfa025442ddf41bb5213904fc2",
+          "size": 1911
+        },
+        {
+          "path": "GTS Root R2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bd3f3a7354573b0234919120594b8f8ea5840997",
+          "sha256": "1a49076630e489e4b1056804fb6c768397a9de52b236609aaf6ec5b94ce508ec",
+          "size": 1911
+        },
+        {
+          "path": "GTS Root R3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b2b5a775db74caedb8e7441fb9dc549f5319f1b9",
+          "sha256": "39238e09bb7d30e39fbf87746ceac206f7ec206cff3d73c743e3f818ca2ec54f",
+          "size": 765
+        },
+        {
+          "path": "GTS Root R4.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fdb2d1bdf64cfcd0c532a49f88558f1752bc1bfb",
+          "sha256": "7e8b80d078d3dd77d3ed2108dd2b33412c12d7d72cb0965741c70708691776a2",
+          "size": 765
+        },
+        {
+          "path": "GeoTrust Primary Certification Authority - G2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f9364c087ff7cb7d26f6396acaf816cb33804da2",
+          "sha256": "7062da3420d108cbb483acdc4008eea66cfed19e4fc54871c32078fb28d218a5",
+          "size": 989
+        },
+        {
+          "path": "GlobalSign Root CA - R6.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f3d2024a986eb61159fd1281a8cd714051f6540c",
+          "sha256": "5ff8425be71c1805446bf10601ce3cb9619889866766fc9285583ca5a4a7de94",
+          "size": 1972
+        },
+        {
+          "path": "GlobalSign Root E46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d9e601c029166ffe3e4afad56e681544ee746683",
+          "sha256": "5bd16128d0934629c2e1713140a6f97c9828dbb5429ab5797b2573efc71de1a1",
+          "size": 769
+        },
+        {
+          "path": "GlobalSign Root R46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "559a390039c19b5016fc5a544806915dced17298",
+          "sha256": "dcc1a6246e13880ca5b73ef547e082dd0401e4d8837b6d211be82f7be791ac65",
+          "size": 1915
+        },
+        {
+          "path": "GlobalSign Secure Mail Root E45.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "64890fd8733f414f1910d2dbe6463c197882f04b",
+          "sha256": "6805a6fcaa09d4b9d0c430a1fa86374b9ea7fed80738d2e143f51856b2a17cbe",
+          "size": 798
+        },
+        {
+          "path": "GlobalSign Secure Mail Root R45.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "176c2d9626c7327150336275dbebd8b96f3158ab",
+          "sha256": "e4d87aa202d37879e90cdcacf2652378cad00b9d4a4d3808c03b8bf9f0736ac4",
+          "size": 1948
+        },
+        {
+          "path": "GlobalSign-Root-R3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8afb219058fb2e652ee3c608449e5fdb72500565",
+          "sha256": "6bdc59f897631af7811e3201cbc58e5999de2600ae8667454a34514eecfd8381",
+          "size": 1229
+        },
+        {
+          "path": "GlobalSign-RootCA-2028exp.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f4ce4ca43dc0a093528cbd22b22a76db69726245",
+          "sha256": "df68841998b7fd098a9517fe971e97890be0fc93bbe1b2a1ef63ebdea3111c80",
+          "size": 1261
+        },
+        {
+          "path": "GlobalSign.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7670528c6ec1722430ca7cc0e4208e163814670d",
+          "sha256": "d1b69887f73444c0fc0a6f22a2fe961c2423275f9c38ba7d50da2a4ba75394f1",
+          "size": 704
+        },
+        {
+          "path": "GlobalSignRoot-R5.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "111991b2b30007529100bcd4fea0c292229b7229",
+          "sha256": "80eeafa5039f282345129a81ace7e1c1e1d4fd826f1eb3391a4ea56f38a6e3d8",
+          "size": 794
+        },
+        {
+          "path": "GoDaddyRootCertificateAuthorityG2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c2b2907814c0b83892535fe2e9802b2066f6c715",
+          "sha256": "500329abac100a953a7396b54b36be57d333022f17401bc948248ea179cf1784",
+          "size": 1367
+        },
+        {
+          "path": "HARICA Client ECC Root CA 2021.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3814e08f23eb02cbc9b7716233aecfcc8b10ebe3",
+          "sha256": "a70c13f8d5cdd8103f22cfbb4bd9ac8b8d9bbc42a1276dccce6ac1e66fc50c04",
+          "size": 875
+        },
+        {
+          "path": "HARICA Client RSA Root CA 2021.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ff131650fe3dd2fa217d475af1da6cd054f7673c",
+          "sha256": "d4147fce1490f45a1ff422059341e99a298f706212f205afeaf82f5f89dca1a7",
+          "size": 2025
+        },
+        {
+          "path": "HARICA TLS ECC Root CA 2021.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "42924b0844408d02418743c365f0f8fa8fab219f",
+          "sha256": "c6dc63e98b3a5e6a595c7d583a9c47c5efb6d316957466fd16c785b423eacf37",
+          "size": 867
+        },
+        {
+          "path": "HARICA TLS RSA Root CA 2021.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f44041221011465685a43ad2b8f2b26f4a4b243b",
+          "sha256": "05e0ebf9643197ccf8036cdd86a2ee14292c2a077dbe06435ed30369b8762564",
+          "size": 2017
+        },
+        {
+          "path": "HaricaECCRootCA2015.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5e5bc74c3cc750cd82287fead58b0b741779f96e",
+          "sha256": "1cdd90d42b48cced8f5ecbff087c49da56b224f0272e4b5074e63b82fff5fb16",
+          "size": 1017
+        },
+        {
+          "path": "HaricaRootCA2015.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2cc7e0683d24b39b25ee46962819b241713d479d",
+          "sha256": "677160e6297b48b87ede98ab7b4f2be55894491776f6191937ea397d01a6fb4b",
+          "size": 2155
+        },
+        {
+          "path": "HiPKI Root CA - G1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "efc55dc1b69737022b0258ba2fe53de5f44d3eb3",
+          "sha256": "c3f06f635f1939ebeb125e5c1f030e329b63dd808d3ce803b1b1794bc78b253a",
+          "size": 1939
+        },
+        {
+          "path": "Hongkong Post Root CA 3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "22c7c73abf9e1a9d6746fcee154e60aeb0c06cc0",
+          "sha256": "1fd9801787f30a4ab835b1462afc3f71473a5eacc74c0a22ed392bc3da9362f3",
+          "size": 2074
+        },
+        {
+          "path": "ISRG Root X2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7d903edc9e61fc635582cd4c9be850eb229254a8",
+          "sha256": "a13d881e11fe6df181b53841f9fa738a2d7ca9ae7be3d53c866f722b4242b013",
+          "size": 790
+        },
+        {
+          "path": "IdenTrust Commercial Root CA 1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "de6f07dc9852e5c5ba96cace13717df5b1dc2691",
+          "sha256": "1d03b965511ce50d0a0bae1b549ed7048c783cfcba9aa40ea11d355b1889657c",
+          "size": 1923
+        },
+        {
+          "path": "IdenTrust Public Sector Root CA 1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "38093391855668348ddf434207f4582652128b39",
+          "sha256": "9b4282f5a402e19016c4874a52df3367eabccf05be851ad03039f777a602d30a",
+          "size": 1931
+        },
+        {
+          "path": "Izenpe.com.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "763832194b91ee76cdde5e939d42b9bc3a66ee70",
+          "sha256": "1d37341b099afc610bf4feb387096577a0dc61bb8fd09444f1a199a1b1b117e3",
+          "size": 2122
+        },
+        {
+          "path": "KamuSMSurum1CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "63b136f671d08a24f690f2f917119559970e06f9",
+          "sha256": "c6904218e180fbfb0ed91d81e892c2dd983c4a3404617cb36aeb3a434c3b9df0",
+          "size": 1582
+        },
+        {
+          "path": "Microsec e-Szigno Root CA 2009.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "aa844e757d2dd58bb2da5e650994d2f0e6295632",
+          "sha256": "4f670affee7b14140a6d20937db6e991102d5f8bac1d2562ebf20a1afda94d73",
+          "size": 1460
+        },
+        {
+          "path": "Microsoft ECC Root Certificate Authority 2017.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e3be2a5bbe0cbfb8205e0847ad88a4d60159cfdd",
+          "sha256": "b4ee8ed700b7abe4836d119c8113bc8b717f4f1568abd7edd81f2526c5836983",
+          "size": 875
+        },
+        {
+          "path": "Microsoft RSA Root Certificate Authority 2017.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "3bdfb23f6ca0bfc9f42de984710b629d21085be6",
+          "sha256": "626d330f6a8944fa4245f02f9795668e25a40b29b4cc5206bee73337b7dcd4d5",
+          "size": 2021
+        },
+        {
+          "path": "NAVER Global Root Certification Authority.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "59f8ce3ef4917cd64202bba72cf7a3b378b79e97",
+          "sha256": "9848c94859f83e48defe0b25a0f4347480b56ea2bb3336fe6d4dcf00d0d6031d",
+          "size": 2013
+        },
+        {
+          "path": "NetLockAranyClassGoldF.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "56b9ee4774ee33bc47f4b52d3223b026d34fd6a1",
+          "sha256": "40f60f2e2f83fb6c63ddefeba7939a7852b2d468183ea939cc4dcac8fe4cc87d",
+          "size": 1476
+        },
+        {
+          "path": "OISTE WISeKey Global Root GC CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a9dcb26e135107f119f6dc12b86efd5b34b9fa5a",
+          "sha256": "17b98c4d832e8349ecb55f1f90e41dfc7bcd9410d1e925ccd06612cd3b9b9a54",
+          "size": 895
+        },
+        {
+          "path": "Poland-Certum-CTNCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a04e656d8c41002c6f6a88bc3d0c900174821001",
+          "sha256": "43f1bade6454349c258017cc99113f8b6a5712e3807e82ad9371348d52d60190",
+          "size": 1354
+        },
+        {
+          "path": "SECOM SMIME RSA Root CA 2024.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5b00942b2ee641f3fe6e8fb82f0082fb807be12e",
+          "sha256": "83da1a4422c3678f30c0c1a6539c75478ee5a6f141a3b1a85c983558ef130411",
+          "size": 2009
+        },
+        {
+          "path": "SECOM TLS ECC Root CA 2024.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "776fe92e8a181335f0516ee3db7312228bba93bb",
+          "sha256": "f137a7369dc8b2eae354bfec1a38314a0b5910d4d8d8384367d8ed2e91e43d35",
+          "size": 859
+        },
+        {
+          "path": "SECOM TLS RSA Root CA 2024.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5430c4a4afec62899e4c53383fce42b4daa3f47c",
+          "sha256": "51bb94d3ea9aef7b9db176bfba54b1172b2302df85b320ed1f18c36556f2e1ad",
+          "size": 2004
+        },
+        {
+          "path": "SECOM-RootCA2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "078bd0e33eab5cb2db543ae190d6505b57cb2f6b",
+          "sha256": "39ad3110b8f84821ca22cfbd995914f2149521d27ce576e743de6a00dc39d9db",
+          "size": 1261
+        },
+        {
+          "path": "SF-Class2-root.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d552e65dddb92d2ea0046c1514c1f54baf9b1855",
+          "sha256": "1ad8373ec50073168cb6862a0e119adf2c1065c896adf7eb9695779739b4bb2e",
+          "size": 1468
+        },
+        {
+          "path": "SSL.com Client ECC Root CA 2022.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "48a8079a01e65347b63bf05f3ad75280227ef53c",
+          "sha256": "74c0f5c911c7a56f8d7762ad95a6f9d5e29b8667b61eeaaf3f35dfe0f8712cda",
+          "size": 843
+        },
+        {
+          "path": "SSL.com Client RSA Root CA 2022.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "174e5371779123d4ec89ea7fb1fce13f97c790f3",
+          "sha256": "a1a0fefbcc879e239120a5f0c712bdb33653c545b384a815b07caaceaca0ff14",
+          "size": 1988
+        },
+        {
+          "path": "SSL.com TLS ECC Root CA 2022.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8d242451c7a378f22e6ba2c4b52b32c350b88c89",
+          "sha256": "cf03adad817ae999648c5182ac996fc0682aeda4329c783756aa1c5c3d92eff9",
+          "size": 834
+        },
+        {
+          "path": "SSL.com TLS RSA Root CA 2022.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "79d97019fb066adfb9bd4c8f16ea4127c1f41f00",
+          "sha256": "e1c93696d4de9125e49f6a12b97a1cbcf8ce7331bc8268f1fe7b6ab447cc14cf",
+          "size": 1980
+        },
+        {
+          "path": "SSL.comEVRootCAECC.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0bfa8982155c296dcd99de4794c6cd7f4cd3dc86",
+          "sha256": "662d60a283f416d888ff18831009e2cba95c61377f648beeed91a3dea12ac286",
+          "size": 956
+        },
+        {
+          "path": "SSL.comEVRootCARSAR2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "14c92c4487271baf655c9bd54813b0c366527e67",
+          "sha256": "a0681f1a11d5c02760bcb68b61b0d332f6c197e239c4b30dc47f91a79a73282b",
+          "size": 2114
+        },
+        {
+          "path": "SSL.comRootCAECC.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e20d85cb0f5fc14b851da692b932f74ef9ad3f06",
+          "sha256": "b68d02ce35bd02123cf5fcd329bdd33640214715dae0442a97782a4471e9b292",
+          "size": 944
+        },
+        {
+          "path": "SSL.comRootCARSA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "77ec988e1ddd826dcfc6fe0d3ae9aaef176ad958",
+          "sha256": "2e368debd3626ea9c5d94c582d80050a530b505aa77ba231eb13e4d208c36d67",
+          "size": 2094
+        },
+        {
+          "path": "Sectigo Public Email Protection Root E46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ec8bfb3002620915528afe058a32c2d55760f591",
+          "sha256": "c5fc4ac38b645c7cb71d6eaff4ea5bc30db8451a2963d1acba9698ecbb2e24aa",
+          "size": 822
+        },
+        {
+          "path": "Sectigo Public Email Protection Root R46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6f63b3de7633606a6472f0961c6ffdfa52664fb2",
+          "sha256": "adaad180f2fb9115860699facd8a51f5426355c255f01c72e70f9b8939b66810",
+          "size": 1968
+        },
+        {
+          "path": "Sectigo Public Server Authentication Root E46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "61e0d2fd20751e8e8114743d060183a82488335f",
+          "sha256": "808130157f570b7640069852c88e256738007811a64c3aa9a4c31038347dc19c",
+          "size": 834
+        },
+        {
+          "path": "Sectigo Public Server Authentication Root R46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "71afc161d9d0baeb4d929eecb40fefe560e852f2",
+          "sha256": "7eaaf8c5047d5dbb4f3d7f173318ee936b09da4f0ceb5f3beb45c277480836eb",
+          "size": 1980
+        },
+        {
+          "path": "Sectigo Public Time Stamping Root E46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d025c866304534ad61079cf1ed5c44228e7b60dd",
+          "sha256": "683cc9176062b7155c8593734653c9855d2aef9237f1bda96a92b3a5684c597a",
+          "size": 814
+        },
+        {
+          "path": "Sectigo Public Time Stamping Root R46.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c5b213e420cb36406d960b6bf07a9492c3f0d2f4",
+          "sha256": "a5ad15883feead6740b67585c8e2e45011daed986bb43efe73e3fbc7f0ac1baa",
+          "size": 1960
+        },
+        {
+          "path": "Security Communication ECC RootCA1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e52c5eeaf62f721cc6a4ea36033c0a47c66fcbde",
+          "sha256": "ef94d474067b306c482dfd066130f04855f50faecd461cee2964ce6c7260000e",
+          "size": 830
+        },
+        {
+          "path": "StarfieldRootCertificateAuthorityG2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c1a0a48106a8cabe95574ae0794fd254ec06ac55",
+          "sha256": "ca3760ba63bf0a2c5dd0dc7fe897838cc58f12a386b4ee53d2065229848e96a3",
+          "size": 1399
+        },
+        {
+          "path": "StarfieldServicesRootCertificateAuthorityG2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f7519150cdd7e7dce1255c8e939fd1d84967aa68",
+          "sha256": "870f56d009d8aeb95b716b0e7b0020225d542c4b283b9ed896edf97428d6712e",
+          "size": 1424
+        },
+        {
+          "path": "SwissSign-Gold_G2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d721187819671642bedeff81baf192fe9cdaf293",
+          "sha256": "0ebb1a5d93b86ad9dcbd294413f272817fe3bb8ba46f4ec8192b3b805f2fa8ae",
+          "size": 2045
+        },
+        {
+          "path": "SwissSign-Silver_G2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "67a172cb6dc02a885efb85ca4ef8715f1c50a1bb",
+          "sha256": "9b3cbeb7d75271e0b62d40d60f8b18a35384ac6b171209231732fc778cfd2b5f",
+          "size": 2049
+        },
+        {
+          "path": "T-TeleSec GlobalRoot Class 2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "98fceb2508ca21c3379aeca5521a61e1512185fb",
+          "sha256": "b30989fd9e45c74bf417df74d1da639d1f04d4fd0900be813a2d6a031a56c845",
+          "size": 1367
+        },
+        {
+          "path": "T-TeleSec GlobalRoot Class 3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e068f844c340ed15169e19ae9943debe7a01a639",
+          "sha256": "1cb130a113f4e8502517a679808a98bf076d59bdb223bfc61cd224b8e1abda49",
+          "size": 1367
+        },
+        {
+          "path": "TWCARootCA-4096.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fd06b8c363c77ce47dcb82ef7852b36b6986c50a",
+          "sha256": "5dadc31b57074a3168d1df23bb8b6b920acae1d426bf2288fc2de53cdd571089",
+          "size": 1883
+        },
+        {
+          "path": "Telia Root CA v2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "567fe25cb5cc7e32a3a71d000039985afa78e5ff",
+          "sha256": "bf3bd189c3dd33bc81635d60284461f0d937c2c1d51cc4d7851c13466419fcb0",
+          "size": 1952
+        },
+        {
+          "path": "TeliaSoneraRootCAv1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8bc52c392cc0a755cc84a66054228545b1c505c3",
+          "sha256": "303c346ece82ca4f6713ac176164285d0469f326b6f12a787e11f5d702529277",
+          "size": 1870
+        },
+        {
+          "path": "Trustwave Global Certification Authority.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "85da765908e855a45a3f157174413f07237db95d",
+          "sha256": "0c7ffc481084cad9ccd3402eba9401b0f5abea0917d985e9ce401c8efbad4b04",
+          "size": 2090
+        },
+        {
+          "path": "Trustwave Global ECC P256 Certification Authority.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8f308f542ec13fb858cf9ae59c6a0dff31e234ab",
+          "sha256": "f08c4d2b700f7cd5da4dc1b60f4c57090fdc692cde8a7221f35b70abb4cec363",
+          "size": 883
+        },
+        {
+          "path": "Trustwave Global ECC P384 Certification Authority.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e1ddb42f00a41341ae1dc6b59dd74cca50151c97",
+          "sha256": "a83c5b6097b03509711c9cd8de59def7ecf99ed72b4076dc33f5b2e35545b3b3",
+          "size": 969
+        },
+        {
+          "path": "Trustwave-STCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "37400921e539422297f556aec58a8bff77f6872b",
+          "sha256": "a3e70af2c4b48562b61fe858d9d30f073f2cf2136f2af01ab5a966673e70af4b",
+          "size": 1350
+        },
+        {
+          "path": "USERTrustECCCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b1cf1fd3a13b5a7a4d0fcd7a7991c2602f5cbf24",
+          "sha256": "08fb40ba4144166f6ae80c7ab60be23e97e5083836d45fa85a33a5d0bfec10f8",
+          "size": 948
+        },
+        {
+          "path": "USERTrustRSACA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2795cf31307b479aeb030f92d448bdb43109a8cb",
+          "sha256": "8a3dbcb92ab1c6277647fe2ab8536b5c982abbfdb1f1df5728e01b906aba953a",
+          "size": 2094
+        },
+        {
+          "path": "Unizeto-CertumCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b133fcb49560973ad2631db09aabe575165a1279",
+          "sha256": "cba061eef768b79cf995171941b3d61bbcfe8761924da52d76814897205f7d7d",
+          "size": 1119
+        },
+        {
+          "path": "WISeKey-SHA2-owgrgbca.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7c1082b03a8ad0778180275390b46937f671f43f",
+          "sha256": "2dc52d373089ff5173ac392a464746dd066aaa3b7d1b3494a473c96686666fce",
+          "size": 1346
+        },
+        {
+          "path": "WISeKey-owgrgaca.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a695c21bb456b0ca4c4f30899df1bea5e5a01529",
+          "sha256": "a1d9deac890170412f9c335b39e3dce218f496439857b08997bb10f60ad1e953",
+          "size": 1428
+        },
+        {
+          "path": "XGCA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "f21e6d8b7ca6563a582b91f90470e4b78d5b0459",
+          "sha256": "fbe0f62dde93af96d1b8e27b19b2ee200a834880eca805585b66d18d2ea08192",
+          "size": 1513
+        },
+        {
+          "path": "certSIGN ROOT CA G2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "573ec331c262d2bb497b65367d02f156876d3ccc",
+          "sha256": "80eee369aa5b29931209226fcb4b014ba31daa7f630d44a196817c1bb6b334f1",
+          "size": 1891
+        },
+        {
+          "path": "certSIGN ROOT CA.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0a38740b432b6638691993588b0350cd4f71f858",
+          "sha256": "cf339eae15268aff66148f3bcdf112a7700eafded3edcb3f86c60133b10e03f8",
+          "size": 1176
+        },
+        {
+          "path": "emSign ECC Root CA - G3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "060e943bf7929ce0c25e2443c76051642453d988",
+          "sha256": "36e68e205b53c67c7a013894e0d5c8583063468118d1ce78ecbc2200d1dd185c",
+          "size": 859
+        },
+        {
+          "path": "emSign Root CA - G1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c50d2e6d176a6b7d9f953e392fea231369ec84c5",
+          "sha256": "8d390d4c54f6a4a040b04413f1f002192027c66a2a835741f78a152074584a27",
+          "size": 1302
+        },
+        {
+          "path": "entrust2048.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2ed99ca1e0665a148c4e2415ece18169c93ffffc",
+          "sha256": "24e0277c0c028497c6b0abbbf7163ec3ae7b341cadfb0b90bc00c4ad642172cc",
+          "size": 1505
+        },
+        {
+          "path": "isrgrootx1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b85c8037f6b60976b2546fdbae88312c5246d9a3",
+          "sha256": "22b557a27055b33606b6559f37703928d3e4ad79f110b407d04986e1843543d1",
+          "size": 1939
+        },
+        {
+          "path": "qvrca1g3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2f89a04481ed255ec188c9e6eb39701b0bc3603d",
+          "sha256": "4db45324410a01a7023b038e5da7d7274d3cfd392565c351cf3d297fd7664c73",
+          "size": 1923
+        },
+        {
+          "path": "qvrca2.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "35cc4eb56e10753aa280a5b63e5a22557729f447",
+          "sha256": "8c4220477ed85355fa380466aa8f559106d8a39fc90d3e0c121749e19444064f",
+          "size": 2041
+        },
+        {
+          "path": "qvrca2g3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "df5a27fa0973e0612afd2e911a0c7a814d94cd1a",
+          "sha256": "825c67f5583131425c4e33275cc8e5c9dfd02cd190c6d71e1d335621e82965a8",
+          "size": 1923
+        },
+        {
+          "path": "qvrca3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bda7b1aa592371937ccf2efa4b1bb65bf892f56f",
+          "sha256": "a2ae0b4ec9d2a4c4e150756a3defabd15bcaa75ee2b599e722b27c6a2998d00b",
+          "size": 2354
+        },
+        {
+          "path": "qvrca3g3.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7d6c5b49391702f844a297efa1eef3e9ba6d1f91",
+          "sha256": "198cfe560c191a800cbe923ceca0a4e4f3d5a0d7ff9316b47998765fdc0897be",
+          "size": 1923
+        },
+        {
+          "path": "root_chambers-2008.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "7d3a2491a58b06646830fad5695705fa97458627",
+          "sha256": "6aca1b8f5c846a4c73e559e5325668bf0b52e45d889bf97ea11af945302f945f",
+          "size": 2594
+        },
+        {
+          "path": "root_chambersign-2008.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "70b4ce41f21427d81a443bc16966368807fd2fd6",
+          "sha256": "9dcde4634ac70130f2f5239b60239329b65952db304585e64df1f03f5be14636",
+          "size": 2585
+        },
+        {
+          "path": "twca-root-1.crt",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "8d39bc6ffe038b4d2058e7e94a5a3700fe064eb4",
+          "sha256": "b69a59344e58615a691fa9567d55ad6337f09b57647a389242cbf43716575559",
+          "size": 1269
+        }
+      ]
+    },
+    {
+      "path": "security-bundle-resources",
+      "git_tree": "ae9514a488834631361fd094c7688bb2bb9a9cb9",
+      "entries": [
+        {
+          "path": "",
+          "type": "directory"
+        },
+        {
+          "path": "Allowed.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "24c3103683fa89688da943bb18a9583774ae61a7",
+          "sha256": "665653ad4fcf1fddf6b87f6ea107263961980256ec3ef39984af6ea7ab0af8ca",
+          "size": 190
+        },
+        {
+          "path": "AppleESCertificates.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2923eb911cd9b80a0111a859a4c272cf13a133b0",
+          "sha256": "aa62841e4556ea8bfe8d3f781d6113b2ea5f9320d7ea93fb96c2645482f70c55",
+          "size": 6222
+        },
+        {
+          "path": "AssetVersion.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "53988218557654f39b8398d7c638a11b7ad4e078",
+          "sha256": "9aae5955bee7b6f197440c91dc77290222c74b7e70244db407eb75e057b88701",
+          "size": 371
+        },
+        {
+          "path": "Blocked.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "51e1a181ec959e021ee3da5deeaa348556fcdb46",
+          "sha256": "2f7ea7f266b14960f53a007f811ffc4aad4f5ea34d2478ce92a54fc73caaaa5c",
+          "size": 192
+        },
+        {
+          "path": "EVRoots.json",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "cf4e49969faee0ccbdc05be2d2e9c45b6c591da1",
+          "sha256": "ba34a7232612bcd7918f13284bc2f28eca2be5422e093541318944f6c56e0874",
+          "size": 20381
+        },
+        {
+          "path": "GrayListedKeys.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "51e1a181ec959e021ee3da5deeaa348556fcdb46",
+          "sha256": "2f7ea7f266b14960f53a007f811ffc4aad4f5ea34d2478ce92a54fc73caaaa5c",
+          "size": 192
+        },
+        {
+          "path": "Info.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e98f85e43ada7cc903ff3c448e0b61b45d63834d",
+          "sha256": "b682f12994581e3ef16da4060d8960427c43cab61b18fc684d077d248870d73e",
+          "size": 937
+        },
+        {
+          "path": "version.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e6add28f07133d371f393a16a41c2ee502276a76",
+          "sha256": "6a7f5ca96c8097dbd00ecc970e63c914f39fcffed41af45bb2e0df21d2a57fda",
+          "size": 550
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "CMakeLists.txt",
+      "type": "file",
+      "git_mode": "100644",
+      "git_blob": "ab45f2e810e2ce0b28f68e67908123d54c51e6c3",
+      "sha256": "365d32e709d81e22dd15104b92f906f1342ac26be0966b7b84d0752a6181776d",
+      "size": 2454
+    },
+    {
+      "path": "scripts/generate-ca-bundle.py",
+      "type": "file",
+      "git_mode": "100755",
+      "git_blob": "4326e38b0e8aa7ffbb244362d255dae9fbd71934",
+      "sha256": "d0c994593ff37e70902c1c7fd12e26cacd233b1b69b88352e7fde8a077410ba7",
+      "size": 13790
+    }
+  ],
+  "outputs": [
+    {
+      "path": "System/Library/OpenSSL",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/01419da9.0",
+      "type": "symlink",
+      "source": "certs/Microsoft ECC Root Certificate Authority 2017.crt",
+      "target": "Microsoft ECC Root Certificate Authority 2017.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/04f60c28.0",
+      "type": "symlink",
+      "source": "certs/USERTrustECCCA.crt",
+      "target": "USERTrustECCCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/0d01cc9c.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign Secure Mail Root R45.crt",
+      "target": "GlobalSign Secure Mail Root R45.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/0d69c7e1.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign.crt",
+      "target": "GlobalSign.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/10531352.0",
+      "type": "symlink",
+      "source": "certs/StarfieldServicesRootCertificateAuthorityG2.crt",
+      "target": "StarfieldServicesRootCertificateAuthorityG2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/128f4b91.0",
+      "type": "symlink",
+      "source": "certs/Atos TrustedRoot Root CA RSA TLS 2021.crt",
+      "target": "Atos TrustedRoot Root CA RSA TLS 2021.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1ae85e5e.0",
+      "type": "symlink",
+      "source": "certs/Trustwave Global ECC P256 Certification Authority.crt",
+      "target": "Trustwave Global ECC P256 Certification Authority.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1b0f7e5c.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign Root R46.crt",
+      "target": "GlobalSign Root R46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1df5a75f.0",
+      "type": "symlink",
+      "source": "certs/D-TRUST_Root_Class_3_CA_2_2009.crt",
+      "target": "D-TRUST_Root_Class_3_CA_2_2009.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1e1eab7c.0",
+      "type": "symlink",
+      "source": "certs/T-TeleSec GlobalRoot Class 3.crt",
+      "target": "T-TeleSec GlobalRoot Class 3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1e8e7201.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign-Root-R3.crt",
+      "target": "GlobalSign-Root-R3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1eb37bdf.0",
+      "type": "symlink",
+      "source": "certs/root_chambers-2008.crt",
+      "target": "root_chambers-2008.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1ec40989.0",
+      "type": "symlink",
+      "source": "certs/GLOBALTRUST 2020.crt",
+      "target": "GLOBALTRUST 2020.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/1f58a078.0",
+      "type": "symlink",
+      "source": "certs/qvrca2g3.crt",
+      "target": "qvrca2g3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/219d9499.0",
+      "type": "symlink",
+      "source": "certs/GD-Class2-root.crt",
+      "target": "GD-Class2-root.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/23f4c490.0",
+      "type": "symlink",
+      "source": "certs/SF-Class2-root.crt",
+      "target": "SF-Class2-root.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/24a5a1df.0",
+      "type": "symlink",
+      "source": "certs/Atos TrustedRoot Root CA RSA G2 2020.crt",
+      "target": "Atos TrustedRoot Root CA RSA G2 2020.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/252252d2.0",
+      "type": "symlink",
+      "source": "certs/DigiCert TLS ECC P384 Root G5.crt",
+      "target": "DigiCert TLS ECC P384 Root G5.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/27af790d.0",
+      "type": "symlink",
+      "source": "certs/GeoTrust Primary Certification Authority - G2.crt",
+      "target": "GeoTrust Primary Certification Authority - G2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/2add47b6.0",
+      "type": "symlink",
+      "source": "certs/GlobalSignRoot-R5.crt",
+      "target": "GlobalSignRoot-R5.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/2c63f966.0",
+      "type": "symlink",
+      "source": "certs/SSL.com TLS RSA Root CA 2022.crt",
+      "target": "SSL.com TLS RSA Root CA 2022.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/2d21b73c.0",
+      "type": "symlink",
+      "source": "certs/Atos TrustedRoot Root CA ECC TLS 2021.crt",
+      "target": "Atos TrustedRoot Root CA ECC TLS 2021.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/2d9dafe4.0",
+      "type": "symlink",
+      "source": "certs/Buypass Class 3 Root CA.crt",
+      "target": "Buypass Class 3 Root CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/31188b5e.0",
+      "type": "symlink",
+      "source": "certs/KamuSMSurum1CA.crt",
+      "target": "KamuSMSurum1CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/33ee480d.0",
+      "type": "symlink",
+      "source": "certs/SSL.comRootCARSA.crt",
+      "target": "SSL.comRootCARSA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/35105088.0",
+      "type": "symlink",
+      "source": "certs/USERTrustRSACA.crt",
+      "target": "USERTrustRSACA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/399e7759.0",
+      "type": "symlink",
+      "source": "certs/DigiCertGlobalRootCA.crt",
+      "target": "DigiCertGlobalRootCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/3a3b02ce.0",
+      "type": "symlink",
+      "source": "certs/WISeKey-owgrgaca.crt",
+      "target": "WISeKey-owgrgaca.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/3afde786.0",
+      "type": "symlink",
+      "source": "certs/Sectigo Public Server Authentication Root E46.crt",
+      "target": "Sectigo Public Server Authentication Root E46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/3bb9af01.0",
+      "type": "symlink",
+      "source": "certs/Apple Root CA - G3.crt",
+      "target": "Apple Root CA - G3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/3c860d51.0",
+      "type": "symlink",
+      "source": "certs/SwissSign-Gold_G2.crt",
+      "target": "SwissSign-Gold_G2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/3c899c73.0",
+      "type": "symlink",
+      "source": "certs/OISTE WISeKey Global Root GC CA.crt",
+      "target": "OISTE WISeKey Global Root GC CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/3c9a4d3b.0",
+      "type": "symlink",
+      "source": "certs/ACCVRAIZ1.crt",
+      "target": "ACCVRAIZ1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/3e7271e8.0",
+      "type": "symlink",
+      "source": "certs/entrust2048.crt",
+      "target": "entrust2048.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/41a3f684.0",
+      "type": "symlink",
+      "source": "certs/Certum EC-384 CA.crt",
+      "target": "Certum EC-384 CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/455f1b52.0",
+      "type": "symlink",
+      "source": "certs/EntrustRoot-G2.crt",
+      "target": "EntrustRoot-G2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/48a195d8.0",
+      "type": "symlink",
+      "source": "certs/Izenpe.com.crt",
+      "target": "Izenpe.com.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/4be590e0.0",
+      "type": "symlink",
+      "source": "certs/IdenTrust Public Sector Root CA 1.crt",
+      "target": "IdenTrust Public Sector Root CA 1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/4c3982f2.0",
+      "type": "symlink",
+      "source": "certs/HARICA TLS ECC Root CA 2021.crt",
+      "target": "HARICA TLS ECC Root CA 2021.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/5046c355.0",
+      "type": "symlink",
+      "source": "certs/SwissSign-Silver_G2.crt",
+      "target": "SwissSign-Silver_G2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/52b525c7.0",
+      "type": "symlink",
+      "source": "certs/qvrca1g3.crt",
+      "target": "qvrca1g3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/53a1b57a.0",
+      "type": "symlink",
+      "source": "certs/HiPKI Root CA - G1.crt",
+      "target": "HiPKI Root CA - G1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/53e53ab3.0",
+      "type": "symlink",
+      "source": "certs/AppleDEVID.crt",
+      "target": "AppleDEVID.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/583d0756.0",
+      "type": "symlink",
+      "source": "certs/SSL.comEVRootCARSAR2.crt",
+      "target": "SSL.comEVRootCARSAR2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/5a3f0ff8.0",
+      "type": "symlink",
+      "source": "certs/COMODOCertificationAuthority.crt",
+      "target": "COMODOCertificationAuthority.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/5acf816d.0",
+      "type": "symlink",
+      "source": "certs/GTS Root R4.crt",
+      "target": "GTS Root R4.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/5f47b495.0",
+      "type": "symlink",
+      "source": "certs/Actalis Authentication Root CA.crt",
+      "target": "Actalis Authentication Root CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/5fdd185d.0",
+      "type": "symlink",
+      "source": "certs/Certainly Root E1.crt",
+      "target": "Certainly Root E1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/60afe812.0",
+      "type": "symlink",
+      "source": "certs/NetLockAranyClassGoldF.crt",
+      "target": "NetLockAranyClassGoldF.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/6187b673.0",
+      "type": "symlink",
+      "source": "certs/isrgrootx1.crt",
+      "target": "isrgrootx1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/63a2c897.0",
+      "type": "symlink",
+      "source": "certs/TeliaSoneraRootCAv1.crt",
+      "target": "TeliaSoneraRootCAv1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/661273b5.0",
+      "type": "symlink",
+      "source": "certs/SSL.com Client RSA Root CA 2022.crt",
+      "target": "SSL.com Client RSA Root CA 2022.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/69105f4f.0",
+      "type": "symlink",
+      "source": "certs/DigiCertAssuredIDRootCA.crt",
+      "target": "DigiCertAssuredIDRootCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/6b03dec0.0",
+      "type": "symlink",
+      "source": "certs/GTS Root R3.crt",
+      "target": "GTS Root R3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/6e8bf996.0",
+      "type": "symlink",
+      "source": "certs/Unizeto-CertumCA.crt",
+      "target": "Unizeto-CertumCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/75680d2e.0",
+      "type": "symlink",
+      "source": "certs/Comodo_AAA_Certificate_Services.crt",
+      "target": "Comodo_AAA_Certificate_Services.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/76579174.0",
+      "type": "symlink",
+      "source": "certs/XGCA.crt",
+      "target": "XGCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/76763419.0",
+      "type": "symlink",
+      "source": "certs/DigiCert SMIME RSA4096 Root G5.crt",
+      "target": "DigiCert SMIME RSA4096 Root G5.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/7892ad52.0",
+      "type": "symlink",
+      "source": "certs/SSL.comEVRootCAECC.crt",
+      "target": "SSL.comEVRootCAECC.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/7a7c655d.0",
+      "type": "symlink",
+      "source": "certs/AmazonRootCA3.crt",
+      "target": "AmazonRootCA3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/7a819ef2.0",
+      "type": "symlink",
+      "source": "certs/qvrca2.crt",
+      "target": "qvrca2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/80ec830e.0",
+      "type": "symlink",
+      "source": "certs/SECOM SMIME RSA Root CA 2024.crt",
+      "target": "SECOM SMIME RSA Root CA 2024.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/81b9768f.0",
+      "type": "symlink",
+      "source": "certs/DigiCertHighAssuranceEVRootCA.crt",
+      "target": "DigiCertHighAssuranceEVRootCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/82223c44.0",
+      "type": "symlink",
+      "source": "certs/Buypass Class 2 Root CA.crt",
+      "target": "Buypass Class 2 Root CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/85cde254.0",
+      "type": "symlink",
+      "source": "certs/StarfieldRootCertificateAuthorityG2.crt",
+      "target": "StarfieldRootCertificateAuthorityG2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/86212b19.0",
+      "type": "symlink",
+      "source": "certs/AffirmTrust-Networking.crt",
+      "target": "AffirmTrust-Networking.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/8794b4e3.0",
+      "type": "symlink",
+      "source": "certs/ISRG Root X2.crt",
+      "target": "ISRG Root X2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/882de061.0",
+      "type": "symlink",
+      "source": "certs/certSIGN ROOT CA.crt",
+      "target": "certSIGN ROOT CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/88950faa.0",
+      "type": "symlink",
+      "source": "certs/SSL.comRootCAECC.crt",
+      "target": "SSL.comRootCAECC.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/89c02a45.0",
+      "type": "symlink",
+      "source": "certs/COMODOECCCA.crt",
+      "target": "COMODOECCCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/8d6437c3.0",
+      "type": "symlink",
+      "source": "certs/DigiCertAssuredIDRootG2.crt",
+      "target": "DigiCertAssuredIDRootG2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9282e51c.0",
+      "type": "symlink",
+      "source": "certs/CFCA_EV_root.crt",
+      "target": "CFCA_EV_root.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9339512a.0",
+      "type": "symlink",
+      "source": "certs/qvrca3.crt",
+      "target": "qvrca3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9479c8c3.0",
+      "type": "symlink",
+      "source": "certs/HaricaECCRootCA2015.crt",
+      "target": "HaricaECCRootCA2015.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/94bd6eb5.0",
+      "type": "symlink",
+      "source": "certs/HARICA Client RSA Root CA 2021.crt",
+      "target": "HARICA Client RSA Root CA 2021.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9576d26b.0",
+      "type": "symlink",
+      "source": "certs/CA Disig Root R2.crt",
+      "target": "CA Disig Root R2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9591a472.0",
+      "type": "symlink",
+      "source": "certs/Microsoft RSA Root Certificate Authority 2017.crt",
+      "target": "Microsoft RSA Root Certificate Authority 2017.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/95aff9e3.0",
+      "type": "symlink",
+      "source": "certs/Poland-Certum-CTNCA.crt",
+      "target": "Poland-Certum-CTNCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/985c1f52.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign Root CA - R6.crt",
+      "target": "GlobalSign Root CA - R6.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9aef356c.0",
+      "type": "symlink",
+      "source": "certs/Trustwave Global ECC P384 Certification Authority.crt",
+      "target": "Trustwave Global ECC P384 Certification Authority.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9d6523ce.0",
+      "type": "symlink",
+      "source": "certs/Chunghwa-ROOTeCA.crt",
+      "target": "Chunghwa-ROOTeCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9eeb53aa.0",
+      "type": "symlink",
+      "source": "certs/DigiCert SMIME ECC P384 Root G5.crt",
+      "target": "DigiCert SMIME ECC P384 Root G5.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/9f533518.0",
+      "type": "symlink",
+      "source": "certs/root_chambersign-2008.crt",
+      "target": "root_chambersign-2008.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ACCVRAIZ1.crt",
+      "type": "file",
+      "source": "certs/ACCVRAIZ1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ACRAIZFNMT-RCM.crt",
+      "type": "file",
+      "source": "certs/ACRAIZFNMT-RCM.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Actalis Authentication Root CA.crt",
+      "type": "file",
+      "source": "certs/Actalis Authentication Root CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AffirmTrust-Commercial.crt",
+      "type": "file",
+      "source": "certs/AffirmTrust-Commercial.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AffirmTrust-Networking.crt",
+      "type": "file",
+      "source": "certs/AffirmTrust-Networking.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AffirmTrust-Premium-ECC.crt",
+      "type": "file",
+      "source": "certs/AffirmTrust-Premium-ECC.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AffirmTrust-Premium.crt",
+      "type": "file",
+      "source": "certs/AffirmTrust-Premium.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AmazonRootCA1.crt",
+      "type": "file",
+      "source": "certs/AmazonRootCA1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AmazonRootCA2.crt",
+      "type": "file",
+      "source": "certs/AmazonRootCA2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AmazonRootCA3.crt",
+      "type": "file",
+      "source": "certs/AmazonRootCA3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AmazonRootCA4.crt",
+      "type": "file",
+      "source": "certs/AmazonRootCA4.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Apple Root CA - G2.crt",
+      "type": "file",
+      "source": "certs/Apple Root CA - G2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Apple Root CA - G3.crt",
+      "type": "file",
+      "source": "certs/Apple Root CA - G3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AppleDEVID.crt",
+      "type": "file",
+      "source": "certs/AppleDEVID.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AppleIncRoot042506.crt",
+      "type": "file",
+      "source": "certs/AppleIncRoot042506.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Atos TrustedRoot Root CA ECC G2 2020.crt",
+      "type": "file",
+      "source": "certs/Atos TrustedRoot Root CA ECC G2 2020.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Atos TrustedRoot Root CA ECC TLS 2021.crt",
+      "type": "file",
+      "source": "certs/Atos TrustedRoot Root CA ECC TLS 2021.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Atos TrustedRoot Root CA RSA G2 2020.crt",
+      "type": "file",
+      "source": "certs/Atos TrustedRoot Root CA RSA G2 2020.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Atos TrustedRoot Root CA RSA TLS 2021.crt",
+      "type": "file",
+      "source": "certs/Atos TrustedRoot Root CA RSA TLS 2021.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/AtosTrustedRoot2011.crt",
+      "type": "file",
+      "source": "certs/AtosTrustedRoot2011.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Buypass Class 2 Root CA.crt",
+      "type": "file",
+      "source": "certs/Buypass Class 2 Root CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Buypass Class 3 Root CA.crt",
+      "type": "file",
+      "source": "certs/Buypass Class 3 Root CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/CA Disig Root R2.crt",
+      "type": "file",
+      "source": "certs/CA Disig Root R2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/CFCA_EV_root.crt",
+      "type": "file",
+      "source": "certs/CFCA_EV_root.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/COMODOCertificationAuthority.crt",
+      "type": "file",
+      "source": "certs/COMODOCertificationAuthority.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/COMODOECCCA.crt",
+      "type": "file",
+      "source": "certs/COMODOECCCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/COMODORSACA.crt",
+      "type": "file",
+      "source": "certs/COMODORSACA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Certainly Root E1.crt",
+      "type": "file",
+      "source": "certs/Certainly Root E1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Certainly Root R1.crt",
+      "type": "file",
+      "source": "certs/Certainly Root R1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Certigna.crt",
+      "type": "file",
+      "source": "certs/Certigna.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Certum EC-384 CA.crt",
+      "type": "file",
+      "source": "certs/Certum EC-384 CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Certum Trusted Network CA 2.crt",
+      "type": "file",
+      "source": "certs/Certum Trusted Network CA 2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Certum Trusted Root CA.crt",
+      "type": "file",
+      "source": "certs/Certum Trusted Root CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Chunghwa-ROOTeCA.crt",
+      "type": "file",
+      "source": "certs/Chunghwa-ROOTeCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ComSign-Global.crt",
+      "type": "file",
+      "source": "certs/ComSign-Global.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Comodo_AAA_Certificate_Services.crt",
+      "type": "file",
+      "source": "certs/Comodo_AAA_Certificate_Services.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/D-TRUST_Root_Class_3_CA_2_2009.crt",
+      "type": "file",
+      "source": "certs/D-TRUST_Root_Class_3_CA_2_2009.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+      "type": "file",
+      "source": "certs/D-TRUST_Root_Class_3_CA_2_EV_2009.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DTrustRootCA3_2013.crt",
+      "type": "file",
+      "source": "certs/DTrustRootCA3_2013.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCert SMIME ECC P384 Root G5.crt",
+      "type": "file",
+      "source": "certs/DigiCert SMIME ECC P384 Root G5.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCert SMIME RSA4096 Root G5.crt",
+      "type": "file",
+      "source": "certs/DigiCert SMIME RSA4096 Root G5.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCert TLS ECC P384 Root G5.crt",
+      "type": "file",
+      "source": "certs/DigiCert TLS ECC P384 Root G5.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCert TLS RSA4096 Root G5.crt",
+      "type": "file",
+      "source": "certs/DigiCert TLS RSA4096 Root G5.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertAssuredIDRootCA.crt",
+      "type": "file",
+      "source": "certs/DigiCertAssuredIDRootCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertAssuredIDRootG2.crt",
+      "type": "file",
+      "source": "certs/DigiCertAssuredIDRootG2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertAssuredIDRootG3.crt",
+      "type": "file",
+      "source": "certs/DigiCertAssuredIDRootG3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertGlobalRootCA.crt",
+      "type": "file",
+      "source": "certs/DigiCertGlobalRootCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertGlobalRootG2.crt",
+      "type": "file",
+      "source": "certs/DigiCertGlobalRootG2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertGlobalRootG3.crt",
+      "type": "file",
+      "source": "certs/DigiCertGlobalRootG3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertHighAssuranceEVRootCA.crt",
+      "type": "file",
+      "source": "certs/DigiCertHighAssuranceEVRootCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/DigiCertTrustedRootG4.crt",
+      "type": "file",
+      "source": "certs/DigiCertTrustedRootG4.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Entrust Root Certification Authority - G4.crt",
+      "type": "file",
+      "source": "certs/Entrust Root Certification Authority - G4.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/EntrustEVRoot.crt",
+      "type": "file",
+      "source": "certs/EntrustEVRoot.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/EntrustRoot-EC1.crt",
+      "type": "file",
+      "source": "certs/EntrustRoot-EC1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/EntrustRoot-G2.crt",
+      "type": "file",
+      "source": "certs/EntrustRoot-G2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Firmaprofesional-CIF-A62634068.crt",
+      "type": "file",
+      "source": "certs/Firmaprofesional-CIF-A62634068.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GD-Class2-root.crt",
+      "type": "file",
+      "source": "certs/GD-Class2-root.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GDCATrustAuthR5RootCA.crt",
+      "type": "file",
+      "source": "certs/GDCATrustAuthR5RootCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GLOBALTRUST 2020.crt",
+      "type": "file",
+      "source": "certs/GLOBALTRUST 2020.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GTS Root R1.crt",
+      "type": "file",
+      "source": "certs/GTS Root R1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GTS Root R2.crt",
+      "type": "file",
+      "source": "certs/GTS Root R2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GTS Root R3.crt",
+      "type": "file",
+      "source": "certs/GTS Root R3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GTS Root R4.crt",
+      "type": "file",
+      "source": "certs/GTS Root R4.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GeoTrust Primary Certification Authority - G2.crt",
+      "type": "file",
+      "source": "certs/GeoTrust Primary Certification Authority - G2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign Root CA - R6.crt",
+      "type": "file",
+      "source": "certs/GlobalSign Root CA - R6.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign Root E46.crt",
+      "type": "file",
+      "source": "certs/GlobalSign Root E46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign Root R46.crt",
+      "type": "file",
+      "source": "certs/GlobalSign Root R46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign Secure Mail Root E45.crt",
+      "type": "file",
+      "source": "certs/GlobalSign Secure Mail Root E45.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign Secure Mail Root R45.crt",
+      "type": "file",
+      "source": "certs/GlobalSign Secure Mail Root R45.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign-Root-R3.crt",
+      "type": "file",
+      "source": "certs/GlobalSign-Root-R3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign-RootCA-2028exp.crt",
+      "type": "file",
+      "source": "certs/GlobalSign-RootCA-2028exp.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSign.crt",
+      "type": "file",
+      "source": "certs/GlobalSign.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GlobalSignRoot-R5.crt",
+      "type": "file",
+      "source": "certs/GlobalSignRoot-R5.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/GoDaddyRootCertificateAuthorityG2.crt",
+      "type": "file",
+      "source": "certs/GoDaddyRootCertificateAuthorityG2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/HARICA Client ECC Root CA 2021.crt",
+      "type": "file",
+      "source": "certs/HARICA Client ECC Root CA 2021.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/HARICA Client RSA Root CA 2021.crt",
+      "type": "file",
+      "source": "certs/HARICA Client RSA Root CA 2021.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/HARICA TLS ECC Root CA 2021.crt",
+      "type": "file",
+      "source": "certs/HARICA TLS ECC Root CA 2021.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/HARICA TLS RSA Root CA 2021.crt",
+      "type": "file",
+      "source": "certs/HARICA TLS RSA Root CA 2021.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/HaricaECCRootCA2015.crt",
+      "type": "file",
+      "source": "certs/HaricaECCRootCA2015.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/HaricaRootCA2015.crt",
+      "type": "file",
+      "source": "certs/HaricaRootCA2015.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/HiPKI Root CA - G1.crt",
+      "type": "file",
+      "source": "certs/HiPKI Root CA - G1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Hongkong Post Root CA 3.crt",
+      "type": "file",
+      "source": "certs/Hongkong Post Root CA 3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ISRG Root X2.crt",
+      "type": "file",
+      "source": "certs/ISRG Root X2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/IdenTrust Commercial Root CA 1.crt",
+      "type": "file",
+      "source": "certs/IdenTrust Commercial Root CA 1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/IdenTrust Public Sector Root CA 1.crt",
+      "type": "file",
+      "source": "certs/IdenTrust Public Sector Root CA 1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Izenpe.com.crt",
+      "type": "file",
+      "source": "certs/Izenpe.com.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/KamuSMSurum1CA.crt",
+      "type": "file",
+      "source": "certs/KamuSMSurum1CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Microsec e-Szigno Root CA 2009.crt",
+      "type": "file",
+      "source": "certs/Microsec e-Szigno Root CA 2009.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Microsoft ECC Root Certificate Authority 2017.crt",
+      "type": "file",
+      "source": "certs/Microsoft ECC Root Certificate Authority 2017.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Microsoft RSA Root Certificate Authority 2017.crt",
+      "type": "file",
+      "source": "certs/Microsoft RSA Root Certificate Authority 2017.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/NAVER Global Root Certification Authority.crt",
+      "type": "file",
+      "source": "certs/NAVER Global Root Certification Authority.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/NetLockAranyClassGoldF.crt",
+      "type": "file",
+      "source": "certs/NetLockAranyClassGoldF.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/OISTE WISeKey Global Root GC CA.crt",
+      "type": "file",
+      "source": "certs/OISTE WISeKey Global Root GC CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Poland-Certum-CTNCA.crt",
+      "type": "file",
+      "source": "certs/Poland-Certum-CTNCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SECOM SMIME RSA Root CA 2024.crt",
+      "type": "file",
+      "source": "certs/SECOM SMIME RSA Root CA 2024.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SECOM TLS ECC Root CA 2024.crt",
+      "type": "file",
+      "source": "certs/SECOM TLS ECC Root CA 2024.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SECOM TLS RSA Root CA 2024.crt",
+      "type": "file",
+      "source": "certs/SECOM TLS RSA Root CA 2024.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SECOM-RootCA2.crt",
+      "type": "file",
+      "source": "certs/SECOM-RootCA2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SF-Class2-root.crt",
+      "type": "file",
+      "source": "certs/SF-Class2-root.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.com Client ECC Root CA 2022.crt",
+      "type": "file",
+      "source": "certs/SSL.com Client ECC Root CA 2022.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.com Client RSA Root CA 2022.crt",
+      "type": "file",
+      "source": "certs/SSL.com Client RSA Root CA 2022.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.com TLS ECC Root CA 2022.crt",
+      "type": "file",
+      "source": "certs/SSL.com TLS ECC Root CA 2022.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.com TLS RSA Root CA 2022.crt",
+      "type": "file",
+      "source": "certs/SSL.com TLS RSA Root CA 2022.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.comEVRootCAECC.crt",
+      "type": "file",
+      "source": "certs/SSL.comEVRootCAECC.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.comEVRootCARSAR2.crt",
+      "type": "file",
+      "source": "certs/SSL.comEVRootCARSAR2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.comRootCAECC.crt",
+      "type": "file",
+      "source": "certs/SSL.comRootCAECC.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SSL.comRootCARSA.crt",
+      "type": "file",
+      "source": "certs/SSL.comRootCARSA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Sectigo Public Email Protection Root E46.crt",
+      "type": "file",
+      "source": "certs/Sectigo Public Email Protection Root E46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Sectigo Public Email Protection Root R46.crt",
+      "type": "file",
+      "source": "certs/Sectigo Public Email Protection Root R46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Sectigo Public Server Authentication Root E46.crt",
+      "type": "file",
+      "source": "certs/Sectigo Public Server Authentication Root E46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Sectigo Public Server Authentication Root R46.crt",
+      "type": "file",
+      "source": "certs/Sectigo Public Server Authentication Root R46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Sectigo Public Time Stamping Root E46.crt",
+      "type": "file",
+      "source": "certs/Sectigo Public Time Stamping Root E46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Sectigo Public Time Stamping Root R46.crt",
+      "type": "file",
+      "source": "certs/Sectigo Public Time Stamping Root R46.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Security Communication ECC RootCA1.crt",
+      "type": "file",
+      "source": "certs/Security Communication ECC RootCA1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/StarfieldRootCertificateAuthorityG2.crt",
+      "type": "file",
+      "source": "certs/StarfieldRootCertificateAuthorityG2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/StarfieldServicesRootCertificateAuthorityG2.crt",
+      "type": "file",
+      "source": "certs/StarfieldServicesRootCertificateAuthorityG2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SwissSign-Gold_G2.crt",
+      "type": "file",
+      "source": "certs/SwissSign-Gold_G2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/SwissSign-Silver_G2.crt",
+      "type": "file",
+      "source": "certs/SwissSign-Silver_G2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/T-TeleSec GlobalRoot Class 2.crt",
+      "type": "file",
+      "source": "certs/T-TeleSec GlobalRoot Class 2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/T-TeleSec GlobalRoot Class 3.crt",
+      "type": "file",
+      "source": "certs/T-TeleSec GlobalRoot Class 3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/TWCARootCA-4096.crt",
+      "type": "file",
+      "source": "certs/TWCARootCA-4096.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Telia Root CA v2.crt",
+      "type": "file",
+      "source": "certs/Telia Root CA v2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/TeliaSoneraRootCAv1.crt",
+      "type": "file",
+      "source": "certs/TeliaSoneraRootCAv1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Trustwave Global Certification Authority.crt",
+      "type": "file",
+      "source": "certs/Trustwave Global Certification Authority.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Trustwave Global ECC P256 Certification Authority.crt",
+      "type": "file",
+      "source": "certs/Trustwave Global ECC P256 Certification Authority.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Trustwave Global ECC P384 Certification Authority.crt",
+      "type": "file",
+      "source": "certs/Trustwave Global ECC P384 Certification Authority.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Trustwave-STCA.crt",
+      "type": "file",
+      "source": "certs/Trustwave-STCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/USERTrustECCCA.crt",
+      "type": "file",
+      "source": "certs/USERTrustECCCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/USERTrustRSACA.crt",
+      "type": "file",
+      "source": "certs/USERTrustRSACA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/Unizeto-CertumCA.crt",
+      "type": "file",
+      "source": "certs/Unizeto-CertumCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/WISeKey-SHA2-owgrgbca.crt",
+      "type": "file",
+      "source": "certs/WISeKey-SHA2-owgrgbca.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/WISeKey-owgrgaca.crt",
+      "type": "file",
+      "source": "certs/WISeKey-owgrgaca.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/XGCA.crt",
+      "type": "file",
+      "source": "certs/XGCA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/a2c66da8.0",
+      "type": "symlink",
+      "source": "certs/DigiCertTrustedRootG4.crt",
+      "target": "DigiCertTrustedRootG4.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/a5ccd190.0",
+      "type": "symlink",
+      "source": "certs/Sectigo Public Time Stamping Root E46.crt",
+      "target": "Sectigo Public Time Stamping Root E46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/a9d40e02.0",
+      "type": "symlink",
+      "source": "certs/certSIGN ROOT CA G2.crt",
+      "target": "certSIGN ROOT CA G2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ab59055e.0",
+      "type": "symlink",
+      "source": "certs/GDCATrustAuthR5RootCA.crt",
+      "target": "GDCATrustAuthR5RootCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/aecd90b3.0",
+      "type": "symlink",
+      "source": "certs/ComSign-Global.crt",
+      "target": "ComSign-Global.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/af0a276f.0",
+      "type": "symlink",
+      "source": "certs/Atos TrustedRoot Root CA ECC G2 2020.crt",
+      "target": "Atos TrustedRoot Root CA ECC G2 2020.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b0ed035a.0",
+      "type": "symlink",
+      "source": "certs/TWCARootCA-4096.crt",
+      "target": "TWCARootCA-4096.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b0f3e76e.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign-RootCA-2028exp.crt",
+      "target": "GlobalSign-RootCA-2028exp.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b3fb433b.0",
+      "type": "symlink",
+      "source": "certs/EntrustRoot-EC1.crt",
+      "target": "EntrustRoot-EC1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b74d2bd5.0",
+      "type": "symlink",
+      "source": "certs/emSign ECC Root CA - G3.crt",
+      "target": "emSign ECC Root CA - G3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b7db1890.0",
+      "type": "symlink",
+      "source": "certs/twca-root-1.crt",
+      "target": "twca-root-1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b7fe040a.0",
+      "type": "symlink",
+      "source": "certs/Sectigo Public Email Protection Root R46.crt",
+      "target": "Sectigo Public Email Protection Root R46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b872f2b4.0",
+      "type": "symlink",
+      "source": "certs/AtosTrustedRoot2011.crt",
+      "target": "AtosTrustedRoot2011.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b92fd57f.0",
+      "type": "symlink",
+      "source": "certs/HARICA TLS RSA Root CA 2021.crt",
+      "target": "HARICA TLS RSA Root CA 2021.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/b936d1c6.0",
+      "type": "symlink",
+      "source": "certs/ACRAIZFNMT-RCM.crt",
+      "target": "ACRAIZFNMT-RCM.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/bb055c90.0",
+      "type": "symlink",
+      "source": "certs/SECOM TLS RSA Root CA 2024.crt",
+      "target": "SECOM TLS RSA Root CA 2024.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/bc3f2570.0",
+      "type": "symlink",
+      "source": "certs/GoDaddyRootCertificateAuthorityG2.crt",
+      "target": "GoDaddyRootCertificateAuthorityG2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/bd43e1dd.0",
+      "type": "symlink",
+      "source": "certs/Hongkong Post Root CA 3.crt",
+      "target": "Hongkong Post Root CA 3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/bf64f35b.0",
+      "type": "symlink",
+      "source": "certs/EntrustEVRoot.crt",
+      "target": "EntrustEVRoot.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/c44cc0c0.0",
+      "type": "symlink",
+      "source": "certs/DigiCert TLS RSA4096 Root G5.crt",
+      "target": "DigiCert TLS RSA4096 Root G5.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/c491639e.0",
+      "type": "symlink",
+      "source": "certs/DigiCertAssuredIDRootG3.crt",
+      "target": "DigiCertAssuredIDRootG3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/c559d742.0",
+      "type": "symlink",
+      "source": "certs/GTS Root R2.crt",
+      "target": "GTS Root R2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/c6127c60.0",
+      "type": "symlink",
+      "source": "certs/DTrustRootCA3_2013.crt",
+      "target": "DTrustRootCA3_2013.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/c7f1359b.0",
+      "type": "symlink",
+      "source": "certs/Security Communication ECC RootCA1.crt",
+      "target": "Security Communication ECC RootCA1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/c90bc37d.0",
+      "type": "symlink",
+      "source": "certs/DigiCertGlobalRootG2.crt",
+      "target": "DigiCertGlobalRootG2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/cb1c3204.0",
+      "type": "symlink",
+      "source": "certs/Certum Trusted Network CA 2.crt",
+      "target": "Certum Trusted Network CA 2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/cbb3f32b.0",
+      "type": "symlink",
+      "source": "certs/SSL.com TLS ECC Root CA 2022.crt",
+      "target": "SSL.com TLS ECC Root CA 2022.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ccc52f49.0",
+      "type": "symlink",
+      "source": "certs/AffirmTrust-Premium-ECC.crt",
+      "target": "AffirmTrust-Premium-ECC.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/certSIGN ROOT CA G2.crt",
+      "type": "file",
+      "source": "certs/certSIGN ROOT CA G2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/certSIGN ROOT CA.crt",
+      "type": "file",
+      "source": "certs/certSIGN ROOT CA.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/cf701eeb.0",
+      "type": "symlink",
+      "source": "certs/Trustwave-STCA.crt",
+      "target": "Trustwave-STCA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d06393bb.0",
+      "type": "symlink",
+      "source": "certs/T-TeleSec GlobalRoot Class 2.crt",
+      "target": "T-TeleSec GlobalRoot Class 2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d16a5865.0",
+      "type": "symlink",
+      "source": "certs/Firmaprofesional-CIF-A62634068.crt",
+      "target": "Firmaprofesional-CIF-A62634068.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d18e9066.0",
+      "type": "symlink",
+      "source": "certs/IdenTrust Commercial Root CA 1.crt",
+      "target": "IdenTrust Commercial Root CA 1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d278c9fa.0",
+      "type": "symlink",
+      "source": "certs/AppleIncRoot042506.crt",
+      "target": "AppleIncRoot042506.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d39b0a2c.0",
+      "type": "symlink",
+      "source": "certs/NAVER Global Root Certification Authority.crt",
+      "target": "NAVER Global Root Certification Authority.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d41b5e2a.0",
+      "type": "symlink",
+      "source": "certs/AmazonRootCA4.crt",
+      "target": "AmazonRootCA4.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d4c339cb.0",
+      "type": "symlink",
+      "source": "certs/COMODORSACA.crt",
+      "target": "COMODORSACA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d59297b8.0",
+      "type": "symlink",
+      "source": "certs/SECOM-RootCA2.crt",
+      "target": "SECOM-RootCA2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d7746a63.0",
+      "type": "symlink",
+      "source": "certs/D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+      "target": "D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/d96b65e2.0",
+      "type": "symlink",
+      "source": "certs/Certainly Root R1.crt",
+      "target": "Certainly Root R1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/dbc54cab.0",
+      "type": "symlink",
+      "source": "certs/AffirmTrust-Premium.crt",
+      "target": "AffirmTrust-Premium.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/dc99f41e.0",
+      "type": "symlink",
+      "source": "certs/HaricaRootCA2015.crt",
+      "target": "HaricaRootCA2015.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/dfc0fe80.0",
+      "type": "symlink",
+      "source": "certs/WISeKey-SHA2-owgrgbca.crt",
+      "target": "WISeKey-SHA2-owgrgbca.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/e071171e.0",
+      "type": "symlink",
+      "source": "certs/Sectigo Public Server Authentication Root R46.crt",
+      "target": "Sectigo Public Server Authentication Root R46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/e101c867.0",
+      "type": "symlink",
+      "source": "certs/Sectigo Public Email Protection Root E46.crt",
+      "target": "Sectigo Public Email Protection Root E46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/e442e424.0",
+      "type": "symlink",
+      "source": "certs/qvrca3g3.crt",
+      "target": "qvrca3g3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/e48193cf.0",
+      "type": "symlink",
+      "source": "certs/AffirmTrust-Commercial.crt",
+      "target": "AffirmTrust-Commercial.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/e7c037b4.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign Root E46.crt",
+      "target": "GlobalSign Root E46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/e8651083.0",
+      "type": "symlink",
+      "source": "certs/Microsec e-Szigno Root CA 2009.crt",
+      "target": "Microsec e-Szigno Root CA 2009.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/e915458f.0",
+      "type": "symlink",
+      "source": "certs/HARICA Client ECC Root CA 2021.crt",
+      "target": "HARICA Client ECC Root CA 2021.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ed39abd0.0",
+      "type": "symlink",
+      "source": "certs/DigiCertGlobalRootG3.crt",
+      "target": "DigiCertGlobalRootG3.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/edcbddb5.0",
+      "type": "symlink",
+      "source": "certs/Trustwave Global Certification Authority.crt",
+      "target": "Trustwave Global Certification Authority.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/edd09502.0",
+      "type": "symlink",
+      "source": "certs/GlobalSign Secure Mail Root E45.crt",
+      "target": "GlobalSign Secure Mail Root E45.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/ee035825.0",
+      "type": "symlink",
+      "source": "certs/SECOM TLS ECC Root CA 2024.crt",
+      "target": "SECOM TLS ECC Root CA 2024.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/emSign ECC Root CA - G3.crt",
+      "type": "file",
+      "source": "certs/emSign ECC Root CA - G3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/emSign Root CA - G1.crt",
+      "type": "file",
+      "source": "certs/emSign Root CA - G1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/entrust2048.crt",
+      "type": "file",
+      "source": "certs/entrust2048.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/f013ecaf.0",
+      "type": "symlink",
+      "source": "certs/GTS Root R1.crt",
+      "target": "GTS Root R1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/f058632f.0",
+      "type": "symlink",
+      "source": "certs/Telia Root CA v2.crt",
+      "target": "Telia Root CA v2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/f0cd152c.0",
+      "type": "symlink",
+      "source": "certs/Entrust Root Certification Authority - G4.crt",
+      "target": "Entrust Root Certification Authority - G4.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/f11cb382.0",
+      "type": "symlink",
+      "source": "certs/Apple Root CA - G2.crt",
+      "target": "Apple Root CA - G2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/f459871d.0",
+      "type": "symlink",
+      "source": "certs/emSign Root CA - G1.crt",
+      "target": "emSign Root CA - G1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/f5738a8f.0",
+      "type": "symlink",
+      "source": "certs/Sectigo Public Time Stamping Root R46.crt",
+      "target": "Sectigo Public Time Stamping Root R46.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/f8fc53da.0",
+      "type": "symlink",
+      "source": "certs/Certum Trusted Root CA.crt",
+      "target": "Certum Trusted Root CA.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/fb5fa911.0",
+      "type": "symlink",
+      "source": "certs/AmazonRootCA2.crt",
+      "target": "AmazonRootCA2.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/fd08c599.0",
+      "type": "symlink",
+      "source": "certs/AmazonRootCA1.crt",
+      "target": "AmazonRootCA1.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/fd6aad52.0",
+      "type": "symlink",
+      "source": "certs/SSL.com Client ECC Root CA 2022.crt",
+      "target": "SSL.com Client ECC Root CA 2022.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/fde84897.0",
+      "type": "symlink",
+      "source": "certs/Certigna.crt",
+      "target": "Certigna.crt",
+      "alias": true
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/isrgrootx1.crt",
+      "type": "file",
+      "source": "certs/isrgrootx1.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/qvrca1g3.crt",
+      "type": "file",
+      "source": "certs/qvrca1g3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/qvrca2.crt",
+      "type": "file",
+      "source": "certs/qvrca2.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/qvrca2g3.crt",
+      "type": "file",
+      "source": "certs/qvrca2g3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/qvrca3.crt",
+      "type": "file",
+      "source": "certs/qvrca3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/qvrca3g3.crt",
+      "type": "file",
+      "source": "certs/qvrca3g3.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/root_chambers-2008.crt",
+      "type": "file",
+      "source": "certs/root_chambers-2008.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/root_chambersign-2008.crt",
+      "type": "file",
+      "source": "certs/root_chambersign-2008.crt"
+    },
+    {
+      "path": "System/Library/OpenSSL/certs/twca-root-1.crt",
+      "type": "file",
+      "source": "certs/twca-root-1.crt"
+    },
+    {
+      "path": "System/Library/Security",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Info.plist",
+      "type": "file",
+      "source": "security-bundle-resources/Info.plist"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/Allowed.plist",
+      "type": "file",
+      "source": "security-bundle-resources/Allowed.plist"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/AppleESCertificates.plist",
+      "type": "file",
+      "source": "security-bundle-resources/AppleESCertificates.plist"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/AssetVersion.plist",
+      "type": "file",
+      "source": "security-bundle-resources/AssetVersion.plist"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/Blocked.plist",
+      "type": "file",
+      "source": "security-bundle-resources/Blocked.plist"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/EVRoots.plist",
+      "type": "file",
+      "source": "security-bundle-resources/EVRoots.json",
+      "generated": true
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/GrayListedKeys.plist",
+      "type": "file",
+      "source": "security-bundle-resources/GrayListedKeys.plist"
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/certsIndex.data",
+      "type": "file",
+      "source": "scripts/generate-ca-bundle.py",
+      "generated": true
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/Resources/certsTable.data",
+      "type": "file",
+      "source": "scripts/generate-ca-bundle.py",
+      "generated": true
+    },
+    {
+      "path": "System/Library/Security/Certificates.bundle/Contents/version.plist",
+      "type": "file",
+      "source": "security-bundle-resources/version.plist"
+    }
+  ],
+  "excluded_sources": [],
+  "existing_ancestors": [
+    "System",
+    "System/Library"
+  ],
+  "alias_rule": {
+    "source": "CMakeLists.txt",
+    "kind": "openssl-subject-hash-old",
+    "destination": "System/Library/OpenSSL/certs"
+  }
+}
