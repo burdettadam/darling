@@ -1,0 +1,25 @@
+E
+======================================================================
+ERROR: test_actual_producer_covers_all_310_objects_and_aliases (__main__.CertificateArchive.test_actual_producer_covers_all_310_objects_and_aliases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-certificate-archive.py", line 213, in test_actual_producer_covers_all_310_objects_and_aliases
+    self.assert_package(project, destination, expected)
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-certificate-archive.py", line 179, in assert_package
+    records = self.fixture.catalog(destination, 'system', installed=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 187, in catalog
+    result = json.loads(path.read_text(), object_pairs_hook=unique_pairs)
+                        ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/79e0bb195ad2/certificate-archive-evidence/baseline/fixture-mq1n4w2c/stage with spaces-1/workspace/scratch/79e0bb195ad2/certificate-archive-evidence/baseline/fixture-mq1n4w2c/project-1/prefix with spaces/share/darling/guest-metadata/system.json'
+
+----------------------------------------------------------------------
+Ran 1 test in 5.740s
+
+FAILED (errors=1)

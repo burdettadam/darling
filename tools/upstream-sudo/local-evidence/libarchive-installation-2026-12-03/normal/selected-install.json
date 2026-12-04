@@ -1,0 +1,48 @@
+{
+  "source": "aeedc21df26b332f12751b05c5c2c08f4dead4e6",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-DCMAKE_INSTALL_PREFIX=/usr",
+        "-P",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/openssl_certificates/CMakeFiles/guest-archives/certificate-resources/install.cmake"
+      ],
+      "returncode": 0,
+      "DESTDIR": "/workspace/scratch/79e0bb195ad2/libarchive-refactor-checks/normal-install/stage"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-DCMAKE_INSTALL_PREFIX=/usr",
+        "-P",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/hostcerts/CMakeFiles/guest-archives/host-certificate-resources/install.cmake"
+      ],
+      "returncode": 0,
+      "DESTDIR": "/workspace/scratch/79e0bb195ad2/libarchive-refactor-checks/normal-install/stage"
+    }
+  ],
+  "archives": [
+    {
+      "component": "system",
+      "name": "certificate-resources",
+      "entries": 310,
+      "bytes": 595968,
+      "sha256": "a49845e8028aa0bf33fafcc308d052a2f41d1305bd8e0d8dc99187d0d5ff6492"
+    },
+    {
+      "component": "core",
+      "name": "host-certificate-resources",
+      "entries": 5,
+      "bytes": 484864,
+      "sha256": "710ce22fa42b6b60e613bbb892b607adeb3773ff64d062874b8cd199aceae274"
+    }
+  ],
+  "selected_entries": 315,
+  "shared_ancestors": 5,
+  "physical_entries": 320,
+  "native_uid": 1000,
+  "native_gid": 1000,
+  "result": "PASS",
+  "scope": "selected normal resource archives and configured catalogs, private native stage; no complete CLI installation, image admission or guest execution"
+}

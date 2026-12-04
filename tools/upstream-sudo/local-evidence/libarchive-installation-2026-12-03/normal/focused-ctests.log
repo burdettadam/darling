@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /workspace/scratch/77906fa79d60/normal-cli-build
+Test project /workspace/scratch/77906fa79d60/normal-cli-build
+    Start 17: guest_hostcerts_metadata
+    Start 13: guest_install_archive
+1/4 Test #13: guest_install_archive ............   Passed    2.74 sec
+    Start 14: guest_install
+2/4 Test #17: guest_hostcerts_metadata .........   Passed    6.16 sec
+    Start 15: guest_certificate_archive
+3/4 Test #14: guest_install ....................   Passed    3.54 sec
+4/4 Test #15: guest_certificate_archive ........   Passed   33.15 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  39.32 sec

@@ -34,7 +34,6 @@ FAMILIES = {
     'file-magic': ('file', 'file/file', 'cli', 325),
     'pcre-manuals': ('pcre', 'pcre', 'cli', 51),
     'system-resources': ('files', 'files', 'system', 305),
-    'certificate-resources': ('openssl_certificates', 'openssl_certificates', 'system', 310),
 }
 PARENTS = ('Library', 'System', 'System/Library', 'usr', 'usr/bin', 'usr/lib', 'usr/share')
 SHARED_DIRECTORIES = ('usr/share/man', 'usr/share/man/man1', 'usr/share/man/man3',
@@ -231,10 +230,6 @@ class ResourceMetadata(unittest.TestCase):
 
     def configure(self, **options):
         project = self.fixture.configure(self.body(**options), minimum='3.14', finalize=not options.get('complete', False))
-        if options.get('macho', True) and 'certificate-resources' in options.get('families', FAMILIES):
-            result = self.fixture.command(declarations.CMAKE, '--build', project.build,
-                                          '--target', 'build-security-certificates', '--parallel', '2')
-            self.assertEqual(result.returncode, 0, result.stdout)
         return project
 
     def records(self, destination):
@@ -253,7 +248,7 @@ class ResourceMetadata(unittest.TestCase):
         (directory / 'metadata').chmod(0o700)
         return directory
 
-    def test_actual_producers_keep_native_outputs_and_complete_6868_entries(self):
+    def test_actual_producers_keep_native_outputs_and_complete_6558_entries(self):
         self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
         baseline = self.configure(policy=False)
         previous = self.fixture.install(baseline)
@@ -264,7 +259,7 @@ class ResourceMetadata(unittest.TestCase):
             self.assertEqual(len(inventory['outputs']), FAMILIES[family][3])
             expected.update((entry['path'], entry) for entry in inventory['outputs'])
             components.update((entry['path'], FAMILIES[family][2]) for entry in inventory['outputs'])
-        self.assertEqual(len(expected), 6868)
+        self.assertEqual(len(expected), 6558)
         self.assertEqual(set(native), set(expected), 'the unchanged producer namespace differs from the authored family')
         project = self.configure(complete=True)
         for component in (None, 'core', 'system', 'cli_python_common', 'cli', 'unrelated'):
@@ -291,7 +286,7 @@ class ResourceMetadata(unittest.TestCase):
                     plan = project.build / 'guest-image/declarations.json'
                     completed = self.stage(destination, 'completed')
                     receipt = envelope.complete(completed, plan, 'a' * 32)
-                    self.assertEqual(receipt['entry_count'], 6868)
+                    self.assertEqual(receipt['entry_count'], 6558)
                     for flag in envelope.contract.FALSE_QUALIFICATIONS:
                         self.assertIs(receipt[flag], False)
                     for kind in ('extra', 'bytes', 'link'):
@@ -491,150 +486,6 @@ class ResourceMetadata(unittest.TestCase):
         path.write_text(json.dumps(inventory))
         with self.assertRaisesRegex(verifier.InvalidSource, 'copy mapping'):
             verifier.load_inventory(path, 'system-resources')
-
-    def test_certificate_resources_keep_native_outputs_components_and_policy(self):
-        self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
-        expected = {entry['path'] for entry in INVENTORIES['certificate-resources']['outputs']}
-        baseline = self.configure(families=('certificate-resources',), policy=False)
-        native = native_snapshot(self.fixture.install(baseline) / 'libexec/darling')
-        self.assertEqual(len(expected), 310)
-        self.assertEqual(set(native), expected | set(ALL_PARENTS))
-        for no_executables in (False, True):
-            with self.subTest(no_executables=no_executables):
-                project = self.configure(families=('certificate-resources',), no_executables=no_executables)
-                source = project.source / 'src/external/openssl_certificates'
-                next((source / 'certs').iterdir()).chmod(0o600)
-                (project.build / 'certs/Certificates.bundle/Contents/Resources').chmod(0o777)
-                full = self.fixture.install(project)
-                self.assertEqual(native_snapshot(full / 'libexec/darling'), native)
-                selected = self.fixture.install(project, 'system')
-                records = self.records(selected)
-                self.assertEqual(set(records), expected)
-                self.assertEqual({kind: sum(entry['type'] == kind for entry in records.values())
-                                  for kind in ('file', 'directory', 'symlink')},
-                                 {'file': 157, 'directory': 6, 'symlink': 147})
-                for name, entry in records.items():
-                    self.assertEqual((entry['uid'], entry['gid']), (0, 0))
-                    self.assertEqual(entry['mode'], verifier.POLICY[entry['type']]['mode'])
-                    value = (selected / 'libexec/darling' / name).lstat()
-                    self.assertEqual((value.st_uid, value.st_gid), (os.getuid(), os.getgid()))
-                core = self.fixture.install(project, 'core')
-                self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
-                self.assertFalse((core / 'libexec/darling/System/Library/OpenSSL').exists())
-
-    def test_certificate_source_changes_refuse_before_selected_copy(self):
-        project = self.configure(families=('certificate-resources',))
-        source = project.source / 'src/external/openssl_certificates'
-        selected = source / 'certs/isrgrootx1.crt'
-        for kind in ('bytes', 'missing', 'symlink', 'new-name', 'generator'):
-            with self.subTest(kind=kind):
-                item = source / 'scripts/generate-ca-bundle.py' if kind == 'generator' else selected
-                original = item.read_bytes()
-                mode = stat.S_IMODE(item.stat().st_mode)
-                extra = selected.with_name('unlisted.crt')
-                try:
-                    if kind in ('bytes', 'generator'):
-                        item.write_bytes(original + b'changed after configuration')
-                    elif kind in ('missing', 'symlink'):
-                        item.unlink()
-                        if kind == 'symlink':
-                            item.symlink_to('ISRG Root X2.crt')
-                    else:
-                        extra.write_bytes(original)
-                    destination = self.fixture.root / ('cert-source-refused-' + kind)
-                    result = self.fixture.command(declarations.CMAKE, '-DCOMPONENT=system', '-P',
-                                                  project.build / 'cmake_install.cmake',
-                                                  env={'DESTDIR': str(destination)})
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertIn('Resource source inventory:', result.stdout)
-                    self.assertFalse((destination / project.prefix.relative_to('/') / 'libexec/darling/System/Library/OpenSSL').exists())
-                    core = self.fixture.install(project, 'core')
-                    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
-                finally:
-                    if item.exists() or item.is_symlink():
-                        item.unlink()
-                    item.write_bytes(original)
-                    item.chmod(mode)
-                    if extra.exists():
-                        extra.unlink()
-
-    def test_certificate_generated_membership_kind_and_copies_are_checked(self):
-        project = self.configure(families=('certificate-resources',))
-        generated = project.build / 'certs'
-        original = native_snapshot(generated)
-        alias = next(path for path in generated.iterdir() if path.is_symlink())
-        copied = generated / 'Certificates.bundle/Contents/Info.plist'
-        table = generated / 'Certificates.bundle/Contents/Resources/certsTable.data'
-        resources = table.parent
-        for kind in ('extra', 'missing', 'alias', 'copy', 'file-kind', 'directory-kind'):
-            with self.subTest(kind=kind):
-                item = (alias if kind == 'alias' else copied if kind in ('copy', 'missing')
-                        else table if kind == 'file-kind' else resources)
-                extra = generated / 'unlisted.data'
-                saved = self.fixture.root / ('saved-' + kind)
-                item.rename(saved)
-                try:
-                    if kind == 'extra':
-                        saved.rename(item)
-                        extra.write_bytes(b'undeclared output')
-                    elif kind == 'alias':
-                        item.symlink_to('./' + os.readlink(saved))
-                    elif kind == 'copy':
-                        item.write_bytes(saved.read_bytes() + b'changed output')
-                    elif kind in ('file-kind', 'directory-kind'):
-                        item.symlink_to(saved)
-                    destination = self.fixture.root / ('cert-generated-refused-' + kind)
-                    result = self.fixture.command(declarations.CMAKE, '-DCOMPONENT=system', '-P',
-                                                  project.build / 'cmake_install.cmake',
-                                                  env={'DESTDIR': str(destination)})
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertIn('Resource source inventory:', result.stdout)
-                    self.assertFalse((destination / project.prefix.relative_to('/') / 'libexec/darling/System/Library/OpenSSL').exists())
-                    core = self.fixture.install(project, 'core')
-                    self.assertEqual(set(self.records(core)), set(ALL_PARENTS))
-                finally:
-                    if saved.exists() or saved.is_symlink():
-                        if item.exists() or item.is_symlink():
-                            item.unlink()
-                        saved.rename(item)
-                    if extra.exists():
-                        extra.unlink()
-                self.assertEqual(native_snapshot(generated), original)
-
-    def test_certificate_mappings_cannot_change_or_add_generated_outputs(self):
-        path = self.fixture.root / 'certificate-policy.json'
-        for kind in ('alias-target', 'alias-source', 'copy-name', 'generated-name',
-                     'generated-source', 'missing', 'permission'):
-            with self.subTest(kind=kind):
-                inventory = copy.deepcopy(INVENTORIES['certificate-resources'])
-                if kind.startswith('alias'):
-                    aliases = [entry for entry in inventory['outputs'] if entry.get('alias')]
-                    if kind == 'alias-target':
-                        aliases[0]['target'] = './' + aliases[0]['target']
-                    else:
-                        aliases[0]['source'] = aliases[1]['source']
-                elif kind.startswith('generated'):
-                    entry = next(entry for entry in inventory['outputs'] if entry.get('generated'))
-                    entry['path' if kind == 'generated-name' else 'source'] = (
-                        verifier.CERTIFICATE_RESOURCES + '/unlisted.data' if kind == 'generated-name'
-                        else 'CMakeLists.txt')
-                elif kind == 'copy-name':
-                    entry = next(entry for entry in inventory['outputs'] if entry['type'] == 'file' and not entry.get('generated'))
-                    entry['path'] += '.unlisted'
-                elif kind == 'missing':
-                    inventory['outputs'].pop()
-                else:
-                    inventory['policy']['file']['mode'] = '0666'
-                path.write_text(json.dumps(inventory))
-                with self.assertRaises(verifier.InvalidSource):
-                    verifier.load_inventory(path, 'certificate-resources')
-        inventory = copy.deepcopy(INVENTORIES['certificate-resources'])
-        alias = next(entry for entry in inventory['outputs'] if entry.get('alias'))
-        alias['path'] = verifier.CERTIFICATE_DIRECTORY + '/00000000.0'
-        path.write_text(json.dumps(inventory))
-        value, sources, trees = verifier.load_inventory(path, 'certificate-resources')
-        with self.assertRaisesRegex(verifier.InvalidSource, 'subject hash aliases'):
-            verifier.verify(SOURCE_ROOT / 'openssl_certificates', value, sources, trees)
 
     def test_install_rechecks_selected_source_before_copy_and_ignores_unselected_family(self):
         project = self.configure(families=('vim', 'libc-locales'))

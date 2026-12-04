@@ -1,0 +1,9 @@
+test_actual_producer_keeps_native_outputs_and_authors_six_objects (__main__.HostcertsMetadata.test_actual_producer_keeps_native_outputs_and_authors_six_objects) ... ok
+test_actual_system_gate_retains_inherited_core_component (__main__.HostcertsMetadata.test_actual_system_gate_retains_inherited_core_component) ... ok
+test_complete_payload_binding_rejects_backup_and_namespace_changes (__main__.HostcertsMetadata.test_complete_payload_binding_rejects_backup_and_namespace_changes) ... ok
+test_missing_backup_refuses_rebuild_and_install_requires_built_archive (__main__.HostcertsMetadata.test_missing_backup_refuses_rebuild_and_install_requires_built_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.607s
+
+OK

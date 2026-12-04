@@ -1,0 +1,70 @@
+{
+  "source": "aeedc21df26b332f12751b05c5c2c08f4dead4e6",
+  "tree": "07aeea7d89377186d0a51228a94c97ef690385e2",
+  "provider": "41a7d1cb2d296c5cff9d3ae8872f27872cb31313",
+  "environment_overrides": {
+    "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+    "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "-DHOST_CC:FILEPATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "returncode": 0,
+      "seconds": 28.213,
+      "output_bytes": 1688,
+      "output_sha256": "8613d3e439ff03be51b0188304a1cdd868eff23dafc939aa54cce24cecd8e490"
+    },
+    {
+      "name": "resource-archives",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "guest-archive-certificate-resources",
+        "guest-archive-host-certificate-resources"
+      ],
+      "returncode": 0,
+      "seconds": 1.523,
+      "output_bytes": 1085,
+      "output_sha256": "3c6ccc84a4817167fee0197e13a1697cda98258a42e0c52ee3f60c7048a6c106"
+    },
+    {
+      "name": "focused-ctests",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--stop-on-failure",
+        "--parallel",
+        "2",
+        "-R",
+        "^(guest_install_archive|guest_install|guest_certificate_archive|guest_hostcerts_metadata)$",
+        "--output-junit",
+        "/workspace/scratch/79e0bb195ad2/libarchive-refactor-checks/normal-attempt-1/focused-tests.xml"
+      ],
+      "returncode": 0,
+      "seconds": 39.361,
+      "output_bytes": 655,
+      "output_sha256": "b847b0dead1bc34875642b9b97a127942c72bdab59805a98cde74a9f640de393"
+    }
+  ],
+  "state": "passed",
+  "scope": "normal configure, selected resource archive build, four focused CTests; no complete CLI install or guest execution"
+}

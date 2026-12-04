@@ -5,6 +5,9 @@ attaches authored guest metadata to the existing, selected resource producers.
 The caller passes its actual installation component immediately before adding
 the producer. The wrapper does not install resource files, change the producer
 or derive guest ownership and permissions from native filesystem observations.
+Certificate resources now use their producer's shared libarchive installation
+recipe instead of this inventory wrapper; their preserved policy and counts
+are included below and described in the certificate section.
 
 ## Selected outputs and policy
 
@@ -72,31 +75,26 @@ undeclared `System/Library/OpenSSL`, `System/Library/OpenSSL/certs` and
 `System/Library`. The certificate family follows the actual inherited `system`
 component and remains selected when executable construction is disabled.
 
-The inventory binds the complete `certs` and `security-bundle-resources` source
-trees, the exact unchanged CMake producer and its existing generator script.
-The verifier checks each authored alias against already-verified certificate
-bytes with the public `openssl x509 -subject_hash_old` command, the same option
-selected by that producer. Certificate names follow the producer's ordered glob;
-collision suffixes follow that order. This preserves the existing index format
-without implementing certificate parsing or hash algorithms here.
+The certificate producer now owns this selection through the shared
+[libarchive installation mechanism](../../cmake/guest-install.md). Its sorted
+certificate recipe and explicit bundle leaves generate the guest declarations
+and a pax payload from the same inputs. The checked-in certificate inventory
+and its duplicated mapping/hash verification have been removed.
 
-Before any selected certificate copy, the install guard also checks the entire
-build `certs` directory against 160 expected generated paths: the 147 aliases
-and thirteen bundle entries. Unknown or missing names, symlinked directories,
-wrong file kinds and changed literal targets refuse installation. The seven
-copied plist files must match their bound source hashes. The three generated
-files (`certsIndex.data`, `certsTable.data` and `EVRoots.plist`) must be bounded
-regular files at their exact declared paths. Their internal formats and trust
-semantics remain the unchanged generator's responsibility; this metadata
-verification does not certify those semantics or a particular trust store.
-The complete-image publisher separately binds their actual installed bytes.
+The public `openssl x509 -subject_hash_old` operation still supplies alias names;
+collision suffixes follow the producer's order. Certificate changes trigger
+reconfiguration and bundle regeneration. The existing bundle generator remains
+unchanged and opaque. Seven copied plist resources install from their original
+sources; only the three generated data/plist leaves are consumed from the bundle
+output. Additional generated files receive neither installation nor guest
+metadata. This does not certify the generated formats or certificate trust
+semantics. The complete-image publisher separately binds installed bytes.
 
-The existing producer remains the only installer and generator. Native copy
-permissions, certificate membership and contents, generated-table code and
-certificate trust behavior do not change. A source or generator change requires
-an explicit inventory review; observing a new source or build pathname never
-gives it guest policy. The namespace check and subsequent producer copy are
-ordinary sequential build operations, not an atomic protected publication.
+Installation consumes the completed archive for the current configured recipe.
+Source edits require a rebuild, just as for compiled targets; changing a selected
+source after building does not rewrite an already-built archive. Explicit guest
+ownership and modes remain independent of the native source and installer IDs.
+Other resource families below retain their existing inventory contracts.
 
 ## Selection and component ownership
 
@@ -231,15 +229,14 @@ Core-only installation ignores damaged unselected system resources. The native
 copy comparison covers bytes, names, kinds and permissions; it does not execute
 the installed templates or establish whole-image or runtime qualification.
 
-The focused certificate controls run the unchanged native producer and actual
-bundle target, compare the result with a producer-only baseline, and verify
-all 310 declarations in full and `system`-only installs. They exercise
-no-executable selection, ordinary native ownership independent of guest policy,
-source and generator drift, malformed copy and alias mappings, generated-path
-membership, literal alias targets, copied plist bytes and file/directory kinds.
-A `core`-only install ignores damaged unselected certificate inputs and outputs.
-The combined resource fixture completes a 6,868-entry envelope and retains the
-existing extra-path, changed-payload and rewritten-link refusal controls.
+The focused certificate archive controls exercise the actual producer and
+unchanged bundle generator, the 310 declarations, component/no-executable
+selection, exact alias targets, authoritative plist bytes, selected-source
+rebuilds, and exclusion of unselected generated files. Shared archive tests cover
+metadata round trips, independent native attributes, unsafe paths and objects,
+and altered or incomplete artifacts. Hostcert completion controls retain
+extra-path, changed-payload and wrong-kind refusal checks. The other resource
+families retain the combined 6,558-entry fixture.
 
 Private account and service resources remain outside these families. Public
 producer policy specifies distinct service IDs for `appinstalld`,
@@ -264,5 +261,5 @@ native owner/mode inference is used:
 - [PCRE](https://github.com/darlinghq/darling-pcre/tree/6f67e33869a2b08da9465034c41e64e16fc7faf9): root producer, its 51 explicitly listed manuals and `pcre/LICENCE`. The BSD license applies to the documentation; no manual text is copied into this root repository.
 - [darling-files](https://github.com/darlinghq/darling-files/tree/1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263): root producer, selected `Library`, `System` and `usr` trees, `hierarchy.osx`, `README.md` and `APPLE_LICENSE` (APSL 2.0). The root inventory records names and object hashes; no template or manual contents are copied into this repository.
 
-- [OpenSSL certificate producer](https://github.com/darlinghq/darling-openssl_certificates/tree/134cc530f87754ef98b009ed2a2215689ab4a390): exact CMake producer, existing generator script, certificate tree and bundle resource tree. This root change records only paths, object hashes and independent installation metadata; it does not copy the generator or certificate payloads. The existing script does not supply a license header, so no claim of a newly licensed algorithm implementation is made.
+- [OpenSSL certificate producer](https://github.com/burdettadam/darling-openssl_certificates/tree/41a7d1cb2d296c5cff9d3ae8872f27872cb31313): producer-owned selection, guest policy and generated pax installation. The existing certificate data and opaque bundle generator are unchanged. The generator implementation was neither inspected nor copied; this refactor adds no certificate parsing or trust algorithm.
 - [OpenSSL public x509 interface](https://docs.openssl.org/3.4/man1/openssl-x509/): the documented `-subject_hash_old` option. No OpenSSL or Apple crypto implementation source was used or reproduced.

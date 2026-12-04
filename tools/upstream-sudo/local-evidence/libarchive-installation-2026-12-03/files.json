@@ -1,0 +1,58 @@
+{
+  "focused/adapter-initial.log": {
+    "bytes": 1288,
+    "sha256": "3a6f622f8a7a83edc4eda4fb0211513e66f0b62cbdf8e9cc5b6ec839dfa4f985"
+  },
+  "focused/adapter-source-ancestors.log": {
+    "bytes": 652,
+    "sha256": "56166ad76c8189cabda9b313969e216fe8d9d3044c782ff07cb784d0c76156f6"
+  },
+  "focused/certificate-baseline.stdout": {
+    "bytes": 1964,
+    "sha256": "973da990beff9ad74ee3dba8883a26af839dd87fb00b2939c3d36321a2b9d44e"
+  },
+  "focused/certificate-current-1.stdout": {
+    "bytes": 13312,
+    "sha256": "758101d0f35d4f8adcf0d9bd5b487c6d6ef5b1d1638672b547b145d9a2ff7dfb"
+  },
+  "focused/certificate-current-2.stdout": {
+    "bytes": 848,
+    "sha256": "7deae2e8d1bb1b8a0d7d25f85e8f6d00728d1f597a62f90956eed204d13cc3e6"
+  },
+  "focused/certificate-directory-before.stdout": {
+    "bytes": 2033,
+    "sha256": "f7c412019985dd23e3b3a3a93eba34fcba5b0b5047a702ad32e9a1e8620efa64"
+  },
+  "focused/certificate-receipt.json": {
+    "bytes": 1042,
+    "sha256": "a6321d5a59a675af33bdd4d5e52400b930faff014da3f203d7529ea17cc608ab"
+  },
+  "focused/hostcerts.log": {
+    "bytes": 764,
+    "sha256": "0ee0e8f869b3f52b97595c898cee253c8f5063f4eb4451546d546f637dafb5ef"
+  },
+  "normal/configure.log": {
+    "bytes": 1688,
+    "sha256": "8613d3e439ff03be51b0188304a1cdd868eff23dafc939aa54cce24cecd8e490"
+  },
+  "normal/focused-ctests.log": {
+    "bytes": 655,
+    "sha256": "b847b0dead1bc34875642b9b97a127942c72bdab59805a98cde74a9f640de393"
+  },
+  "normal/focused-tests.xml": {
+    "bytes": 2253,
+    "sha256": "ff32dc0de1151dc0fcc608777c38373353c60584bc0fb1450d29714c400feed1"
+  },
+  "normal/receipt.json": {
+    "bytes": 2568,
+    "sha256": "4abccbd6cad6275687547cbe1d098f3e9bbaefa3bad46378bc8e95b2b0068c3c"
+  },
+  "normal/resource-archives.log": {
+    "bytes": 1085,
+    "sha256": "3c6ccc84a4817167fee0197e13a1697cda98258a42e0c52ee3f60c7048a6c106"
+  },
+  "normal/selected-install.json": {
+    "bytes": 1700,
+    "sha256": "cead41bd3843c940457644afa3653024d6c0efc1674856b42acbdaf7dc2bc195"
+  }
+}

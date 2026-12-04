@@ -18,6 +18,20 @@ function(_darling_guest_metadata_json value output)
     set(${output} "\"${encoded}\"" PARENT_SCOPE)
 endfunction()
 
+# Quote generated CMake data without interpreting dollars, backslashes, quotes
+# or a bracket terminator contained in a producer's filename or link text.
+function(_darling_guest_metadata_literal value output)
+    set(equals "")
+    while(TRUE)
+        string(FIND "${value}]${equals}" "]${equals}]" found)
+        if(found EQUAL -1)
+            break()
+        endif()
+        string(APPEND equals "=")
+    endwhile()
+    set(${output} "[${equals}[${value}]${equals}]" PARENT_SCOPE)
+endfunction()
+
 # A hash indexes configure-time strings only; it is not an object or generation ID.
 function(_darling_guest_metadata_node path output)
     string(SHA256 key "${path}")

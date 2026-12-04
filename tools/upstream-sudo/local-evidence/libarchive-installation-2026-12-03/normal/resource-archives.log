@@ -1,0 +1,9 @@
+Generating ../../../certs/Certificates.bundle/Contents/Info.plist, ../../../certs/Certificates.bundle/Contents/version.plist, ../../../certs/Certificates.bundle/Contents/Resources/Allowed.plist, ../../../certs/Certificates.bundle/Contents/Resources/AppleESCertificates.plist, ../../../certs/Certificates.bundle/Contents/Resources/AssetVersion.plist, ../../../certs/Certificates.bundle/Contents/Resources/Blocked.plist, ../../../certs/Certificates.bundle/Contents/Resources/GrayListedKeys.plist, ../../../certs/Certificates.bundle/Contents/Resources/EVRoots.plist, ../../../certs/Certificates.bundle/Contents/Resources/certsIndex.data, ../../../certs/Certificates.bundle/Contents/Resources/certsTable.data
+Built target build-security-certificates
+Building guest resource archive certificate-resources
+build: 310 explicit guest archive entries
+Built target guest-archive-certificate-resources
+Built target build-security-certificates
+Building guest resource archive host-certificate-resources
+build: 5 explicit guest archive entries
+Built target guest-archive-host-certificate-resources

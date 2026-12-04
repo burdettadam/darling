@@ -1,0 +1,10 @@
+test_actual_producer_covers_all_310_objects_and_aliases (__main__.CertificateArchive.test_actual_producer_covers_all_310_objects_and_aliases) ... ok
+test_component_and_no_executables_selection (__main__.CertificateArchive.test_component_and_no_executables_selection) ... ok
+test_policy_is_independent_and_source_recipe_rebuilds (__main__.CertificateArchive.test_policy_is_independent_and_source_recipe_rebuilds) ... ok
+test_selected_snapshot_excludes_generated_extras_and_unused_copies (__main__.CertificateArchive.test_selected_snapshot_excludes_generated_extras_and_unused_copies) ... ok
+test_source_symlink_and_selected_generated_kind_are_rejected (__main__.CertificateArchive.test_source_symlink_and_selected_generated_kind_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 35.988s
+
+OK

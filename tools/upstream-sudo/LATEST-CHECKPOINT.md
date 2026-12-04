@@ -8,7 +8,16 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest checkpoint pins the dormant native generation capture-and-drop
+The latest checkpoint replaces the checked-in certificate inventory with shared
+native libarchive installation. Producer-selected entries generate the existing
+guest catalogs and standard pax archives; the same mechanism installs the
+host-certificate backup resources. The actual normal configure and both archive
+targets passed, all four selected CTests passed (23 focused cases), and a private
+normal installation matched 315 selected objects plus five shared ancestors.
+See [libarchive installation results](LIBARCHIVE-INSTALLATION-REFACTOR-2026-12-03.md).
+No runtime catalog migration or activation is included.
+
+The preceding checkpoint pins the dormant native generation capture-and-drop
 transaction and records a passing normal server build with all five selected
 CTests passing. See [native transition results](NATIVE-GENERATION-TRANSITION-RESULTS-2026-12-03.md)
 for the exact source scope, tests, preserved failures and native qualification
@@ -29,6 +38,7 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `c15daa9ecc1c68585e2d0b6bb12a99bf3494d020` |
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
+| `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
 
 The preceding root merge `d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120` combined
 upstream `master` at `1afb443bc60b6fdcc67ec8afbbdad891d7226462`

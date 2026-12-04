@@ -193,7 +193,7 @@ class HostcertsMetadata(unittest.TestCase):
                 self.assertFalse((disabled.source / 'src/hostcerts').exists())
                 self.assertFalse((destination / 'libexec/darling/usr/libexec/darling-hostcerts-import').exists())
 
-    def test_missing_backup_refuses_without_a_completed_payload_manifest(self):
+    def test_missing_backup_refuses_rebuild_and_install_requires_built_archive(self):
         project = self.configure(complete=True)
         sources = (project.build / 'certs/Certificates.bundle/Contents/Resources/certsIndex.data',
                    project.build / 'certs/Certificates.bundle/Contents/Resources/certsTable.data',
@@ -203,15 +203,25 @@ class HostcertsMetadata(unittest.TestCase):
                 original = source.read_bytes()
                 source.unlink()
                 try:
+                    # Installing an existing archive intentionally uses its
+                    # completed snapshot. Remove that build output to exercise
+                    # a new build with an unavailable selected input.
+                    for artifact in project.build.glob('src/hostcerts/CMakeFiles/guest-archives/host-certificate-resources/*.tar*'):
+                        artifact.unlink()
+                    rebuilt = self.fixture.command(declarations.CMAKE, '--build', project.build,
+                                                   '--target', 'guest-archive-host-certificate-resources')
+                    self.assertNotEqual(rebuilt.returncode, 0)
+                    self.assertIn(source.name, rebuilt.stdout)
                     stage = self.fixture.root / ('refused-' + str(number))
                     result = self.fixture.command(declarations.CMAKE, '-DCOMPONENT=core', '-P',
                                                   project.build / 'cmake_install.cmake', env={'DESTDIR': str(stage)})
                     self.assertNotEqual(result.returncode, 0)
-                    self.assertIn('file INSTALL cannot find', result.stdout)
+                    self.assertIn('Guest archive installation failed', result.stdout)
                     destination = stage / project.prefix.relative_to('/')
                     self.assertFalse((destination / 'share/darling/guest-metadata/generation.manifest').exists())
                 finally:
                     source.write_bytes(original)
+                    self.fixture.build(project)
 
     def test_complete_payload_binding_rejects_backup_and_namespace_changes(self):
         project = self.configure(complete=True)
