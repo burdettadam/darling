@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Boot a pinned Linux 7.3 VM for the unchanged, source-bound EROFS probe."""
+"""Boot the pinned Linux 7.3 VM for a fixed EROFS investigation mode."""
 import argparse
 import hashlib
 import importlib.util
@@ -24,7 +24,7 @@ REF = 'refs/heads/test/sudo-erofs-linux73'
 WORKFLOW = 'EROFS backing on Linux 7.3'
 VM_SOURCE_NAMES = tuple(MODULE + '/' + name for name in (
     'vm-run.py', 'vm-prepare.py', 'vm-guest.py', 'vm-init.sh',
-    'vm-kernel.json', 'VM-README.md',
+    'vm-kernel.json', 'VM-README.md', 'authority.py',
 )) + ('.github/workflows/erofs-backing-vm.yaml',)
 GUEST_FILES = ('guest-report.json', 'native.json', 'native.stderr', 'sources-before.json',
                'sources-after.json', 'tools-before.json', 'tools-after.json')
@@ -37,6 +37,17 @@ controller = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(controller)
 require, encoded, file_digest = controller.require, controller.encoded, controller.file_digest
 ENVIRONMENT = controller.ENVIRONMENT
+
+
+def authority_controller():
+    description = importlib.util.spec_from_file_location('erofs_vm_authority', HERE / 'authority.py')
+    module = importlib.util.module_from_spec(description)
+    description.loader.exec_module(module)
+    return module
+
+
+def guest_files(mode):
+    return tuple(name.replace('native.', 'authority.') for name in GUEST_FILES) if mode == 'authority' else GUEST_FILES
 
 
 def sha256(raw):
@@ -65,7 +76,7 @@ def write_json(path, value):
         stream.write(encoded(value))
 
 
-def source_inventory(checkout):
+def source_inventory(checkout, mode='comparison'):
     require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
             HERE == checkout / MODULE, 'VM source checkout is not canonical')
     vm = {}
@@ -75,7 +86,11 @@ def source_inventory(checkout):
                                               'show', 'HEAD:' + name], timeout=15)
         require(raw == committed, 'VM source differs from the committed bytes: ' + name)
         vm[name] = sha256(raw)
-    return {'native': controller.source_files(checkout, committed=True), 'vm': vm}
+    result = {'native': controller.source_files(checkout, committed=True), 'vm': vm}
+    if mode == 'authority':
+        identity = authority_controller().source_identity(checkout)
+        result['authority'] = {key: identity[key] for key in ('server_commit', 'source_files', 'source_digest')}
+    return result
 
 
 def tool_inventory():
@@ -256,6 +271,8 @@ def verify_preparation(work, report, contract):
         require(report.get(key) == contract[key], 'preparation source binding differs: ' + key)
     require(report.get('input_sha256') == file_digest(work / 'guest-input.json'),
             'preparation invocation binding differs')
+    if contract.get('mode') == 'authority':
+        require(report.get('authority') == contract['authority'], 'preparation authority binding differs')
     require(set(report['artifacts']) == {'base.raw', 'kernel', 'initrd', 'kernel.config'},
             'prepared artifact set differs')
     for name, value in report['artifacts'].items():
@@ -269,7 +286,7 @@ def verify_preparation(work, report, contract):
             'prepared kernel artifacts differ from the boot request')
 
 
-def extract_guest(work, commands):
+def extract_guest(work, commands, mode='comparison'):
     completed = work / 'completed.raw'
     commands.run('materialize completed VM disk', ['/usr/bin/qemu-img', 'convert', '-f', 'qcow2',
                   '-O', 'raw', str(work / 'run.qcow2'), str(completed)], 120)
@@ -280,7 +297,7 @@ def extract_guest(work, commands):
     output = work / 'guest'
     output.mkdir(mode=0o700)
     receipts = {}
-    for name in GUEST_FILES:
+    for name in guest_files(mode):
         remote = '/var/lib/erofs-results/' + name
         _, raw, _ = commands.run('inspect guest ' + name,
             ['/usr/sbin/debugfs', '-R', 'stat ' + remote, str(completed)], 15)
@@ -306,19 +323,24 @@ def extract_guest(work, commands):
 
 
 def verify_guest(work, contract, transport, observation):
-    require(all(transport['files'][name]['status'] == 'extracted' for name in GUEST_FILES),
+    mode = contract.get('mode', 'comparison')
+    probe = 'authority' if mode == 'authority' else 'native'
+    require(all(transport['files'][name]['status'] == 'extracted' for name in guest_files(mode)),
             'VM did not supply its complete fixed receipt set')
     guest = work / 'guest'
     report = json.loads(read_file(guest / 'guest-report.json'))
-    native = json.loads(read_file(guest / 'native.json'))
+    native = json.loads(read_file(guest / (probe + '.json')))
     require(isinstance(report, dict) and isinstance(native, dict), 'guest receipts are not JSON objects')
     require(report.get('kind') == 'darling-erofs-linux-vm-result' and
+            report.get('mode', 'comparison') == mode and
             report.get('input_sha256') == file_digest(work / 'guest-input.json'), 'guest invocation differs')
+    require(native.get('kind') == ('darling-erofs-authority-native' if mode == 'authority'
+                                  else 'darling-erofs-backing-native'), 'native component kind differs')
     for key in ('nonce', 'root_commit', 'source_digest', 'vm_source_digest', 'actor_uid', 'actor_gid',
                 'payload_sha256'):
         require(report.get(key) == contract[key], 'guest binding differs: ' + key)
-    require(report.get('native_stdout_sha256') == transport['files']['native.json']['sha256'] and
-            report.get('native_stderr_sha256') == transport['files']['native.stderr']['sha256'],
+    require(report.get('native_stdout_sha256') == transport['files'][probe + '.json']['sha256'] and
+            report.get('native_stderr_sha256') == transport['files'][probe + '.stderr']['sha256'],
             'native output bytes differ from the guest receipt')
     for key in ('nonce', 'source_digest', 'actor_uid', 'actor_gid'):
         require(native.get(key) == contract[key], 'native invocation differs: ' + key)
@@ -333,6 +355,13 @@ def verify_guest(work, contract, transport, observation):
         'native_outer_mounts_unchanged', 'source_stable', 'tools_stable', 'kernel_artifacts_stable')),
         'guest execution, cleanup or input stability was not completely observed')
     sources = {'native': contract['native_source_files'], 'vm': contract['vm_source_files']}
+    if mode == 'authority':
+        require(report.get('authority') == contract['authority'] and all(
+            native.get(key) == contract['authority'][field] for key, field in
+            (('server_commit', 'server_commit'), ('authority_source_digest', 'source_digest'),
+             ('consumer_sha256', 'consumer_sha256'))), 'authority component binding differs')
+        sources['authority'] = {key: contract['authority'][key]
+                                for key in ('server_commit', 'source_files', 'source_digest')}
     require(json.loads(read_file(guest / 'sources-before.json')) == sources ==
             json.loads(read_file(guest / 'sources-after.json')), 'guest source inventories differ')
     require(read_file(guest / 'tools-before.json') == read_file(guest / 'tools-after.json'),
@@ -355,7 +384,8 @@ def verify_guest(work, contract, transport, observation):
 def run(args):
     report = {'format': 1, 'kind': 'darling-erofs-linux73-host-run', 'status': 'blocked',
               'vm_launched': False, 'native_launched': False, 'source_stable': False,
-              'tools_stable': False, 'host_mounts_unchanged': False, **controller.UNQUALIFIED}
+              'tools_stable': False, 'host_mounts_unchanged': False, 'mode': args.mode,
+              **controller.UNQUALIFIED}
     work = commands = None
     try:
         require(os.environ.get('GITHUB_ACTIONS') == 'true' and
@@ -380,7 +410,12 @@ def run(args):
                 'VM work directory does not belong to this fixed invocation')
         args.work.mkdir(mode=0o700)
         work, commands = args.work, Commands(args.work)
-        before, tools_before, mounts_before = source_inventory(checkout), tool_inventory(), mount_snapshot()
+        before, tools_before, mounts_before = source_inventory(checkout, args.mode), tool_inventory(), mount_snapshot()
+        authority = None
+        if args.mode == 'authority':
+            authority = authority_controller()
+            tools_before['authority_compilers'] = {
+                name: authority.compiler_identity(Path('/usr/bin/' + name)) for name in ('cc', 'c++')}
         write_json(work / 'sources-before.json', before)
         write_json(work / 'tools-before.json', tools_before)
         report.update(root_commit=commit, github_run_id=os.environ['GITHUB_RUN_ID'],
@@ -419,6 +454,16 @@ def run(args):
                     'native_source_files': before['native'], 'source_digest': sha256(encoded(before['native'])),
                     'vm_source_files': before['vm'], 'vm_source_digest': sha256(encoded(before['vm'])),
                     'payload_sha256': file_digest(payload), 'kernel': kernel}
+        if authority is not None:
+            consumer = work / 'authority-consumer'
+            commands.run('compile production-linked EROFS authority fixture on host',
+                ['/bin/sh', str(checkout / authority.SERVER / 'tests/build-erofs-authority.sh'), str(consumer)], 180)
+            commands.run('ordinary EROFS capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
+            require(source_inventory(checkout, args.mode) == before, 'authority source changed during compilation')
+            contract.update(format=2, mode='authority', authority={**before['authority'],
+                            'consumer_sha256': sha256(authority.read_regular(consumer, authority.MAX_CONSUMER))})
+            report.update(authority=contract['authority'],
+                          authority_compiler_scope='ordinary GitHub host C/C++ drivers; normal shared libraries')
         write_json(work / 'guest-input.json', contract)
         input_sha = file_digest(work / 'guest-input.json')
         report.update(nonce=contract['nonce'], input_sha256=input_sha, source_digest=contract['source_digest'],
@@ -451,7 +496,7 @@ def run(args):
              '-no-reboot'], 370, allowed=None, watched=((serial, MAX_SERIAL),))
         report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'],
                       serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
-        report['transport'] = extract_guest(work, commands)
+        report['transport'] = extract_guest(work, commands, args.mode)
         guest, native = verify_guest(work, contract, report['transport'], report)
         report.update(native_launched=True, native_status=native['status'], guest_status=guest['status'],
                       native_stdout_sha256=guest['native_stdout_sha256'],
@@ -460,7 +505,13 @@ def run(args):
         verify_preparation(work, preparation, contract)
         require(file_digest(payload) == contract['payload_sha256'] and
                 file_digest(work / 'guest-input.json') == input_sha, 'VM input changed during execution')
-        after, tools_after = source_inventory(checkout), tool_inventory()
+        if authority is not None:
+            require(sha256(authority.read_regular(work / 'authority-consumer', authority.MAX_CONSUMER)) ==
+                    contract['authority']['consumer_sha256'], 'authority consumer changed during execution')
+        after, tools_after = source_inventory(checkout, args.mode), tool_inventory()
+        if authority is not None:
+            tools_after['authority_compilers'] = {
+                name: authority.compiler_identity(Path('/usr/bin/' + name)) for name in ('cc', 'c++')}
         write_json(work / 'sources-after.json', after)
         write_json(work / 'tools-after.json', tools_after)
         report.update(source_stable=before == after, tools_stable=tools_before == tools_after,
@@ -485,6 +536,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--mode', choices=('comparison', 'authority'), default='comparison')
     return run(parser.parse_args())
 
 

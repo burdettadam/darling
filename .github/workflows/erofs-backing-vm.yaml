@@ -4,6 +4,13 @@ on:
   push:
     branches: [test/sudo-erofs-linux73]
   workflow_dispatch:
+    inputs:
+      investigation:
+        description: Fixed native component to run on the pinned Linux 7.3 VM
+        required: true
+        type: choice
+        default: authority
+        options: [authority, comparison]
 
 permissions:
   contents: read
@@ -18,25 +25,30 @@ jobs:
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 30
+    env:
+      INVESTIGATION: ${{ github.event_name == 'workflow_dispatch' && inputs.investigation || 'authority' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Check out the exact authority server gitlink
+        if: env.INVESTIGATION == 'authority'
+        run: git submodule update --init --depth 1 -- src/external/darlingserver
       - name: Prepare the fixed VM tools
         run: |
           set -euo pipefail
           sudo -n apt-get update
           sudo -n apt-get install -y --no-install-recommends \
-            erofs-utils gcc qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs acl
+            erofs-utils gcc g++ libssl-dev qemu-system-x86 qemu-utils gnupg gpgv curl e2fsprogs acl
           test -c /dev/kvm
           sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
-      - name: Run the unchanged comparison on Linux 7.3
+      - name: Run the selected component on Linux 7.3
         id: compare
         run: |
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
           timeout -s KILL 1650 python3 -I -B tools/upstream-sudo/erofs-backing/vm-run.py \
-            --work "$RUNNER_TEMP/erofs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+            --mode "$INVESTIGATION" --work "$RUNNER_TEMP/erofs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
       - name: Preserve VM preparation and native results
         if: always()
         env:
@@ -46,12 +58,14 @@ jobs:
           {
             printf '# EROFS backing on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$COMPARISON_OUTCOME"
+            printf 'Investigation: %s\n\n' "$INVESTIGATION"
             printf 'Fixed KVM experiment on the existing public runner. Guest network and host folder shares are disabled. Darling guest execution, sudo, production admission and all wider qualifications remain false.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           comparison_work="$RUNNER_TEMP/erofs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for name in report.json commands.json guest-input.json prepare-report.json \
             sources-before.json sources-after.json tools-before.json tools-after.json \
             guest/guest-report.json guest/native.json guest/native.stderr \
+            guest/authority.json guest/authority.stderr \
             guest/sources-before.json guest/sources-after.json guest/tools-before.json guest/tools-after.json; do
             if [[ -f "$comparison_work/$name" ]]; then
               printf '::group::erofs-linux73/%s\n' "$name"

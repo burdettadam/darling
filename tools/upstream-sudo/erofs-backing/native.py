@@ -679,7 +679,7 @@ def namespace_run(root, fixture, uid, gid):
     return result
 
 
-def isolated(root, fixture, uid, gid):
+def isolated(root, fixture, uid, gid, *, operation=None):
     original_namespace = os.open('/proc/self/ns/pid', os.O_RDONLY | os.O_CLOEXEC)
     parent_lifetime = os.pidfd_open(os.getpid())
     reader, writer = os.pipe()
@@ -699,7 +699,7 @@ def isolated(root, fixture, uid, gid):
                     os._exit(125)
                 os.close(parent_lifetime)
                 os.close(original_namespace)
-                value = namespace_run(root, fixture, uid, gid)
+                value = (namespace_run if operation is None else operation)(root, fixture, uid, gid)
                 send(writer, value)
                 os.close(writer)
                 os._exit(0)

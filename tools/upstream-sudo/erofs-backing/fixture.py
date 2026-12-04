@@ -131,7 +131,7 @@ def samples(data):
             for offset in positions]
 
 
-def authored_inputs(payload, spec):
+def authored_inputs(payload, spec, *, authority=False):
     require(isinstance(payload, bytes) and 0 < len(payload) <= MAX_SOURCE,
             'inert executable payload is outside the fixture bound')
     blocks = (hashlib.sha256(b'darling-erofs-partial-v1\0' + index.to_bytes(4, 'big')).digest() * 128
@@ -141,6 +141,16 @@ def authored_inputs(payload, spec):
     catalogs['core'].extend((spec.entry('bin/task-independent'),
                              spec.entry('data', 'directory', 0, 0, '0755'),
                              spec.entry('data/partial', uid=124, gid=457, mode='0644')))
+    if authority:
+        # The authority fixture exercises relative, absolute and parent symlink
+        # resolution. The original native comparison keeps its literal input.
+        for entries in catalogs.values():
+            for entry in entries:
+                if entry['path'] == 'link':
+                    entry['target'] = 'bin/task'
+        catalogs['core'].extend((
+            spec.entry('absolute-link', 'symlink', 0, 0, '0777', target='/bin/task'),
+            spec.entry('bin/up-link', 'symlink', 0, 0, '0777', target='../bin/task')))
     for entries in catalogs.values():
         entries.sort(key=lambda item: item['path'])
     contents = {name: payload for name in EXECUTABLES}
@@ -258,7 +268,7 @@ def project_tree(root, control, expected, legacy):
     return projection
 
 
-def prepare(root: Path, checkout: Path, payload_bytes: bytes, commands: list) -> dict:
+def prepare(root: Path, checkout: Path, payload_bytes: bytes, commands: list, *, authority=False) -> dict:
     """Return bounded fixture paths and semantic expectations, never admission."""
     require(os.getresuid() == (0, 0, 0) and os.getresgid() == (0, 0, 0),
             'EROFS fixture requires native root IDs')
@@ -272,7 +282,7 @@ def prepare(root: Path, checkout: Path, payload_bytes: bytes, commands: list) ->
     legacy = load_module('erofs_existing_native_fixture',
                          checkout / 'tools/upstream-sudo/image-generation-native/native.py')
     spec = legacy.spec
-    catalogs, contents, expected = authored_inputs(payload_bytes, spec)
+    catalogs, contents, expected = authored_inputs(payload_bytes, spec, authority=authority)
     code = root / 'code'
     code.mkdir(mode=0o700)
     source_hashes = {}

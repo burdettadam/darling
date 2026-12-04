@@ -31,7 +31,7 @@ NATIVE_NAMES = tuple(MODULE + '/' + name for name in
 )
 VM_NAMES = tuple(MODULE + '/' + name for name in (
     'vm-run.py', 'vm-prepare.py', 'vm-guest.py', 'vm-init.sh',
-    'vm-kernel.json', 'VM-README.md',
+    'vm-kernel.json', 'VM-README.md', 'authority.py',
 )) + ('.github/workflows/erofs-backing-vm.yaml',)
 RELEASE = '7.3.7-070307-generic'
 # Independently verified official archive SHA-256 entries. The ordinary
@@ -254,7 +254,7 @@ class Preparation:
         self.report['rootfs_removed'] = not self.root.exists() and not self.root.is_symlink()
         require(self.report['rootfs_removed'], 'guest staging root remains')
 
-    def build(self, value, input_raw, sources, payload):
+    def build(self, value, input_raw, sources, payload, consumer):
         downloads = self.work / 'downloads'
         require(downloads.resolve(strict=True) == downloads and downloads.is_dir(),
                 'download directory is not canonical')
@@ -295,6 +295,8 @@ class Preparation:
             write_new(destination, raw, 0o755 if name == MODULE + '/vm-init.sh' else 0o644)
         write_new(self.inside('opt/erofs-input.json'), input_raw)
         write_new(self.inside('opt/native-payload'), payload, 0o755)
+        if consumer is not None:
+            write_new(self.inside('opt/authority-consumer'), consumer, 0o755)
         private = self.inside('root')
         require(private.is_dir() and private.resolve(strict=True) == private, 'guest root home is not a directory')
         os.chown(private, 0, 0)
@@ -328,8 +330,12 @@ class Preparation:
                '-o', 'APT::Get::AllowUnauthenticated=false', '-o', 'Acquire::Retries=1',
                '-o', 'Acquire::http::Timeout=20', '-o', 'Acquire::https::Timeout=20']
         self.chroot('apt-update', apt + ['update'], 120)
-        self.chroot('apt-install', apt + ['install', '-y', '--no-install-recommends',
-                    'erofs-utils=1.9.1-1', 'gcc', 'git', 'sudo', 'busybox-static'], 240)
+        packages = ['erofs-utils=1.9.1-1', 'gcc', 'git', 'sudo', 'busybox-static']
+        if consumer is not None:
+            # The ordinary host compiles against the same Ubuntu release. These
+            # normal dependencies provide its C++ and OpenSSL runtime libraries.
+            packages += ['libstdc++6', 'libssl-dev']
+        self.chroot('apt-install', apt + ['install', '-y', '--no-install-recommends'] + packages, 240)
         self.chroot('package-inventory', ['/usr/bin/dpkg-query', '-W', '-f=${binary:Package}\t${Version}\n'])
         self.chroot('depmod', ['/usr/sbin/depmod', '-a', RELEASE])
         self.chroot('dracut', ['/usr/bin/dracut', '--force', '--no-hostonly', '--no-hostonly-cmdline',
@@ -344,6 +350,9 @@ class Preparation:
                 regular(self.inside('opt/erofs-input.json'), MAX_INPUT)['sha256'] == digest(input_raw) and
                 regular(self.inside('opt/native-payload'), 1024**2)['sha256'] == digest(payload),
                 'copied invocation inputs changed during preparation')
+        if consumer is not None:
+            require(regular(self.inside('opt/authority-consumer'), 16 * 1024**2)['sha256'] == digest(consumer),
+                    'copied authority consumer changed during preparation')
         require(regular(image, MAX_KERNEL)['sha256'] == value['kernel']['image_sha256'] and
                 regular(config, MAX_SOURCE)['sha256'] == value['kernel']['config_sha256'],
                 'kernel or config changed during preparation')
@@ -394,9 +403,11 @@ def invocation(args):
     raw = regular(args.work / 'guest-input.json', MAX_INPUT, contents=True)
     require(digest(raw) == args.input_sha256, 'input bytes differ from the fixed invocation')
     value = json.loads(raw)
-    require(isinstance(value, dict) and set(value) == {'format', 'kind', 'nonce', 'root_commit', 'actor_uid',
-            'actor_gid', 'native_source_files', 'source_digest', 'vm_source_files', 'vm_source_digest',
-            'payload_sha256', 'kernel'} and value['format'] == 1 and
+    authority_mode = isinstance(value, dict) and value.get('mode') == 'authority'
+    fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid', 'native_source_files',
+              'source_digest', 'vm_source_files', 'vm_source_digest', 'payload_sha256', 'kernel'}
+    require(isinstance(value, dict) and set(value) == fields | ({'mode', 'authority'} if authority_mode else set()) and
+            value['format'] == (2 if authority_mode else 1) and
             value['kind'] == 'darling-erofs-vm-input' and value['actor_uid'] == value['actor_gid'] == 1001,
             'guest invocation schema differs')
     for name, length in (('nonce', 32), ('root_commit', 40), ('source_digest', 64),
@@ -417,9 +428,34 @@ def invocation(args):
             observed[name] = digest(sources[name])
         require(observed == value[field] and digest(encoded(observed)) == value[digest_field],
                 'source binding differs: ' + field)
+    consumer = None
+    if authority_mode:
+        authority = value['authority']
+        require(isinstance(authority, dict) and set(authority) ==
+                {'server_commit', 'source_files', 'source_digest', 'consumer_sha256'},
+                'authority invocation fields differ')
+        for name, length in (('server_commit', 40), ('source_digest', 64), ('consumer_sha256', 64)):
+            require(isinstance(authority[name], str) and
+                    re.fullmatch('[0-9a-f]{' + str(length) + '}', authority[name]),
+                    'invalid authority invocation field: ' + name)
+        mapping = authority['source_files']
+        require(isinstance(mapping, dict) and 0 < len(mapping) <= 512 and all(
+            isinstance(name, str) and name.startswith('src/external/darlingserver/') and
+            re.fullmatch('[A-Za-z0-9_./-]+', name) and not any(part in ('', '.', '..') for part in name.split('/')) and
+            isinstance(checksum, str) and re.fullmatch('[0-9a-f]{64}', checksum)
+            for name, checksum in mapping.items()), 'invalid authority source membership')
+        require(digest(encoded(mapping)) == authority['source_digest'], 'authority source digest differs')
+        for name, checksum in mapping.items():
+            source = regular(args.checkout / name, MAX_SOURCE, contents=True)
+            require(digest(source) == checksum, 'authority source bytes differ: ' + name)
+            sources[name] = source
+        require(sum(len(raw) for raw in sources.values()) <= 32 * 1024**2,
+                'authority source bytes exceed the fixed copy bound')
+        consumer = regular(args.work / 'authority-consumer', 16 * 1024**2, contents=True)
+        require(digest(consumer) == authority['consumer_sha256'], 'authority consumer differs')
     payload = regular(args.work / 'native-payload', 1024**2, contents=True)
     require(digest(payload) == value['payload_sha256'], 'native payload differs')
-    return value, raw, sources, payload
+    return value, raw, sources, payload, consumer
 
 
 def run(args):
@@ -428,19 +464,26 @@ def run(args):
               'input_sha256': args.input_sha256, 'commands': [], 'tools': {}, 'artifacts': {}}
     preparation, locked, completed = None, False, False
     try:
-        value, raw, sources, payload = invocation(args)
+        value, raw, sources, payload, consumer = invocation(args)
         report.update({key: value[key] for key in ('root_commit', 'source_digest', 'vm_source_digest')})
         report['source_files'] = {'native': value['native_source_files'], 'vm': value['vm_source_files']}
+        if consumer is not None:
+            report['authority'] = value['authority']
+            report['source_files']['authority'] = {key: value['authority'][key]
+                for key in ('server_commit', 'source_files', 'source_digest')}
         report['kernel_release'] = RELEASE
         os.chown(args.work, 0, 0)
         locked = True
         os.umask(0o022)
         preparation = Preparation(args, report)
-        preparation.build(value, raw, sources, payload)
+        preparation.build(value, raw, sources, payload, consumer)
         require(all(regular(args.checkout / name, MAX_SOURCE)['sha256'] == digest(source)
                     for name, source in sources.items()) and
                 regular(args.work / 'guest-input.json', MAX_INPUT)['sha256'] == args.input_sha256,
                 'bound inputs changed during preparation')
+        if consumer is not None:
+            require(regular(args.work / 'authority-consumer', 16 * 1024**2)['sha256'] == digest(consumer),
+                    'authority consumer changed during preparation')
         completed = True
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report['error'] = type(error).__name__ + ': ' + str(error)

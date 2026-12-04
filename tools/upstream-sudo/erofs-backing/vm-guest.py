@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the unchanged native backing probe inside the fixed Linux 7.3 test VM."""
+"""Run the selected source-bound component inside the fixed Linux 7.3 test VM."""
 import ctypes
 import hashlib
 import importlib.util
@@ -16,12 +16,13 @@ import sys
 CHECKOUT = Path('/opt/darling-checkout')
 INPUT = Path('/opt/erofs-input.json')
 PAYLOAD = Path('/opt/native-payload')
+CONSUMER = Path('/opt/authority-consumer')
 OUTPUT = Path('/var/lib/erofs-results')
 MODULE = 'tools/upstream-sudo/erofs-backing'
 HERE = Path(__file__).resolve().parent
 VM_SOURCE_NAMES = tuple(MODULE + '/' + name for name in (
     'vm-run.py', 'vm-prepare.py', 'vm-guest.py', 'vm-init.sh',
-    'vm-kernel.json', 'VM-README.md',
+    'vm-kernel.json', 'VM-README.md', 'authority.py',
 )) + ('.github/workflows/erofs-backing-vm.yaml',)
 MAX_INPUT = 256 * 1024
 MAX_SOURCE = 2 * 1024 * 1024
@@ -145,20 +146,21 @@ def write_result(name, value):
         os.fsync(stream.fileno())
 
 
-def launch_native(command):
+def launch_native(command, probe='native'):
     # Initramfs can leave umask 0000; protect the exact receipts at creation.
     inherited_umask = os.umask(0o077)
     try:
-        return controller.launch(command, OUTPUT / 'native.json', OUTPUT / 'native.stderr', 190)
+        return controller.launch(command, OUTPUT / (probe + '.json'), OUTPUT / (probe + '.stderr'), 190)
     finally:
         os.umask(inherited_umask)
 
 
 def validate_contract(value):
-    require(set(value) == {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid',
-                          'native_source_files', 'source_digest', 'vm_source_files',
-                          'vm_source_digest', 'payload_sha256', 'kernel'} and
-            value['format'] == 1 and value['kind'] == 'darling-erofs-vm-input' and
+    authority_mode = isinstance(value, dict) and value.get('mode') == 'authority'
+    fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid',
+              'native_source_files', 'source_digest', 'vm_source_files', 'vm_source_digest', 'payload_sha256', 'kernel'}
+    require(isinstance(value, dict) and set(value) == fields | ({'mode', 'authority'} if authority_mode else set()) and
+            value['format'] == (2 if authority_mode else 1) and value['kind'] == 'darling-erofs-vm-input' and
             value['actor_uid'] == value['actor_gid'] == 1001,
             'VM invocation schema or fixed actor identity differs')
     for key, length in (('nonce', 32), ('root_commit', 40), ('source_digest', 64),
@@ -174,6 +176,15 @@ def validate_contract(value):
             isinstance(value['kernel']['release'], str) and all(
                 isinstance(value['kernel'][key], str) and re.fullmatch('[0-9a-f]{64}', value['kernel'][key])
                 for key in ('image_sha256', 'config_sha256')), 'VM kernel artifact contract differs')
+
+
+def component_tools(authority_mode):
+    observed = controller.tool_inventory()
+    if authority_mode:
+        observed['authority_runtime_packages'] = subprocess.check_output(
+            ['/usr/bin/dpkg-query', '-W', '-f=${binary:Package}\t${Version}\n',
+             'libstdc++6', 'libssl-dev', 'libc6', 'libgcc-s1'], timeout=10).decode('utf-8')
+    return observed
 
 
 def run():
@@ -196,11 +207,13 @@ def run():
         raw = read_owned_file(INPUT, MAX_INPUT)
         value = json.loads(raw)
         validate_contract(value)
+        mode = value.get('mode', 'comparison')
+        probe = 'authority' if mode == 'authority' else 'native'
         words = Path('/proc/cmdline').read_text().split()
         require(boot_marker(words, 'darling.erofs_vm') == value['nonce'] and
                 boot_marker(words, 'darling.erofs_input_sha256') == sha256(raw),
                 'VM boot markers differ from the supplied invocation')
-        report.update(nonce=value['nonce'], root_commit=value['root_commit'],
+        report.update(mode=mode, nonce=value['nonce'], root_commit=value['root_commit'],
                       input_sha256=sha256(raw), source_digest=value['source_digest'],
                       vm_source_digest=value['vm_source_digest'],
                       actor_uid=value['actor_uid'], actor_gid=value['actor_gid'])
@@ -219,23 +232,48 @@ def run():
         payload_hash = sha256(read_owned_file(PAYLOAD, 1024 * 1024))
         require(payload_hash == value['payload_sha256'], 'VM executable payload differs')
         report.update(kernel=kernel_before, payload_sha256=payload_hash)
-        tools_before = controller.tool_inventory()
+        tools_before = component_tools(mode == 'authority')
         sources_before = {'native': native_before, 'vm': vm_before}
+        authority = None
+        if mode == 'authority':
+            # This module is imported only after its protected VM source bytes
+            # and all the modules it imports have matched the boot contract.
+            description = importlib.util.spec_from_file_location('erofs_vm_authority', HERE / 'authority.py')
+            authority = importlib.util.module_from_spec(description)
+            description.loader.exec_module(authority)
+            authority.validate_contract(value['authority'])
+            bound = value['authority']
+            files = source_inventory(bound['source_files'])
+            require(files == bound['source_files'] == authority.source_files(CHECKOUT) and
+                    sha256(encoded(files)) == bound['source_digest'] and
+                    sha256(read_owned_file(CONSUMER, authority.MAX_CONSUMER)) == bound['consumer_sha256'],
+                    'authority source or executable binding differs')
+            sources_before['authority'] = {key: bound[key] for key in ('server_commit', 'source_files', 'source_digest')}
+            report['authority'] = bound
         write_result('sources-before.json', sources_before)
         write_result('tools-before.json', tools_before)
         command = ['/usr/bin/timeout', '-s', 'KILL', '180', '/usr/bin/python3', '-I', '-B',
-                   str(HERE / 'native.py'), '--checkout', str(CHECKOUT),
+                   str(HERE / ('authority.py' if authority is not None else 'native.py')), '--checkout', str(CHECKOUT),
                    '--actor-uid', str(value['actor_uid']), '--actor-gid', str(value['actor_gid']),
                    '--nonce', value['nonce'], '--source-digest', value['source_digest'],
                    '--payload', str(PAYLOAD), '--payload-sha256', payload_hash]
+        if authority is not None:
+            command += ['--consumer', str(CONSUMER), '--consumer-sha256', bound['consumer_sha256'],
+                        '--server-commit', bound['server_commit'], '--authority-source-digest', bound['source_digest']]
         report.update(command=command, native_launched=True)
-        status = launch_native(command)
+        status = launch_native(command, probe)
         report.update(native_exit_code=status, native_process_reaped=True,
-                      native_stdout_sha256=controller.file_digest(OUTPUT / 'native.json'),
-                      native_stderr_sha256=controller.file_digest(OUTPUT / 'native.stderr'))
+                      native_stdout_sha256=controller.file_digest(OUTPUT / (probe + '.json')),
+                      native_stderr_sha256=controller.file_digest(OUTPUT / (probe + '.stderr')))
         sources_after = {'native': source_inventory(controller.SOURCE_NAMES),
                          'vm': source_inventory(VM_SOURCE_NAMES)}
-        tools_after, kernel_after = controller.tool_inventory(), kernel_inventory(value['kernel'])
+        if authority is not None:
+            after = source_inventory(bound['source_files'])
+            sources_after['authority'] = {'server_commit': bound['server_commit'], 'source_files': after,
+                                          'source_digest': sha256(encoded(after))}
+            require(sha256(read_owned_file(CONSUMER, authority.MAX_CONSUMER)) == bound['consumer_sha256'],
+                    'authority consumer changed during execution')
+        tools_after, kernel_after = component_tools(mode == 'authority'), kernel_inventory(value['kernel'])
         write_result('sources-after.json', sources_after)
         write_result('tools-after.json', tools_after)
         report['source_stable'] = sources_before == sources_after
@@ -244,13 +282,20 @@ def run():
         require(report['source_stable'] and report['tools_stable'] and report['kernel_artifacts_stable'] and
                 sha256(read_owned_file(INPUT, MAX_INPUT)) == report['input_sha256'] and
                 sha256(read_owned_file(PAYLOAD, 1024 * 1024)) == payload_hash,
-                'VM invocation inputs changed during the comparison')
-        native = json.loads(read_owned_file(OUTPUT / 'native.json', controller.MAX_LOG))
+                'VM invocation inputs changed during the selected component')
+        native = json.loads(read_owned_file(OUTPUT / (probe + '.json'), controller.MAX_LOG))
         require(isinstance(native, dict), 'native receipt is not a JSON object')
         report['native_status'] = native.get('status')
+        require(native.get('kind') == ('darling-erofs-authority-native' if authority is not None
+                                      else 'darling-erofs-backing-native'), 'native component kind differs')
         require(native.get('nonce') == value['nonce'] and native.get('source_digest') == value['source_digest'] and
                 native.get('actor_uid') == value['actor_uid'] and native.get('actor_gid') == value['actor_gid'],
                 'native receipt is not bound to this VM invocation')
+        if authority is not None:
+            require(native.get('server_commit') == bound['server_commit'] and
+                    native.get('authority_source_digest') == bound['source_digest'] and
+                    native.get('consumer_sha256') == bound['consumer_sha256'],
+                    'authority receipt is not bound to this compiled source')
         require(all(native.get(key) is False for key in controller.UNQUALIFIED),
                 'native receipt promoted a wider qualification')
         require(all(native.get(key) is True for key in
@@ -261,7 +306,7 @@ def run():
                 status == (0 if native['status'] == 'passed' else 2), 'native status and process exit differ')
         report['status'] = native['status']
         if report['status'] != 'passed':
-            report['reason'] = 'unchanged native comparison did not pass; preserve its exact receipt'
+            report['reason'] = 'selected native component did not pass; preserve its exact receipt'
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['native_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))
