@@ -32,7 +32,8 @@ The audit baseline was root 856d80a07849f8b0615cc91b8f05851219f880c7 and server
   The Composefs comparison observed reused mount IDs and identical opaque FIDs
   across distinct images. Scope object keys to the validated image, explicit
   guest policy and logical volume/generation. A live mount ID is not a persistent
-  generation identifier; add stale cross-generation key refusal at the next join.
+  generation identifier. The authority join now verifies stale cross-generation
+  key refusal; preserve it in every later handoff.
 - Image integrity, trusted selection and access authorization are separate.
   A read-only filesystem and a measured digest do not provide authenticated
   distribution or continuous verification against privileged backing writes.
@@ -84,9 +85,12 @@ A changed lower filesystem needs a separate identity/copy-up comparison.
 The readable immutable fixture does not establish writable native permissions.
 The [Composefs responsibility comparison](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md)
 now passes its separate native profile: image-local identity, strict integrity,
-source-FD mounting, attached-mount live GC and the plain-EROFS control. Advance a
-distinct dormant Composefs generation binding using pinned upstream repository,
-image, mount and collection mechanisms. It does not inherit the older writable
+source-FD mounting, attached-mount live GC and the plain-EROFS control. The
+subsequent [Composefs authority join](COMPOSEFS-AUTHORITY-RESULTS-2026-12-04.md)
+passes its separate two-image Linux profile: explicit guest permission denial,
+actual repeated-FID isolation, alternate policy over the same image and retained
+open-description lifetime. It uses the pinned upstream repository, image, mount
+and collection mechanisms. It does not inherit the older writable
 OverlayFS profile's qualification. Keep the passing plain-EROFS control and
 explicit guest-policy/object boundaries; keep the supported format/version and
 integrity parameters explicit.
@@ -106,14 +110,26 @@ An inert Linux executable can test native mapping and descriptor retirement,
 but cannot qualify Darwin exec. A mounted native fixture cannot qualify guest
 authorization, saved-ID behavior or unchanged upstream sudo.
 
-With the EROFS component join implemented and the Composefs comparison passing,
-the next coherent increment is a distinct dormant Composefs image/policy/FID
-binding to the existing shared authority, paths and open descriptions. Include
-guest permission denial and cross-generation stale-key refusal. Then complete
-the dormant startup owner and private capture/drop adapter using the existing
-transition sequencing. It must own source-FD mounting, private exposure, image
-protection, uninterrupted confinement and attached-mount/ref/GC retirement
-together. Place the typed handoff before Server workers/socket startup and
+With both immutable authority joins qualified in their fixed component profiles,
+the private path-based Composefs capture/drop adapter now passes its own native
+profile: 273 assertions, final ordinary IDs, one retained root, restored signal
+mask and terminal wrong-image refusal. Its exact source and receipts are in the
+[authority and capture/drop results](COMPOSEFS-AUTHORITY-RESULTS-2026-12-04.md).
+The earlier capture-before-ID-change fixture remains separate evidence.
+
+Complete the dormant startup owner around that adapter. It must own source-FD
+mounting, private exposure, image protection, uninterrupted confinement and
+attached-mount/ref/GC retirement together. The next design candidate keeps one
+selected generation in the existing instance mount namespace while launchd
+waits for parent readiness. Reap the fixed upstream mount helper, close temporary
+sources and retain the attached view through the last instance process and
+namespace reference. Qualify normal/error/kill paths and a deliberately retained
+namespace descriptor against upstream GC before treating that lifetime as an
+owner. A second namespace would require preserving or rebinding existing mount
+identity provenance; a persistent privileged supervisor needs a concrete
+retirement requirement. Neither is assumed by this component result.
+
+Place the typed handoff before Server workers/socket startup and
 connect one authenticated guest open/read route; the current development handles
 are not a guest FD ABI. Darwin exec remains a later join. Keep writable OverlayFS
 identity/copy-up work as a separate comparison.

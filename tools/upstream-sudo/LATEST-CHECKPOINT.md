@@ -20,17 +20,32 @@ its flat/nested helper-response mismatch was corrected with a focused regression
 See [authority results](COMPOSEFS-AUTHORITY-RESULTS-2026-12-04.md) and
 [both native receipts](local-evidence/composefs-authority-native-2026-12-04/README.md).
 
-The current implementation then adds the dormant path-based Composefs
-capture/drop factory at server `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2`.
+The subsequent dormant path-based Composefs capture/drop factory is now
+qualified in its fixed native component profile at root
+`3530242a743154ca6315daa1212c19a1a55581bb`, server
+`49bbe701d0b12df9a74fff9b4d27a5035c7d55d2`, in
+[run 47417239407](https://github.com/burdettadam/darling/actions/runs/47417239407).
 It shares the fixed native preparation with the directory-backed transaction,
 opens protected inputs after effective-ID changes and confinement, and preserves
-terminal failure after mutation. The single-generation native consumer and
-wrong-image terminal control are integrated into the existing source-bound VM
-harness. Focused local builds, ordinary refusals and the 45/17 transition/owner
-controls pass; its new native capture/drop result is pending at this source
-checkpoint. The passing two-image authority result above is not that result.
+terminal failure after mutation. The new single-generation actor passed 273
+assertions, retained one root descriptor and restored its signal mask. Its
+independent observer saw ordinary native IDs 1001, zero capabilities,
+no-new-privileges one and dumpability zero. The wrong-image actor terminated 71
+before readiness with empty stdout. The original 466/205 controls passed again;
+all 20 same-UID sibling attempts were denied and cleanup/stability passed.
+Both join fields are true through all receipt layers; all ten wider fields
+remain false. Focused local builds, ordinary refusals and the 45/17
+transition/owner controls pass. The recorded baseline GCC direct-inclusion
+warning and local loader-precondition skip remain explicit. See the
+[capture/drop receipts](local-evidence/composefs-capture-2026-12-04/README.md).
 
-Complete startup mount/namespace/ref/GC ownership, production selection,
+The next implementation target is complete instance mount/namespace/ref/GC
+ownership around the now-tested transaction. Start with a fixed selected image
+in the existing instance namespace, a short-lived upstream mount helper and a
+parent-only handoff while launchd waits. Prove lifetime through the last process
+and namespace reference, including normal, error, kill and retained-namespace-FD
+controls. The current external VM fixture does not supply that production owner.
+Production selection,
 authenticated guest filesystem routing, writable identity/copy-up, Darwin exec
 and unchanged sudo remain separate unqualified gates. SQLite remains the planned
 mutable-record store. The last full guest ledger remains 9 passed / 10 failed /
@@ -93,17 +108,16 @@ and that separately tested publication fix, outside the frozen native inputs.
 See the [EROFS authority results and diagrams](EROFS-AUTHORITY-RESULTS-2026-12-04.md),
 [complete receipts](local-evidence/erofs-authority-2026-12-04/README.md), and
 [persistent architecture boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md).
-The startup increment remains a dormant owner plus a capture/drop transaction
-for the selected backing with uninterrupted confinement, following the new
-Composefs authority join. The present EROFS component
+The next startup increment is the dormant whole-instance owner around the
+Composefs capture/drop transaction qualified above. The earlier EROFS component
 fixture captures before changing effective/filesystem IDs and does not qualify
 that production transition. Live selection, authenticated guest routing, Darwin
 exec and unchanged sudo remain unqualified; all ten wider fields remain false.
 
 The user's Composefs question prompted a [pinned-source assessment](COMPOSEFS-FIT-2026-12-04.md).
 The completed comparison above supplies that assessment's requested native
-evidence. It supports the next bounded authority prototype; it does not adopt
-Composefs into production or qualify its startup transaction.
+evidence. Its bounded authority prototype and native capture/drop follow-ups now
+pass above; complete production startup and activation remain unqualified.
 
 The preceding [Linux 7.3 backing comparison](EROFS-LINUX73-RESULTS-2026-12-04.md)
 passed at source `042f41aaa3efb138af79e00f5f6c2186aa96f6be`, including read-only
@@ -237,6 +251,20 @@ memory, and save each acknowledged tree in the atomic journal. Commit size and
 transfer batch size are independent. Do not replay completed old uploads, the
 72 MB interrupted plan, or the separate 61 MB preparation proof.
 
+The current source publications are complete: server
+`49bbe701d0b12df9a74fff9b4d27a5035c7d55d2` and root
+`3530242a743154ca6315daa1212c19a1a55581bb`. Their verified journals are
+`publish-composefs-capture-server` and `publish-composefs-capture-root` under
+`/workspace/scratch/4008a53b65c5`. The latter root includes the recovered failed
+and successful authority receipts. Do not replay either completed source
+publication. The new capture/drop native attempt passed in
+[run 47417239407](https://github.com/burdettadam/darling/actions/runs/47417239407),
+bound to that exact source pair. Its result-only checkpoint uses
+`publish-composefs-capture-results` under the same recovery root. Read that
+journal and the live work-branch head before resuming an interrupted publication;
+do not rerun a passing native attempt merely to recover its outcome. The test
+branch stays at the tested source, while the work branch records these results.
+
 Current recovery root is `/workspace/scratch/4008a53b65c5/darling`, restored from
 the published fork with the selected server checkout. Earlier scratch roots and
 normal builds may no longer exist; use committed source and compact receipts.
@@ -301,14 +329,28 @@ Production selection is still empty and activation remains `EOPNOTSUPP`.
 The dormant EROFS and Composefs authorities now pass their fixed Linux component
 profiles using one retained root per generation; do not grow the old per-entry
 descriptor strategy. The new Composefs capture/drop factory reuses the fixed
-native preparation, with its actual native result pending at this checkpoint.
-The next
+native preparation and passes its 12-entry actual native profile above. The next
 startup owner must bind actual source-FD mounting, private ancestry and namespace,
-image-writer exclusion, uninterrupted capture/drop confinement and deterministic
-mount retirement. The existing private-tree transition ordering is reusable,
-and now has a separate private Composefs adapter. The plain-EROFS investigation
-remains its own control. The live empty-generation branch still restores dumpability
-one and must not be inherited accidentally by a future EROFS handoff.
+image-writer exclusion, uninterrupted capture/drop confinement and explicit
+mount retirement. Start by testing one selected generation in the existing
+instance mount namespace after the launchd clone and before readiness. Keep the
+view attached for the instance, reap the fixed upstream helper, close temporary
+source descriptors and perform the parent-only capture/drop before Server
+workers. This avoids a second namespace transition changing previously captured
+mount identities. Treat it as a provisional design, with no production selection.
+
+Retirement belongs to the last process/reference, not merely server exit. Prove
+normal shutdown, startup error, server/launchd death and an external namespace
+descriptor held through shutdown. Verify upstream GC retains the image for the
+entire attached lifetime and permits collection after references retire. A
+reference that extends lifetime is not an early-collection grant. Compare a
+maintained supervisor only if a concrete bounded-retirement requirement cannot
+be met by this fixed instance lifetime. The plain-EROFS investigation remains
+its own control. The live empty-generation branch still restores dumpability
+one and must not be inherited accidentally by a future immutable handoff.
+The current mount probe requires external source-FD-path observation; helper
+success alone is not a production guarantee against its upstream proc-path
+fallback. Keep that admission question explicit in the next owner proof.
 
 After that ownership/transaction join, attach through the existing parent-only
 Server initialization boundary and implement one authenticated guest open/read

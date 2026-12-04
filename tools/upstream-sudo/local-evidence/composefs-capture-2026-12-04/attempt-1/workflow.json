@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "repository": "burdettadam/darling",
+  "run_id": 47417239407,
+  "run_attempt": 1,
+  "workflow": "Composefs authority on Linux 7.3",
+  "url": "https://github.com/burdettadam/darling/actions/runs/47417239407",
+  "head_branch": "test/sudo-composefs-authority-linux73",
+  "head_sha": "3530242a743154ca6315daa1212c19a1a55581bb",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-04T20:18:28Z",
+  "updated_at": "2026-12-04T20:22:04Z",
+  "jobs": [
+    {
+      "id": 145336101803,
+      "name": "linux73_composefs_authority",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T20:18:32Z",
+      "completed_at": "2026-12-04T20:22:03Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Initialize the exact Darling server gitlink",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Prepare the fixed VM and C++ and Rust build tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Check VM contracts and the copied C++ runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run the source-bound Composefs authority investigation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Preserve build, VM and authority evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
