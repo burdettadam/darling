@@ -14,9 +14,17 @@ through the existing authority, path and open-description layers. A startup owne
 with uninterrupted capture/drop confinement is the next increment, followed by
 an authenticated guest read route. Production admission remains unavailable.
 
-The [Composefs assessment](COMPOSEFS-FIT-2026-12-04.md) recommends a bounded
-comparison before fixing that startup owner's backing details or adding custom
-image-store code. It has no inherited native, identity or guest qualification.
+The [Composefs assessment](COMPOSEFS-FIT-2026-12-04.md) led to the separately
+passing [native responsibility comparison](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md).
+Its next increment is a distinct dormant Composefs image/policy/FID binding;
+the native result supplies no production admission or guest qualification.
+
+The [broader reuse audit](REUSE-AUDIT-2026-12-04.md) identifies SQLite as the
+clearest replacement for existing mutable-record infrastructure, and bounded
+comparisons for native launch, signature tooling and selected path/work helpers.
+It distinguishes required Darwin behavior from revisitable ownership, worker,
+transport and persistence choices. This source/API audit adds no runtime evidence
+and preserves the storage-audit boundaries.
 
 This is the fork's working design for continuing milestones 1–6 in one
 implementation track, following the user's 2 December instruction to include
