@@ -1,5 +1,10 @@
 # Working architecture for the sudo replacement
 
+The [4 December storage-audit boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md)
+record the approved EROFS investigation and the responsibilities that subsequent
+development must preserve. They refine the next storage comparison without
+activating an image backend or changing the historical qualifications below.
+
 This is the fork's working design for continuing milestones 1–6 in one
 implementation track, following the user's 2 December instruction to include
 milestone 1 code. It incorporates the architecture proposal and

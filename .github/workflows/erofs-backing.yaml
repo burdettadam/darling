@@ -1,0 +1,55 @@
+name: Native EROFS backing investigation
+
+on:
+  push:
+    branches: [test/sudo-erofs-backing]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-erofs-backing-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  readonly_backing:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-erofs-backing'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare the bounded image tools
+        run: |
+          set -euo pipefail
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends erofs-utils gcc
+      - name: Compare protected directory and EROFS backing
+        id: compare
+        run: |
+          set -euo pipefail
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          timeout -s KILL 210 python3 -I -B tools/upstream-sudo/erofs-backing/run.py \
+            --work "$RUNNER_TEMP/erofs-backing-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+      - name: Preserve the native comparison
+        if: always()
+        env:
+          COMPARISON_OUTCOME: ${{ steps.compare.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '# Native EROFS backing investigation\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$COMPARISON_OUTCOME"
+            printf 'Fixed native read-only comparison. Production admission, guest execution, OverlayFS copy-up, sudo and package qualification remain false.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          comparison_work="$RUNNER_TEMP/erofs-backing-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for name in report.json native.json native.stderr build.stdout build.stderr sources-before.json sources-after.json tools-before.json tools-after.json; do
+            if [[ -f "$comparison_work/$name" ]]; then
+              printf '::group::erofs-backing/%s\n' "$name"
+              cat "$comparison_work/$name"
+              printf '\n::endgroup::\n'
+            fi
+          done
