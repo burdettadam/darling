@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "kernel": {
+    "version": "7.3.7",
+    "release": "7.3.7-070307-generic",
+    "build": "070307.202611301251",
+    "manifest_url": "https://kernel.ubuntu.com/mainline/v7.3.7/amd64/CHECKSUMS",
+    "signature_url": "https://kernel.ubuntu.com/mainline/v7.3.7/amd64/CHECKSUMS.gpg",
+    "signer_fingerprint": "60AA7B6F30434AE68E569963E50C6A0917C622B0",
+    "artifacts": [
+      {
+        "name": "kernel-image.deb",
+        "filename": "linux-image-unsigned-7.3.7-070307-generic_7.3.7-070307.202611301251_amd64.deb",
+        "url": "https://kernel.ubuntu.com/mainline/v7.3.7/amd64/linux-image-unsigned-7.3.7-070307-generic_7.3.7-070307.202611301251_amd64.deb",
+        "sha256": "a8eddcb91d9337e61db797dbecf0b8feadb51247c882eb8abc2bb956e43675f5",
+        "max_bytes": 33554432
+      },
+      {
+        "name": "kernel-modules.deb",
+        "filename": "linux-modules-7.3.7-070307-generic_7.3.7-070307.202611301251_amd64.deb",
+        "url": "https://kernel.ubuntu.com/mainline/v7.3.7/amd64/linux-modules-7.3.7-070307-generic_7.3.7-070307.202611301251_amd64.deb",
+        "sha256": "9b8749547407d0f5fbdb194c9432770fa94c7c7755d2a8ba884b5a7bc3550097",
+        "max_bytes": 268435456
+      }
+    ]
+  },
+  "rootfs": {
+    "distribution": "Ubuntu 26.04 LTS",
+    "image_date": "2026-11-08",
+    "manifest_url": "https://cloud-images.ubuntu.com/resolute/20261108/SHA256SUMS",
+    "signature_url": "https://cloud-images.ubuntu.com/resolute/20261108/SHA256SUMS.gpg",
+    "signer_fingerprint": "D2EB44626FDDC30B513D5BB71A5D6C4C7DB87C81",
+    "artifacts": [
+      {
+        "name": "rootfs.tar.xz",
+        "filename": "resolute-server-cloudimg-amd64-root.tar.xz",
+        "url": "https://cloud-images.ubuntu.com/resolute/20261108/resolute-server-cloudimg-amd64-root.tar.xz",
+        "sha256": "daf9ae2d3f458072f7192839be1befb9b261def6ab69e75b47df0a44d468113d",
+        "max_bytes": 402653184
+      }
+    ]
+  }
+}
