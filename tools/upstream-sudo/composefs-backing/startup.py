@@ -19,7 +19,9 @@ from pathlib import Path
 import re
 import selectors
 import signal
+import stat
 import subprocess
+import tempfile
 import time
 
 
@@ -316,9 +318,10 @@ def validate_owner_final(value, entry_count):
 
 
 def gc_observation(probe, repo, selected, parts, images, *, retained):
-    # Only object metadata is inspected. No image/root/payload or tested mount
-    # namespace descriptor is opened here, and every helper is a separate reaped
-    # process in the outer namespace.
+    # The observer inspects object metadata without opening the mounted root or
+    # payloads or pinning/entering the tested namespace. Repository/image handles
+    # belong to separate reaped helpers; none survive into the next GC command.
+    # Capture already hashed regular payloads; this is not a cold-access proof.
     attempts, deadline = [], time.monotonic() + 5
     while True:
         lock = probe.call('object-lock', repo, selected)
@@ -349,16 +352,30 @@ def gc_observation(probe, repo, selected, parts, images, *, retained):
 
 
 def _case(root, fixture, uid, gid, name, outer_namespace):
-    case_root = root / name
-    case_root.mkdir(mode=0o700)
-    target = case_root / 'mounted'
-    target.mkdir(mode=0o700)
-    repo, trace = case_root / 'repository', case_root / 'mount.strace'
     result = {'name': name, 'status': 'failed', 'commands': [], 'all_children_reaped': False,
-              'namespace_retired': False, 'startup_owner_joined': False, 'production_startup': False,
+              'namespace_retired': False, 'root_fixture_removed': False,
+              'startup_owner_joined': False, 'production_startup': False,
               **backing.UNQUALIFIED}
-    actor, namespace_pin = None, None
+    actor, namespace_pin, case_root, pin = None, None, None, None
     try:
+        # Each completed repository retires before the next case. Keep the
+        # existing shared cleanup's object/byte/depth and identity bounds;
+        # accumulating five repositories under the outer root exceeds them.
+        require(root.parent == Path('/root'), 'startup shared fixture has unexpected ancestry')
+        case_root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
+        pin = os.open(case_root, native.DIRECTORY)
+        state = os.fstat(pin)
+        require(case_root.parent == Path('/root') and
+                re.fullmatch('darling-image-control-[a-z0-9_]+', case_root.name) and
+                shared.identity(case_root.lstat()) == shared.identity(state) and
+                state.st_uid == state.st_gid == 0 and stat.S_IMODE(state.st_mode) == 0o700,
+                'startup case fixture protection or identity differs')
+        result['fixture'] = {'path': str(case_root), 'identity': list(shared.identity(state)),
+            'uid': state.st_uid, 'gid': state.st_gid, 'mode': stat.S_IMODE(state.st_mode),
+            'object_limit': native.OBJECT_LIMIT, 'total_byte_limit': native.TOTAL_LIMIT}
+        target = case_root / 'mounted'
+        target.mkdir(mode=0o700)
+        repo, trace = case_root / 'repository', case_root / 'mount.strace'
         probe = backing.Probe(fixture['probe'], fixture['runtime'], result['commands'])
         built = probe.call('build', repo, fixture['generations']['a']['tree'], fixture['generations']['b']['tree'])
         result['build'] = built
@@ -459,10 +476,24 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
                 result['all_children_reaped'] = True
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
-        finally:
+        try:
             if namespace_pin is not None:
                 os.close(namespace_pin)
+                namespace_pin = None
                 result['namespace_pin_closed'] = True
+            if case_root is not None:
+                require(pin is not None and 'cleanup_error' not in result,
+                        'startup case fixture cannot retire before its owned resources')
+                native.cleanup(case_root, pin)
+                require(not case_root.exists(), 'startup case fixture survived bounded cleanup')
+                result['root_fixture_removed'] = True
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
+        finally:
+            if pin is not None:
+                os.close(pin)
+    if result['status'] != 'completed' or result['root_fixture_removed'] is not True:
+        result['startup_owner_joined'] = False
     backing.compact_command_duplicates(result)
     return result
 
@@ -483,7 +514,7 @@ def validate_result(value):
         require(isinstance(row, dict) and row.get('name') == name and row.get('status') == 'completed' and
                 row.get('production_startup') is False and all(row.get(key) is False for key in backing.UNQUALIFIED) and
                 all(row.get(key) is True for key in ('startup_owner_joined', 'all_children_reaped',
-                    'namespace_retired', 'outside_mountpoint_empty')) and
+                    'namespace_retired', 'outside_mountpoint_empty', 'root_fixture_removed')) and
                 row.get('retired_gc', {}).get('selected_unique_retained') is False and
                 row['retired_gc'].get('selected_image_retained') is False and
                 row['retired_gc'].get('remaining_generation_preserved') is True,
@@ -535,12 +566,10 @@ def run_cases(root, fixture, uid, gid):
     started = time.monotonic()
     mountinfo = Path('/proc/self/mountinfo').read_bytes()
     namespace = namespace_identity('self')
-    case_root = root / 'startup-lifecycle'
-    case_root.mkdir(mode=0o700)
     try:
         require(os.getpid() == 1 and uid == gid == 1001, 'startup lifecycle requires the fixed native supervisor')
         for name in CASES:
-            row = _case(case_root, fixture, uid, gid, name, namespace)
+            row = _case(root, fixture, uid, gid, name, namespace)
             result['cases'][name] = row
             require(row.get('status') == 'completed' and row.get('startup_owner_joined') is True,
                     'startup lifecycle case failed: ' + name)

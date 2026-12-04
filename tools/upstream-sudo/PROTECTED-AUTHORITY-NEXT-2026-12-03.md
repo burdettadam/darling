@@ -1,6 +1,6 @@
 # Protected filesystem progress and next increment
 
-## Current 4 December authority result
+## Current 4 December component results
 
 The [typed EROFS implementation](EROFS-AUTHORITY-RESULTS-2026-12-04.md) now binds
 the selected authored policy to fresh native EROFS FID objects and joins the
@@ -9,36 +9,61 @@ layers. The actual Linux 7.3 run passed 307 positive-path assertions and 202
 confinement-loss assertions. One root FD remains while idle; data descriptors
 are opened on demand. All broader qualification fields remain false.
 
+The [Composefs responsibility comparison](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md)
+and subsequent [authority and capture/drop results](COMPOSEFS-AUTHORITY-RESULTS-2026-12-04.md)
+also pass their separate Linux 7.3 profiles. The authority binds independently
+selected image, guest policy and volume/generation to native FIDs and shares
+the existing path and open-description layers. The private native transaction
+reuses `native-generation-transition.hpp`: effective/filesystem IDs change and
+the empty process becomes confined before protected inputs open, followed by
+capture and the permanent real/saved-ID commit. Post-mutation failures terminate.
+The earlier EROFS capture-before-ID-change fixture remains separate evidence.
+
+## Current startup continuation
+
+The [fixed-instance startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md)
+implements the dormant typed `StartupComposefsGeneration` owner and its
+parent-only validation before Server workers or sockets. The native component
+fixture provides the populated-handoff test through the same private validation;
+the live production slot remains empty. The fixture launches and reaps the
+fixed upstream mount helper, independently observes source-FD transport before
+capture, and keeps a launchd-like ordinary child waiting in the same existing
+instance mount namespace. No second namespace transition follows capture.
+
+The five-case lifecycle still awaits the corrected source-bound native run:
+normal retirement, helper refusal, terminal capture failure, parent SIGKILL
+after readiness, and an external namespace descriptor retained after both
+processes exit. The required result includes upstream GC retaining the selected
+image and unique data while the instance or namespace reference lives,
+then collecting them after final retirement while preserving the other generation
+and shared data. Closing the authority root alone does not unmount the image.
+Capture has already hashed regular payloads; the actor retains no data FD during
+GC and reopens A-only afterward, without a cold-cache or first-access claim.
+Local model/refusal checks and production-translation-unit syntax checks do not
+qualify this native lifecycle, a full linked Darling build or guest startup.
+
 ## Next coherent implementation
 
-First perform the [bounded Composefs comparison](COMPOSEFS-FIT-2026-12-04.md)
-before fixing the startup owner's backing-specific responsibilities or adding
-custom content-store code. Keep the passing plain-EROFS control. The comparison
-changes neither guest-policy ownership nor the startup confinement requirements.
+Finish the bounded native lifecycle proof, then close the installed-helper
+admission gap with an enforceable source-FD-only contract. The current helper's
+successful return alone does not exclude the upstream EROFS proc-path fallback;
+the fixture's external trace gate supplies that observation for its experiment.
+Keep upstream `Repo::mount_digest`, image storage and GC responsible for mount
+composition, the content store and collection.
 
-Build one dormant startup owner and a capture/drop transaction for the selected
-backing.
-The owner must establish the actual source-FD mount relationship, independently
-selected policy/image/volume identity, private namespace and ancestry, exclusion
-of alternate ordinary access and image writers, and mount retirement after the
-native privilege drop. Two borrowed FDs do not attest that relationship; closing
-the authority root FD does not unmount the image.
+Trusted production selection and startup must bind the independently selected
+policy/image/volume identity to the installed helper, protected ancestry,
+private instance exposure and attached-mount lifetime. Preserve image-writer
+exclusion, ordinary sibling/guest denial and retirement through the last process
+or external namespace reference. The empty-generation branch's dumpability-one
+behavior must never be applied to a populated immutable handoff.
 
-Reuse `native-generation-transition.hpp` sequencing through a closed private
-adapter in `image-generation.cpp`. The present EROFS factory requires all-root
-capture, and the test fixture changes effective/filesystem IDs afterward before
-restoring dumpability zero. That is component evidence, not uninterrupted startup
-confinement. Complete those identity changes before opening protected capabilities,
-confine the empty process, capture, and finish the permanent real/saved-ID commit
-without another effective/filesystem ID change. Own EROFS-specific NNP, signal,
-capability and terminal-failure rules without weakening the private-tree adapter.
-
-Once that transaction is qualified, use the existing parent-only Server handoff
-before workers and the client socket start. The current empty-generation startup
-branch restores dumpability one; a future EROFS owner must not fall through it.
 Then connect one actual guest open/read route through authenticated Process/Thread
-selection, coherent credentials/groups/cwd/umask and exec/lifetime checks. The
-current development handles are not a guest FD ABI.
+selection, coherent credentials/groups/cwd/umask and exec/lifetime checks.
+Development handles are not a guest FD ABI. Production activation, Darwin exec
+and unchanged sudo remain separate gates; **unchanged upstream sudo remains
+NOT_QUALIFIED**. The last full guest ledger remains **9 passed / 10 failed /
+5 not run**.
 
 The EROFS-lower OverlayFS investigation is separate: preserve the indexed-FID
 recipe and measure identity, aliases, copy-up, native upper permissions and

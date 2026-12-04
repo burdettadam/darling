@@ -1,0 +1,1601 @@
+{
+  "actors": {
+    "actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 466,
+        "cross_generation_refused": true,
+        "descriptors_retired": true,
+        "entry_counts": [
+          12,
+          12
+        ],
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 2,
+        "native_fid_collision_observed": true,
+        "old_description_lifetime": true,
+        "policy_only_isolation": true,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "capture_drop_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 273,
+        "descriptors_retired": true,
+        "entry_count": 12,
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 1,
+        "native_transition_completed": true,
+        "production_startup": false,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true,
+        "signal_mask_restored": true
+      },
+      "retained_descriptors": 1,
+      "same_uid_siblings": 1,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "confinement_loss_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 205,
+        "confinement_loss_refused": true,
+        "descriptors_retired": true,
+        "runtime_admitted": false,
+        "sticky_withdrawal": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    }
+  },
+  "authority_joined": true,
+  "authority_source_digest": "86928e3031a57c59533fb8f6c0c0060d122f666d0127999b6db266854d46b93b",
+  "binaries_preserved": false,
+  "capture_drop_joined": false,
+  "cleanup": {
+    "all_children_reaped": true,
+    "outer_mounts_unchanged": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true,
+    "root_fixture_removed": false
+  },
+  "consumer_sha256": "4a633a5629d25872185474c67ae5cc44826a84975cf31718ebf17b115ee5101c",
+  "failure": {
+    "final_fixture_removed": false,
+    "guest_rejection": "ValueError: native cleanup or private procfs was not verified",
+    "host_final_inventory_and_stability_not_reached": true,
+    "host_rejection": "ValueError: native cleanup or private procfs was not verified",
+    "native_cleanup_error": "ValueError: fixture object bound exceeded"
+  },
+  "format": 1,
+  "frozen_validator_checks": {
+    "actor_validated": true,
+    "capture_drop_actor_validated": true,
+    "confinement_loss_actor_validated": true,
+    "contract_validated": true,
+    "cross_layer_bindings_validated": true,
+    "cross_layer_outcomes_agree": false,
+    "native_receipt_validated": false,
+    "native_receipt_validator_error": "ValueError: native cleanup or private procfs was not verified",
+    "native_validator_refusal_preserved": true,
+    "source": "116 hash-verified source files reconstructed from exact Git objects; no current working-tree validators used",
+    "source_membership_validated": true,
+    "startup_lifecycle_validated": true
+  },
+  "full_job_log_preserved": false,
+  "guest_stable_inputs": {
+    "authority_source_stable": true,
+    "consumer_stable": true,
+    "kernel_artifacts_stable": true,
+    "runtime_stable": true,
+    "source_stable": true,
+    "tools_stable": true
+  },
+  "guest_status": "failed",
+  "guest_stdout_and_stderr_match_report": true,
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 18329,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "cdee15a62639de8032dda9b7dc9663f2d0f9f0554619483bb46bc0c9c577a608",
+      "transport_match": true
+    },
+    {
+      "bytes": 117080,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "84c3104f940f2acbeb247b46135d0f2f59eda6cf0c3798f9de4e5f2ced2c488b",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 15623,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "7b648ee651b0857805b2d8c21cbfd7a7c27aabc265ad031041a38ee193737456",
+      "transport_match": true
+    },
+    {
+      "bytes": 15623,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "7b648ee651b0857805b2d8c21cbfd7a7c27aabc265ad031041a38ee193737456",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    }
+  ],
+  "host_cleanup": {
+    "host_mounts_unchanged": null,
+    "preparation_cleanup_observed": true,
+    "qemu_process_reaped": true
+  },
+  "host_stable_inputs": {
+    "authority_source_stable": null,
+    "base_and_boot_artifacts_stable": null,
+    "consumer_stable": null,
+    "source_stable": null,
+    "tools_stable": null
+  },
+  "host_status": "failed",
+  "inventory_comparison": "Exact original UTF-8 JSON bytes and final newline compared in the decoded GitHub job log. Host after-run inventories were not written after acceptance rejected final cleanup.",
+  "inventory_deduplication": [
+    {
+      "bytes": 15623,
+      "identical_originals": [
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 2620,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "namespace_cleanup": {
+    "all_children_reaped": true,
+    "mounts_removed": true,
+    "namespace_reaped": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true
+  },
+  "native_status": "failed",
+  "observed_kernel": "7.3.7-070307-generic",
+  "outcomes_by_layer": {
+    "guest": {
+      "authority_joined": false,
+      "capture_drop_joined": false,
+      "startup_owner_joined": false
+    },
+    "host": {
+      "authority_joined": false,
+      "capture_drop_joined": false,
+      "startup_owner_joined": false
+    },
+    "namespace": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "startup_owner_joined": true
+    },
+    "native": {
+      "authority_joined": true,
+      "capture_drop_joined": false,
+      "startup_owner_joined": false
+    }
+  },
+  "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+  "preserved_files": [
+    {
+      "bytes": 1423,
+      "path": "build-report.json",
+      "sha256": "be875810bd376e02b00c64b845db1ba4c6cc1db7be4cd1da99a4e5608a64bfd4"
+    },
+    {
+      "bytes": 18329,
+      "guest_transport_match": true,
+      "path": "guest/guest-report.json",
+      "sha256": "cdee15a62639de8032dda9b7dc9663f2d0f9f0554619483bb46bc0c9c577a608"
+    },
+    {
+      "bytes": 117080,
+      "guest_transport_match": true,
+      "path": "guest/native.json",
+      "sha256": "84c3104f940f2acbeb247b46135d0f2f59eda6cf0c3798f9de4e5f2ced2c488b"
+    },
+    {
+      "bytes": 0,
+      "guest_transport_match": true,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2620,
+      "guest_transport_match": true,
+      "path": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    {
+      "bytes": 19412,
+      "path": "guest-input.json",
+      "sha256": "7cc31cb9b22502ba3ecf9b03e54116915540710cedd8448ec6d3320d54ab94b0"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 19037,
+      "path": "report.json",
+      "sha256": "ef2dc928b983dd1258941cc26d0479af1a999f2ea8db843f701b125bc08eab1b"
+    },
+    {
+      "bytes": 15623,
+      "path": "sources-before.json",
+      "sha256": "7b648ee651b0857805b2d8c21cbfd7a7c27aabc265ad031041a38ee193737456"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 2569,
+      "path": "workflow.json",
+      "sha256": "2cb3650f7f125bee9b0f0250f1f6a3e0e014599a94f5167b4bdd000188b353d7"
+    }
+  ],
+  "probe_runtime_sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3",
+  "probe_sha256": "d9d872f94b503254c36138ee7904a21741da351b7c3f5c8d059d581954e08aa1",
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_verification": "passed",
+  "root_commit": "342b978449a3ccea4266199e63c9d934fd4f0274",
+  "root_server_gitlink_matches": true,
+  "root_tree": "d2bfb1ccc3b4426b70fca5e168b3d4aad9948abd",
+  "runtime_outcome": "failed",
+  "same_uid_sibling_denials": {
+    "original_authority_and_capture_drop": 20,
+    "startup": 12,
+    "total": 32
+  },
+  "server_commit": "dba11441cdbdeced260b75237bc22e10b6c6ecbc",
+  "server_tree": "a437b4761ddd2baa7b4c4146b27ee0299463f97b",
+  "source_digest": "3292cf3aff793f4df5c9c8bfa72af86046c6c58b2e73696b4754f994162d6cff",
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "root": 37,
+    "server": 79
+  },
+  "startup": {
+    "case_count": 5,
+    "cases": {
+      "capture-failure": {
+        "all_children_reaped": true,
+        "capture_entered": true,
+        "capture_released_after_source_fd_observation": true,
+        "helper_phase": {
+          "helper_reaped": true,
+          "phase": "mounted"
+        },
+        "initial_launchd_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "targets": {
+            "0": "pipe:[6859]",
+            "1": "pipe:[6860]",
+            "2": "pipe:[6861]",
+            "4": "socket:[7644]"
+          }
+        },
+        "initial_owner_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "targets": {
+            "0": "pipe:[6859]",
+            "1": "pipe:[6860]",
+            "2": "pipe:[6861]",
+            "3": "socket:[7643]"
+          }
+        },
+        "namespace": {
+          "device": 7,
+          "inode": 4026532159
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "post_mutation_failure_terminal": true,
+        "proc_path_fallback_observed": false,
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": false,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 1,
+            "objects_bytes": 20480,
+            "objects_removed": 2,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 151552,
+              "files": 5,
+              "logical_bytes": 106739,
+              "unique_files": 5
+            },
+            "streams_pruned": 0
+          }
+        },
+        "selected_objects": {
+          "image_a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "image_b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+          "shared": [
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb"
+          ],
+          "unique_a": "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+          "unique_b": "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e"
+        },
+        "source_fd_observed": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 64,
+            "reaped": true,
+            "returncode": -9
+          },
+          "parent_reaped": true,
+          "returncode": 71,
+          "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-failure": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "helper_failure_no_attachment_observed": true,
+        "helper_phase": {
+          "child_reaped": true,
+          "child_status": 0,
+          "helper_reaped": true,
+          "helper_returncode": 2,
+          "phase": "helper-refused"
+        },
+        "initial_launchd_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "targets": {
+            "0": "pipe:[7593]",
+            "1": "pipe:[7594]",
+            "2": "pipe:[7595]",
+            "4": "socket:[6837]"
+          }
+        },
+        "initial_owner_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "targets": {
+            "0": "pipe:[7593]",
+            "1": "pipe:[7594]",
+            "2": "pipe:[7595]",
+            "3": "socket:[6836]"
+          }
+        },
+        "namespace": {
+          "device": 7,
+          "inode": 4026532159
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "proc_path_fallback_observed": false,
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": false,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 1,
+            "objects_bytes": 20480,
+            "objects_removed": 2,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 151552,
+              "files": 5,
+              "logical_bytes": 106739,
+              "unique_files": 5
+            },
+            "streams_pruned": 0
+          }
+        },
+        "selected_objects": {
+          "image_a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "image_b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+          "shared": [
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb"
+          ],
+          "unique_a": "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+          "unique_b": "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e"
+        },
+        "source_fd_observed": false,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 49,
+            "reaped": true,
+            "returncode": null
+          },
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "namespace-pin": {
+        "all_children_reaped": true,
+        "capture_released_after_source_fd_observation": true,
+        "helper_phase": {
+          "helper_reaped": true,
+          "phase": "mounted"
+        },
+        "initial_launchd_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "targets": {
+            "0": "pipe:[7756]",
+            "1": "pipe:[7757]",
+            "2": "pipe:[7758]",
+            "4": "socket:[6956]"
+          }
+        },
+        "initial_owner_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "targets": {
+            "0": "pipe:[7756]",
+            "1": "pipe:[7757]",
+            "2": "pipe:[7758]",
+            "3": "socket:[6955]"
+          }
+        },
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": true,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 0,
+            "objects_bytes": 0,
+            "objects_removed": 0,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 184320,
+              "files": 7,
+              "logical_bytes": 127219,
+              "unique_files": 7
+            },
+            "streams_pruned": 0
+          }
+        },
+        "namespace": {
+          "device": 7,
+          "inode": 4026532159
+        },
+        "namespace_only_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": true,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 0,
+            "objects_bytes": 0,
+            "objects_removed": 0,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 184320,
+              "files": 7,
+              "logical_bytes": 127219,
+              "unique_files": 7
+            },
+            "streams_pruned": 0
+          }
+        },
+        "namespace_pin_closed": true,
+        "namespace_pin_outlived_all_processes": true,
+        "namespace_retired": true,
+        "observations": {
+          "checks": 263,
+          "child_reaped": true,
+          "child_status": 0,
+          "descriptors_retired": true,
+          "entry_count": 12,
+          "explicit_guest_policy_enforced": true,
+          "idle_backing_descriptors": 1,
+          "instance_mount_namespace_preserved": true,
+          "launchd_access_denied": true,
+          "native_transition_completed": true,
+          "production_startup": false,
+          "runtime_admitted": false,
+          "shared_paths_and_descriptions": true,
+          "signal_mask_restored": true,
+          "startup_owner_consumed": true,
+          "typed_handoff_completed": true
+        },
+        "outside_mountpoint_empty": true,
+        "owner": {
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              31
+            ],
+            "targets": {
+              "0": "pipe:[7756]",
+              "1": "pipe:[7757]",
+              "2": "pipe:[7758]",
+              "3": "socket:[6955]",
+              "31": "/root/darling-image-control-3b615mr0/startup-lifecycle/namespace-pin/mounted"
+            }
+          },
+          "dumpable": 0,
+          "independent_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "targets": {
+              "0": "pipe:[7756]",
+              "1": "pipe:[7757]",
+              "2": "pipe:[7758]",
+              "4": "socket:[6956]"
+            }
+          },
+          "namespace_unchanged": true,
+          "no_data_descriptor_before_release": true,
+          "retained_descriptors": 1,
+          "root_fds": [
+            31
+          ],
+          "same_uid_sibling_denials": {
+            "broker_proc_root": 13,
+            "broker_root_fd": 13,
+            "direct_payload": 13,
+            "direct_tree": 13
+          },
+          "same_uid_sibling_reaped": true
+        },
+        "proc_path_fallback_observed": false,
+        "production_startup": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": false,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 1,
+            "objects_bytes": 20480,
+            "objects_removed": 2,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 151552,
+              "files": 5,
+              "logical_bytes": 106739,
+              "unique_files": 5
+            },
+            "streams_pruned": 0
+          }
+        },
+        "selected_objects": {
+          "image_a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "image_b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+          "shared": [
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb"
+          ],
+          "unique_a": "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+          "unique_b": "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e"
+        },
+        "source_fd_observed": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 97,
+            "reaped": true,
+            "returncode": null
+          },
+          "parent_reaped": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout_records": 4,
+          "terminal_stdout_empty": true
+        }
+      },
+      "normal": {
+        "all_children_reaped": true,
+        "capture_released_after_source_fd_observation": true,
+        "helper_phase": {
+          "helper_reaped": true,
+          "phase": "mounted"
+        },
+        "initial_launchd_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "targets": {
+            "0": "pipe:[7511]",
+            "1": "pipe:[7512]",
+            "2": "pipe:[7513]",
+            "4": "socket:[6790]"
+          }
+        },
+        "initial_owner_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "targets": {
+            "0": "pipe:[7511]",
+            "1": "pipe:[7512]",
+            "2": "pipe:[7513]",
+            "3": "socket:[6789]"
+          }
+        },
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": true,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 0,
+            "objects_bytes": 0,
+            "objects_removed": 0,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 184320,
+              "files": 7,
+              "logical_bytes": 127219,
+              "unique_files": 7
+            },
+            "streams_pruned": 0
+          }
+        },
+        "namespace": {
+          "device": 7,
+          "inode": 4026532159
+        },
+        "namespace_retired": true,
+        "observations": {
+          "checks": 263,
+          "child_reaped": true,
+          "child_status": 0,
+          "descriptors_retired": true,
+          "entry_count": 12,
+          "explicit_guest_policy_enforced": true,
+          "idle_backing_descriptors": 1,
+          "instance_mount_namespace_preserved": true,
+          "launchd_access_denied": true,
+          "native_transition_completed": true,
+          "production_startup": false,
+          "runtime_admitted": false,
+          "shared_paths_and_descriptions": true,
+          "signal_mask_restored": true,
+          "startup_owner_consumed": true,
+          "typed_handoff_completed": true
+        },
+        "outside_mountpoint_empty": true,
+        "owner": {
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              31
+            ],
+            "targets": {
+              "0": "pipe:[7511]",
+              "1": "pipe:[7512]",
+              "2": "pipe:[7513]",
+              "3": "socket:[6789]",
+              "31": "/root/darling-image-control-3b615mr0/startup-lifecycle/normal/mounted"
+            }
+          },
+          "dumpable": 0,
+          "independent_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "targets": {
+              "0": "pipe:[7511]",
+              "1": "pipe:[7512]",
+              "2": "pipe:[7513]",
+              "4": "socket:[6790]"
+            }
+          },
+          "namespace_unchanged": true,
+          "no_data_descriptor_before_release": true,
+          "retained_descriptors": 1,
+          "root_fds": [
+            31
+          ],
+          "same_uid_sibling_denials": {
+            "broker_proc_root": 13,
+            "broker_root_fd": 13,
+            "direct_payload": 13,
+            "direct_tree": 13
+          },
+          "same_uid_sibling_reaped": true
+        },
+        "proc_path_fallback_observed": false,
+        "production_startup": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": false,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 1,
+            "objects_bytes": 20480,
+            "objects_removed": 2,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 151552,
+              "files": 5,
+              "logical_bytes": 106739,
+              "unique_files": 5
+            },
+            "streams_pruned": 0
+          }
+        },
+        "selected_objects": {
+          "image_a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "image_b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+          "shared": [
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb"
+          ],
+          "unique_a": "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+          "unique_b": "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e"
+        },
+        "source_fd_observed": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 31,
+            "reaped": true,
+            "returncode": null
+          },
+          "parent_reaped": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout_records": 4,
+          "terminal_stdout_empty": true
+        }
+      },
+      "parent-kill": {
+        "abrupt_parent_death_observed": true,
+        "all_children_reaped": true,
+        "capture_released_after_source_fd_observation": true,
+        "helper_phase": {
+          "helper_reaped": true,
+          "phase": "mounted"
+        },
+        "initial_launchd_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "targets": {
+            "0": "pipe:[7673]",
+            "1": "pipe:[7674]",
+            "2": "pipe:[7675]",
+            "4": "socket:[6914]"
+          }
+        },
+        "initial_owner_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "targets": {
+            "0": "pipe:[7673]",
+            "1": "pipe:[7674]",
+            "2": "pipe:[7675]",
+            "3": "socket:[6913]"
+          }
+        },
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": true,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 0,
+            "objects_bytes": 0,
+            "objects_removed": 0,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 184320,
+              "files": 7,
+              "logical_bytes": 127219,
+              "unique_files": 7
+            },
+            "streams_pruned": 0
+          }
+        },
+        "namespace": {
+          "device": 7,
+          "inode": 4026532159
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "owner": {
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              31
+            ],
+            "targets": {
+              "0": "pipe:[7673]",
+              "1": "pipe:[7674]",
+              "2": "pipe:[7675]",
+              "3": "socket:[6913]",
+              "31": "/root/darling-image-control-3b615mr0/startup-lifecycle/parent-kill/mounted"
+            }
+          },
+          "dumpable": 0,
+          "independent_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "targets": {
+              "0": "pipe:[7673]",
+              "1": "pipe:[7674]",
+              "2": "pipe:[7675]",
+              "4": "socket:[6914]"
+            }
+          },
+          "namespace_unchanged": true,
+          "no_data_descriptor_before_release": true,
+          "retained_descriptors": 1,
+          "root_fds": [
+            31
+          ],
+          "same_uid_sibling_denials": {
+            "broker_proc_root": 13,
+            "broker_root_fd": 13,
+            "direct_payload": 13,
+            "direct_tree": 13
+          },
+          "same_uid_sibling_reaped": true
+        },
+        "proc_path_fallback_observed": false,
+        "production_startup": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false,
+          "shared_presence": {
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "unique_a_present": false,
+          "unique_b_present": true,
+          "upstream_gc": {
+            "command": "gc",
+            "images_pruned": 1,
+            "objects_bytes": 20480,
+            "objects_removed": 2,
+            "ok": true,
+            "schema": 1,
+            "storage": {
+              "allocated_bytes": 151552,
+              "files": 5,
+              "logical_bytes": 106739,
+              "unique_files": 5
+            },
+            "streams_pruned": 0
+          }
+        },
+        "selected_objects": {
+          "image_a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "image_b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+          "shared": [
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb"
+          ],
+          "unique_a": "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+          "unique_b": "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e"
+        },
+        "source_fd_observed": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 79,
+            "reaped": true,
+            "returncode": -9
+          },
+          "parent_reaped": true,
+          "returncode": -9,
+          "stderr": "",
+          "stdout_records": 3,
+          "terminal_stdout_empty": true
+        }
+      }
+    },
+    "does_not_override_final_fixture_cleanup_failure": true,
+    "production_startup": false,
+    "same_existing_namespace_through_capture": true,
+    "startup_owner_joined": true,
+    "status": "completed",
+    "upstream_gc_lifetime_verified": true
+  },
+  "startup_owner_joined": false,
+  "unobserved_inventories": [
+    "sources-after.json",
+    "tools-after.json"
+  ],
+  "workflow_attempt": 1,
+  "workflow_job": 145361351384,
+  "workflow_run": 47424502956,
+  "wrong_image_actor": {
+    "child_reaped": true,
+    "production_startup": false,
+    "returncode": 71,
+    "runtime_admitted": false,
+    "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+    "stdout": "",
+    "wrong_image_digest": true
+  }
+}

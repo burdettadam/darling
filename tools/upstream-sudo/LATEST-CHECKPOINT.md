@@ -24,7 +24,8 @@ Local strict consumer compilation, ordinary refusals, 25 explicit-model startup
 ownership checks and direct syntax checks of all three affected production
 translation units pass. The VM/receipt contracts pass 15 tests with one existing
 local loader-precondition skip. The staged protocol/lifecycle suite now passes
-19 tests, including six exact authored-size partition controls.
+27 tests, including six exact authored-size partition controls and eight
+cleanup ownership, refusal and descriptor-inheritance controls.
 
 The first native attempt at root `e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4`,
 [run 47423135236](https://github.com/burdettadam/darling/actions/runs/47423135236),
@@ -33,7 +34,15 @@ required a 4 MiB shared object, while the authority fixture authors 64 KiB.
 This checkpoint binds that check to the equal, positive, explicitly authored
 sizes for both generations. The new regression reproduces the failure against
 the frozen original source and passes after correction. The server source is
-unchanged. Native execution of the corrected lifecycle remains pending.
+unchanged. The corrected root `342b978449a3ccea4266199e63c9d934fd4f0274`
+reached all five lifecycle cases in
+[run 47424502956](https://github.com/burdettadam/darling/actions/runs/47424502956).
+Normal and namespace-pin cases each passed 263 assertions, and every case
+demonstrated the required GC lifetime. Final outer fixture cleanup then exceeded
+the existing 256-object inventory bound, so the combined run correctly failed.
+This correction gives each case its own identity-pinned fixture and retires
+it through the same bounded cleanup, retaining all original limits. A complete
+passing cleanup and host stability result is still required.
 The original authority/capture controls remain in the same workflow, and a
 completed run now additionally requires `startup_owner_joined` at every receipt
 layer. The installed-helper/source-FD-only production contract, trusted selector,
@@ -75,7 +84,8 @@ warning and local loader-precondition skip remain explicit. See the
 That capture/drop checkpoint established the next target: instance
 mount/namespace/ref/GC ownership around the tested transaction. The current
 continuation implements its dormant owner and adds the five native lifecycle
-controls described above; their execution is pending. Production selection,
+controls described above; their exact execution and cleanup status is recorded
+in the current continuation. Production selection,
 authenticated guest filesystem routing, writable identity/copy-up, Darwin exec
 and unchanged sudo remain separate unqualified gates. SQLite remains the planned
 mutable-record store. The last full guest ledger remains 9 passed / 10 failed /
@@ -286,10 +296,12 @@ The startup server publication is complete at
 `publish-composefs-startup-server` under `/workspace/scratch/4008a53b65c5`.
 The matching original root source is
 `e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4`, with completed journal
-`publish-composefs-startup-root`. This authored-size correction uses
-`publish-composefs-startup-partition-root`. Read its journal and the live branch
-head before resuming publication. The next native attempt must bind the corrected
-root and the unchanged exact server gitlink; preserve the failed first attempt.
+`publish-composefs-startup-root`. The authored-size correction is complete at
+root `342b978449a3ccea4266199e63c9d934fd4f0274`, with journal
+`publish-composefs-startup-partition-root`. The per-case cleanup continuation
+uses `publish-composefs-startup-cleanup-root`. Read its journal and the live
+branch head before resuming publication. The next native attempt must bind the
+corrected root and unchanged server gitlink; preserve both failed attempts.
 
 The preceding capture/drop source publications are complete: server
 `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2` and root
@@ -352,15 +364,15 @@ attempts from the committed evidence.
 
 ## Remaining roadmap and boundaries
 
-The protected reader, validation-only startup handoff and new transaction are
-implemented. The dormant transaction completes effective/filesystem identity
+The earlier directory-backed protected reader, validation-only startup handoff
+and transaction are implemented. That dormant transaction completes effective/filesystem identity
 changes and non-dumpability before opening a protected generation, then retains
 that confinement through the permanent real/saved-ID drop and handoff. Its
 failure paths after mutation retire captured input and terminate. Focused
 evidence includes 45 modeled transaction controls, 28 actual reader/native
 ordinary-preflight controls and 17 existing modeled-capsule ownership controls.
-The normal build confirms composition. The separate actual native fixture now
-qualifies the capture/drop component on its observed host and six-entry input.
+Its recorded normal build confirmed composition. Its separate actual native
+fixture qualified that capture/drop component on its observed host and six-entry input.
 All 23 captured descriptors retired, the wrong-digest child exited 71, the
 private fixture was removed and both children were reaped. This does not prove
 full-image descriptor capacity or arbitrary startup signal-handler discipline.
@@ -369,31 +381,36 @@ Production selection is still empty and activation remains `EOPNOTSUPP`.
 The dormant EROFS and Composefs authorities now pass their fixed Linux component
 profiles using one retained root per generation; do not grow the old per-entry
 descriptor strategy. The new Composefs capture/drop factory reuses the fixed
-native preparation and passes its 12-entry actual native profile above. The next
-startup owner must bind actual source-FD mounting, private ancestry and namespace,
-image-writer exclusion, uninterrupted capture/drop confinement and explicit
-mount retirement. Start by testing one selected generation in the existing
-instance mount namespace after the launchd clone and before readiness. Keep the
-view attached for the instance, reap the fixed upstream helper, close temporary
-source descriptors and perform the parent-only capture/drop before Server
-workers. This avoids a second namespace transition changing previously captured
-mount identities. Treat it as a provisional design, with no production selection.
+native preparation and passes its 12-entry actual native profile above. The
+dormant startup owner and checked parent-only transfer before Server workers are
+implemented. Its fixed fixture launches/reaps the helper, closes temporary
+source descriptors and completes capture/drop in the existing instance namespace
+while a launchd-like child waits. The current five-case observations and the
+remaining outer-cleanup gate are recorded in the
+[startup results](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md). Full production startup
+is not inferred from the fixture or direct syntax checks.
 
-Retirement belongs to the last process/reference, not merely server exit. Prove
-normal shutdown, startup error, server/launchd death and an external namespace
-descriptor held through shutdown. Verify upstream GC retains the image for the
-entire attached lifetime and permits collection after references retire. A
-reference that extends lifetime is not an early-collection grant. Compare a
-maintained supervisor only if a concrete bounded-retirement requirement cannot
-be met by this fixed instance lifetime. The plain-EROFS investigation remains
-its own control. The live empty-generation branch still restores dumpability
-one and must not be inherited accidentally by a future immutable handoff.
-The current mount probe requires external source-FD-path observation; helper
-success alone is not a production guarantee against its upstream proc-path
-fallback. Keep that admission question explicit in the next owner proof.
+Retirement belongs to the last process and namespace reference, not merely
+server exit. Keep the selected image object, registration and unique data pinned
+through that attached lifetime, then allow upstream GC after retirement while
+preserving other selected/shared data. A namespace descriptor deliberately extends
+that lifetime. Keep per-case fixture cleanup bounded and required for acceptance.
+The plain-EROFS investigation remains its own control. Capture hashes regular
+payloads before readiness; later opening proves descriptor retirement and
+reopening, not first-ever access or full-image startup performance.
 
-After that ownership/transaction join, attach through the existing parent-only
-Server initialization boundary and implement one authenticated guest open/read
+The next production admission work is an enforceable source-FD-only installed
+helper contract, protected ancestry/runtime ownership and trusted selection.
+The current mount probe requires external source-FD observation; success alone
+does not exclude its upstream proc-path fallback. Preserve image-writer exclusion,
+ordinary sibling/guest denial, and existing mount identity. The empty-generation
+branch still restores dumpability one and must never handle a populated immutable
+owner. The component uses private propagation; live slave propagation, retained
+startup directories and actual launchd descendants remain unqualified. Compare
+a maintained supervisor only if a concrete retirement requirement demands one.
+
+Complete actual startup through the existing parent-only initialization boundary,
+then implement one authenticated guest open/read
 slice using the shared Process/Thread credential and lifetime checks. Development
 handles do not constitute a guest FD ABI. A separate EROFS-lower OverlayFS
 comparison must establish identity, alias/copy-up and upper permissions.

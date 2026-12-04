@@ -117,20 +117,32 @@ mask and terminal wrong-image refusal. Its exact source and receipts are in the
 [authority and capture/drop results](COMPOSEFS-AUTHORITY-RESULTS-2026-12-04.md).
 The earlier capture-before-ID-change fixture remains separate evidence.
 
-Complete the dormant startup owner around that adapter. It must own source-FD
-mounting, private exposure, image protection, uninterrupted confinement and
-attached-mount/ref/GC retirement together. The next design candidate keeps one
-selected generation in the existing instance mount namespace while launchd
-waits for parent readiness. Reap the fixed upstream mount helper, close temporary
-sources and retain the attached view through the last instance process and
-namespace reference. Qualify normal/error/kill paths and a deliberately retained
-namespace descriptor against upstream GC before treating that lifetime as an
-owner. A second namespace would require preserving or rebinding existing mount
-identity provenance; a persistent privileged supervisor needs a concrete
-retirement requirement. Neither is assumed by this component result.
+The [startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md) implements the
+dormant typed owner and its parent-only validation before Server workers/socket
+startup. Its fixed native fixture keeps one selected generation in the existing
+instance mount namespace while a launchd-like ordinary child waits. The helper
+is reaped and temporary source descriptors close before capture. An independent
+observer gates capture on the source-FD trace and measures image lock, registered
+image and payload retention through process and namespace-reference retirement.
+The five lifecycle cases have completed, but final outer fixture cleanup blocked
+combined acceptance at the second attempt; consult the linked report for the
+corrected source and complete cleanup result.
 
-Place the typed handoff before Server workers/socket startup and
-connect one authenticated guest open/read route; the current development handles
+Installed production mounting still needs an enforceable source-FD-only contract,
+protected ancestry/runtime ownership and trusted policy/image selection. The
+current helper can fall back to a proc pathname, so helper success alone does
+not establish that contract. Namespace lifetime extends through the last process
+or external reference; closing the authority root alone is not an early-GC grant.
+A second namespace transition would require preserving or rebinding existing
+mount identity provenance. A persistent privileged supervisor needs a concrete
+retirement requirement. Neither follows from the component fixture.
+
+The populated typed transfer is exercised by that fixture, not full Server or
+actual launchd construction. Its private propagation does not qualify the live
+slave-propagation mount tree or retained startup directories. Capture has already
+hashed regular payloads; the post-GC read proves reopening without a retained
+data FD, not first-ever access or full-image scale. Production startup and one
+authenticated guest open/read route remain separate joins; development handles
 are not a guest FD ABI. Darwin exec remains a later join. Keep writable OverlayFS
 identity/copy-up work as a separate comparison.
 Retain exact source and mount profiles and preserve failures. Keep experiments

@@ -183,11 +183,21 @@ credential mutation, abrupt parent death and a deliberately retained namespace
 descriptor. An independent supervisor remains outside the instance namespace.
 It removes only the image's named reference, closes userspace repository/image
 handles and runs upstream GC while the instance is alive and after retirement.
-The registered image and its unopened unique payload must remain protected for
+The registered image and its unique payload must remain protected for
 the entire attached lifetime; collection is allowed only after the last
-required reference retires. A retained namespace descriptor deliberately extends
-that lifetime even after the member processes exit. No custom collector or
+required reference retires. Capture has already hashed the regular payloads;
+the actor retains no data descriptor during GC and reopens A-only afterward.
+This is not a first-ever or cold-cache read. A retained namespace descriptor
+deliberately extends that lifetime even after the member processes exit. No custom collector or
 permanent privileged management process is added.
+
+Each lifecycle case has its own root-owned `0700` fixture, pinned by the outer
+observer and removed through the existing identity-checked cleanup after its
+processes and namespace reference retire. A literal `root_fixture_removed`
+is required for every case. The original 256-object, 64 MiB, per-file, depth,
+owner, mount and membership bounds remain unchanged; completed repositories
+do not accumulate under the shared outer fixture. Cleanup failure revokes the
+case result and the combined startup join.
 
 `startup_owner_joined` is a third component outcome, separate from
 `authority_joined` and `capture_drop_joined`. It becomes true only when the

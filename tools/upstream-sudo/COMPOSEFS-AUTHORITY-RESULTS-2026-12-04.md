@@ -179,7 +179,13 @@ accepted the results. All seven guest transport outputs reconcile to their
 recorded lengths and hashes. Later result documents do not change the tested
 source or extend its qualification.
 
-## Remaining startup ownership
+## Startup ownership at the capture/drop checkpoint
+
+This section preserves the boundary at the source and run recorded above.
+The later [fixed-instance startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md)
+implements the dormant owner and adds its separate lifecycle investigation.
+Its evidence must be read at that later source; it does not extend the scope of
+the capture/drop run retroactively.
 
 A complete startup owner remains responsible for source-FD mounting, private
 exposure and the attached-mount/ref/GC lifetime. A retained root descriptor alone

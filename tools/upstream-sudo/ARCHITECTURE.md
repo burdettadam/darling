@@ -2,27 +2,43 @@
 
 The [4 December storage-audit boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md)
 record the approved EROFS investigation and the responsibilities that subsequent
-development must preserve. They refine the next storage comparison without
-activating an image backend or changing the historical qualifications below.
+development must preserve. They govern the completed storage comparisons and
+subsequent joins without activating an image backend or changing the historical
+qualifications below.
 The [initial native EROFS results](EROFS-BACKING-RESULTS-2026-12-04.md) record
 the directory controls and Linux 7.0 source-FD blocker. The user-authorized
 [Linux 7.3 continuation](EROFS-LINUX73-RESULTS-2026-12-04.md) passed the same
 native comparison and complete VM workflow. The subsequent
 [typed EROFS authority join](EROFS-AUTHORITY-RESULTS-2026-12-04.md) now binds guest
 policy to fresh image objects and passes the actual Linux 7.3 component profile
-through the existing authority, path and open-description layers. A startup owner
-with uninterrupted capture/drop confinement is the next increment, followed by
-an authenticated guest read route. Production admission remains unavailable.
+through the existing authority, path and open-description layers. Production
+admission remains unavailable.
 
 The [Composefs assessment](COMPOSEFS-FIT-2026-12-04.md) led to the separately
 passing [native responsibility comparison](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md).
-A distinct dormant Composefs image/policy/FID binding now connects to the
-existing authority, paths and open descriptions. Its separate source-bound
-Linux 7.3 authority fixture checks cross-image and same-image policy isolation,
-old-description lifetime and confinement withdrawal. Local builds and ordinary
-refusal pass; the mounted authority profile still requires its native VM result.
-The production startup owner, authenticated guest descriptor route and trusted
-set-ID exec completion remain separate joins toward the unchanged sudo switch.
+The distinct dormant Composefs image/policy/FID binding and private capture/drop
+adapter have separate passing [Linux 7.3 component results](COMPOSEFS-AUTHORITY-RESULTS-2026-12-04.md).
+They cover cross-image and same-image policy isolation, retained-description
+lifetime, confinement withdrawal and the native transition with one idle root
+descriptor. The transition finishes effective/filesystem ID changes and confines
+the empty process before opening protected inputs, then preserves confinement
+through the permanent native drop.
+
+The [startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md) implements a
+dormant typed owner and the parent-only validation before Server workers or
+sockets. The native component fixture provides the populated-handoff test;
+live production selection remains empty. The fixture launches and reaps the
+fixed upstream helper and gates capture on independent source-FD observation
+while a launchd-like ordinary child waits in the existing instance mount
+namespace. Its five lifecycle cases still await the corrected source-bound
+native run. Local model, ordinary-refusal and direct production-translation-unit
+syntax checks do not constitute a full linked Darling build or guest run.
+
+The remaining joins are an installed helper with an enforceable source-FD-only
+contract, trusted image selection and complete production startup, followed by
+an authenticated guest descriptor route and Darwin set-ID exec completion.
+**Unchanged upstream sudo remains NOT_QUALIFIED.** The last full guest ledger
+remains **9 passed / 10 failed / 5 not run**; the component work does not replace it.
 
 The [broader reuse audit](REUSE-AUDIT-2026-12-04.md) identifies SQLite as the
 clearest replacement for existing mutable-record infrastructure, and bounded

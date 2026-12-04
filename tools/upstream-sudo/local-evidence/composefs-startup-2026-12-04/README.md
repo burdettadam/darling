@@ -30,6 +30,13 @@ The implemented server is `dba11441cdbdeced260b75237bc22e10b6c6ecbc`, tree
   common object must match it; object size and partition cardinality checks
   remain required. Protected native file observation is modeled in this local
   regression, and its scope does not extend to native mounts or collection.
+- `local/cleanup-followup.json` records eight additional cleanup and descriptor
+  controls, with all 27 startup tests passing. Immutable `342b978` fails all 15
+  missing/false/integer fixture-removal evidence subcases; the current validator
+  refuses them. Actor descriptor non-inheritance is exercised by actual ordinary
+  processes. Root metadata, native cleanup and phase observations are explicitly
+  modeled for control-flow tests; this local result does not qualify native
+  fixture retirement. The shared native cleanup source and bounds are unchanged.
 - `local/real-tu-syntax/receipt.json` records direct syntax compilation of the
   actual `darlingserver.cpp` and `server.cpp` production translation units with
   real production headers and freshly generated current RPC/config/rtsig inputs.
@@ -53,10 +60,15 @@ helper, observes source-FD mounting before capture, and exercises the real typed
 handoff while a launchd-like ordinary child waits in the same mount namespace.
 
 Upstream GC must retain the selected image object, registered image symlink and
-unopened unique payload throughout live/pinned use, then collect them after all
+unique payload throughout live/pinned use, then collect them after all
 required references retire while preserving the other generation and shared
 data. The observer stays outside the tested instance namespace. The process,
 descriptor, mount and nested/outer fixture cleanup are part of the result.
+Capture-time validation has already hashed the regular payloads. The actor
+retains no data descriptor during GC and reopens A-only afterward; this is not
+a first-ever or cold-cache read. The fixture uses private mount propagation and
+does not qualify live slave propagation, retained `StartupDirectories`, full
+Server construction or actual launchd descendants.
 
 ## First native attempt
 
@@ -74,7 +86,29 @@ The original 466/205/273 assertion controls and 20 sibling denials passed, and
 outer cleanup and source stability passed. All three combined join fields
 remain false because the lifecycle did not execute.
 
-Native execution of the corrected lifecycle is pending. The production
+## Second native attempt
+
+[Run 47424502956](https://github.com/burdettadam/darling/actions/runs/47424502956),
+job `145361351384`, at root `342b978449a3ccea4266199e63c9d934fd4f0274`
+completed all five lifecycle cases. Normal and namespace-pin cases each passed
+263 assertions; the terminal statuses were 0, 72, 71, -9 and 0 respectively.
+Selected image objects, registrations and unique payloads followed every
+required live/pinned/retired GC observation while B/shared data remained.
+All instance children, mounts and private procfs retired. Startup sibling probes
+added 12 denials to the preceding 20, for 32 `EACCES` denials in total.
+
+Final outer cleanup failed with `ValueError: fixture object bound exceeded`:
+all five completed repositories accumulated under the original 256-object
+fixture limit. `root_fixture_removed` is false, so outer capture/drop and startup
+joins are false and host/guest acceptance refuses. Final host inventories and
+host source/tool stability were not reached; guest before/after inventories and
+all seven transport outputs reconcile. This remains a failed combined attempt.
+Its [frozen verification](attempt-2/verification.json) binds all 116 source files.
+
+This correction retires each individually pinned case fixture through
+the existing bounded cleanup, preserving the original object/byte/depth and
+mount/identity protections. Complete native acceptance remains pending.
+The production
 selection is still empty, and the installed-helper/source-FD-only contract,
 complete Darling guest startup, authenticated guest routing and unchanged sudo
 remain unqualified. Every wider qualification field remains false.
