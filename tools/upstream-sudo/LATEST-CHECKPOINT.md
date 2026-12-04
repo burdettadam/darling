@@ -8,7 +8,35 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest continuation completes the
+The interrupted Composefs authority increment has been recovered and qualified
+at root `0dc0008b74d218d5476725d2720e41408b5b8252`, server
+`d74277ce65b9cc3c8006c635261476c00e4127e3`, in
+[run 47415431728](https://github.com/burdettadam/darling/actions/runs/47415431728).
+It passed 466 normal authority assertions and 205 confinement-loss assertions
+on actual Linux `7.3.7-070307-generic`. Explicit guest policy, actual repeated
+native-FID isolation, alternate policy on the same image, retained-description
+lifetime and complete cleanup passed. The original failed run is preserved;
+its flat/nested helper-response mismatch was corrected with a focused regression.
+See [authority results](COMPOSEFS-AUTHORITY-RESULTS-2026-12-04.md) and
+[both native receipts](local-evidence/composefs-authority-native-2026-12-04/README.md).
+
+The current implementation then adds the dormant path-based Composefs
+capture/drop factory at server `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2`.
+It shares the fixed native preparation with the directory-backed transaction,
+opens protected inputs after effective-ID changes and confinement, and preserves
+terminal failure after mutation. The single-generation native consumer and
+wrong-image terminal control are integrated into the existing source-bound VM
+harness. Focused local builds, ordinary refusals and the 45/17 transition/owner
+controls pass; its new native capture/drop result is pending at this source
+checkpoint. The passing two-image authority result above is not that result.
+
+Complete startup mount/namespace/ref/GC ownership, production selection,
+authenticated guest filesystem routing, writable identity/copy-up, Darwin exec
+and unchanged sudo remain separate unqualified gates. SQLite remains the planned
+mutable-record store. The last full guest ledger remains 9 passed / 10 failed /
+5 not run; no fresh guest sudo result is implied.
+
+The preceding continuation completes the
 [Composefs responsibility investigation](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md).
 The first native attempt at root `8a1dc9e1269e57ef82175270bcb02c698be31890`
 passed [run 47369252062](https://github.com/burdettadam/darling/actions/runs/47369252062)
@@ -27,12 +55,13 @@ adding B used 160 KiB versus 4.16 MiB. These are bounded fixture measurements,
 not general compression or performance rankings. Full evidence and independent
 reviews are in the [evidence index](local-evidence/composefs-2026-12-04/README.md).
 
-Advance a distinct dormant Composefs generation binding into the shared Darling
-authority next. The observed FIDs and mount IDs repeat across images, so bind
-them to validated image selection, explicit guest policy and volume/generation;
-include stale-key refusal. Guest mode-zero policy was preserved but not enforced
-in this native-only comparison. SQLite remains planned mutable-record
-persistence. Startup capture/drop, production activation, guest execution,
+That comparison led to the distinct dormant Composefs generation binding now
+qualified above. Its observed FIDs and mount IDs repeat across images; the new
+join binds them to validated image selection, explicit guest policy and
+volume/generation and verifies stale-key refusal. Guest mode-zero policy was
+preserved but not enforced in the comparison alone. SQLite remains planned
+mutable-record persistence. At that comparison's source, startup capture/drop,
+production activation, guest execution,
 writable copy-up, Darwin exec and unchanged sudo remain unqualified. All ten
 wider fields remain false. The existing EROFS/server source and test branch
 are unchanged; the results checkpoint adds reports and evidence outside the
@@ -132,7 +161,7 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `133749c3c826f4f7bf3ecfb66e77ad9553aa4e34` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2` |
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 | `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
@@ -208,8 +237,8 @@ memory, and save each acknowledged tree in the atomic journal. Commit size and
 transfer batch size are independent. Do not replay completed old uploads, the
 72 MB interrupted plan, or the separate 61 MB preparation proof.
 
-Working root is `/workspace/scratch/38e1d250c8b3/darling`, restored from the
-published fork with the selected server checkout. Earlier scratch roots and
+Current recovery root is `/workspace/scratch/4008a53b65c5/darling`, restored from
+the published fork with the selected server checkout. Earlier scratch roots and
 normal builds may no longer exist; use committed source and compact receipts.
 The older normal source/build paths were
 `/workspace/scratch/77906fa79d60/normal-cli-source` and its `normal-cli-build`
@@ -269,13 +298,16 @@ private fixture was removed and both children were reaped. This does not prove
 full-image descriptor capacity or arbitrary startup signal-handler discipline.
 
 Production selection is still empty and activation remains `EOPNOTSUPP`.
-The dormant EROFS authority now passes its fixed Linux component profile using
-one retained root; do not grow the old per-entry descriptor strategy. The next
+The dormant EROFS and Composefs authorities now pass their fixed Linux component
+profiles using one retained root per generation; do not grow the old per-entry
+descriptor strategy. The new Composefs capture/drop factory reuses the fixed
+native preparation, with its actual native result pending at this checkpoint.
+The next
 startup owner must bind actual source-FD mounting, private ancestry and namespace,
 image-writer exclusion, uninterrupted capture/drop confinement and deterministic
 mount retirement. The existing private-tree transition ordering is reusable,
-but the new EROFS factory currently requires all-root capture and needs its own
-private adapter. The live empty-generation branch still restores dumpability
+and now has a separate private Composefs adapter. The plain-EROFS investigation
+remains its own control. The live empty-generation branch still restores dumpability
 one and must not be inherited accidentally by a future EROFS handoff.
 
 After that ownership/transaction join, attach through the existing parent-only

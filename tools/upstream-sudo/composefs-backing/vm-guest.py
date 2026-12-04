@@ -124,7 +124,8 @@ def run():
         report['input_sha256'] = sha256(raw)
         if authority_mode:
             report.update(mode='authority', authority=value['authority'],
-                          authority_source_stable=False, consumer_stable=False)
+                          authority_source_stable=False, consumer_stable=False,
+                          authority_joined=False, capture_drop_joined=False)
         OUTPUT.mkdir(mode=0o700)
         output_ready = True
         report['root_filesystem'] = shared.root_filesystem()
@@ -173,7 +174,8 @@ def run():
         report.update(status=native['status'], private_proc_verified=native['private_proc_verified'],
                       private_proc_removed=native['private_proc_removed'])
         if authority_mode:
-            report['authority_joined'] = native['authority_joined']
+            report.update(authority_joined=native['authority_joined'],
+                          capture_drop_joined=native['capture_drop_joined'])
         else:
             report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
                           candidate_status=native.get('candidate_status'))

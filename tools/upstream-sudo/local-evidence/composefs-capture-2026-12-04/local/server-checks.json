@@ -1,0 +1,145 @@
+{
+  "scope": "Local compiler and ordinary/model component checks; no native-root capture or guest qualification",
+  "baseline_server_commit": "d74277ce65b9cc3c8006c635261476c00e4127e3",
+  "source_sha256_before": {
+    "internal-include/darlingserver/image-generation.hpp": "1c76cee324be7dd954fbdad335ad4eff38478907148b14dd2a3a960b66a046db",
+    "internal-include/darlingserver/native-generation-transition.hpp": "1af4e4973d8878a8bec946fd382acafb739f6cfbd120a795e778e215ad548f9a",
+    "src/image-generation.cpp": "bb3419ea13c64fd0c32011da780d34d5ea700438adfa9ceae20257ab68493d83",
+    "tests/composefs-authority.md": "e4e7eb3483e792c788161da9be8276e86d8afa3480418cd8d1669bc9199d1096",
+    "tests/host/composefs_authority_test.cpp": "5c56092b89d4c294fc88c69e5b0231fcbcc5989f3e43e61015f9c511d0fcf514"
+  },
+  "source_sha256_after": {
+    "internal-include/darlingserver/image-generation.hpp": "1c76cee324be7dd954fbdad335ad4eff38478907148b14dd2a3a960b66a046db",
+    "internal-include/darlingserver/native-generation-transition.hpp": "1af4e4973d8878a8bec946fd382acafb739f6cfbd120a795e778e215ad548f9a",
+    "src/image-generation.cpp": "bb3419ea13c64fd0c32011da780d34d5ea700438adfa9ceae20257ab68493d83",
+    "tests/composefs-authority.md": "e4e7eb3483e792c788161da9be8276e86d8afa3480418cd8d1669bc9199d1096",
+    "tests/host/composefs_authority_test.cpp": "5c56092b89d4c294fc88c69e5b0231fcbcc5989f3e43e61015f9c511d0fcf514"
+  },
+  "source_diff_sha256": "246f89494ca1bba026524916c7a21bf45c10bf8f679a2fa5c9d822e73747c9da",
+  "checks": [
+    {
+      "name": "protected-reader-baseline-gcc",
+      "command": [
+        "sh",
+        "tests/run-protected-generation.sh",
+        "/workspace/scratch/4008a53b65c5/server-baseline",
+        "/workspace/scratch/4008a53b65c5/darling"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/server-baseline",
+      "environment": {},
+      "exit_code": 1,
+      "elapsed_seconds": 17.907,
+      "stdout": "",
+      "stderr": "In file included from /workspace/scratch/4008a53b65c5/server-baseline/tests/host/protected_generation_test.cpp:5:\n/workspace/scratch/4008a53b65c5/server-baseline/tests/host/../../src/image-generation.cpp:868:29: error: \u2018DarlingServer::Filesystem::PublishedGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::GenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n  868 | struct PublishedGeneration::Contents : GenerationContents {\n      |                             ^~~~~~~~\n/workspace/scratch/4008a53b65c5/server-baseline/tests/host/../../src/image-generation.cpp:898:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a field \u2018DarlingServer::Filesystem::{anonymous}::NamespaceObservation DarlingServer::Filesystem::ProtectedGeneration::Contents::namespaces\u2019 whose type uses the anonymous namespace [-Werror=subobject-linkage]\n  898 | struct ProtectedGeneration::Contents : private ProtectedCaptureLifetime, GenerationContents {\n      |                             ^~~~~~~~\n/workspace/scratch/4008a53b65c5/server-baseline/tests/host/../../src/image-generation.cpp:898:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a field \u2018std::vector<DarlingServer::Filesystem::{anonymous}::ProtectedAncestor> DarlingServer::Filesystem::ProtectedGeneration::Contents::ancestors\u2019 whose type has internal linkage [-Werror=subobject-linkage]\n/workspace/scratch/4008a53b65c5/server-baseline/tests/host/../../src/image-generation.cpp:898:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::ProtectedCaptureLifetime\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n/workspace/scratch/4008a53b65c5/server-baseline/tests/host/../../src/image-generation.cpp:898:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::GenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n/workspace/scratch/4008a53b65c5/server-baseline/tests/host/../../src/image-generation.cpp:1461:25: error: \u2018DarlingServer::Filesystem::ErofsGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::ImmutableGenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n 1461 | struct ErofsGeneration::Contents : ImmutableGenerationContents {};\n      |                         ^~~~~~~~\n/workspace/scratch/4008a53b65c5/server-baseline/tests/host/../../src/image-generation.cpp:1462:29: error: \u2018DarlingServer::Filesystem::ComposefsGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::ImmutableGenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n 1462 | struct ComposefsGeneration::Contents : ImmutableGenerationContents {};\n      |                             ^~~~~~~~\ncc1plus: all warnings being treated as errors\nTraceback (most recent call last):\n  File \"/workspace/scratch/4008a53b65c5/server-baseline/tests/protected-generation.py\", line 49, in <module>\n    main()\n  File \"/workspace/scratch/4008a53b65c5/server-baseline/tests/protected-generation.py\", line 42, in main\n    subprocess.run(command, check=True, timeout=120)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['c++', '-std=c++17', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-pthread', '-I/workspace/scratch/4008a53b65c5/server-baseline/internal-include', '/workspace/scratch/4008a53b65c5/server-baseline/tests/host/protected_generation_test.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/guest-metadata.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/startup-directories.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/protected-installation.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/filesystem-object.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/readable-object.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/filesystem-authority.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/filesystem-records.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/filesystem-path-context.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/filesystem-path-resolver.cpp', '/workspace/scratch/4008a53b65c5/server-baseline/src/utility.cpp', '-lcrypto', '-Wl,--wrap=openat,--wrap=open', '-o', '/tmp/protected-generation-test-iu8rb5co/consumer']' returned non-zero exit status 1.\n"
+    },
+    {
+      "name": "protected-reader-current-gcc",
+      "command": [
+        "sh",
+        "tests/run-protected-generation.sh",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+        "/workspace/scratch/4008a53b65c5/darling"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "environment": {},
+      "exit_code": 1,
+      "elapsed_seconds": 17.431,
+      "stdout": "",
+      "stderr": "In file included from /workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/protected_generation_test.cpp:5:\n/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/../../src/image-generation.cpp:968:29: error: \u2018DarlingServer::Filesystem::PublishedGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::GenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n  968 | struct PublishedGeneration::Contents : GenerationContents {\n      |                             ^~~~~~~~\n/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/../../src/image-generation.cpp:998:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a field \u2018DarlingServer::Filesystem::{anonymous}::NamespaceObservation DarlingServer::Filesystem::ProtectedGeneration::Contents::namespaces\u2019 whose type uses the anonymous namespace [-Werror=subobject-linkage]\n  998 | struct ProtectedGeneration::Contents : private ProtectedCaptureLifetime, GenerationContents {\n      |                             ^~~~~~~~\n/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/../../src/image-generation.cpp:998:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a field \u2018std::vector<DarlingServer::Filesystem::{anonymous}::ProtectedAncestor> DarlingServer::Filesystem::ProtectedGeneration::Contents::ancestors\u2019 whose type has internal linkage [-Werror=subobject-linkage]\n/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/../../src/image-generation.cpp:998:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::ProtectedCaptureLifetime\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/../../src/image-generation.cpp:998:29: error: \u2018DarlingServer::Filesystem::ProtectedGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::GenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/../../src/image-generation.cpp:1523:25: error: \u2018DarlingServer::Filesystem::ErofsGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::ImmutableGenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n 1523 | struct ErofsGeneration::Contents : ImmutableGenerationContents {};\n      |                         ^~~~~~~~\n/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/../../src/image-generation.cpp:1524:29: error: \u2018DarlingServer::Filesystem::ComposefsGeneration::Contents\u2019 has a base \u2018DarlingServer::Filesystem::{anonymous}::ImmutableGenerationContents\u2019 which uses the anonymous namespace [-Werror=subobject-linkage]\n 1524 | struct ComposefsGeneration::Contents : ImmutableGenerationContents {};\n      |                             ^~~~~~~~\ncc1plus: all warnings being treated as errors\nTraceback (most recent call last):\n  File \"/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/protected-generation.py\", line 49, in <module>\n    main()\n  File \"/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/protected-generation.py\", line 42, in main\n    subprocess.run(command, check=True, timeout=120)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['c++', '-std=c++17', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-pthread', '-I/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/internal-include', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/protected_generation_test.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/guest-metadata.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/startup-directories.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/protected-installation.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/filesystem-object.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/readable-object.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/filesystem-authority.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/filesystem-records.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/filesystem-path-context.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp', '/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/utility.cpp', '-lcrypto', '-Wl,--wrap=openat,--wrap=open', '-o', '/tmp/protected-generation-test-xvpg69rg/consumer']' returned non-zero exit status 1.\n"
+    },
+    {
+      "name": "run-native-generation-transition",
+      "command": [
+        "sh",
+        "tests/run-native-generation-transition.sh",
+        "g++"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "environment": {},
+      "exit_code": 0,
+      "elapsed_seconds": 0.869,
+      "stdout": "PASS: modeled success captures only after confinement despite native reset policy 0\nPASS: modeled success captures only after confinement despite native reset policy 1\nPASS: modeled success captures only after confinement despite native reset policy 2\nPASS: failure kind 1 at 0 (preflight) preserves preflight or retires terminally\nPASS: failure kind 1 at 1 (block signals) preserves preflight or retires terminally\nPASS: failure kind 1 at 2 (supplementary groups) preserves preflight or retires terminally\nPASS: failure kind 1 at 3 (group IDs) preserves preflight or retires terminally\nPASS: failure kind 1 at 4 (effective user) preserves preflight or retires terminally\nPASS: failure kind 1 at 5 (restrict capabilities) preserves preflight or retires terminally\nPASS: failure kind 1 at 6 (confine empty) preserves preflight or retires terminally\nPASS: failure kind 1 at 7 (verify prepared) preserves preflight or retires terminally\nPASS: failure kind 1 at 8 (capture) preserves preflight or retires terminally\nPASS: failure kind 1 at 9 (verify prepared) preserves preflight or retires terminally\nPASS: failure kind 1 at 10 (commit user IDs) preserves preflight or retires terminally\nPASS: failure kind 1 at 11 (clear capabilities) preserves preflight or retires terminally\nPASS: failure kind 1 at 12 (verify final) preserves preflight or retires terminally\nPASS: failure kind 1 at 13 (restore signals) preserves preflight or retires terminally\nPASS: failure kind 2 at 0 (preflight) preserves preflight or retires terminally\nPASS: failure kind 2 at 1 (block signals) preserves preflight or retires terminally\nPASS: failure kind 2 at 2 (supplementary groups) preserves preflight or retires terminally\nPASS: failure kind 2 at 3 (group IDs) preserves preflight or retires terminally\nPASS: failure kind 2 at 4 (effective user) preserves preflight or retires terminally\nPASS: failure kind 2 at 5 (restrict capabilities) preserves preflight or retires terminally\nPASS: failure kind 2 at 6 (confine empty) preserves preflight or retires terminally\nPASS: failure kind 2 at 7 (verify prepared) preserves preflight or retires terminally\nPASS: failure kind 2 at 8 (capture) preserves preflight or retires terminally\nPASS: failure kind 2 at 9 (verify prepared) preserves preflight or retires terminally\nPASS: failure kind 2 at 10 (commit user IDs) preserves preflight or retires terminally\nPASS: failure kind 2 at 11 (clear capabilities) preserves preflight or retires terminally\nPASS: failure kind 2 at 12 (verify final) preserves preflight or retires terminally\nPASS: failure kind 2 at 13 (restore signals) preserves preflight or retires terminally\nPASS: failure kind 3 at 0 (preflight) preserves preflight or retires terminally\nPASS: failure kind 3 at 1 (block signals) preserves preflight or retires terminally\nPASS: failure kind 3 at 2 (supplementary groups) preserves preflight or retires terminally\nPASS: failure kind 3 at 3 (group IDs) preserves preflight or retires terminally\nPASS: failure kind 3 at 4 (effective user) preserves preflight or retires terminally\nPASS: failure kind 3 at 5 (restrict capabilities) preserves preflight or retires terminally\nPASS: failure kind 3 at 6 (confine empty) preserves preflight or retires terminally\nPASS: failure kind 3 at 7 (verify prepared) preserves preflight or retires terminally\nPASS: failure kind 3 at 8 (capture) preserves preflight or retires terminally\nPASS: failure kind 3 at 9 (verify prepared) preserves preflight or retires terminally\nPASS: failure kind 3 at 10 (commit user IDs) preserves preflight or retires terminally\nPASS: failure kind 3 at 11 (clear capabilities) preserves preflight or retires terminally\nPASS: failure kind 3 at 12 (verify final) preserves preflight or retires terminally\nPASS: failure kind 3 at 13 (restore signals) preserves preflight or retires terminally\nNative transition model: 45 checks, 0 failures; no privileged capture claimed\n",
+      "stderr": ""
+    },
+    {
+      "name": "run-startup-protected-generation",
+      "command": [
+        "sh",
+        "tests/run-startup-protected-generation.sh",
+        "g++"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "environment": {},
+      "exit_code": 0,
+      "elapsed_seconds": 0.544,
+      "stdout": "SCOPE: actual startup helper; model capsule; native ordinary IDs/dumpability/fork/FD lifetime\nPASS: empty handoff preserves ordinary state and exposes no capsule\nPASS: dumpable model input is refused without repairing its earlier exposure\nPASS: model confinement observation failure preserves both owners and source descriptor\nPASS: actual native UID must match the intended final UID\nPASS: actual native GID must match the intended final GID\nPASS: root and invalid intended IDs cannot receive a populated handoff\nPASS: reader confinement refusal is propagated without transferring ownership\nPASS: successful model handoff moves the sole owner under existing non-dumpability\nPASS: confined owner exposes its exact model capsule\nPASS: occupied output rejects replacement before any dumpability change\nPASS: a second empty owner cannot make a retained capsule dumpable\nPASS: changed reader confinement clears caller output and retains ownership\nPASS: pre-worker Server transfer rejects changed confinement without consuming input\nPASS: pre-worker transfer moves a confined model capsule into Server ownership\nPASS: fork copy refuses model captured-PID mismatch while parent remains usable\nPASS: actual dumpability change prevents subsequent model capsule exposure\nPASS: final Server owner destruction closes the retained model descriptor\nRESULT: 17 checks, 0 failures; no native-root capture exercised\n",
+      "stderr": ""
+    },
+    {
+      "name": "composefs-build",
+      "command": [
+        "sh",
+        "tests/build-composefs-authority.sh",
+        "/workspace/scratch/4008a53b65c5/composefs-transition-consumer"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "environment": {
+        "CXX": "g++"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 22.498,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "composefs-ordinary-refusal",
+      "command": [
+        "timeout",
+        "-s",
+        "KILL",
+        "30",
+        "/workspace/scratch/4008a53b65c5/composefs-transition-consumer",
+        "--ordinary-refusal"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "environment": {},
+      "exit_code": 0,
+      "elapsed_seconds": 0.007,
+      "stdout": "{\"passed\":true,\"ordinary_capture_refused\":true,\"native_transition_refused\":true,\"runtime_admitted\":false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "directory-build",
+      "command": [
+        "sh",
+        "tests/build-native-generation-transition.sh",
+        "/workspace/scratch/4008a53b65c5/native-directory-transition-consumer"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "environment": {
+        "CXX": "g++"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 11.047,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "directory-ordinary-refusal",
+      "command": [
+        "timeout",
+        "-s",
+        "KILL",
+        "30",
+        "/workspace/scratch/4008a53b65c5/native-directory-transition-consumer",
+        "--ordinary-refusal"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "environment": {},
+      "exit_code": 0,
+      "elapsed_seconds": 0.007,
+      "stdout": "PASS actual ordinary captureAndDrop refusal; native-root success remains untested\n",
+      "stderr": ""
+    }
+  ]
+}

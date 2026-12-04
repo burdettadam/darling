@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py"
+  ],
+  "elapsed_seconds": 1.935,
+  "exit_code": 0,
+  "root_parent": "0dc0008b74d218d5476725d2720e41408b5b8252",
+  "scope": "Local VM and native harness contracts only; no native-root capture claimed",
+  "server": "49bbe701d0b12df9a74fff9b4d27a5035c7d55d2",
+  "source_sha256_after": {
+    "README.md": "48b3d16ad0b9577a744330b7219e88fe9d750231f0351a8cdbac38ce3210fdff",
+    "authority.py": "a91898d2d9a4e871b123edf37723173e36e8f65720a16ea02a8c60e8cab6e6a9",
+    "test-vm-contract.py": "fa20f7d33775cc46c80296d8c295403031456257634621787d108def04b80f7d",
+    "vm-guest.py": "c171ec869c1118ec42a64cfedb6bfe726717f28114d44293798e0ce35b4d9e1c",
+    "vm-run.py": "11031ef5c745cfa7cbf7f13b355b1be29c970e4028a8f6ffcc9d96b30118e4d3"
+  },
+  "source_sha256_before": {
+    "README.md": "48b3d16ad0b9577a744330b7219e88fe9d750231f0351a8cdbac38ce3210fdff",
+    "authority.py": "a91898d2d9a4e871b123edf37723173e36e8f65720a16ea02a8c60e8cab6e6a9",
+    "test-vm-contract.py": "fa20f7d33775cc46c80296d8c295403031456257634621787d108def04b80f7d",
+    "vm-guest.py": "c171ec869c1118ec42a64cfedb6bfe726717f28114d44293798e0ce35b4d9e1c",
+    "vm-run.py": "11031ef5c745cfa7cbf7f13b355b1be29c970e4028a8f6ffcc9d96b30118e4d3"
+  },
+  "source_stable": true,
+  "stderr": "..............s\n----------------------------------------------------------------------\nRan 15 tests in 1.772s\n\nOK (skipped=1)\n",
+  "stdout": ""
+}

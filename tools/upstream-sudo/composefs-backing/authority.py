@@ -13,7 +13,9 @@ from pathlib import Path
 import platform
 import re
 import resource
+import signal
 import stat
+import subprocess
 import sys
 import tempfile
 
@@ -71,6 +73,53 @@ def validate_observations(value, entry_counts, *, withdrawal=False):
                 'shared_paths_and_descriptions', 'cross_generation_refused', 'policy_only_isolation',
                 'old_description_lifetime')) and type(value.get('native_fid_collision_observed')) is bool,
             'authority did not demonstrate every required policy, identity and lifetime join')
+
+
+def validate_transition_observations(value, entry_count):
+    require(isinstance(value, dict) and value.get('runtime_admitted') is False and
+            value.get('production_startup') is False and type(value.get('checks')) is int and
+            value['checks'] > 0 and type(value.get('entry_count')) is int and
+            value['entry_count'] == entry_count and type(value.get('idle_backing_descriptors')) is int and
+            value['idle_backing_descriptors'] == 1 and all(value.get(key) is True for key in
+                ('descriptors_retired', 'explicit_guest_policy_enforced', 'shared_paths_and_descriptions',
+                 'native_transition_completed', 'signal_mask_restored')),
+            'capture/drop component did not demonstrate every required transition and authority behavior')
+
+
+def terminal_transition(command, environment, *, seconds=15):
+    """Observe the fixed wrong-image transition's terminal failure and reap it."""
+    require(0 < seconds <= 15, 'invalid terminal transition deadline')
+    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        env=environment, cwd='/', close_fds=True, bufsize=0)
+    descriptor, reaped = None, False
+    try:
+        descriptor = os.pidfd_open(process.pid)
+        output, error = process.communicate(timeout=seconds)
+        reaped = True
+        require(len(output) <= 65536 and len(error) <= 65536, 'terminal transition output exceeds bound')
+        require(process.returncode == 71 and not output,
+                'wrong-image transition did not terminate with EX_OSERR before readiness')
+        return {'wrong_image_digest': True, 'returncode': process.returncode,
+                'stdout': output.decode(), 'stderr': error.decode(), 'child_reaped': True,
+                'runtime_admitted': False, 'production_startup': False}
+    finally:
+        try:
+            if not reaped:
+                if process.poll() is None:
+                    try:
+                        if descriptor is None:
+                            process.kill()
+                        else:
+                            signal.pidfd_send_signal(descriptor, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                process.communicate(timeout=5)
+        finally:
+            if descriptor is not None:
+                os.close(descriptor)
+            for stream in (process.stdout, process.stderr):
+                if stream is not None:
+                    stream.close()
 
 
 def selected_policy(generation, destination):
@@ -155,12 +204,16 @@ def prepare(root, checkout, payload, commands):
     return result
 
 
-def observe_actor(initial, roots, uid, gid):
+def observe_actor(initial, roots, uid, gid, *, native_transition=False):
+    expected = 1 if native_transition else 2
+    require(len(roots) == expected and (initial.get('native_transition') is True if native_transition
+            else 'native_transition' not in initial), 'consumer readiness mode differs from selected component')
     retained = initial.get('root_fds')
-    require(isinstance(retained, list) and len(retained) == 2 and len(set(retained)) == 2 and
+    require(isinstance(retained, list) and len(retained) == expected and len(set(retained)) == expected and
             all(type(value) is int and value > 2 for value in retained) and
-            initial.get('root_fd') == retained[0] and initial.get('retained_descriptors') == 2 and
-            initial.get('dumpable') == 0, 'consumer did not retain exactly two confined root capabilities')
+            initial.get('root_fd') == retained[0] and type(initial.get('retained_descriptors')) is int and
+            initial['retained_descriptors'] == expected and initial.get('dumpable') == 0,
+            'consumer did not retain the exact selected confined root capabilities')
     base = Path('/proc') / str(initial['host_pid']) / 'fd'
     observed = sorted(int(name) for name in os.listdir(base))
     require(observed == sorted([0, 1, 2] + retained), 'consumer retained unexpected descriptors before release')
@@ -169,14 +222,14 @@ def observe_actor(initial, roots, uid, gid):
     siblings = []
     for root, descriptor in zip(roots, retained):
         siblings.append(native.sibling(uid, gid, root, {**initial, 'root_fd': descriptor}))
-    return {'descriptors': observed, 'root_targets': targets, 'backing_roots': 2,
+    return {'descriptors': observed, 'root_targets': targets, 'backing_roots': expected,
             'no_data_descriptor_before_release': True, 'siblings': siblings}
 
 
 def namespace_run(root, fixture, uid, gid):
     result = {'status': 'failed', 'all_children_reaped': False, 'mounts_removed': False,
               'private_proc_verified': False, 'private_proc_removed': False,
-              'authority_joined': False, 'commands': [], **backing.UNQUALIFIED}
+              'authority_joined': False, 'capture_drop_joined': False, 'commands': [], **backing.UNQUALIFIED}
     mounted, inherited, inherited_mount = [], None, None
     try:
         inherited, inherited_mount = backing.private_proc(result)
@@ -231,12 +284,22 @@ def namespace_run(root, fixture, uid, gid):
         lost = result['confinement_loss_actor']['observations']
         validate_observations(lost, entry_counts, withdrawal=True)
         result['confinement_loss_continuous_confidentiality_claimed'] = False
-        # The trusted supervisor retains attached mounts until both consumers
+        transition = [fixture['runtime']['loader'], '--library-path', fixture['runtime']['library_path'],
+                      str(fixture['consumer']), '--native-transition'] + arguments[:6] + [str(uid), str(gid)]
+        result['transition_command'] = transition
+        transition_observer = lambda actor: observe_actor(actor, roots[:1], uid, gid, native_transition=True)
+        result['capture_drop_actor'] = native.child(
+            lambda: os.execve(transition[0], transition, environment), uid, gid, transition_observer)
+        validate_transition_observations(result['capture_drop_actor']['observations'], entry_counts[0])
+        wrong_image = transition + ['--wrong-image-digest']
+        result['wrong_image_command'] = wrong_image
+        result['wrong_image_actor'] = terminal_transition(wrong_image, environment)
+        # The trusted supervisor retains attached mounts until all consumers
         # have retired; no detached-root-only GC guarantee is claimed.
         for target in reversed(roots):
             backing.unmount(target, mounted)
         result.update(authority_joined=True, status='completed')
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result.update(status='blocked' if isinstance(error, native.Blocked) else 'failed',
                       error=type(error).__name__ + ': ' + str(error))
     finally:
@@ -264,6 +327,8 @@ def namespace_run(root, fixture, uid, gid):
             except (OSError, ValueError) as error:
                 result.update(status='failed', cleanup_error='private procfs: ' + str(error))
             os.close(inherited)
+    result['capture_drop_joined'] = result['status'] == 'completed' and all(result[key] is True for key in
+        ('authority_joined', 'mounts_removed', 'all_children_reaped', 'private_proc_verified', 'private_proc_removed'))
     backing.compact_command_duplicates(result)
     require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
     return result
@@ -277,6 +342,7 @@ def run(args):
         'payload_sha256': args.payload_sha256, 'actor_uid': args.actor_uid, 'actor_gid': args.actor_gid,
         'root_fixture_removed': False, 'all_children_reaped': False, 'outer_mounts_unchanged': False,
         'private_proc_verified': False, 'private_proc_removed': False, 'authority_joined': False,
+        'capture_drop_joined': False,
         **backing.UNQUALIFIED}
     root, pin = None, None
     try:
@@ -348,7 +414,7 @@ def run(args):
         result['status'] = result['authority']['status']
         require(result['authority'].get('mounts_removed') is True and result['all_children_reaped'] and
                 result['private_proc_verified'] and result['private_proc_removed'], 'authority cleanup is incomplete')
-    except (OSError, ValueError, TypeError, KeyError) as error:
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         result.update(status='blocked' if root is None or isinstance(error, native.Blocked) else 'failed',
                       error=type(error).__name__ + ': ' + str(error))
     finally:
@@ -359,6 +425,10 @@ def run(args):
             except (OSError, ValueError) as error:
                 result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
             os.close(pin)
+    result['capture_drop_joined'] = result['status'] == 'completed' and \
+        result.get('authority', {}).get('capture_drop_joined') is True and all(result[key] is True for key in
+            ('root_fixture_removed', 'all_children_reaped', 'outer_mounts_unchanged',
+             'private_proc_verified', 'private_proc_removed'))
     return result
 
 

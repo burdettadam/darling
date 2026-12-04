@@ -3,9 +3,11 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -46,7 +48,7 @@ def receipt(value):
     result.update({key: True for key in ('root_fixture_removed', 'all_children_reaped',
                    'outer_mounts_unchanged', 'private_proc_verified', 'private_proc_removed')})
     if value.get('mode') == 'authority':
-        result.update(kind='darling-composefs-authority-native', authority_joined=True,
+        result.update(kind='darling-composefs-authority-native', authority_joined=True, capture_drop_joined=True,
             server_commit=value['authority']['server_commit'],
             authority_source_digest=value['authority']['source_digest'],
             consumer_sha256=value['authority']['consumer_sha256'])
@@ -89,6 +91,7 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(result['error'], 'ValueError: ' + ('test stopped before native build'
                 if allowed else 'upstream helper selected production activation'))
             self.assertFalse(result['authority_joined'])
+            self.assertFalse(result['capture_drop_joined'])
             self.assertFalse(result['runtime_admitted'])
 
     def test_native_schema_remains_accepted(self):
@@ -149,12 +152,27 @@ class ContractTests(unittest.TestCase):
         for evidence, value in ((receipt(native), authority), (receipt(authority), native)):
             with self.assertRaises(ValueError):
                 api.verify_native(evidence, value)
-        for field, replacement in (('authority_joined', False), ('consumer_sha256', '0' * 64),
+        for field, replacement in (('authority_joined', False), ('capture_drop_joined', False),
+                                    ('authority_joined', 1), ('capture_drop_joined', 1),
+                                    ('consumer_sha256', '0' * 64),
                                     ('authority_source_digest', '0' * 64), ('server_commit', '0' * 40)):
             evidence = receipt(authority)
             evidence[field] = replacement
             with self.subTest(field=field), self.assertRaises(ValueError):
                 api.verify_native(evidence, authority)
+
+    def test_capture_drop_requires_completed_evidence_and_literal_booleans(self):
+        value = contract(True)
+        for status in ('failed', 'blocked'):
+            evidence = {**receipt(value), 'status': status, 'authority_joined': False, 'capture_drop_joined': False}
+            api.verify_native(evidence, value)
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                api.verify_native({**evidence, 'capture_drop_joined': True}, value)
+        for field in ('authority_joined', 'capture_drop_joined'):
+            for replacement in (None, 0, 1, 'true'):
+                evidence = {**receipt(value), field: replacement}
+                with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
+                    api.verify_native(evidence, value)
 
     def test_authority_completion_never_promotes_wider_qualification_or_hides_cleanup(self):
         value = contract(True)
@@ -209,6 +227,63 @@ class ContractTests(unittest.TestCase):
         for field in ('confinement_loss_refused', 'sticky_withdrawal', 'descriptors_retired'):
             with self.subTest(withdrawal=field), self.assertRaises(ValueError):
                 controller.validate_observations({**withdrawn, field: False}, [18, 18], withdrawal=True)
+
+    def test_transition_receipt_requires_policy_drop_and_retirement_without_startup_promotion(self):
+        controller = api.authority_controller()
+        value = {'checks': 123, 'entry_count': 18, 'descriptors_retired': True,
+            'idle_backing_descriptors': 1, 'explicit_guest_policy_enforced': True,
+            'shared_paths_and_descriptions': True, 'native_transition_completed': True,
+            'signal_mask_restored': True, 'runtime_admitted': False, 'production_startup': False}
+        controller.validate_transition_observations(value, 18)
+        for field in value:
+            incomplete = dict(value)
+            del incomplete[field]
+            with self.subTest(missing=field), self.assertRaises(ValueError):
+                controller.validate_transition_observations(incomplete, 18)
+        for field, replacement in (('checks', True), ('entry_count', 17), ('entry_count', True),
+                ('idle_backing_descriptors', True), ('idle_backing_descriptors', 2),
+                ('native_transition_completed', 1), ('signal_mask_restored', False),
+                ('runtime_admitted', 0), ('production_startup', True)):
+            with self.subTest(invalid=field, replacement=replacement), self.assertRaises(ValueError):
+                controller.validate_transition_observations({**value, field: replacement}, 18)
+
+    def test_single_root_readiness_is_bound_to_the_transition_mode(self):
+        controller = api.authority_controller()
+        root = Path('/private/selected-composefs')
+        initial = {'ready': True, 'host_pid': 123, 'root_fd': 7, 'root_fds': [7],
+                   'retained_descriptors': 1, 'dumpable': 0, 'native_transition': True}
+        with patch.object(controller.os, 'listdir', return_value=['0', '1', '2', '7']), \
+                patch.object(controller.os, 'readlink', return_value=str(root)), \
+                patch.object(controller.native, 'sibling', return_value={'denied': True}) as sibling:
+            observed = controller.observe_actor(initial, [root], 1001, 1001, native_transition=True)
+            self.assertEqual(observed['backing_roots'], 1)
+            self.assertEqual(observed['descriptors'], [0, 1, 2, 7])
+            sibling.assert_called_once_with(1001, 1001, root, initial)
+            for changed in ({**initial, 'native_transition': 1}, {**initial, 'retained_descriptors': True},
+                            {**initial, 'root_fds': [7, 8]}, {**initial, 'root_fd': 8}):
+                with self.subTest(readiness=changed), self.assertRaises(ValueError):
+                    controller.observe_actor(changed, [root], 1001, 1001, native_transition=True)
+            with self.assertRaises(ValueError):
+                controller.observe_actor(initial, [root], 1001, 1001)
+
+    def test_terminal_transition_reaps_and_requires_exact_exit_without_readiness(self):
+        controller = api.authority_controller()
+        environment = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'LANG': 'C'}
+        command = [sys.executable, '-I', '-B', '-c', 'import sys; sys.exit(71)']
+        result = controller.terminal_transition(command, environment)
+        self.assertEqual(result['returncode'], 71)
+        self.assertTrue(result['child_reaped'])
+        self.assertEqual(result['stdout'], '')
+        for code in ('import sys; sys.exit(0)', 'import sys; print("ready"); sys.exit(71)'):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                controller.terminal_transition(command[:-1] + [code], environment)
+        with tempfile.TemporaryDirectory() as directory:
+            marker = Path(directory) / 'pid'
+            code = 'import os,pathlib,sys,time; pathlib.Path(sys.argv[1]).write_text(str(os.getpid())); time.sleep(30)'
+            with self.assertRaises(subprocess.TimeoutExpired):
+                controller.terminal_transition(command[:-1] + [code, str(marker)], environment, seconds=1)
+            with self.assertRaises(ProcessLookupError):
+                os.kill(int(marker.read_text()), 0)
 
     def test_reused_fixture_id_preserves_original_publication_and_exact_policy(self):
         controller = api.authority_controller()

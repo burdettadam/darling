@@ -134,11 +134,31 @@ after selecting B for new path operations. A separate actor deliberately loses
 confinement and must remain withdrawn after restoring dumpability for cleanup.
 All actor descriptors retire before the supervisor normally unmounts both views.
 
+The same source-bound executable also runs a separate single-generation native
+capture/drop component against A while those mounts remain attached. Its
+`--native-transition` path uses the shared ordered credential transition and
+performs protected capture during that transition. After the permanent native
+drop, the supervisor independently checks the ordinary identity, single retained
+root descriptor and sibling denials before allowing the shared authority/path/
+description checks. The actor also reports signal-mask restoration and complete
+descriptor retirement. A separate wrong-image-digest invocation must terminate
+with `EX_OSERR` (71), emit no readiness or other stdout, and be reaped within its
+fixed deadline. It cannot return a usable capture or proceed to guest operations.
+
+`capture_drop_joined` is a separate component outcome in the native, VM and host
+receipts. It stays false unless both transition controls and their required
+cleanup pass; completed authority runs require it and `authority_joined` to be
+literal `true` values. This is a component transition under the fixture's trusted
+mount owner. It supplies no production selector or whole-startup ownership.
+
 The fixture keeps its mounts attached and does not rerun the upstream GC study.
-It proves no detached-root lifetime, uninterrupted privileged startup transition,
-public guest syscall route, set-ID exec admission, production activation or sudo
-qualification. The Process fixture uses the existing bounded lifetime seam; it
-does not convert development handle serials into guest file descriptors.
+The two-image actors retain their original capture-before-ID-change scope; the
+new transition is measured independently. Neither supplies detached-root lifetime,
+the complete production startup lifecycle, a public guest syscall route, set-ID
+exec admission, production activation or sudo qualification. All existing wider
+qualification fields remain false. The Process fixture uses the existing bounded
+lifetime seam; it does not convert development handle serials into guest file
+descriptors.
 
 Focused ordinary checks are:
 

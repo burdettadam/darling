@@ -1,0 +1,210 @@
+{
+  "authority_joined": false,
+  "authority_source_digest": "643676fec3e6529babc4b436d76f7e759da759dd15792972e6ae5a5c5cc4a1e8",
+  "binaries_preserved": false,
+  "cleanup": {
+    "all_children_reaped": true,
+    "outer_mounts_unchanged": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true,
+    "root_fixture_removed": true
+  },
+  "completed_policy_publications": 3,
+  "consumer_sha256": "bfb3637602949afc17535449fc339173d1eb0f45532c80c21c5afb26ed7920d8",
+  "failure": "KeyError: 'profile'",
+  "failure_stage": "flat profile response consumed before build/mount/capture",
+  "format": 1,
+  "full_job_log_preserved": false,
+  "guest_status": "failed",
+  "guest_stdout_and_stderr_match_report": true,
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 17964,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "5410dfa85f591023c2ee627990809278c5ca57230b97499dcd6e4b4ca65269e6",
+      "transport_match": true
+    },
+    {
+      "bytes": 17128,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "c1f0fb17034619e50c6f0d6ea8e05caf1d140900154baa079d312459bacbcd8f",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 15080,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "d33cfdb073ef49a3d8046bec444567ce629c6cbf8d333fa46ea22c03a05c8d83",
+      "transport_match": true
+    },
+    {
+      "bytes": 15080,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "d33cfdb073ef49a3d8046bec444567ce629c6cbf8d333fa46ea22c03a05c8d83",
+      "transport_match": true
+    },
+    {
+      "bytes": 2509,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17",
+      "transport_match": true
+    },
+    {
+      "bytes": 2509,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17",
+      "transport_match": true
+    }
+  ],
+  "host_cleanup": {
+    "host_mounts_unchanged": true,
+    "preparation_cleanup_observed": true,
+    "qemu_process_reaped": true
+  },
+  "host_status": "failed",
+  "inventory_comparison": "Exact UTF-8 JSON bytes and final newline compared in original decoded GitHub job log.",
+  "inventory_deduplication": [
+    {
+      "bytes": 15080,
+      "identical_originals": [
+        "sources-after.json",
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 6479,
+      "identical_originals": [
+        "tools-after.json"
+      ],
+      "preserved": "tools-before.json"
+    },
+    {
+      "bytes": 2509,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "namespace_cleanup": {
+    "all_children_reaped": true,
+    "mounts_removed": true,
+    "namespace_reaped": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true
+  },
+  "native_status": "failed",
+  "observed_kernel": "7.3.7-070307-generic",
+  "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+  "preserved_files": [
+    {
+      "bytes": 1423,
+      "path": "build-report.json",
+      "sha256": "4ace37d6ca4b6f225a8200d50abea15992c68b692efda2179335c9991df274df"
+    },
+    {
+      "bytes": 17964,
+      "guest_transport_match": true,
+      "path": "guest/guest-report.json",
+      "sha256": "5410dfa85f591023c2ee627990809278c5ca57230b97499dcd6e4b4ca65269e6"
+    },
+    {
+      "bytes": 17128,
+      "guest_transport_match": true,
+      "path": "guest/native.json",
+      "sha256": "c1f0fb17034619e50c6f0d6ea8e05caf1d140900154baa079d312459bacbcd8f"
+    },
+    {
+      "bytes": 0,
+      "guest_transport_match": true,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2509,
+      "guest_transport_match": true,
+      "path": "guest/tools-before.json",
+      "sha256": "86a0f1832453750446f818866ed5e046abc6a52fa191bf7fc35804f1bc595a17"
+    },
+    {
+      "bytes": 18869,
+      "path": "guest-input.json",
+      "sha256": "bd3d0e6478125c62941f19a0d35c43c8d5cf79cfd19e94bc31184f503cdb55f4"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 19483,
+      "path": "report.json",
+      "sha256": "a84d0f74ac7b5470812eba57bbdad342eab93cb57fd2affd9f40b17a30bd980b"
+    },
+    {
+      "bytes": 15080,
+      "path": "sources-before.json",
+      "sha256": "d33cfdb073ef49a3d8046bec444567ce629c6cbf8d333fa46ea22c03a05c8d83"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 2330,
+      "path": "workflow.json",
+      "sha256": "f1613ce80c11148913112c3bbde7c7efe922e673e133b3e320283cb3f4121706"
+    }
+  ],
+  "probe_runtime_sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3",
+  "probe_sha256": "79023f63cbdadf9926313a5c108a71aef33b66d356158d148f53043be386f0d8",
+  "profile_command_completed": true,
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_verification": "passed",
+  "root_commit": "9c2e0c133cb0b84b9ee1dadadfa3b38e31b39d59",
+  "root_server_gitlink_matches": true,
+  "runtime_outcome": "failed",
+  "server_commit": "d74277ce65b9cc3c8006c635261476c00e4127e3",
+  "source_digest": "eebe1f636747b327814a6f772352aeaeaa72fbb020586a4f00e2285a24536727",
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "root": 35,
+    "server": 77
+  },
+  "stable_inputs": {
+    "authority_source_stable": true,
+    "base_and_boot_artifacts_stable": true,
+    "consumer_stable": true,
+    "source_stable": true,
+    "tools_stable": true
+  },
+  "workflow_attempt": 1,
+  "workflow_job": 145325496001,
+  "workflow_run": 47414213223
+}
