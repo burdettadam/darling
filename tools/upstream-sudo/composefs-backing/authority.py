@@ -40,7 +40,9 @@ MAX_CONSUMER = source_api.MAX_CONSUMER
 SOURCE_FILES = tuple(name for name in source_api.SOURCE_FILES if name not in (
     'tests/host/erofs_authority_test.cpp', 'tests/build-erofs-authority.sh')) + (
     'tests/host/composefs_authority_test.cpp', 'tests/build-composefs-authority.sh',
-    'src/startup-composefs-generation.cpp')
+    'src/startup-composefs-generation.cpp', 'src/startup-composefs-coordinator.cpp',
+    'src/darlingserver.cpp', 'CMakeLists.txt', 'tests/run-startup-composefs-coordinator.sh',
+    'tests/host/startup_composefs_coordinator_test.cpp', 'tests/host/startup_composefs_helper_test.c')
 SOURCE_DIRECTORIES = source_api.SOURCE_DIRECTORIES
 COLLIDING_GENERATION = 'c' * 32
 
@@ -231,7 +233,7 @@ def namespace_run(root, fixture, uid, gid):
     result = {'status': 'failed', 'all_children_reaped': False, 'mounts_removed': False,
               'private_proc_verified': False, 'private_proc_removed': False,
               'authority_joined': False, 'capture_drop_joined': False, 'startup_owner_joined': False,
-              'source_fd_contract_joined': False,
+              'source_fd_contract_joined': False, 'startup_coordinator_joined': False,
               'commands': [], **backing.UNQUALIFIED}
     mounted, inherited, inherited_mount = [], None, None
     try:
@@ -244,7 +246,8 @@ def namespace_run(root, fixture, uid, gid):
         built = probe.call('build', repo, generations['a']['tree'], generations['b']['tree'])
         result.update(profile=profile, build=built, mounts={}, image_native={})
         source_fd = load('composefs_source_fd_contract', HERE / 'source-fd.py')
-        result['source_fd_contract'] = source_fd.run_cases(root, probe, repo, built['images']['a'], mounted)
+        result['source_fd_contract'] = source_fd.run_cases(root, probe, repo, built['images']['a'], mounted,
+            mount_helper=fixture['mount_helper'], helper_sha256=fixture['mount_helper_sha256'])
         source_fd.validate_result(result['source_fd_contract'])
         roots = [root / 'mounted-a', root / 'mounted-b']
         arguments = []
@@ -342,6 +345,8 @@ def namespace_run(root, fixture, uid, gid):
         result.get('startup', {}).get('startup_owner_joined') is True
     result['source_fd_contract_joined'] = result['startup_owner_joined'] and \
         result.get('source_fd_contract', {}).get('source_fd_contract_joined') is True
+    result['startup_coordinator_joined'] = result['source_fd_contract_joined'] and \
+        result.get('startup', {}).get('startup_coordinator_joined') is True
     backing.compact_command_duplicates(result)
     require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
     return result
@@ -351,11 +356,13 @@ def run(args):
     result = {'kind': 'darling-composefs-authority-native', 'status': 'blocked', 'nonce': args.nonce,
         'source_digest': args.source_digest, 'authority_source_digest': args.authority_source_digest,
         'server_commit': args.server_commit, 'consumer_sha256': args.consumer_sha256,
+        'mount_helper_sha256': args.mount_helper_sha256,
         'probe_sha256': args.probe_sha256, 'probe_runtime_sha256': args.probe_runtime_sha256,
         'payload_sha256': args.payload_sha256, 'actor_uid': args.actor_uid, 'actor_gid': args.actor_gid,
         'root_fixture_removed': False, 'all_children_reaped': False, 'outer_mounts_unchanged': False,
         'private_proc_verified': False, 'private_proc_removed': False, 'authority_joined': False,
         'capture_drop_joined': False, 'startup_owner_joined': False, 'source_fd_contract_joined': False,
+        'startup_coordinator_joined': False,
         **backing.UNQUALIFIED}
     root, pin = None, None
     try:
@@ -366,7 +373,8 @@ def run(args):
         require(args.actor_uid == args.actor_gid == 1001 and re.fullmatch('[0-9a-f]{32}', args.nonce) and
                 re.fullmatch('[0-9a-f]{40}', args.server_commit) and all(re.fullmatch('[0-9a-f]{64}', value) for value in
                     (args.source_digest, args.authority_source_digest, args.consumer_sha256, args.probe_sha256,
-                     args.probe_runtime_sha256, args.payload_sha256)), 'invalid fixed authority invocation')
+                     args.probe_runtime_sha256, args.mount_helper_sha256, args.payload_sha256)),
+                'invalid fixed authority invocation')
         for kind in ('uid', 'gid'):
             require(Path('/proc/self/' + kind + '_map').read_text().split() == ['0', '0', '4294967295'],
                     'authority requires complete native identity maps')
@@ -379,6 +387,9 @@ def run(args):
                 sha256(encoded(authority_before)) == args.authority_source_digest, 'authority source binding differs')
         payload = read_regular(args.payload, 1024**2)
         consumer = read_regular(args.consumer, MAX_CONSUMER)
+        helper = read_regular(args.mount_helper, backing.MAX_PROBE)
+        require(sha256(helper) == args.mount_helper_sha256, 'dedicated mount helper differs')
+        backing.vm.static_helper_elf(helper)
         probe_raw = read_regular(args.probe, backing.MAX_PROBE)
         runtime_raw = read_regular(args.probe_runtime)
         runtime = json.loads(runtime_raw)
@@ -397,9 +408,12 @@ def run(args):
         commands = []
         fixture = prepare(root, args.checkout, payload, commands)
         fixture.update(runtime=runtime, probe=root / 'code/composefs-probe',
+                       mount_helper=root / 'code/darling-composefs-mount',
+                       mount_helper_sha256=args.mount_helper_sha256,
                        consumer=root / 'code/composefs-authority-consumer')
         shared.write_new(fixture['probe'], probe_raw, 0o555)
         shared.write_new(fixture['consumer'], consumer, 0o555)
+        shared.write_new(fixture['mount_helper'], helper, 0o555)
         result['publications'] = {label: row['publication'] for label, row in fixture['generations'].items()}
         result['selections'] = {label: {key: str(value) if isinstance(value, Path) else value
             for key, value in row['selection'].items()} for label, row in fixture['generations'].items()}
@@ -415,6 +429,7 @@ def run(args):
         require(backing.vm.source_inventory(args.checkout, committed=False, authority=True) == before and
                 source_files(args.checkout) == authority_before and
                 sha256(read_regular(args.consumer, MAX_CONSUMER)) == args.consumer_sha256 and
+                sha256(read_regular(args.mount_helper, backing.MAX_PROBE)) == args.mount_helper_sha256 and
                 sha256(read_regular(args.probe, backing.MAX_PROBE)) == args.probe_sha256,
                 'authority sources or executables changed')
         result['outer_mounts_unchanged'] = Path('/proc/self/mountinfo').read_bytes() == outer
@@ -446,17 +461,19 @@ def run(args):
         result.get('authority', {}).get('startup_owner_joined') is True
     result['source_fd_contract_joined'] = result['startup_owner_joined'] and \
         result.get('authority', {}).get('source_fd_contract_joined') is True
+    result['startup_coordinator_joined'] = result['source_fd_contract_joined'] and \
+        result.get('authority', {}).get('startup_coordinator_joined') is True
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('checkout', 'payload', 'consumer', 'probe', 'probe-runtime'):
+    for name in ('checkout', 'payload', 'consumer', 'probe', 'probe-runtime', 'mount-helper'):
         parser.add_argument('--' + name, type=Path, required=True)
     for name in ('actor-uid', 'actor-gid'):
         parser.add_argument('--' + name, type=int, required=True)
     for name in ('nonce', 'source-digest', 'payload-sha256', 'authority-source-digest',
-                 'consumer-sha256', 'server-commit', 'probe-sha256', 'probe-runtime-sha256'):
+                 'consumer-sha256', 'server-commit', 'probe-sha256', 'probe-runtime-sha256', 'mount-helper-sha256'):
         parser.add_argument('--' + name, required=True)
     result = run(parser.parse_args())
     sys.stdout.buffer.write(encoded(result))

@@ -1,0 +1,21 @@
+{
+  "status": 0,
+  "elapsed_seconds": 1.5063769809985388,
+  "command": [
+    "/workspace/scratch/4008a53b65c5/recovery/rust-1.100.1/bin/cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--bin",
+    "darling-composefs-mount",
+    "--config",
+    "patch.\"https://github.com/composefs/composefs-rs\".composefs.path=\"/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs\"",
+    "--config",
+    "patch.\"https://github.com/composefs/composefs-rs\".composefs-ioctls.path=\"/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs-ioctls\"",
+    "--manifest-path",
+    "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/probe/Cargo.toml"
+  ],
+  "log": "/workspace/scratch/4008a53b65c5/recovery/mount-helper-unit.log"
+}

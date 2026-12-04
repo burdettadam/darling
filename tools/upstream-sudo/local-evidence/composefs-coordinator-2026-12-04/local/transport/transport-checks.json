@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py"
+  ],
+  "baseline_root_commit": "a99de46ab93222e2fa2916b59a33e99d5f652930",
+  "elapsed_seconds": 2.173,
+  "format": 1,
+  "helper": {
+    "bytes": 9074064,
+    "elf": {
+      "class": "ELF64",
+      "interpreter": false,
+      "machine": "x86-64",
+      "needed": [],
+      "type": "static-pie"
+    },
+    "sha256": "63ee279396525e4096b6e1a1247c4ac8d0f397fcca700ebacb40ba28085d48b1"
+  },
+  "kind": "darling-composefs-coordinator-transport-local-checks",
+  "log_sha256": "540d05fb840ade8a15692eb69bf5ac346f9665cfca44c260582a765ed16709e4",
+  "native_vm_executed": false,
+  "returncode": 0,
+  "scope": "20 contract tests; existing host runtime-loader prerequisite may skip locally; source-bound native VM remains required.",
+  "uid": 1000,
+  "working_sources_sha256": {
+    "authority.py": "dc78526ffb4071b7dbbcc2b9cbd49e23e596505f5c2857fa9d59b1c761723073",
+    "test-vm-contract.py": "8efdefb1bed2bfd71b81a62778b203eb83546b2aee4ffc9b46d740cb852d7064",
+    "vm-guest.py": "6ae569677657ec7ad76439afb8365201cd79bd88515e3f3ba11ccd491ac60cd9",
+    "vm-prepare.py": "3d9c905c8bf05af3bd4559b29065c214b1d91356ebbcfb18d66ed0d4773de282",
+    "vm-run.py": "20ee8b775ec6ab60103fb137679bc6841814fabba4fd4fff0c74743d51055c7b"
+  }
+}

@@ -1,12 +1,8 @@
 //! Bounded caller of pinned upstream Composefs APIs for the Linux VM comparison.
 
-mod kernel;
-
 use std::collections::HashSet;
 use std::ffi::OsStr;
 use std::fs::{self, File};
-use std::io::Read;
-use std::os::fd::OwnedFd;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -14,17 +10,13 @@ use std::time::Instant;
 
 use anyhow::{Context, Result, bail, ensure};
 use composefs::erofs::format::{FormatConfig, FormatVersion};
-use composefs::erofs::reader::Image;
 use composefs::fs::{HardlinkBehavior, ObjectStore, ReadFilesystemOpts, read_filesystem_with_opts};
 use composefs::fsverity::{Algorithm, FsVerityHashValue, Sha256HashValue};
-use composefs::mount::{MountOptions, mount_at};
-use composefs::repository::{IntegrityPolicy, Repository, RepositoryConfig, VerityState};
+use composefs::repository::{IntegrityPolicy, RepositoryConfig, VerityState};
 use rustix::fs::{AtFlags, CWD, FlockOperation, Mode, OFlags, flock, open, unlinkat};
 use serde_json::{Value, json};
 
-type Repo = Repository<Sha256HashValue>;
-const REVISION: &str = "9e20e108876790b34500e24607a76ff2e5377fc5";
-const MAX_IMAGE_BYTES: u64 = 8 * 1024 * 1024;
+use composefs_probe::{Repo, REVISION, explicit_secure, inspect_file, mount, native_errno, open_repository, verified_image};
 const MAX_INVENTORY_ENTRIES: usize = 4096;
 
 fn profile() -> Value {
@@ -59,48 +51,8 @@ fn digest_argument(value: &OsStr) -> Result<Sha256HashValue> {
     Sha256HashValue::from_hex(text).context("parsing expected fs-verity digest")
 }
 
-fn explicit_secure(repo: &mut Repo) -> Result<()> {
-    repo.set_integrity_policy(IntegrityPolicy::Explicit(VerityState::Enabled))?;
-    ensure!(repo.metadata().algorithm == Algorithm::SHA256, "repository algorithm differs from fixed profile");
-    ensure!(repo.format_config() == FormatConfig::single(FormatVersion::V1), "repository format differs from V1-only profile");
-    Ok(())
-}
-
-fn open_repository(path: &Path) -> Result<Repo> {
-    let mut repo = Repo::open_path(CWD, path).context("opening investigation repository")?;
-    explicit_secure(&mut repo)?;
-    Ok(repo)
-}
-
 fn image_path(repo_path: &Path, digest: &Sha256HashValue) -> PathBuf {
     repo_path.join("objects").join(digest.to_object_pathname())
-}
-
-fn inspect_file(file: &File) -> Result<Value> {
-    ensure!(file.metadata()?.is_file(), "verity observation requires a regular file");
-    kernel::verity_observation(file)
-}
-
-fn verified_image(repo: &Repo, digest: &Sha256HashValue) -> Result<Value> {
-    let (fd, verified) = repo.open_digest(digest).context("opening selected image by digest")?;
-    ensure!(verified, "strict image selection returned an unverified image");
-    let mut file = File::from(fd);
-    let verity = inspect_file(&file)?;
-    ensure!(verity["digest"] == digest.to_hex(), "measured image identity differs from selection");
-    ensure!(file.metadata()?.len() <= MAX_IMAGE_BYTES, "image exceeds investigation bound");
-    let mut bytes = Vec::new();
-    file.by_ref().take(MAX_IMAGE_BYTES + 1).read_to_end(&mut bytes)?;
-    ensure!(bytes.len() as u64 <= MAX_IMAGE_BYTES, "image grew beyond bound");
-    let image = Image::open_max_size(&bytes, MAX_IMAGE_BYTES as usize)?.restrict_to_composefs()?;
-    ensure!(image.header.composefs_version.get() == 1, "actual image format is not V1");
-    ensure!(image.block_size == 4096, "actual EROFS block size is not 4096");
-    image.fsck_metadata().context("checking image metadata")?;
-    Ok(json!({
-        "digest": digest.to_hex(),
-        "size": bytes.len(),
-        "verity": verity,
-        "format": {"composefs_version": 1, "erofs_block_size": image.block_size},
-    }))
 }
 
 fn external_objects(repo: &Repo, path: &Path, digest: &Sha256HashValue) -> Result<Vec<Value>> {
@@ -191,29 +143,6 @@ fn build(repo_path: &Path, a: &Path, b: &Path) -> Result<Value> {
     }))
 }
 
-fn mount(repo_path: &Path, digest: &Sha256HashValue, target: &Path) -> Result<Value> {
-    ensure!(fs::symlink_metadata(target)?.is_dir(), "mount target is not a directory");
-    ensure!(fs::read_dir(target)?.next().is_none(), "mount target is not empty");
-    let start = Instant::now();
-    let mut result = {
-        let repo = open_repository(repo_path)?;
-        let mut result = verified_image(&repo, digest)?;
-        let mut options = MountOptions::default();
-        options.set_require_erofs_source_fd(true);
-        let mount: OwnedFd = repo.mount_digest(digest, &options)
-            .context("mounting selected digest with required content verity and EROFS source fd")?;
-        result["mount"] = kernel::harden_mount(&mount)?;
-        mount_at(&mount, CWD, target).context("attaching composed mount")?;
-        result
-    }; // Repository, image observations and detached mount FDs are all closed.
-    result["target"] = json!(target);
-    result["userspace_handles_closed"] = json!(true);
-    result["erofs_source_fd_required"] = json!(true);
-    result["proc_source_fallback"] = json!(false);
-    result["mount_elapsed_ms"] = json!(start.elapsed().as_millis());
-    Ok(result)
-}
-
 fn remove_ref(repo_path: &Path, name: &OsStr) -> Result<Value> {
     ensure!(name == "a" || name == "b", "only investigation refs a and b may be removed");
     let repo = open_repository(repo_path)?;
@@ -293,8 +222,7 @@ fn main() {
     let (mut event, status) = match result {
         Ok(value) => (value, 0),
         Err(error) => {
-            let errno = error.chain().find_map(|source| source.downcast_ref::<std::io::Error>().and_then(|error| error.raw_os_error()))
-                .or_else(|| error.chain().find_map(|source| source.downcast_ref::<rustix::io::Errno>().map(|error| error.raw_os_error())));
+            let errno = native_errno(&error);
             (json!({"error": format!("{error:#}"), "errno": errno}), 2)
         }
     };

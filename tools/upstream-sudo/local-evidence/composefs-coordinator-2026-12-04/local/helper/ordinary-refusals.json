@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "uid": 1000,
+  "euid": 1000,
+  "helper_sha256": "63ee279396525e4096b6e1a1247c4ac8d0f397fcca700ebacb40ba28085d48b1",
+  "checks": [
+    {
+      "name": "empty",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "profile",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "gc",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "mount-command",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "uppercase",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "extra-path",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "short",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "nonhex",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "closed-inherited-repository",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 9\n",
+      "stderr": "Composefs mount failed (errno 9)\n",
+      "expected_errno": 9
+    },
+    {
+      "name": "regular-file-repository",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 20\n",
+      "stderr": "Composefs mount failed (errno 20)\n",
+      "expected_errno": 20
+    },
+    {
+      "name": "regular-file-target",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 20\n",
+      "stderr": "Composefs mount failed (errno 20)\n",
+      "expected_errno": 20
+    },
+    {
+      "name": "missing-repository-metadata",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 22\n",
+      "stderr": "Composefs mount failed (errno 22)\n",
+      "expected_errno": 22
+    },
+    {
+      "name": "nonempty-target",
+      "status": "passed",
+      "returncode": 2,
+      "stdout": "DSCM1 ERR 39\n",
+      "stderr": "Composefs mount failed (errno 39)\n",
+      "expected_errno": 39
+    }
+  ],
+  "native_mount_executed": false,
+  "initial_test_expectation_correction": {
+    "case": "missing-repository-metadata",
+    "initial_expected_errno": 2,
+    "observed_returncode": 2,
+    "observed_stdout": "DSCM1 ERR 22\n",
+    "reason": "The initial expectation incorrectly treated an upstream structural RepositoryOpenError as a native ENOENT. The documented no-native-errno mapping is EINVAL; no implementation change was made."
+  }
+}

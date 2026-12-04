@@ -20,40 +20,67 @@ spec.loader.exec_module(api)
 
 
 def model():
+    # Deliberately modeled receipt; acceptance tests cannot qualify native mounts.
     value = {'kind': 'darling-composefs-startup-lifecycle', 'status': 'completed',
-        'startup_owner_joined': True, 'production_startup': False, 'entry_count': 12,
+        'startup_owner_joined': True, 'startup_coordinator_joined': True,
+        'production_startup': False, 'entry_count': 12,
         'all_children_reaped': True, 'outer_mounts_unchanged': True,
         'same_existing_namespace_through_capture': True, 'upstream_gc_lifetime_verified': True,
         'cases': {}, **api.backing.UNQUALIFIED}
     for name in api.CASES:
         row = {'name': name, 'status': 'completed', 'startup_owner_joined': True,
-            'all_children_reaped': True, 'namespace_retired': True, 'outside_mountpoint_empty': True,
-            'root_fixture_removed': True,
+            'startup_coordinator_joined': True, 'all_children_reaped': True,
+            'namespace_retired': True, 'outside_mountpoint_empty': True, 'root_fixture_removed': True,
             'production_startup': False, 'retired_gc': {'selected_unique_retained': False,
                 'selected_image_retained': False, 'remaining_generation_preserved': True}, **api.backing.UNQUALIFIED}
-        row['terminal'] = {'returncode': 72 if name == 'helper-failure' else 71 if name == 'capture-failure'
-            else -signal.SIGKILL if name == 'parent-kill' else 0, 'parent_reaped': True,
-            'terminal_stdout_empty': True, 'launchd': {'reaped': True}}
-        if name == 'helper-failure':
+        subject = 'b' if name == 'capture-failure' else 'a'
+        row.update(independently_selected_digest=subject * 64, collection_subject_digest=subject * 64,
+            collection_subject_generation=subject, preserved_generation='a' if subject == 'b' else 'b')
+        row['terminal'] = {'returncode': 72 if name in api.FACTORY_ERRORS else
+            71 if name in ('helper-failure', 'capture-failure', 'helper-timeout') else
+            -signal.SIGKILL if name in ('parent-kill', 'helper-parent-kill') else 0,
+            'parent_reaped': True, 'terminal_stdout_empty': True, 'launchd': {'reaped': True}}
+        if name in api.FACTORY_ERRORS:
+            row.update(installation_refused=True, capture_entered=False, readiness_published=False,
+                helper_started=False, installation_refusal={'phase': 'installation-refused',
+                    'error': api.FACTORY_ERRORS[name], 'child_reaped': True, 'capture_entered': False,
+                    'helper_started': False, 'startup_coordinator_joined': True})
+        elif name == 'helper-failure':
             row.update(helper_failure_refused=True, capture_entered=False, readiness_published=False,
-                helper_failure_no_attachment_observed=True)
-        else:
-            row.update(capture_released_after_source_fd_observation=True,
-                mount_trace={'source_fd_observed': True, 'proc_path_fallback_observed': False})
-            if name == 'capture-failure':
-                row.update(post_mutation_failure_terminal=True, capture_entered=True, readiness_published=False)
+                helper_failure_uses_real_binary=True, repository_metadata_restored=True)
+            row['terminal']['stderr'] = 'Cannot complete protected Composefs startup: helper: Invalid argument (errno=22)\n'
+        elif name in api.BLOCKED_HELPER_CASES:
+            row.update(capture_entered=False, readiness_published=False, observer_repository_lock_retired=True,
+                blocked_helper={key: True for key in ('blocked_on_real_repository_lock', 'fixed_abi_only',
+                    'legacy_and_control_references_not_inherited', 'inheritable_and_ambient_capabilities_empty',
+                    'namespace_unchanged')})
+            row['terminal']['observed_helper'] = {'reaped': True,
+                'adopted_by_observer': name == 'helper-parent-kill',
+                'returncode': -signal.SIGKILL if name == 'helper-parent-kill' else None}
+            if name == 'helper-timeout':
+                row['bounded_helper_timeout_observed'] = True
+                row['terminal']['stderr'] = 'Cannot complete protected Composefs startup: helper: Connection timed out (errno=110)\n'
             else:
-                row.update(live_gc={'selected_unique_retained': True, 'selected_image_retained': True},
-                    owner={'namespace_unchanged': True, 'no_data_descriptor_before_release': True})
-                if name == 'parent-kill':
-                    row['abrupt_parent_death_observed'] = True
-                else:
-                    row['observations'] = {'checks': 1, 'entry_count': 12, 'child_status': 0,
-                        'runtime_admitted': False, 'production_startup': False,
-                        **{key: True for key in ('child_reaped', 'typed_handoff_completed',
-                            'startup_owner_consumed', 'native_transition_completed', 'descriptors_retired',
-                            'explicit_guest_policy_enforced', 'shared_paths_and_descriptions',
-                            'signal_mask_restored', 'launchd_access_denied', 'instance_mount_namespace_preserved')}}
+                row['helper_parent_death_observed'] = True
+        elif name == 'capture-failure':
+            row.update(post_mutation_failure_terminal=True, capture_entered=True, readiness_published=False,
+                mounted_image_policy_mismatch=True)
+        else:
+            row.update(live_gc={'selected_unique_retained': True, 'selected_image_retained': True},
+                ready={'startup_coordinator_joined': True, 'strict_helper_policy_enforced': True},
+                owner={key: True for key in ('namespace_unchanged', 'no_data_descriptor_before_release',
+                    'real_startup_directories_preserved', 'ready_child_guard_retained')})
+            if name == 'parent-kill':
+                row['abrupt_parent_death_observed'] = True
+            else:
+                row['observations'] = {'checks': 1, 'entry_count': 12, 'child_status': 0,
+                    'runtime_admitted': False, 'production_startup': False,
+                    **{key: True for key in ('child_reaped', 'typed_handoff_completed',
+                        'startup_owner_consumed', 'native_transition_completed', 'descriptors_retired',
+                        'explicit_guest_policy_enforced', 'shared_paths_and_descriptions',
+                        'signal_mask_restored', 'launchd_access_denied', 'instance_mount_namespace_preserved',
+                        'startup_coordinator_joined', 'real_startup_directories_preserved',
+                        'coordinator_ready_guard_completed')}}
         if name == 'namespace-pin':
             row.update(namespace_only_gc={'selected_unique_retained': True, 'selected_image_retained': True},
                 namespace_pin_outlived_all_processes=True, namespace_pin_closed=True)
@@ -62,28 +89,11 @@ def model():
 
 
 class EvidenceContract(unittest.TestCase):
-    def test_startup_requires_strict_helper_contract_before_handoff(self):
-        target, selected = Path('/unused-composefs-target'), 'a' * 64
-        value = {'schema': 1, 'command': 'mount', 'ok': True, 'digest': selected,
-            'target': str(target), 'userspace_handles_closed': True,
-            'erofs_source_fd_required': True, 'proc_source_fallback': False}
-        phase = {'helper': value, 'helper_reaped': True, 'phase': 'mounted'}
-        self.assertEqual(api.helper_value(phase, selected, target), value)
-        for field in ('erofs_source_fd_required', 'proc_source_fallback'):
-            for replacement in (None, 0, 1, 'true', not value[field]):
-                changed = {**phase, 'helper': {**value, field: replacement}}
-                with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
-                    api.helper_value(changed, selected, target)
-        legacy = {key: item for key, item in value.items() if key not in
-                  ('erofs_source_fd_required', 'proc_source_fallback')}
-        legacy['source_fd_path_requires_external_observation'] = True
-        with self.assertRaises(ValueError):
-            api.helper_value({**phase, 'helper': legacy}, selected, target)
-
     def test_complete_lifecycle_has_only_bounded_component_join(self):
         value = model()
         api.validate_result(value)
         self.assertEqual(set(value['cases']), set(api.CASES))
+        self.assertEqual(len(value['cases']), 11)
         self.assertFalse(value['production_startup'])
         self.assertTrue(all(value[key] is False for key in api.backing.UNQUALIFIED))
 
@@ -110,6 +120,18 @@ class EvidenceContract(unittest.TestCase):
                 with self.subTest(flag=flag, value=substitute, level='case'), self.assertRaises(ValueError):
                     api.validate_result(value)
 
+    def test_coordinator_join_requires_literal_true_at_both_levels(self):
+        for replacement in (False, 1, None):
+            value = model()
+            value['startup_coordinator_joined'] = replacement
+            with self.subTest(level='overall', replacement=replacement), self.assertRaises(ValueError):
+                api.validate_result(value)
+            for name in api.CASES:
+                value = model()
+                value['cases'][name]['startup_coordinator_joined'] = replacement
+                with self.subTest(case=name, replacement=replacement), self.assertRaises(ValueError):
+                    api.validate_result(value)
+
     def test_namespace_pin_cannot_be_treated_as_retired_while_open(self):
         for key in ('namespace_pin_outlived_all_processes', 'namespace_pin_closed'):
             value = model()
@@ -121,43 +143,45 @@ class EvidenceContract(unittest.TestCase):
         with self.assertRaises(ValueError):
             api.validate_result(value)
 
-    def test_capture_requires_source_fd_gate_and_namespace_continuity(self):
-        for name in ('normal', 'capture-failure', 'parent-kill', 'namespace-pin'):
-            for key, substitute in (('source_fd_observed', False), ('proc_path_fallback_observed', True)):
+    def test_ready_requires_strict_coordinator_and_preserved_namespace_owners(self):
+        for name in ('normal', 'parent-kill', 'namespace-pin'):
+            for section, key in (('ready', 'strict_helper_policy_enforced'), ('ready', 'startup_coordinator_joined'),
+                    ('owner', 'namespace_unchanged'), ('owner', 'real_startup_directories_preserved'),
+                    ('owner', 'ready_child_guard_retained')):
                 value = model()
-                value['cases'][name]['mount_trace'][key] = substitute
-                with self.subTest(case=name, flag=key), self.assertRaises(ValueError):
+                value['cases'][name][section][key] = False
+                with self.subTest(case=name, section=section, key=key), self.assertRaises(ValueError):
                     api.validate_result(value)
-        value = model()
-        value['cases']['normal']['owner']['namespace_unchanged'] = False
-        with self.assertRaises(ValueError):
-            api.validate_result(value)
 
     def test_terminal_failure_never_publishes_owner_readiness(self):
-        for name in ('helper-failure', 'capture-failure'):
+        for name in ('helper-failure', 'capture-failure', *api.FACTORY_ERRORS, *api.BLOCKED_HELPER_CASES):
             value = model()
             value['cases'][name]['readiness_published'] = True
             with self.subTest(case=name), self.assertRaises(ValueError):
                 api.validate_result(value)
 
     def test_gc_and_reaping_are_required_even_after_successful_handoff(self):
-        changes = (('all_children_reaped', False), ('namespace_retired', False),
-                   ('outside_mountpoint_empty', False))
-        for key, substitute in changes:
+        for key in ('all_children_reaped', 'namespace_retired', 'outside_mountpoint_empty'):
             value = model()
-            value['cases']['normal'][key] = substitute
+            value['cases']['normal'][key] = False
             with self.subTest(key=key), self.assertRaises(ValueError):
                 api.validate_result(value)
-
-        value = model()
-        value['cases']['normal']['retired_gc']['selected_unique_retained'] = True
-        with self.assertRaises(ValueError):
-            api.validate_result(value)
         for phase in ('live_gc', 'retired_gc'):
-            value = model()
-            value['cases']['normal'][phase]['selected_image_retained'] = phase != 'live_gc'
-            with self.subTest(phase=phase, target='image'), self.assertRaises(ValueError):
-                api.validate_result(value)
+            for key in ('selected_image_retained', 'selected_unique_retained'):
+                value = model()
+                value['cases']['normal'][phase][key] = phase != 'live_gc'
+                with self.subTest(phase=phase, key=key), self.assertRaises(ValueError):
+                    api.validate_result(value)
+
+    def test_gc_subject_must_follow_actual_selected_image_including_capture_refusal(self):
+        for name in api.CASES:
+            for key, replacement in (('collection_subject_digest', 'f' * 64),
+                    ('collection_subject_generation', 'a' if name == 'capture-failure' else 'b'),
+                    ('preserved_generation', 'b' if name == 'capture-failure' else 'a')):
+                value = model()
+                value['cases'][name][key] = replacement
+                with self.subTest(case=name, key=key), self.assertRaises(ValueError):
+                    api.validate_result(value)
 
     def test_each_case_requires_literal_fixture_removal_evidence(self):
         for name in api.CASES:
@@ -172,22 +196,52 @@ class EvidenceContract(unittest.TestCase):
 
     def test_selected_entry_count_and_real_child_denial_cannot_be_dropped(self):
         for key, substitute in (('entry_count', 11), ('checks', True), ('child_status', False),
-                                ('launchd_access_denied', False), ('typed_handoff_completed', False)):
+                                ('launchd_access_denied', False), ('typed_handoff_completed', False),
+                                ('coordinator_ready_guard_completed', False)):
             value = model()
             value['cases']['normal']['observations'][key] = substitute
             with self.subTest(key=key), self.assertRaises(ValueError):
                 api.validate_result(value)
 
-    def test_helper_refusal_requires_exact_closed_child_receipt(self):
-        phase = {'phase': 'helper-refused', 'helper_reaped': True, 'helper_returncode': 2,
-            'helper': {'schema': 1, 'command': 'mount', 'ok': False},
-            'child_reaped': True, 'child_status': 0}
-        api.helper_value(phase, 'a' * 64, Path('/unused'), refused=True)
-        for key, substitute in (('helper_reaped', False), ('child_reaped', False), ('helper_returncode', 1)):
-            changed = copy.deepcopy(phase)
-            changed[key] = substitute
-            with self.subTest(key=key), self.assertRaises(ValueError):
-                api.helper_value(changed, 'a' * 64, Path('/unused'), refused=True)
+    def test_installation_refusal_requires_exact_errno_and_reaped_child(self):
+        for name in api.FACTORY_ERRORS:
+            phase = model()['cases'][name]['installation_refusal']
+            api.installation_refusal(phase, name)
+            for key, substitute in (('child_reaped', False), ('helper_started', True),
+                    ('capture_entered', True), ('error', 0), ('error', False),
+                    ('startup_coordinator_joined', False)):
+                with self.subTest(case=name, key=key), self.assertRaises(ValueError):
+                    api.installation_refusal({**phase, key: substitute}, name)
+
+    def test_native_helper_errno_and_terminal_boundary_cannot_be_masked(self):
+        for name in ('helper-failure', 'helper-timeout'):
+            for text in ('', 'Cannot complete protected Composefs startup: capture: failure (errno=22)\n',
+                    'Cannot complete protected Composefs startup: helper: failure (errno=5)\n'):
+                value = model()
+                value['cases'][name]['terminal']['stderr'] = text
+                with self.subTest(case=name, diagnostic=text), self.assertRaises(ValueError):
+                    api.validate_result(value)
+        value = model()
+        value['cases']['helper-failure']['repository_metadata_restored'] = False
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+
+    def test_blocked_real_helper_requires_fixed_abi_caps_and_exact_retirement(self):
+        for name in api.BLOCKED_HELPER_CASES:
+            for key in model()['cases'][name]['blocked_helper']:
+                value = model()
+                value['cases'][name]['blocked_helper'][key] = False
+                with self.subTest(case=name, key=key), self.assertRaises(ValueError):
+                    api.validate_result(value)
+            for key in ('reaped', 'adopted_by_observer'):
+                value = model()
+                value['cases'][name]['terminal']['observed_helper'][key] = not value['cases'][name]['terminal']['observed_helper'][key]
+                with self.subTest(case=name, key=key), self.assertRaises(ValueError):
+                    api.validate_result(value)
+            value = model()
+            value['cases'][name]['observer_repository_lock_retired'] = False
+            with self.subTest(case=name, key='lock'), self.assertRaises(ValueError):
+                api.validate_result(value)
 
 
 class BoundedProtocol(unittest.TestCase):
@@ -235,6 +289,24 @@ class BoundedProtocol(unittest.TestCase):
             actor.close()
         self.assertTrue(actor.reaped)
 
+    def test_parser_refusal_keeps_bounded_actor_diagnostics(self):
+        actor = self.launch("import os; os.write(2,b'failure detail\\n'); os.write(1,b'not-json\\n')")
+        try:
+            with self.assertRaises(ValueError):
+                actor.receive(seconds=2)
+            diagnostics = actor.diagnostics()
+            self.assertEqual(diagnostics['pending_stdout']['text'], '')
+            self.assertEqual(diagnostics['last_record']['text'], 'not-json')
+            self.assertFalse(diagnostics['last_record']['truncated'])
+            self.assertGreater(diagnostics['output_bytes_observed'], 0)
+            actor.error.extend(b'x' * 9000)
+            diagnostics = actor.diagnostics()
+            self.assertTrue(diagnostics['stderr']['truncated'])
+            self.assertEqual(len(diagnostics['stderr']['text']), 8192)
+            self.assertEqual(diagnostics['stderr']['sha256'], api.backing.sha256(bytes(actor.error)))
+        finally:
+            actor.close()
+
     def test_actor_does_not_inherit_directory_or_namespace_pins(self):
         with tempfile.TemporaryDirectory() as directory:
             pins = [os.open(directory, os.O_RDONLY | os.O_DIRECTORY),
@@ -280,6 +352,7 @@ class CaseFixtureCleanup(unittest.TestCase):
         self.actor = mock.Mock()
         self.actor.close.side_effect = lambda: self.events.append('actor-close')
         self.actor.receive.return_value = {}
+        self.actor.diagnostics.return_value = {'modeled': True}
         self.actor.finish.return_value = model()['cases']['helper-failure']['terminal']
         self.probe = mock.Mock()
         self.probe.call.return_value = {'images': {'a': {'digest': 'a' * 64, 'object_path': '/modeled-image'}}}
@@ -297,16 +370,28 @@ class CaseFixtureCleanup(unittest.TestCase):
         self.enterContext(mock.patch.multiple(api,
             Path=mock.Mock(side_effect=lambda value: self.root if str(value) == str(self.root) else Path(value)),
             Actor=self.actor_factory, instance_observation=mock.Mock(return_value={'namespace': self.namespace}),
-            helper_value=mock.Mock(return_value={'ok': False}), gc_observation=mock.Mock(return_value={}),
+            installation_fixture=mock.Mock(side_effect=self.installation),
+            restore_installation=mock.Mock(), gc_observation=mock.Mock(return_value={}),
             namespace_identity=mock.Mock(return_value=self.outer)))
         self.probe_factory = mock.Mock(return_value=self.probe)
         self.enterContext(mock.patch.multiple(api.backing, Probe=self.probe_factory,
             partition=mock.Mock(return_value={}), object_path=mock.Mock(return_value=Path('/modeled-image')),
             trace_observation=mock.Mock(return_value={'events': []})))
+        self.target = target
         self.fixture = {'probe': '/modeled-probe', 'consumer': '/modeled-consumer',
             'runtime': {'loader': '/modeled-loader', 'library_path': '/modeled-runtime'},
             'generations': {'a': {'tree': '/modeled-a', 'selection': {'directory': '/modeled-generation',
                 'generation_id': 'a' * 64, 'manifest_sha256': 'b' * 64}}, 'b': {'tree': '/modeled-b'}}}
+
+    def installation(self, root, fixture, probe, name):
+        image = {'digest': 'a' * 64, 'object_path': '/modeled-image'}
+        return {'target': self.target, 'repo': Path('/modeled-repository'),
+            'built': {'images': {'a': image, 'b': image}}, 'parts': {}, 'image': image,
+            'selection': fixture['generations']['a']['selection'], 'image_path': Path('/modeled-image'),
+            'generation': Path('/modeled-generation'), 'helper_sha256': 'f' * 64,
+            'installed': Path('/modeled-installation'), 'legacy_lower': Path('/modeled-lower'),
+            'legacy_prefix': Path('/modeled-prefix'), 'metadata_original': {'identity': [1, 2], 'sha256': 'c' * 64},
+            'metadata_restored': True}
 
     def remove_root(self, root, pin):
         self.assertIs(root, self.root)
@@ -328,6 +413,30 @@ class CaseFixtureCleanup(unittest.TestCase):
         self.assertEqual(self.events, ['actor-close', 'cleanup', ('close', 90)])
         self.assertEqual(result['fixture'], {'path': str(self.root), 'identity': [10, 20],
             'uid': 0, 'gid': 0, 'mode': 0o700, 'object_limit': 256, 'total_byte_limit': 64 * 1024**2})
+
+    def test_capture_failure_collects_mounted_b_and_preserves_a(self):
+        inputs = self.installation(self.root, self.fixture, self.probe, 'capture-failure')
+        image_a = inputs['built']['images']['a']
+        image_b = {'digest': 'b' * 64, 'object_path': '/modeled-image-b'}
+        parts = {'a_only': {'digest': '1' * 64}, 'b_only': {'digest': '2' * 64},
+                 'shared': [{'digest': '3' * 64}]}
+        inputs.update(built={'images': {'a': image_a, 'b': image_b}}, parts=parts,
+            image=image_b, image_path=Path('/modeled-image-b'), metadata_original=None)
+        api.installation_fixture.side_effect = None
+        api.installation_fixture.return_value = inputs
+        self.actor.finish.return_value = {**model()['cases']['capture-failure']['terminal'],
+            'stderr': 'Cannot complete protected generation startup: modeled native refusal\n'}
+        result = self.case('capture-failure')
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(result['collection_subject_digest'], result['independently_selected_digest'])
+        self.assertEqual(result['collection_subject_digest'], image_b['digest'])
+        self.assertEqual((result['collection_subject_generation'], result['preserved_generation']), ('b', 'a'))
+        self.probe.call.assert_called_once_with('remove-ref', inputs['repo'], 'b')
+        api.gc_observation.assert_called_once_with(self.probe, inputs['repo'], image_b['digest'],
+            {'a_only': parts['b_only'], 'b_only': parts['a_only'], 'shared': parts['shared']},
+            {'a': image_b, 'b': image_a}, retained=False)
+        self.assertEqual(parts['a_only']['digest'], '1' * 64)
+        self.assertEqual(self.events, ['actor-close', 'cleanup', ('close', 90)])
 
     def test_namespace_pin_and_actor_retire_before_failed_case_fixture(self):
         self.actor.release.side_effect = ValueError('interrupted before mount')

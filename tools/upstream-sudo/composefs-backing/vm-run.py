@@ -11,6 +11,7 @@ import re
 import secrets
 import shutil
 import stat
+import struct
 import subprocess
 import sys
 
@@ -34,6 +35,10 @@ MAX_INPUT = 256 * 1024
 RUNTIME_DIRECTORY = '/opt/composefs-runtime'
 RUNTIME_MANIFEST = {'loader': RUNTIME_DIRECTORY + '/ld-linux-x86-64.so.2',
                     'library_path': RUNTIME_DIRECTORY}
+MOUNT_HELPER = 'darling-composefs-mount'
+HELPER_BUILD = {'target': 'x86_64-unknown-linux-gnu',
+               'rustflags': '-C target-feature=+crt-static', 'openssl_static': '1',
+               'abi': 'DSCM1', 'repository_fd': 3, 'target_fd': 4}
 GUEST_OUTPUT = '/var/lib/composefs-results'
 
 
@@ -55,15 +60,18 @@ SOURCE_NAMES = tuple(sorted(set(shared.controller.SOURCE_NAMES + shared.VM_SOURC
     MODULE + '/' + name for name in (
         'run.py', 'fixture.py', 'README.md', 'vm-run.py', 'vm-prepare.py',
         'vm-guest.py', 'vm-init.sh', 'probe/Cargo.toml', 'probe/Cargo.lock', 'probe/src/main.rs',
-        'probe/src/kernel.rs', 'probe/CLI.md', 'dependency.py', 'test-dependency-contract.py',
+        'probe/src/kernel.rs', 'probe/src/lib.rs', 'probe/src/bin/darling-composefs-mount.rs',
+        'probe/CLI.md', 'probe/MOUNT-HELPER.md', 'dependency.py', 'test-dependency-contract.py',
         'patches/composefs-source-fd.json', 'patches/composefs-source-fd.patch', 'patches/LICENSE-MIT.composefs',
     )) + ('.github/workflows/composefs-backing-vm.yaml', 'THIRD-PARTY-NOTICES.md'))))
 AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/authority.py', '.github/workflows/composefs-authority-vm.yaml',
     MODULE + '/test-vm-contract.py', MODULE + '/startup.py', MODULE + '/test-startup-contract.py',
     MODULE + '/source-fd.py', MODULE + '/test-source-fd-contract.py',
+    MODULE + '/mount-helper-fd-exec.py',
 ))))
-AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined', 'source_fd_contract_joined')
+AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined',
+                      'source_fd_contract_joined', 'startup_coordinator_joined')
 
 
 def authority_controller():
@@ -100,8 +108,9 @@ def validate_contract(value):
     fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid', 'source_files',
               'source_digest', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256',
               'kernel', 'runtime_files', 'build'}
-    require(isinstance(value, dict) and set(value) == fields | ({'mode', 'authority'} if authority else set()) and
-            value['format'] == (2 if authority else 1) and
+    require(isinstance(value, dict) and set(value) == fields |
+            ({'mode', 'authority', 'mount_helper_sha256'} if authority else set()) and
+            value['format'] == (3 if authority else 1) and
             value['kind'] == 'darling-composefs-vm-input' and
             value['actor_uid'] == value['actor_gid'] == 1001, 'Composefs invocation schema differs')
     for key, size in (('nonce', 32), ('root_commit', 40), ('source_digest', 64), ('probe_sha256', 64),
@@ -147,7 +156,49 @@ def validate_contract(value):
             'pinned Rust build contract differs')
     dependency.validate_receipt(build.get('dependency_patch'), HERE, value['source_files'], MODULE)
     if authority:
+        require(isinstance(value['mount_helper_sha256'], str) and
+                re.fullmatch('[0-9a-f]{64}', value['mount_helper_sha256']) and
+                encoded(build.get('mount_helper')) == encoded({**HELPER_BUILD, 'elf': {
+                    'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie',
+                    'interpreter': False, 'needed': []}}),
+                'dedicated static mount-helper binding differs')
         authority_controller().validate_contract(value['authority'])
+
+
+def static_helper_elf(raw):
+    """Check the bounded ELF contract used by the protected execveat helper.
+
+    This is a header/segment check, not a general ELF validator or an assertion
+    that an arbitrary executable never opens files. The fixed source and binary
+    digest bind the helper behavior separately.
+    """
+    require(isinstance(raw, bytes) and 64 <= len(raw) <= MAX_PROBE and
+            raw[:7] == b'\x7fELF\x02\x01\x01', 'mount helper is not bounded little-endian ELF64')
+    header = struct.unpack_from('<16sHHIQQQIHHHHHH', raw)
+    require(header[1:4] == (3, 62, 1) and header[8:10] == (64, 56) and
+            1 <= header[10] <= 128 and 64 <= header[5] <= len(raw) - 56 * header[10],
+            'mount helper ELF header or program table differs')
+    executable = False
+    for index in range(header[10]):
+        kind, flags, offset, _, _, size, _, _ = struct.unpack_from(
+            '<IIQQQQQQ', raw, header[5] + index * 56)
+        require(offset <= len(raw) and size <= len(raw) - offset,
+                'mount helper segment exceeds the bound file')
+        require(kind != 3, 'mount helper has a dynamic interpreter')  # PT_INTERP
+        executable |= kind == 1 and bool(flags & 1) and size > 0
+        if kind == 2:  # PT_DYNAMIC: static PIE has relocation metadata.
+            require(0 < size <= 64 * 1024 and size % 16 == 0, 'mount helper dynamic table differs')
+            terminated = False
+            for position in range(offset, offset + size, 16):
+                tag, _ = struct.unpack_from('<qQ', raw, position)
+                require(tag != 1, 'mount helper has a DT_NEEDED dependency')
+                if tag == 0:
+                    terminated = True
+                    break
+            require(terminated, 'mount helper dynamic table is unterminated')
+    require(executable, 'mount helper has no executable load segment')
+    return {'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie',
+            'interpreter': False, 'needed': []}
 
 
 def kernel_features(raw):
@@ -244,7 +295,8 @@ def build_probe(checkout, work, commands, tools, consumer=None):
     metadata = json.loads(raw)
     resolved = dependency.resolved_packages(metadata, dependency_source)
     commands.run('build pinned source-FD-only Composefs probe', environment +
-                 [cargo, 'build', '--locked', '--release', '--manifest-path', str(manifest)] + config_args, 420)
+                 [cargo, 'build', '--locked', '--release', '--bin', 'composefs-probe',
+                  '--manifest-path', str(manifest)] + config_args, 420)
     require(dependency.inspect(dependency_source, patch_contract, patched=True) ==
             {key: patch_receipt[key] for key in ('source_digest', 'tracked_files', 'source_bytes')} and
             file_digest(manifest.parent / 'Cargo.lock') == lock_before,
@@ -260,6 +312,22 @@ def build_probe(checkout, work, commands, tools, consumer=None):
     with target.open('xb') as output:
         output.write(binary)
     target.chmod(0o555)
+    helper_build = None
+    if consumer is not None:
+        commands.run('build dedicated static Composefs mount helper', environment +
+            ['RUSTFLAGS=' + HELPER_BUILD['rustflags'], 'OPENSSL_STATIC=' + HELPER_BUILD['openssl_static'],
+             cargo, 'build', '--locked', '--release', '--bin', MOUNT_HELPER,
+             '--target', HELPER_BUILD['target'], '--manifest-path', str(manifest)] + config_args, 420)
+        helper_raw = reader.regular(work / 'cargo-target' / HELPER_BUILD['target'] / 'release' / MOUNT_HELPER,
+                                    MAX_PROBE, contents=True, single_link=False)
+        helper_build = {**HELPER_BUILD, 'elf': static_helper_elf(helper_raw)}
+        with (work / MOUNT_HELPER).open('xb') as output:
+            output.write(helper_raw)
+        (work / MOUNT_HELPER).chmod(0o555)
+        require(dependency.inspect(dependency_source, patch_contract, patched=True) ==
+                {key: patch_receipt[key] for key in ('source_digest', 'tracked_files', 'source_bytes')} and
+                file_digest(manifest.parent / 'Cargo.lock') == lock_before,
+                'patched dependency or Cargo lock changed during helper build')
     inventory, ldd_sha256 = pack_runtime(target, work, commands, (consumer,) if consumer is not None else ())
     build = {'rust_version': RUST_VERSION, 'upstream_rev': UPSTREAM_REV,
              'lockfile_sha256': file_digest(manifest.parent / 'Cargo.lock'),
@@ -268,6 +336,8 @@ def build_probe(checkout, work, commands, tools, consumer=None):
              'dependency_patch': patch_receipt,
              'dependency_graph_sha256': sha256(raw), 'runtime_ldd_sha256': ldd_sha256,
              'compilers': tools['rust']}
+    if helper_build is not None:
+        build['mount_helper'] = helper_build
     write_json(work / 'build-report.json', build)
     return build, inventory, sha256(binary)
 
@@ -281,7 +351,8 @@ def verify_preparation(work, report, contract):
     for key in ('root_commit', 'source_digest', 'source_files', 'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build'):
         require(report.get(key) == contract[key], 'preparation binding differs: ' + key)
     if contract.get('mode') == 'authority':
-        require(report.get('mode') == 'authority' and report.get('authority') == contract['authority'],
+        require(report.get('mode') == 'authority' and report.get('authority') == contract['authority'] and
+                report.get('mount_helper_sha256') == contract['mount_helper_sha256'],
                 'preparation authority binding differs')
     # The shared validator owns artifact bounds, ownership, hashes and kernel
     # binding. Its two old source digest fields both bind our one complete map.
@@ -317,13 +388,14 @@ def verify_native(value, contract):
             'native cleanup or private procfs was not verified')
     require(value.get('status') in ('completed', 'blocked', 'failed'), 'native execution status differs')
     if authority:
+        require(value.get('mount_helper_sha256') == contract['mount_helper_sha256'],
+                'native dedicated helper binding differs')
         for key, field in (('server_commit', 'server_commit'), ('authority_source_digest', 'source_digest'),
                            ('consumer_sha256', 'consumer_sha256')):
             require(value.get(key) == contract['authority'][field], 'native authority binding differs: ' + key)
         require(all(type(value.get(key)) is bool for key in AUTHORITY_OUTCOMES) and
                 (value['status'] != 'completed' or value['authority_joined'] is True) and
-                all(value[key] is (value['status'] == 'completed') for key in
-                    ('capture_drop_joined', 'startup_owner_joined', 'source_fd_contract_joined')),
+                all(value[key] is (value['status'] == 'completed') for key in AUTHORITY_OUTCOMES[1:]),
                 'authority receipt lacks its verified authority, capture/drop, instance-lifetime or source-FD joins')
     elif value['status'] == 'completed':
         require(type(value.get('identity_gate')) is bool and type(value.get('adoption_eligible')) is bool and
@@ -345,6 +417,8 @@ def verify_guest(work, contract, transport, observation):
         require(report.get(key) == contract[key], 'guest binding differs: ' + key)
     if contract.get('mode') == 'authority':
         require(report.get('mode') == 'authority' and report.get('authority') == contract['authority'] and
+                report.get('mount_helper_sha256') == contract['mount_helper_sha256'] and
+                report.get('mount_helper_stable') is True and
                 report.get('authority_source_stable') is True and report.get('consumer_stable') is True,
                 'guest authority binding or stability differs')
     for channel in ('stdout', 'stderr'):
@@ -449,10 +523,11 @@ def run(args):
             'probe_runtime_sha256': file_digest(work / 'probe-runtime.json'),
             'payload_sha256': file_digest(payload), 'kernel': kernel, 'runtime_files': runtime, 'build': build}
         if authority_mode:
-            contract.update(format=2, mode='authority', authority={
+            contract.update(format=3, mode='authority', mount_helper_sha256=file_digest(work / MOUNT_HELPER), authority={
                 **source_receipt({}, authority_before)['authority'],
                 'consumer_sha256': sha256(read_file(consumer, authority_api.MAX_CONSUMER))})
             report.update(mode='authority', authority=contract['authority'],
+                          mount_helper_sha256=contract['mount_helper_sha256'],
                           authority_compiler_scope='ordinary GitHub host C/C++ drivers; copied shared runtime')
         validate_contract(contract)
         write_json(work / 'guest-input.json', contract)
@@ -506,9 +581,10 @@ def run(args):
         authority_after = authority_api.source_identity(checkout) if authority_mode else None
         if authority_mode:
             report.update(authority_source_stable=authority_before == authority_after,
+                          mount_helper_stable=file_digest(work / MOUNT_HELPER) == contract['mount_helper_sha256'],
                           consumer_stable=sha256(read_file(consumer, authority_api.MAX_CONSUMER)) ==
                               contract['authority']['consumer_sha256'])
-            require(report['authority_source_stable'] and report['consumer_stable'],
+            require(report['authority_source_stable'] and report['consumer_stable'] and report['mount_helper_stable'],
                     'bound authority source or consumer changed during execution')
         write_json(work / 'sources-after.json', source_receipt(after, authority_after))
         write_json(work / 'tools-after.json', tools_after)

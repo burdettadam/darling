@@ -255,12 +255,67 @@ no fallback or subsequent mount operation, unchanged target and mount table,
 and an available image lock after the helper retires. Unexpected attachments
 enter the shared cleanup ownership list before response validation.
 
-`source_fd_contract_joined` is a fourth bounded component outcome at the
+`source_fd_contract_joined` is a bounded component outcome at the
 namespace, native, VM and host receipt layers. It requires all three refusal
 cases and the existing successful authority/capture/startup and cleanup results.
-This does not attest an installed production executable, trusted selector,
-actual Darling guest startup or unchanged sudo. The five instance-lifetime cases
-continue to test real mount locking and upstream GC with the strict helper.
+The refusal controls execute the dedicated static helper through its fixed
+descriptor ABI. The investigation CLI supplies repository/profile/GC observations
+and shares the same strict mount implementation. This does not supply a trusted
+production selector, actual Darling guest startup or unchanged sudo.
+
+## Protected startup coordinator
+
+The server's dormant `StartupComposefsCoordinator` accepts a move-only
+`StartupComposefsRequest` created from a protected installation root and an
+independently supplied `ComposefsGenerationSelection`. Root ownership does not
+authorize the selection: the caller still owes trusted installation choice,
+generation/manifest/image/volume identity and the intended final native IDs.
+The live main path leaves that request empty.
+
+The request has one fixed layout, with no caller-selected command or loader:
+
+| Relative path | Purpose |
+| --- | --- |
+| `code/darling-composefs-mount` | Dedicated static mount executable |
+| `repo` | Upstream Composefs repository |
+| `generation` | Protected installation-authored guest policy |
+| `mount` | Empty attachment target in the existing instance namespace |
+
+The selected regular image is derived from the digest under `repo/objects`.
+Upstream's `images/<digest>` registration remains upstream-owned; it is a
+symlink and is not confused with the protected regular image used for capture.
+
+The narrow helper takes one canonical digest argument, repository descriptor 3
+and target descriptor 4. It exposes no repository creation, ref removal, GC,
+alternative integrity profile or fallback command. `probe/src/lib.rs` owns the
+shared strict mounting adapter. A successful `DSCM1` response is emitted after
+the helper closes its repository, target, image and mount handles; the
+coordinator additionally waits for process retirement before capture/drop.
+
+The helper is built separately for `x86_64-unknown-linux-gnu` with
+`-C target-feature=+crt-static` and `OPENSSL_STATIC=1`. Both preparation and the
+guest verify the exact bound bytes and bounded ELF headers: static PIE, no
+interpreter and no `DT_NEEDED` entries. This checks linkage, not a claim that
+arbitrary static executables cannot open files. The source-bound helper and the
+coordinator's fixed environment provide the separate behavioral contract.
+The broader investigation probe and C++ fixture retain their copied, checked
+dynamic runtime; it is not the privileged mount helper's execution mechanism.
+
+The coordinator runs in the existing mount namespace and retires its temporary
+privileged descriptors before the existing typed capture/drop transition. Its
+waiting-child guard remains armed until the final readiness send succeeds.
+The native fixture invokes this production coordinator, retains the actual
+`StartupDirectories` pair across the parent/child split, and uses recursive
+slave propagation as main does. Its launchd-like child still supplies Linux
+process-lifetime evidence rather than Darwin guest execution or a full Server
+startup qualification.
+
+`startup_coordinator_joined` is a separate required outcome through namespace,
+native, guest and host receipts. It depends on all coordinator cases, the
+previous authority/capture/owner controls, mandatory source-FD refusals and
+complete cleanup. Authority VM input format 3 binds the dedicated helper's
+SHA-256 separately from the probe and consumer. All broader qualification flags
+remain false; successful component evidence does not enable the selector.
 
 ## Upstream basis and provenance
 

@@ -43,7 +43,8 @@ jobs:
           python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py
           python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py
           python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py
-      - name: Run Composefs authority and instance lifetime investigations
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh
+      - name: Run Composefs authority and protected startup coordinator investigations
         id: investigate
         run: |
           set -euo pipefail
@@ -62,7 +63,7 @@ jobs:
           {
             printf '# Composefs authority on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$INVESTIGATION_OUTCOME"
-            printf 'These source-bound component experiments enforce the patched EROFS source-FD-only helper contract, inject kernel refusals, join Composefs to Darling authority and exercise the dormant startup owner through instance lifetime and upstream GC. They do not admit guest execution, sudo, production backing, or any wider qualification. The fixed VM has no guest network or host folder shares.\n'
+            printf 'These source-bound component experiments run the protected startup coordinator and dedicated static mount helper, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not admit guest execution, sudo, production backing, or any wider qualification. The fixed VM has no guest network or host folder shares.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for name in report.json commands.json build-report.json guest-input.json prepare-report.json \

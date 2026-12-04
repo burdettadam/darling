@@ -19,7 +19,7 @@ prepared tree. All registry dependencies retain their committed checksums.
 After that checked preparation, the equivalent Cargo invocation is:
 
 ```sh
-cargo build --locked --release \
+cargo build --locked --release --bin composefs-probe \
   --config 'patch."https://github.com/composefs/composefs-rs".composefs.path="/absolute/prepared-composefs/crates/composefs"' \
   --config 'patch."https://github.com/composefs/composefs-rs".composefs-ioctls.path="/absolute/prepared-composefs/crates/composefs-ioctls"' \
   --manifest-path tools/upstream-sudo/composefs-backing/probe/Cargo.toml
@@ -27,6 +27,12 @@ cargo build --locked --release \
 
 An unpatched dependency cannot compile this helper's required API. Cargo's path
 override alone is not provenance verification; use the checked build for evidence.
+
+The crate also builds the separate [fixed mount helper](MOUNT-HELPER.md),
+`darling-composefs-mount`. It shares strict repository/image/mount primitives in
+`src/lib.rs`; the investigation CLI retains import, named-ref and GC commands.
+Select the investigation binary explicitly as above because the fixed helper
+requires static GNU linkage and accepts a different, descriptor-based protocol.
 
 No optional Composefs features are enabled. In particular, `pre-6.15`, `rhel9`,
 Varlink, FUSE, OCI and boot integrations are absent. The investigation supports
@@ -87,8 +93,10 @@ preserves source-FD failure diagnostics and errno, and leaves source lifetime an
 GC implementation in Composefs. The harness still observes the native syscall
 path independently and injects rejected source-FD calls. Image-lock and live-GC
 controls test the actual retained mount lifetime after helper handles close.
-These are component checks; this investigation executable is not an installed
-production startup helper or a trusted image selector.
+These are component checks. The investigation executable remains separate from
+the fixed mount helper and from trusted image selection. The dedicated helper's
+native error controls call its descriptor ABI and validate its exact bounded
+record; successful coordinator lifecycle cases call the same dedicated binary.
 
 Negative controls operate on separate disposable repositories. They may replace
 an image with a different verified image, remove a payload, replace a payload

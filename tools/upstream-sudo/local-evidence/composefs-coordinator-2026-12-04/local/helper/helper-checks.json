@@ -1,0 +1,108 @@
+{
+  "baseline_root_commit": "a99de46ab93222e2fa2916b59a33e99d5f652930",
+  "checks": {
+    "dedicated_helper_release_build": {
+      "passed": true
+    },
+    "dedicated_helper_unit_tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 2
+    },
+    "generic_probe_release_build": {
+      "explicit_binary": "composefs-probe",
+      "passed": true
+    },
+    "ordinary_actual_binary_refusals": {
+      "failed": 0,
+      "native_mount_executed": false,
+      "passed": 13
+    },
+    "source_fd_contract_tests": {
+      "failed": 0,
+      "passed": 18,
+      "run": 19,
+      "skip_reason": "local ptrace prerequisite denied (PTRACE_TRACEME EPERM); native VM controls remain mandatory",
+      "skipped": 1
+    },
+    "static_gnu_feasibility": {
+      "passed": true,
+      "scope": "Existing probe, existing GNU static development archives; no new Rust dependency."
+    }
+  },
+  "dependency": {
+    "optional_features": [],
+    "patch_sha256": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+    "patched_tree": "635675f725ce05ad24f6f2accbbbc851db17720f",
+    "source_bytes": 3641398,
+    "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+    "tracked_files": 295,
+    "upstream_revision": "9e20e108876790b34500e24607a76ff2e5377fc5"
+  },
+  "euid": 1000,
+  "evidence_files_sha256": {
+    "check-ordinary-helper.py": "e091f97f3c02bc79c6b72282e7df3580abbfc4c76def2901f8d32ff3a213dbb1",
+    "helper-unit-command.json": "796ff482f58ace3600fb13847acf22eb986d591db26d0f8fb17984b1f4fc14d7",
+    "helper-unit.log": "c748501e0ca4cb92c529e15ec80aca81a4b896d0179ced70116961d9336fd6f1",
+    "ordinary-refusals.json": "0dd33d807127de6ba402895fb80cd53f9a33b033cb9ef5cfb3a9e61bab66c036",
+    "probe-build-command.json": "0748428587bb029a1a08d78cfae79316ff73c18788d98eaec25c2711378ec111",
+    "probe-build.log": "64b6339d3fc7fbb5a28074578ad27b7fde70cd3996d01775b2ee1a9998320c4a",
+    "source-fd-contract.log": "1f44735372a715ea4a8214fb1c0d49aa4c65cdd2fbe18d2926142032c91cd315",
+    "static-feasibility.log": "6c86cb3789869168e5d0cb532be46e867ae343829f9f88a0d920a2e11b20d00a",
+    "static-helper-build.log": "d7d42590014ce71a9070fbc3f9f466f8478aed5ceebe4263c9967ee0fa5a57aa"
+  },
+  "format": 1,
+  "helper": {
+    "build": {
+      "abi": "DSCM1",
+      "openssl_static": "1",
+      "repository_fd": 3,
+      "rustflags": "-C target-feature=+crt-static",
+      "target": "x86_64-unknown-linux-gnu",
+      "target_fd": 4
+    },
+    "bytes": 9074064,
+    "elf": {
+      "class": "ELF64",
+      "interpreter": false,
+      "machine": "x86-64",
+      "needed": [],
+      "type": "static-pie"
+    },
+    "path_at_check": "/workspace/scratch/4008a53b65c5/recovery/mount-helper-static-target/x86_64-unknown-linux-gnu/release/darling-composefs-mount",
+    "sha256": "63ee279396525e4096b6e1a1247c4ac8d0f397fcca700ebacb40ba28085d48b1"
+  },
+  "initial_test_expectation_correction": {
+    "case": "missing-repository-metadata",
+    "initial_expected_errno": 2,
+    "observed_returncode": 2,
+    "observed_stdout": "DSCM1 ERR 22\n",
+    "reason": "The initial expectation incorrectly treated an upstream structural RepositoryOpenError as a native ENOENT. The documented no-native-errno mapping is EINVAL; no implementation change was made."
+  },
+  "kind": "darling-composefs-dedicated-helper-local-checks",
+  "native_mount_executed": false,
+  "native_source_fd_injection_executed": false,
+  "privileged_coordinator_executed": false,
+  "production_selection_enabled": false,
+  "safety_scope": "Ordinary-user compilation, ELF-property inspection, fixed-protocol refusals and modeled contract tests only; native VM qualification remains required.",
+  "toolchain": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  },
+  "uid": 1000,
+  "working_sources_sha256": {
+    "mount-helper-fd-exec.py": "bffd2d7aacd4f4ed21b29630d0f93840b7fda4036e40920104b04cb53f437cc6",
+    "patches/composefs-source-fd.json": "e5ec9e8bc924ef39f8faf88cf2aaab2c0951bde28faf15a2583762d5a301429a",
+    "patches/composefs-source-fd.patch": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+    "probe/CLI.md": "7e998934dbabc95ee702609f622cf9b47206ddacd934d4400c2954b608f62f98",
+    "probe/Cargo.lock": "d63f9f64d199835764b473495224067f7e943612424694fb36955ef411ead42d",
+    "probe/Cargo.toml": "0ed18461fcc039c20f9badd8ee7b231e093a29af0c8daab7755841c51b11a432",
+    "probe/MOUNT-HELPER.md": "6df470ce8c130a4198ff7adf9dd439b38b4cb07a1f3d6db1b059ebb7ba406e3e",
+    "probe/src/bin/darling-composefs-mount.rs": "a53a642e5373e2e93b0b9c01c9740cc86f2bd971805f0ab03d0ab92652ea9bad",
+    "probe/src/kernel.rs": "33a7d2950b5901d0fa3407303c1a4dd93fcd77aa13532455cebc4f243c000a3d",
+    "probe/src/lib.rs": "98f09498b9951bb0574e3f503b9af395083e0185469118a4fee4d2829466b7e2",
+    "probe/src/main.rs": "2f36cb3972bd9c7534af521093e4398d763df1fd6a382204d8fb39afededfe1f",
+    "source-fd.py": "da054b7c253db8cde308b0dc6bf34cf3eb2104e4d5ee7483b7e2612b7782ec0a",
+    "test-source-fd-contract.py": "a34c41e0a6bfcf6deb328a6b5582956400022b88b257c3dac9e6d086e59c6ca2"
+  }
+}

@@ -10,6 +10,17 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+The protected startup coordinator and dedicated static helper continuation is
+implemented and locally verified. The server source is published at
+`6d1fc484d19184afdd87e8ececa3ca3bdf460002`. Read the
+[coordinator checkpoint](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md) for the exact
+scope and current status. The native fixture now targets the same production
+coordinator, with the actual startup directory pair and fixed helper ABI. The
+combined native result is still pending at this source checkpoint. Production
+selection remains empty; all wider qualifications remain disabled.
+
+### Prior verified source-FD checkpoint
+
 The strict helper component is implemented and passes its native profile: a small attributed patch against
 Composefs `9e20e108876790b34500e24607a76ff2e5377fc5` adds an opt-in requirement
 for the original EROFS source descriptor. The fixed helper always selects it;
@@ -47,8 +58,9 @@ has SHA-256 `49952d40436ef542ac53eebafaf92e1d729443bb74967a346db1b79fd2fa190e`.
 See the [complete source-FD report](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md).
 No installed production helper, trusted selector or real guest startup is enabled.
 The server gitlink remains `dba11441cdbdeced260b75237bc22e10b6c6ecbc`.
-The next implementation is the protected installed helper coordinator at the
-real parent-only startup point, retaining the tested typed capture/drop owner.
+That checkpoint's next implementation was the protected installed helper
+coordinator at the real parent-only startup point; the continuation above
+retains its tested typed capture/drop owner.
 
 The source publication journal is complete at
 `/workspace/scratch/4008a53b65c5/publish-composefs-source-fd-complete`; do not

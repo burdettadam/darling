@@ -1,0 +1,25 @@
+{
+  "descriptors": {
+    "0": "/dev/null",
+    "1": "pipe:[329525]",
+    "2": "pipe:[329526]",
+    "3": "/tmp/coordinator-helper-observation-ura1hhf2/repo",
+    "4": "/tmp/coordinator-helper-observation-ura1hhf2/mount",
+    "5": "/tmp/coordinator-helper-observation-ura1hhf2/repo"
+  },
+  "helper_reaped": true,
+  "helper_sha256": "63ee279396525e4096b6e1a1247c4ac8d0f397fcca700ebacb40ba28085d48b1",
+  "mount_attempted": false,
+  "observed": true,
+  "pid": 16,
+  "repository_lock_released_while_helper_alive": false,
+  "repository_lock_retired_after_helper": true,
+  "returncode": -9,
+  "scope": "actual ordinary-process helper observation; no coordinator or native mount qualification",
+  "stderr_bytes": 0,
+  "stdout_bytes": 0,
+  "syscall": "73 0x5 0x1 0x88000 0x0 0x7f286a703000 0x7f286a703010 0x7fff40be72d0 0x7f286a08077c",
+  "temporary_fixture_removed": true,
+  "uid": 1000,
+  "wrapper_sha256": "bffd2d7aacd4f4ed21b29630d0f93840b7fda4036e40920104b04cb53f437cc6"
+}

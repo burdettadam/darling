@@ -29,10 +29,11 @@ require, regular, encoded, digest = shared.require, shared.regular, shared.encod
 
 class Preparation(shared.Preparation):
     """Adapt only the fixed payload, packages and ext4 feature of shared staging."""
-    def __init__(self, args, report, value, probe, runtime, consumer):
+    def __init__(self, args, report, value, probe, runtime, consumer, helper):
         super().__init__(args, report)
         self.value, self.probe, self.runtime = value, probe, runtime
         self.consumer = consumer
+        self.helper = helper
         self.extras_staged = False
 
     def inside(self, name):
@@ -68,6 +69,9 @@ class Preparation(shared.Preparation):
                     self.value['runtime_files'][leaf]['sha256'] for leaf in self.runtime),
                     'staged probe or runtime differs')
             if self.consumer is not None:
+                shared.write_new(self.inside('opt/' + contract_api.MOUNT_HELPER), self.helper, 0o555)
+                require(regular(self.inside('opt/' + contract_api.MOUNT_HELPER), contract_api.MAX_PROBE)['sha256'] ==
+                        self.value['mount_helper_sha256'], 'staged mount helper differs')
                 require(regular(self.inside('opt/authority-consumer'),
                                 contract_api.authority_controller().MAX_CONSUMER)['sha256'] ==
                         self.value['authority']['consumer_sha256'], 'staged authority consumer differs')
@@ -124,7 +128,7 @@ def invocation(args):
     sources = {name: regular(args.checkout / name, shared.MAX_SOURCE, contents=True)
                for name in contract_api.source_names(authority_mode)}
     require({name: digest(data) for name, data in sources.items()} == value['source_files'], 'source bytes differ')
-    consumer = None
+    consumer = helper = None
     if authority_mode:
         authority = contract_api.authority_controller()
         bound = value['authority']
@@ -134,6 +138,10 @@ def invocation(args):
                 authority.source_files(args.checkout), 'authority source bytes or membership differ')
         consumer = regular(args.work / 'authority-consumer', authority.MAX_CONSUMER, contents=True)
         require(digest(consumer) == bound['consumer_sha256'], 'authority consumer differs')
+        helper = regular(args.work / contract_api.MOUNT_HELPER, contract_api.MAX_PROBE, contents=True)
+        require(digest(helper) == value['mount_helper_sha256'] and
+                contract_api.static_helper_elf(helper) == value['build']['mount_helper']['elf'],
+                'dedicated static mount helper differs')
         sources.update(inputs)
     require(sum(map(len, sources.values())) <= 32 * 1024**2, 'combined source bytes exceed bound')
     probe = regular(args.work / 'composefs-probe', contract_api.MAX_PROBE, contents=True)
@@ -147,7 +155,7 @@ def invocation(args):
     require(all(len(data) == value['runtime_files'][name]['bytes'] and
                 digest(data) == value['runtime_files'][name]['sha256'] for name, data in runtime.items()),
             'copied runtime bytes differ')
-    return value, raw, sources, payload, probe, runtime, consumer
+    return value, raw, sources, payload, probe, runtime, consumer, helper
 
 
 def run(args):
@@ -157,16 +165,17 @@ def run(args):
               'commands': [], 'tools': {}, 'artifacts': {}, **contract_api.UNQUALIFIED}
     preparation, locked, completed = None, False, False
     try:
-        value, raw, sources, payload, probe, runtime, consumer = invocation(args)
+        value, raw, sources, payload, probe, runtime, consumer, helper = invocation(args)
         report.update({key: value[key] for key in ('root_commit', 'source_digest', 'source_files',
                       'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build')})
         report['kernel_release'] = shared.RELEASE
         if consumer is not None:
-            report.update(mode='authority', authority=value['authority'])
+            report.update(mode='authority', authority=value['authority'],
+                          mount_helper_sha256=value['mount_helper_sha256'])
         os.chown(args.work, 0, 0)
         locked = True
         os.umask(0o022)
-        preparation = Preparation(args, report, value, probe, runtime, consumer)
+        preparation = Preparation(args, report, value, probe, runtime, consumer, helper)
         preparation.build_composefs(value, raw, sources, payload)
         require(all(regular(args.checkout / name, shared.MAX_SOURCE)['sha256'] == digest(data)
                     for name, data in sources.items()) and
@@ -178,6 +187,8 @@ def run(args):
         if consumer is not None:
             authority = contract_api.authority_controller()
             require(authority.source_files(args.checkout) == value['authority']['source_files'] and
+                    regular(args.work / contract_api.MOUNT_HELPER, contract_api.MAX_PROBE)['sha256'] ==
+                    value['mount_helper_sha256'] and
                     regular(args.work / 'authority-consumer', authority.MAX_CONSUMER)['sha256'] ==
                     value['authority']['consumer_sha256'], 'authority preparation inputs changed')
         completed = True

@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -43,8 +44,10 @@ def contract(authority=False):
                       'manifest': 'crates/' + name + '/Cargo.toml'} for name in api.dependency.PACKAGES}}}
     if authority:
         inputs = {api.SERVER + '/tests/host/composefs_authority_test.cpp': '9' * 64}
-        value.update(format=2, mode='authority', authority={'server_commit': 'a' * 40,
+        value.update(format=3, mode='authority', mount_helper_sha256='c' * 64, authority={'server_commit': 'a' * 40,
             'source_files': inputs, 'source_digest': api.sha256(api.encoded(inputs)), 'consumer_sha256': 'b' * 64})
+        value['build']['mount_helper'] = {**api.HELPER_BUILD, 'elf': {
+            'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie', 'interpreter': False, 'needed': []}}
     return value
 
 
@@ -56,6 +59,7 @@ def receipt(value):
                    'outer_mounts_unchanged', 'private_proc_verified', 'private_proc_removed')})
     if value.get('mode') == 'authority':
         result.update(kind='darling-composefs-authority-native',
+            mount_helper_sha256=value['mount_helper_sha256'],
             **{key: True for key in api.AUTHORITY_OUTCOMES},
             server_commit=value['authority']['server_commit'],
             authority_source_digest=value['authority']['source_digest'],
@@ -66,6 +70,50 @@ def receipt(value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_static_helper_rejects_interpreter_dependencies_and_malformed_tables(self):
+        def elf(*, kind=2, dynamic=(0, 0)):
+            raw = bytearray(192)
+            ident = b'\x7fELF\x02\x01\x01' + b'\0' * 9
+            struct.pack_into('<16sHHIQQQIHHHHHH', raw, 0, ident, 3, 62, 1, 0, 64, 0, 0, 64, 56, 2, 0, 0, 0)
+            struct.pack_into('<IIQQQQQQ', raw, 64, 1, 5, 0, 0, 0, len(raw), len(raw), 4096)
+            struct.pack_into('<IIQQQQQQ', raw, 120, kind, 4, 176, 0, 0, 16, 16, 8)
+            struct.pack_into('<qQ', raw, 176, *dynamic)
+            return bytes(raw)
+        self.assertEqual(api.static_helper_elf(elf()), contract(True)['build']['mount_helper']['elf'])
+        rejected = [elf(kind=3), elf(dynamic=(1, 0)), elf(dynamic=(5, 0)), elf()[:175], b'#! /bin/sh\n']
+        wrong_machine = bytearray(elf())
+        struct.pack_into('<H', wrong_machine, 18, 183)
+        rejected.append(bytes(wrong_machine))
+        bad_table = bytearray(elf())
+        struct.pack_into('<Q', bad_table, 32, 2**64 - 1)
+        rejected.append(bytes(bad_table))
+        for index, raw in enumerate(rejected):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                api.static_helper_elf(raw)
+
+    def test_helper_identity_and_static_contract_cannot_be_omitted_or_softened(self):
+        for change in ('missing', 'digest', 'dynamic', 'numeric-bool', 'float-fd', 'arguments'):
+            value = contract(True)
+            if change == 'missing':
+                del value['mount_helper_sha256']
+            elif change == 'digest':
+                value['mount_helper_sha256'] = 'not-a-digest'
+            elif change == 'dynamic':
+                value['build']['mount_helper']['elf']['needed'] = ['libcrypto.so.3']
+            elif change == 'numeric-bool':
+                value['build']['mount_helper']['elf']['interpreter'] = 0
+            elif change == 'float-fd':
+                value['build']['mount_helper']['repository_fd'] = 3.0
+            else:
+                value['build']['mount_helper']['extra_args'] = []
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_contract(value)
+        value = contract(True)
+        evidence = receipt(value)
+        evidence['mount_helper_sha256'] = '0' * 64
+        with self.assertRaises(ValueError):
+            api.verify_native(evidence, value)
+
     def test_helper_profile_requires_literal_enforcement_and_no_compatibility_features(self):
         controller = api.authority_controller().backing
         value = {'production_activation': False, 'erofs_source_fd_required': True,
@@ -137,6 +185,7 @@ class ContractTests(unittest.TestCase):
             self.assertFalse(result['capture_drop_joined'])
             self.assertFalse(result['startup_owner_joined'])
             self.assertFalse(result['source_fd_contract_joined'])
+            self.assertFalse(result['startup_coordinator_joined'])
             self.assertFalse(result['runtime_admitted'])
 
     def test_native_schema_remains_accepted(self):
@@ -200,6 +249,7 @@ class ContractTests(unittest.TestCase):
         for field, replacement in (('authority_joined', False), ('capture_drop_joined', False),
                                     ('authority_joined', 1), ('capture_drop_joined', 1),
                                     ('startup_owner_joined', False), ('startup_owner_joined', 1),
+                                    ('startup_coordinator_joined', False), ('startup_coordinator_joined', 1),
                                     ('consumer_sha256', '0' * 64),
                                     ('authority_source_digest', '0' * 64), ('server_commit', '0' * 40)):
             evidence = receipt(authority)
@@ -212,7 +262,7 @@ class ContractTests(unittest.TestCase):
         for status in ('failed', 'blocked'):
             evidence = {**receipt(value), 'status': status, **{key: False for key in api.AUTHORITY_OUTCOMES}}
             api.verify_native(evidence, value)
-            for field in ('capture_drop_joined', 'startup_owner_joined', 'source_fd_contract_joined'):
+            for field in api.AUTHORITY_OUTCOMES[1:]:
                 with self.subTest(status=status, field=field), self.assertRaises(ValueError):
                     api.verify_native({**evidence, field: True}, value)
         for field in api.AUTHORITY_OUTCOMES:

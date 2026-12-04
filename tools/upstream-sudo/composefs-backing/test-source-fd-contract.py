@@ -25,12 +25,14 @@ spec.loader.exec_module(api)
 
 def trace(name='EINVAL'):
     return (f'31    close(3) = 0\n'
-        '31    flock(4, LOCK_SH) = 0\n'
-        '31    fsopen("erofs", FSOPEN_CLOEXEC) = 6\n'
-        '31    fsconfig(6, FSCONFIG_SET_FLAG, "ro", NULL, 0) = 0\n'
-        f'31    fsconfig(6, FSCONFIG_SET_FD, "source", NULL, 4) = -1 {name} (fixture error) (INJECTED)\n'
+        '31    flock(6, LOCK_SH) = 0\n'
+        '31    fsopen("erofs", FSOPEN_CLOEXEC) = 7\n'
+        '31    fsconfig(7, FSCONFIG_SET_FLAG, "ro", NULL, 0) = 0\n'
+        f'31    fsconfig(7, FSCONFIG_SET_FD, "source", NULL, 6) = -1 {name} (fixture error) (INJECTED)\n'
+        '31    close(7) = 0\n'
         '31    close(6) = 0\n'
-        '31    close(4) = 0\n').encode()
+        '31    close(4) = 0\n'
+        '31    close(3) = 0\n').encode()
 
 
 def profile():
@@ -42,7 +44,8 @@ def profile():
 def model():
     value = {'kind': 'darling-composefs-source-fd-refusals', 'status': 'completed',
         'source_fd_contract_joined': True, 'production_startup': False,
-        'installed_helper_qualified': False, 'digest': 'a' * 64, 'profile': profile(),
+        'installed_helper_qualified': False, 'mount_helper_sha256': 'b' * 64,
+        'helper_binary_checked_before_after': True, 'digest': 'a' * 64, 'profile': profile(),
         'cases': {}, **api.backing.UNQUALIFIED}
     for name, number in api.CASES.items():
         lock = {'schema': 1, 'ok': True, 'command': 'object-lock', 'digest': value['digest'], 'locked': False}
@@ -52,7 +55,7 @@ def model():
             'mounts_unchanged': True, 'target_unchanged': True, 'target_empty': True,
             'image_lock_released': True, 'before_lock': copy.deepcopy(lock), 'after_lock': copy.deepcopy(lock),
             'terminal': {'returncode': 2, 'terminal_observed': True},
-            'helper': {'schema': 1, 'command': 'mount', 'ok': False, 'errno': number, 'error': 'fixture refusal'},
+            'helper': {'protocol': 'DSCM1', 'record': 'DSCM1 ERR ' + str(number) + '\n', 'ok': False, 'errno': number},
             'trace': api.refusal_trace(trace(name), name)}
     return value
 
@@ -66,6 +69,7 @@ class TraceContract(unittest.TestCase):
                 self.assertTrue(value['source_fd_rejection_observed'])
                 self.assertTrue(value['image_descriptor_closed'])
                 self.assertTrue(value['filesystem_context_closed'])
+                self.assertTrue(value['inherited_directories_closed'])
                 self.assertFalse(value['proc_path_fallback_observed'])
                 self.assertFalse(value['mount_creation_or_attachment_observed'])
 
@@ -84,8 +88,8 @@ class TraceContract(unittest.TestCase):
 
     def test_fallback_and_every_mount_creation_or_attachment_operation_are_refused(self):
         extra = (
-            'fsconfig(6, FSCONFIG_SET_STRING, "source", "/proc/self/fd/4", 0) = -1 EINVAL (bad)',
-            'fsconfig(6, FSCONFIG_CMD_CREATE, NULL, NULL, 0) = 0',
+            'fsconfig(7, FSCONFIG_SET_STRING, "source", "/proc/self/fd/4", 0) = -1 EINVAL (bad)',
+            'fsconfig(7, FSCONFIG_CMD_CREATE, NULL, NULL, 0) = 0',
             'fsmount(6, FSMOUNT_CLOEXEC, 0) = 7',
             'move_mount(7, "", AT_FDCWD, "/test", MOVE_MOUNT_F_EMPTY_PATH) = 0',
             'open_tree(7, "", AT_EMPTY_PATH) = 8',
@@ -93,18 +97,18 @@ class TraceContract(unittest.TestCase):
             'mount("/proc/self/fd/4", "/test", "erofs", MS_RDONLY, NULL) = 0',
         )
         for line in extra:
-            raw = trace().replace(b'31    close(6)', ('31    ' + line + '\n31    close(6)').encode())
+            raw = trace().replace(b'31    close(7)', ('31    ' + line + '\n31    close(7)').encode())
             with self.subTest(operation=line), self.assertRaises(ValueError):
                 api.refusal_trace(raw, 'EINVAL')
 
     def test_closed_reused_or_cross_process_context_cannot_authorize_the_fault(self):
         raw = trace()
         alternatives = (
-            raw.replace(b'31    fsconfig(6, FSCONFIG_SET_FD', b'32    fsconfig(6, FSCONFIG_SET_FD'),
-            raw.replace(b'31    fsconfig(6, FSCONFIG_SET_FD', b'31    close(6) = 0\n31    fsconfig(6, FSCONFIG_SET_FD'),
+            raw.replace(b'31    fsconfig(7, FSCONFIG_SET_FD', b'32    fsconfig(7, FSCONFIG_SET_FD'),
+            raw.replace(b'31    fsconfig(7, FSCONFIG_SET_FD', b'31    close(7) = 0\n31    fsconfig(7, FSCONFIG_SET_FD'),
             raw.replace(b'fsopen("erofs"', b'fsopen("overlay"'),
-            raw.replace(b'31    fsconfig(6, FSCONFIG_SET_FD',
-                b'31    close(6) = 0\n31    fsopen("overlay", FSOPEN_CLOEXEC) = 6\n31    fsconfig(6, FSCONFIG_SET_FD'),
+            raw.replace(b'31    fsconfig(7, FSCONFIG_SET_FD',
+                b'31    close(7) = 0\n31    fsopen("overlay", FSOPEN_CLOEXEC) = 7\n31    fsconfig(7, FSCONFIG_SET_FD'),
         )
         for altered in alternatives:
             with self.subTest(trace=altered), self.assertRaises(ValueError):
@@ -113,21 +117,31 @@ class TraceContract(unittest.TestCase):
     def test_rejected_image_needs_a_live_observed_lock_and_both_closes(self):
         raw = trace()
         alternatives = (
-            raw.replace(b'31    flock(4, LOCK_SH) = 0\n', b''),
-            raw.replace(b'flock(4, LOCK_SH)', b'flock(5, LOCK_SH)'),
-            raw.replace(b'31    fsconfig(6, FSCONFIG_SET_FD', b'31    close(4) = 0\n31    fsconfig(6, FSCONFIG_SET_FD'),
-            raw.replace(b'31    close(4) = 0\n', b''),
+            raw.replace(b'31    flock(6, LOCK_SH) = 0\n', b''),
+            raw.replace(b'flock(6, LOCK_SH)', b'flock(5, LOCK_SH)'),
+            raw.replace(b'31    fsconfig(7, FSCONFIG_SET_FD', b'31    close(6) = 0\n31    fsconfig(7, FSCONFIG_SET_FD'),
             raw.replace(b'31    close(6) = 0\n', b''),
-            raw.replace(b'31    close(4) = 0', b'32    close(4) = 0'),
+            raw.replace(b'31    close(7) = 0\n', b''),
+            raw.replace(b'31    close(6) = 0', b'32    close(6) = 0'),
         )
         for altered in alternatives:
             with self.subTest(trace=altered), self.assertRaises(ValueError):
                 api.refusal_trace(altered, 'EINVAL')
 
+    def test_fixed_directory_slots_must_retire_after_the_fault(self):
+        raw = trace()
+        for descriptor in (3, 4):
+            close = ('31    close(' + str(descriptor) + ') = 0\n').encode()
+            # Earlier interpreter/adapter closes do not prove that the helper
+            # retired its inherited directory ownership after source rejection.
+            altered = close + raw[:raw.rfind(close)] + raw[raw.rfind(close) + len(close):]
+            with self.subTest(descriptor=descriptor), self.assertRaises(ValueError):
+                api.refusal_trace(altered, 'EINVAL')
+
     def test_unfinished_malformed_oversized_and_extra_fault_traces_are_refused(self):
         for altered in (b'', b'x' * (api.backing.MAX_TRACE + 1), trace() + b'<... fsconfig resumed>) = 0\n',
                 trace().replace(b'close(3) = 0', b'close(3) = -1 EIO (bad) (INJECTED)'),
-                trace().replace(b'close(6) = 0', b'close(6) = -1 EBADF (bad)')):
+                trace().replace(b'close(7) = 0', b'close(7) = -1 EBADF (bad)')):
             with self.subTest(size=len(altered)), self.assertRaises(ValueError):
                 api.refusal_trace(altered, 'EINVAL')
 
@@ -157,7 +171,7 @@ class ReceiptContract(unittest.TestCase):
             del value['cases'][name]
             with self.subTest(name=name, field='missing'), self.assertRaises(ValueError):
                 api.validate_result(value)
-            for field, substitute in (('ok', True), ('errno', None), ('errno', 1), ('schema', True)):
+            for field, substitute in (('ok', True), ('errno', None), ('errno', 1), ('protocol', 'DSCM0'), ('record', 'DSCM1 ERR 22\nextra')):
                 value = model()
                 value['cases'][name]['helper'][field] = substitute
                 with self.subTest(name=name, field=field, value=substitute), self.assertRaises(ValueError):
@@ -184,7 +198,7 @@ class ReceiptContract(unittest.TestCase):
         with self.assertRaises(ValueError):
             api.validate_result(value)
         value = model()
-        value['cases']['EINVAL']['trace']['events'][4]['arguments'] = '6, FSCONFIG_SET_FD, "source", NULL, 5'
+        value['cases']['EINVAL']['trace']['events'][4]['arguments'] = '7, FSCONFIG_SET_FD, "source", NULL, 5'
         with self.assertRaises(ValueError):
             api.validate_result(value)
 
@@ -203,6 +217,34 @@ class ReceiptContract(unittest.TestCase):
 
 
 class CleanupOwnership(unittest.TestCase):
+    def test_wrong_helper_bytes_refuse_before_the_first_native_case(self):
+        probe = mock.Mock()
+        with mock.patch.object(api.backing, 'read_regular', return_value=b'wrong-helper'), \
+                mock.patch.object(api, '_case') as case:
+            result = api.run_cases(Path('/unused'), probe, Path('/unused/repository'), {'digest': 'a' * 64}, [],
+                mount_helper=Path('/unused/helper'), helper_sha256=api.backing.sha256(b'expected-helper'))
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['source_fd_contract_joined'])
+        self.assertEqual(result['cases'], {})
+        case.assert_not_called()
+        probe.call.assert_not_called()
+
+    def test_helper_replacement_after_fault_cases_revokes_the_component_join(self):
+        probe = mock.Mock()
+        probe.call.return_value = profile()
+        models = model()['cases']
+        def completed(root, probe, repo, digest, name, mounted, result, helper):
+            result.update(copy.deepcopy(models[name]))
+        with mock.patch.object(api.backing, 'read_regular', side_effect=[b'expected-helper', b'replaced-helper']), \
+                mock.patch.object(api, '_case', side_effect=completed) as case:
+            result = api.run_cases(Path('/unused'), probe, Path('/unused/repository'), {'digest': 'a' * 64}, [],
+                mount_helper=Path('/unused/helper'), helper_sha256=api.backing.sha256(b'expected-helper'))
+        self.assertEqual(case.call_count, 3)
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['source_fd_contract_joined'])
+        self.assertEqual(set(result['cases']), set(api.CASES))
+        self.assertNotIn('helper_binary_checked_before_after', result)
+
     def test_trace_parser_refusal_retains_bounded_diagnostics_after_fixture_removal(self):
         for malformed in (False, True):
             with self.subTest(malformed=malformed), tempfile.TemporaryDirectory() as directory:
@@ -211,7 +253,7 @@ class CleanupOwnership(unittest.TestCase):
                 probe = mock.Mock()
                 probe.call.return_value = original['before_lock']
                 record = {'returncode': 2, 'terminal_observed': True,
-                          'stdout': json.dumps(original['helper'])}
+                          'stdout': original['helper']['record']}
                 raw = trace() + (b'unknown trace event\\\"\n' * 1000 if malformed else b'')
                 (root / 'source-fd-EINVAL.strace').write_bytes(raw)
                 row = {'name': 'EINVAL', 'status': 'failed', 'injected_errno': api.CASES['EINVAL']}
@@ -219,9 +261,9 @@ class CleanupOwnership(unittest.TestCase):
                         mock.patch.object(api, '_invoke', return_value=record):
                     if malformed:
                         with self.assertRaisesRegex(ValueError, 'unrecognized event'):
-                            api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row)
+                            api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row, root / 'mount-helper')
                     else:
-                        api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row)
+                        api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row, root / 'mount-helper')
                 diagnostic = row['trace_diagnostic']
                 self.assertEqual(diagnostic['sha256'], api.backing.sha256(raw))
                 self.assertEqual(diagnostic['bytes'], len(raw))
@@ -249,7 +291,7 @@ class CleanupOwnership(unittest.TestCase):
             with mock.patch.object(api, '_target_identity', side_effect=[
                     {'identity': [1, 2], 'mount_id': 3}, {'identity': [4, 5], 'mount_id': 6}]), \
                     mock.patch.object(api, '_invoke', return_value=record), self.assertRaises(ValueError):
-                api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row)
+                api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row, root / 'mount-helper')
             self.assertEqual(mounted, [root / 'source-fd-EINVAL'])
             self.assertEqual(probe.call.call_count, 2)
             self.assertIn('after_lock', row)
@@ -264,7 +306,7 @@ class CleanupOwnership(unittest.TestCase):
                     {'identity': [1, 2], 'mount_id': 3}, {'identity': [4, 5], 'mount_id': 6}]), \
                     mock.patch.object(api, '_invoke', side_effect=ValueError('fixture protocol refusal')), \
                     self.assertRaisesRegex(ValueError, 'fixture protocol refusal'):
-                api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row)
+                api._case(root, probe, root / 'repository', 'a' * 64, 'EINVAL', mounted, row, root / 'mount-helper')
             self.assertEqual(mounted, [root / 'source-fd-EINVAL'])
             self.assertEqual(probe.call.call_count, 2)
 
@@ -272,10 +314,12 @@ class CleanupOwnership(unittest.TestCase):
         probe = mock.Mock()
         probe.call.return_value = profile()
         def failed(*args):
-            args[-1]['failure_observed'] = True
+            args[-2]['failure_observed'] = True
             raise ValueError('fixture injected refusal validation failed')
-        with mock.patch.object(api, '_case', side_effect=failed):
-            value = api.run_cases(Path('/unused'), probe, Path('/unused/repository'), {'digest': 'a' * 64}, [])
+        with mock.patch.object(api, '_case', side_effect=failed), \
+                mock.patch.object(api.backing, 'read_regular', return_value=b'bound-helper'):
+            value = api.run_cases(Path('/unused'), probe, Path('/unused/repository'), {'digest': 'a' * 64}, [],
+                mount_helper=Path('/unused/helper'), helper_sha256=api.backing.sha256(b'bound-helper'))
         self.assertEqual(value['status'], 'failed')
         self.assertFalse(value['source_fd_contract_joined'])
         self.assertTrue(value['cases']['EINVAL']['failure_observed'])

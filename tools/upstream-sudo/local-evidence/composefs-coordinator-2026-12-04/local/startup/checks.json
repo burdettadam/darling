@@ -1,0 +1,105 @@
+{
+  "cases": [
+    "normal",
+    "helper-failure",
+    "capture-failure",
+    "parent-kill",
+    "namespace-pin",
+    "unprotected-helper",
+    "unprotected-ancestry",
+    "runtime-mismatch",
+    "selection-mismatch",
+    "helper-timeout",
+    "helper-parent-kill"
+  ],
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+        "-v"
+      ],
+      "elapsed_ms": 454.965,
+      "output_bytes": 5094,
+      "output_file": "startup-contract.log",
+      "output_sha256": "e023e06f410921e8b7244f8051cd3f83ae7ab8f3ea49823a0e188b8db74a32fb",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/local/startup/ordinary-blocked-helper-check.py",
+        "/workspace/scratch/4008a53b65c5/recovery/mount-helper-static-target/x86_64-unknown-linux-gnu/release/darling-composefs-mount",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/mount-helper-fd-exec.py"
+      ],
+      "elapsed_ms": 120.965,
+      "output_bytes": 968,
+      "output_file": "ordinary-blocked-helper.json",
+      "output_sha256": "abf8808b5807db2e0f6d21b0f9bd80e36fd2995f065783e35817f5b3727f5c8e",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/upstream-sudo/composefs-backing/startup.py",
+        "tools/upstream-sudo/composefs-backing/test-startup-contract.py"
+      ],
+      "elapsed_ms": 54.165,
+      "executed_before_gc_subject_followup": true,
+      "output_bytes": 0,
+      "output_file": "owned-root-whitespace.log",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "src/external/darlingserver",
+        "diff",
+        "--check",
+        "--",
+        "tests/host/composefs_authority_test.cpp"
+      ],
+      "elapsed_ms": 5.984,
+      "executed_before_gc_subject_followup": true,
+      "output_bytes": 0,
+      "output_file": "owned-server-whitespace.log",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    }
+  ],
+  "date": "2026-12-04",
+  "followup": {
+    "change": "Keep image B/policy A. Remove ref b; map B image and unique object to the collected GC role, preserve A and shared objects, and require collection_subject_digest == independently_selected_digest. All other cases retain A as collected subject.",
+    "native_cases_executed": 0,
+    "native_mount_executed": false,
+    "prior_receipt": "checks-before-gc-subject.json",
+    "reason": "Capture-failure mounts image B with policy A, so collecting A did not observe release of the actual failing mount image.",
+    "regressions": "Actual _case control flow with modeled inputs verifies remove-ref b, exact B image-lock/GC subject, preserved A role, unmodified authored partition and cleanup ordering. Receipt validation rejects mismatched digest or generation role for every case."
+  },
+  "kind": "composefs-coordinator-startup-local-checks",
+  "native_mount_executed": false,
+  "native_startup_cases_executed": 0,
+  "ordinary_fixed_helper_blocked_fd_observation": true,
+  "scope": {
+    "integrated_consumer_build": "Owned by coordinator agent; real linked C++ fixture build passed after correcting one initial baseline-variable typo, whose initial failure log is preserved there.",
+    "modeled_receipt_checks": "Eleven required lifecycle cases, strict component/cleanup/errno/ownership validation, and GC subject bound to the actual independently selected image; not native case execution.",
+    "ordinary_helper_check": "Actual static helper held before metadata reads or mount calls by an exclusive repository flock; observed syscall73/FD5/LOCK_SH and only descriptors0\u20135, then SIGKILL and reap before lock release.",
+    "ordinary_protocol_checks": "Actual unprivileged subprocess staging, bounded output/deadline/diagnostics, reap and inherited-FD exclusion.",
+    "qualification": "Production selector empty; full Server startup, guest execution, adoption and SUDO switch remain unqualified."
+  },
+  "source_sha256": {
+    "src/external/darlingserver/tests/host/composefs_authority_test.cpp": "71710149234355468b2f9a0f780104af109027036c1fd2d50680c65ca052f635",
+    "tools/upstream-sudo/composefs-backing/startup.py": "3f2a76c9a79e1028ecfe5e619a9fcd5e3064e9f3fad34101e902e96fc255b468",
+    "tools/upstream-sudo/composefs-backing/test-startup-contract.py": "19b248bb6fad41ec62714540d4433bf1ede7505623118ec963a2bec3289a194c"
+  },
+  "startup_python_tests": 33,
+  "status": "passed"
+}
