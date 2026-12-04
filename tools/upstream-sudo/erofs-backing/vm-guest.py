@@ -145,6 +145,15 @@ def write_result(name, value):
         os.fsync(stream.fileno())
 
 
+def launch_native(command):
+    # Initramfs can leave umask 0000; protect the exact receipts at creation.
+    inherited_umask = os.umask(0o077)
+    try:
+        return controller.launch(command, OUTPUT / 'native.json', OUTPUT / 'native.stderr', 190)
+    finally:
+        os.umask(inherited_umask)
+
+
 def validate_contract(value):
     require(set(value) == {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid',
                           'native_source_files', 'source_digest', 'vm_source_files',
@@ -220,7 +229,7 @@ def run():
                    '--nonce', value['nonce'], '--source-digest', value['source_digest'],
                    '--payload', str(PAYLOAD), '--payload-sha256', payload_hash]
         report.update(command=command, native_launched=True)
-        status = controller.launch(command, OUTPUT / 'native.json', OUTPUT / 'native.stderr', 190)
+        status = launch_native(command)
         report.update(native_exit_code=status, native_process_reaped=True,
                       native_stdout_sha256=controller.file_digest(OUTPUT / 'native.json'),
                       native_stderr_sha256=controller.file_digest(OUTPUT / 'native.stderr'))

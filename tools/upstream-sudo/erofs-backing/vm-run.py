@@ -305,7 +305,7 @@ def extract_guest(work, commands):
             'completed_disk_sha256_after_replay': file_digest(completed)}
 
 
-def verify_guest(work, contract, transport):
+def verify_guest(work, contract, transport, observation):
     require(all(transport['files'][name]['status'] == 'extracted' for name in GUEST_FILES),
             'VM did not supply its complete fixed receipt set')
     guest = work / 'guest'
@@ -320,6 +320,14 @@ def verify_guest(work, contract, transport):
     require(report.get('native_stdout_sha256') == transport['files']['native.json']['sha256'] and
             report.get('native_stderr_sha256') == transport['files']['native.stderr']['sha256'],
             'native output bytes differ from the guest receipt')
+    for key in ('nonce', 'source_digest', 'actor_uid', 'actor_gid'):
+        require(native.get(key) == contract[key], 'native invocation differs: ' + key)
+    # Preserve bound native observations even when a later guest validation gate
+    # fails. The overall host status still cannot pass until every gate passes.
+    observation.update(native_launched=report.get('native_launched') is True,
+                       native_status=native.get('status'), guest_status=report.get('status'),
+                       native_stdout_sha256=report['native_stdout_sha256'],
+                       native_stderr_sha256=report['native_stderr_sha256'])
     require(all(report.get(key) is True for key in (
         'native_launched', 'native_process_reaped', 'native_fixture_removed', 'native_children_reaped',
         'native_outer_mounts_unchanged', 'source_stable', 'tools_stable', 'kernel_artifacts_stable')),
@@ -329,8 +337,6 @@ def verify_guest(work, contract, transport):
             json.loads(read_file(guest / 'sources-after.json')), 'guest source inventories differ')
     require(read_file(guest / 'tools-before.json') == read_file(guest / 'tools-after.json'),
             'guest tool inventories changed')
-    for key in ('nonce', 'source_digest', 'actor_uid', 'actor_gid'):
-        require(native.get(key) == contract[key], 'native invocation differs: ' + key)
     require(all(native.get(key) is True for key in
                 ('root_fixture_removed', 'all_children_reaped', 'outer_mounts_unchanged')) and
             all(native.get(key) is report.get(key) is False for key in controller.UNQUALIFIED),
@@ -446,7 +452,7 @@ def run(args):
         report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'],
                       serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
         report['transport'] = extract_guest(work, commands)
-        guest, native = verify_guest(work, contract, report['transport'])
+        guest, native = verify_guest(work, contract, report['transport'], report)
         report.update(native_launched=True, native_status=native['status'], guest_status=guest['status'],
                       native_stdout_sha256=guest['native_stdout_sha256'],
                       native_stderr_sha256=guest['native_stderr_sha256'],
