@@ -296,6 +296,9 @@ def run():
                     native.get('authority_source_digest') == bound['source_digest'] and
                     native.get('consumer_sha256') == bound['consumer_sha256'],
                     'authority receipt is not bound to this compiled source')
+            require(all(native.get(name) is True for name in ('private_proc_verified', 'private_proc_removed')),
+                    'authority private procfs observation or normal unmount was not verified')
+            report.update(private_proc_verified=True, private_proc_removed=True)
         require(all(native.get(key) is False for key in controller.UNQUALIFIED),
                 'native receipt promoted a wider qualification')
         require(all(native.get(key) is True for key in

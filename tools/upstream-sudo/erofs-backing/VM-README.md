@@ -123,6 +123,18 @@ sibling test and cleanup helpers. Its explicit fixture variant adds absolute and
 parent symlinks and makes the existing relative link resolve to the payload.
 The comparison fixture's authored inputs remain unchanged by that variant.
 
+After entering the authority PID and private mount namespaces, the supervisor
+mounts a fresh procfs view with read-only, nosuid, nodev and noexec flags. Its
+mount ID must differ from the inherited outer view, and `/proc/self`,
+`/proc/thread-self`, status PID/TGID and NSpid must agree with supervisor PID 1
+before the C++ child starts. This satisfies the existing production thread and
+namespace checks; those checks are not relaxed. The protocol's legacy
+`host_pid` field denotes an **observer proc-visible PID**, shared by the parent,
+consumer and sibling in this procfs view, rather than a host-global PID.
+Normal procfs unmount must restore the inherited mount ID after child and EROFS
+cleanup. Native, guest and host validation require both
+`private_proc_verified` and `private_proc_removed` observations.
+
 The C++ consumer uses the real typed EROFS capture while native root and
 nondumpable. It closes the borrowed policy/image/root descriptors, permanently
 drops native IDs and capabilities, enables no-new-privileges, and constructs the

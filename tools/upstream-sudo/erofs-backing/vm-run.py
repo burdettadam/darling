@@ -360,6 +360,9 @@ def verify_guest(work, contract, transport, observation):
             native.get(key) == contract['authority'][field] for key, field in
             (('server_commit', 'server_commit'), ('authority_source_digest', 'source_digest'),
              ('consumer_sha256', 'consumer_sha256'))), 'authority component binding differs')
+        require(all(native.get(name) is report.get(name) is True
+                    for name in ('private_proc_verified', 'private_proc_removed')),
+                'authority private procfs observation or normal unmount was not verified')
         sources['authority'] = {key: contract['authority'][key]
                                 for key in ('server_commit', 'source_files', 'source_digest')}
     require(json.loads(read_file(guest / 'sources-before.json')) == sources ==

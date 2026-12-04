@@ -143,15 +143,55 @@ def compiler_identity(driver):
             'version': subprocess.check_output([str(driver), '--version'], timeout=10).decode('utf-8')}
 
 
+def proc_identity(expected_pid):
+    status = native.host_status()
+    observed = {'pid_scope': 'observer proc-visible PID', 'getpid': os.getpid(),
+                'proc_pid': int(status['Pid']), 'proc_tgid': int(status['Tgid']),
+                'namespace_pids': [int(value) for value in status['NSpid'].split()],
+                'self_link': os.readlink('/proc/self'),
+                'thread_self_link': os.readlink('/proc/thread-self')}
+    require(observed['getpid'] == observed['proc_pid'] == observed['proc_tgid'] == expected_pid and
+            observed['namespace_pids'] == [expected_pid] and
+            observed['self_link'] == str(expected_pid) and
+            observed['thread_self_link'] == str(expected_pid) + '/task/' + str(expected_pid),
+            'authority procfs view differs from the current PID namespace')
+    return observed
+
+
 def namespace_run(root, fixture, uid, gid):
-    result = {'status': 'failed', 'all_children_reaped': False, 'mount_removed': False}
-    mounted, image_fd = False, None
+    result = {'status': 'failed', 'all_children_reaped': False, 'mount_removed': False,
+              'private_proc_verified': False, 'private_proc_removed': False,
+              'observer_pid_scope': 'observer proc-visible PID'}
+    mounted, image_fd, proc_mounted, inherited_proc = False, None, False, None
     mountpoint = root / 'mounted-erofs'
     try:
         native.checked(native.LIBC.unshare(native.NEWNS), 'private authority mount namespace')
         native.checked(native.LIBC.mount(ctypes.c_void_p(), ctypes.c_char_p(b'/'), ctypes.c_void_p(),
                        ctypes.c_ulong(0x40000 | 16384), ctypes.c_void_p()), 'private authority mount propagation')
         require(os.getpid() == 1, 'authority namespace supervisor is not PID 1')
+        # The inherited procfs belongs to the outer PID namespace. Mount a
+        # private view after entering this PID namespace; production capture
+        # correctly requires thread-self and getpid to agree.
+        inherited_proc = os.open('/proc', native.DIRECTORY)
+        inherited_mount = native.mount_id(inherited_proc)
+        result['proc'] = {'inherited_mount_id': inherited_mount,
+                          'inherited_proc_pid': native.host_pid(),
+                          'inherited_thread_self': os.readlink('/proc/thread-self')}
+        native.checked(native.LIBC.mount(ctypes.c_char_p(b'proc'), ctypes.c_char_p(b'/proc'),
+                       ctypes.c_char_p(b'proc'), ctypes.c_ulong(1 | 2 | 4 | 8), ctypes.c_void_p()),
+                       'private readonly,nosuid,nodev,noexec procfs mount')
+        proc_mounted = True
+        current = os.open('/proc', native.DIRECTORY)
+        try:
+            current_mount = native.mount_id(current)
+            flags = os.fstatvfs(current).f_flag
+            required = os.ST_RDONLY | os.ST_NOSUID | os.ST_NODEV | os.ST_NOEXEC
+            require(current_mount != inherited_mount and flags & required == required,
+                    'authority procfs mount identity or security flags differ')
+        finally:
+            os.close(current)
+        result['proc'].update(mount_id=current_mount, mount_flags=flags, observation=proc_identity(1))
+        result['private_proc_verified'] = True
         image_fd = os.open(fixture['image_path'], native.READ)
         before = native.stable_fields(os.fstat(image_fd))
         mountpoint.mkdir(mode=0o700)
@@ -212,6 +252,23 @@ def namespace_run(root, fixture, uid, gid):
             result['all_children_reaped'] = True
         if not result['all_children_reaped']:
             result.update(status='failed', cleanup_error='authority namespace retained an unexpected child')
+        if proc_mounted:
+            try:
+                native.checked(native.LIBC.umount2(ctypes.c_char_p(b'/proc'), 0), 'private authority procfs unmount')
+                restored = os.open('/proc', native.DIRECTORY)
+                try:
+                    require(native.mount_id(restored) == inherited_mount,
+                            'authority procfs unmount did not restore its inherited mount')
+                finally:
+                    os.close(restored)
+                result['private_proc_removed'] = True
+            except (OSError, ValueError) as error:
+                result['status'] = 'failed'
+                result.setdefault('cleanup_errors', []).append('private procfs: ' + str(error))
+        else:
+            result['private_proc_removed'] = True
+        if inherited_proc is not None:
+            os.close(inherited_proc)
     return result
 
 
@@ -221,6 +278,7 @@ def run(args):
               'server_commit': args.server_commit, 'consumer_sha256': args.consumer_sha256,
               'actor_uid': args.actor_uid, 'actor_gid': args.actor_gid,
               'root_fixture_removed': False, 'all_children_reaped': False, 'outer_mounts_unchanged': False,
+              'private_proc_verified': False, 'private_proc_removed': False,
               **controller.UNQUALIFIED}
     root, pin = None, None
     try:
@@ -265,6 +323,8 @@ def run(args):
                       generation_manifest_sha256=fixture['generation_manifest_sha256'],
                       generation_id=fixture['generation_id'], policy_digest=fixture['policy_digest'])
         result['authority'] = native.isolated(root, fixture, args.actor_uid, args.actor_gid, operation=namespace_run)
+        for name in ('private_proc_verified', 'private_proc_removed'):
+            result[name] = result['authority'].get(name) is True
         after = native.inventory(root)
         require({name: row for name, row in after.items() if name != 'mounted-erofs'} == initial and
                 set(after) - set(initial) <= {'mounted-erofs'}, 'authority fixture or image changed')
@@ -279,6 +339,8 @@ def run(args):
                                          result['authority'].get('namespace_reaped') is True)
         result['status'] = result['authority']['status']
         require(result['authority'].get('mount_removed') is True, 'authority mount cleanup incomplete')
+        require(result['private_proc_verified'] and result['private_proc_removed'],
+                'authority private procfs observation or cleanup incomplete')
     except (OSError, ValueError, KeyError) as error:
         result.update(status='blocked' if root is None or isinstance(error, native.Blocked) else 'failed',
                       error=type(error).__name__ + ': ' + str(error))

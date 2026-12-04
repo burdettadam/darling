@@ -145,6 +145,15 @@ class Controls(unittest.TestCase):
         self.assertEqual(tuple(host.VM_SOURCE_NAMES), tuple(guest.VM_SOURCE_NAMES))
         self.assertEqual(tuple(host.VM_SOURCE_NAMES), tuple(preparation.VM_NAMES))
 
+    def test_actual_ordinary_proc_view_matches_its_process(self):
+        observed = authority.proc_identity(os.getpid())
+        self.assertEqual(observed['pid_scope'], 'observer proc-visible PID')
+        self.assertEqual(observed['proc_pid'], os.getpid())
+
+    def test_actual_proc_observation_refuses_a_different_expected_pid(self):
+        with self.assertRaisesRegex(ValueError, 'procfs view differs'):
+            authority.proc_identity(os.getpid() + 1)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
