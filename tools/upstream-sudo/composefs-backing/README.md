@@ -151,19 +151,56 @@ cleanup pass; completed authority runs require it and `authority_joined` to be
 literal `true` values. This is a component transition under the fixture's trusted
 mount owner. It supplies no production selector or whole-startup ownership.
 
-The fixture keeps its mounts attached and does not rerun the upstream GC study.
 The two-image actors retain their original capture-before-ID-change scope; the
-new transition is measured independently. Neither supplies detached-root lifetime,
-the complete production startup lifecycle, a public guest syscall route, set-ID
-exec admission, production activation or sudo qualification. All existing wider
-qualification fields remain false. The Process fixture uses the existing bounded
-lifetime seam; it does not convert development handle serials into guest file
-descriptors.
+new transition is measured independently. The following startup component has
+its own lifetime observations. None supplies detached-root lifetime, a production
+selector, a public guest syscall route, set-ID exec admission, production
+activation or sudo qualification. All existing wider qualification fields remain
+false. The Process fixture uses the existing bounded lifetime seam; it does not
+convert development handle serials into guest file descriptors.
+
+## Fixed instance lifetime component
+
+After retiring both original mounted views, `authority.py` calls the bounded
+`startup.py` cases. Each uses a fresh upstream repository and an instance mount
+namespace. A launchd-like child shares that mount namespace, occupies a new PID
+namespace, drops to ordinary native credentials and waits for parent readiness.
+The native parent starts and reaps the fixed mount helper, then hands the selected
+view through the real dormant `StartupComposefsGeneration` capture/drop and
+validation boundary. Its internal capsule remains subject to the shared
+filesystem authority and explicit guest policy checks.
+
+The mount helper protocol and trace observation belong to the native fixture;
+the production owner accepts no arbitrary command, callback or intermediate
+privilege permit. The pinned upstream mount API can fall back from an EROFS
+source descriptor to a procfs path. The fixture therefore observes the actual
+mount trace and refuses fallback before capture. Helper success alone is not
+an enforceable source-FD-only production contract. Default Darling startup still
+supplies an empty owner; no trusted image selector or installed helper is enabled.
+
+The cases exercise normal exit, helper failure, wrong-image termination after
+credential mutation, abrupt parent death and a deliberately retained namespace
+descriptor. An independent supervisor remains outside the instance namespace.
+It removes only the image's named reference, closes userspace repository/image
+handles and runs upstream GC while the instance is alive and after retirement.
+The registered image and its unopened unique payload must remain protected for
+the entire attached lifetime; collection is allowed only after the last
+required reference retires. A retained namespace descriptor deliberately extends
+that lifetime even after the member processes exit. No custom collector or
+permanent privileged management process is added.
+
+`startup_owner_joined` is a third component outcome, separate from
+`authority_joined` and `capture_drop_joined`. It becomes true only when the
+lifecycle case validator and the nested/outer cleanup and stability checks pass.
+All three must be literal `true` for a completed authority invocation. Receipts
+remain bound to the exact root sources, server gitlink and executed binaries;
+the new native source files are part of those inventories.
 
 Focused ordinary checks are:
 
 ```sh
 python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py
 sh src/external/darlingserver/tests/build-composefs-authority.sh /absolute/scratch/composefs-authority-consumer
 timeout -s KILL 30 /absolute/scratch/composefs-authority-consumer --ordinary-refusal
 ```

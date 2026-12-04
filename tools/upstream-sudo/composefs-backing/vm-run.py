@@ -58,8 +58,9 @@ SOURCE_NAMES = tuple(sorted(set(shared.controller.SOURCE_NAMES + shared.VM_SOURC
     )) + ('.github/workflows/composefs-backing-vm.yaml',))))
 AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/authority.py', '.github/workflows/composefs-authority-vm.yaml',
-    MODULE + '/test-vm-contract.py',
+    MODULE + '/test-vm-contract.py', MODULE + '/startup.py', MODULE + '/test-startup-contract.py',
 ))))
+AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined')
 
 
 def authority_controller():
@@ -312,10 +313,11 @@ def verify_native(value, contract):
         for key, field in (('server_commit', 'server_commit'), ('authority_source_digest', 'source_digest'),
                            ('consumer_sha256', 'consumer_sha256')):
             require(value.get(key) == contract['authority'][field], 'native authority binding differs: ' + key)
-        require(all(type(value.get(key)) is bool for key in ('authority_joined', 'capture_drop_joined')) and
+        require(all(type(value.get(key)) is bool for key in AUTHORITY_OUTCOMES) and
                 (value['status'] != 'completed' or value['authority_joined'] is True) and
-                value['capture_drop_joined'] is (value['status'] == 'completed'),
-                'authority receipt lacks its verified authority and capture/drop joins')
+                all(value[key] is (value['status'] == 'completed') for key in
+                    ('capture_drop_joined', 'startup_owner_joined')),
+                'authority receipt lacks its verified authority, capture/drop and instance-lifetime joins')
     elif value['status'] == 'completed':
         require(type(value.get('identity_gate')) is bool and type(value.get('adoption_eligible')) is bool and
                 value.get('candidate_status') == ('supported' if value['adoption_eligible'] else 'blocked') and
@@ -347,7 +349,7 @@ def verify_guest(work, contract, transport, observation):
     verify_native(native, contract)
     if contract.get('mode') == 'authority':
         require(all(type(report.get(key)) is bool and report[key] is native[key]
-                    for key in ('authority_joined', 'capture_drop_joined')),
+                    for key in AUTHORITY_OUTCOMES),
                 'guest authority component outcomes differ from native evidence')
     require(all(report.get(key) is True for key in ('native_launched', 'native_process_reaped',
         'source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
@@ -373,7 +375,7 @@ def run(args):
     try:
         authority_mode = args.authority
         if authority_mode:
-            report.update(authority_joined=False, capture_drop_joined=False)
+            report.update({key: False for key in AUTHORITY_OUTCOMES})
         require(os.environ.get('GITHUB_ACTIONS') == 'true' and
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
                 os.environ.get('GITHUB_REF') == (AUTHORITY_REF if authority_mode else REF) and
@@ -509,7 +511,7 @@ def run(args):
             ('source_stable', 'tools_stable', 'host_mounts_unchanged')), 'host cleanup or stability differs')
         report['status'] = native['status']
         if authority_mode:
-            report['capture_drop_joined'] = native['capture_drop_joined']
+            report.update({key: native[key] for key in AUTHORITY_OUTCOMES})
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['vm_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))

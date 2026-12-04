@@ -8,6 +8,30 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
+## Current continuation
+
+The dormant fixed-instance Composefs startup owner is implemented at server
+`dba11441cdbdeced260b75237bc22e10b6c6ecbc`. It retains the independently selected
+generation through the complete capture/drop transaction and validates the
+handoff before Server workers or sockets. The live selection remains empty.
+The same native executable now reproduces the parent/launchd-like handshake,
+fixed helper retirement, source-FD observation gate and typed handoff in one
+existing instance mount namespace. Five fresh-repository cases cover normal,
+helper-failure, capture-failure, parent-kill and retained-namespace-FD lifetimes
+against upstream GC. See the [startup evidence index](local-evidence/composefs-startup-2026-12-04/README.md).
+
+Local strict consumer compilation, ordinary refusals, 25 explicit-model startup
+ownership checks and direct syntax checks of all three affected production
+translation units pass. The VM/receipt contracts pass 15 tests with one existing
+local loader-precondition skip; 13 staged protocol/lifecycle contracts pass.
+Native execution of this new lifecycle is pending at this source checkpoint.
+The original authority/capture controls remain in the same workflow, and a
+completed run now additionally requires `startup_owner_joined` at every receipt
+layer. The installed-helper/source-FD-only production contract, trusted selector,
+real guest startup and unchanged sudo remain unqualified.
+
+## Earlier component evidence
+
 The interrupted Composefs authority increment has been recovered and qualified
 at root `0dc0008b74d218d5476725d2720e41408b5b8252`, server
 `d74277ce65b9cc3c8006c635261476c00e4127e3`, in
@@ -39,13 +63,10 @@ transition/owner controls pass. The recorded baseline GCC direct-inclusion
 warning and local loader-precondition skip remain explicit. See the
 [capture/drop receipts](local-evidence/composefs-capture-2026-12-04/README.md).
 
-The next implementation target is complete instance mount/namespace/ref/GC
-ownership around the now-tested transaction. Start with a fixed selected image
-in the existing instance namespace, a short-lived upstream mount helper and a
-parent-only handoff while launchd waits. Prove lifetime through the last process
-and namespace reference, including normal, error, kill and retained-namespace-FD
-controls. The current external VM fixture does not supply that production owner.
-Production selection,
+That capture/drop checkpoint established the next target: instance
+mount/namespace/ref/GC ownership around the tested transaction. The current
+continuation implements its dormant owner and adds the five native lifecycle
+controls described above; their execution is pending. Production selection,
 authenticated guest filesystem routing, writable identity/copy-up, Darwin exec
 and unchanged sudo remain separate unqualified gates. SQLite remains the planned
 mutable-record store. The last full guest ledger remains 9 passed / 10 failed /
@@ -108,7 +129,7 @@ and that separately tested publication fix, outside the frozen native inputs.
 See the [EROFS authority results and diagrams](EROFS-AUTHORITY-RESULTS-2026-12-04.md),
 [complete receipts](local-evidence/erofs-authority-2026-12-04/README.md), and
 [persistent architecture boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md).
-The next startup increment is the dormant whole-instance owner around the
+The current startup increment adds the dormant whole-instance owner around the
 Composefs capture/drop transaction qualified above. The earlier EROFS component
 fixture captures before changing effective/filesystem IDs and does not qualify
 that production transition. Live selection, authenticated guest routing, Darwin
@@ -175,7 +196,7 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `dba11441cdbdeced260b75237bc22e10b6c6ecbc` |
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 | `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
@@ -251,7 +272,14 @@ memory, and save each acknowledged tree in the atomic journal. Commit size and
 transfer batch size are independent. Do not replay completed old uploads, the
 72 MB interrupted plan, or the separate 61 MB preparation proof.
 
-The current source publications are complete: server
+The startup server publication is complete at
+`dba11441cdbdeced260b75237bc22e10b6c6ecbc`; its verified journal is
+`publish-composefs-startup-server` under `/workspace/scratch/4008a53b65c5`.
+This matching root source checkpoint uses `publish-composefs-startup-root`.
+Read its journal and the live branch head before resuming publication. The
+new native attempt must bind this root and its exact server gitlink.
+
+The preceding capture/drop source publications are complete: server
 `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2` and root
 `3530242a743154ca6315daa1212c19a1a55581bb`. Their verified journals are
 `publish-composefs-capture-server` and `publish-composefs-capture-root` under

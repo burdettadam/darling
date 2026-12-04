@@ -80,7 +80,7 @@ def kernel(contract):
     return value
 
 
-def tools():
+def tools(*, startup=False):
     result = shared.controller.tool_inventory()
     for name in ('strace', 'fsverity'):
         path = shutil.which(name, path=shared.controller.ENVIRONMENT['PATH'])
@@ -91,6 +91,12 @@ def tools():
     result['composefs_runtime_packages'] = subprocess.check_output(
         ['/usr/bin/dpkg-query', '-W', '-f=${binary:Package}\t${Version}\n', 'fsverity', 'strace'],
         env=shared.controller.ENVIRONMENT, timeout=10).decode('utf-8')
+    if startup:
+        help_text = subprocess.check_output(['/usr/bin/strace', '--help'],
+            env=shared.controller.ENVIRONMENT, timeout=10)
+        require(b'--kill-on-exit' in help_text, 'startup helper tracing requires strace --kill-on-exit')
+        result['strace']['kill_on_exit_supported'] = True
+        result['strace']['help_sha256'] = sha256(help_text)
     return result
 
 
@@ -125,7 +131,7 @@ def run():
         if authority_mode:
             report.update(mode='authority', authority=value['authority'],
                           authority_source_stable=False, consumer_stable=False,
-                          authority_joined=False, capture_drop_joined=False)
+                          **{key: False for key in api.AUTHORITY_OUTCOMES})
         OUTPUT.mkdir(mode=0o700)
         output_ready = True
         report['root_filesystem'] = shared.root_filesystem()
@@ -133,7 +139,7 @@ def run():
         require(before == api.source_receipt(value['source_files'], value.get('authority')),
                 'protected source binding differs')
         require(sha256(read_owned_file(PAYLOAD, 1024**2)) == value['payload_sha256'], 'native payload differs')
-        tools_before = tools()
+        tools_before = tools(startup=authority_mode)
         write_result('sources-before.json', before)
         write_result('tools-before.json', tools_before)
         report['kernel'] = kernel_before
@@ -156,7 +162,7 @@ def run():
         report.update(native_exit_code=status, native_process_reaped=True,
             native_stdout_sha256=sha256(read_owned_file(OUTPUT / 'native.json', api.MAX_SOURCE)),
             native_stderr_sha256=sha256(read_owned_file(OUTPUT / 'native.stderr', api.MAX_SOURCE)))
-        after, tools_after, kernel_after, runtime_after = sources(value), tools(), kernel(value['kernel']), runtime(value)
+        after, tools_after, kernel_after, runtime_after = sources(value), tools(startup=authority_mode), kernel(value['kernel']), runtime(value)
         write_result('sources-after.json', after)
         write_result('tools-after.json', tools_after)
         report.update(source_stable=before == after, tools_stable=tools_before == tools_after,
@@ -174,8 +180,7 @@ def run():
         report.update(status=native['status'], private_proc_verified=native['private_proc_verified'],
                       private_proc_removed=native['private_proc_removed'])
         if authority_mode:
-            report.update(authority_joined=native['authority_joined'],
-                          capture_drop_joined=native['capture_drop_joined'])
+            report.update({key: native[key] for key in api.AUTHORITY_OUTCOMES})
         else:
             report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
                           candidate_status=native.get('candidate_status'))

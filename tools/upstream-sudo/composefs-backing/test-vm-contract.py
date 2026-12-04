@@ -48,7 +48,8 @@ def receipt(value):
     result.update({key: True for key in ('root_fixture_removed', 'all_children_reaped',
                    'outer_mounts_unchanged', 'private_proc_verified', 'private_proc_removed')})
     if value.get('mode') == 'authority':
-        result.update(kind='darling-composefs-authority-native', authority_joined=True, capture_drop_joined=True,
+        result.update(kind='darling-composefs-authority-native',
+            **{key: True for key in api.AUTHORITY_OUTCOMES},
             server_commit=value['authority']['server_commit'],
             authority_source_digest=value['authority']['source_digest'],
             consumer_sha256=value['authority']['consumer_sha256'])
@@ -92,6 +93,7 @@ class ContractTests(unittest.TestCase):
                 if allowed else 'upstream helper selected production activation'))
             self.assertFalse(result['authority_joined'])
             self.assertFalse(result['capture_drop_joined'])
+            self.assertFalse(result['startup_owner_joined'])
             self.assertFalse(result['runtime_admitted'])
 
     def test_native_schema_remains_accepted(self):
@@ -154,6 +156,7 @@ class ContractTests(unittest.TestCase):
                 api.verify_native(evidence, value)
         for field, replacement in (('authority_joined', False), ('capture_drop_joined', False),
                                     ('authority_joined', 1), ('capture_drop_joined', 1),
+                                    ('startup_owner_joined', False), ('startup_owner_joined', 1),
                                     ('consumer_sha256', '0' * 64),
                                     ('authority_source_digest', '0' * 64), ('server_commit', '0' * 40)):
             evidence = receipt(authority)
@@ -164,15 +167,36 @@ class ContractTests(unittest.TestCase):
     def test_capture_drop_requires_completed_evidence_and_literal_booleans(self):
         value = contract(True)
         for status in ('failed', 'blocked'):
-            evidence = {**receipt(value), 'status': status, 'authority_joined': False, 'capture_drop_joined': False}
+            evidence = {**receipt(value), 'status': status, **{key: False for key in api.AUTHORITY_OUTCOMES}}
             api.verify_native(evidence, value)
-            with self.subTest(status=status), self.assertRaises(ValueError):
-                api.verify_native({**evidence, 'capture_drop_joined': True}, value)
-        for field in ('authority_joined', 'capture_drop_joined'):
+            for field in ('capture_drop_joined', 'startup_owner_joined'):
+                with self.subTest(status=status, field=field), self.assertRaises(ValueError):
+                    api.verify_native({**evidence, field: True}, value)
+        for field in api.AUTHORITY_OUTCOMES:
             for replacement in (None, 0, 1, 'true'):
                 evidence = {**receipt(value), field: replacement}
                 with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
                     api.verify_native(evidence, value)
+
+    def test_mount_attachment_is_owned_before_response_or_trace_validation(self):
+        backing = api.authority_controller().backing
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, failure in enumerate(('helper-response', 'trace', 'no-attachment')):
+                target, mounted = root / str(index), []
+                probe = Mock()
+                if failure == 'helper-response':
+                    probe.call.side_effect = ValueError('invalid helper response after attach')
+                else:
+                    probe.call.return_value = {'ok': True, 'userspace_handles_closed': True}
+                identities = [11, 11 if failure == 'no-attachment' else 12]
+                with self.subTest(failure=failure), \
+                        patch.object(backing.native, 'mount_id', side_effect=identities), \
+                        patch.object(backing, 'trace_observation', return_value={},
+                            side_effect=None if failure == 'no-attachment' else ValueError('invalid trace')), \
+                        self.assertRaises(ValueError):
+                    backing.compose_mount(probe, root / 'repo', '1' * 64, target, mounted, root / 'trace')
+                self.assertEqual(mounted, [] if failure == 'no-attachment' else [target])
 
     def test_authority_completion_never_promotes_wider_qualification_or_hides_cleanup(self):
         value = contract(True)

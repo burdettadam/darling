@@ -39,7 +39,8 @@ read_regular = backing.read_regular
 MAX_CONSUMER = source_api.MAX_CONSUMER
 SOURCE_FILES = tuple(name for name in source_api.SOURCE_FILES if name not in (
     'tests/host/erofs_authority_test.cpp', 'tests/build-erofs-authority.sh')) + (
-    'tests/host/composefs_authority_test.cpp', 'tests/build-composefs-authority.sh')
+    'tests/host/composefs_authority_test.cpp', 'tests/build-composefs-authority.sh',
+    'src/startup-composefs-generation.cpp')
 SOURCE_DIRECTORIES = source_api.SOURCE_DIRECTORIES
 COLLIDING_GENERATION = 'c' * 32
 
@@ -229,7 +230,8 @@ def observe_actor(initial, roots, uid, gid, *, native_transition=False):
 def namespace_run(root, fixture, uid, gid):
     result = {'status': 'failed', 'all_children_reaped': False, 'mounts_removed': False,
               'private_proc_verified': False, 'private_proc_removed': False,
-              'authority_joined': False, 'capture_drop_joined': False, 'commands': [], **backing.UNQUALIFIED}
+              'authority_joined': False, 'capture_drop_joined': False, 'startup_owner_joined': False,
+              'commands': [], **backing.UNQUALIFIED}
     mounted, inherited, inherited_mount = [], None, None
     try:
         inherited, inherited_mount = backing.private_proc(result)
@@ -298,6 +300,9 @@ def namespace_run(root, fixture, uid, gid):
         # have retired; no detached-root-only GC guarantee is claimed.
         for target in reversed(roots):
             backing.unmount(target, mounted)
+        startup = load('composefs_authority_startup', HERE / 'startup.py')
+        result['startup'] = startup.run_cases(root, fixture, uid, gid)
+        startup.validate_result(result['startup'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result.update(status='blocked' if isinstance(error, native.Blocked) else 'failed',
@@ -329,6 +334,8 @@ def namespace_run(root, fixture, uid, gid):
             os.close(inherited)
     result['capture_drop_joined'] = result['status'] == 'completed' and all(result[key] is True for key in
         ('authority_joined', 'mounts_removed', 'all_children_reaped', 'private_proc_verified', 'private_proc_removed'))
+    result['startup_owner_joined'] = result['capture_drop_joined'] and \
+        result.get('startup', {}).get('startup_owner_joined') is True
     backing.compact_command_duplicates(result)
     require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
     return result
@@ -342,7 +349,7 @@ def run(args):
         'payload_sha256': args.payload_sha256, 'actor_uid': args.actor_uid, 'actor_gid': args.actor_gid,
         'root_fixture_removed': False, 'all_children_reaped': False, 'outer_mounts_unchanged': False,
         'private_proc_verified': False, 'private_proc_removed': False, 'authority_joined': False,
-        'capture_drop_joined': False,
+        'capture_drop_joined': False, 'startup_owner_joined': False,
         **backing.UNQUALIFIED}
     root, pin = None, None
     try:
@@ -429,6 +436,8 @@ def run(args):
         result.get('authority', {}).get('capture_drop_joined') is True and all(result[key] is True for key in
             ('root_fixture_removed', 'all_children_reaped', 'outer_mounts_unchanged',
              'private_proc_verified', 'private_proc_removed'))
+    result['startup_owner_joined'] = result['capture_drop_joined'] and \
+        result.get('authority', {}).get('startup_owner_joined') is True
     return result
 
 

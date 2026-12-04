@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Check lifecycle evidence and bounded protocol handling without native mounts."""
+import copy
+import importlib.util
+from pathlib import Path
+import signal
+import sys
+import unittest
+
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('composefs_startup_contract', HERE / 'startup.py')
+api = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(api)
+
+
+def model():
+    value = {'kind': 'darling-composefs-startup-lifecycle', 'status': 'completed',
+        'startup_owner_joined': True, 'production_startup': False, 'entry_count': 12,
+        'all_children_reaped': True, 'outer_mounts_unchanged': True,
+        'same_existing_namespace_through_capture': True, 'upstream_gc_lifetime_verified': True,
+        'cases': {}, **api.backing.UNQUALIFIED}
+    for name in api.CASES:
+        row = {'name': name, 'status': 'completed', 'startup_owner_joined': True,
+            'all_children_reaped': True, 'namespace_retired': True, 'outside_mountpoint_empty': True,
+            'production_startup': False, 'retired_gc': {'selected_unique_retained': False,
+                'selected_image_retained': False, 'remaining_generation_preserved': True}, **api.backing.UNQUALIFIED}
+        row['terminal'] = {'returncode': 72 if name == 'helper-failure' else 71 if name == 'capture-failure'
+            else -signal.SIGKILL if name == 'parent-kill' else 0, 'parent_reaped': True,
+            'terminal_stdout_empty': True, 'launchd': {'reaped': True}}
+        if name == 'helper-failure':
+            row.update(helper_failure_refused=True, capture_entered=False, readiness_published=False,
+                helper_failure_no_attachment_observed=True)
+        else:
+            row.update(capture_released_after_source_fd_observation=True,
+                mount_trace={'source_fd_observed': True, 'proc_path_fallback_observed': False})
+            if name == 'capture-failure':
+                row.update(post_mutation_failure_terminal=True, capture_entered=True, readiness_published=False)
+            else:
+                row.update(live_gc={'selected_unique_retained': True, 'selected_image_retained': True},
+                    owner={'namespace_unchanged': True, 'no_data_descriptor_before_release': True})
+                if name == 'parent-kill':
+                    row['abrupt_parent_death_observed'] = True
+                else:
+                    row['observations'] = {'checks': 1, 'entry_count': 12, 'child_status': 0,
+                        'runtime_admitted': False, 'production_startup': False,
+                        **{key: True for key in ('child_reaped', 'typed_handoff_completed',
+                            'startup_owner_consumed', 'native_transition_completed', 'descriptors_retired',
+                            'explicit_guest_policy_enforced', 'shared_paths_and_descriptions',
+                            'signal_mask_restored', 'launchd_access_denied', 'instance_mount_namespace_preserved')}}
+        if name == 'namespace-pin':
+            row.update(namespace_only_gc={'selected_unique_retained': True, 'selected_image_retained': True},
+                namespace_pin_outlived_all_processes=True, namespace_pin_closed=True)
+        value['cases'][name] = row
+    return value
+
+
+class EvidenceContract(unittest.TestCase):
+    def test_complete_lifecycle_has_only_bounded_component_join(self):
+        value = model()
+        api.validate_result(value)
+        self.assertEqual(set(value['cases']), set(api.CASES))
+        self.assertFalse(value['production_startup'])
+        self.assertTrue(all(value[key] is False for key in api.backing.UNQUALIFIED))
+
+    def test_missing_case_and_wrong_terminal_status_are_refused(self):
+        for name in api.CASES:
+            value = model()
+            del value['cases'][name]
+            with self.subTest(case=name, change='missing'), self.assertRaises(ValueError):
+                api.validate_result(value)
+            value = model()
+            value['cases'][name]['terminal']['returncode'] = 1
+            with self.subTest(case=name, change='status'), self.assertRaises(ValueError):
+                api.validate_result(value)
+
+    def test_qualification_fields_require_literal_false_at_both_levels(self):
+        for flag in api.backing.UNQUALIFIED:
+            for substitute in (True, 0, None):
+                value = model()
+                value[flag] = substitute
+                with self.subTest(flag=flag, value=substitute, level='overall'), self.assertRaises(ValueError):
+                    api.validate_result(value)
+                value = model()
+                value['cases']['normal'][flag] = substitute
+                with self.subTest(flag=flag, value=substitute, level='case'), self.assertRaises(ValueError):
+                    api.validate_result(value)
+
+    def test_namespace_pin_cannot_be_treated_as_retired_while_open(self):
+        for key in ('namespace_pin_outlived_all_processes', 'namespace_pin_closed'):
+            value = model()
+            value['cases']['namespace-pin'][key] = False
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result(value)
+        value = model()
+        value['cases']['namespace-pin']['namespace_only_gc']['selected_unique_retained'] = False
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+
+    def test_capture_requires_source_fd_gate_and_namespace_continuity(self):
+        for name in ('normal', 'capture-failure', 'parent-kill', 'namespace-pin'):
+            for key, substitute in (('source_fd_observed', False), ('proc_path_fallback_observed', True)):
+                value = model()
+                value['cases'][name]['mount_trace'][key] = substitute
+                with self.subTest(case=name, flag=key), self.assertRaises(ValueError):
+                    api.validate_result(value)
+        value = model()
+        value['cases']['normal']['owner']['namespace_unchanged'] = False
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+
+    def test_terminal_failure_never_publishes_owner_readiness(self):
+        for name in ('helper-failure', 'capture-failure'):
+            value = model()
+            value['cases'][name]['readiness_published'] = True
+            with self.subTest(case=name), self.assertRaises(ValueError):
+                api.validate_result(value)
+
+    def test_gc_and_reaping_are_required_even_after_successful_handoff(self):
+        changes = (('all_children_reaped', False), ('namespace_retired', False),
+                   ('outside_mountpoint_empty', False))
+        for key, substitute in changes:
+            value = model()
+            value['cases']['normal'][key] = substitute
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result(value)
+        value = model()
+        value['cases']['normal']['retired_gc']['selected_unique_retained'] = True
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+        for phase in ('live_gc', 'retired_gc'):
+            value = model()
+            value['cases']['normal'][phase]['selected_image_retained'] = phase != 'live_gc'
+            with self.subTest(phase=phase, target='image'), self.assertRaises(ValueError):
+                api.validate_result(value)
+
+    def test_selected_entry_count_and_real_child_denial_cannot_be_dropped(self):
+        for key, substitute in (('entry_count', 11), ('checks', True), ('child_status', False),
+                                ('launchd_access_denied', False), ('typed_handoff_completed', False)):
+            value = model()
+            value['cases']['normal']['observations'][key] = substitute
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result(value)
+
+    def test_helper_refusal_requires_exact_closed_child_receipt(self):
+        phase = {'phase': 'helper-refused', 'helper_reaped': True, 'helper_returncode': 2,
+            'helper': {'schema': 1, 'command': 'mount', 'ok': False},
+            'child_reaped': True, 'child_status': 0}
+        api.helper_value(phase, 'a' * 64, Path('/unused'), refused=True)
+        for key, substitute in (('helper_reaped', False), ('child_reaped', False), ('helper_returncode', 1)):
+            changed = copy.deepcopy(phase)
+            changed[key] = substitute
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.helper_value(changed, 'a' * 64, Path('/unused'), refused=True)
+
+
+class BoundedProtocol(unittest.TestCase):
+    def launch(self, body):
+        return api.Actor([sys.executable, '-I', '-B', '-c', body], instance=False)
+
+    def test_staged_exchange_and_terminal_reap(self):
+        actor = self.launch("import os; os.write(1,b'{\"phase\":\"instance\"}\\n'); "
+            "assert os.read(0,1)==b'M'; os.write(1,b'{\"phase\":\"mounted\"}\\n')")
+        try:
+            self.assertEqual(actor.receive(seconds=2), {'phase': 'instance'})
+            actor.release(b'M')
+            self.assertEqual(actor.receive(seconds=2), {'phase': 'mounted'})
+            terminal = actor.finish(0, seconds=2)
+            self.assertTrue(terminal['parent_reaped'])
+            self.assertTrue(terminal['terminal_stdout_empty'])
+        finally:
+            actor.close()
+
+    def test_terminal_stdout_is_not_silently_ignored(self):
+        actor = self.launch("import os; os.write(1,b'not a terminal receipt')")
+        try:
+            with self.assertRaises(ValueError):
+                actor.finish(71, seconds=2)
+        finally:
+            actor.close()
+        self.assertTrue(actor.reaped)
+
+    def test_deadline_kills_and_reaps_unresponsive_actor(self):
+        actor = self.launch("import time; time.sleep(30)")
+        try:
+            with self.assertRaises(ValueError):
+                actor.receive(seconds=0.05)
+        finally:
+            actor.close()
+        self.assertTrue(actor.reaped)
+        self.assertEqual(actor.process.returncode, -signal.SIGKILL)
+
+    def test_output_bound_also_covers_stderr(self):
+        actor = self.launch("import os; os.write(2,b'x' * (256 * 1024)); os.read(0,1)")
+        try:
+            with self.assertRaises(ValueError):
+                actor.receive(seconds=2)
+        finally:
+            actor.close()
+        self.assertTrue(actor.reaped)
+
+
+if __name__ == '__main__':
+    unittest.main()

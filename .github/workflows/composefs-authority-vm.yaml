@@ -37,8 +37,11 @@ jobs:
           test -c /dev/kvm
           sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
       - name: Check VM contracts and the copied C++ runtime
-        run: python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
-      - name: Run the source-bound Composefs authority investigation
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py
+      - name: Run Composefs authority and instance lifetime investigations
         id: investigate
         run: |
           set -euo pipefail
@@ -57,7 +60,7 @@ jobs:
           {
             printf '# Composefs authority on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$INVESTIGATION_OUTCOME"
-            printf 'This source-bound component experiment joins Composefs to Darling authority. It does not admit guest execution, sudo, production backing, or any wider qualification. The fixed VM has no guest network or host folder shares.\n'
+            printf 'These source-bound component experiments join Composefs to Darling authority and exercise the dormant startup owner through instance lifetime and upstream GC. They do not admit guest execution, sudo, production backing, or any wider qualification. The fixed VM has no guest network or host folder shares.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for name in report.json commands.json build-report.json guest-input.json prepare-report.json \

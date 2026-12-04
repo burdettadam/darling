@@ -362,10 +362,24 @@ def unmount(path, mounted):
 
 def compose_mount(probe, repo, digest, target, mounted, trace):
     target.mkdir(mode=0o700)
-    answer = probe.call('mount', repo, digest, target, allow_failure=True, trace=trace)
+    def identity():
+        descriptor = os.open(target, native.DIRECTORY)
+        try:
+            return native.mount_id(descriptor)
+        finally:
+            os.close(descriptor)
+    before = identity()
+    try:
+        answer = probe.call('mount', repo, digest, target, allow_failure=True, trace=trace)
+    finally:
+        # A helper can attach successfully before its response or observation
+        # fails. Own that attachment before parsing diagnostics, so every
+        # subsequent refusal follows the same normal unmount cleanup path.
+        if identity() != before:
+            mounted.append(target)
     observation = {'helper': answer, 'trace': trace_observation(trace)}
     if answer['ok']:
-        mounted.append(target)
+        require(target in mounted, 'mount helper reported success without attaching the selected view')
         require(answer.get('userspace_handles_closed') is True, 'mount helper did not close its userspace handles')
         observation['actual'] = mount_observation(target, OVERLAY_MAGIC)
     return observation
