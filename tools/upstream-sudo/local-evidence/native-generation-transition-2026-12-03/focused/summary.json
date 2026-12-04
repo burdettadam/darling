@@ -1,0 +1,32 @@
+{
+  "native_root_capture_qualified": false,
+  "production_activation_qualified": false,
+  "guest_execution_qualified": false,
+  "observed_passes": {
+    "native_transition_explicit_model": 45,
+    "protected_reader_and_actual_ordinary_native_controls": 28,
+    "existing_startup_explicit_capsule_model": 17
+  },
+  "source_files": [
+    "internal-include/darlingserver/image-generation.hpp",
+    "internal-include/darlingserver/native-generation-transition.hpp",
+    "internal-include/darlingserver/startup-protected-generation.hpp",
+    "src/image-generation.cpp",
+    "tests/CMakeLists.txt",
+    "tests/host/native_generation_transition_test.cpp",
+    "tests/host/protected_generation_test.cpp",
+    "tests/host/startup_protected_generation_test.cpp",
+    "tests/native-generation-transition.md",
+    "tests/protected-generation.md",
+    "tests/protected-generation.py",
+    "tests/run-native-generation-transition.sh",
+    "tests/startup-protected-generation.md"
+  ],
+  "compact_directory": "/workspace/scratch/79e0bb195ad2/remaining-startup-evidence/compact",
+  "remaining": [
+    "Trusted installation selection and a complete authored image",
+    "Actual native-root capture and real saved-root-ID to ordinary transition on the supported ext-family/native environment",
+    "Production filesystem and descriptor routing",
+    "Full-image descriptor capacity, native fork/exec delivery and guest acceptance"
+  ]
+}

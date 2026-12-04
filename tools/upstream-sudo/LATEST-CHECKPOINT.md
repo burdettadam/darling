@@ -8,27 +8,34 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest root batch adds **456 explicit installation declarations** for
-certificate resources, command manuals, the shared section-6 manual directory,
-and the host-certificate importer/backup resources. Component pins below remain
-unchanged. See [installation resource results](INSTALLATION-RESOURCE-RESULTS-2026-12-03.md)
-for source scope, focused tests, preserved failures and remaining gates. The
-main-merge build scope below remains historical to that preceding checkpoint.
+The latest checkpoint pins the dormant native generation capture-and-drop
+transaction and records a passing normal server build with all five selected
+CTests passing. See [native transition results](NATIVE-GENERATION-TRANSITION-RESULTS-2026-12-03.md)
+for the exact source scope, tests, preserved failures and native qualification
+limits. Production selection and activation remain inactive.
+
+Its parent metadata checkpoint, `6dba5be2353725c06bd8a6310c7b7d68d2636399`,
+adds **456 explicit installation declarations** for certificate resources,
+command manuals, the shared section-6 manual directory, and the host-certificate
+importer/backup resources. See
+[installation resource results](INSTALLATION-RESOURCE-RESULTS-2026-12-03.md).
+The earlier main-merge build scope below remains historical to that checkpoint.
 
 ## Current source
 
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `04fca0b245fa390097d953e4212bb5284856433d` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `c15daa9ecc1c68585e2d0b6bb12a99bf3494d020` |
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 
 The preceding root merge `d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120` combined
 upstream `master` at `1afb443bc60b6fdcc67ec8afbbdad891d7226462`
-with first parent `db8e943651d6d0407481b6401b5c73d8870c0de5`. Server, XNU and
-Libinfo each preserve both ordered parents from their respective upstream
-`main` merges. Libutil now selects `423b1cc3da30228714511ba1deca8d228401a697`,
+with first parent `db8e943651d6d0407481b6401b5c73d8870c0de5`. The server's preceding
+merge, and the current XNU and Libinfo commits, preserve both ordered parents
+from their respective upstream `main` merges. Libutil selects
+`423b1cc3da30228714511ba1deca8d228401a697`,
 whose tree equals the prior PTY fix. PCRE remains
 `6f67e33869a2b08da9465034c41e64e16fc7faf9`.
 
@@ -45,6 +52,17 @@ The new resource implementation was configured normally at local commit
 `a3543420332c50862fd1d10d89242c25985636f0`. Its 456 declarations have focused
 actual-producer evidence. Publication adds configuration receipts and report
 updates; it does not assert a new whole-image census or guest qualification.
+
+The native transition's normal integration used frozen local root
+`8796b888b383b125b1add12600174655b153940d`, tree
+`c9427fe2b7243dcc3a83bcdf3585162dee550c67`, and published server `c15daa9`.
+Explicit configuration passed, the actual `darlingserver` and
+`dserver_protected_generation_test` targets built, and all five selected CTests
+passed in the first composed attempt. All 136 initialized selected providers
+remained exact and clean. The final publication differs from this tested root
+only in reports and compact evidence; the built artifact's generated revision
+remains `8796b888b`. See
+[normal integration evidence](local-evidence/native-generation-transition-2026-12-03/normal/README.md).
 
 ## What the preceding merge completes
 
@@ -86,23 +104,40 @@ Working root is `/workspace/scratch/8c7f57c41726/darling`. Normal source/build a
 `/workspace/scratch/77906fa79d60/normal-cli-source` and its `normal-cli-build`
 sibling. Current merge plans and complete native command output are under
 `/workspace/scratch/79e0bb195ad2`; compact recoverable receipts are in
-[main merge evidence](local-evidence/main-merge-2026-12-03/README.md).
+[main merge evidence](local-evidence/main-merge-2026-12-03/README.md) and
+[native transition evidence](local-evidence/native-generation-transition-2026-12-03/README.md).
+The installation-resource and server-transition uploads are complete; do not
+replay their saved plans. Read the final root publication journal before resuming
+an interrupted transfer. Local implementation and publication-candidate refs
+retain the pre-publication source scopes independently of canonical API commits.
 Recover code from the published Git trees and source hashes, not chat payloads.
 
 ## Remaining roadmap and boundaries
 
-The protected reader and validation-only startup handoff remain implemented.
-Production selection is still empty and activation remains `EOPNOTSUPP`.
-Complete installation authoring, trusted boot selection and uninterrupted native
-capture-to-drop protection must precede authenticated filesystem/descriptor
-routing, native fork/exec delivery and independent saved-ID guest controls.
+The protected reader, validation-only startup handoff and new transaction are
+implemented. The dormant transaction completes effective/filesystem identity
+changes and non-dumpability before opening a protected generation, then retains
+that confinement through the permanent real/saved-ID drop and handoff. Its
+failure paths after mutation retire captured input and terminate. Focused
+evidence includes 45 modeled transaction controls, 28 actual reader/native
+ordinary-preflight controls and 17 existing modeled-capsule ownership controls.
+The normal build confirms composition; it does not qualify native-root success.
+
+Production selection is still empty and activation remains `EOPNOTSUPP`. Complete
+installation authoring, trusted boot/image selection, binding to the actual
+runtime mount, and successful capture/drop on a supported native environment
+must precede authenticated filesystem/descriptor routing, native fork/exec
+delivery and independent saved-ID guest controls. Full-image descriptor capacity
+and trusted startup/signal-handler discipline remain explicit requirements.
 Unchanged sudo/PAM/policy/PTY behavior and actual delivery/package lifecycle
 remain subsequent acceptance gates.
 
 The last full installation census is still the earlier measured **9,691 authored
-of 11,847 paths, with 2,156 undeclared**. The later 305-path resource addition has
-separate focused evidence. This upstream merge changes additional producers;
-no new global total or completion percentage is inferred without an installation.
+of 11,847 paths, with 2,156 undeclared**. The later 305-path resource addition and
+the current 456 declarations have separate focused evidence. The upstream merge
+also changes producers; no new global total or completion percentage is inferred
+without an installation. Private service/account resources still require their
+distinct ownership and path policy; no blanket root-ownership fallback was added.
 The last real guest ledger remains candidate18: **9 passed / 10 failed / 5 not
 run**. See the [protected reader/resource checkpoint](PROTECTED-GENERATION-RESOURCES-2026-12-03.md)
 for that component's original scope.

@@ -1,0 +1,270 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test"
+    ],
+    "files" : 
+    [
+      "/workspace/scratch/77906fa79d60/normal-cli-source/CMakeLists.txt",
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 322,
+        "parent" : 0
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 326,
+        "parent" : 2
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 330,
+        "parent" : 4
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 576,
+        "parent" : 6
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 580,
+        "parent" : 8
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 583,
+        "parent" : 10
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 1,
+      "command" : 
+      [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/tests/guest-resource-metadata.py"
+      ],
+      "name" : "guest_resource_metadata",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 180.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 3,
+      "command" : 
+      [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/tests/guest-command-manual-metadata.py"
+      ],
+      "name" : "guest_command_manual_metadata",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 90.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 5,
+      "command" : 
+      [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-E",
+        "env",
+        "CMAKE=/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "/usr/bin/python3.13",
+        "-I",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/tests/guest-hostcerts-metadata.py"
+      ],
+      "name" : "guest_hostcerts_metadata",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 90.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 7,
+      "command" : 
+      [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/../tests/protected-generation.py",
+        "--server-root",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/..",
+        "--consumer",
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/dserver_protected_generation_test"
+      ],
+      "name" : "darlingserver_protected_generation",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 9,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/run-startup-protected-generation.sh",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+      ],
+      "name" : "darlingserver_startup_protected_generation",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 30.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    },
+    {
+      "backtrace" : 11,
+      "command" : 
+      [
+        "/usr/bin/sh",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/run-native-generation-transition.sh",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+      ],
+      "name" : "darlingserver_native_generation_transition",
+      "properties" : 
+      [
+        {
+          "name" : "FAIL_REGULAR_EXPRESSION",
+          "value" : 
+          [
+            "FAIL|BLOCKED"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 30.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

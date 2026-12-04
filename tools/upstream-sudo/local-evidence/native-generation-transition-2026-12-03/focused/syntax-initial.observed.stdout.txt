@@ -1,0 +1,4 @@
+src/image-generation.cpp:970:46: error: missing field 'originalNamespaces' initializer [-Werror,-Wmissing-field-initializers]
+  970 |         } bootstrap{path, expected, uid, gid, groups};
+      |                                                     ^
+1 error generated.

@@ -1,0 +1,13 @@
+In file included from /workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/startup_protected_generation_test.cpp:98:
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/internal-include/darlingserver/startup-protected-generation.hpp:63:21: error: no type named 'ProtectedGenerationSelection' in namespace 'DarlingServer::Filesystem'; did you mean 'ProtectedGeneration'?
+   63 |                 const Filesystem::ProtectedGenerationSelection& expected, uid_t uid, gid_t gid,
+      |                       ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                   ProtectedGeneration
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/startup_protected_generation_test.cpp:62:7: note: 'ProtectedGeneration' declared here
+   62 | class ProtectedGeneration {
+      |       ^
+In file included from /workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/startup_protected_generation_test.cpp:98:
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/internal-include/darlingserver/startup-protected-generation.hpp:64:14: error: no template named 'vector' in namespace 'std'
+   64 |                 const std::vector<gid_t>& groups, StartupProtectedGeneration& output);
+      |                       ~~~~~^
+2 errors generated.

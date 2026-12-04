@@ -1,0 +1,95 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5373,
+      "sha256": "b653222e1cd2e52f0a5f2443e1533d7355f8b5f9647ec78bf931599029b87b58"
+    },
+    {
+      "path": "existing-startup-ownership-repaired.stdout.txt",
+      "bytes": 1400,
+      "sha256": "06ea7de9e55ebd67c7b4d8cb25b0a6e047c75b48b2e5056b0bab5a4c378dff78"
+    },
+    {
+      "path": "existing-startup-ownership.stdout.txt",
+      "bytes": 1298,
+      "sha256": "c9d279c985e76995fb8df99f5188f4db424f54c0aa6291c08fe84d8d26471047"
+    },
+    {
+      "path": "final-source-hashes.json",
+      "bytes": 1495,
+      "sha256": "a99d97dfa384165d9c5afda313b805de8e41c3de463f1a00cf85f4b3c8244478"
+    },
+    {
+      "path": "focused-receipt.json",
+      "bytes": 11311,
+      "sha256": "bc7d6b312fdb1ce0340427892a26b1918102c6946f3073b7041c2dc7ffff9438"
+    },
+    {
+      "path": "native-thread-diagnosis.cpp",
+      "bytes": 2988,
+      "sha256": "71c5f7d1ae47afcb604eff010fab62101c7b2bd99451f0a0dcf7f0d58cc83e16"
+    },
+    {
+      "path": "native-transition-model-repaired.stdout.txt",
+      "bytes": 3912,
+      "sha256": "9d40810b0a441ccc8167f3b3c48981e7664d53363af0828dbdb6d24a03db8ff3"
+    },
+    {
+      "path": "native-transition-model.stdout.txt",
+      "bytes": 2479,
+      "sha256": "e46bea78d034a6845215e26f47f9bae642825c65f3456eff5cb72ecf903651e5"
+    },
+    {
+      "path": "protected-reader-and-native-preflight-repaired.stdout.txt",
+      "bytes": 3025,
+      "sha256": "1341e97bf778d874865b17bf6440184de0f2cdd5fde5342084e8886791ccff89"
+    },
+    {
+      "path": "protected-reader-and-native-preflight.stdout.txt",
+      "bytes": 3376,
+      "sha256": "3fc85614f3468a2419af7b353b095acac881499b568779d59709e078d1608f4f"
+    },
+    {
+      "path": "protected-reader-final.stdout.txt",
+      "bytes": 2297,
+      "sha256": "ece5ebacab9d6e730cd21ddf0bf9d47f77b1d25cfc437f87bef74324a96bfcde"
+    },
+    {
+      "path": "protected-reader-thread-diagnostic.stdout.txt",
+      "bytes": 2213,
+      "sha256": "74337e74a0eb0c98fca0520f8e223bb48b4a24c03dbce1b149ad5a24bfcc6907"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 2751,
+      "sha256": "d1e4a458cf35e5b08b6706d1550bec590cdf57a6817a51435133bff2d8636d76"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1418,
+      "sha256": "49397addf1ebb987d7856fee0e57da40e153c36a9d052d0eb7d720226ffe5463"
+    },
+    {
+      "path": "syntax-initial.observed.stdout.txt",
+      "bytes": 270,
+      "sha256": "9bf1bdebb716671c2314c30d50f11c7db1cfac405e0bbbfd4a86976e3f2b4ec1"
+    },
+    {
+      "path": "syntax-repaired.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "thread-diagnosis-0.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "thread-diagnosis-1.stdout.txt",
+      "bytes": 850,
+      "sha256": "69d20adf94c868721522c4ce24d96c7f7d591fe337913b23bedcfd76f3c432ac"
+    }
+  ],
+  "total_bytes": 46456
+}

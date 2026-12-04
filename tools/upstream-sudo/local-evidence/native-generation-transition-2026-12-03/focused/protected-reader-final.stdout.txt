@@ -1,0 +1,28 @@
+PASS: empty protected capsule has no selected input
+PASS: empty capsule refuses observation and preserves read output
+PASS: noncanonical selected identifier cannot begin capture
+PASS: an unspecified selected manifest digest cannot begin capture
+PASS: real ordinary identity refuses before accessing even an invalid selected directory
+PASS: actual complete development publication cannot create a protected capsule
+PASS: empty production handoff preserves the inactive startup state
+PASS: empty production handoff exposes no capsule and does not change dumpability
+PASS: protected input plumbing leaves production filesystem activation unavailable
+PASS: ordinary native bootstrap refuses before observing any selected source or proc path
+PASS: ordinary bootstrap preflight leaves IDs, dumpability, signals and protected ownership unchanged
+PASS: bootstrap rejects noncanonical native paths without opening them
+PASS: bootstrap rejects root final IDs and invalid supplementary-group plans
+PASS: actual ordinary identities, zero capabilities, namespaces and nondumpability are observed without root impersonation
+PASS: real ordinary same-ID syscalls and empty capability set preserve nondumpability without a root-transition claim
+PASS: actual procfs observes one native startup thread
+PASS: actual live additional native thread refuses startup without retry
+PASS: actual startup thread is admitted after the exited fixture retires from procfs
+PASS: shared reader binds exact selected manifest bytes independently of a matching ID
+PASS: shared reader binds the selected generation ID independently of its digest
+PASS: bounded held-object read returns the actual captured payload and EOF
+PASS: declared regular aliases and partial offsets retain actual shared payload bytes
+PASS: bounded reads at and beyond EOF publish an empty result without offset overflow
+PASS: oversized count and unrepresentable native offset preserve output
+PASS: exact retained read rejects traversal, missing objects, directories and literal symlinks
+PASS: held observation and reads need no native pathname reopen when named access is denied
+PASS: full development revalidation remains a separate pathname operation and reports denial
+PASS: held observation and reads detect actual payload mutation without publishing bytes

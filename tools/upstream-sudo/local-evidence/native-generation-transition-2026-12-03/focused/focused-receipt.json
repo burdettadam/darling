@@ -1,0 +1,203 @@
+[
+  {
+    "name": "syntax-repaired",
+    "argv": [
+      "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "-std=c++17",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fsyntax-only",
+      "-Iinternal-include",
+      "src/image-generation.cpp"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 0,
+    "duration_seconds": 1.523,
+    "stdout_file": "syntax-repaired.stdout.txt",
+    "stdout_size": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "native-transition-model",
+    "argv": [
+      "sh",
+      "tests/run-native-generation-transition.sh",
+      "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 1,
+    "duration_seconds": 0.365,
+    "stdout_file": "native-transition-model.stdout.txt",
+    "stdout_size": 2479,
+    "stdout_sha256": "e46bea78d034a6845215e26f47f9bae642825c65f3456eff5cb72ecf903651e5"
+  },
+  {
+    "name": "native-transition-model-repaired",
+    "argv": [
+      "sh",
+      "tests/run-native-generation-transition.sh",
+      "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 0,
+    "duration_seconds": 1.118,
+    "stdout_file": "native-transition-model-repaired.stdout.txt",
+    "stdout_size": 3912,
+    "stdout_sha256": "9d40810b0a441ccc8167f3b3c48981e7664d53363af0828dbdb6d24a03db8ff3"
+  },
+  {
+    "name": "protected-reader-and-native-preflight",
+    "argv": [
+      "env",
+      "CXX=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "sh",
+      "tests/run-protected-generation.sh",
+      "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+      "/workspace/scratch/8c7f57c41726/darling"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 1,
+    "duration_seconds": 15.527,
+    "stdout_file": "protected-reader-and-native-preflight.stdout.txt",
+    "stdout_size": 3376,
+    "stdout_sha256": "3fc85614f3468a2419af7b353b095acac881499b568779d59709e078d1608f4f"
+  },
+  {
+    "name": "protected-reader-and-native-preflight-repaired",
+    "argv": [
+      "env",
+      "CXX=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "sh",
+      "tests/run-protected-generation.sh",
+      "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+      "/workspace/scratch/8c7f57c41726/darling"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 1,
+    "duration_seconds": 16.872,
+    "stdout_file": "protected-reader-and-native-preflight-repaired.stdout.txt",
+    "stdout_size": 3025,
+    "stdout_sha256": "1341e97bf778d874865b17bf6440184de0f2cdd5fde5342084e8886791ccff89",
+    "source_hashes": {
+      "internal-include/darlingserver/image-generation.hpp": "2fcda3e44d3ab2aa04c5bebecfc43cb9d13928cf56805e26868de077e3caa114",
+      "internal-include/darlingserver/startup-protected-generation.hpp": "20c80063a82ce689fdd439d55dc09417f4c99c258fbf29a75a944f7cc9dcf179",
+      "src/image-generation.cpp": "70dd997ec78f11b1d9f9757a57867b6ff58940c3966ce46dfad929bb6a277161",
+      "tests/CMakeLists.txt": "7b66411fafa5bd70dd2a53f2f0a1302a08e188c11382240414bdd6e86d2b3916",
+      "tests/host/protected_generation_test.cpp": "6e7030fd537a053dabf00ece9139d58876836285450458ead7541727a327b362",
+      "tests/protected-generation.md": "0451ecd50b93ecdd7aaa8808ccf1e92c9b95f49e9d48fd2601165fcba12c1d51",
+      "tests/protected-generation.py": "677c33754bc29cad1de66dc88b1784eb5d52c35fe5bb9eb880434e50279273a9",
+      "tests/startup-protected-generation.md": "17e6f3d3bf7e04fa39bd8a91e75d6c651580c5b2aa21bc23760b2296975dd759",
+      "internal-include/darlingserver/native-generation-transition.hpp": "45a21c00d8316dba9706b7d7faa04b0df4b915ea704abd1917a5783c8593b3b0",
+      "tests/host/native_generation_transition_test.cpp": "8681b976d7ba131e888c3a3a67784df0c3c1c7481afd9109892efbd5dde0fd85",
+      "tests/native-generation-transition.md": "da1bb924d1cc5216f9e23060ba0437cb701e70c76e3b6b3a81139b6efa7c71eb",
+      "tests/run-native-generation-transition.sh": "8732ec40b6bee1ee37057669ea39ab3fd4edf76d8d975a461ee3fe3f46d3fb99"
+    }
+  },
+  {
+    "name": "protected-reader-thread-diagnostic",
+    "argv": [
+      "env",
+      "CXX=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "sh",
+      "tests/run-protected-generation.sh",
+      "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+      "/workspace/scratch/8c7f57c41726/darling"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 0,
+    "duration_seconds": 16.856,
+    "stdout_file": "protected-reader-thread-diagnostic.stdout.txt",
+    "stdout_size": 2213,
+    "stdout_sha256": "74337e74a0eb0c98fca0520f8e223bb48b4a24c03dbce1b149ad5a24bfcc6907"
+  },
+  {
+    "name": "protected-reader-final",
+    "argv": [
+      "env",
+      "CXX=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "sh",
+      "tests/run-protected-generation.sh",
+      "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+      "/workspace/scratch/8c7f57c41726/darling"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 0,
+    "duration_seconds": 17.784,
+    "stdout_file": "protected-reader-final.stdout.txt",
+    "stdout_size": 2297,
+    "stdout_sha256": "ece5ebacab9d6e730cd21ddf0bf9d47f77b1d25cfc437f87bef74324a96bfcde",
+    "source_hashes": {
+      "internal-include/darlingserver/image-generation.hpp": "2fcda3e44d3ab2aa04c5bebecfc43cb9d13928cf56805e26868de077e3caa114",
+      "internal-include/darlingserver/startup-protected-generation.hpp": "20c80063a82ce689fdd439d55dc09417f4c99c258fbf29a75a944f7cc9dcf179",
+      "src/image-generation.cpp": "70dd997ec78f11b1d9f9757a57867b6ff58940c3966ce46dfad929bb6a277161",
+      "tests/CMakeLists.txt": "7b66411fafa5bd70dd2a53f2f0a1302a08e188c11382240414bdd6e86d2b3916",
+      "tests/host/protected_generation_test.cpp": "9b3c16f7cf4a40d90ef06bd130a92da3c6b8022c808c88abf5c38d9cfb81b481",
+      "tests/protected-generation.md": "0451ecd50b93ecdd7aaa8808ccf1e92c9b95f49e9d48fd2601165fcba12c1d51",
+      "tests/protected-generation.py": "677c33754bc29cad1de66dc88b1784eb5d52c35fe5bb9eb880434e50279273a9",
+      "tests/startup-protected-generation.md": "17e6f3d3bf7e04fa39bd8a91e75d6c651580c5b2aa21bc23760b2296975dd759",
+      "internal-include/darlingserver/native-generation-transition.hpp": "45a21c00d8316dba9706b7d7faa04b0df4b915ea704abd1917a5783c8593b3b0",
+      "tests/host/native_generation_transition_test.cpp": "8681b976d7ba131e888c3a3a67784df0c3c1c7481afd9109892efbd5dde0fd85",
+      "tests/native-generation-transition.md": "07775b394d26434dc61fbdbc3db9bebc29b643c8b8e276f9ea891e9b92b0b962",
+      "tests/run-native-generation-transition.sh": "8732ec40b6bee1ee37057669ea39ab3fd4edf76d8d975a461ee3fe3f46d3fb99"
+    }
+  },
+  {
+    "name": "existing-startup-ownership",
+    "argv": [
+      "sh",
+      "tests/run-startup-protected-generation.sh",
+      "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 1,
+    "duration_seconds": 0.367,
+    "stdout_file": "existing-startup-ownership.stdout.txt",
+    "stdout_size": 1298,
+    "stdout_sha256": "c9d279c985e76995fb8df99f5188f4db424f54c0aa6291c08fe84d8d26471047",
+    "source_hashes": {
+      "internal-include/darlingserver/image-generation.hpp": "2fcda3e44d3ab2aa04c5bebecfc43cb9d13928cf56805e26868de077e3caa114",
+      "internal-include/darlingserver/startup-protected-generation.hpp": "20c80063a82ce689fdd439d55dc09417f4c99c258fbf29a75a944f7cc9dcf179",
+      "src/image-generation.cpp": "70dd997ec78f11b1d9f9757a57867b6ff58940c3966ce46dfad929bb6a277161",
+      "tests/CMakeLists.txt": "7b66411fafa5bd70dd2a53f2f0a1302a08e188c11382240414bdd6e86d2b3916",
+      "tests/host/protected_generation_test.cpp": "9b3c16f7cf4a40d90ef06bd130a92da3c6b8022c808c88abf5c38d9cfb81b481",
+      "tests/protected-generation.md": "0451ecd50b93ecdd7aaa8808ccf1e92c9b95f49e9d48fd2601165fcba12c1d51",
+      "tests/protected-generation.py": "677c33754bc29cad1de66dc88b1784eb5d52c35fe5bb9eb880434e50279273a9",
+      "tests/startup-protected-generation.md": "17e6f3d3bf7e04fa39bd8a91e75d6c651580c5b2aa21bc23760b2296975dd759",
+      "internal-include/darlingserver/native-generation-transition.hpp": "45a21c00d8316dba9706b7d7faa04b0df4b915ea704abd1917a5783c8593b3b0",
+      "tests/host/native_generation_transition_test.cpp": "8681b976d7ba131e888c3a3a67784df0c3c1c7481afd9109892efbd5dde0fd85",
+      "tests/native-generation-transition.md": "07775b394d26434dc61fbdbc3db9bebc29b643c8b8e276f9ea891e9b92b0b962",
+      "tests/run-native-generation-transition.sh": "8732ec40b6bee1ee37057669ea39ab3fd4edf76d8d975a461ee3fe3f46d3fb99"
+    }
+  },
+  {
+    "name": "existing-startup-ownership-repaired",
+    "argv": [
+      "sh",
+      "tests/run-startup-protected-generation.sh",
+      "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++"
+    ],
+    "cwd": "/workspace/scratch/79e0bb195ad2/remaining-startup-server",
+    "exit_code": 0,
+    "duration_seconds": 0.678,
+    "stdout_file": "existing-startup-ownership-repaired.stdout.txt",
+    "stdout_size": 1400,
+    "stdout_sha256": "06ea7de9e55ebd67c7b4d8cb25b0a6e047c75b48b2e5056b0bab5a4c378dff78",
+    "source_hashes": {
+      "internal-include/darlingserver/image-generation.hpp": "640d3550a12a5a74145a067170c411a4e9296b237d1023c3b3fb18b5adda79d8",
+      "internal-include/darlingserver/startup-protected-generation.hpp": "c7ea928e3155909a65d38649f0d6de48ed6c9d6e48b22f70b0e1fe6528684ee4",
+      "src/image-generation.cpp": "70dd997ec78f11b1d9f9757a57867b6ff58940c3966ce46dfad929bb6a277161",
+      "tests/CMakeLists.txt": "7b66411fafa5bd70dd2a53f2f0a1302a08e188c11382240414bdd6e86d2b3916",
+      "tests/host/protected_generation_test.cpp": "9b3c16f7cf4a40d90ef06bd130a92da3c6b8022c808c88abf5c38d9cfb81b481",
+      "tests/host/startup_protected_generation_test.cpp": "5e245af7f456072a9965d776319cbef1015247a331c557188b88ff195b0dd772",
+      "tests/protected-generation.md": "0451ecd50b93ecdd7aaa8808ccf1e92c9b95f49e9d48fd2601165fcba12c1d51",
+      "tests/protected-generation.py": "677c33754bc29cad1de66dc88b1784eb5d52c35fe5bb9eb880434e50279273a9",
+      "tests/startup-protected-generation.md": "17e6f3d3bf7e04fa39bd8a91e75d6c651580c5b2aa21bc23760b2296975dd759",
+      "internal-include/darlingserver/native-generation-transition.hpp": "45a21c00d8316dba9706b7d7faa04b0df4b915ea704abd1917a5783c8593b3b0",
+      "tests/host/native_generation_transition_test.cpp": "8681b976d7ba131e888c3a3a67784df0c3c1c7481afd9109892efbd5dde0fd85",
+      "tests/native-generation-transition.md": "07775b394d26434dc61fbdbc3db9bebc29b643c8b8e276f9ea891e9b92b0b962",
+      "tests/run-native-generation-transition.sh": "8732ec40b6bee1ee37057669ea39ab3fd4edf76d8d975a461ee3fe3f46d3fb99"
+    }
+  }
+]

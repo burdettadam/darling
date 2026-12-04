@@ -1,0 +1,22 @@
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/protected_generation_test.cpp:90:10: error: variable 'realGroup' is used uninitialized whenever '&&' condition is false [-Werror,-Wsometimes-uninitialized]
+   90 |         require(getresuid(&real, &effective, &saved) == 0 && getresgid(&realGroup, &effectiveGroup, &savedGroup) == 0,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/protected_generation_test.cpp:96:9: note: uninitialized use occurs here
+   96 |                 real, realGroup, {}, startup) == -EPERM && !startup && absoluteOpens == opens && namedOpens == before,
+      |                       ^~~~~~~~~
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/protected_generation_test.cpp:90:10: note: remove the '&&' if its condition is always true
+   90 |         require(getresuid(&real, &effective, &saved) == 0 && getresgid(&realGroup, &effectiveGroup, &savedGroup) == 0,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/protected_generation_test.cpp:89:47: note: initialize the variable 'realGroup' to silence this warning
+   89 |         uid_t real, effective, saved; gid_t realGroup, effectiveGroup, savedGroup;
+      |                                                      ^
+      |                                                       = 0
+1 error generated.
+Traceback (most recent call last):
+  File "/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/protected-generation.py", line 49, in <module>
+    main()
+  File "/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/protected-generation.py", line 42, in main
+    subprocess.run(command, check=True, timeout=120)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++', '-std=c++17', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-pthread', '-I/workspace/scratch/79e0bb195ad2/remaining-startup-server/internal-include', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/protected_generation_test.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/guest-metadata.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/startup-directories.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/protected-installation.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/filesystem-object.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/readable-object.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/filesystem-authority.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/filesystem-records.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/filesystem-path-context.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/filesystem-path-resolver.cpp', '/workspace/scratch/79e0bb195ad2/remaining-startup-server/src/utility.cpp', '-lcrypto', '-Wl,--wrap=openat,--wrap=open', '-o', '/tmp/protected-generation-test-7xpgnrxc/consumer']' returned non-zero exit status 1.

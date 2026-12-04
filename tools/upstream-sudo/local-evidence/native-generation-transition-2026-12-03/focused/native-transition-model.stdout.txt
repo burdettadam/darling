@@ -1,0 +1,25 @@
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:26:11: error: unknown type name 'uint64_t'
+   26 | constexpr uint64_t captureCaps = (uint64_t{1} << CAP_DAC_READ_SEARCH) | (uint64_t{1} << CAP_SYS_ADMIN);
+      |           ^
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:26:43: error: expected ')'
+   26 | constexpr uint64_t captureCaps = (uint64_t{1} << CAP_DAC_READ_SEARCH) | (uint64_t{1} << CAP_SYS_ADMIN);
+      |                                           ^
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:26:34: note: to match this '('
+   26 | constexpr uint64_t captureCaps = (uint64_t{1} << CAP_DAC_READ_SEARCH) | (uint64_t{1} << CAP_SYS_ADMIN);
+      |                                  ^
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:26:82: error: expected ')'
+   26 | constexpr uint64_t captureCaps = (uint64_t{1} << CAP_DAC_READ_SEARCH) | (uint64_t{1} << CAP_SYS_ADMIN);
+      |                                                                                  ^
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:26:73: note: to match this '('
+   26 | constexpr uint64_t captureCaps = (uint64_t{1} << CAP_DAC_READ_SEARCH) | (uint64_t{1} << CAP_SYS_ADMIN);
+      |                                                                         ^
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:26:35: error: use of undeclared identifier 'uint64_t'
+   26 | constexpr uint64_t captureCaps = (uint64_t{1} << CAP_DAC_READ_SEARCH) | (uint64_t{1} << CAP_SYS_ADMIN);
+      |                                   ^
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:26:74: error: use of undeclared identifier 'uint64_t'
+   26 | constexpr uint64_t captureCaps = (uint64_t{1} << CAP_DAC_READ_SEARCH) | (uint64_t{1} << CAP_SYS_ADMIN);
+      |                                                                          ^
+/workspace/scratch/79e0bb195ad2/remaining-startup-server/tests/host/native_generation_transition_test.cpp:39:2: error: unknown type name 'uint64_t'
+   39 |         uint64_t effectiveCaps = ~uint64_t{0}, permittedCaps = ~uint64_t{0};
+      |         ^
+6 errors generated.
