@@ -8,21 +8,33 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest continuation records the architecture audit's boundaries and runs
-the bounded EROFS investigation. At diagnostic source
-`ce979c8b2045280715424b7e2c823fb409e74aff`, image construction/checking and both
-directory controls completed, but the approved Linux 7.0 runner rejected the
-direct EROFS source-FD parameter with `EINVAL` / `Non-string source` before
-mounting. Both hosted workflows correctly failed; the native comparison is
-blocked. A separate native-readable directory projection did support lazy
-reads, mappings, inert native exec and identity checks through one retained
-directory descriptor after the real privilege drop. It is not a read-only
-filesystem or production admission. EROFS remains a candidate pending a
-supported measured mount profile. See the
-[EROFS results](EROFS-BACKING-RESULTS-2026-12-04.md),
-[receipts](local-evidence/erofs-backing-2026-12-04/README.md), and
+The latest continuation completes the user-authorized Linux 7.3 EROFS
+investigation. Source `042f41aaa3efb138af79e00f5f6c2186aa96f6be` passed the full
+[hosted workflow](https://github.com/burdettadam/darling/actions/runs/47318980355)
+inside an actual `7.3.7-070307-generic` VM on the existing public runner. The
+unchanged native probe passed source-FD mounting, read-only enforcement, lazy
+reads/mappings/inert native exec after privilege drop, sibling isolation, FID
+alias/reopen checks and ten-object identity across same-image remount. All
+source/output bindings, host/guest stability and cleanup checks passed. Two
+earlier harness failures are preserved: incomplete package inspection, then
+permissive result-file creation after a native pass. The original eleven native
+inputs and seven VM recipe inputs are frozen at the passing source.
+
+See the [Linux 7.3 results and next decision](EROFS-LINUX73-RESULTS-2026-12-04.md),
+[complete receipts](local-evidence/erofs-linux73-2026-12-04/README.md), and
 [persistent architecture boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md).
-Runtime/server sources and the earlier OverlayFS qualification are unchanged.
+Advance EROFS to the next immutable-backing prototype through the existing
+authority/path/open-description layers. Its guest-policy/object binding and
+startup confinement remain separate work. Libarchive, runtime/server sources,
+production selection and the earlier OverlayFS qualification are unchanged;
+all ten wider qualification flags remain false.
+
+The preceding [Linux 7.0 comparison](EROFS-BACKING-RESULTS-2026-12-04.md) remains
+valid historical evidence: source-FD mounting returned `EINVAL` / `Non-string
+source`, while a protected readable directory projection supported lazy access
+through one retained root FD. The runner host itself still uses Linux 7.0; the
+new experiment supplies Linux 7.3 inside a bounded KVM VM without a new host or
+paid infrastructure. Kernel release alone is not a production admission rule.
 
 The preceding continuation extends the shared resource installer to XZ/liblzma's
 62 public resource entries, corrects literal names in staged install manifests,

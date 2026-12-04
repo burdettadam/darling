@@ -1,0 +1,534 @@
+{
+  "controller_log_hashes_match": {
+    "commands/00.stderr": false,
+    "commands/00.stdout": true,
+    "commands/01.stderr": false,
+    "commands/01.stdout": true,
+    "commands/02.stderr": false,
+    "commands/02.stdout": true,
+    "commands/03.stderr": true,
+    "commands/03.stdout": true,
+    "commands/04.stderr": true,
+    "commands/04.stdout": true,
+    "commands/05.stderr": true,
+    "commands/05.stdout": true,
+    "commands/06.stderr": false,
+    "commands/06.stdout": true,
+    "commands/07.stderr": false,
+    "commands/07.stdout": true,
+    "commands/08.stderr": false,
+    "commands/08.stdout": true,
+    "commands/09.stderr": false,
+    "commands/09.stdout": true,
+    "commands/10.stderr": false,
+    "commands/10.stdout": true,
+    "commands/11.stderr": true,
+    "commands/11.stdout": true,
+    "commands/12.stderr": true,
+    "commands/12.stdout": true,
+    "commands/13.stderr": true,
+    "commands/13.stdout": true,
+    "commands/14.stderr": false,
+    "commands/14.stdout": true,
+    "commands/15.stderr": true,
+    "commands/15.stdout": true,
+    "commands/16.stderr": true,
+    "commands/16.stdout": true,
+    "commands/17.stderr": true,
+    "commands/17.stdout": true,
+    "commands/18.stderr": true,
+    "commands/18.stdout": true,
+    "commands/19.stderr": true,
+    "commands/19.stdout": true,
+    "commands/20.stderr": true,
+    "commands/20.stdout": true,
+    "commands/21.stderr": true,
+    "commands/21.stdout": true,
+    "commands/22.stderr": true,
+    "commands/22.stdout": true,
+    "commands/23.stderr": true,
+    "commands/23.stdout": true,
+    "commands/24.stderr": true,
+    "commands/24.stdout": true,
+    "commands/25.stderr": true,
+    "commands/25.stdout": true,
+    "commands/26.stderr": true,
+    "commands/26.stdout": true,
+    "commands/27.stderr": true,
+    "commands/27.stdout": true,
+    "commands/28.stderr": true,
+    "commands/28.stdout": true,
+    "commands/29.stderr": true,
+    "commands/29.stdout": true,
+    "commands/30.stderr": true,
+    "commands/30.stdout": true,
+    "commands/31.stderr": true,
+    "commands/31.stdout": true,
+    "commands/32.stderr": true,
+    "commands/32.stdout": true,
+    "commands/33.stderr": true,
+    "commands/33.stdout": true,
+    "commands/34.stderr": true,
+    "commands/34.stdout": true,
+    "commands/35.stderr": true,
+    "commands/35.stdout": true,
+    "commands/36.stderr": true,
+    "commands/36.stdout": true
+  },
+  "groups": {
+    "commands.json": {
+      "bytes": 24521,
+      "sha256": "37a2f618c7f94c09461aefce14d279b7c5090e79bd11ac512b7d341b648871f9"
+    },
+    "commands/00.stderr": {
+      "bytes": 469,
+      "sha256": "a10b26c8a48fb3e89195abd3083e518db6a61d24865d327b49e115c655a11f99"
+    },
+    "commands/00.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/01.stderr": {
+      "bytes": 469,
+      "sha256": "14d3fd489600b10cb0075861fd63033bc2497de25cebb92500a12633c3c98452"
+    },
+    "commands/01.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/02.stderr": {
+      "bytes": 469,
+      "sha256": "1f3f41bdb241f111112de973f35bd5c379a9ca251ef30c60ef3ab8265fe06f11"
+    },
+    "commands/02.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/03.stderr": {
+      "bytes": 184,
+      "sha256": "d7a53e1295544aeae3d6c42d6d3aeb2033ee7a88acf404a05dbe26bf5f1dbc7d"
+    },
+    "commands/03.stdout": {
+      "bytes": 231,
+      "sha256": "20a3ce7163612b0840bac78ea13f6c52c5d0c1528c5944f8b89c908336d5ad55"
+    },
+    "commands/04.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/04.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/05.stderr": {
+      "bytes": 192,
+      "sha256": "86ff7d5c4ca87391b2f7b1b46f82906e1f5011019aa6c7c0ce03baa8efc19822"
+    },
+    "commands/05.stdout": {
+      "bytes": 357,
+      "sha256": "bb9c075783717dcbfd5bfb7970962704cfec35806d6d066ddd18ba75340db287"
+    },
+    "commands/06.stderr": {
+      "bytes": 547,
+      "sha256": "8fe31af9b3f3e48411043fb21ebc90b638cbea2c23bc1b9cb8c2cbf507a48cf3"
+    },
+    "commands/06.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/07.stderr": {
+      "bytes": 781,
+      "sha256": "56cc1852e097eac86655b8e5050909b6a458f863823e4135bea943c656104417"
+    },
+    "commands/07.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/08.stderr": {
+      "bytes": 469,
+      "sha256": "a21433f13710c22f059e43b850ad6dffd899e924a7705e486f2b7ee3d5fc28fe"
+    },
+    "commands/08.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/09.stderr": {
+      "bytes": 469,
+      "sha256": "f4ce3bc4d3875fb92dc7a56978e9311d957c051b3b9da35a03b59de594dce3a2"
+    },
+    "commands/09.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/10.stderr": {
+      "bytes": 469,
+      "sha256": "8ad6ee3ac67ac42f29f0a66d5b24e6c0e6b769e625aa5c1c7357e2abc9fd9b81"
+    },
+    "commands/10.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/11.stderr": {
+      "bytes": 184,
+      "sha256": "d671a545b6d3fb5b9fc0c9c3ecd4a8985966e1afe8b25561a9df7ae5cfb2cbdf"
+    },
+    "commands/11.stdout": {
+      "bytes": 246,
+      "sha256": "c5679b9d13814de098d844d6e56bad387f4288abc872d9921f8a48a94c056386"
+    },
+    "commands/12.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/12.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/13.stderr": {
+      "bytes": 207,
+      "sha256": "8f1d01326da8f5ce62d6682e5e8ad545fd66a50f7348f1c01cbba816d377ef0b"
+    },
+    "commands/13.stdout": {
+      "bytes": 372,
+      "sha256": "9df52ea2b84bd5c1cffd4cc2ac74fb2be637a7e0f5bebe992882320aa9566592"
+    },
+    "commands/14.stderr": {
+      "bytes": 703,
+      "sha256": "bcdf1674f021d12d60096ab6d76fefd1b25ae97ccc0909458438eff67c058092"
+    },
+    "commands/14.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/15.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/15.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/16.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/16.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/17.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/17.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/18.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/18.stdout": {
+      "bytes": 11865,
+      "sha256": "611283fd911e6f318f54e298cecccc15e3ed14472132d440b7caa722934a7a85"
+    },
+    "commands/19.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/19.stdout": {
+      "bytes": 275,
+      "sha256": "647c0c61fcc37b9bb5cca9c64896742c4e95d91af1badcc2a371724ef5dd7d4c"
+    },
+    "commands/20.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/20.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/21.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/21.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/22.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/22.stdout": {
+      "bytes": 34,
+      "sha256": "a3afcc084b7656a0b7e875b174e0d85edf8d8c603c5173fb258937a65f382966"
+    },
+    "commands/23.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/23.stdout": {
+      "bytes": 558,
+      "sha256": "c10533e1baea92a96bbd9a1b16f91bbce11711b1bcac5119cb61bc8c2a796e9b"
+    },
+    "commands/24.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/24.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/25.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/25.stdout": {
+      "bytes": 570,
+      "sha256": "0581c6c83b3afdd55f9fd339ce6ecfbdfeeeb4a86ce7cdf92a523ff8e7579ae2"
+    },
+    "commands/26.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/26.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/27.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/27.stdout": {
+      "bytes": 545,
+      "sha256": "2521541b813918b896779f0edc4da2f50194e3d86f1f73c3c2a66413cf9234b5"
+    },
+    "commands/28.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/28.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/29.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/29.stdout": {
+      "bytes": 559,
+      "sha256": "861a91053829e948b17b73b1ec8cb38a26ef9f8e7bc85d07c993bd6ea58228b0"
+    },
+    "commands/30.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/30.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/31.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/31.stdout": {
+      "bytes": 559,
+      "sha256": "6f66a9001ca77235beb09516e0f029a377f7e7a2fa89c725b33d1dca395bf2f3"
+    },
+    "commands/32.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/32.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/33.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/33.stdout": {
+      "bytes": 558,
+      "sha256": "68cc3156c65cb74d5813fafb8004fdc3bb387b0a07edad45448fa5727a8a649c"
+    },
+    "commands/34.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/34.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/35.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/35.stdout": {
+      "bytes": 559,
+      "sha256": "557caae4b91b4c590330f7d2e6f1195d33cbe4a8b03b59ecbd55e8fdadca88a9"
+    },
+    "commands/36.stderr": {
+      "bytes": 28,
+      "sha256": "d1f395f3b25e168ae41957e6d34052c014f7ea951493daefffd1b986039396c8"
+    },
+    "commands/36.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest-input.json": {
+      "bytes": 2723,
+      "sha256": "416f7a4937f5747dcdfa898748f05bf8ece2c8f3a0e08aa7a655c6052d116822"
+    },
+    "guest/guest-report.json": {
+      "bytes": 3360,
+      "sha256": "eed5e37bdd102ff68992a466196e2f8bf613ec724ddb869b469f680f43c1a5bf"
+    },
+    "guest/native.json": {
+      "bytes": 34354,
+      "sha256": "179ce93bc09eeeef20c23f05c21866664c16a6c2f3ed0e6a95fdfc726fab5caa"
+    },
+    "guest/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest/sources-after.json": {
+      "bytes": 2058,
+      "sha256": "5dd08f34d0a5576544a225e4b6e48ecac653c4c61a253b171aec265962de8f6e"
+    },
+    "guest/sources-before.json": {
+      "bytes": 2058,
+      "sha256": "5dd08f34d0a5576544a225e4b6e48ecac653c4c61a253b171aec265962de8f6e"
+    },
+    "guest/tools-after.json": {
+      "bytes": 2128,
+      "sha256": "b5d56c7f60fa88762d6eb36d3b50ae5ab4f05cff7683f63669d1dc942b4bb777"
+    },
+    "guest/tools-before.json": {
+      "bytes": 2128,
+      "sha256": "b5d56c7f60fa88762d6eb36d3b50ae5ab4f05cff7683f63669d1dc942b4bb777"
+    },
+    "prepare-01-rootfs-extract.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-02-kernel-image-extract.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-03-kernel-modules-extract.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-04-mount-proc.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-05-mount-sys.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-06-apt-update.log": {
+      "bytes": 4373,
+      "sha256": "2bbebc40bf94ad14687424114020fff6e82475e8fcbfadd692a5f5956fdb5abf"
+    },
+    "prepare-07-apt-install.log": {
+      "bytes": 10143,
+      "sha256": "3f0bd8a1dce24c5a2e24ad267e5f5114c6c3873ec0e116d564769bcef5ca0b28"
+    },
+    "prepare-08-package-inventory.log": {
+      "bytes": 19795,
+      "sha256": "e1643fd73bf92a8a62816782840ff1a7ff3c8402f23c062a46cafcb28d7a7f58"
+    },
+    "prepare-09-depmod.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-10-dracut.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-11-apt-clean.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-12-unmount.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-13-unmount.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-14-ext4-image.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-15-remove-rootfs.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare-report.json": {
+      "bytes": 11294,
+      "sha256": "f8b57847f46f4d5773e3d05e175a3595fe1d7362703412da1a2d0c69f82df7fc"
+    },
+    "report.json": {
+      "bytes": 4701,
+      "sha256": "cdd12782846e08a6f64b174d706abd8ca0bfec863d82fc034b132968ef3efe4d"
+    },
+    "serial-tail.log": {
+      "bytes": 25342,
+      "sha256": "cd33821c928a6a47e25c08cae536f71b19a17716b41de1d3e9f560d3e98823da"
+    },
+    "sources-after.json": {
+      "bytes": 2058,
+      "sha256": "5dd08f34d0a5576544a225e4b6e48ecac653c4c61a253b171aec265962de8f6e"
+    },
+    "sources-before.json": {
+      "bytes": 2058,
+      "sha256": "5dd08f34d0a5576544a225e4b6e48ecac653c4c61a253b171aec265962de8f6e"
+    },
+    "tools-after.json": {
+      "bytes": 4412,
+      "sha256": "cb84d7d09c53dad4755803918bb37ab27bcbf257dd2879971f6758d7e2929567"
+    },
+    "tools-before.json": {
+      "bytes": 4412,
+      "sha256": "cb84d7d09c53dad4755803918bb37ab27bcbf257dd2879971f6758d7e2929567"
+    }
+  },
+  "host_status": "passed",
+  "job_log": {
+    "bytes": 281122,
+    "sha256": "1f21cb92a35c5e07d0eaec276a7b7cfd7b87c0bf002df9679ffa91ace96b87ff"
+  },
+  "kind": "darling-erofs-linux73-retrieval",
+  "native_launched": true,
+  "native_output_hashes_match_guest": {
+    "native.json": true,
+    "native.stderr": true
+  },
+  "native_status": "passed",
+  "note": "Text command logs are preserved as rendered by GitHub; carriage-return progress output may not retain its original byte hash. No text is reconstructed.",
+  "preparation_log_hashes_match": {
+    "prepare-01-rootfs-extract.log": true,
+    "prepare-02-kernel-image-extract.log": true,
+    "prepare-03-kernel-modules-extract.log": true,
+    "prepare-04-mount-proc.log": true,
+    "prepare-05-mount-sys.log": true,
+    "prepare-06-apt-update.log": true,
+    "prepare-07-apt-install.log": true,
+    "prepare-08-package-inventory.log": true,
+    "prepare-09-depmod.log": true,
+    "prepare-10-dracut.log": true,
+    "prepare-11-apt-clean.log": true,
+    "prepare-12-unmount.log": true,
+    "prepare-13-unmount.log": true,
+    "prepare-14-ext4-image.log": true,
+    "prepare-15-remove-rootfs.log": true
+  },
+  "run_id": 47318980355,
+  "source_commit": "042f41aaa3efb138af79e00f5f6c2186aa96f6be",
+  "source_files_verified": 18,
+  "vm_launched": true
+}

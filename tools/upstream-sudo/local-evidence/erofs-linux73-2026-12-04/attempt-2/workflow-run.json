@@ -1,0 +1,14 @@
+{
+  "conclusion": "failure",
+  "created_at": "2026-12-04T10:39:53Z",
+  "event": "push",
+  "head_branch": "test/sudo-erofs-linux73",
+  "head_sha": "3dfb720d459a9b390d83e58a430fb35590d5c7d4",
+  "html_url": "https://github.com/burdettadam/darling/actions/runs/47318035059",
+  "id": 47318035059,
+  "name": "EROFS backing on Linux 7.3",
+  "run_attempt": 1,
+  "run_started_at": "2026-12-04T10:39:53Z",
+  "status": "completed",
+  "updated_at": "2026-12-04T10:41:46Z"
+}

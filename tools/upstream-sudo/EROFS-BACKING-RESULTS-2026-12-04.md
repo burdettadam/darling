@@ -2,6 +2,12 @@
 
 4 December 2026, America/Denver.
 
+**Later continuation:** the user authorized a bounded Linux 7.3 VM on the same
+public runner. The [complete follow-up passed](EROFS-LINUX73-RESULTS-2026-12-04.md)
+with the original native probe unchanged. This report preserves the Linux 7.0
+observations below; its host-kernel blocker is not a claim that the newer tested
+profile is blocked. Production admission and guest qualification remain false.
+
 **Keep EROFS as an immutable-image candidate; do not adopt the tested direct
 source-FD profile on the current supported runner.** Both hosted attempts built
 and checked the image, then stopped before mounting. The diagnostic attempt

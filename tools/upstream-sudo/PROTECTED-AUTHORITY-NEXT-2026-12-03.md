@@ -1,12 +1,15 @@
 # Next protected filesystem increment
 
 **4 December continuation:** the [storage audit](ARCHITECTURE-BOUNDARIES-2026-12-04.md)
-and [actual EROFS investigation](EROFS-BACKING-RESULTS-2026-12-04.md) refine this
-handoff's backing prescription. A protected native-readable directory projection
-passed lazy access with one retained root FD; the direct-source-FD EROFS profile
-is blocked on the approved Linux 7.0 host. Neither is an admitted immutable
-production backing. Resolve that choice and confinement before extending
-per-entry retained descriptors or whole-file hashing into the runtime design.
+and [Linux 7.3 EROFS continuation](EROFS-LINUX73-RESULTS-2026-12-04.md) refine this
+handoff's backing prescription. The protected readable directory and EROFS
+projection passed lazy native access with one retained root FD; EROFS also
+passed actual read-only enforcement and identity across same-image remount.
+The Linux 7.3 VM removes the [earlier Linux 7.0 source-FD blocker](EROFS-BACKING-RESULTS-2026-12-04.md).
+Advance EROFS to the next immutable-backing prototype, with explicit
+guest-policy/object binding and confinement. Neither candidate is an admitted
+production backing. Do not extend per-entry retained descriptors or whole-file
+hashing into the runtime without resolving that backing design.
 The shared authority/path/description responsibilities and guest acceptance
 requirements below still apply. The 3 December capsule-based construction is a
 candidate, not a directive to bypass the audit's backing comparison.
