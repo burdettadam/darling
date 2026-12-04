@@ -1,0 +1,5 @@
+Get:1 https://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 https://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Fetched 9820 kB in 5s (1907 kB/s)
+Reading package lists...
+W: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)

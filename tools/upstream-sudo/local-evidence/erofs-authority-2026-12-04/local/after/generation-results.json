@@ -1,0 +1,17 @@
+[
+  {
+    "suite": "open-file-description",
+    "status": 0,
+    "seconds": 24.93
+  },
+  {
+    "suite": "image-generation-authority",
+    "status": 0,
+    "seconds": 25.19
+  },
+  {
+    "suite": "protected-generation",
+    "status": 1,
+    "seconds": 16.647
+  }
+]

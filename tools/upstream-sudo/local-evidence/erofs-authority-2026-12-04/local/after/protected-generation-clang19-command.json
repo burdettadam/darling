@@ -1,0 +1,17 @@
+{
+  "cwd": "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver",
+  "command": [
+    "bash",
+    "tests/run-protected-generation.sh"
+  ],
+  "environment_overrides": {
+    "CXX": "/workspace/scratch/38e1d250c8b3/clang19-toolchain/root/usr/lib/llvm-19/bin/clang++",
+    "LD_LIBRARY_PATH": "/workspace/scratch/38e1d250c8b3/clang19-toolchain/root/usr/lib/x86_64-linux-gnu"
+  },
+  "compiler_version": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/38e1d250c8b3/clang19-toolchain/root/usr/lib/llvm-19/bin\n",
+  "compiler_sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+  "status": "passed",
+  "log": "/workspace/scratch/38e1d250c8b3/erofs-authority-after/protected-generation-clang19.log",
+  "returncode": 0,
+  "elapsed_seconds": 16.026
+}

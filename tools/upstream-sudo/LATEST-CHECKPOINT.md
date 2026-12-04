@@ -8,26 +8,51 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest continuation completes the user-authorized Linux 7.3 EROFS
-investigation. Source `042f41aaa3efb138af79e00f5f6c2186aa96f6be` passed the full
-[hosted workflow](https://github.com/burdettadam/darling/actions/runs/47318980355)
-inside an actual `7.3.7-070307-generic` VM on the existing public runner. The
-unchanged native probe passed source-FD mounting, read-only enforcement, lazy
-reads/mappings/inert native exec after privilege drop, sibling isolation, FID
-alias/reopen checks and ten-object identity across same-image remount. All
-source/output bindings, host/guest stability and cleanup checks passed. Two
-earlier harness failures are preserved: incomplete package inspection, then
-permissive result-file creation after a native pass. The original eleven native
-inputs and seven VM recipe inputs are frozen at the passing source.
+The latest continuation implements the dormant typed EROFS backing and joins
+it to the existing filesystem authority, path resolver, Process filesystem
+methods and regular open descriptions. Original explicit guest policy is bound
+to fresh native identity-only FID objects. It retains one idle root descriptor,
+opens temporary or granted data descriptors on demand, and preserves guest
+permissions independently of the readable native projection.
 
-See the [Linux 7.3 results and next decision](EROFS-LINUX73-RESULTS-2026-12-04.md),
-[complete receipts](local-evidence/erofs-linux73-2026-12-04/README.md), and
+Root source `c7e93bc14734533b999d3bd2baec26f1147a1db1` with server
+`133749c3c826f4f7bf3ecfb66e77ad9553aa4e34` passed
+[run 47347721013](https://github.com/burdettadam/darling/actions/runs/47347721013)
+on actual Linux `7.3.7-070307-generic`: 307 positive-path assertions and 202
+confinement-loss assertions. Both actors ran with independently observed ordinary
+native identities; all eight sibling probes were denied. Source/output bindings,
+descriptor retirement, normal EROFS/procfs unmount, child/VM cleanup and input
+stability passed. All 94 bound inputs are frozen at that source.
+
+The first failed attempt is preserved. Review found both the wrong EROFS UAPI
+constant and an inherited procfs view inconsistent with the private PID
+namespace; both were corrected without weakening product checks. The checkpoint
+also fixes partial-clone publication fetching unrelated promised blobs; its
+12 focused tests passed. Final checkpoint additions are reports, compact evidence
+and that separately tested publication fix, outside the frozen native inputs.
+
+See the [EROFS authority results and diagrams](EROFS-AUTHORITY-RESULTS-2026-12-04.md),
+[complete receipts](local-evidence/erofs-authority-2026-12-04/README.md), and
 [persistent architecture boundaries](ARCHITECTURE-BOUNDARIES-2026-12-04.md).
-Advance EROFS to the next immutable-backing prototype through the existing
-authority/path/open-description layers. Its guest-policy/object binding and
-startup confinement remain separate work. Libarchive, runtime/server sources,
-production selection and the earlier OverlayFS qualification are unchanged;
-all ten wider qualification flags remain false.
+The next coherent increment is a dormant startup owner plus a capture/drop
+transaction for the selected backing with uninterrupted confinement. The present component
+fixture captures before changing effective/filesystem IDs and does not qualify
+that production transition. Live selection, authenticated guest routing, Darwin
+exec and unchanged sudo remain unqualified; all ten wider fields remain false.
+
+The user's Composefs question prompted a [pinned-source assessment](COMPOSEFS-FIT-2026-12-04.md).
+Evaluate composefs-rs v0.10.1 alongside the passing plain-EROFS control before
+fixing the startup owner's backing details or extending a custom object store.
+Its secure selection, changed OverlayFS identity profile and mounted-image GC
+contract need actual native comparison. Composefs has not been run or adopted.
+
+The preceding [Linux 7.3 backing comparison](EROFS-LINUX73-RESULTS-2026-12-04.md)
+passed at source `042f41aaa3efb138af79e00f5f6c2186aa96f6be`, including read-only
+mounting, lazy reads/mappings/inert Linux exec, FID alias/reopen behavior and
+same-image remount identity. Those historical receipts and two earlier harness
+failures remain in [its evidence](local-evidence/erofs-linux73-2026-12-04/README.md).
+Libarchive retains archive mechanics; the earlier OverlayFS qualification does
+not transfer to an EROFS lower.
 
 The preceding [Linux 7.0 comparison](EROFS-BACKING-RESULTS-2026-12-04.md) remains
 valid historical evidence: source-FD mounting returned `EINVAL` / `Non-string
@@ -77,7 +102,7 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `6cf95cf0b66e6ffee2af93402a830cd52e6af8b0` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `133749c3c826f4f7bf3ecfb66e77ad9553aa4e34` |
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 | `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
@@ -153,10 +178,13 @@ memory, and save each acknowledged tree in the atomic journal. Commit size and
 transfer batch size are independent. Do not replay completed old uploads, the
 72 MB interrupted plan, or the separate 61 MB preparation proof.
 
-Working root is `/workspace/scratch/8c7f57c41726/darling`. Normal source/build are
+Working root is `/workspace/scratch/38e1d250c8b3/darling`, restored from the
+published fork with the selected server checkout. Earlier scratch roots and
+normal builds may no longer exist; use committed source and compact receipts.
+The older normal source/build paths were
 `/workspace/scratch/77906fa79d60/normal-cli-source` and its `normal-cli-build`
-sibling. Current merge plans and complete native command output are under
-`/workspace/scratch/79e0bb195ad2`; compact recoverable receipts are in
+sibling. Earlier merge plans used `/workspace/scratch/79e0bb195ad2`;
+compact recoverable receipts are in
 [main merge evidence](local-evidence/main-merge-2026-12-03/README.md) and
 [native transition evidence](local-evidence/native-generation-transition-2026-12-03/README.md).
 The installation-resource and server-transition uploads are complete; do not
@@ -186,9 +214,14 @@ same continuation scratch directory; do not replay either completed upload.
 The results publication uses `publication-erofs-results`. Recover the exact
 source and both failed hosted attempts from the committed
 [EROFS evidence](local-evidence/erofs-backing-2026-12-04/README.md), including the
-initial log-retrieval limitation and reconciled diagnostic receipt. No further
-job is justified until a relevant source or supported-profile change resolves
-the observed kernel capability gap.
+initial log-retrieval limitation and reconciled diagnostic receipt. The later
+user-authorized Linux 7.3 VM supplied the relevant capability-profile change.
+The current authority implementation and correction publications are complete
+in `publish-erofs-authority-server`, `publish-erofs-authority-root`,
+`publish-erofs-authority-server-fix` and `publish-erofs-authority-root-fix` under
+`/workspace/scratch/38e1d250c8b3`; do not replay them. The final results plan is
+`publish-erofs-authority-results`. Recover the passing source and both authority
+attempts from the committed evidence.
 
 ## Remaining roadmap and boundaries
 
@@ -206,19 +239,25 @@ private fixture was removed and both children were reaped. This does not prove
 full-image descriptor capacity or arbitrary startup signal-handler discipline.
 
 Production selection is still empty and activation remains `EOPNOTSUPP`.
-Resolve the protected read-only backing and confinement choice before expanding
-the retained-per-entry implementation. The EROFS experiment established the
-separate directory projection's native access behavior, but its direct-FD EROFS
-profile is blocked on the approved host and neither new candidate is admitted.
-The subsequent runtime join belongs in the existing filesystem authority and
-shared record, path and open-description layers. The private root-owned
-publication cannot simply replace the legacy ordinary native lower. See the
-[specific backing and selector handoff](PROTECTED-AUTHORITY-NEXT-2026-12-03.md).
-Complete installation authoring, trusted boot/image selection, binding to the
-actual runtime mount, authenticated filesystem/descriptor routing, native
-fork/exec delivery and independent saved-ID guest controls remain required.
-Full-image descriptor capacity and trusted startup/signal-handler discipline
-remain explicit requirements.
+The dormant EROFS authority now passes its fixed Linux component profile using
+one retained root; do not grow the old per-entry descriptor strategy. The next
+startup owner must bind actual source-FD mounting, private ancestry and namespace,
+image-writer exclusion, uninterrupted capture/drop confinement and deterministic
+mount retirement. The existing private-tree transition ordering is reusable,
+but the new EROFS factory currently requires all-root capture and needs its own
+private adapter. The live empty-generation branch still restores dumpability
+one and must not be inherited accidentally by a future EROFS handoff.
+
+After that ownership/transaction join, attach through the existing parent-only
+Server initialization boundary and implement one authenticated guest open/read
+slice using the shared Process/Thread credential and lifetime checks. Development
+handles do not constitute a guest FD ABI. A separate EROFS-lower OverlayFS
+comparison must establish identity, alias/copy-up and upper permissions.
+See the [specific backing and selector handoff](PROTECTED-AUTHORITY-NEXT-2026-12-03.md).
+Complete installation authoring, trusted boot/image selection, authenticated
+filesystem/descriptor routing, native fork/exec delivery and independent
+saved-ID guest controls remain required. Full-image scale and trusted startup
+signal/failure discipline remain explicit requirements.
 Unchanged sudo/PAM/policy/PTY behavior and actual delivery/package lifecycle
 remain subsequent acceptance gates.
 
@@ -237,6 +276,6 @@ at `c5a461469684328fa5fb47a4b9c9c4e192cbf0ba` and PR #2831's branch at
 `e90c7efd507719a14f83a31f6870991bb04a01ad`. The separately held libkqueue receipt
 and native StackPool failure-handling drafts remain excluded. Existing explicit
 installation policy and privilege boundaries still apply. No AWS instance was
-used. The two bounded native capture attempts used the existing public GitHub
+used. The bounded native component investigations used the existing public GitHub
 runner and `ci-approval` environment, with no caches or artifact uploads. Keep
 later justified hosted execution within the same approved cost constraints.

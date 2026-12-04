@@ -1,0 +1,5 @@
+Get:1 https://deb.debian.org/debian trixie/main amd64 clang-19 amd64 1:19.1.7-3+b1 [117 kB]
+Get:2 https://deb.debian.org/debian trixie/main amd64 libclang-common-19-dev amd64 1:19.1.7-3+b1 [740 kB]
+Get:3 https://deb.debian.org/debian trixie/main amd64 libclang-cpp19 amd64 1:19.1.7-3+b1 [13.2 MB]
+Fetched 14.0 MB in 4s (3335 kB/s)
+W: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)

@@ -1,4 +1,53 @@
-# Next protected filesystem increment
+# Protected filesystem progress and next increment
+
+## Current 4 December authority result
+
+The [typed EROFS implementation](EROFS-AUTHORITY-RESULTS-2026-12-04.md) now binds
+the selected authored policy to fresh native EROFS FID objects and joins the
+existing authority, path resolver, Process filesystem and open-description
+layers. The actual Linux 7.3 run passed 307 positive-path assertions and 202
+confinement-loss assertions. One root FD remains while idle; data descriptors
+are opened on demand. All broader qualification fields remain false.
+
+## Next coherent implementation
+
+First perform the [bounded Composefs comparison](COMPOSEFS-FIT-2026-12-04.md)
+before fixing the startup owner's backing-specific responsibilities or adding
+custom content-store code. Keep the passing plain-EROFS control. The comparison
+changes neither guest-policy ownership nor the startup confinement requirements.
+
+Build one dormant startup owner and a capture/drop transaction for the selected
+backing.
+The owner must establish the actual source-FD mount relationship, independently
+selected policy/image/volume identity, private namespace and ancestry, exclusion
+of alternate ordinary access and image writers, and mount retirement after the
+native privilege drop. Two borrowed FDs do not attest that relationship; closing
+the authority root FD does not unmount the image.
+
+Reuse `native-generation-transition.hpp` sequencing through a closed private
+adapter in `image-generation.cpp`. The present EROFS factory requires all-root
+capture, and the test fixture changes effective/filesystem IDs afterward before
+restoring dumpability zero. That is component evidence, not uninterrupted startup
+confinement. Complete those identity changes before opening protected capabilities,
+confine the empty process, capture, and finish the permanent real/saved-ID commit
+without another effective/filesystem ID change. Own EROFS-specific NNP, signal,
+capability and terminal-failure rules without weakening the private-tree adapter.
+
+Once that transaction is qualified, use the existing parent-only Server handoff
+before workers and the client socket start. The current empty-generation startup
+branch restores dumpability one; a future EROFS owner must not fall through it.
+Then connect one actual guest open/read route through authenticated Process/Thread
+selection, coherent credentials/groups/cwd/umask and exec/lifetime checks. The
+current development handles are not a guest FD ABI.
+
+The EROFS-lower OverlayFS investigation is separate: preserve the indexed-FID
+recipe and measure identity, aliases, copy-up, native upper permissions and
+remount behavior. It does not establish startup selection or guest authentication.
+Do not expand per-entry descriptors or repeated whole-file read hashing into the
+runtime. The following earlier design is historical context; its shared
+responsibilities and guest acceptance boundaries still apply.
+
+## Prior 4 December backing comparison
 
 **4 December continuation:** the [storage audit](ARCHITECTURE-BOUNDARIES-2026-12-04.md)
 and [Linux 7.3 EROFS continuation](EROFS-LINUX73-RESULTS-2026-12-04.md) refine this
@@ -20,7 +69,7 @@ that the following backing or startup selection is implemented. It follows the
 at root `7cd2fc6ce4fa85f9e898f02230f23908bd6b88c6` and server
 `6cf95cf0b66e6ffee2af93402a830cd52e6af8b0`.
 
-## Smallest coherent next implementation
+## Original 3 December candidate
 
 Add a protected, read-only image backing within the existing
 `FilesystemAuthority`. Consume a retained `ProtectedGeneration`, then exercise

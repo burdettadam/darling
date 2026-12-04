@@ -1,0 +1,7 @@
+int erofsMount(int descriptor) {
+ struct statfs filesystem{};
+ if (fstatfs(descriptor, &filesystem) < 0) return -(*__errno_location ());
+ constexpr unsigned long required = ST_RDONLY | ST_NOSUID | ST_NODEV;
+ return filesystem.f_type == 0xE0F5E1E2 &&
+  (static_cast<unsigned long>(filesystem.f_flags) & required) == required ? 0 : -95;
+}

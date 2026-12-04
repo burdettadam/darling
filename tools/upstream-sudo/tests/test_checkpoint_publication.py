@@ -236,6 +236,48 @@ class CheckpointPublication(unittest.TestCase):
         self.cli("read", self.plan_path, "--batch", 0, "--offset", 0, "--length", 65537, succeeds=False)
         self.assertEqual(journal_path.read_bytes(), original_journal)
 
+    def test_partial_clone_does_not_fetch_unchanged_blobs(self):
+        (self.repo / "unchanged-large").write_bytes(b"Unrelated promised blob.\n" * 65536)
+        (self.repo / "changed-small").write_text("Before.\n")
+        self.git("add", "--", "unchanged-large", "changed-small")
+        self.git("commit", "-qm", "partial clone baseline")
+        self.parent = self.git("rev-parse", "HEAD").decode().strip()
+        (self.repo / "changed-small").write_text("Authored changed content.\n")
+        self.git("add", "--", "changed-small")
+        self.git("commit", "-qm", "partial clone candidate")
+        self.commit = self.git("rev-parse", "HEAD").decode().strip()
+        expected = self.prepare()
+
+        self.git("config", "uploadpack.allowFilter", "true")
+        partial = self.directory / "partial"
+        subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout",
+                        self.repo.as_uri(), str(partial)], check=True, capture_output=True)
+        self.assertEqual(self.git("config", "--get", "remote.origin.promisor", directory=partial).strip(), b"true")
+        changed = self.git("rev-parse", self.commit + ":changed-small").decode().strip()
+        unchanged = self.git("rev-parse", self.commit + ":unchanged-large").decode().strip()
+        # Materialize only the authored content that transport must read. The
+        # remaining promised blobs must stay absent even while replaying trees.
+        self.assertEqual(self.git("cat-file", "blob", changed, directory=partial), b"Authored changed content.\n")
+        missing_before = self.git("rev-list", "--objects", "--all", "--missing=print", directory=partial)
+        self.assertIn(b"?" + unchanged.encode() + b"\n", missing_before)
+        self.git("remote", "set-url", "origin", str(self.directory / "unavailable-promisor.git"), directory=partial)
+        output, trace = self.directory / "partial-plan", self.directory / "git-trace.json"
+        result = subprocess.run([sys.executable, str(HELPER), "prepare", str(partial),
+                                 self.commit, self.parent, str(output)], capture_output=True, text=True,
+                                env=dict(os.environ, GIT_TRACE2_EVENT=str(trace)))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        actual = json.loads((output / "prepared.json").read_bytes())
+        self.assertEqual(actual, expected)
+        for item in expected["payloads"]:
+            self.assertEqual((output / item["file"]).read_bytes(), (self.plan_path / item["file"]).read_bytes())
+        self.assertEqual((output / "tree-progress.json").read_bytes(),
+                         (self.plan_path / "tree-progress.json").read_bytes())
+        self.assertEqual(self.git("rev-list", "--objects", "--all", "--missing=print", directory=partial), missing_before)
+        events = [json.loads(line) for line in trace.read_text().splitlines()]
+        self.assertFalse([event for event in events if event.get("event") == "start" and
+                          "fetch" in event.get("argv", [])], "preparation attempted a lazy fetch")
+
     def test_large_blob_is_sliced_and_optional_hard_cap_refuses_before_output(self):
         (self.repo / "large").write_text("large blob\n" * 110000)
         self.git("add", "large")

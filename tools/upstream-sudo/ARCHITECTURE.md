@@ -7,8 +7,16 @@ activating an image backend or changing the historical qualifications below.
 The [initial native EROFS results](EROFS-BACKING-RESULTS-2026-12-04.md) record
 the directory controls and Linux 7.0 source-FD blocker. The user-authorized
 [Linux 7.3 continuation](EROFS-LINUX73-RESULTS-2026-12-04.md) passed the same
-native comparison and complete VM workflow. It advances the immutable backing
-prototype; guest-policy/object binding and runtime admission remain separate.
+native comparison and complete VM workflow. The subsequent
+[typed EROFS authority join](EROFS-AUTHORITY-RESULTS-2026-12-04.md) now binds guest
+policy to fresh image objects and passes the actual Linux 7.3 component profile
+through the existing authority, path and open-description layers. A startup owner
+with uninterrupted capture/drop confinement is the next increment, followed by
+an authenticated guest read route. Production admission remains unavailable.
+
+The [Composefs assessment](COMPOSEFS-FIT-2026-12-04.md) recommends a bounded
+comparison before fixing that startup owner's backing details or adding custom
+image-store code. It has no inherited native, identity or guest qualification.
 
 This is the fork's working design for continuing milestones 1–6 in one
 implementation track, following the user's 2 December instruction to include

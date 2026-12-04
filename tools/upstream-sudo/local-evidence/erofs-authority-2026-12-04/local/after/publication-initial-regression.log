@@ -1,0 +1,24 @@
+Captured initial regression output after removing ls-tree --long and before
+adding write-tree --missing-ok. Command:
+python3 -I -B tools/upstream-sudo/tests/test_checkpoint_publication.py CheckpointPublication.test_partial_clone_does_not_fetch_unchanged_blobs
+
+F
+======================================================================
+FAIL: test_partial_clone_does_not_fetch_unchanged_blobs (__main__.CheckpointPublication.test_partial_clone_does_not_fetch_unchanged_blobs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/darling/tools/upstream-sudo/tests/test_checkpoint_publication.py", line 268, in test_partial_clone_does_not_fetch_unchanged_blobs
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : fatal: '/tmp/checkpoint-publication-test-5beok__f/unavailable-promisor.git' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+fatal: could not fetch 33ba8ae41849d97467cab7e989e55db16643463b from promisor remote
+publication: Command '['git', '-C', '/tmp/checkpoint-publication-test-5beok__f/partial', 'write-tree']' returned non-zero exit status 128.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.289s
+
+FAILED (failures=1)

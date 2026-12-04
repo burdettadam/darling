@@ -37,6 +37,14 @@ content; a new binary blob still needs a different transport. The orchestrator
 must verify those parent commits and trees in the destination before using the
 prepared references. A local parent alone does not establish remote availability.
 
+Partial checkouts do not need to fetch unchanged promised blobs just to prepare
+a checkpoint. Tree enumeration reads modes, kinds and object IDs without asking
+for every blob's size. Size and content reads are limited to changed entries;
+private-index replay permits absent unchanged blobs already named by the parent.
+New content still has its blob ID verified, and the final replayed tree must
+equal the candidate tree exactly. Destination parent/tree verification remains
+mandatory before transfer.
+
 The default JSON batch target is 65,536 bytes. A Git blob stays whole and may
 exceed this **soft** target. Use `--max-payload-bytes 65536` for a hard JSON
 payload cap: an oversized entry refuses before a plan is written. GitHub's tree
@@ -163,6 +171,12 @@ the actual factory with fake GitHub tools backed by a local bare Git repository.
 Injected missing parents/trees, changed leases and reordered commit readback
 must stop before the relevant transfer or ref update. Python, Git and Node.js
 are required; no remote service or guest runtime is exercised by these tests.
+
+A real partial-clone control makes the promisor remote unavailable and verifies
+that a bounded new-text change produces the same plan, payloads and initial
+journal as a full checkout. The missing parent blobs must remain missing, with
+no fetch trace or diagnostic output. This covers the restored-checkout case
+without weakening the destination checks or materializing unrelated contents.
 
 During implementation, run focused local behavioral tests for the changed code.
 Do not replay historical logs or the broad acceptance ledger as a routine gate.

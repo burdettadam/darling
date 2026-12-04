@@ -32,6 +32,10 @@ The audit baseline was root 856d80a07849f8b0615cc91b8f05851219f880c7 and server
 - Image integrity, trusted selection and access authorization are separate.
   A read-only filesystem and a measured digest do not provide authenticated
   distribution or continuous verification against privileged backing writes.
+- A production capture/drop transaction must preserve confinement through the
+  transition, including effective/filesystem ID changes that can reset native
+  dumpability. Observing an ordinary nondumpable process after capture and drop
+  does not qualify the interval before that observation.
 
 ## Storage direction
 
@@ -49,18 +53,24 @@ for that newer parameter type. The user-authorized
 [Linux 7.3 VM continuation](EROFS-LINUX73-RESULTS-2026-12-04.md) then passed the
 unchanged native source-FD, access, identity and same-image remount profile, with
 all outer validation and cleanup checks passing. It used the existing public
-runner and no new paid infrastructure. Advance EROFS to the next immutable
-backing prototype while retaining the directory control. Keep support conditional
-on the exact measured capability profile, and keep image format separate from
-the native permission projection. Neither backing is admitted by these results.
+runner and no new paid infrastructure. The subsequent
+[typed EROFS authority join](EROFS-AUTHORITY-RESULTS-2026-12-04.md) passed its actual
+Linux 7.3 component run: fresh FID bindings to explicit policy, shared authority,
+paths and open descriptions, constant idle root-FD use, readonly refusal and
+permanent withdrawal after confinement loss. Keep support conditional on the
+exact measured capability profile and keep image format separate from native
+permissions. Retain the directory control. Neither backing is admitted by these
+results.
 
 The first [EROFS investigation](erofs-backing/README.md) separates permission
 projection from filesystem format using three controls: the production private
 directory, a fixed readable native projection under protected ancestry, and an
 EROFS image of that projection. It is an isolated read-only native comparison.
-The production reader and publisher retain their current ext4/type/permission
-checks. Converting a tree to EROFS creates new native objects and requires a
-new explicit image/guest-policy/object binding before eventual admission.
+The existing private-tree reader and publisher retain their ext4/type/permission
+checks. Converting a tree to EROFS creates new native objects. The new typed
+investigation capture validates a fresh image/guest-policy/object binding using
+the shared policy reader; it does not reuse the private tree's native identities
+or supply a production selector.
 
 The existing 27-result indexed-FID OverlayFS profile stays unchanged:
 
@@ -68,9 +78,11 @@ The existing 27-result indexed-FID OverlayFS profile stays unchanged:
 
 A changed lower filesystem needs a separate identity/copy-up comparison.
 The readable immutable fixture does not establish writable native permissions.
-Composefs is a separate optional candidate and does not inherit this profile's
-qualification. Avoid adopting overlapping image/repository layers without a
-concrete reduction in custom code and a supported format/version policy.
+The [current Composefs assessment](COMPOSEFS-FIT-2026-12-04.md) recommends it as
+the next bounded comparison before fixing startup backing and repository design.
+It does not inherit this profile's qualification. Require a concrete reduction
+in custom code and a supported format/version policy before adoption; retain the
+passing plain-EROFS control and explicit guest-policy/object boundaries.
 
 Prefer SQLite for eventual production mutable metadata persistence. Its
 database transaction does not include native filesystem mutations; preserve
@@ -85,7 +97,14 @@ An inert Linux executable can test native mapping and descriptor retirement,
 but cannot qualify Darwin exec. A mounted native fixture cannot qualify guest
 authorization, saved-ID behavior or unchanged upstream sudo.
 
-After selecting a backing, join it to a narrow actual guest open/read/exec path.
+With the readonly component join implemented, the next coherent increment is a
+dormant startup owner plus a private EROFS capture/drop adapter using the
+existing transition sequencing. It must own source-FD mounting, private exposure,
+image protection, confinement and mount retirement together. Then place a typed
+handoff before Server workers/socket startup and connect one authenticated guest
+open/read route; the current development handles are not a guest FD ABI. Darwin
+exec remains a later join. Keep EROFS-backed OverlayFS identity/copy-up work as a
+separate comparison.
 Retain exact source and mount profiles and preserve failures. Keep experiments
 bounded on the public fork's existing approved GitHub runner, with ordinary
 actors independently observed after native privilege drop. No production

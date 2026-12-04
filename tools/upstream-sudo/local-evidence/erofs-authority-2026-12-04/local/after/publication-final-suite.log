@@ -1,0 +1,17 @@
+test_commit_readback_and_receipt_require_exact_ordered_parents (__main__.CheckpointPublication.test_commit_readback_and_receipt_require_exact_ordered_parents) ... ok
+test_corrupted_plan_journal_and_payload_refuse_without_advancing (__main__.CheckpointPublication.test_corrupted_plan_journal_and_payload_refuse_without_advancing) ... ok
+test_destination_parent_preflight_precedes_every_mutation (__main__.CheckpointPublication.test_destination_parent_preflight_precedes_every_mutation) ... ok
+test_large_blob_is_sliced_and_optional_hard_cap_refuses_before_output (__main__.CheckpointPublication.test_large_blob_is_sliced_and_optional_hard_cap_refuses_before_output) ... ok
+test_legacy_plan_is_never_rewritten (__main__.CheckpointPublication.test_legacy_plan_is_never_rewritten) ... ok
+test_legacy_v2_plan_and_receipt_resume_without_rewriting_plan (__main__.CheckpointPublication.test_legacy_v2_plan_and_receipt_resume_without_rewriting_plan) ... ok
+test_merge_reuses_all_parent_blobs_and_publishes_ordered_parents (__main__.CheckpointPublication.test_merge_reuses_all_parent_blobs_and_publishes_ordered_parents) ... ok
+test_parent_binding_tamper_and_structural_errors_refuse (__main__.CheckpointPublication.test_parent_binding_tamper_and_structural_errors_refuse) ... ok
+test_partial_clone_does_not_fetch_unchanged_blobs (__main__.CheckpointPublication.test_partial_clone_does_not_fetch_unchanged_blobs) ... ok
+test_real_tree_transport_and_resume (__main__.CheckpointPublication.test_real_tree_transport_and_resume) ... ok
+test_wrong_first_parent_refuses_before_creating_plan (__main__.CheckpointPublication.test_wrong_first_parent_refuses_before_creating_plan) ... ok
+test_zero_change_merge_creates_commit_without_tree_transfer (__main__.CheckpointPublication.test_zero_change_merge_creates_commit_without_tree_transfer) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 11.017s
+
+OK

@@ -1,0 +1,83 @@
+{
+  "header": "/usr/include/linux/magic.h",
+  "header_sha256": "e9db5b4791371c03a4f9be955417bb7814987bfae032ad86bd27003d2df8796e",
+  "gcc_erofs_macros": [
+    "#define EROFS_SUPER_MAGIC_V1 0xE0F5E1E2"
+  ],
+  "before_source_sha256": "b5905d71ca1561a5440b5ed385f61f4d224adcdc5254b55ee0f41f5f2076e96b",
+  "compiler_version": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/38e1d250c8b3/clang19-toolchain/root/usr/lib/llvm-19/bin\n",
+  "controls": [
+    {
+      "case": "before",
+      "source_sha256": "b5905d71ca1561a5440b5ed385f61f4d224adcdc5254b55ee0f41f5f2076e96b",
+      "compile_command": [
+        "/workspace/scratch/38e1d250c8b3/clang19-toolchain/root/usr/lib/llvm-19/bin/clang++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/internal-include",
+        "-DIMAGE_GENERATION_SOURCE=\"/workspace/scratch/38e1d250c8b3/erofs-authority-after/erofs-magic-guard/image-generation-before.cpp\"",
+        "/workspace/scratch/38e1d250c8b3/erofs-authority-after/erofs-magic-guard/check.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/guest-metadata.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/startup-directories.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/protected-installation.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-object.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/readable-object.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-records.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-path-context.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/38e1d250c8b3/erofs-authority-after/erofs-magic-guard/check-before"
+      ],
+      "compile_returncode": 0,
+      "returncode": 0,
+      "stdout": "invalid_fd=-95 expected_invalid_fd=-95 wrong_filesystem=-95 native_magic=ef53\n",
+      "stderr": "",
+      "binary_sha256": "4c29931bb242b7f431e4f0b04d3393b2a13e772357e825a289379c0618697b8a",
+      "elapsed_seconds": 16.543
+    },
+    {
+      "case": "after",
+      "source_sha256": "9d8ea1195c683069a9f30b99055247fa192bb543a1eedae88e1f466c9f82e5d0",
+      "compile_command": [
+        "/workspace/scratch/38e1d250c8b3/clang19-toolchain/root/usr/lib/llvm-19/bin/clang++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/internal-include",
+        "-DIMAGE_GENERATION_SOURCE=\"/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/image-generation.cpp\"",
+        "/workspace/scratch/38e1d250c8b3/erofs-authority-after/erofs-magic-guard/check.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/guest-metadata.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/startup-directories.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/protected-installation.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-object.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/readable-object.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-records.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-path-context.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp",
+        "/workspace/scratch/38e1d250c8b3/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/38e1d250c8b3/erofs-authority-after/erofs-magic-guard/check-after"
+      ],
+      "compile_returncode": 0,
+      "returncode": 0,
+      "stdout": "invalid_fd=-9 expected_invalid_fd=-9 wrong_filesystem=-95 native_magic=ef53\n",
+      "stderr": "",
+      "binary_sha256": "9e911eef0f0721bd00edb62a2f469dbbc1b85c34b6e6f43424876ce2411ac12e",
+      "elapsed_seconds": 18.651
+    }
+  ]
+}

@@ -176,11 +176,13 @@ def prepare(args):
 
     def entries(revision):
         result = {}
-        for row in git("ls-tree", "-r", "-z", "--long", revision).split(b"\0"):
+        # Tree objects contain names, modes and IDs. Asking ls-tree for sizes
+        # would lazily fetch every unchanged blob in a partial clone.
+        for row in git("ls-tree", "-r", "-z", revision).split(b"\0"):
             if row:
                 header, path = row.split(b"\t", 1)
-                mode, kind, oid, size = header.decode().split()
-                result[path.decode("utf-8")] = (mode, kind, oid, int(size) if size != "-" else 0)
+                mode, kind, oid = header.decode().split()
+                result[path.decode("utf-8")] = (mode, kind, oid)
         return result
 
     target = entries(commit)
@@ -192,23 +194,28 @@ def prepare(args):
                git("diff-tree", "--no-renames", "--no-commit-id", "--name-only", "-r", "-z", parent, commit).split(b"\0") if name]
     deletions, content_entries, reference_entries = [], [], []
     new_blobs = set()
+    blob_sizes = {}
     repeated_content_bytes = transmitted_content_bytes = 0
     for path in changed:
         if path not in target:
             deletions.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
             continue
-        mode, kind, oid, size = target[path]
+        mode, kind, oid = target[path]
         entry = {"path": path, "mode": mode, "type": kind}
         if kind == "commit":
             reference_entries.append(dict(entry, sha=oid))
             continue
         if kind != "blob":
             raise ValueError("Unsupported changed Git object kind: " + kind)
-        repeated_content_bytes += size
         if oid in known or oid in new_blobs:
+            if oid not in blob_sizes:
+                blob_sizes[oid] = int(git("cat-file", "-s", oid))
+            repeated_content_bytes += blob_sizes[oid]
             reference_entries.append(dict(entry, sha=oid))
             continue
         blob = git("cat-file", "blob", oid)
+        blob_sizes[oid] = len(blob)
+        repeated_content_bytes += len(blob)
         content = blob.decode("utf-8")
         digest = hashlib.sha1(b"blob " + str(len(blob)).encode() + b"\0" + blob).hexdigest()
         if digest != oid:
@@ -260,7 +267,10 @@ def prepare(args):
                           entry["mode"] + " " + entry["type"] + " " + oid)
                 records.append((record + "\t" + path + "\0").encode())
             git("update-index", "-z", "--index-info", data=b"".join(records), environment=environment)
-            tree = git("write-tree", environment=environment).decode().strip()
+            # Parent blobs are bound above and already exist at the destination;
+            # their bodies need not exist in this partial clone. Newly authored
+            # blobs were read and SHA-verified before entering the replay.
+            tree = git("write-tree", "--missing-ok", environment=environment).decode().strip()
             raw = encoded(chunk)
             payloads.append({"file": "tree-" + str(number) + ".json", "bytes": len(raw),
                              "sha256": hashlib.sha256(raw).hexdigest(),
