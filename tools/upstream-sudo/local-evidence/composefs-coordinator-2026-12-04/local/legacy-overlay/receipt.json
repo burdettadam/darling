@@ -1,0 +1,198 @@
+{
+  "base_root_commit": "53c5450c31052f3cb77cd412feef9d71ead1f046",
+  "base_server_commit": "6d1fc484d19184afdd87e8ececa3ca3bdf460002",
+  "binary": {
+    "bytes": 12588784,
+    "sha256": "438f5b535b24c7f26f0e89543b0151dc4c21d5ec0ea8d18fd388f3108dc90c35"
+  },
+  "build_inputs": {
+    "internal-include/darlingserver/startup-directories.hpp": {
+      "bytes": 1956,
+      "sha256": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1"
+    },
+    "src/startup-directories.cpp": {
+      "bytes": 3308,
+      "sha256": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795"
+    },
+    "tests/build-composefs-authority.sh": {
+      "bytes": 128,
+      "sha256": "fd3303ddea74b65b26fbdc00e36149a0781ac60868e527ac26f99aa60207b11a"
+    },
+    "tests/build-immutable-authority.sh": {
+      "bytes": 3363,
+      "sha256": "d45b7e18be69e4f7c60576c0cdbb7e5c446e2a992f0938fcec0908e8c150a859"
+    }
+  },
+  "checks": [
+    {
+      "argv": [
+        "sh",
+        "tests/build-composefs-authority.sh",
+        "/workspace/scratch/4008a53b65c5/recovery/legacy-overlay-authority-test"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "elapsed_seconds": 25.949,
+      "exit_code": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "log_file": "consumer-build.log",
+      "name": "consumer-build"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4008a53b65c5/recovery/legacy-overlay-authority-test",
+        "--ordinary-refusal"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "elapsed_seconds": 0.005,
+      "exit_code": 0,
+      "log": {
+        "bytes": 135,
+        "sha256": "d095d28a2a98c02e97d78fbcb18295dee8b8a32f4991d9534fd51b64188ac6d9"
+      },
+      "log_file": "ordinary-refusal.log",
+      "name": "ordinary-refusal"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "elapsed_seconds": 0.004,
+      "exit_code": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "log_file": "diff-check.log",
+      "name": "diff-check"
+    }
+  ],
+  "completed_at_utc": "2026-12-04T23:34:56.822689+00:00",
+  "correction": {
+    "mount_flags": [
+      "MS_RDONLY",
+      "MS_NOSUID",
+      "MS_NODEV"
+    ],
+    "mount_verification": [
+      "fstatfs filesystem type equals OVERLAYFS_SUPER_MAGIC",
+      "ST_RDONLY, ST_NOSUID and ST_NODEV are all present"
+    ],
+    "primary_lower": "Existing authored protected tree, first in lowerdir order",
+    "python_observer_or_argv_changed": false,
+    "retained_startup_directories": [
+      "Existing authored primary lower",
+      "Actual assembled OverlayFS prefix"
+    ],
+    "second_lower": "Fresh root-owned private legacy-empty directory beside the pre-mount legacy-prefix",
+    "temporary_descriptor_retirement": "All lower, unmounted-prefix, fixture-parent, empty-lower and temporary mounted-prefix descriptors are local RAII owners; only the two duplicated StartupDirectories references remain after return and before clone.",
+    "upper_directory": false,
+    "work_directory": false
+  },
+  "created_at_utc": "2026-12-04T23:33:53.340834+00:00",
+  "diagnosis": "The fixture supplied one lowerdir and no upperdir. Upstream OverlayFS rejects that configuration with EINVAL. This matches the preserved errno=22 mount failure before any startup actor protocol record.",
+  "evidence_files": {
+    "README.md": {
+      "bytes": 2138,
+      "sha256": "2daa29dc9dc3182b3b36651f1b0ce669ed8ac8dafbdeedfcfd90d21b3e1efa78"
+    },
+    "consumer-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diff-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ordinary-refusal.log": {
+      "bytes": 135,
+      "sha256": "d095d28a2a98c02e97d78fbcb18295dee8b8a32f4991d9534fd51b64188ac6d9"
+    }
+  },
+  "format": 1,
+  "independent_review": {
+    "result": "No blocker; existing bounded root-owned recursive cleanup accepts the added empty sibling and descriptor inventories remain unchanged.",
+    "reviewer": "helper_tests"
+  },
+  "kind": "composefs-legacy-overlay-fixture-correction-local-checks",
+  "native_gid": 1000,
+  "native_mount_executed_locally": false,
+  "native_uid": 1000,
+  "native_vm_launched": false,
+  "ordinary_refusal_observation": {
+    "native_transition_refused": true,
+    "ordinary_capture_refused": true,
+    "passed": true,
+    "runtime_admitted": false,
+    "startup_owner_refused": true
+  },
+  "prior_native_attempt": {
+    "actor_diagnostics": {
+      "last_record": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "truncated": false
+      },
+      "output_bytes_observed": 122,
+      "pending_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "truncated": false
+      },
+      "records_received": 0,
+      "stderr": {
+        "bytes": 122,
+        "sha256": "29621086494671adf96a8215158896bc44c3a3b0aa905fbf92910319d47e7ba3",
+        "text": "FAIL Composefs authority component: assemble minimal real legacy kernel overlay in existing instance namespace (errno=22)\n",
+        "truncated": false
+      }
+    },
+    "error": "ValueError: startup actor protocol deadline or premature EOF",
+    "job_id": 145437237973,
+    "json_path": [
+      "authority",
+      "startup",
+      "cases",
+      "normal"
+    ],
+    "native_file": "tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/attempt-2/guest/native.json",
+    "native_file_description": {
+      "bytes": 71123,
+      "sha256": "166b1f00b681ab1a36b2de735766b10cf87854429dec0e1023b3c8de67ebeffd"
+    },
+    "run_id": 47446513232,
+    "startup_coordinator_reached": false
+  },
+  "production_activation": false,
+  "provenance": "Public Linux kernel documentation and upstream OverlayFS source were consulted for behavior. Implementation was written independently; no upstream source was copied and no restricted Apple material was used.",
+  "references": [
+    {
+      "subject": "ovl_get_lowerstack rejects exactly one lower directory when no upper directory is configured; public upstream behavior reference, not an assertion that this commit is the VM source.",
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/fa2933aac170dd19c6a7f0d7b81a8f537e40915c/fs/overlayfs/super.c"
+    },
+    {
+      "subject": "Multiple lower layers use colon-separated paths; omitting upper/work gives a readonly overlay, and the leftmost lower is the top layer.",
+      "url": "https://docs.kernel.org/filesystems/overlayfs.html#multiple-lower-layers"
+    }
+  ],
+  "runtime_admitted": false,
+  "scope": "C++ investigation fixture only: valid readonly two-lower legacy OverlayFS setup before the startup coordinator. Local compilation and ordinary-user refusal do not execute or qualify the repaired native mount.",
+  "source_after": {
+    "bytes": 46874,
+    "sha256": "42a8945df4d80eddf9ac5436121f50da1ce9e56ecb317555eb55bb17e90e4277"
+  },
+  "source_before": {
+    "bytes": 45343,
+    "sha256": "71710149234355468b2f9a0f780104af109027036c1fd2d50680c65ca052f635"
+  },
+  "source_file": "tests/host/composefs_authority_test.cpp",
+  "status": "passed",
+  "sudo_qualified": false
+}

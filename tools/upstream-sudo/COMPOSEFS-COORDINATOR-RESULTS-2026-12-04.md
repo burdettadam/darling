@@ -1,8 +1,10 @@
 # Protected Composefs startup coordinator — 4 December 2026
 
-Status: implementation and local verification are complete. The first CI
-attempt stopped while linking the static helper, before VM launch; the combined
-native result is pending. **Unchanged upstream sudo remains NOT_QUALIFIED.**
+Status: implementation and local verification are complete. The corrected
+static helper now builds and passes its three native source-FD fault controls.
+The combined lifecycle run stopped while constructing the test's legacy overlay,
+before coordinator preparation; the full native result remains pending. Both
+failed attempts are preserved. **Unchanged upstream sudo remains NOT_QUALIFIED.**
 The live production selection remains empty.
 
 This continues the verified [source-FD helper checkpoint](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md)
@@ -189,8 +191,49 @@ preserves the package's copyright and offered BSD license terms.
 A minimal real Cargo dependency using Ubuntu's actual jitterentropy archive
 reproduces the unresolved `jent_version` failure, then links and executes with
 the final-target native argument. The resulting test binary passes the same
-static ELF validator. This is a focused unprivileged link regression; the full
-Ubuntu helper build and native mounting remain the next CI gate.
+static ELF validator. This is a focused unprivileged link regression. The next
+native attempt below verifies the complete Ubuntu helper build separately.
+
+## Native attempt 2: legacy fixture construction
+
+Root source `53c5450c31052f3cb77cd412feef9d71ead1f046`, tree
+`428e67cb32b658406c80467b2cd44e4ac1468f6c`, retains server
+`6d1fc484d19184afdd87e8ececa3ca3bdf460002` and ran in
+[run 47446513232](https://github.com/burdettadam/darling/actions/runs/47446513232),
+attempt 1, job `145437237973`. All CI prerequisite suites passed with no skips:
+23 VM, 33 startup, 11 dependency and 19 source-FD tests, plus 71 coordinator
+assertions. The complete static helper built, passed its ELF checks and ran in
+the VM with SHA-256
+`5406a60d9c3a89b8c3d86f30b335cca309c7d2700a6451352f656ae3249635fb`.
+Its three actual source-FD controls preserved `EINVAL` (22), `EOPNOTSUPP` (95)
+and `EIO` (5), with the exact refusal protocol and required descriptor/lock
+retirement.
+
+The existing authority, confinement-loss and capture/drop actors recorded
+466, 205 and 273 assertions. Startup then stopped in its first `normal` case:
+the minimal real legacy OverlayFS mount returned `EINVAL` (22), before the first
+instance record, launchd-like clone, child adoption or coordinator preparation.
+No later startup cases ran. The failed case's process and root fixture were
+retired; the outer native/namespace and host cleanup checks are all true.
+The startup aggregate's unobserved lifecycle and GC assertions remain false,
+and all five top-level joins remain false.
+
+The [attempt-2 verification](local-evidence/composefs-coordinator-2026-12-04/attempt-2/verification.json)
+binds all 49 root and 86 server inputs, the exact gitlink, all seven guest
+transport outputs and complete before/after inventories. Its SHA-256 is
+`412d7832a98be14641568c599b76688d58c7f6682574079a4cdecdae482b09f5`.
+Successful recovery of this evidence does not change its failed runtime outcome.
+
+The fixture correction is published at server
+`5e95d19dac4b1ca26f1ad5a79169e048d6d853ef`, tree
+`4ab74d24b9172bde12d3cea75846ca6c4bf614a4`. It adds a fresh private empty lower
+beneath the authored lower, with no upper or work directory, then verifies the
+actual OverlayFS type and readonly/nosuid/nodev flags. Temporary descriptors
+close before clone; the existing two startup directory references and Python
+observer/cleanup limits stay the same. The
+[focused correction evidence](local-evidence/composefs-coordinator-2026-12-04/local/legacy-overlay/README.md)
+records a successful real consumer build and ordinary refusal check. Positive
+mounting and the full coordinator lifecycle remain the next native gate.
 
 ## Remaining qualification
 

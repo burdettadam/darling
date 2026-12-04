@@ -34,6 +34,19 @@ preserved in the coordinator evidence directory. The next native run must use
 the corrected committed source and retain the same 33/11/19 other suite counts
 and 71 coordinator checks.
 
+The corrected root `53c5450c31052f3cb77cd412feef9d71ead1f046` then ran in
+[run 47446513232](https://github.com/burdettadam/darling/actions/runs/47446513232),
+job `145437237973`. All prerequisite suites passed with no skips; the complete
+helper build and three native source-FD refusals passed. The first startup case
+stopped before coordinator preparation because its minimal legacy overlay mount
+returned `EINVAL`. Attempt 2 is recovered with all 135 source inputs, seven guest
+outputs, final inventories and outer cleanup verified. Its runtime failure and
+all false top-level joins are retained. The readonly legacy fixture correction is
+published at server `5e95d19dac4b1ca26f1ad5a79169e048d6d853ef`: authored lower
+above a fresh empty lower, with no upper/work directory. The real consumer build
+and ordinary refusal pass; repeat the same native gate on this corrected gitlink.
+No production selector is enabled.
+
 ### Prior verified source-FD checkpoint
 
 The strict helper component is implemented and passes its native profile: a small attributed patch against

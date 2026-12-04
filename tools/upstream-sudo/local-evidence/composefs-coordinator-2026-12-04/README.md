@@ -1,9 +1,10 @@
 # Protected Composefs coordinator evidence
 
 This index accompanies the [coordinator report](../../COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md).
-The source-bound native VM result is pending. The first CI attempt stopped at
-the static helper's OpenSSL linkage, before VM launch; its
-[failed-attempt evidence](attempt-1/) is retained separately.
+The complete source-bound native lifecycle result is pending. The corrected
+static helper builds and passes its native source-FD fault controls, but the
+second run stopped during legacy overlay fixture construction before coordinator
+preparation. Both failed attempts are retained separately.
 The production selector remains empty and unchanged sudo remains
 **NOT_QUALIFIED**.
 
@@ -12,6 +13,7 @@ The production selector remains empty and unchanged sudo remains
 | Attempt | Executed source and result |
 | --- | --- |
 | [1](attempt-1/README.md) | Root `94c4cb1`, server `6d1fc48`; all four CI host suites and 71 coordinator controls passed, then the static helper link failed before VM launch. Complete diagnostics and source verification are retained. |
+| [2](attempt-2/verification.json) | Root `53c5450`, server `6d1fc48`; complete static helper build and native source-FD controls passed, then the first lifecycle case failed constructing its legacy overlay before coordinator preparation. Transport, all 135 source inputs and outer cleanup are verified; the runtime outcome and top-level joins remain failed. |
 
 ## Local evidence
 
@@ -22,6 +24,7 @@ The production selector remains empty and unchanged sudo remains
 | [Startup fixture receipt](local/startup/checks.json) | Required eleven-case receipt controls, actual ordinary subprocess/descriptor/reaping checks, and real helper blocked-lock observation without mounting |
 | [VM transport receipt](local/transport/transport-checks.json) | Twenty VM schema/binding/ELF controls and validation of the actual local static binary |
 | [Static-link correction receipt](local/static-link/receipt.json) | Revised 23-test VM suite and actual Ubuntu archive through a failing dependency-local Cargo link followed by successful final-target static linking and execution |
+| [Legacy overlay correction receipt](local/legacy-overlay/README.md) | Two readonly lower layers with the same retained startup directory pair; successful real consumer build and ordinary refusal, with repaired native setup awaiting the next VM run |
 
 The initial helper/transport receipts retain their original source hashes. The
 static-link receipt records the subsequent build correction separately; a new
