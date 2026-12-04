@@ -41,6 +41,8 @@ fn profile() -> Value {
         "hardlinks": "tracked",
         "pre_6_15": false,
         "rhel9": false,
+        "erofs_source_fd_required": true,
+        "proc_source_fallback": false,
         "production_activation": false,
     })
 }
@@ -196,15 +198,18 @@ fn mount(repo_path: &Path, digest: &Sha256HashValue, target: &Path) -> Result<Va
     let mut result = {
         let repo = open_repository(repo_path)?;
         let mut result = verified_image(&repo, digest)?;
-        let mount: OwnedFd = repo.mount_digest(digest, &MountOptions::default())
-            .context("mounting selected digest with required upstream content verity")?;
+        let mut options = MountOptions::default();
+        options.set_require_erofs_source_fd(true);
+        let mount: OwnedFd = repo.mount_digest(digest, &options)
+            .context("mounting selected digest with required content verity and EROFS source fd")?;
         result["mount"] = kernel::harden_mount(&mount)?;
         mount_at(&mount, CWD, target).context("attaching composed mount")?;
         result
     }; // Repository, image observations and detached mount FDs are all closed.
     result["target"] = json!(target);
     result["userspace_handles_closed"] = json!(true);
-    result["source_fd_path_requires_external_observation"] = json!(true);
+    result["erofs_source_fd_required"] = json!(true);
+    result["proc_source_fallback"] = json!(false);
     result["mount_elapsed_ms"] = json!(start.elapsed().as_millis());
     Ok(result)
 }

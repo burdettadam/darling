@@ -231,17 +231,21 @@ def namespace_run(root, fixture, uid, gid):
     result = {'status': 'failed', 'all_children_reaped': False, 'mounts_removed': False,
               'private_proc_verified': False, 'private_proc_removed': False,
               'authority_joined': False, 'capture_drop_joined': False, 'startup_owner_joined': False,
+              'source_fd_contract_joined': False,
               'commands': [], **backing.UNQUALIFIED}
     mounted, inherited, inherited_mount = [], None, None
     try:
         inherited, inherited_mount = backing.private_proc(result)
         probe = backing.Probe(fixture['probe'], fixture['runtime'], result['commands'])
         profile = probe.call('profile')
-        require(profile.get('production_activation') is False, 'upstream helper selected production activation')
+        backing.validate_profile(profile)
         repo = root / 'repository'
         generations = fixture['generations']
         built = probe.call('build', repo, generations['a']['tree'], generations['b']['tree'])
         result.update(profile=profile, build=built, mounts={}, image_native={})
+        source_fd = load('composefs_source_fd_contract', HERE / 'source-fd.py')
+        result['source_fd_contract'] = source_fd.run_cases(root, probe, repo, built['images']['a'], mounted)
+        source_fd.validate_result(result['source_fd_contract'])
         roots = [root / 'mounted-a', root / 'mounted-b']
         arguments = []
         for label, target in zip(('a', 'b'), roots):
@@ -336,6 +340,8 @@ def namespace_run(root, fixture, uid, gid):
         ('authority_joined', 'mounts_removed', 'all_children_reaped', 'private_proc_verified', 'private_proc_removed'))
     result['startup_owner_joined'] = result['capture_drop_joined'] and \
         result.get('startup', {}).get('startup_owner_joined') is True
+    result['source_fd_contract_joined'] = result['startup_owner_joined'] and \
+        result.get('source_fd_contract', {}).get('source_fd_contract_joined') is True
     backing.compact_command_duplicates(result)
     require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
     return result
@@ -349,7 +355,7 @@ def run(args):
         'payload_sha256': args.payload_sha256, 'actor_uid': args.actor_uid, 'actor_gid': args.actor_gid,
         'root_fixture_removed': False, 'all_children_reaped': False, 'outer_mounts_unchanged': False,
         'private_proc_verified': False, 'private_proc_removed': False, 'authority_joined': False,
-        'capture_drop_joined': False, 'startup_owner_joined': False,
+        'capture_drop_joined': False, 'startup_owner_joined': False, 'source_fd_contract_joined': False,
         **backing.UNQUALIFIED}
     root, pin = None, None
     try:
@@ -438,6 +444,8 @@ def run(args):
              'private_proc_verified', 'private_proc_removed'))
     result['startup_owner_joined'] = result['capture_drop_joined'] and \
         result.get('authority', {}).get('startup_owner_joined') is True
+    result['source_fd_contract_joined'] = result['startup_owner_joined'] and \
+        result.get('authority', {}).get('source_fd_contract_joined') is True
     return result
 
 

@@ -21,7 +21,9 @@ description.loader.exec_module(api)
 
 def contract(authority=False):
     files = {name: '1' * 64 for name in api.source_names(authority)}
-    source = 'git+https://github.com/composefs/composefs-rs?rev=' + api.UPSTREAM_REV + '#' + api.UPSTREAM_REV
+    patch_contract, contract_sha = api.dependency.contract(HERE)
+    files[api.MODULE + '/' + api.dependency.CONTRACT] = contract_sha
+    files[api.MODULE + '/' + api.dependency.PATCH] = patch_contract['patch_sha256']
     value = {'format': 1, 'kind': 'darling-composefs-vm-input', 'nonce': '2' * 32,
         'root_commit': '3' * 40, 'actor_uid': 1001, 'actor_gid': 1001,
         'source_files': files, 'source_digest': api.sha256(api.encoded(files)),
@@ -32,8 +34,13 @@ def contract(authority=False):
                                                   'bytes': 1024, 'sha256': '8' * 64}},
         'build': {'rust_version': api.RUST_VERSION, 'upstream_rev': api.UPSTREAM_REV,
                   'lockfile_sha256': files[api.MODULE + '/probe/Cargo.lock'],
-                  'default_features': False, 'features': [], 'resolved_composefs': {
-                      name: {'features': [], 'source': source} for name in ('composefs', 'composefs-ioctls')}}}
+                  'default_features': False, 'features': [], 'erofs_source_fd_required': True,
+                  'proc_source_fallback': False, 'dependency_patch': {
+                      'contract_sha256': contract_sha, **{key: patch_contract[key] for key in
+                          ('patch_sha256', 'upstream_tree', 'patched_tree', 'source_digest',
+                           'tracked_files', 'source_bytes')}},
+                  'resolved_composefs': {name: {'features': [], 'source': None, 'version': '0.10.1',
+                      'manifest': 'crates/' + name + '/Cargo.toml'} for name in api.dependency.PACKAGES}}}
     if authority:
         inputs = {api.SERVER + '/tests/host/composefs_authority_test.cpp': '9' * 64}
         value.update(format=2, mode='authority', authority={'server_commit': 'a' * 40,
@@ -59,6 +66,40 @@ def receipt(value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_helper_profile_requires_literal_enforcement_and_no_compatibility_features(self):
+        controller = api.authority_controller().backing
+        value = {'production_activation': False, 'erofs_source_fd_required': True,
+            'proc_source_fallback': False, 'composefs_commit': api.UPSTREAM_REV,
+            'composefs_optional_features': [], 'pre_6_15': False, 'rhel9': False}
+        controller.validate_profile(value)
+        for field in ('erofs_source_fd_required', 'proc_source_fallback', 'pre_6_15', 'rhel9'):
+            for replacement in (None, 0, 1, 'true', not value[field]):
+                with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
+                    controller.validate_profile({**value, field: replacement})
+        with self.assertRaises(ValueError):
+            controller.validate_profile({**value, 'composefs_optional_features': ['pre-6.15']})
+
+    def test_build_receipt_cannot_claim_pristine_git_or_substitute_patch_identity(self):
+        for change in ('git-source', 'manifest', 'features', 'policy', 'fallback', 'tree', 'inventory'):
+            value = contract(True)
+            build = value['build']
+            if change == 'git-source':
+                build['resolved_composefs']['composefs']['source'] = 'git+' + api.dependency.UPSTREAM_URL
+            elif change == 'manifest':
+                build['resolved_composefs']['composefs']['manifest'] = 'unbound/Cargo.toml'
+            elif change == 'features':
+                build['resolved_composefs']['composefs']['features'] = ['rhel9']
+            elif change == 'policy':
+                build['erofs_source_fd_required'] = 1
+            elif change == 'fallback':
+                build['proc_source_fallback'] = 0
+            elif change == 'tree':
+                build['dependency_patch']['patched_tree'] = 'a' * 40
+            else:
+                build['dependency_patch']['source_digest'] = 'a' * 64
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_contract(value)
+
     def test_authority_consumes_the_flat_profile_before_building(self):
         controller = api.authority_controller()
         # Actual profile response recorded in fork run 47414213223; only the
@@ -69,6 +110,7 @@ class ContractTests(unittest.TestCase):
             'fsverity_algorithm': 'fsverity-sha256-12', 'fsverity_block_size': 4096,
             'hardlinks': 'tracked', 'image_format': 'v1', 'integrity_policy': 'explicit-enabled',
             'pre_6_15': False, 'rhel9': False, 'target': 'x86_64-unknown-linux-gnu',
+            'erofs_source_fd_required': True, 'proc_source_fallback': False,
             'production_activation': False}
         root = Path('/unused-composefs-profile-contract')
         fixture = {'probe': root / 'probe', 'runtime': {},
@@ -94,6 +136,7 @@ class ContractTests(unittest.TestCase):
             self.assertFalse(result['authority_joined'])
             self.assertFalse(result['capture_drop_joined'])
             self.assertFalse(result['startup_owner_joined'])
+            self.assertFalse(result['source_fd_contract_joined'])
             self.assertFalse(result['runtime_admitted'])
 
     def test_native_schema_remains_accepted(self):
@@ -169,7 +212,7 @@ class ContractTests(unittest.TestCase):
         for status in ('failed', 'blocked'):
             evidence = {**receipt(value), 'status': status, **{key: False for key in api.AUTHORITY_OUTCOMES}}
             api.verify_native(evidence, value)
-            for field in ('capture_drop_joined', 'startup_owner_joined'):
+            for field in ('capture_drop_joined', 'startup_owner_joined', 'source_fd_contract_joined'):
                 with self.subTest(status=status, field=field), self.assertRaises(ValueError):
                     api.verify_native({**evidence, field: True}, value)
         for field in api.AUTHORITY_OUTCOMES:

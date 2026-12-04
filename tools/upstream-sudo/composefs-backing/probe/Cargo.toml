@@ -10,6 +10,9 @@ resolver = "2"
 
 [dependencies]
 anyhow = "1.0"
+# The bounded build stages this exact commit and applies the hash-bound source-FD
+# patch, then supplies explicit path patches for composefs and composefs-ioctls.
+# A direct unpatched build cannot satisfy the required MountOptions API.
 composefs = { git = "https://github.com/composefs/composefs-rs", rev = "9e20e108876790b34500e24607a76ff2e5377fc5", default-features = false }
 libc = "0.2"
 rustix = { version = "1.0", default-features = false, features = ["fs", "mount", "std"] }

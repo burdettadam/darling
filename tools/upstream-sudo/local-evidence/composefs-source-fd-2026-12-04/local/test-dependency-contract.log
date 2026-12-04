@@ -1,0 +1,16 @@
+test_resolves_only_exact_path_packages_without_features (__main__.CargoResolutionTests.test_resolves_only_exact_path_packages_without_features) ... ok
+test_actual_index_and_every_working_input_are_bound (__main__.GitBindingTests.test_actual_index_and_every_working_input_are_bound) ... ok
+test_altered_untouched_source_refuses (__main__.GitBindingTests.test_altered_untouched_source_refuses) ... ok
+test_extra_staged_source_refuses (__main__.GitBindingTests.test_extra_staged_source_refuses) ... ok
+test_ignored_configuration_also_refuses (__main__.GitBindingTests.test_ignored_configuration_also_refuses) ... ok
+test_skip_worktree_flag_cannot_hide_changed_bytes (__main__.GitBindingTests.test_skip_worktree_flag_cannot_hide_changed_bytes) ... ok
+test_symlink_substitution_refuses_without_reading_target (__main__.GitBindingTests.test_symlink_substitution_refuses_without_reading_target) ... ok
+test_untracked_cargo_configuration_refuses (__main__.GitBindingTests.test_untracked_cargo_configuration_refuses) ... ok
+test_changed_pin_policy_membership_or_patch_refuses (__main__.PatchContractTests.test_changed_pin_policy_membership_or_patch_refuses) ... ok
+test_published_patch_and_exact_change_membership (__main__.PatchContractTests.test_published_patch_and_exact_change_membership) ... ok
+test_receipt_requires_literal_policy_and_exact_patch_bytes (__main__.PatchContractTests.test_receipt_requires_literal_policy_and_exact_patch_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.218s
+
+OK

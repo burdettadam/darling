@@ -47,6 +47,7 @@ def load(name, path):
 # Reuse command deadlines, signed downloads, file reads and disk transport. This
 # import does not start the old experiment, change its constants, or run a probe.
 shared = load('composefs_shared_vm_host', EROFS / 'vm-run.py')
+dependency = load('composefs_patched_dependency', HERE / 'dependency.py')
 require, encoded, sha256 = shared.require, shared.encoded, shared.sha256
 read_file, file_digest, write_json = shared.read_file, shared.file_digest, shared.write_json
 UNQUALIFIED = shared.controller.UNQUALIFIED
@@ -54,13 +55,15 @@ SOURCE_NAMES = tuple(sorted(set(shared.controller.SOURCE_NAMES + shared.VM_SOURC
     MODULE + '/' + name for name in (
         'run.py', 'fixture.py', 'README.md', 'vm-run.py', 'vm-prepare.py',
         'vm-guest.py', 'vm-init.sh', 'probe/Cargo.toml', 'probe/Cargo.lock', 'probe/src/main.rs',
-        'probe/src/kernel.rs', 'probe/CLI.md',
-    )) + ('.github/workflows/composefs-backing-vm.yaml',))))
+        'probe/src/kernel.rs', 'probe/CLI.md', 'dependency.py', 'test-dependency-contract.py',
+        'patches/composefs-source-fd.json', 'patches/composefs-source-fd.patch', 'patches/LICENSE-MIT.composefs',
+    )) + ('.github/workflows/composefs-backing-vm.yaml', 'THIRD-PARTY-NOTICES.md'))))
 AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/authority.py', '.github/workflows/composefs-authority-vm.yaml',
     MODULE + '/test-vm-contract.py', MODULE + '/startup.py', MODULE + '/test-startup-contract.py',
+    MODULE + '/source-fd.py', MODULE + '/test-source-fd-contract.py',
 ))))
-AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined')
+AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined', 'source_fd_contract_joined')
 
 
 def authority_controller():
@@ -134,12 +137,15 @@ def validate_contract(value):
             build.get('upstream_rev') == UPSTREAM_REV and
             build.get('lockfile_sha256') == value['source_files'][MODULE + '/probe/Cargo.lock'] and
             build.get('default_features') is False and build.get('features') == [] and
+            build.get('erofs_source_fd_required') is True and build.get('proc_source_fallback') is False and
             isinstance(build.get('resolved_composefs'), dict) and
             set(build['resolved_composefs']) == {'composefs', 'composefs-ioctls'} and
-            all(isinstance(item, dict) and item.get('features') == [] and
-                item.get('source') == 'git+https://github.com/composefs/composefs-rs?rev=' + UPSTREAM_REV + '#' + UPSTREAM_REV
-                for item in build['resolved_composefs'].values()),
+            all(isinstance(item, dict) and set(item) == {'source', 'version', 'features', 'manifest'} and
+                item['features'] == [] and item['source'] is None and item['version'] == '0.10.1' and
+                item['manifest'] == 'crates/' + name + '/Cargo.toml'
+                for name, item in build['resolved_composefs'].items()),
             'pinned Rust build contract differs')
+    dependency.validate_receipt(build.get('dependency_patch'), HERE, value['source_files'], MODULE)
     if authority:
         authority_controller().validate_contract(value['authority'])
 
@@ -229,21 +235,20 @@ def build_probe(checkout, work, commands, tools, consumer=None):
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
                    'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
     manifest = checkout / MODULE / 'probe/Cargo.toml'
-    commands.run('build pinned Composefs probe', environment + [cargo, 'build', '--locked', '--release',
-                 '--manifest-path', str(manifest)], 420)
+    dependency_source, patch_contract, patch_receipt = dependency.stage(HERE, work, commands)
+    patch_config = dependency.cargo_config(dependency_source, work)
+    config_args = ['--config', str(patch_config)]
+    lock_before = file_digest(manifest.parent / 'Cargo.lock')
     _, raw, _ = commands.run('record resolved Rust dependency graph', environment +
-        [cargo, 'metadata', '--locked', '--format-version', '1', '--manifest-path', str(manifest)], 60)
+        [cargo, 'metadata', '--locked', '--format-version', '1', '--manifest-path', str(manifest)] + config_args, 180)
     metadata = json.loads(raw)
-    expected_source = 'git+https://github.com/composefs/composefs-rs?rev=' + UPSTREAM_REV + '#' + UPSTREAM_REV
-    resolved = {}
-    for name in ('composefs', 'composefs-ioctls'):
-        selected = [item for item in metadata['packages'] if item['name'] == name]
-        require(len(selected) == 1 and selected[0]['source'] == expected_source,
-                'resolved dependency is not the exact pinned commit: ' + name)
-        nodes = [item for item in metadata['resolve']['nodes'] if item['id'] == selected[0]['id']]
-        require(len(nodes) == 1 and nodes[0]['features'] == [], 'unexpected dependency features: ' + name)
-        resolved[name] = {'source': selected[0]['source'], 'version': selected[0]['version'],
-                          'features': nodes[0]['features']}
+    resolved = dependency.resolved_packages(metadata, dependency_source)
+    commands.run('build pinned source-FD-only Composefs probe', environment +
+                 [cargo, 'build', '--locked', '--release', '--manifest-path', str(manifest)] + config_args, 420)
+    require(dependency.inspect(dependency_source, patch_contract, patched=True) ==
+            {key: patch_receipt[key] for key in ('source_digest', 'tracked_files', 'source_bytes')} and
+            file_digest(manifest.parent / 'Cargo.lock') == lock_before,
+            'patched dependency or Cargo lock changed during build')
     compiled = work / 'cargo-target/release/composefs-probe'
     # Cargo links the release name to its deps output. Read that ordinary build
     # artifact stably, then hand off a new single-link copy; privileged and guest
@@ -259,6 +264,8 @@ def build_probe(checkout, work, commands, tools, consumer=None):
     build = {'rust_version': RUST_VERSION, 'upstream_rev': UPSTREAM_REV,
              'lockfile_sha256': file_digest(manifest.parent / 'Cargo.lock'),
              'default_features': False, 'features': [], 'resolved_composefs': resolved,
+             'erofs_source_fd_required': True, 'proc_source_fallback': False,
+             'dependency_patch': patch_receipt,
              'dependency_graph_sha256': sha256(raw), 'runtime_ldd_sha256': ldd_sha256,
              'compilers': tools['rust']}
     write_json(work / 'build-report.json', build)
@@ -316,8 +323,8 @@ def verify_native(value, contract):
         require(all(type(value.get(key)) is bool for key in AUTHORITY_OUTCOMES) and
                 (value['status'] != 'completed' or value['authority_joined'] is True) and
                 all(value[key] is (value['status'] == 'completed') for key in
-                    ('capture_drop_joined', 'startup_owner_joined')),
-                'authority receipt lacks its verified authority, capture/drop and instance-lifetime joins')
+                    ('capture_drop_joined', 'startup_owner_joined', 'source_fd_contract_joined')),
+                'authority receipt lacks its verified authority, capture/drop, instance-lifetime or source-FD joins')
     elif value['status'] == 'completed':
         require(type(value.get('identity_gate')) is bool and type(value.get('adoption_eligible')) is bool and
                 value.get('candidate_status') == ('supported' if value['adoption_eligible'] else 'blocked') and

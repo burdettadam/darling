@@ -100,6 +100,15 @@ class Probe:
         return value
 
 
+def validate_profile(value):
+    require(isinstance(value, dict) and value.get('production_activation') is False,
+            'upstream helper selected production activation')
+    require(value.get('erofs_source_fd_required') is True and value.get('proc_source_fallback') is False and
+            value.get('composefs_commit') == vm.UPSTREAM_REV and value.get('composefs_optional_features') == [] and
+            value.get('pre_6_15') is False and value.get('rhel9') is False,
+            'upstream helper lacks the bound source-FD-only profile')
+
+
 def trace_observation(path):
     raw = read_regular(path, MAX_TRACE)
     lines = raw.decode('utf-8').splitlines()
@@ -385,6 +394,8 @@ def compose_mount(probe, repo, digest, target, mounted, trace):
     if answer['ok']:
         require(target in mounted, 'mount helper reported success without attaching the selected view')
         require(answer.get('userspace_handles_closed') is True, 'mount helper did not close its userspace handles')
+        require(answer.get('erofs_source_fd_required') is True and answer.get('proc_source_fallback') is False,
+                'mount helper did not require the EROFS source descriptor')
         observation['actual'] = mount_observation(target, OVERLAY_MAGIC)
     return observation
 
@@ -552,6 +563,7 @@ def namespace_run(root, fixture, uid, gid):
         inherited, inherited_mount = private_proc(result)
         probe = Probe(fixture['probe'], fixture['runtime'], result['commands'])
         result['profile'] = probe.call('profile')
+        validate_profile(result['profile'])
         repo = root / 'repository'
         built = probe.call('build', repo, fixture['generations']['a']['tree'], fixture['generations']['b']['tree'])
         result['build'] = built

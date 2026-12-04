@@ -62,6 +62,24 @@ def model():
 
 
 class EvidenceContract(unittest.TestCase):
+    def test_startup_requires_strict_helper_contract_before_handoff(self):
+        target, selected = Path('/unused-composefs-target'), 'a' * 64
+        value = {'schema': 1, 'command': 'mount', 'ok': True, 'digest': selected,
+            'target': str(target), 'userspace_handles_closed': True,
+            'erofs_source_fd_required': True, 'proc_source_fallback': False}
+        phase = {'helper': value, 'helper_reaped': True, 'phase': 'mounted'}
+        self.assertEqual(api.helper_value(phase, selected, target), value)
+        for field in ('erofs_source_fd_required', 'proc_source_fallback'):
+            for replacement in (None, 0, 1, 'true', not value[field]):
+                changed = {**phase, 'helper': {**value, field: replacement}}
+                with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
+                    api.helper_value(changed, selected, target)
+        legacy = {key: item for key, item in value.items() if key not in
+                  ('erofs_source_fd_required', 'proc_source_fallback')}
+        legacy['source_fd_path_requires_external_observation'] = True
+        with self.assertRaises(ValueError):
+            api.helper_value({**phase, 'helper': legacy}, selected, target)
+
     def test_complete_lifecycle_has_only_bounded_component_join(self):
         value = model()
         api.validate_result(value)

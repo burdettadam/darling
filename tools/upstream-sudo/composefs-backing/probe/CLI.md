@@ -2,17 +2,31 @@
 
 This executable is an investigation adapter, not a Darling backend or an image
 admission API. It calls composefs-rs v0.10.1 at commit
-`9e20e108876790b34500e24607a76ff2e5377fc5` for image creation, repository objects,
+`9e20e108876790b34500e24607a76ff2e5377fc5`, with the bounded
+[source-FD requirement patch](../patches/composefs-source-fd.patch), for image creation, repository objects,
 strict digest selection, mounting and garbage collection. It never implements a
 content store or GC algorithm. Guest-policy declarations remain with the Python
 fixture; the imported directories are the native projection only.
 
 The crate and upstream declare Rust 1.88 as their minimum; the recorded build
-uses Rust 1.100.1 with the committed dependency lockfile:
+uses Rust 1.100.1 with the committed dependency lockfile. The `vm-run.py` build
+stages the exact upstream Git tree, verifies the patch contract, applies the patch,
+and verifies the resulting tree before passing explicit Cargo path overrides.
+The two path packages are therefore recorded without a Git `source` in Cargo's
+lockfile; the build receipt binds them to the upstream commit, patch and exact
+prepared tree. All registry dependencies retain their committed checksums.
+
+After that checked preparation, the equivalent Cargo invocation is:
 
 ```sh
-cargo build --locked --release --manifest-path tools/upstream-sudo/composefs-backing/probe/Cargo.toml
+cargo build --locked --release \
+  --config 'patch."https://github.com/composefs/composefs-rs".composefs.path="/absolute/prepared-composefs/crates/composefs"' \
+  --config 'patch."https://github.com/composefs/composefs-rs".composefs-ioctls.path="/absolute/prepared-composefs/crates/composefs-ioctls"' \
+  --manifest-path tools/upstream-sudo/composefs-backing/probe/Cargo.toml
 ```
+
+An unpatched dependency cannot compile this helper's required API. Cargo's path
+override alone is not provenance verification; use the checked build for evidence.
 
 No optional Composefs features are enabled. In particular, `pre-6.15`, `rhel9`,
 Varlink, FUSE, OCI and boot integrations are absent. The investigation supports
@@ -33,7 +47,7 @@ the mount namespace, target preparation, process confinement and cleanup.
 | `profile` (also `info` or `--version`) | Pinned revision, disabled compatibility features and required profile; performs no native probe |
 | `build REPO TREE_A TREE_B` | Requires a new or empty repository; imports both trees using tracked source hardlinks, secure SHA-256/4096 fs-verity and V1 EROFS; creates refs `a` and `b` |
 | `verify REPO DIGEST` | Opens only the expected image digest under explicit secure policy; measures fs-verity parameters and checks the actual image format |
-| `mount REPO DIGEST TARGET` | Uses upstream `mount_digest`, hardens its detached view to readonly/nosuid/nodev, verifies attributes, attaches it and closes all userspace repository/image/mount descriptors before reporting success |
+| `mount REPO DIGEST TARGET` | Requires upstream `mount_digest` to accept the original EROFS image FD without loop-device or proc-path fallback, hardens its detached view to readonly/nosuid/nodev, verifies attributes, attaches it and closes all userspace repository/image/mount descriptors before reporting success |
 | `remove-ref REPO a` or `remove-ref REPO b` | Removes only that named image-ref symlink under the held repository lock, then calls upstream sync; registered `images/DIGEST` accounting stays intact |
 | `gc REPO` | Calls upstream GC with no additional roots and returns its counters |
 | `object-lock REPO DIGEST` | Makes a nonblocking exclusive-lock attempt on the selected image; reports whether another flock prevented it, then closes its own descriptors |
@@ -58,11 +72,23 @@ version 1, SHA-256, 4096-byte blocks and no salt. Expected fs-verity digests are
 distinct from raw whole-file SHA-256. The repository policy is set explicitly
 on every opening; mutable `meta.json` cannot select an insecure policy.
 
-The source-FD mount path must be observed externally (the harness uses strace).
-Upstream has a runtime proc-path compatibility fallback even with compatibility
-features disabled. A successful helper exit does not attest which path ran.
-The subsequent image-lock and live-GC controls test the actual retained mount
-lifetime after this helper's handles have closed.
+Every mount requests `MountOptions::set_require_erofs_source_fd(true)`. If the
+kernel rejects the EROFS `FSCONFIG_SET_FD` source, its original error is returned
+before filesystem creation, attachment or a proc-path retry. The option is
+strictly about EROFS; this helper separately excludes the upstream compatibility
+features which permit pathname handling for OverlayFS. The profile and successful
+mount receipts declare `erofs_source_fd_required: true` and
+`proc_source_fallback: false`. There is no command to opt out.
+
+The bounded patch adds an opt-in upstream mount policy, preserving the public
+`erofs_mount` compatibility default and other callers' default `MountOptions`.
+Strict mode uses the original image FD instead of converting it to a loop device,
+preserves source-FD failure diagnostics and errno, and leaves source lifetime and
+GC implementation in Composefs. The harness still observes the native syscall
+path independently and injects rejected source-FD calls. Image-lock and live-GC
+controls test the actual retained mount lifetime after helper handles close.
+These are component checks; this investigation executable is not an installed
+production startup helper or a trusted image selector.
 
 Negative controls operate on separate disposable repositories. They may replace
 an image with a different verified image, remove a payload, replace a payload
@@ -75,9 +101,12 @@ still requires image and content verity.
 The small native adapter only wraps Linux `mount_setattr` and reads the public
 fs-verity descriptor for observations. Source: Linux UAPI `linux/mount.h` and
 `linux/fsverity.h`, and https://docs.kernel.org/filesystems/fsverity.html.
-Repository/import/mount APIs are used through their pinned upstream crate;
-no upstream implementation is copied into this helper. composefs-rs is
-MIT OR Apache-2.0. Direct support dependencies are anyhow (MIT OR Apache-2.0),
+Repository/import/mount APIs are used through their pinned upstream crate and
+the attributed mount-policy patch; no repository or mount implementation is
+duplicated in this helper. composefs-rs is MIT OR Apache-2.0. Its MIT licence
+is retained at [LICENSE-MIT.composefs](../patches/LICENSE-MIT.composefs), with
+provenance in the repository's [third-party notices](../../../../THIRD-PARTY-NOTICES.md).
+Direct support dependencies are anyhow (MIT OR Apache-2.0),
 libc (MIT OR Apache-2.0), rustix (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR
 MIT), serde_json (MIT OR Apache-2.0), and Tokio (MIT). The lockfile fixes the
 transitive dependency graph for the recorded build.

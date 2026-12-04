@@ -10,6 +10,31 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+The next helper component is implemented: a small attributed patch against
+Composefs `9e20e108876790b34500e24607a76ff2e5377fc5` adds an opt-in requirement
+for the original EROFS source descriptor. The fixed helper always selects it;
+`EINVAL` and `EOPNOTSUPP` preserve their original errno before a proc-path retry
+or mount creation. The default upstream API remains compatible. The exact
+upstream tree, patch, resulting tree, all 295 tracked inputs and both Cargo path
+packages are checked before compilation. Features remain empty. See the
+[source-FD evidence index](local-evidence/composefs-source-fd-2026-12-04/README.md).
+
+Local locked release builds, eight upstream mount unit tests, the pristine
+dependency compile refusal, eleven actual Git/dependency controls, seventeen
+VM contract checks (one further existing runtime-loader prerequisite skip),
+twenty-eight startup controls and fifteen source-FD controls (one further local
+ptrace prerequisite skip) pass. The staged local build reaches the unchanged
+host-runtime ownership refusal; native runtime packaging remains a CI gate.
+Three required native injected errno controls and a fourth
+`source_fd_contract_joined` receipt outcome are ready to run with the full
+existing authority/capture/drop/five-case lifecycle profile. **This source
+checkpoint does not yet record that new native run.** Preserve any failed
+attempt and finish recovery/verification before promoting its component outcome.
+No installed production helper, trusted selector or real guest startup is enabled.
+The server gitlink remains `dba11441cdbdeced260b75237bc22e10b6c6ecbc`.
+
+### Last completed native startup checkpoint
+
 The dormant fixed-instance Composefs startup owner is implemented at server
 `dba11441cdbdeced260b75237bc22e10b6c6ecbc`. It retains the independently selected
 generation through the complete capture/drop transaction and validates the

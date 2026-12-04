@@ -269,7 +269,7 @@ def helper_value(phase, selected, target, *, refused=False):
     else:
         require(phase.get('phase') == 'mounted' and value.get('digest') == selected and
                 value.get('target') == str(target) and value.get('userspace_handles_closed') is True and
-                value.get('source_fd_path_requires_external_observation') is True,
+                value.get('erofs_source_fd_required') is True and value.get('proc_source_fallback') is False,
                 'startup helper did not report the selected closed-handle mount')
     return value
 

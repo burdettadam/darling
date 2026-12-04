@@ -1,0 +1,35 @@
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/composefs-fuse/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+25 ~ zerocopy = { version = "0.8.0", default-features = false }
+26 + [lints]
+27 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+25 ~ zerocopy = { version = "0.8.0", default-features = false }
+26 + [lints]
+   |
+warning: `composefs-fuse` (manifest) generated 1 warning
+warning: crates/composefs-integration-tests/Cargo.toml: file `/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs-integration-tests/src/main.rs` found to be present in multiple build targets:
+  * `bin` target `cfsctl-integration-tests`
+  * `integration-test` target `cfsctl-integration-tests`
+warning: `composefs-integration-tests` (manifest) generated 1 warning
+   Compiling composefs v0.10.1 (/workspace/scratch/4008a53b65c5/recovery/composefs-strict-upstream/crates/composefs)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.19s
+     Running unittests src/lib.rs (recovery/strict-cargo-unit-target/debug/build/composefs/260ddbd45512d454/out/composefs-260ddbd45512d454)
+
+running 8 tests
+test mount::tests::empty_diagnostics ... ok
+test mount::tests::diagnostic_read_errors ... ok
+test mount::tests::oversized_diagnostics ... ok
+test mount::tests::preserve_diagnostics_around_probe ... ok
+test mount::tests::source_fd_compatibility_propagates_retry_error ... ok
+test mount::tests::source_fd_refusal_preserves_errno_and_diagnostics ... ok
+test mount::tests::source_fd_requirement_is_opt_in ... ok
+test mount::tests::source_fd_success_does_not_retry ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 250 filtered out; finished in 0.00s
+

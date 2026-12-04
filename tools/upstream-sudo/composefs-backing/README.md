@@ -81,13 +81,15 @@ For ordinary local checks, run:
 
 ```sh
 python3 -I -B tools/upstream-sudo/composefs-backing/test-fixture.py
-cargo build --locked --release --manifest-path tools/upstream-sudo/composefs-backing/probe/Cargo.toml
+python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py
 ```
 
 These commands do not establish the native mount, identity, integrity or GC
 results. The native harness requires the controlled root VM environment; its
 early ordinary-user refusal is intentional. See [the helper contract](probe/CLI.md)
-for the narrow upstream adapter and its remaining integration obligations.
+for the narrow upstream adapter, checked patch preparation, Cargo invocation
+and its remaining integration obligations. A direct Cargo invocation without the
+two checked path overrides intentionally cannot build the strict helper.
 
 A native `status: completed` means the study ran to completion. Candidate
 eligibility additionally requires every explicit gate: `identity_gate`,
@@ -172,11 +174,12 @@ filesystem authority and explicit guest policy checks.
 
 The mount helper protocol and trace observation belong to the native fixture;
 the production owner accepts no arbitrary command, callback or intermediate
-privilege permit. The pinned upstream mount API can fall back from an EROFS
-source descriptor to a procfs path. The fixture therefore observes the actual
-mount trace and refuses fallback before capture. Helper success alone is not
-an enforceable source-FD-only production contract. Default Darling startup still
-supplies an empty owner; no trusted image selector or installed helper is enabled.
+privilege permit. The attributed patch adds an opt-in EROFS source-FD requirement
+to the pinned upstream API, and this helper always selects it. A rejected source
+descriptor returns its original errno before mount creation or a procfs retry.
+The fixture also observes the actual mount trace before capture. Default Darling
+startup still supplies an empty owner; no trusted image selector or installed
+production helper is enabled.
 
 The cases exercise normal exit, helper failure, wrong-image termination after
 credential mutation, abrupt parent death and a deliberately retained namespace
@@ -202,7 +205,8 @@ case result and the combined startup join.
 `startup_owner_joined` is a third component outcome, separate from
 `authority_joined` and `capture_drop_joined`. It becomes true only when the
 lifecycle case validator and the nested/outer cleanup and stability checks pass.
-All three must be literal `true` for a completed authority invocation. Receipts
+All three, plus the separate source-FD refusal outcome below, must be literal
+`true` for a completed authority invocation. Receipts
 remain bound to the exact root sources, server gitlink and executed binaries;
 the new native source files are part of those inventories.
 
@@ -211,6 +215,7 @@ Focused ordinary checks are:
 ```sh
 python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
 python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py
+python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py
 sh src/external/darlingserver/tests/build-composefs-authority.sh /absolute/scratch/composefs-authority-consumer
 timeout -s KILL 30 /absolute/scratch/composefs-authority-consumer --ordinary-refusal
 ```
@@ -220,10 +225,48 @@ Ordinary checks supply no mounted-image success. The native result must report
 every authority behavior, exact entry counts, sticky withdrawal and full cleanup;
 its wider qualification flags remain false.
 
+## Required EROFS source descriptor
+
+The small [upstream patch](patches/composefs-source-fd.patch) preserves the
+existing public `erofs_mount` and default `MountOptions` behavior. The fixed
+helper opts into `set_require_erofs_source_fd(true)`, uses the original image
+descriptor without loop conversion, and has no command to disable the requirement.
+Optional Composefs compatibility features remain absent. Repository, image,
+mount composition, locks and GC remain owned by Composefs.
+
+`dependency.py` prepares a fresh checkout at the exact upstream commit, checks
+its full Git tree, applies the exact bounded patch, and verifies the resulting
+index and every tracked file against the [patch contract](patches/composefs-source-fd.json).
+It rejects staged extras, unstaged changes, ignored or untracked inputs, changed
+file bytes hidden with index flags, and unexpected Cargo package paths or features.
+Upstream example symlinks are hashed as literal links without following targets.
+Cargo's two path packages are reported with `source: null`, their exact manifests,
+and the separate dependency provenance. The original Git source is never reported
+as though the compiled dependency were pristine. The lockfile and complete staged
+source inventory must remain stable through compilation.
+
+Before ordinary successful mounts, `source-fd.py` injects `EINVAL`, `EOPNOTSUPP`
+and `EIO` into the helper's source-FD syscall. These are test-only strace controls;
+there is no production fault hook. The trace must independently identify the
+live EROFS context, original locked descriptor, readonly configuration and exact
+injected `FSCONFIG_SET_FD` operation. A syscall ordinal alone cannot pass. Each
+case requires the original helper errno and terminal exit, descriptor retirement,
+no fallback or subsequent mount operation, unchanged target and mount table,
+and an available image lock after the helper retires. Unexpected attachments
+enter the shared cleanup ownership list before response validation.
+
+`source_fd_contract_joined` is a fourth bounded component outcome at the
+namespace, native, VM and host receipt layers. It requires all three refusal
+cases and the existing successful authority/capture/startup and cleanup results.
+This does not attest an installed production executable, trusted selector,
+actual Darling guest startup or unchanged sudo. The five instance-lifetime cases
+continue to test real mount locking and upstream GC with the strict helper.
+
 ## Upstream basis and provenance
 
 - composefs-rs **v0.10.1**, commit
-  `9e20e108876790b34500e24607a76ff2e5377fc5`, is the pinned implementation.
+  `9e20e108876790b34500e24607a76ff2e5377fc5`, is the pinned implementation, with
+  the exact attributed EROFS source-FD policy patch described above.
 - The selected native format is V1 EROFS, with SHA-256 fs-verity and 4096-byte
   verity blocks. The experiment must measure the effective descriptor values.
 - The repository format is upstream's format; integration uses its public

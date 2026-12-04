@@ -99,3 +99,20 @@ darling-swift.
 - Use: installed as `/System/Library/Sounds/<Name>.aiff` in the prefix, where `+[NSSound
   soundNamed:]` finds them, with the licence text and `SOURCES.txt` under
   `usr/share/licenses/darling-system-sounds`.
+
+## Composefs mount-policy patch, `tools/upstream-sudo/composefs-backing/patches`
+
+- Source: composefs-rs 0.10.1, <https://github.com/composefs/composefs-rs>, commit
+  `9e20e108876790b34500e24607a76ff2e5377fc5`. The small patch carries context from
+  `crates/composefs/src/mount.rs` and adds an opt-in original-image-FD requirement.
+- Licence: MIT OR Apache-2.0. This distribution uses the MIT option; the unmodified
+  upstream `LICENSE-MIT` is retained as
+  `tools/upstream-sudo/composefs-backing/patches/LICENSE-MIT.composefs`. The upstream
+  source file and MIT licence contain no separate copyright-holder line; no new
+  upstream ownership claim is added here.
+- Use: the bounded Composefs component build applies the patch to an exact
+  upstream tree and verifies the resulting tree before compilation. The
+  investigation helper always selects strict EROFS source-FD handling; upstream
+  defaults remain compatible. Composefs continues to own import, repositories,
+  mounting and garbage collection. This patch does not activate a production
+  Darling backend and has not been submitted upstream.
