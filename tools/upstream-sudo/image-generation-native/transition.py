@@ -99,6 +99,15 @@ def binary_hash(path):
     return spec.digest(read_regular(path))
 
 
+def compiler_identity(driver):
+    # Driver spelling selects C++ linking when clang++ is a symlink to clang.
+    # Resolve only the file whose bytes are inventoried, not its invocation.
+    binary = driver.resolve(strict=True)
+    return {'path': str(driver), 'resolved_path': str(binary),
+            'sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
+            'version': subprocess.check_output([str(driver), '--version'], timeout=10).decode()}
+
+
 def write_result(path, value):
     with path.open('x') as stream:
         json.dump(value, stream, sort_keys=True, indent=2)
@@ -261,12 +270,10 @@ def controller(args):
         result['status'] = 'failed'
         write_result(work / 'sources-before.json', source)
         consumer = work / 'consumer'
-        compiler = Path('/usr/bin/clang++').resolve(strict=True)
-        result['compiler'] = {'path': str(compiler), 'sha256': hashlib.sha256(compiler.read_bytes()).hexdigest(),
-                              'version': subprocess.check_output([str(compiler), '--version'], timeout=10).decode()}
+        result['compiler'] = compiler_identity(Path('/usr/bin/clang++'))
         with (work / 'build.log').open('xb') as output:
             subprocess.run(['/bin/sh', str(checkout / SERVER / SERVER_SOURCES[-1]), str(consumer)],
-                env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'CXX': str(compiler)}, stdin=subprocess.DEVNULL,
+                env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'CXX': result['compiler']['path']}, stdin=subprocess.DEVNULL,
                 stdout=output, stderr=subprocess.STDOUT, check=True, timeout=120)
         ordinary = subprocess.run([str(consumer), '--ordinary-refusal'], stdin=subprocess.DEVNULL,
                                   capture_output=True, check=True, timeout=10)

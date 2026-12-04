@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Actual ordinary launch refusals; no simulated successful native receipts."""
+"""Real driver/link and ordinary refusal controls; no synthetic native success."""
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,27 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+
+
+class CompilerDriver(unittest.TestCase):
+    def test_cpp_driver_alias_links_the_standard_library(self):
+        description = importlib.util.spec_from_file_location('capture_transition', HERE / 'transition.py')
+        transition = importlib.util.module_from_spec(description)
+        description.loader.exec_module(transition)
+        compiler = Path(os.environ.get('CXX', '/usr/bin/clang++')).resolve(strict=True)
+        with tempfile.TemporaryDirectory(prefix='capture-cxx-control-') as directory:
+            root = Path(directory)
+            driver = root / 'clang++'
+            driver.symlink_to(compiler)
+            identity = transition.compiler_identity(driver)
+            program = root / 'linked-cxx'
+            linked = subprocess.run([identity['path'], '-std=c++17', '-x', 'c++', '-', '-o', str(program)],
+                input=b'#include <iostream>\nint main() { std::cout << "cxx-driver\\n"; }\n',
+                capture_output=True, timeout=15)
+            self.assertEqual(linked.returncode, 0, linked.stderr.decode())
+            observed = subprocess.run([str(program)], capture_output=True, check=True, timeout=5)
+            self.assertEqual(observed.stdout, b'cxx-driver\n')
+            self.assertEqual(identity['resolved_path'], str(compiler))
 
 
 class LaunchRefusal(unittest.TestCase):

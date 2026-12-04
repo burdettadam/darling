@@ -13,8 +13,10 @@ The latest continuation extends the shared resource installer to XZ/liblzma's
 and prepares an actual native protected-generation capture/drop qualification.
 The normal configure, XZ archive build and three selected CTests passed; a
 separate normal archive installation verified 62 entries and five shared core
-ancestors. The real native-root job is prepared but has not run at this source
-checkpoint. See [continuation results](XZ-AND-NATIVE-CAPTURE-2026-12-03.md).
+ancestors. The first hosted capture job stopped at C++ linking before native
+launch. Its compiler-driver invocation is corrected and all three local driver
+and ordinary-launch controls pass; native-root success remains unqualified
+pending the focused rerun. See [continuation results](XZ-AND-NATIVE-CAPTURE-2026-12-03.md).
 
 The preceding checkpoint replaces the checked-in certificate inventory with shared
 native libarchive installation. Producer-selected entries generate the existing

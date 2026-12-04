@@ -84,13 +84,26 @@ The new job runs only on `test/sudo-native-capture` in public
 `ubuntu-26.04` runner. The older publisher and FID jobs skip on this branch.
 There are no caches, artifact uploads, full CLI builds or guest launches.
 
-At this source checkpoint, native-root execution is **NOT RUN**. Local actual
+At the initial source checkpoint, native-root execution was **NOT RUN**. Local actual
 ordinary refusal and launcher controls passed, as did the production-linked
 Clang 19 fixture compilation. Independent review found no remaining blocking
 items. The existing local executor lacks the native identity/capability
 preconditions, so local refusal results do not establish the successful native
 transition. See [preparation receipt](local-evidence/native-capture-preparation-2026-12-03/README.md)
 and [runner instructions](image-generation-native/README.md).
+
+The continuation source was published as
+`96697e54bc9630babe12770b4e761d2d2eae98a6`. Its first hosted capture attempt,
+[run 47282784141](https://github.com/burdettadam/darling/actions/runs/47282784141),
+passed dependency setup and the ordinary launch controls, then failed at C++
+linking before any native launch. Resolving `/usr/bin/clang++` changed the
+invoked driver to `clang`; that invocation omitted the C++ runtime. The fix
+preserves the driver pathname while separately recording and hashing its
+resolved binary. A real local standard-library link reproduces the preceding
+failure; the corrected driver link/run and both launch refusals pass. The
+original hosted output is retained losslessly in compressed text alongside
+compact [driver correction evidence](local-evidence/native-capture-driver-2026-12-03/README.md).
+Native-root success is still unqualified pending the focused rerun.
 
 ## Exact source and normal integration
 

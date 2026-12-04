@@ -108,7 +108,7 @@ jobs:
           git submodule update --init --depth=1 src/external/darlingserver
           sudo -n apt-get update
           sudo -n apt-get install -y --no-install-recommends clang libssl-dev
-      - name: Check actual ordinary launch refusals
+      - name: Check compiler driver and actual ordinary launch refusals
         run: |
           set -euo pipefail
           timeout -s KILL 30 python3 -I -B tools/upstream-sudo/image-generation-native/transition-tests.py </dev/null

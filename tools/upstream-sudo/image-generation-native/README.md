@@ -82,7 +82,12 @@ informed this control.
 
 The separate `transition.py` runner prepares actual native qualification of the
 server's `StartupProtectedGeneration::captureAndDrop` factory. **Its native-root
-result is NOT RUN at this source checkpoint.** It neither activates an image nor
+result remains unqualified at this source checkpoint.** The first hosted attempt
+failed during compilation before launching native code. The controller now
+preserves the `clang++` invocation and separately inventories its resolved
+binary; a real C++ standard-library link/run control covers that distinction.
+See [the original failed run and fix evidence](../local-evidence/native-capture-driver-2026-12-03/README.md).
+It neither activates an image nor
 launches a Darling guest. The existing publisher and FID jobs are unchanged and
 are not rerun by the new branch.
 
@@ -116,7 +121,8 @@ uses a valid but incorrect independent digest and must terminate with
 identity maps, mounts or kernel interfaces remain failed requirements.
 The host dumpability policy is observed before and after without modifying it.
 
-Run only the ordinary launch-boundary controls locally:
+Run the ordinary launch-boundary and compiler-driver controls locally. The
+compiler control uses `CXX` when set, otherwise `/usr/bin/clang++`:
 
 ```sh
 python3 -I -B tools/upstream-sudo/image-generation-native/transition-tests.py

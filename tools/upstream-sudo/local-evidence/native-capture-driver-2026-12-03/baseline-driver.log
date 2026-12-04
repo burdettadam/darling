@@ -1,0 +1,4 @@
+/usr/bin/ld: /tmp/--21647b.o: in function `main':
+-:(.text+0x7): undefined reference to `std::cout'
+/usr/bin/ld: -:(.text+0x13): undefined reference to `std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
