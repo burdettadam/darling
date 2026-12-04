@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Prepare the Composefs VM through the frozen EROFS staging implementation."""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import stat
+import subprocess
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+
+
+def load(name, path):
+    description = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(description)
+    description.loader.exec_module(module)
+    return module
+
+
+contract_api = load('composefs_prepare_contract', HERE / 'vm-run.py')
+shared = load('composefs_shared_vm_prepare', HERE.parent / 'erofs-backing/vm-prepare.py')
+require, regular, encoded, digest = shared.require, shared.regular, shared.encoded, shared.digest
+
+
+class Preparation(shared.Preparation):
+    """Adapt only the fixed payload, packages and ext4 feature of shared staging."""
+    def __init__(self, args, report, value, probe, runtime):
+        super().__init__(args, report)
+        self.value, self.probe, self.runtime = value, probe, runtime
+        self.extras_staged = False
+
+    def inside(self, name):
+        if name == 'opt/erofs-input.json':
+            name = 'opt/composefs-input.json'
+        return super().inside(name)
+
+    def chroot(self, name, arguments, seconds=60):
+        if name == 'apt-install':
+            arguments = arguments + ['fsverity', 'strace']
+        return super().chroot(name, arguments, seconds)
+
+    def command(self, name, arguments, seconds):
+        if name == 'ext4-image':
+            require(not self.extras_staged, 'Composefs extras staged twice')
+            config = self.inside('boot/config-' + shared.RELEASE)
+            self.report['composefs_kernel_features'] = contract_api.kernel_features(
+                regular(config, shared.MAX_SOURCE, contents=True))
+            shared.write_new(self.inside('opt/composefs-probe'), self.probe, 0o555)
+            shared.write_new(self.inside('opt/composefs-probe-runtime.json'),
+                             encoded(contract_api.RUNTIME_MANIFEST), 0o444)
+            destination = self.inside('opt/composefs-runtime')
+            destination.mkdir(mode=0o755)
+            for leaf, raw in self.runtime.items():
+                # The copied interpreter must itself be executable. Shared
+                # libraries are readable; executable mappings do not need +x.
+                shared.write_new(destination / leaf, raw,
+                                 0o555 if leaf == 'ld-linux-x86-64.so.2' else 0o444)
+            init = self.inside('opt/darling-checkout/' + contract_api.MODULE + '/vm-init.sh')
+            os.chmod(init, 0o755)
+            require(regular(self.inside('opt/composefs-probe'), contract_api.MAX_PROBE)['sha256'] ==
+                    self.value['probe_sha256'] and all(regular(destination / leaf, contract_api.MAX_PROBE)['sha256'] ==
+                    self.value['runtime_files'][leaf]['sha256'] for leaf in self.runtime),
+                    'staged probe or runtime differs')
+            arguments = list(arguments)
+            require(arguments[-3] == '-d' and arguments[3:5] == ['-L', 'erofs-vm-root'],
+                    'shared ext4 preparation command changed')
+            arguments[4] = 'composefs-vm-root'
+            arguments[1:1] = ['-O', 'verity']
+            self.extras_staged = True
+        return super().command(name, arguments, seconds)
+
+    def build_composefs(self, value, raw, sources, payload):
+        # This method owns no second rootfs extraction, package setup, device
+        # creation, initramfs build or cleanup framework.
+        super().build(value, raw, sources, payload, None)
+        require(self.extras_staged, 'Composefs payload was not staged')
+        self.command('verify-ext4-feature', [self.tool('dumpe2fs'), '-h', str(self.work / 'base.raw')], 20)
+        log = self.work / self.report['commands'][-1]['log']
+        text = regular(log, shared.MAX_LOG, contents=True).decode('utf-8')
+        features = re.findall(r'^Filesystem features:\s*(.+)$', text, re.MULTILINE)
+        require(len(features) == 1 and 'verity' in features[0].split(),
+                'created ext4 image does not have its verity feature enabled')
+        self.report.update(ext4_verity_feature=True, ext4_features=features[0].split())
+
+
+def invocation(args):
+    require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
+            'preparation requires isolated Python on x86_64')
+    require(os.getresuid() == os.getresgid() == (0, 0, 0), 'preparation requires real root identities')
+    for kind in ('uid', 'gid'):
+        require(Path('/proc/self/' + kind + '_map').read_text().split() == ['0', '0', '4294967295'],
+                'preparation requires complete native identity maps')
+    require(os.getpid() == 1, 'preparation requires a fresh PID namespace')
+    require(args.owner_uid > 0 and args.owner_gid > 0 and
+            os.environ.get('SUDO_UID') == str(args.owner_uid) and os.environ.get('SUDO_GID') == str(args.owner_gid),
+            'ordinary invocation owner differs')
+    require(args.checkout.is_absolute() and args.checkout.resolve(strict=True) == args.checkout and
+            HERE == args.checkout / contract_api.MODULE, 'preparation must use the canonical checkout')
+    require(args.work.is_absolute() and args.work.resolve(strict=True) == args.work and
+            re.fullmatch(r'composefs-vm-[0-9]+-[0-9]+', args.work.name), 'invalid preparation work path')
+    state = args.work.lstat()
+    require(stat.S_ISDIR(state.st_mode) and (state.st_uid, state.st_gid) == (args.owner_uid, args.owner_gid) and
+            stat.S_IMODE(state.st_mode) == 0o700, 'work must be private to its ordinary owner')
+    require(re.fullmatch('[0-9a-f]{64}', args.input_sha256), 'invalid invocation digest')
+    shared.mount_paths()
+    require(all(not (args.work / name).exists() and not (args.work / name).is_symlink()
+                for name in ('rootfs', 'base.raw', 'kernel', 'initrd', 'kernel.config', 'prepare-report.json')) and
+            not any(args.work.glob('prepare-*.log')), 'preparation work is not fresh')
+    raw = regular(args.work / 'guest-input.json', contract_api.MAX_INPUT, contents=True)
+    require(digest(raw) == args.input_sha256, 'fixed invocation bytes differ')
+    value = json.loads(raw)
+    contract_api.validate_contract(value)
+    sources = {name: regular(args.checkout / name, shared.MAX_SOURCE, contents=True)
+               for name in contract_api.SOURCE_NAMES}
+    require({name: digest(data) for name, data in sources.items()} == value['source_files'] and
+            sum(map(len, sources.values())) <= 32 * 1024**2, 'source bytes differ or exceed bound')
+    probe = regular(args.work / 'composefs-probe', contract_api.MAX_PROBE, contents=True)
+    payload = regular(args.work / 'native-payload', 1024**2, contents=True)
+    manifest = regular(args.work / 'probe-runtime.json', contract_api.MAX_INPUT, contents=True)
+    require(digest(probe) == value['probe_sha256'] and digest(payload) == value['payload_sha256'] and
+            digest(manifest) == value['probe_runtime_sha256'] and
+            manifest == encoded(contract_api.RUNTIME_MANIFEST), 'probe, runtime manifest or payload differs')
+    runtime = {name: regular(args.work / 'probe-runtime' / name, contract_api.MAX_PROBE, contents=True)
+               for name in value['runtime_files']}
+    require(all(len(data) == value['runtime_files'][name]['bytes'] and
+                digest(data) == value['runtime_files'][name]['sha256'] for name, data in runtime.items()),
+            'copied runtime bytes differ')
+    return value, raw, sources, payload, probe, runtime
+
+
+def run(args):
+    report = {'format': 1, 'kind': 'darling-composefs-vm-prepare', 'status': 'blocked',
+              'native_executed': False, 'rootfs_removed': False, 'mounts_removed': False,
+              'ext4_verity_feature': False, 'input_sha256': args.input_sha256,
+              'commands': [], 'tools': {}, 'artifacts': {}, **contract_api.UNQUALIFIED}
+    preparation, locked, completed = None, False, False
+    try:
+        value, raw, sources, payload, probe, runtime = invocation(args)
+        report.update({key: value[key] for key in ('root_commit', 'source_digest', 'source_files',
+                      'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build')})
+        report['kernel_release'] = shared.RELEASE
+        os.chown(args.work, 0, 0)
+        locked = True
+        os.umask(0o022)
+        preparation = Preparation(args, report, value, probe, runtime)
+        preparation.build_composefs(value, raw, sources, payload)
+        require(all(regular(args.checkout / name, shared.MAX_SOURCE)['sha256'] == digest(data)
+                    for name, data in sources.items()) and
+                regular(args.work / 'guest-input.json', contract_api.MAX_INPUT)['sha256'] == args.input_sha256 and
+                regular(args.work / 'composefs-probe', contract_api.MAX_PROBE)['sha256'] == value['probe_sha256'] and
+                all(regular(args.work / 'probe-runtime' / name, contract_api.MAX_PROBE)['sha256'] ==
+                    value['runtime_files'][name]['sha256'] for name in runtime),
+                'bound preparation inputs changed')
+        completed = True
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
+        report['error'] = type(error).__name__ + ': ' + str(error)
+    finally:
+        if preparation is not None:
+            for name, action in (('restore', preparation.restore), ('remove-rootfs', preparation.remove_root)):
+                try:
+                    action()
+                except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
+                    report.setdefault('cleanup_errors', []).append(name + ': ' + type(error).__name__ + ': ' + str(error))
+        if completed and report['rootfs_removed'] and report['mounts_removed'] and not report.get('cleanup_errors'):
+            report['status'] = 'passed'
+        if locked:
+            try:
+                shared.write_new(args.work / 'prepare-report.json', encoded(report), 0o444)
+                os.chown(args.work / 'prepare-report.json', args.owner_uid, args.owner_gid)
+            finally:
+                os.chown(args.work, args.owner_uid, args.owner_gid)
+    print(json.dumps(report, sort_keys=True), flush=True)
+    return 0 if report['status'] == 'passed' else 2
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--checkout', type=Path, required=True)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--input-sha256', required=True)
+    parser.add_argument('--owner-uid', type=int, required=True)
+    parser.add_argument('--owner-gid', type=int, required=True)
+    raise SystemExit(run(parser.parse_args()))

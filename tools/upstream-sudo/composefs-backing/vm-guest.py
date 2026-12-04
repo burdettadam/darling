@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Validate fixed Composefs inputs and run its native experiment inside the VM."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+CHECKOUT = Path('/opt/darling-checkout')
+INPUT = Path('/opt/composefs-input.json')
+PROBE = Path('/opt/composefs-probe')
+PAYLOAD = Path('/opt/native-payload')
+RUNTIME_MANIFEST = Path('/opt/composefs-probe-runtime.json')
+OUTPUT = Path('/var/lib/composefs-results')
+
+
+def load(name, path):
+    description = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(description)
+    description.loader.exec_module(module)
+    return module
+
+
+api = load('composefs_guest_contract', HERE / 'vm-run.py')
+shared = load('composefs_shared_vm_guest', HERE.parent / 'erofs-backing/vm-guest.py')
+require, encoded, sha256 = api.require, api.encoded, api.sha256
+read_owned_file = shared.read_owned_file
+
+
+def write_result(name, value):
+    raw = encoded(value)
+    require(len(raw) <= api.MAX_SOURCE, 'VM receipt exceeds the fixed output bound')
+    descriptor = os.open(OUTPUT / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL |
+                         os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    with os.fdopen(descriptor, 'wb') as output:
+        output.write(raw)
+        output.flush()
+        os.fsync(output.fileno())
+
+
+def sources():
+    return {name: sha256(read_owned_file(CHECKOUT / name, api.MAX_SOURCE)) for name in api.SOURCE_NAMES}
+
+
+def runtime(value):
+    require(sha256(read_owned_file(PROBE, api.MAX_PROBE)) == value['probe_sha256'], 'protected probe differs')
+    raw = read_owned_file(RUNTIME_MANIFEST, api.MAX_INPUT)
+    require(sha256(raw) == value['probe_runtime_sha256'] and json.loads(raw) == api.RUNTIME_MANIFEST,
+            'protected loader manifest differs')
+    observed = {}
+    for name, entry in value['runtime_files'].items():
+        raw = read_owned_file(Path(api.RUNTIME_DIRECTORY) / name, api.MAX_PROBE)
+        require(len(raw) == entry['bytes'] and sha256(raw) == entry['sha256'], 'protected runtime differs: ' + name)
+        observed[name] = {'bytes': len(raw), 'sha256': sha256(raw)}
+    return observed
+
+
+def kernel(contract):
+    value = shared.kernel_inventory(contract)
+    value['composefs_features'] = api.kernel_features(read_owned_file(Path(value['config_path']), api.MAX_SOURCE))
+    return value
+
+
+def tools():
+    result = shared.controller.tool_inventory()
+    for name in ('strace', 'fsverity'):
+        path = shutil.which(name, path=shared.controller.ENVIRONMENT['PATH'])
+        require(path is not None, 'guest tool is unavailable: ' + name)
+        resolved = Path(path).resolve(strict=True)
+        result[name] = {'path': path, 'resolved_path': str(resolved),
+                        'sha256': sha256(read_owned_file(resolved, 128 * 1024**2))}
+    result['composefs_runtime_packages'] = subprocess.check_output(
+        ['/usr/bin/dpkg-query', '-W', '-f=${binary:Package}\t${Version}\n', 'fsverity', 'strace'],
+        env=shared.controller.ENVIRONMENT, timeout=10).decode('utf-8')
+    return result
+
+
+def run():
+    report = {'format': 1, 'kind': 'darling-composefs-linux-vm-result', 'status': 'blocked',
+              'native_launched': False, 'native_process_reaped': False, 'source_stable': False,
+              'tools_stable': False, 'kernel_artifacts_stable': False, 'runtime_stable': False,
+              **api.UNQUALIFIED}
+    output_ready = False
+    try:
+        require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
+                'VM entry requires isolated Python on x86_64')
+        require(os.getresuid() == os.getresgid() == (0, 0, 0), 'VM entry requires actual root identities')
+        for kind in ('uid', 'gid'):
+            require(Path('/proc/self/' + kind + '_map').read_text().split() == ['0', '0', '4294967295'],
+                    'VM identity map is incomplete')
+        require(os.stat('/proc/self/ns/user').st_ino == os.stat('/proc/1/ns/user').st_ino,
+                'VM entry is outside the initial user namespace')
+        require(HERE == CHECKOUT / api.MODULE and CHECKOUT.resolve(strict=True) == CHECKOUT,
+                'VM entry is outside the fixed checkout')
+        raw = read_owned_file(INPUT, api.MAX_INPUT)
+        value = json.loads(raw)
+        api.validate_contract(value)
+        words = Path('/proc/cmdline').read_text().split()
+        require(shared.boot_marker(words, 'darling.composefs_vm') == value['nonce'] and
+                shared.boot_marker(words, 'darling.composefs_input_sha256') == sha256(raw),
+                'VM boot markers differ from the fixed invocation')
+        report.update({key: value[key] for key in ('nonce', 'root_commit', 'source_digest', 'actor_uid',
+            'actor_gid', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256', 'runtime_files', 'build')})
+        report['input_sha256'] = sha256(raw)
+        OUTPUT.mkdir(mode=0o700)
+        output_ready = True
+        report['root_filesystem'] = shared.root_filesystem()
+        before, kernel_before, runtime_before = sources(), kernel(value['kernel']), runtime(value)
+        require(before == value['source_files'] and sha256(encoded(before)) == value['source_digest'],
+                'protected source binding differs')
+        require(sha256(read_owned_file(PAYLOAD, 1024**2)) == value['payload_sha256'], 'native payload differs')
+        tools_before = tools()
+        write_result('sources-before.json', before)
+        write_result('tools-before.json', tools_before)
+        report['kernel'] = kernel_before
+        command = ['/usr/bin/timeout', '-s', 'KILL', '180', '/usr/bin/python3', '-I', '-B',
+            str(HERE / 'run.py'), '--checkout', str(CHECKOUT), '--probe', str(PROBE),
+            '--probe-sha256', value['probe_sha256'], '--probe-runtime', str(RUNTIME_MANIFEST),
+            '--probe-runtime-sha256', value['probe_runtime_sha256'], '--source-digest', value['source_digest'],
+            '--nonce', value['nonce'], '--actor-uid', str(value['actor_uid']), '--actor-gid', str(value['actor_gid']),
+            '--payload', str(PAYLOAD), '--payload-sha256', value['payload_sha256']]
+        report.update(command=command, native_launched=True)
+        inherited_umask = os.umask(0o077)
+        try:
+            status = shared.controller.launch(command, OUTPUT / 'native.json', OUTPUT / 'native.stderr', 190)
+        finally:
+            os.umask(inherited_umask)
+        report.update(native_exit_code=status, native_process_reaped=True,
+            native_stdout_sha256=sha256(read_owned_file(OUTPUT / 'native.json', api.MAX_SOURCE)),
+            native_stderr_sha256=sha256(read_owned_file(OUTPUT / 'native.stderr', api.MAX_SOURCE)))
+        after, tools_after, kernel_after, runtime_after = sources(), tools(), kernel(value['kernel']), runtime(value)
+        write_result('sources-after.json', after)
+        write_result('tools-after.json', tools_after)
+        report.update(source_stable=before == after, tools_stable=tools_before == tools_after,
+                      kernel_artifacts_stable=kernel_before == kernel_after, runtime_stable=runtime_before == runtime_after)
+        require(all(report[key] for key in ('source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
+                sha256(read_owned_file(INPUT, api.MAX_INPUT)) == report['input_sha256'] and
+                sha256(read_owned_file(PAYLOAD, 1024**2)) == value['payload_sha256'], 'protected VM inputs changed')
+        native = json.loads(read_owned_file(OUTPUT / 'native.json', api.MAX_SOURCE))
+        report['native_status'] = native.get('status')
+        api.verify_native(native, value)
+        require(status == (0 if native['status'] == 'completed' else 2), 'native process status differs')
+        report.update(status=native['status'], identity_gate=native.get('identity_gate'),
+                      adoption_eligible=native.get('adoption_eligible'), candidate_status=native.get('candidate_status'),
+                      private_proc_verified=native['private_proc_verified'], private_proc_removed=native['private_proc_removed'])
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
+        report.update(status='failed' if report['native_launched'] else 'blocked',
+                      error=type(error).__name__ + ': ' + str(error))
+    finally:
+        if output_ready:
+            write_result('guest-report.json', report)
+            descriptor = os.open(OUTPUT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+            try:
+                os.fsync(descriptor)
+            finally:
+                os.close(descriptor)
+    print(json.dumps(report, sort_keys=True), flush=True)
+    return 0 if report['status'] == 'completed' else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(run())

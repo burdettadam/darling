@@ -1,0 +1,23 @@
+[package]
+name = "composefs-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88.0"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+anyhow = "1.0"
+composefs = { git = "https://github.com/composefs/composefs-rs", rev = "9e20e108876790b34500e24607a76ff2e5377fc5", default-features = false }
+libc = "0.2"
+rustix = { version = "1.0", default-features = false, features = ["fs", "mount", "std"] }
+serde_json = "1.0"
+tokio = { version = "1.24", default-features = false, features = ["rt-multi-thread", "sync"] }
+
+[profile.release]
+strip = true
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"

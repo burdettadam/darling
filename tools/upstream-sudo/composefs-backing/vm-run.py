@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+"""Run the bounded Composefs investigation using the frozen EROFS VM transport."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import secrets
+import shutil
+import stat
+import subprocess
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+MODULE = 'tools/upstream-sudo/composefs-backing'
+EROFS = HERE.parent / 'erofs-backing'
+REPOSITORY = 'burdettadam/darling'
+REF = 'refs/heads/test/sudo-composefs-linux73'
+WORKFLOW = 'Composefs investigation on Linux 7.3'
+RUST_VERSION = '1.100.1'
+UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
+RELEASE = '7.3.7-070307-generic'
+MAX_PROBE = 32 * 1024**2
+MAX_RUNTIME = 128 * 1024**2
+MAX_SOURCE = 2 * 1024**2
+MAX_INPUT = 256 * 1024
+RUNTIME_DIRECTORY = '/opt/composefs-runtime'
+RUNTIME_MANIFEST = {'loader': RUNTIME_DIRECTORY + '/ld-linux-x86-64.so.2',
+                    'library_path': RUNTIME_DIRECTORY}
+GUEST_OUTPUT = '/var/lib/composefs-results'
+
+
+def load(name, path):
+    description = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(description)
+    description.loader.exec_module(module)
+    return module
+
+
+# Reuse command deadlines, signed downloads, file reads and disk transport. This
+# import does not start the old experiment, change its constants, or run a probe.
+shared = load('composefs_shared_vm_host', EROFS / 'vm-run.py')
+require, encoded, sha256 = shared.require, shared.encoded, shared.sha256
+read_file, file_digest, write_json = shared.read_file, shared.file_digest, shared.write_json
+UNQUALIFIED = shared.controller.UNQUALIFIED
+SOURCE_NAMES = tuple(sorted(set(shared.controller.SOURCE_NAMES + shared.VM_SOURCE_NAMES + tuple(
+    MODULE + '/' + name for name in (
+        'run.py', 'fixture.py', 'README.md', 'vm-run.py', 'vm-prepare.py',
+        'vm-guest.py', 'vm-init.sh', 'probe/Cargo.toml', 'probe/Cargo.lock', 'probe/src/main.rs',
+        'probe/src/kernel.rs', 'probe/CLI.md',
+    )) + ('.github/workflows/composefs-backing-vm.yaml',))))
+
+
+def source_inventory(checkout, *, committed=True):
+    require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
+            HERE == checkout / MODULE, 'Composefs source checkout is not canonical')
+    result = {}
+    for name in SOURCE_NAMES:
+        raw = read_file(checkout / name, MAX_SOURCE)
+        if committed:
+            expected = subprocess.check_output(['/usr/bin/git', '-C', str(checkout),
+                                                'show', 'HEAD:' + name], timeout=15)
+            require(raw == expected, 'source differs from committed bytes: ' + name)
+        result[name] = sha256(raw)
+    return result
+
+
+def validate_contract(value):
+    fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid', 'source_files',
+              'source_digest', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256',
+              'kernel', 'runtime_files', 'build'}
+    require(isinstance(value, dict) and set(value) == fields and value['format'] == 1 and
+            value['kind'] == 'darling-composefs-vm-input' and
+            value['actor_uid'] == value['actor_gid'] == 1001, 'Composefs invocation schema differs')
+    for key, size in (('nonce', 32), ('root_commit', 40), ('source_digest', 64), ('probe_sha256', 64),
+                      ('probe_runtime_sha256', 64), ('payload_sha256', 64)):
+        require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{' + str(size) + '}', value[key]),
+                'invalid invocation field: ' + key)
+    require(isinstance(value['source_files'], dict) and set(value['source_files']) == set(SOURCE_NAMES) and
+            all(isinstance(item, str) and re.fullmatch('[0-9a-f]{64}', item)
+                for item in value['source_files'].values()) and
+            sha256(encoded(value['source_files'])) == value['source_digest'], 'source map differs')
+    kernel = value['kernel']
+    require(isinstance(kernel, dict) and set(kernel) == {'release', 'image_sha256', 'config_sha256'} and
+            kernel['release'] == RELEASE and all(isinstance(kernel[key], str) and
+                re.fullmatch('[0-9a-f]{64}', kernel[key]) for key in ('image_sha256', 'config_sha256')),
+            'kernel binding differs')
+    files = value['runtime_files']
+    require(isinstance(files, dict) and 1 <= len(files) <= 32 and 'ld-linux-x86-64.so.2' in files,
+            'runtime inventory membership differs')
+    total = 0
+    for name, item in files.items():
+        require(isinstance(name, str) and re.fullmatch('[A-Za-z0-9_.+-]+', name) and
+                name not in ('.', '..') and isinstance(item, dict) and
+                set(item) == {'source_path', 'bytes', 'sha256'} and
+                isinstance(item['source_path'], str) and item['source_path'].startswith('/') and
+                type(item['bytes']) is int and 0 < item['bytes'] <= MAX_PROBE and
+                isinstance(item['sha256'], str) and re.fullmatch('[0-9a-f]{64}', item['sha256']),
+                'runtime inventory entry differs: ' + str(name))
+        total += item['bytes']
+    require(total <= MAX_RUNTIME and value['probe_runtime_sha256'] == sha256(encoded(RUNTIME_MANIFEST)),
+            'runtime byte bound or loader manifest differs')
+    build = value['build']
+    require(isinstance(build, dict) and build.get('rust_version') == RUST_VERSION and
+            build.get('upstream_rev') == UPSTREAM_REV and
+            build.get('lockfile_sha256') == value['source_files'][MODULE + '/probe/Cargo.lock'] and
+            build.get('default_features') is False and build.get('features') == [] and
+            isinstance(build.get('resolved_composefs'), dict) and
+            set(build['resolved_composefs']) == {'composefs', 'composefs-ioctls'} and
+            all(isinstance(item, dict) and item.get('features') == [] and
+                item.get('source') == 'git+https://github.com/composefs/composefs-rs?rev=' + UPSTREAM_REV + '#' + UPSTREAM_REV
+                for item in build['resolved_composefs'].values()),
+            'pinned Rust build contract differs')
+
+
+def kernel_features(raw):
+    options = dict(line.split('=', 1) for line in raw.decode('ascii').splitlines()
+                   if line.startswith('CONFIG_') and '=' in line)
+    require(options.get('CONFIG_FS_VERITY') == 'y' and options.get('CONFIG_OVERLAY_FS') in ('y', 'm') and
+            options.get('CONFIG_EROFS_FS') in ('y', 'm') and
+            options.get('CONFIG_EROFS_FS_BACKED_BY_FILE') == 'y',
+            'kernel lacks Composefs, file-backed EROFS, or fs-verity support')
+    # METACOPY is the default mount setting, not a separate implementation switch.
+    # The native experiment must observe the actual secure metacopy mount path.
+    return {key: options.get(key, 'n') for key in
+            ('CONFIG_FS_VERITY', 'CONFIG_FS_VERITY_BUILTIN_SIGNATURES', 'CONFIG_OVERLAY_FS',
+             'CONFIG_OVERLAY_FS_METACOPY', 'CONFIG_OVERLAY_FS_INDEX', 'CONFIG_OVERLAY_FS_XINO_AUTO',
+             'CONFIG_EROFS_FS', 'CONFIG_EROFS_FS_BACKED_BY_FILE')}
+
+
+def compiler_identity(path, argument):
+    require(path.is_absolute() and path.resolve(strict=True) == path, 'compiler path is not canonical')
+    raw = read_file(path, 128 * 1024**2)
+    version = subprocess.check_output([str(path), argument], timeout=15).decode('utf-8')
+    require(re.search(r'\b' + re.escape(RUST_VERSION) + r'\b', version), 'Rust toolchain version differs')
+    return {'path': str(path), 'sha256': sha256(raw), 'version': version}
+
+
+def tool_inventory(cargo, rustc):
+    result = shared.tool_inventory()
+    result['rust'] = {'cargo': compiler_identity(cargo, '-V'), 'rustc': compiler_identity(rustc, '-vV')}
+    for name in ('ldd', 'pkg-config', 'cc', 'ar'):
+        path = shutil.which(name, path=shared.ENVIRONMENT['PATH'])
+        require(path is not None, 'required build tool is missing: ' + name)
+        resolved = Path(path).resolve(strict=True)
+        result[name] = {'path': path, 'resolved_path': str(resolved), 'sha256': file_digest(resolved)}
+    return result
+
+
+def pack_runtime(target, work, commands):
+    _, raw_ldd, _ = commands.run('inventory probe runtime libraries', ['/usr/bin/ldd', str(target)], 15)
+    runtime = work / 'probe-runtime'
+    runtime.mkdir(mode=0o700)
+    inventory = {}
+    for line in raw_ldd.decode('ascii').splitlines():
+        words = line.split()
+        if not words or words[0].startswith('linux-vdso.'):
+            continue
+        path = words[2] if len(words) >= 3 and words[1] == '=>' else words[0]
+        require(path.startswith('/') and 'not found' not in line, 'unresolved probe library: ' + line)
+        source = Path(path).resolve(strict=True)
+        info = source.stat()
+        require(info.st_uid == 0 and not info.st_mode & 0o022, 'unprotected host runtime library')
+        name = Path(path).name
+        require(re.fullmatch('[A-Za-z0-9_.+-]+', name) and name not in inventory,
+                'ambiguous runtime library name')
+        contents = read_file(source, MAX_PROBE)
+        require(contents.startswith(b'\x7fELF'), 'probe dependency is not ELF')
+        with (runtime / name).open('xb') as output:
+            output.write(contents)
+        (runtime / name).chmod(0o444)
+        inventory[name] = {'source_path': str(source), 'bytes': len(contents), 'sha256': sha256(contents)}
+    write_json(work / 'probe-runtime.json', RUNTIME_MANIFEST)
+    return inventory, sha256(raw_ldd)
+
+
+def build_probe(checkout, work, commands, tools):
+    cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
+    environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
+                   'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
+    manifest = checkout / MODULE / 'probe/Cargo.toml'
+    commands.run('build pinned Composefs probe', environment + [cargo, 'build', '--locked', '--release',
+                 '--manifest-path', str(manifest)], 420)
+    _, raw, _ = commands.run('record resolved Rust dependency graph', environment +
+        [cargo, 'metadata', '--locked', '--format-version', '1', '--manifest-path', str(manifest)], 60)
+    metadata = json.loads(raw)
+    expected_source = 'git+https://github.com/composefs/composefs-rs?rev=' + UPSTREAM_REV + '#' + UPSTREAM_REV
+    resolved = {}
+    for name in ('composefs', 'composefs-ioctls'):
+        selected = [item for item in metadata['packages'] if item['name'] == name]
+        require(len(selected) == 1 and selected[0]['source'] == expected_source,
+                'resolved dependency is not the exact pinned commit: ' + name)
+        nodes = [item for item in metadata['resolve']['nodes'] if item['id'] == selected[0]['id']]
+        require(len(nodes) == 1 and nodes[0]['features'] == [], 'unexpected dependency features: ' + name)
+        resolved[name] = {'source': selected[0]['source'], 'version': selected[0]['version'],
+                          'features': nodes[0]['features']}
+    compiled = work / 'cargo-target/release/composefs-probe'
+    # Cargo links the release name to its deps output. Read that ordinary build
+    # artifact stably, then hand off a new single-link copy; privileged and guest
+    # input readers retain their single-link requirements.
+    reader = load('composefs_cargo_artifact_reader', EROFS / 'vm-prepare.py')
+    binary = reader.regular(compiled, MAX_PROBE, contents=True, single_link=False)
+    require(binary.startswith(b'\x7fELF'), 'compiled probe is not an ELF executable')
+    target = work / 'composefs-probe'
+    with target.open('xb') as output:
+        output.write(binary)
+    target.chmod(0o555)
+    inventory, ldd_sha256 = pack_runtime(target, work, commands)
+    build = {'rust_version': RUST_VERSION, 'upstream_rev': UPSTREAM_REV,
+             'lockfile_sha256': file_digest(manifest.parent / 'Cargo.lock'),
+             'default_features': False, 'features': [], 'resolved_composefs': resolved,
+             'dependency_graph_sha256': sha256(raw), 'runtime_ldd_sha256': ldd_sha256,
+             'compilers': tools['rust']}
+    write_json(work / 'build-report.json', build)
+    return build, inventory, sha256(binary)
+
+
+def verify_preparation(work, report, contract):
+    require(report.get('kind') == 'darling-composefs-vm-prepare' and report.get('status') == 'passed' and
+            report.get('native_executed') is False and all(report.get(key) is True for key in
+                ('rootfs_removed', 'mounts_removed', 'ext4_verity_feature')) and
+            all(report.get(key) is False for key in UNQUALIFIED),
+            'Composefs preparation or cleanup is incomplete')
+    for key in ('root_commit', 'source_digest', 'source_files', 'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build'):
+        require(report.get(key) == contract[key], 'preparation binding differs: ' + key)
+    # The shared validator owns artifact bounds, ownership, hashes and kernel
+    # binding. Its two old source digest fields both bind our one complete map.
+    adapted = dict(contract, vm_source_digest=contract['source_digest'])
+    shared.verify_preparation(work, dict(report, vm_source_digest=report['source_digest']), adapted)
+
+
+def extract_guest(work, commands):
+    # Only the fixed receipt directory changes. Reuse the complete transport;
+    # rewrite its known debugfs operands, never guest-controlled command text.
+    class Transport:
+        def run(self, label, argv, seconds, **kwargs):
+            arguments = list(argv)
+            if arguments[0] == '/usr/sbin/debugfs':
+                require(arguments[1] == '-R' and arguments[2].startswith(('stat ', 'dump ')),
+                        'unexpected shared disk read operation')
+                arguments[2] = arguments[2].replace('/var/lib/erofs-results/', GUEST_OUTPUT + '/')
+            return commands.run(label, arguments, seconds, **kwargs)
+    return shared.extract_guest(work, Transport())
+
+
+def verify_native(value, contract):
+    require(isinstance(value, dict) and value.get('kind') == 'darling-composefs-native',
+            'native receipt kind differs')
+    for key in ('nonce', 'source_digest', 'actor_uid', 'actor_gid', 'probe_sha256',
+                'probe_runtime_sha256', 'payload_sha256'):
+        require(value.get(key) == contract[key], 'native binding differs: ' + key)
+    require(all(value.get(key) is False for key in UNQUALIFIED), 'native wider qualification promoted')
+    require(all(value.get(key) is True for key in ('root_fixture_removed', 'all_children_reaped',
+                'outer_mounts_unchanged', 'private_proc_verified', 'private_proc_removed')),
+            'native cleanup or private procfs was not verified')
+    require(value.get('status') in ('completed', 'blocked', 'failed'), 'native execution status differs')
+    if value['status'] == 'completed':
+        require(type(value.get('identity_gate')) is bool and type(value.get('adoption_eligible')) is bool and
+                value.get('candidate_status') == ('supported' if value['adoption_eligible'] else 'blocked') and
+                (value['identity_gate'] or value['adoption_eligible'] is False),
+                'candidate status cannot hide an identity refusal')
+
+
+def verify_guest(work, contract, transport, observation):
+    require(all(transport['files'][name]['status'] == 'extracted' for name in shared.GUEST_FILES),
+            'VM did not supply the complete fixed receipt set')
+    output = work / 'guest'
+    report = json.loads(read_file(output / 'guest-report.json'))
+    native = json.loads(read_file(output / 'native.json'))
+    require(report.get('kind') == 'darling-composefs-linux-vm-result' and
+            report.get('input_sha256') == file_digest(work / 'guest-input.json'), 'guest invocation differs')
+    for key in ('nonce', 'root_commit', 'source_digest', 'actor_uid', 'actor_gid', 'probe_sha256',
+                'probe_runtime_sha256', 'payload_sha256', 'runtime_files', 'build'):
+        require(report.get(key) == contract[key], 'guest binding differs: ' + key)
+    for channel in ('stdout', 'stderr'):
+        name = 'native.json' if channel == 'stdout' else 'native.stderr'
+        require(report.get('native_' + channel + '_sha256') == transport['files'][name]['sha256'],
+                'native output bytes differ from guest receipt')
+    observation.update(native_launched=report.get('native_launched') is True,
+                       native_status=native.get('status'), guest_status=report.get('status'))
+    verify_native(native, contract)
+    require(all(report.get(key) is True for key in ('native_launched', 'native_process_reaped',
+        'source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
+        all(report.get(key) is False for key in UNQUALIFIED), 'guest stability or qualification differs')
+    require(json.loads(read_file(output / 'sources-before.json')) == contract['source_files'] ==
+            json.loads(read_file(output / 'sources-after.json')), 'guest source inventories differ')
+    require(read_file(output / 'tools-before.json') == read_file(output / 'tools-after.json'),
+            'guest tool inventories changed')
+    require(report.get('kernel', {}).get('observed_uname', {}).get('release') == contract['kernel']['release'] and
+            report['kernel'].get('image_sha256') == contract['kernel']['image_sha256'] and
+            report['kernel'].get('config_sha256') == contract['kernel']['config_sha256'], 'observed kernel differs')
+    require(report.get('status') == report.get('native_status') == native['status'] and
+            report.get('native_exit_code') == (0 if native['status'] == 'completed' else 2),
+            'guest and native status disagree')
+    return report, native
+
+
+def run(args):
+    report = {'format': 1, 'kind': 'darling-composefs-linux73-host-run', 'status': 'blocked',
+              'vm_launched': False, 'native_launched': False, **UNQUALIFIED}
+    work = commands = None
+    try:
+        require(os.environ.get('GITHUB_ACTIONS') == 'true' and
+                os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and os.environ.get('GITHUB_REF') == REF and
+                os.environ.get('GITHUB_WORKFLOW') == WORKFLOW, 'VM requires the approved fork, branch and workflow')
+        require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
+                'VM requires isolated Python on x86_64')
+        uids, gids = os.getresuid(), os.getresgid()
+        require(min(uids) > 0 and min(gids) > 0 and len(set(uids)) == len(set(gids)) == 1,
+                'VM controller requires ordinary native identities')
+        checkout, commit = Path(os.environ['GITHUB_WORKSPACE']), os.environ['GITHUB_SHA']
+        require(re.fullmatch('[0-9a-f]{40}', commit) and subprocess.check_output(
+            ['/usr/bin/git', '-C', str(checkout), 'rev-parse', 'HEAD'], text=True, timeout=10).strip() == commit,
+            'checkout does not match the exact requested commit')
+        parent = Path(os.environ['RUNNER_TEMP'])
+        name = 'composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+        require(parent.is_absolute() and parent.resolve(strict=True) == parent and
+                re.fullmatch('composefs-vm-[0-9]+-[0-9]+', name) and args.work == parent / name,
+                'work directory differs from the fixed invocation')
+        args.work.mkdir(mode=0o700)
+        work, commands = args.work, shared.Commands(args.work)
+        before, tools_before, mounts_before = source_inventory(checkout), tool_inventory(args.cargo, args.rustc), shared.mount_snapshot()
+        write_json(work / 'sources-before.json', before)
+        write_json(work / 'tools-before.json', tools_before)
+        report.update(root_commit=commit, github_run_id=os.environ['GITHUB_RUN_ID'],
+            github_run_attempt=os.environ['GITHUB_RUN_ATTEMPT'], actor_uid=1001, actor_gid=1001,
+            host_uid=uids[0], host_gid=gids[0], accelerator='kvm', memory_mib=2048, virtual_cpus=2,
+            guest_network=False, host_folder_shares=False, initial_free_disk_bytes=shutil.disk_usage(work).free)
+        require(report['initial_free_disk_bytes'] >= 12 * 1024**3, 'VM requires at least 12 GiB free runner disk')
+        require(stat.S_ISCHR(Path('/dev/kvm').stat().st_mode) and os.access('/dev/kvm', os.R_OK | os.W_OK),
+                'KVM is unavailable to the ordinary runner user')
+        build, runtime, probe_hash = build_probe(checkout, work, commands, tools_before)
+        require(source_inventory(checkout) == before, 'source changed during Rust build')
+        pins = json.loads(read_file(EROFS / 'vm-kernel.json'))
+        report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
+        extracted = work / 'kernel-extract'
+        extracted.mkdir(mode=0o700)
+        for package in ('kernel-image.deb', 'kernel-modules.deb'):
+            commands.run('inspect selected ' + package, ['/usr/bin/dpkg-deb', '-x',
+                         str(work / 'downloads' / package), str(extracted)], 120)
+        require(pins['kernel']['release'] == RELEASE, 'shared kernel pin changed')
+        config_raw = read_file(extracted / ('boot/config-' + RELEASE))
+        kernel = {'release': RELEASE, 'image_sha256': file_digest(extracted / ('boot/vmlinuz-' + RELEASE)),
+                  'config_sha256': sha256(config_raw)}
+        report['kernel_features'] = kernel_features(config_raw)
+        payload = work / 'native-payload'
+        commands.run('compile inert native payload on host', [tools_before['gcc']['path'], '-std=c11',
+            '-O2', '-Wall', '-Wextra', '-Werror', str(EROFS / 'payload.c'), '-o', str(payload)], 30)
+        contract = {'format': 1, 'kind': 'darling-composefs-vm-input', 'nonce': secrets.token_hex(16),
+            'root_commit': commit, 'actor_uid': 1001, 'actor_gid': 1001, 'source_files': before,
+            'source_digest': sha256(encoded(before)), 'probe_sha256': probe_hash,
+            'probe_runtime_sha256': file_digest(work / 'probe-runtime.json'),
+            'payload_sha256': file_digest(payload), 'kernel': kernel, 'runtime_files': runtime, 'build': build}
+        validate_contract(contract)
+        write_json(work / 'guest-input.json', contract)
+        input_sha = file_digest(work / 'guest-input.json')
+        report.update({key: contract[key] for key in ('nonce', 'source_digest', 'probe_sha256',
+                      'probe_runtime_sha256', 'payload_sha256', 'build', 'runtime_files')})
+        report.update(input_sha256=input_sha, expected_kernel=kernel)
+        commands.run('prepare verity-enabled ext4 VM disk in private namespaces',
+            ['/usr/bin/sudo', '-n', '/usr/bin/timeout', '-s', 'KILL', '900', '/usr/bin/unshare',
+             '--mount', '--pid', '--fork', '--kill-child=KILL', '--propagation', 'private',
+             '/usr/bin/python3', '-I', '-B', str(HERE / 'vm-prepare.py'), '--checkout', str(checkout),
+             '--work', str(work), '--input-sha256', input_sha, '--owner-uid', str(uids[0]),
+             '--owner-gid', str(gids[0])], 920, restores_work_owner=True)
+        preparation = json.loads(read_file(work / 'prepare-report.json'))
+        verify_preparation(work, preparation, contract)
+        require(shared.mount_snapshot() == mounts_before, 'VM preparation changed host mounts')
+        report['preparation_cleanup_observed'] = True
+        commands.run('create disposable VM overlay', ['/usr/bin/qemu-img', 'create', '-f', 'qcow2',
+            '-F', 'raw', '-b', str(work / 'base.raw'), str(work / 'run.qcow2')], 30)
+        commandline = ('root=/dev/vda rootfstype=ext4 rw console=ttyS0 panic=1 '
+            'rd.shell=0 rd.emergency=poweroff rd.retry=30 rd.timeout=60 '
+            'init=/opt/darling-checkout/' + MODULE + '/vm-init.sh darling.composefs_vm=' + contract['nonce'] +
+            ' darling.composefs_input_sha256=' + input_sha)
+        serial = work / 'serial.log'
+        report['vm_launched'] = True
+        boot, _, _ = commands.run('boot isolated Composefs Linux 7.3 investigation',
+            ['/usr/bin/timeout', '-s', 'KILL', '360', '/usr/bin/qemu-system-x86_64',
+             '-machine', 'q35,accel=kvm', '-cpu', 'host', '-smp', '2', '-m', '2048',
+             '-kernel', str(work / 'kernel'), '-initrd', str(work / 'initrd'), '-append', commandline,
+             '-drive', 'file=' + str(work / 'run.qcow2') + ',format=qcow2,if=virtio,cache=none',
+             '-nic', 'none', '-display', 'none', '-monitor', 'none', '-serial', 'file:' + str(serial),
+             '-no-reboot'], 370, allowed=None, watched=((serial, shared.MAX_SERIAL),))
+        report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'],
+                      serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
+        report['transport'] = extract_guest(work, commands)
+        guest, native = verify_guest(work, contract, report['transport'], report)
+        report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
+                      candidate_status=native.get('candidate_status'), observed_guest_kernel=guest['kernel']['observed_uname'])
+        verify_preparation(work, preparation, contract)
+        require(file_digest(payload) == contract['payload_sha256'] and file_digest(work / 'composefs-probe') == probe_hash and
+                file_digest(work / 'guest-input.json') == input_sha and
+                file_digest(work / 'probe-runtime.json') == contract['probe_runtime_sha256'] and all(
+                    sha256(read_file(work / 'probe-runtime' / name, MAX_PROBE)) == item['sha256']
+                    for name, item in runtime.items()), 'VM inputs changed during execution')
+        after, tools_after = source_inventory(checkout), tool_inventory(args.cargo, args.rustc)
+        write_json(work / 'sources-after.json', after)
+        write_json(work / 'tools-after.json', tools_after)
+        report.update(source_stable=before == after, tools_stable=tools_before == tools_after,
+                      host_mounts_unchanged=shared.mount_snapshot() == mounts_before, base_and_boot_artifacts_stable=True)
+        require(boot['exit_code'] == 0 and boot['process_reaped'] and all(report[key] for key in
+            ('source_stable', 'tools_stable', 'host_mounts_unchanged')), 'host cleanup or stability differs')
+        report['status'] = native['status']
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
+        report.update(status='failed' if report['vm_launched'] else 'blocked',
+                      error=type(error).__name__ + ': ' + str(error))
+    finally:
+        if work is not None:
+            if commands is not None:
+                write_json(work / 'commands.json', commands.receipts)
+            write_json(work / 'report.json', report)
+    print(json.dumps(report, sort_keys=True), flush=True)
+    return 0 if report['status'] == 'completed' else 2
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--cargo', type=Path, required=True)
+    parser.add_argument('--rustc', type=Path, required=True)
+    raise SystemExit(run(parser.parse_args()))

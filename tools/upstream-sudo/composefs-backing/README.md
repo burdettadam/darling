@@ -1,0 +1,125 @@
+# Composefs responsibility comparison
+
+This is an isolated Linux integration experiment. It compares upstream
+composefs-rs with the existing plain-EROFS control before Darling acquires a
+custom immutable-content repository or fixes its startup backing interface.
+It does not install a new Darling backing or change guest syscall behavior.
+
+The design and required boundaries are recorded in
+[the Composefs assessment](../COMPOSEFS-FIT-2026-12-04.md) and
+[the architecture boundaries](../ARCHITECTURE-BOUNDARIES-2026-12-04.md).
+The existing EROFS source and test branch remain separate controls.
+
+## Questions this experiment answers
+
+- Can upstream code create two images with shared external contents while
+  retaining actual hardlinks, independent equal-content files and literal
+  symlinks as distinct filesystem concepts?
+- Can the mounted view provide the native object identities and confined lazy
+  access required by Darling's existing authority boundary?
+- Do explicitly selected image digests and mandatory fs-verity reject wrong,
+  absent, unverified and substituted backing objects?
+- Does upstream garbage collection retain a mounted generation's unopened
+  external contents after its named reference is removed, and collect them
+  after the mount and retained descriptors are retired?
+- What are the measured two-generation size, incremental-content, mount and
+  descriptor costs compared with the plain-EROFS control?
+- Which mechanisms can Darling adopt, and which small integration obligations
+  remain?
+
+## Ownership being evaluated
+
+| Responsibility | Intended owner |
+| --- | --- |
+| Image construction and immutable object naming | composefs-rs |
+| Shared content, image references and garbage collection | composefs-rs repository |
+| EROFS/OverlayFS mount composition | composefs-rs mount implementation |
+| Sealed-file verification | Linux fs-verity and upstream enforcement |
+| Expected image selection and explicit guest policy | Darling's selection boundary |
+| Native namespace exposure, ordinary-server confinement and retirement | Darling's startup owner |
+| Guest credentials, permissions, paths and open descriptions | Existing shared Darling components |
+| Production mutable guest-record persistence | Planned SQLite backend |
+| Writable file bytes and copy-up | Separate native writable-backend work |
+
+SQLite is not a substitute content-addressed repository. This comparison must
+not duplicate upstream object storage or collection algorithms. Immutable guest
+records need not acquire a SQLite copy. File payloads remain native files.
+
+## Evidence rules
+
+The fixed Linux 7.3 VM runs on the existing public GitHub runner behind
+`ci-approval`. The experiment records the actual kernel, filesystem features,
+mount options, upstream revision, build features, Rust dependency lock and
+source/binary digests. A version number alone does not establish a capability.
+
+The ordinary reader is observed after its native identity and privilege drop.
+Its retained root descriptor is the starting point for lazy reads. The live-GC
+test closes userspace repository and image handles and does not preopen the
+generation-only content. A separate process invokes upstream GC. Both source
+FD mounting and mounted-image locking need observation; compatibility fallback
+must not be silently reported as that profile.
+
+An unsupported required FID profile is a candidate blocker, not an invitation to
+substitute inode numbers or widen the existing `ErofsGeneration` type. The
+experiment may finish collecting independent integrity, size and lifetime
+results after such a refusal. Reports distinguish successful execution of the
+investigation from eligibility of the candidate backing. Production admission,
+Darling guest execution, writable semantics, Darwin exec and unchanged upstream
+sudo remain unqualified by this native experiment.
+
+## Running and interpreting the investigation
+
+The `Composefs investigation on Linux 7.3` workflow runs only on the public
+fork's `test/sudo-composefs-linux73` branch. It builds the pinned helper, prepares
+a disposable ext4 VM disk with fs-verity enabled, boots the existing pinned
+Linux 7.3.7 kernel and preserves the build, source, host, guest and native
+receipts in its job log. It uses neither a guest network nor a host directory
+share. The previous EROFS workflow and test branch remain the independent
+control.
+
+For ordinary local checks, run:
+
+```sh
+python3 -I -B tools/upstream-sudo/composefs-backing/test-fixture.py
+cargo build --locked --release --manifest-path tools/upstream-sudo/composefs-backing/probe/Cargo.toml
+```
+
+These commands do not establish the native mount, identity, integrity or GC
+results. The native harness requires the controlled root VM environment; its
+early ordinary-user refusal is intentional. See [the helper contract](probe/CLI.md)
+for the narrow upstream adapter and its remaining integration obligations.
+
+A native `status: completed` means the study ran to completion. Candidate
+eligibility additionally requires every explicit gate: `identity_gate`,
+`live_gc_gate`, `integrity_gate`, `source_fd_gate` and `plain_control_gate`.
+Inspect the actual observations and refusal reasons even when the workflow is
+green. The differently instrumented timing fields are observations, not a
+performance ranking. Storage counters exclude directory allocation and are not
+a device-level deduplication measurement.
+
+## Upstream basis and provenance
+
+- composefs-rs **v0.10.1**, commit
+  `9e20e108876790b34500e24607a76ff2e5377fc5`, is the pinned implementation.
+- The selected native format is V1 EROFS, with SHA-256 fs-verity and 4096-byte
+  verity blocks. The experiment must measure the effective descriptor values.
+- The repository format is upstream's format; integration uses its public
+  repository/image/mount operations. Where a public named-reference removal
+  operation is absent, any minimal documented-layout adapter is recorded as
+  remaining integration code.
+- composefs-rs declares `MIT OR Apache-2.0`. Dependency versions and licenses
+  are recorded with the actual Rust build. The experiment links upstream code;
+  it does not transcribe its implementation into Darling.
+- Behavioral expectations come from the pinned upstream implementation and
+  public Linux documentation. No Apple implementation, restricted source or
+  application-specific workaround informs this experiment.
+
+Primary references:
+
+- <https://github.com/composefs/composefs-rs/tree/v0.10.1>
+- <https://github.com/composefs/composefs-rs/blob/v0.10.1/crates/composefs/src/repository_format.rs>
+- <https://github.com/composefs/composefs-rs/blob/v0.10.1/crates/composefs/src/repository.rs>
+- <https://github.com/composefs/composefs-rs/blob/v0.10.1/crates/composefs/src/mount.rs>
+- <https://docs.kernel.org/filesystems/overlayfs.html>
+- <https://docs.kernel.org/filesystems/fsverity.html>
+- <https://docs.kernel.org/filesystems/erofs.html>

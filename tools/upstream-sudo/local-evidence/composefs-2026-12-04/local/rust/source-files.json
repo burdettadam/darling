@@ -1,0 +1,7 @@
+{
+  "tools/upstream-sudo/composefs-backing/probe/CLI.md": "1c9f27ff96de29ff8524f4ab75922f285c40566ba7a3e8d83422db6a58c1a63f",
+  "tools/upstream-sudo/composefs-backing/probe/Cargo.lock": "5c09a3a48e78cd36fa91636dc4f3513dbd5467f81b172860774843ad54b3ed8c",
+  "tools/upstream-sudo/composefs-backing/probe/Cargo.toml": "fcd08c21d4eccfb0a6f7791a6ff813b239e9b6f3a4b7ec4834e6ee9f63f45aac",
+  "tools/upstream-sudo/composefs-backing/probe/src/kernel.rs": "33a7d2950b5901d0fa3407303c1a4dd93fcd77aa13532455cebc4f243c000a3d",
+  "tools/upstream-sudo/composefs-backing/probe/src/main.rs": "c499c22e333789683605efc78bd7db07120beabfe83a04419ac22a95cbb033a3"
+}
