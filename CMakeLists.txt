@@ -334,6 +334,10 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-certificate-archive.py)
 	set_tests_properties(guest_certificate_archive PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME guest_lzma_archive
+		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
+			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-lzma-archive.py)
+	set_tests_properties(guest_lzma_archive PROPERTIES TIMEOUT 120 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME guest_command_manual_metadata
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}" "PYTHONDONTWRITEBYTECODE=1"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/guest-command-manual-metadata.py)

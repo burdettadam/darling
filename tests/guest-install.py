@@ -211,6 +211,27 @@ class GuestInstall(unittest.TestCase):
                 body += call('darling_install_guest_archive', ARCHIVE='unsupported')
                 self.configure(body, expect=False, error_prefix='Guest archive: installed path cannot contain a semicolon')
 
+    def test_install_manifest_preserves_list_sensitive_filenames(self):
+        for basename in ('open[.txt', 'close].txt', 'trailing\\'):
+            with self.subTest(basename=basename):
+                body = source('input.txt', 'manifest payload\n') + directory('manifest', 'share')
+                body += files('manifest', 'input.txt', 'share', RENAME=basename)
+                body += files('manifest', 'input.txt', 'share', RENAME='z-final.txt')
+                body += call('darling_install_guest_archive', ARCHIVE='manifest')
+                body += directory('directories', 'empty')
+                body += call('darling_install_guest_archive', ARCHIVE='directories')
+                project = self.configure(body)
+                self.fixture.build(project)
+                destination = self.fixture.install(project, 'system')
+                for name in (basename, 'z-final.txt'):
+                    self.assertEqual((destination / 'libexec/darling/share' / name).read_bytes(),
+                                     b'manifest payload\n')
+                installed = (project.build / 'install_manifest_system.txt').read_text().splitlines()
+                expected = [str(project.prefix / 'libexec/darling/share' / name)
+                            for name in (basename, 'z-final.txt')]
+                expected.append(str(project.prefix / 'share/darling/guest-metadata/system.json'))
+                self.assertEqual(installed, expected)
+
     def test_component_install_uses_built_snapshot_and_skips_unselected_archive(self):
         body = ''
         for component in ('alpha', 'beta'):

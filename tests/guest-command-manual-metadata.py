@@ -97,7 +97,7 @@ class CommandManualMetadata(unittest.TestCase):
                  'return()\nendif()\nendif()\n'
                  'set(forward "_install(")\nmath(EXPR last "${ARGC} - 1")\n'
                  'foreach(index RANGE 0 ${last})\n'
-                 '_darling_resource_literal("${ARGV${index}}" argument)\n'
+                 '_darling_guest_metadata_literal("${ARGV${index}}" argument)\n'
                  'string(APPEND forward " ${argument}")\nendforeach()\n'
                  'string(APPEND forward ")")\ncmake_language(EVAL CODE "${forward}")\nendfunction()\n'
                  'function(InstallSymlink target destination)\n'
@@ -184,7 +184,7 @@ class CommandManualMetadata(unittest.TestCase):
         destination = self.fixture.install(project)
         plan = project.build / 'guest-image/declarations.json'
         receipt = envelope.complete(self.stage(destination, 'complete'), plan, 'a' * 32)
-        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (151, 138))
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (152, 138))
         for flag in envelope.contract.FALSE_QUALIFICATIONS:
             self.assertIs(receipt[flag], False)
         for kind in ('extra', 'changed', 'link'):

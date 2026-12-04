@@ -70,8 +70,8 @@ symlink-replaced source manuals and producer files. An extra adjacent manual
 remains uninstalled. Inventory remapping, omitted outputs, broadened modes
 and a retargeted alias are rejected independently.
 
-The 151-entry bounded fixture contains 138 regular files, one symlink and
-twelve explicitly authored directories. It completes through the ordinary
+The 152-entry bounded fixture contains 138 regular files, one symlink and
+thirteen explicitly authored directories, including core's shared documentation parent. It completes through the ordinary
 complete-image API and rejects an extra manual, changed payload or changed
 alias. All runtime qualification fields remain false. This is a focused
 producer installation, not a fresh census of the normal whole image.

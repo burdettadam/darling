@@ -262,7 +262,7 @@ def load_inventory(filename, family):
     ancestors = value['existing_ancestors']
     expected_ancestors = MANUAL_ANCESTORS if family in ('curl-manuals', 'groff-static', 'file-magic', 'pcre-manuals') else BASE_ANCESTORS
     if family == 'groff-static':
-        expected_ancestors = expected_ancestors + ['usr/bin', 'usr/lib']
+        expected_ancestors = expected_ancestors + ['usr/bin', 'usr/lib', 'usr/share/doc']
     if family == 'system-resources':
         expected_ancestors = SYSTEM_ANCESTORS
     if family in COMMAND_MANUAL_ANCESTORS:

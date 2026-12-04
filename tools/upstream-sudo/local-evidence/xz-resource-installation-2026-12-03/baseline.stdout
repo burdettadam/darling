@@ -1,0 +1,26 @@
+test_actual_resources_have_62_explicit_records_and_independent_native_modes (lzma.LzmaArchive.test_actual_resources_have_62_explicit_records_and_independent_native_modes) ... ERROR
+
+======================================================================
+ERROR: test_actual_resources_have_62_explicit_records_and_independent_native_modes (lzma.LzmaArchive.test_actual_resources_have_62_explicit_records_and_independent_native_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-lzma-archive.py", line 150, in test_actual_resources_have_62_explicit_records_and_independent_native_modes
+    self.assert_package(project, self.fixture.install(project), expected)
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-lzma-archive.py", line 112, in assert_package
+    catalog = self.fixture.catalog(destination, 'system', installed=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-metadata-declarations.py", line 187, in catalog
+    result = json.loads(path.read_text(), object_pairs_hook=unique_pairs)
+                        ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/38e1d250c8b3/liblzma-evidence/baseline/fixture-hswa98op/stage with spaces-1/workspace/scratch/38e1d250c8b3/liblzma-evidence/baseline/fixture-hswa98op/project-1/prefix with spaces/share/darling/guest-metadata/system.json'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.087s
+
+FAILED (errors=1)

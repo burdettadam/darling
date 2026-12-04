@@ -30,13 +30,13 @@ FAMILIES = {
     'zsh-shared': ('zsh', 'zsh', 'system', 1259),
     'libc-locales': ('libc', 'libc/locale', 'core', 1683),
     'curl-manuals': ('curl', 'curl', 'cli', 497),
-    'groff-static': ('groff', 'groff', 'cli', 405),
+    'groff-static': ('groff', 'groff', 'cli', 404),
     'file-magic': ('file', 'file/file', 'cli', 325),
     'pcre-manuals': ('pcre', 'pcre', 'cli', 51),
     'system-resources': ('files', 'files', 'system', 305),
 }
 PARENTS = ('Library', 'System', 'System/Library', 'usr', 'usr/bin', 'usr/lib', 'usr/share')
-SHARED_DIRECTORIES = ('usr/share/man', 'usr/share/man/man1', 'usr/share/man/man3',
+SHARED_DIRECTORIES = ('usr/share/doc', 'usr/share/man', 'usr/share/man/man1', 'usr/share/man/man3',
                       'usr/share/man/man5', 'usr/share/man/man6', 'usr/share/man/man7', 'usr/share/man/man8',
                       'Library/LaunchDaemons', 'Library/LaunchAgents')
 ALL_PARENTS = PARENTS + SHARED_DIRECTORIES

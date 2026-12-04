@@ -18,7 +18,7 @@ darling_declare_guest_metadata(PATH usr/share/man/man8/launchd.8 TYPE file
 # Core owns these shared physical directories, including the manual-page
 # ancestors used by optional tools. Other components declare only their files.
 foreach(guest_directory IN ITEMS
-	usr/share/man usr/share/man/man1 usr/share/man/man3
+	usr/share/doc usr/share/man usr/share/man/man1 usr/share/man/man3
 	usr/share/man/man5 usr/share/man/man6 usr/share/man/man7 usr/share/man/man8
 	Library/LaunchDaemons Library/LaunchAgents)
 	install(DIRECTORY DESTINATION "libexec/darling/${guest_directory}"

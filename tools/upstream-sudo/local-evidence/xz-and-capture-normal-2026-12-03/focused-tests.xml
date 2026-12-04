@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="11"
+	timestamp="2026-12-03T23:30:23"
+	>
+	<testcase name="guest_install" classname="guest_install" time="5.74177" status="run">
+		<properties/>
+		<system-out>.......
+----------------------------------------------------------------------
+Ran 7 tests in 5.639s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="guest_lzma_archive" classname="guest_lzma_archive" time="6.10872" status="run">
+		<properties/>
+		<system-out>test_actual_resources_have_62_explicit_records_and_independent_native_modes (__main__.LzmaArchive.test_actual_resources_have_62_explicit_records_and_independent_native_modes) ... ok
+test_built_snapshot_stays_fixed_and_source_and_selection_changes_rebuild (__main__.LzmaArchive.test_built_snapshot_stays_fixed_and_source_and_selection_changes_rebuild) ... ok
+test_complete_resource_image_refuses_extra_paths_modified_bytes_and_aliases (__main__.LzmaArchive.test_complete_resource_image_refuses_extra_paths_modified_bytes_and_aliases) ... ok
+test_components_and_no_executable_selection_preserve_shared_parent_ownership (__main__.LzmaArchive.test_components_and_no_executable_selection_preserve_shared_parent_ownership) ... ok
+test_literal_link_replacement_reconfigures_even_with_an_old_target (__main__.LzmaArchive.test_literal_link_replacement_reconfigures_even_with_an_old_target) ... ok
+test_special_source_refuses_and_symlinked_selection_root_refuses (__main__.LzmaArchive.test_special_source_refuses_and_symlinked_selecti...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="guest_command_manual_metadata" classname="guest_command_manual_metadata" time="8.25838" status="run">
+		<properties/>
+		<system-out>.....
+----------------------------------------------------------------------
+Ran 5 tests in 8.111s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

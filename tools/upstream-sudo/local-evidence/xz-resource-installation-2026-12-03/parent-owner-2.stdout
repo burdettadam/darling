@@ -1,0 +1,8 @@
+test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary (check0.GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary) ... ok
+test_optional_direct_producers_leave_no_unselected_declarations (check1.GuestMetadataDeclarations.test_optional_direct_producers_leave_no_unselected_declarations) ... ok
+test_complete_fixture_rejects_extra_changed_and_retargeted_outputs (check2.CommandManualMetadata.test_complete_fixture_rejects_extra_changed_and_retargeted_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.973s
+
+OK

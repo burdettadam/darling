@@ -77,3 +77,53 @@ credential setters and process observation use the public
 [Python OS interface](https://docs.python.org/3/library/os.html).
 No external implementation code, restricted Apple material or binary inspection
 informed this control.
+
+## Protected capture and native identity transition
+
+The separate `transition.py` runner prepares actual native qualification of the
+server's `StartupProtectedGeneration::captureAndDrop` factory. **Its native-root
+result is NOT RUN at this source checkpoint.** It neither activates an image nor
+launches a Darling guest. The existing publisher and FID jobs are unchanged and
+are not rerun by the new branch.
+
+The `capture_transition` job runs only on the public `burdettadam/darling` fork,
+`test/sudo-native-capture`, standard `ubuntu-26.04`, and the existing
+`ci-approval` environment. Its five-minute job limit contains a targeted
+120-second compiler bound and a separate 75-second root native bound. It uses
+no cache, artifact upload, full CLI build or system Darling installation. Only
+the pinned server submodule and normal compiler/crypto build dependency are
+needed.
+
+The controller verifies its exact root commit, the server gitlink and server
+HEAD, clean compilation inputs, every selected production unit/private header,
+and the publisher/runner source. It builds the production-linked consumer from
+those inputs and binds its executable hash. Native execution rechecks those
+bytes, copies the producer and executable into its root-owned private fixture,
+and reuses `native.py`'s actual complete-image publisher and bounded owned
+cleanup. The consumer must fit the existing 1 MiB fixture input bound; a larger
+output is a failure, not a reason to weaken the bound. Tool inventory identifies
+the compiler; this does not attest an entire host toolchain or shared-library
+stack.
+
+The fixed declaration policy includes a hard-link group and private guest data.
+After actual protected capture and the permanent native identity drop, the
+consumer checks its bound manifest, retained content, exact IDs/groups,
+capabilities and non-dumpability. The root parent independently reads the
+consumer's procfs identity/capability fields while it holds the capsule.
+The consumer verifies descriptor retirement before terminating. A second child
+uses a valid but incorrect independent digest and must terminate with
+`EX_OSERR` after the real transition starts. Unsupported native capabilities,
+identity maps, mounts or kernel interfaces remain failed requirements.
+The host dumpability policy is observed before and after without modifying it.
+
+Run only the ordinary launch-boundary controls locally:
+
+```sh
+python3 -I -B tools/upstream-sudo/image-generation-native/transition-tests.py
+```
+
+They execute real refusal paths without successful synthetic native receipts.
+The compiled consumer's `--ordinary-refusal` separately calls the production
+factory. Neither supplies a native positive result. Production authority,
+trusted boot selection, full-image capacity, guest fork/exec, sudo and package
+qualification stay false in every report from this native component run.

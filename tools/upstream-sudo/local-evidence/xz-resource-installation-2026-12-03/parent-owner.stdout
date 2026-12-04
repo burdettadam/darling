@@ -1,0 +1,43 @@
+test_actual_producers_keep_native_outputs_and_complete_6558_entries (check0.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6558_entries) ... ok
+test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary (check1.GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary) ... FAIL
+test_complete_fixture_rejects_extra_changed_and_retargeted_outputs (check2.CommandManualMetadata.test_complete_fixture_rejects_extra_changed_and_retargeted_outputs) ... FAIL
+
+======================================================================
+FAIL: test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary (check1.GuestMetadataDeclarations.test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-metadata-declarations.py", line 699, in test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary
+    self.assertEqual({name: len(rows) for name, rows in catalogs.items()},
+AssertionError: {'core': 54, 'core_native': 1, 'cli': 2, 'cli_gui_common': 2} != {'core': 53, 'core_native': 1, 'cli': 2, 'cli_gui_common': 2}
+- {'cli': 2, 'cli_gui_common': 2, 'core': 54, 'core_native': 1}
+?                                          ^
+
++ {'cli': 2, 'cli_gui_common': 2, 'core': 53, 'core_native': 1}
+?                                          ^
+
+
+======================================================================
+FAIL: test_complete_fixture_rejects_extra_changed_and_retargeted_outputs (check2.CommandManualMetadata.test_complete_fixture_rejects_extra_changed_and_retargeted_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-command-manual-metadata.py", line 183, in test_complete_fixture_rejects_extra_changed_and_retargeted_outputs
+    project = self.configure(complete=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-command-manual-metadata.py", line 132, in configure
+    return self.fixture.configure(self.body(**options), minimum='3.18', finalize=not options.get('complete', False))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-metadata-declarations.py", line 96, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : CMake Error at CMakeLists.txt:52 (_darling_resource_literal):
+  Unknown CMake command "_darling_resource_literal".
+Call Stack (most recent call first):
+  CMakeLists.txt:63 (install)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 21.381s
+
+FAILED (failures=2)

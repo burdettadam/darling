@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "exit_code": 0,
+      "log": "build.log",
+      "name": "production-linked Clang19 fixture compilation"
+    },
+    {
+      "exit_code": 0,
+      "log": "ordinary-refusal.log",
+      "name": "actual ordinary factory refusal and unchanged state"
+    },
+    {
+      "exit_code": 0,
+      "log": "launch-controls.log",
+      "name": "actual controller and native-launch ordinary refusals",
+      "tests": 2
+    },
+    {
+      "exit_code": 0,
+      "log": null,
+      "name": "Python AST and YAML parsing; git diff whitespace checks"
+    }
+  ],
+  "compiler": {
+    "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "version": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin"
+  },
+  "consumer": {
+    "bytes": 494424,
+    "sha256": "e4b90d1fbcaf7e97b63eaecd21b9a3cf363af32b52208c461a32fdf1149c38d5"
+  },
+  "guest_executed": false,
+  "hosted_plan": {
+    "branch": "test/sudo-native-capture",
+    "environment": "ci-approval",
+    "existing_publisher_and_fid_jobs": "skipped on the new branch",
+    "job": "capture_transition",
+    "runner": "ubuntu-26.04",
+    "status": "NOT_RUN"
+  },
+  "independent_review": "Production ordering, consumer, Python ownership, workflow guards and source binding reviewed; no remaining blocking review items.",
+  "kind": "darling-native-capture-preparation",
+  "local_native_limit": {
+    "capability_sets": "all empty, including bounding",
+    "gid": 1000,
+    "identity_maps": "1000 0 1",
+    "no_new_privs": 1,
+    "seccomp": 2,
+    "uid": 1000
+  },
+  "logs": {
+    "build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch-controls.log": {
+      "bytes": 100,
+      "sha256": "313333b9e524dda030e2cf2e16bc87424c3d6607678722fb01f27b2e6cba405a"
+    },
+    "ordinary-refusal.log": {
+      "bytes": 82,
+      "sha256": "b4a7561433d9e7b778f9b98f5c0f5862228413c55c46e00a54de99aa2562d1d6"
+    }
+  },
+  "native_root_execution": "NOT_RUN",
+  "preserved_attempt_notes": [
+    {
+      "result": "Initial clang++ name was unavailable on PATH.",
+      "scope": "tool-output summary; no original log file retained"
+    },
+    {
+      "result": "Fallback GCC compile rejected the pre-existing closedir attribute warning under -Werror; no production warning or predicate was changed. Final selected Clang19 compilation passed.",
+      "scope": "tool-output summary; no original log file retained"
+    }
+  ],
+  "production_server_sources_changed": false,
+  "root_base": "54aea069b91efd5da26c3b2333dd5c8b957a4b96",
+  "root_source_hashes": {
+    ".github/workflows/native-generation-fid.yaml": "6aaeafac622ace2880ee71735c49ba1bd8c9ba2111ae84fec6648ea582e8e988",
+    "tools/upstream-sudo/image-generation-native/README.md": "49b51f18a22bf9b8e4a23af6e87ae848b866d3b9f06cb6155217aa17980c25d1",
+    "tools/upstream-sudo/image-generation-native/transition-tests.py": "6a10a023bf8a034ab8ff34321bac68ecdba6e14128f5384b0fe33d210c430051",
+    "tools/upstream-sudo/image-generation-native/transition.py": "784e020ae0eb928d124cc2d7f8b85b07944ef2bcddafd4a54113cf387fc15d78"
+  },
+  "runtime_admitted": false,
+  "server_local_commit": "a22879eef6a1cc403d7048402d556b74eb993a33",
+  "server_local_tree": "a9fc01046b70d9ff5c830ac6a15e4f4377060bd0",
+  "server_production_base": "c15daa9ecc1c68585e2d0b6bb12a99bf3494d020",
+  "server_source_hashes": {
+    "tests/build-native-generation-transition.sh": "e39a65a882a6eba885b54e530d3fbbd38daa8b017bef192883f9c05dad807b92",
+    "tests/host/native_generation_native.cpp": "d71e7ddf0c6b13c6a1feba7781484ae06cc5d21e19f9891a153a11fe9c2d7ef9",
+    "tests/native-generation-transition.md": "70ce87f7cd5f19f0ded348427b92b24fce0162a1d1bf0da784aacc97af00b1cc"
+  },
+  "sudo_qualified": false
+}

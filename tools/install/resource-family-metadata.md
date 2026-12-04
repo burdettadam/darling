@@ -5,9 +5,10 @@ attaches authored guest metadata to the existing, selected resource producers.
 The caller passes its actual installation component immediately before adding
 the producer. The wrapper does not install resource files, change the producer
 or derive guest ownership and permissions from native filesystem observations.
-Certificate resources now use their producer's shared libarchive installation
-recipe instead of this inventory wrapper; their preserved policy and counts
-are included below and described in the certificate section.
+Certificate and XZ resources now use their producers' shared libarchive
+installation recipes instead of this inventory wrapper. Their explicit policies
+and counts are included below; XZ's recipe is described in
+[XZ resource installation](xz-resource-metadata.md).
 
 ## Selected outputs and policy
 
@@ -17,7 +18,7 @@ are included below and described in the certificate section.
 | zsh shared functions, help and scripts directory | 1,237 | 5 | 17 | 1,259 | `system` |
 | libc locale data | 418 | 441 | 824 | 1,683 | `core` |
 | curl manuals | 497 | 0 | 0 | 497 | `cli` |
-| groff static content and manual aliases | 369 | 33 | 3 | 405 | `cli` |
+| groff static content and manual aliases | 369 | 32 | 3 | 404 | `cli` |
 | file magic data and manuals | 323 | 2 | 0 | 325 | `cli` |
 | PCRE explicitly selected manuals | 51 | 0 | 0 | 51 | `cli` |
 | darling-files static Library, System and usr resources | 292 | 13 | 0 | 305 | `system` |
@@ -26,7 +27,8 @@ are included below and described in the certificate section.
 | file command manuals | 41 | 0 | 0 | 41 | `cli` |
 | text command manuals | 33 | 0 | 0 | 33 | `cli` |
 | miscellaneous command manuals and calendar alias | 5 | 0 | 1 | 6 | `cli` |
-| **Family declarations** | **5,421** | **578** | **992** | **6,991** | |
+| XZ public headers, documentation and manual aliases | 41 | 5 | 16 | 62 | `system` |
+| **Family declarations** | **5,462** | **582** | **1,008** | **7,052** | |
 
 All declarations explicitly select guest UID/GID `0:0`. The four command-manual
 families are described and tested separately in [command manual metadata](command-manual-metadata.md). Ordinary directories use `0755`,
@@ -54,7 +56,9 @@ kind. It rejects omitted overrides, broader modes and overrides on other data.
 The unchanged native DIRECTORY installation still uses its ordinary CMake
 permissions; source chmod operations do not change the authored guest policy.
 
-The families reuse shared ancestors owned by core. This change also extends
+The families reuse shared ancestors owned by core. Core now owns `usr/share/doc`,
+previously declared by the optional groff family, so XZ system resources have
+complete parent policy even without CLI selection. See [XZ resource installation](xz-resource-metadata.md). This change also extends
 the existing owner in `src/launchd/CMakeLists.txt` to author and install
 `usr/share/man/man3`, `man5` and `man7` with guest `0:0` and `0755`; those three
 parents were previously missing. They bring this unit to **6,189 new
@@ -189,8 +193,9 @@ construction, compiler detection and the unselected darling-files `private`
 clause, and installs privately through `DESTDIR`
 with a prefix containing spaces. Nothing installed is executed.
 
-The resource fixture has 6,868 non-root entries: 6,852 declarations for its nine selected families
-plus sixteen shared directories, including the core owner's `man6`. It consumes the actual core directory-owner
+The inventory-backed resource fixture has 6,558 non-root entries: 6,541 declarations
+for its eight selected families plus seventeen shared directories, including
+the core owner's `man6` and documentation parent. It consumes the actual core directory-owner
 block, including the three newly authored manual parents, instead of creating
 synthetic manual-parent declarations. It compares native bytes, kinds, modes and literal
 links with an unchanged-producer baseline and checks full and component-only

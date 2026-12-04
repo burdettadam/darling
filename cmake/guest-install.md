@@ -45,6 +45,9 @@ install manifest treats them as record separators. Source names containing
 These limitations are reported during configuration. Spaces, dollar signs,
 balanced brackets, quotes and hash characters remain literal; symlink target
 text can also contain semicolons because it is not a build or manifest path.
+Staged install manifests also preserve unmatched brackets and a trailing
+backslash in installed basenames. The staging prefix is removed while records
+remain newline-delimited text, before CMake's manifest serialization.
 
 `GUEST_UID`, `GUEST_GID` and `GUEST_MODE` are always explicit. They pass through
 the existing declaration API's validation. Files default to native `0644`,

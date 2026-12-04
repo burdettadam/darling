@@ -1,0 +1,40 @@
+{
+  "state": "passed",
+  "scope": "Actual normal XZ archive installed alone; not a complete-image census or guest run",
+  "source": "1a5304717fe45eeb6828f4f230e15a9037c5db5f",
+  "provider": "5571a7bf2915eb43165e84d53cd298041dc6b7a1",
+  "command": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "-DCMAKE_INSTALL_PREFIX=/usr",
+    "-P",
+    "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/liblzma/CMakeFiles/guest-archives/xz-resources/install.cmake"
+  ],
+  "selected_entries": 62,
+  "types": {
+    "file": 41,
+    "symlink": 16,
+    "directory": 5
+  },
+  "shared_core_ancestors": [
+    "usr",
+    "usr/share",
+    "usr/share/doc",
+    "usr/share/man",
+    "usr/share/man/man1"
+  ],
+  "physical_objects": 67,
+  "archive_sha256": "c5bca48485c6575960df6a4c5fe6ac0aecad87517328be8be6457991acde5d05",
+  "plan_sha256": "3335078aaa0b749898c0c180ce36c029fc006ec4c7855406cfe83679470644a8",
+  "seconds": 0.214,
+  "checks": [
+    "independent tar reader",
+    "full configured guest catalog",
+    "installed native ownership and mode",
+    "source/archive/installed regular bytes",
+    "literal links",
+    "exact selected namespace plus explicitly declared ancestors"
+  ],
+  "guest_executed": false,
+  "runtime_admitted": false,
+  "sudo_qualified": false
+}

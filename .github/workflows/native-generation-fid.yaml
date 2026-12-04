@@ -2,7 +2,7 @@ name: Native image generation and identity
 
 on:
   push:
-    branches: [test/sudo-generation-fid]
+    branches: [test/sudo-generation-fid, test/sudo-native-capture]
   workflow_dispatch:
 
 permissions:
@@ -89,6 +89,52 @@ jobs:
             if [[ -f "$observation_work/$name" ]]; then
               printf '::group::managed-volume-fid/%s\n' "$name"
               cat "$observation_work/$name"
+              printf '::endgroup::\n'
+            fi
+          done
+
+  capture_transition:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-native-capture'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare only the pinned native reader dependencies
+        run: |
+          set -euo pipefail
+          git submodule update --init --depth=1 src/external/darlingserver
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends clang libssl-dev
+      - name: Check actual ordinary launch refusals
+        run: |
+          set -euo pipefail
+          timeout -s KILL 30 python3 -I -B tools/upstream-sudo/image-generation-native/transition-tests.py </dev/null
+      - name: Qualify the actual protected capture and native identity drop
+        id: capture
+        run: |
+          set -euo pipefail
+          export PATH=/usr/bin:/bin
+          timeout -s KILL 220 python3 -I -B tools/upstream-sudo/image-generation-native/transition.py \
+            --work "$RUNNER_TEMP/native-capture-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+      - name: Preserve the bounded native transition result
+        if: always()
+        env:
+          CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '# Native protected-generation capture\n\nSource: `%s`\n\n' "$GITHUB_SHA"
+            printf 'Run: `%s:%s`\n\nOutcome: **%s**\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CAPTURE_OUTCOME"
+            printf 'Actual production publisher and capture/drop factory only. No trusted boot selector, guest, authority activation or sudo/package qualification.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          capture_work="$RUNNER_TEMP/native-capture-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for name in report.json native.json native.stderr ordinary-refusal.log build.log sources-before.json sources-after.json; do
+            if [[ -f "$capture_work/$name" ]]; then
+              printf '::group::native-capture/%s\n' "$name"
+              cat "$capture_work/$name"
               printf '::endgroup::\n'
             fi
           done

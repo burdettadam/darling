@@ -3483,10 +3483,6 @@
       "source": "gen/usr/man/man7/roff.7"
     },
     {
-      "path": "usr/share/doc",
-      "type": "directory"
-    },
-    {
       "path": "usr/share/doc/groff",
       "type": "directory"
     },
@@ -5176,7 +5172,8 @@
     "usr/share/man/man5",
     "usr/share/man/man7",
     "usr/bin",
-    "usr/lib"
+    "usr/lib",
+    "usr/share/doc"
   ],
   "alias_rule": {
     "source": "CMakeLists.txt",

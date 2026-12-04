@@ -8,7 +8,15 @@ compact evidence into coherent, somewhat larger commits. Use bounded resumable
 transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
-The latest checkpoint replaces the checked-in certificate inventory with shared
+The latest continuation extends the shared resource installer to XZ/liblzma's
+62 public resource entries, corrects literal names in staged install manifests,
+and prepares an actual native protected-generation capture/drop qualification.
+The normal configure, XZ archive build and three selected CTests passed; a
+separate normal archive installation verified 62 entries and five shared core
+ancestors. The real native-root job is prepared but has not run at this source
+checkpoint. See [continuation results](XZ-AND-NATIVE-CAPTURE-2026-12-03.md).
+
+The preceding checkpoint replaces the checked-in certificate inventory with shared
 native libarchive installation. Producer-selected entries generate the existing
 guest catalogs and standard pax archives; the same mechanism installs the
 host-certificate backup resources. The actual normal configure and both archive
@@ -35,10 +43,11 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `c15daa9ecc1c68585e2d0b6bb12a99bf3494d020` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `6cf95cf0b66e6ffee2af93402a830cd52e6af8b0` |
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 | `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
+| `burdettadam/darling-liblzma` | `work/producer-guest-metadata` | `5571a7bf2915eb43165e84d53cd298041dc6b7a1` |
 
 The preceding root merge `d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120` combined
 upstream `master` at `1afb443bc60b6fdcc67ec8afbbdad891d7226462`
@@ -121,6 +130,13 @@ replay their saved plans. Read the final root publication journal before resumin
 an interrupted transfer. Local implementation and publication-candidate refs
 retain the pre-publication source scopes independently of canonical API commits.
 Recover code from the published Git trees and source hashes, not chat payloads.
+
+The interrupted libarchive upload is now complete at root
+`54aea069b91efd5da26c3b2333dd5c8b957a4b96`, tree
+`1c121b5bbc867ff7cbf1ae4ca45eb2eeb4c93a5d`. Its six-batch journal and remote
+commit receipt are complete; do not replay them. New continuation work and
+publication receipts are under `/workspace/scratch/38e1d250c8b3`. The normal
+continuation implementation is `1a5304717fe45eeb6828f4f230e15a9037c5db5f`.
 
 ## Remaining roadmap and boundaries
 
