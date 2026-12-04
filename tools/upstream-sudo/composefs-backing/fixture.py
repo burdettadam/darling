@@ -40,14 +40,16 @@ def sha256(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def authored(payload, generation):
+def authored(payload, generation, *, authority=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
-    catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec)
+    catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec, authority=authority)
     # Incompressible deterministic inputs keep the comparison about shared
     # content. Plain EROFS and the CAS both receive these exact bytes.
-    contents[SHARED] = hashlib.shake_256(b'darling-composefs-shared-v1').digest(4 * 1024**2)
+    contents[SHARED] = hashlib.shake_256(b'darling-composefs-shared-v1').digest(
+        64 * 1024 if authority else 4 * 1024**2)
     special = A_ONLY if generation == 'a' else B_ONLY
-    size = 3 * 1024**2 + 4096 if generation == 'a' else 128 * 1024
+    size = (4096 if generation == 'a' else 8192) if authority else (
+        3 * 1024**2 + 4096 if generation == 'a' else 128 * 1024)
     contents[special] = hashlib.shake_256(('darling-composefs-' + generation + '-only-v1').encode('ascii')).digest(size)
     catalogs['core'].append(shared.spec.entry(special, uid=124, gid=457, mode='0644'))
     if generation == 'b':

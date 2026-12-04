@@ -29,9 +29,10 @@ require, regular, encoded, digest = shared.require, shared.regular, shared.encod
 
 class Preparation(shared.Preparation):
     """Adapt only the fixed payload, packages and ext4 feature of shared staging."""
-    def __init__(self, args, report, value, probe, runtime):
+    def __init__(self, args, report, value, probe, runtime, consumer):
         super().__init__(args, report)
         self.value, self.probe, self.runtime = value, probe, runtime
+        self.consumer = consumer
         self.extras_staged = False
 
     def inside(self, name):
@@ -66,6 +67,10 @@ class Preparation(shared.Preparation):
                     self.value['probe_sha256'] and all(regular(destination / leaf, contract_api.MAX_PROBE)['sha256'] ==
                     self.value['runtime_files'][leaf]['sha256'] for leaf in self.runtime),
                     'staged probe or runtime differs')
+            if self.consumer is not None:
+                require(regular(self.inside('opt/authority-consumer'),
+                                contract_api.authority_controller().MAX_CONSUMER)['sha256'] ==
+                        self.value['authority']['consumer_sha256'], 'staged authority consumer differs')
             arguments = list(arguments)
             require(arguments[-3] == '-d' and arguments[3:5] == ['-L', 'erofs-vm-root'],
                     'shared ext4 preparation command changed')
@@ -77,7 +82,7 @@ class Preparation(shared.Preparation):
     def build_composefs(self, value, raw, sources, payload):
         # This method owns no second rootfs extraction, package setup, device
         # creation, initramfs build or cleanup framework.
-        super().build(value, raw, sources, payload, None)
+        super().build(value, raw, sources, payload, self.consumer)
         require(self.extras_staged, 'Composefs payload was not staged')
         self.command('verify-ext4-feature', [self.tool('dumpe2fs'), '-h', str(self.work / 'base.raw')], 20)
         log = self.work / self.report['commands'][-1]['log']
@@ -115,10 +120,22 @@ def invocation(args):
     require(digest(raw) == args.input_sha256, 'fixed invocation bytes differ')
     value = json.loads(raw)
     contract_api.validate_contract(value)
+    authority_mode = value.get('mode') == 'authority'
     sources = {name: regular(args.checkout / name, shared.MAX_SOURCE, contents=True)
-               for name in contract_api.SOURCE_NAMES}
-    require({name: digest(data) for name, data in sources.items()} == value['source_files'] and
-            sum(map(len, sources.values())) <= 32 * 1024**2, 'source bytes differ or exceed bound')
+               for name in contract_api.source_names(authority_mode)}
+    require({name: digest(data) for name, data in sources.items()} == value['source_files'], 'source bytes differ')
+    consumer = None
+    if authority_mode:
+        authority = contract_api.authority_controller()
+        bound = value['authority']
+        inputs = {name: regular(args.checkout / name, shared.MAX_SOURCE, contents=True)
+                  for name in bound['source_files']}
+        require({name: digest(data) for name, data in inputs.items()} == bound['source_files'] ==
+                authority.source_files(args.checkout), 'authority source bytes or membership differ')
+        consumer = regular(args.work / 'authority-consumer', authority.MAX_CONSUMER, contents=True)
+        require(digest(consumer) == bound['consumer_sha256'], 'authority consumer differs')
+        sources.update(inputs)
+    require(sum(map(len, sources.values())) <= 32 * 1024**2, 'combined source bytes exceed bound')
     probe = regular(args.work / 'composefs-probe', contract_api.MAX_PROBE, contents=True)
     payload = regular(args.work / 'native-payload', 1024**2, contents=True)
     manifest = regular(args.work / 'probe-runtime.json', contract_api.MAX_INPUT, contents=True)
@@ -130,7 +147,7 @@ def invocation(args):
     require(all(len(data) == value['runtime_files'][name]['bytes'] and
                 digest(data) == value['runtime_files'][name]['sha256'] for name, data in runtime.items()),
             'copied runtime bytes differ')
-    return value, raw, sources, payload, probe, runtime
+    return value, raw, sources, payload, probe, runtime, consumer
 
 
 def run(args):
@@ -140,14 +157,16 @@ def run(args):
               'commands': [], 'tools': {}, 'artifacts': {}, **contract_api.UNQUALIFIED}
     preparation, locked, completed = None, False, False
     try:
-        value, raw, sources, payload, probe, runtime = invocation(args)
+        value, raw, sources, payload, probe, runtime, consumer = invocation(args)
         report.update({key: value[key] for key in ('root_commit', 'source_digest', 'source_files',
                       'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build')})
         report['kernel_release'] = shared.RELEASE
+        if consumer is not None:
+            report.update(mode='authority', authority=value['authority'])
         os.chown(args.work, 0, 0)
         locked = True
         os.umask(0o022)
-        preparation = Preparation(args, report, value, probe, runtime)
+        preparation = Preparation(args, report, value, probe, runtime, consumer)
         preparation.build_composefs(value, raw, sources, payload)
         require(all(regular(args.checkout / name, shared.MAX_SOURCE)['sha256'] == digest(data)
                     for name, data in sources.items()) and
@@ -156,6 +175,11 @@ def run(args):
                 all(regular(args.work / 'probe-runtime' / name, contract_api.MAX_PROBE)['sha256'] ==
                     value['runtime_files'][name]['sha256'] for name in runtime),
                 'bound preparation inputs changed')
+        if consumer is not None:
+            authority = contract_api.authority_controller()
+            require(authority.source_files(args.checkout) == value['authority']['source_files'] and
+                    regular(args.work / 'authority-consumer', authority.MAX_CONSUMER)['sha256'] ==
+                    value['authority']['consumer_sha256'], 'authority preparation inputs changed')
         completed = True
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report['error'] = type(error).__name__ + ': ' + str(error)

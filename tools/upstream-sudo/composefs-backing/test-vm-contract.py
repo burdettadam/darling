@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Check the native/authority VM boundary without launching a VM or changing mounts."""
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+HERE = Path(__file__).resolve().parent
+description = importlib.util.spec_from_file_location('composefs_vm_contract_test', HERE / 'vm-run.py')
+api = importlib.util.module_from_spec(description)
+description.loader.exec_module(api)
+
+
+def contract(authority=False):
+    files = {name: '1' * 64 for name in api.source_names(authority)}
+    source = 'git+https://github.com/composefs/composefs-rs?rev=' + api.UPSTREAM_REV + '#' + api.UPSTREAM_REV
+    value = {'format': 1, 'kind': 'darling-composefs-vm-input', 'nonce': '2' * 32,
+        'root_commit': '3' * 40, 'actor_uid': 1001, 'actor_gid': 1001,
+        'source_files': files, 'source_digest': api.sha256(api.encoded(files)),
+        'probe_sha256': '4' * 64, 'probe_runtime_sha256': api.sha256(api.encoded(api.RUNTIME_MANIFEST)),
+        'payload_sha256': '5' * 64,
+        'kernel': {'release': api.RELEASE, 'image_sha256': '6' * 64, 'config_sha256': '7' * 64},
+        'runtime_files': {'ld-linux-x86-64.so.2': {'source_path': '/usr/lib/ld-linux-x86-64.so.2',
+                                                  'bytes': 1024, 'sha256': '8' * 64}},
+        'build': {'rust_version': api.RUST_VERSION, 'upstream_rev': api.UPSTREAM_REV,
+                  'lockfile_sha256': files[api.MODULE + '/probe/Cargo.lock'],
+                  'default_features': False, 'features': [], 'resolved_composefs': {
+                      name: {'features': [], 'source': source} for name in ('composefs', 'composefs-ioctls')}}}
+    if authority:
+        inputs = {api.SERVER + '/tests/host/composefs_authority_test.cpp': '9' * 64}
+        value.update(format=2, mode='authority', authority={'server_commit': 'a' * 40,
+            'source_files': inputs, 'source_digest': api.sha256(api.encoded(inputs)), 'consumer_sha256': 'b' * 64})
+    return value
+
+
+def receipt(value):
+    result = {key: value[key] for key in ('nonce', 'source_digest', 'actor_uid', 'actor_gid',
+              'probe_sha256', 'probe_runtime_sha256', 'payload_sha256')}
+    result.update(kind='darling-composefs-native', status='completed', **api.UNQUALIFIED)
+    result.update({key: True for key in ('root_fixture_removed', 'all_children_reaped',
+                   'outer_mounts_unchanged', 'private_proc_verified', 'private_proc_removed')})
+    if value.get('mode') == 'authority':
+        result.update(kind='darling-composefs-authority-native', authority_joined=True,
+            server_commit=value['authority']['server_commit'],
+            authority_source_digest=value['authority']['source_digest'],
+            consumer_sha256=value['authority']['consumer_sha256'])
+    else:
+        result.update(identity_gate=True, adoption_eligible=True, candidate_status='supported')
+    return result
+
+
+class ContractTests(unittest.TestCase):
+    def test_native_schema_remains_accepted(self):
+        value = contract()
+        api.validate_contract(value)
+        api.verify_native(receipt(value), value)
+        self.assertEqual(api.source_names(), api.SOURCE_NAMES)
+        self.assertNotIn('authority', value)
+        self.assertNotIn('mode', value)
+
+    def test_authority_schema_and_join_have_separate_evidence(self):
+        value = contract(True)
+        api.validate_contract(value)
+        native = receipt(value)
+        self.assertNotIn('identity_gate', native)
+        api.verify_native(native, value)
+        self.assertEqual(api.source_receipt(value['source_files'], value['authority'])['authority'],
+            {key: value['authority'][key] for key in ('server_commit', 'source_files', 'source_digest')})
+
+    def test_modes_require_their_exact_schema_and_source_set(self):
+        cases = []
+        value = contract(True)
+        value['format'] = 1
+        cases.append(value)
+        value = contract()
+        value['mode'] = 'native'
+        cases.append(value)
+        value = contract(True)
+        del value['source_files'][api.MODULE + '/authority.py']
+        value['source_digest'] = api.sha256(api.encoded(value['source_files']))
+        cases.append(value)
+        value = contract()
+        value['source_files'][api.MODULE + '/authority.py'] = 'a' * 64
+        value['source_digest'] = api.sha256(api.encoded(value['source_files']))
+        cases.append(value)
+        for index, value in enumerate(cases):
+            with self.subTest(case=index), self.assertRaises(ValueError):
+                api.validate_contract(value)
+
+    def test_authority_contract_rejects_unbound_or_escaping_inputs(self):
+        for change in ('digest', 'path', 'commit', 'extra'):
+            value = contract(True)
+            bound = value['authority']
+            if change == 'digest':
+                bound['source_digest'] = '0' * 64
+            elif change == 'path':
+                bound['source_files'] = {api.SERVER + '/../outside': 'a' * 64}
+                bound['source_digest'] = api.sha256(api.encoded(bound['source_files']))
+            elif change == 'commit':
+                bound['server_commit'] = 'HEAD'
+            else:
+                bound['runtime_admitted'] = True
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_contract(value)
+
+    def test_receipts_cannot_cross_modes_or_omit_join(self):
+        authority, native = contract(True), contract()
+        for evidence, value in ((receipt(native), authority), (receipt(authority), native)):
+            with self.assertRaises(ValueError):
+                api.verify_native(evidence, value)
+        for field, replacement in (('authority_joined', False), ('consumer_sha256', '0' * 64),
+                                    ('authority_source_digest', '0' * 64), ('server_commit', '0' * 40)):
+            evidence = receipt(authority)
+            evidence[field] = replacement
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                api.verify_native(evidence, authority)
+
+    def test_authority_completion_never_promotes_wider_qualification_or_hides_cleanup(self):
+        value = contract(True)
+        for field in api.UNQUALIFIED:
+            evidence = receipt(value)
+            evidence[field] = True
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                api.verify_native(evidence, value)
+        for field in ('root_fixture_removed', 'all_children_reaped', 'outer_mounts_unchanged',
+                      'private_proc_verified', 'private_proc_removed'):
+            evidence = receipt(value)
+            evidence[field] = False
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                api.verify_native(evidence, value)
+
+    def test_runtime_manifest_and_inventory_remain_bounded(self):
+        for change in ('manifest', 'loader', 'oversize', 'path'):
+            value = contract()
+            if change == 'manifest':
+                value['probe_runtime_sha256'] = '0' * 64
+            elif change == 'loader':
+                value['runtime_files'] = {'libc.so.6': value['runtime_files']['ld-linux-x86-64.so.2']}
+            elif change == 'oversize':
+                value['runtime_files']['ld-linux-x86-64.so.2']['bytes'] = api.MAX_PROBE + 1
+            else:
+                value['runtime_files']['../loader'] = copy.deepcopy(value['runtime_files']['ld-linux-x86-64.so.2'])
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_contract(value)
+
+    def test_authority_receipt_requires_the_actual_behavior_and_retirement(self):
+        controller = api.authority_controller()
+        value = {'checks': 123, 'entry_counts': [18, 18], 'descriptors_retired': True,
+            'idle_backing_descriptors': 2, 'explicit_guest_policy_enforced': True,
+            'shared_paths_and_descriptions': True, 'cross_generation_refused': True,
+            'native_fid_collision_observed': False, 'policy_only_isolation': True,
+            'old_description_lifetime': True, 'runtime_admitted': False}
+        controller.validate_observations(value, [18, 18])
+        for field in value:
+            incomplete = dict(value)
+            del incomplete[field]
+            with self.subTest(missing=field), self.assertRaises(ValueError):
+                controller.validate_observations(incomplete, [18, 18])
+        for field, replacement in (('checks', True), ('entry_counts', [18, 17]),
+                ('idle_backing_descriptors', 3), ('runtime_admitted', True),
+                ('explicit_guest_policy_enforced', False), ('policy_only_isolation', False),
+                ('old_description_lifetime', False), ('native_fid_collision_observed', 1)):
+            with self.subTest(invalid=field), self.assertRaises(ValueError):
+                controller.validate_observations({**value, field: replacement}, [18, 18])
+        withdrawn = {'checks': 12, 'confinement_loss_refused': True, 'sticky_withdrawal': True,
+            'descriptors_retired': True, 'runtime_admitted': False}
+        controller.validate_observations(withdrawn, [18, 18], withdrawal=True)
+        for field in ('confinement_loss_refused', 'sticky_withdrawal', 'descriptors_retired'):
+            with self.subTest(withdrawal=field), self.assertRaises(ValueError):
+                controller.validate_observations({**withdrawn, field: False}, [18, 18], withdrawal=True)
+
+    def test_reused_fixture_id_preserves_original_publication_and_exact_policy(self):
+        controller = api.authority_controller()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifests = []
+            for index in range(2):
+                original = root / ('published-' + str(index))
+                original.mkdir()
+                (original / 'metadata').mkdir()
+                manifest = {'generation_id': str(index + 1) * 32,
+                            'entries': [{'path': 'private/config', 'uid': 999 + index, 'mode': '0000'}]}
+                raw = api.encoded(manifest)
+                (original / 'generation.json').write_bytes(raw)
+                (original / 'input.json').write_bytes(b'{"fixture":true}\n')
+                (original / 'metadata/core.json').write_bytes(b'authored catalog bytes\n')
+                selected = controller.selected_policy(original, root / ('selected-' + str(index)))
+                destination = selected['directory']
+                self.assertEqual((original / 'generation.json').read_bytes(), raw)
+                self.assertEqual(selected['original_manifest_sha256'], api.sha256(raw))
+                self.assertTrue(selected['test_only_policy_copy'])
+                self.assertEqual(selected['generation_id'], controller.COLLIDING_GENERATION)
+                self.assertEqual(json.loads((destination / 'generation.json').read_bytes()),
+                                 {**manifest, 'generation_id': controller.COLLIDING_GENERATION})
+                for name in ('input.json', 'metadata/core.json'):
+                    self.assertEqual((destination / name).read_bytes(), (original / name).read_bytes())
+                self.assertEqual(selected['manifest_sha256'], api.sha256((destination / 'generation.json').read_bytes()))
+                manifests.append(selected['manifest_sha256'])
+            self.assertNotEqual(*manifests)
+        self.assertEqual(len(controller.SOURCE_FILES), len(set(controller.SOURCE_FILES)))
+        self.assertTrue({'tests/build-immutable-authority.sh', 'tests/build-composefs-authority.sh',
+            'tests/host/immutable_authority_test_support.hpp'} <= set(controller.SOURCE_FILES))
+
+
+@unittest.skipUnless(shutil.which('g++') and Path('/usr/bin/ldd').exists(), 'requires host C++ and ldd')
+class RuntimeTests(unittest.TestCase):
+    def test_cpp_runtime_is_packed_and_runs_through_the_copied_loader(self):
+        loader = Path('/lib64/ld-linux-x86-64.so.2')
+        if not loader.exists() or loader.stat().st_uid != 0:
+            self.skipTest('requires native root-owned runtime libraries; this host maps the loader to another owner')
+        class Commands:
+            def run(self, label, argv, seconds):
+                return {}, subprocess.check_output(argv, timeout=seconds), b''
+        with tempfile.TemporaryDirectory(prefix='composefs-runtime-contract-') as directory:
+            work = Path(directory).resolve()
+            source, consumer = work / 'consumer.cpp', work / 'consumer'
+            source.write_text('#include <iostream>\nint main() { std::cout << "runtime union verified\\n"; }\n')
+            subprocess.run(['/usr/bin/g++', str(source), '-o', str(consumer)], check=True, timeout=30)
+            files, _ = api.pack_runtime(Path('/usr/bin/true').resolve(), work, Commands(), (consumer,))
+            self.assertIn('libstdc++.so.6', files)
+            runtime = work / 'probe-runtime'
+            loader = runtime / 'ld-linux-x86-64.so.2'
+            loader.chmod(0o555)
+            observed = subprocess.check_output([str(loader), '--library-path', str(runtime), str(consumer)], timeout=15)
+            self.assertEqual(observed, b'runtime union verified\n')
+            for name, entry in files.items():
+                self.assertEqual(api.sha256((runtime / name).read_bytes()), entry['sha256'])
+
+
+if __name__ == '__main__':
+    unittest.main()

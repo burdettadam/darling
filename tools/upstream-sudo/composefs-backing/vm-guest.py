@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 CHECKOUT = Path('/opt/darling-checkout')
 INPUT = Path('/opt/composefs-input.json')
 PROBE = Path('/opt/composefs-probe')
+CONSUMER = Path('/opt/authority-consumer')
 PAYLOAD = Path('/opt/native-payload')
 RUNTIME_MANIFEST = Path('/opt/composefs-probe-runtime.json')
 OUTPUT = Path('/var/lib/composefs-results')
@@ -43,12 +44,25 @@ def write_result(name, value):
         os.fsync(output.fileno())
 
 
-def sources():
-    return {name: sha256(read_owned_file(CHECKOUT / name, api.MAX_SOURCE)) for name in api.SOURCE_NAMES}
+def sources(value):
+    result = {name: sha256(read_owned_file(CHECKOUT / name, api.MAX_SOURCE))
+              for name in api.source_names(value.get('mode') == 'authority')}
+    if value.get('mode') == 'authority':
+        authority = api.authority_controller()
+        bound = value['authority']
+        files = {name: sha256(read_owned_file(CHECKOUT / name, api.MAX_SOURCE))
+                 for name in bound['source_files']}
+        require(files == authority.source_files(CHECKOUT), 'authority source membership differs')
+        result = api.source_receipt(result, {'server_commit': bound['server_commit'],
+            'source_files': files, 'source_digest': sha256(encoded(files))})
+    return result
 
 
 def runtime(value):
     require(sha256(read_owned_file(PROBE, api.MAX_PROBE)) == value['probe_sha256'], 'protected probe differs')
+    if value.get('mode') == 'authority':
+        require(sha256(read_owned_file(CONSUMER, api.authority_controller().MAX_CONSUMER)) ==
+                value['authority']['consumer_sha256'], 'protected authority consumer differs')
     raw = read_owned_file(RUNTIME_MANIFEST, api.MAX_INPUT)
     require(sha256(raw) == value['probe_runtime_sha256'] and json.loads(raw) == api.RUNTIME_MANIFEST,
             'protected loader manifest differs')
@@ -100,6 +114,7 @@ def run():
         raw = read_owned_file(INPUT, api.MAX_INPUT)
         value = json.loads(raw)
         api.validate_contract(value)
+        authority_mode = value.get('mode') == 'authority'
         words = Path('/proc/cmdline').read_text().split()
         require(shared.boot_marker(words, 'darling.composefs_vm') == value['nonce'] and
                 shared.boot_marker(words, 'darling.composefs_input_sha256') == sha256(raw),
@@ -107,11 +122,14 @@ def run():
         report.update({key: value[key] for key in ('nonce', 'root_commit', 'source_digest', 'actor_uid',
             'actor_gid', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256', 'runtime_files', 'build')})
         report['input_sha256'] = sha256(raw)
+        if authority_mode:
+            report.update(mode='authority', authority=value['authority'],
+                          authority_source_stable=False, consumer_stable=False)
         OUTPUT.mkdir(mode=0o700)
         output_ready = True
         report['root_filesystem'] = shared.root_filesystem()
-        before, kernel_before, runtime_before = sources(), kernel(value['kernel']), runtime(value)
-        require(before == value['source_files'] and sha256(encoded(before)) == value['source_digest'],
+        before, kernel_before, runtime_before = sources(value), kernel(value['kernel']), runtime(value)
+        require(before == api.source_receipt(value['source_files'], value.get('authority')),
                 'protected source binding differs')
         require(sha256(read_owned_file(PAYLOAD, 1024**2)) == value['payload_sha256'], 'native payload differs')
         tools_before = tools()
@@ -119,11 +137,15 @@ def run():
         write_result('tools-before.json', tools_before)
         report['kernel'] = kernel_before
         command = ['/usr/bin/timeout', '-s', 'KILL', '180', '/usr/bin/python3', '-I', '-B',
-            str(HERE / 'run.py'), '--checkout', str(CHECKOUT), '--probe', str(PROBE),
+            str(HERE / ('authority.py' if authority_mode else 'run.py')), '--checkout', str(CHECKOUT), '--probe', str(PROBE),
             '--probe-sha256', value['probe_sha256'], '--probe-runtime', str(RUNTIME_MANIFEST),
             '--probe-runtime-sha256', value['probe_runtime_sha256'], '--source-digest', value['source_digest'],
             '--nonce', value['nonce'], '--actor-uid', str(value['actor_uid']), '--actor-gid', str(value['actor_gid']),
             '--payload', str(PAYLOAD), '--payload-sha256', value['payload_sha256']]
+        if authority_mode:
+            bound = value['authority']
+            command += ['--consumer', str(CONSUMER), '--consumer-sha256', bound['consumer_sha256'],
+                        '--authority-source-digest', bound['source_digest'], '--server-commit', bound['server_commit']]
         report.update(command=command, native_launched=True)
         inherited_umask = os.umask(0o077)
         try:
@@ -133,11 +155,14 @@ def run():
         report.update(native_exit_code=status, native_process_reaped=True,
             native_stdout_sha256=sha256(read_owned_file(OUTPUT / 'native.json', api.MAX_SOURCE)),
             native_stderr_sha256=sha256(read_owned_file(OUTPUT / 'native.stderr', api.MAX_SOURCE)))
-        after, tools_after, kernel_after, runtime_after = sources(), tools(), kernel(value['kernel']), runtime(value)
+        after, tools_after, kernel_after, runtime_after = sources(value), tools(), kernel(value['kernel']), runtime(value)
         write_result('sources-after.json', after)
         write_result('tools-after.json', tools_after)
         report.update(source_stable=before == after, tools_stable=tools_before == tools_after,
                       kernel_artifacts_stable=kernel_before == kernel_after, runtime_stable=runtime_before == runtime_after)
+        if authority_mode:
+            report.update(authority_source_stable=before['authority'] == after['authority'],
+                          consumer_stable=True)  # runtime(value) verified the bound consumer both times.
         require(all(report[key] for key in ('source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
                 sha256(read_owned_file(INPUT, api.MAX_INPUT)) == report['input_sha256'] and
                 sha256(read_owned_file(PAYLOAD, 1024**2)) == value['payload_sha256'], 'protected VM inputs changed')
@@ -145,9 +170,13 @@ def run():
         report['native_status'] = native.get('status')
         api.verify_native(native, value)
         require(status == (0 if native['status'] == 'completed' else 2), 'native process status differs')
-        report.update(status=native['status'], identity_gate=native.get('identity_gate'),
-                      adoption_eligible=native.get('adoption_eligible'), candidate_status=native.get('candidate_status'),
-                      private_proc_verified=native['private_proc_verified'], private_proc_removed=native['private_proc_removed'])
+        report.update(status=native['status'], private_proc_verified=native['private_proc_verified'],
+                      private_proc_removed=native['private_proc_removed'])
+        if authority_mode:
+            report['authority_joined'] = native['authority_joined']
+        else:
+            report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
+                          candidate_status=native.get('candidate_status'))
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['native_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))

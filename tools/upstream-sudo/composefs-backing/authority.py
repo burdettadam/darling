@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""Join selected Composefs images to the actual dormant Darling authority.
+
+The trusted fixture owns upstream mounting and attached-mount lifetime. The C++
+consumer validates policy/object association after capture and native drop; it
+does not start Darling or supply a production selection/admission capability.
+"""
+import argparse
+import ctypes
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import resource
+import stat
+import sys
+import tempfile
+
+
+HERE = Path(__file__).resolve().parent
+
+
+def load(name, path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+backing = load('composefs_authority_backing', HERE / 'run.py')
+source_api = load('composefs_authority_sources', HERE.parent / 'erofs-backing/authority.py')
+native, shared, erofs = backing.native, backing.shared, backing.erofs
+require, encoded, sha256 = backing.require, backing.encoded, backing.sha256
+read_regular = backing.read_regular
+MAX_CONSUMER = source_api.MAX_CONSUMER
+SOURCE_FILES = tuple(name for name in source_api.SOURCE_FILES if name not in (
+    'tests/host/erofs_authority_test.cpp', 'tests/build-erofs-authority.sh')) + (
+    'tests/host/composefs_authority_test.cpp', 'tests/build-composefs-authority.sh')
+SOURCE_DIRECTORIES = source_api.SOURCE_DIRECTORIES
+COLLIDING_GENERATION = 'c' * 32
+
+
+def source_names(checkout):
+    return source_api.source_names(checkout, files=SOURCE_FILES)
+
+
+def source_files(checkout):
+    return source_api.source_files(checkout, files=SOURCE_FILES)
+
+
+def source_identity(checkout):
+    return source_api.source_identity(checkout, files=SOURCE_FILES)
+
+
+def validate_contract(value):
+    source_api.validate_contract(value)
+
+
+def validate_observations(value, entry_counts, *, withdrawal=False):
+    require(isinstance(value, dict) and value.get('runtime_admitted') is False and
+            value.get('descriptors_retired') is True and type(value.get('checks')) is int and
+            value['checks'] > 0, 'authority assertions or descriptor retirement are incomplete')
+    if withdrawal:
+        require(value.get('confinement_loss_refused') is True and value.get('sticky_withdrawal') is True,
+                'authority did not remain withdrawn after confinement loss')
+        return
+    require(value.get('entry_counts') == entry_counts and value.get('idle_backing_descriptors') == 2 and
+            all(value.get(key) is True for key in ('explicit_guest_policy_enforced',
+                'shared_paths_and_descriptions', 'cross_generation_refused', 'policy_only_isolation',
+                'old_description_lifetime')) and type(value.get('native_fid_collision_observed')) is bool,
+            'authority did not demonstrate every required policy, identity and lifetime join')
+
+
+def selected_policy(generation, destination):
+    """Make a test-only policy copy that deliberately reuses a generation ID.
+
+    Production publisher output remains untouched. The selected digest binds
+    these new fixture bytes; this copy is not a production publication result.
+    Reuse of the explicit ID makes image/policy key-domain mistakes observable.
+    """
+    destination.mkdir(mode=0o700)
+    (destination / 'metadata').mkdir(mode=0o700)
+    original = read_regular(generation / 'generation.json')
+    manifest = json.loads(original)
+    original_id = manifest['generation_id']
+    manifest['generation_id'] = COLLIDING_GENERATION
+    selected = encoded(manifest)
+    shared.write_new(destination / 'generation.json', selected, 0o600)
+    shared.write_new(destination / 'input.json', read_regular(generation / 'input.json'), 0o600)
+    for source in sorted((generation / 'metadata').iterdir()):
+        shared.write_new(destination / 'metadata' / source.name, read_regular(source), 0o600)
+    require(read_regular(generation / 'generation.json') == original,
+            'test policy copy changed the production publication')
+    return {'directory': destination, 'generation_id': COLLIDING_GENERATION,
+            'manifest_sha256': sha256(selected), 'original_generation_id': original_id,
+            'original_manifest_sha256': sha256(original), 'test_only_policy_copy': True}
+
+
+def prepare(root, checkout, payload, commands):
+    code = root / 'code'
+    code.mkdir(mode=0o700)
+    for name in shared.spec.PROGRAMS:
+        path = code / name
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        shared.write_new(path, read_regular(checkout / name), 0o644)
+    publisher, producer = (code / name for name in shared.spec.PROGRAMS[:2])
+    result = {'generations': {}, 'commands': commands}
+    for label in ('a', 'b', 'policy-only'):
+        base = root / label
+        base.mkdir(mode=0o700)
+        source_generation = 'b' if label == 'b' else 'a'
+        policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True)
+        if label == 'policy-only':
+            for entry in policy['entries']:
+                if entry['path'] == 'private/config':
+                    entry.update(uid=1000, gid=889)
+            expected['private/config'].update(guest_uid=1000, guest_gid=889)
+        # Component placement is fixture authorship; guest entries retain their
+        # declared values, literal links and explicit regular alias group.
+        catalogs = {'core': policy['entries']}
+        stage, declarations = erofs.author_stage(base, catalogs, contents, shared)
+        complete = shared.cli(producer, ['--staging', str(stage), '--declarations', str(declarations),
+            '--staging-id', sha256(('composefs-authority:' + str(base)).encode('ascii'))[:32]],
+            0, commands, 'complete-composefs-authority-' + label)
+        require(complete.get('completed') is True and complete.get('status') == 'completed-unadmitted',
+                'authored installation envelope did not complete')
+        store = base / 'generations'
+        store.mkdir(mode=0o700)
+        publication = shared.cli(publisher, ['--staging', str(stage), '--store', str(store)],
+                                 0, commands, 'publish-composefs-authority-' + label)
+        published = Path(publication['generation_path'])
+        require(published.parent == store and published.name == 'generation-' + publication['generation_id'] and
+                publication.get('published') is True and publication.get('selected') is False and
+                publication.get('native_root_protection_observed') is True and
+                publication.get('development_untrusted') is False,
+                'production publisher did not create the protected unselected fixture')
+        manifest_raw = read_regular(published / 'generation.json')
+        manifest = json.loads(manifest_raw)
+        require(manifest['entries'] == sorted(policy['entries'], key=lambda value: value['path']) and
+                manifest['root'] == backing.fixture_module.ROOT_POLICY and
+                manifest['regular_aliases'] == backing.fixture_module.ALIASES and
+                manifest['input_sha256'] == complete['image_sha256'] and
+                sha256(manifest_raw) == publication['manifest_sha256'] and
+                all(item.get(key) is False for item in (complete, publication, manifest)
+                    for key in shared.spec.UNQUALIFIED), 'published policy differs from fixture authorship')
+        selection = selected_policy(published, base / 'selected-policy')
+        row = {'selection': selection, 'expected': expected, 'publication': publication,
+               'published_manifest': manifest_raw, 'published_directory': published}
+        if label != 'policy-only':
+            row['tree'] = base / 'projection'
+            row['projection'] = backing.fixture_module.project(row['tree'], contents, expected)
+        result['generations'][label] = row
+    return result
+
+
+def observe_actor(initial, roots, uid, gid):
+    retained = initial.get('root_fds')
+    require(isinstance(retained, list) and len(retained) == 2 and len(set(retained)) == 2 and
+            all(type(value) is int and value > 2 for value in retained) and
+            initial.get('root_fd') == retained[0] and initial.get('retained_descriptors') == 2 and
+            initial.get('dumpable') == 0, 'consumer did not retain exactly two confined root capabilities')
+    base = Path('/proc') / str(initial['host_pid']) / 'fd'
+    observed = sorted(int(name) for name in os.listdir(base))
+    require(observed == sorted([0, 1, 2] + retained), 'consumer retained unexpected descriptors before release')
+    targets = [os.readlink(base / str(descriptor)) for descriptor in retained]
+    require(targets == [str(root) for root in roots], 'retained root targets differ from selected mounts')
+    siblings = []
+    for root, descriptor in zip(roots, retained):
+        siblings.append(native.sibling(uid, gid, root, {**initial, 'root_fd': descriptor}))
+    return {'descriptors': observed, 'root_targets': targets, 'backing_roots': 2,
+            'no_data_descriptor_before_release': True, 'siblings': siblings}
+
+
+def namespace_run(root, fixture, uid, gid):
+    result = {'status': 'failed', 'all_children_reaped': False, 'mounts_removed': False,
+              'private_proc_verified': False, 'private_proc_removed': False,
+              'authority_joined': False, 'commands': [], **backing.UNQUALIFIED}
+    mounted, inherited, inherited_mount = [], None, None
+    try:
+        inherited, inherited_mount = backing.private_proc(result)
+        probe = backing.Probe(fixture['probe'], fixture['runtime'], result['commands'])
+        profile = probe.call('profile')
+        require(profile['profile']['production_activation'] is False, 'upstream helper selected production activation')
+        repo = root / 'repository'
+        generations = fixture['generations']
+        built = probe.call('build', repo, generations['a']['tree'], generations['b']['tree'])
+        result.update(profile=profile, build=built, mounts={}, image_native={})
+        roots = [root / 'mounted-a', root / 'mounted-b']
+        arguments = []
+        for label, target in zip(('a', 'b'), roots):
+            image = built['images'][label]
+            require(re.fullmatch('[0-9a-f]{64}', image['digest']) and image['ref'] == label and
+                    image['format'] == {'composefs_version': 1, 'erofs_block_size': 4096},
+                    'upstream image selection or format differs')
+            verity = image['verity']
+            require(verity['digest'] == image['digest'] and verity['descriptor_version'] == 1 and
+                    verity['hash_algorithm'] == 'sha256' and verity['block_size'] == 4096 and
+                    verity['salt_size'] == 0 and verity['descriptor_digest_matches'] is True,
+                    'upstream image fs-verity descriptor differs')
+            mounted_result = backing.compose_mount(probe, repo, image['digest'], target, mounted,
+                                                     root / ('mount-' + label + '.strace'))
+            require(mounted_result['helper']['ok'] and mounted_result['helper']['digest'] == image['digest'] and
+                    mounted_result['trace']['source_fd_observed'] and
+                    not mounted_result['trace']['proc_path_fallback_observed'],
+                    'required source-FD Composefs mount refused')
+            result['mounts'][label] = mounted_result
+            image_path = backing.object_path(repo, image['object_path'])
+            observed = image_path.lstat()
+            result['image_native'][label] = {'uid': observed.st_uid, 'gid': observed.st_gid,
+                'mode': format(stat.S_IMODE(observed.st_mode), '04o'), 'links': observed.st_nlink,
+                'size': observed.st_size, 'image_verity_digest': image['digest']}
+            selected = generations[label]['selection']
+            arguments.extend([str(selected['directory']), selected['generation_id'], selected['manifest_sha256'],
+                              str(image_path), image['digest'], str(target)])
+        third = generations['policy-only']['selection']
+        command = [fixture['runtime']['loader'], '--library-path', fixture['runtime']['library_path'],
+                   str(fixture['consumer'])] + arguments + [str(uid), str(gid), '--policy-only',
+                   str(third['directory']), third['manifest_sha256']]
+        environment = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'LANG': 'C'}
+        result['command'] = command
+        observer = lambda actor: observe_actor(actor, roots, uid, gid)
+        result['actor'] = native.child(lambda: os.execve(command[0], command, environment), uid, gid, observer)
+        observations = result['actor']['observations']
+        entry_counts = [len(json.loads(generations[label]['published_manifest'])['entries']) for label in ('a', 'b')]
+        validate_observations(observations, entry_counts)
+        withdrawal = command + ['--confinement-loss']
+        result['confinement_loss_actor'] = native.child(
+            lambda: os.execve(withdrawal[0], withdrawal, environment), uid, gid, observer)
+        lost = result['confinement_loss_actor']['observations']
+        validate_observations(lost, entry_counts, withdrawal=True)
+        result['confinement_loss_continuous_confidentiality_claimed'] = False
+        # The trusted supervisor retains attached mounts until both consumers
+        # have retired; no detached-root-only GC guarantee is claimed.
+        for target in reversed(roots):
+            backing.unmount(target, mounted)
+        result.update(authority_joined=True, status='completed')
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        result.update(status='blocked' if isinstance(error, native.Blocked) else 'failed',
+                      error=type(error).__name__ + ': ' + str(error))
+    finally:
+        for target in list(reversed(mounted)):
+            try:
+                backing.unmount(target, mounted)
+            except (OSError, ValueError) as error:
+                result.update(status='failed', cleanup_error=str(error))
+        result['mounts_removed'] = not mounted
+        try:
+            os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            result['all_children_reaped'] = True
+        if not result['all_children_reaped']:
+            result.update(status='failed', cleanup_error='namespace retained an unexpected child')
+        if inherited is not None:
+            try:
+                native.checked(native.LIBC.umount2(ctypes.c_char_p(b'/proc'), 0), 'authority private procfs unmount')
+                restored = os.open('/proc', native.DIRECTORY)
+                try:
+                    require(native.mount_id(restored) == inherited_mount, 'private procfs did not retire')
+                finally:
+                    os.close(restored)
+                result['private_proc_removed'] = True
+            except (OSError, ValueError) as error:
+                result.update(status='failed', cleanup_error='private procfs: ' + str(error))
+            os.close(inherited)
+    backing.compact_command_duplicates(result)
+    require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
+    return result
+
+
+def run(args):
+    result = {'kind': 'darling-composefs-authority-native', 'status': 'blocked', 'nonce': args.nonce,
+        'source_digest': args.source_digest, 'authority_source_digest': args.authority_source_digest,
+        'server_commit': args.server_commit, 'consumer_sha256': args.consumer_sha256,
+        'probe_sha256': args.probe_sha256, 'probe_runtime_sha256': args.probe_runtime_sha256,
+        'payload_sha256': args.payload_sha256, 'actor_uid': args.actor_uid, 'actor_gid': args.actor_gid,
+        'root_fixture_removed': False, 'all_children_reaped': False, 'outer_mounts_unchanged': False,
+        'private_proc_verified': False, 'private_proc_removed': False, 'authority_joined': False,
+        **backing.UNQUALIFIED}
+    root, pin = None, None
+    try:
+        require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
+                'authority requires isolated Python on x86_64')
+        require(shared.credentials('self')['uids'] == [0] * 4 and shared.credentials('self')['gids'] == [0] * 4,
+                'authority requires actual native root identities')
+        require(args.actor_uid == args.actor_gid == 1001 and re.fullmatch('[0-9a-f]{32}', args.nonce) and
+                re.fullmatch('[0-9a-f]{40}', args.server_commit) and all(re.fullmatch('[0-9a-f]{64}', value) for value in
+                    (args.source_digest, args.authority_source_digest, args.consumer_sha256, args.probe_sha256,
+                     args.probe_runtime_sha256, args.payload_sha256)), 'invalid fixed authority invocation')
+        for kind in ('uid', 'gid'):
+            require(Path('/proc/self/' + kind + '_map').read_text().split() == ['0', '0', '4294967295'],
+                    'authority requires complete native identity maps')
+        require(os.stat('/proc/self/ns/user').st_ino == os.stat('/proc/1/ns/user').st_ino,
+                'authority user namespace differs from PID 1')
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        before = backing.vm.source_inventory(args.checkout, committed=False, authority=True)
+        authority_before = source_files(args.checkout)
+        require(sha256(encoded(before)) == args.source_digest and
+                sha256(encoded(authority_before)) == args.authority_source_digest, 'authority source binding differs')
+        payload = read_regular(args.payload, 1024**2)
+        consumer = read_regular(args.consumer, MAX_CONSUMER)
+        probe_raw = read_regular(args.probe, backing.MAX_PROBE)
+        runtime_raw = read_regular(args.probe_runtime)
+        runtime = json.loads(runtime_raw)
+        require(sha256(payload) == args.payload_sha256 and sha256(consumer) == args.consumer_sha256 and
+                sha256(probe_raw) == args.probe_sha256 and sha256(runtime_raw) == args.probe_runtime_sha256 and
+                runtime == backing.RUNTIME_MANIFEST, 'authority binary or runtime manifest differs')
+        for path in (Path(runtime['loader']), Path(runtime['library_path']),
+                     *Path(runtime['library_path']).iterdir()):
+            observed = path.lstat()
+            require(observed.st_uid == observed.st_gid == 0 and not stat.S_IMODE(observed.st_mode) & 0o022 and
+                    not stat.S_ISLNK(observed.st_mode), 'unprotected authority runtime input')
+        outer = Path('/proc/self/mountinfo').read_bytes()
+        dumpability_policy = Path('/proc/sys/fs/suid_dumpable').read_text()
+        root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
+        pin = os.open(root, native.DIRECTORY)
+        commands = []
+        fixture = prepare(root, args.checkout, payload, commands)
+        fixture.update(runtime=runtime, probe=root / 'code/composefs-probe',
+                       consumer=root / 'code/composefs-authority-consumer')
+        shared.write_new(fixture['probe'], probe_raw, 0o555)
+        shared.write_new(fixture['consumer'], consumer, 0o555)
+        result['publications'] = {label: row['publication'] for label, row in fixture['generations'].items()}
+        result['selections'] = {label: {key: str(value) if isinstance(value, Path) else value
+            for key, value in row['selection'].items()} for label, row in fixture['generations'].items()}
+        result['commands'] = commands
+        result['authority'] = native.isolated(root, fixture, args.actor_uid, args.actor_gid, operation=namespace_run)
+        for label, row in fixture['generations'].items():
+            require(read_regular(row['published_directory'] / 'generation.json') == row['published_manifest'],
+                    'original production publication changed: ' + label)
+            require(sha256(read_regular(row['selection']['directory'] / 'generation.json')) ==
+                    row['selection']['manifest_sha256'], 'selected policy changed: ' + label)
+            if 'tree' in row:
+                require(native.inventory(row['tree']) == row['projection'], 'native projection changed: ' + label)
+        require(backing.vm.source_inventory(args.checkout, committed=False, authority=True) == before and
+                source_files(args.checkout) == authority_before and
+                sha256(read_regular(args.consumer, MAX_CONSUMER)) == args.consumer_sha256 and
+                sha256(read_regular(args.probe, backing.MAX_PROBE)) == args.probe_sha256,
+                'authority sources or executables changed')
+        result['outer_mounts_unchanged'] = Path('/proc/self/mountinfo').read_bytes() == outer
+        require(result['outer_mounts_unchanged'] and Path('/proc/sys/fs/suid_dumpable').read_text() == dumpability_policy,
+                'authority changed outer mounts or dumpability policy')
+        for key in ('private_proc_verified', 'private_proc_removed', 'authority_joined'):
+            result[key] = result['authority'].get(key) is True
+        result['all_children_reaped'] = result['authority'].get('all_children_reaped') is True and \
+            result['authority'].get('namespace_reaped') is True
+        result['status'] = result['authority']['status']
+        require(result['authority'].get('mounts_removed') is True and result['all_children_reaped'] and
+                result['private_proc_verified'] and result['private_proc_removed'], 'authority cleanup is incomplete')
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        result.update(status='blocked' if root is None or isinstance(error, native.Blocked) else 'failed',
+                      error=type(error).__name__ + ': ' + str(error))
+    finally:
+        if root is not None and pin is not None:
+            try:
+                native.cleanup(root, pin)
+                result['root_fixture_removed'] = not root.exists()
+            except (OSError, ValueError) as error:
+                result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
+            os.close(pin)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('checkout', 'payload', 'consumer', 'probe', 'probe-runtime'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    for name in ('actor-uid', 'actor-gid'):
+        parser.add_argument('--' + name, type=int, required=True)
+    for name in ('nonce', 'source-digest', 'payload-sha256', 'authority-source-digest',
+                 'consumer-sha256', 'server-commit', 'probe-sha256', 'probe-runtime-sha256'):
+        parser.add_argument('--' + name, required=True)
+    result = run(parser.parse_args())
+    sys.stdout.buffer.write(encoded(result))
+    return 0 if result['status'] == 'completed' else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

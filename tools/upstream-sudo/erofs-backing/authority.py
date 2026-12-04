@@ -35,7 +35,8 @@ UNITS = ('process-filesystem', 'filesystem-process-state', 'fork-reservation',
 SOURCE_FILES = tuple('src/' + unit + '.cpp' for unit in UNITS) + (
     'duct-tape/src/task-credentials.c', 'scripts/generate-rpc-wrappers.py',
     'tests/host/process-filesystem-declarations.py', 'tests/host/erofs_authority_test.cpp',
-    'tests/build-erofs-authority.sh')
+    'tests/host/immutable_authority_test_support.hpp',
+    'tests/build-immutable-authority.sh', 'tests/build-erofs-authority.sh')
 
 
 def load(name, path):
@@ -71,8 +72,8 @@ def read_regular(path, limit=MAX_SOURCE):
         os.close(descriptor)
 
 
-def source_names(checkout):
-    names = [SERVER + '/' + name for name in SOURCE_FILES]
+def source_names(checkout, *, files=SOURCE_FILES):
+    names = [SERVER + '/' + name for name in files]
     for directory in SOURCE_DIRECTORIES:
         base = checkout / SERVER / directory
         require(base.is_dir() and not base.is_symlink(), 'missing authority include directory: ' + directory)
@@ -85,17 +86,17 @@ def source_names(checkout):
     return tuple(sorted(names))
 
 
-def source_files(checkout):
+def source_files(checkout, *, files=SOURCE_FILES):
     require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
             HERE == checkout / MODULE, 'authority checkout is not canonical')
-    return {name: sha256(read_regular(checkout / name)) for name in source_names(checkout)}
+    return {name: sha256(read_regular(checkout / name)) for name in source_names(checkout, files=files)}
 
 
 def git(checkout, *arguments):
     return subprocess.check_output(['/usr/bin/git', '-C', str(checkout), *arguments], timeout=15)
 
 
-def source_identity(checkout):
+def source_identity(checkout, *, files=SOURCE_FILES):
     """Bind every compilation input to the exact server gitlink, not root git show."""
     commit = git(checkout, 'rev-parse', 'HEAD').decode('ascii').strip()
     require(re.fullmatch('[0-9a-f]{40}', commit) is not None and commit == os.environ.get('GITHUB_SHA'),
@@ -106,13 +107,13 @@ def source_identity(checkout):
     server = checkout / SERVER
     require(git(server, 'rev-parse', 'HEAD').decode('ascii').strip() == pin[2],
             'authority server checkout differs from root gitlink')
-    observed = source_files(checkout)
+    observed = source_files(checkout, files=files)
     for name, checksum in observed.items():
         relative = name[len(SERVER) + 1:]
         require(sha256(git(server, 'show', pin[2] + ':' + relative)) == checksum,
                 'authority source differs from the server commit: ' + name)
     tracked = git(server, 'ls-tree', '-r', '--name-only', pin[2], '--',
-                  *SOURCE_DIRECTORIES, *SOURCE_FILES).decode('utf-8').splitlines()
+                  *SOURCE_DIRECTORIES, *files).decode('utf-8').splitlines()
     require(set(observed) == {SERVER + '/' + name for name in tracked},
             'authority source inventory omits or adds committed compilation inputs')
     return {'root_commit': commit, 'server_commit': pin[2], 'source_files': observed,

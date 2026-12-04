@@ -97,6 +97,62 @@ green. The differently instrumented timing fields are observations, not a
 performance ranking. Storage counters exclude directory allocation and are not
 a device-level deduplication measurement.
 
+## Distinct authority investigation
+
+The subsequent `Composefs authority on Linux 7.3` workflow uses only
+`test/sudo-composefs-authority-linux73`. It invokes `vm-run.py --authority` and
+the distinct `authority.py` consumer harness. The original comparison keeps its
+format-1 invocation and branch; authority uses format 2 with an exact server
+gitlink, complete compilation-source digest and C++ executable digest. The VM
+stages the union of the Rust and C++ runtime libraries and invokes both programs
+through that copied loader. The shared helper and fixed Linux 7.3.7 VM remain
+unchanged in scope.
+
+This component joins a distinct `ComposefsGeneration` capsule to the existing
+Darling authority, path resolver, Process credential sampling and regular open
+descriptions. Capture checks the selected fs-verity image and strict read-only
+OverlayFS profile. Guest ownership and mode still come from explicit protected
+installation declarations, including the config's mode `0000` and executable's
+guest mode `06755`. Native image ownership is not guest permission authority.
+
+The harness uses the real installation-envelope producer and publisher. It
+preserves all three original, unselected publications, then makes explicitly
+recorded test-only policy copies with the same publisher identifier and logical
+volume. A and B have different images and policies; C selects A's exact image
+with only a different declared config owner. C's exact same native FID must have
+a different complete key. A/B FID collisions are measured separately. The
+selected internal key namespace binds publisher ID, manifest digest, fs-verity
+image digest and volume; it does not introduce another persistent record format.
+
+After native identity drop, an independent supervisor checks ordinary IDs,
+groups, capabilities, nondumpability and exactly two idle root descriptors.
+Same-UID sibling attempts must not reach either private mount or retained root.
+The consumer then checks guest permission denial, explicit stat metadata,
+hardlinks, literal and resolved symlinks, read-only refusals, shared and independent
+description offsets, foreign-reference refusal and old-description lifetime
+after selecting B for new path operations. A separate actor deliberately loses
+confinement and must remain withdrawn after restoring dumpability for cleanup.
+All actor descriptors retire before the supervisor normally unmounts both views.
+
+The fixture keeps its mounts attached and does not rerun the upstream GC study.
+It proves no detached-root lifetime, uninterrupted privileged startup transition,
+public guest syscall route, set-ID exec admission, production activation or sudo
+qualification. The Process fixture uses the existing bounded lifetime seam; it
+does not convert development handle serials into guest file descriptors.
+
+Focused ordinary checks are:
+
+```sh
+python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+sh src/external/darlingserver/tests/build-composefs-authority.sh /absolute/scratch/composefs-authority-consumer
+timeout -s KILL 30 /absolute/scratch/composefs-authority-consumer --ordinary-refusal
+```
+
+The C++ builder requires the public statmount and fs-verity UAPI at compile time.
+Ordinary checks supply no mounted-image success. The native result must report
+every authority behavior, exact entry counts, sticky withdrawal and full cleanup;
+its wider qualification flags remain false.
+
 ## Upstream basis and provenance
 
 - composefs-rs **v0.10.1**, commit

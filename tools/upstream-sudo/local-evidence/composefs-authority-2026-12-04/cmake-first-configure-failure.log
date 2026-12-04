@@ -1,0 +1,51 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.9", minimum required is "3") found components: Crypto
+-- Configuring done (0.4s)
+CMake Error at /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:14 (add_executable):
+  Cannot find source file:
+
+    /workspace/scratch/libsimple/src/lock.c
+
+  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm
+  .ccm .cxxm .c++m .h .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90
+  .f95 .f03 .hip .ispc
+Call Stack (most recent call first):
+  /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:434 (dserver_host_test)
+
+
+CMake Error at /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:14 (add_executable):
+  No SOURCES given to target: dserver_ordinary_lifetime_scheduler_test
+Call Stack (most recent call first):
+  /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:434 (dserver_host_test)
+
+
+CMake Error at /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:14 (add_executable):
+  No SOURCES given to target: dserver_impersonation_admission_test
+Call Stack (most recent call first):
+  /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:442 (dserver_host_test)
+
+
+CMake Error at /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:14 (add_executable):
+  No SOURCES given to target: dserver_kernel_cleanup_test
+Call Stack (most recent call first):
+  /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:459 (dserver_host_test)
+
+
+CMake Error at /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:14 (add_executable):
+  No SOURCES given to target: dserver_kernel_async_test
+Call Stack (most recent call first):
+  /workspace/scratch/38e1d250c8b3/darlingserver-audit/tests/CMakeLists.txt:464 (dserver_host_test)
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.

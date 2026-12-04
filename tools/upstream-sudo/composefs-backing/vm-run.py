@@ -21,6 +21,9 @@ EROFS = HERE.parent / 'erofs-backing'
 REPOSITORY = 'burdettadam/darling'
 REF = 'refs/heads/test/sudo-composefs-linux73'
 WORKFLOW = 'Composefs investigation on Linux 7.3'
+AUTHORITY_REF = 'refs/heads/test/sudo-composefs-authority-linux73'
+AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
+SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
 UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
 RELEASE = '7.3.7-070307-generic'
@@ -53,13 +56,25 @@ SOURCE_NAMES = tuple(sorted(set(shared.controller.SOURCE_NAMES + shared.VM_SOURC
         'vm-guest.py', 'vm-init.sh', 'probe/Cargo.toml', 'probe/Cargo.lock', 'probe/src/main.rs',
         'probe/src/kernel.rs', 'probe/CLI.md',
     )) + ('.github/workflows/composefs-backing-vm.yaml',))))
+AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
+    MODULE + '/authority.py', '.github/workflows/composefs-authority-vm.yaml',
+    MODULE + '/test-vm-contract.py',
+))))
 
 
-def source_inventory(checkout, *, committed=True):
+def authority_controller():
+    return load('composefs_vm_authority', HERE / 'authority.py')
+
+
+def source_names(authority=False):
+    return AUTHORITY_SOURCE_NAMES if authority else SOURCE_NAMES
+
+
+def source_inventory(checkout, *, committed=True, authority=False):
     require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
             HERE == checkout / MODULE, 'Composefs source checkout is not canonical')
     result = {}
-    for name in SOURCE_NAMES:
+    for name in source_names(authority):
         raw = read_file(checkout / name, MAX_SOURCE)
         if committed:
             expected = subprocess.check_output(['/usr/bin/git', '-C', str(checkout),
@@ -69,18 +84,27 @@ def source_inventory(checkout, *, committed=True):
     return result
 
 
+def source_receipt(files, authority=None):
+    result = dict(files)
+    if authority is not None:
+        result['authority'] = {key: authority[key] for key in ('server_commit', 'source_files', 'source_digest')}
+    return result
+
+
 def validate_contract(value):
+    authority = isinstance(value, dict) and value.get('mode') == 'authority'
     fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid', 'source_files',
               'source_digest', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256',
               'kernel', 'runtime_files', 'build'}
-    require(isinstance(value, dict) and set(value) == fields and value['format'] == 1 and
+    require(isinstance(value, dict) and set(value) == fields | ({'mode', 'authority'} if authority else set()) and
+            value['format'] == (2 if authority else 1) and
             value['kind'] == 'darling-composefs-vm-input' and
             value['actor_uid'] == value['actor_gid'] == 1001, 'Composefs invocation schema differs')
     for key, size in (('nonce', 32), ('root_commit', 40), ('source_digest', 64), ('probe_sha256', 64),
                       ('probe_runtime_sha256', 64), ('payload_sha256', 64)):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{' + str(size) + '}', value[key]),
                 'invalid invocation field: ' + key)
-    require(isinstance(value['source_files'], dict) and set(value['source_files']) == set(SOURCE_NAMES) and
+    require(isinstance(value['source_files'], dict) and set(value['source_files']) == set(source_names(authority)) and
             all(isinstance(item, str) and re.fullmatch('[0-9a-f]{64}', item)
                 for item in value['source_files'].values()) and
             sha256(encoded(value['source_files'])) == value['source_digest'], 'source map differs')
@@ -115,6 +139,8 @@ def validate_contract(value):
                 item.get('source') == 'git+https://github.com/composefs/composefs-rs?rev=' + UPSTREAM_REV + '#' + UPSTREAM_REV
                 for item in build['resolved_composefs'].values()),
             'pinned Rust build contract differs')
+    if authority:
+        authority_controller().validate_contract(value['authority'])
 
 
 def kernel_features(raw):
@@ -140,7 +166,7 @@ def compiler_identity(path, argument):
     return {'path': str(path), 'sha256': sha256(raw), 'version': version}
 
 
-def tool_inventory(cargo, rustc):
+def tool_inventory(cargo, rustc, *, authority=False):
     result = shared.tool_inventory()
     result['rust'] = {'cargo': compiler_identity(cargo, '-V'), 'rustc': compiler_identity(rustc, '-vV')}
     for name in ('ldd', 'pkg-config', 'cc', 'ar'):
@@ -148,37 +174,56 @@ def tool_inventory(cargo, rustc):
         require(path is not None, 'required build tool is missing: ' + name)
         resolved = Path(path).resolve(strict=True)
         result[name] = {'path': path, 'resolved_path': str(resolved), 'sha256': file_digest(resolved)}
+    if authority:
+        result['authority_compilers'] = {}
+        for name in ('cc', 'c++'):
+            path = Path('/usr/bin/' + name)
+            resolved = path.resolve(strict=True)
+            result['authority_compilers'][name] = {'path': str(path), 'resolved_path': str(resolved),
+                'sha256': file_digest(resolved), 'version': subprocess.check_output(
+                    [str(path), '--version'], timeout=15).decode('utf-8')}
     return result
 
 
-def pack_runtime(target, work, commands):
-    _, raw_ldd, _ = commands.run('inventory probe runtime libraries', ['/usr/bin/ldd', str(target)], 15)
+def pack_runtime(target, work, commands, additional=()):
     runtime = work / 'probe-runtime'
     runtime.mkdir(mode=0o700)
-    inventory = {}
-    for line in raw_ldd.decode('ascii').splitlines():
-        words = line.split()
-        if not words or words[0].startswith('linux-vdso.'):
-            continue
-        path = words[2] if len(words) >= 3 and words[1] == '=>' else words[0]
-        require(path.startswith('/') and 'not found' not in line, 'unresolved probe library: ' + line)
-        source = Path(path).resolve(strict=True)
-        info = source.stat()
-        require(info.st_uid == 0 and not info.st_mode & 0o022, 'unprotected host runtime library')
-        name = Path(path).name
-        require(re.fullmatch('[A-Za-z0-9_.+-]+', name) and name not in inventory,
-                'ambiguous runtime library name')
-        contents = read_file(source, MAX_PROBE)
-        require(contents.startswith(b'\x7fELF'), 'probe dependency is not ELF')
-        with (runtime / name).open('xb') as output:
-            output.write(contents)
-        (runtime / name).chmod(0o444)
-        inventory[name] = {'source_path': str(source), 'bytes': len(contents), 'sha256': sha256(contents)}
+    inventory, inventories = {}, {}
+    for index, executable in enumerate((target,) + tuple(additional)):
+        _, raw_ldd, _ = commands.run('inventory ' + ('probe' if index == 0 else 'authority') +
+            ' runtime libraries', ['/usr/bin/ldd', str(executable)], 15)
+        inventories[executable.name] = sha256(raw_ldd)
+        seen = set()
+        for line in raw_ldd.decode('ascii').splitlines():
+            words = line.split()
+            if not words or words[0].startswith('linux-vdso.'):
+                continue
+            path = words[2] if len(words) >= 3 and words[1] == '=>' else words[0]
+            require(path.startswith('/') and 'not found' not in line, 'unresolved runtime library: ' + line)
+            source = Path(path).resolve(strict=True)
+            info = source.stat()
+            require(info.st_uid == 0 and not info.st_mode & 0o022, 'unprotected host runtime library')
+            name = Path(path).name
+            require(re.fullmatch('[A-Za-z0-9_.+-]+', name) and name not in seen,
+                    'ambiguous runtime library name')
+            seen.add(name)
+            contents = read_file(source, MAX_PROBE)
+            require(contents.startswith(b'\x7fELF'), 'runtime dependency is not ELF')
+            entry = {'source_path': str(source), 'bytes': len(contents), 'sha256': sha256(contents)}
+            if name in inventory:
+                require(inventory[name] == entry, 'executables require conflicting runtime libraries: ' + name)
+                continue
+            with (runtime / name).open('xb') as output:
+                output.write(contents)
+            (runtime / name).chmod(0o444)
+            inventory[name] = entry
+    require(len(inventory) <= 32 and sum(item['bytes'] for item in inventory.values()) <= MAX_RUNTIME,
+            'combined runtime exceeds its bound')
     write_json(work / 'probe-runtime.json', RUNTIME_MANIFEST)
-    return inventory, sha256(raw_ldd)
+    return inventory, sha256(encoded(inventories)) if additional else inventories[target.name]
 
 
-def build_probe(checkout, work, commands, tools):
+def build_probe(checkout, work, commands, tools, consumer=None):
     cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
                    'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
@@ -209,7 +254,7 @@ def build_probe(checkout, work, commands, tools):
     with target.open('xb') as output:
         output.write(binary)
     target.chmod(0o555)
-    inventory, ldd_sha256 = pack_runtime(target, work, commands)
+    inventory, ldd_sha256 = pack_runtime(target, work, commands, (consumer,) if consumer is not None else ())
     build = {'rust_version': RUST_VERSION, 'upstream_rev': UPSTREAM_REV,
              'lockfile_sha256': file_digest(manifest.parent / 'Cargo.lock'),
              'default_features': False, 'features': [], 'resolved_composefs': resolved,
@@ -227,6 +272,9 @@ def verify_preparation(work, report, contract):
             'Composefs preparation or cleanup is incomplete')
     for key in ('root_commit', 'source_digest', 'source_files', 'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build'):
         require(report.get(key) == contract[key], 'preparation binding differs: ' + key)
+    if contract.get('mode') == 'authority':
+        require(report.get('mode') == 'authority' and report.get('authority') == contract['authority'],
+                'preparation authority binding differs')
     # The shared validator owns artifact bounds, ownership, hashes and kernel
     # binding. Its two old source digest fields both bind our one complete map.
     adapted = dict(contract, vm_source_digest=contract['source_digest'])
@@ -248,7 +296,9 @@ def extract_guest(work, commands):
 
 
 def verify_native(value, contract):
-    require(isinstance(value, dict) and value.get('kind') == 'darling-composefs-native',
+    authority = contract.get('mode') == 'authority'
+    require(isinstance(value, dict) and value.get('kind') ==
+            ('darling-composefs-authority-native' if authority else 'darling-composefs-native'),
             'native receipt kind differs')
     for key in ('nonce', 'source_digest', 'actor_uid', 'actor_gid', 'probe_sha256',
                 'probe_runtime_sha256', 'payload_sha256'):
@@ -258,7 +308,14 @@ def verify_native(value, contract):
                 'outer_mounts_unchanged', 'private_proc_verified', 'private_proc_removed')),
             'native cleanup or private procfs was not verified')
     require(value.get('status') in ('completed', 'blocked', 'failed'), 'native execution status differs')
-    if value['status'] == 'completed':
+    if authority:
+        for key, field in (('server_commit', 'server_commit'), ('authority_source_digest', 'source_digest'),
+                           ('consumer_sha256', 'consumer_sha256')):
+            require(value.get(key) == contract['authority'][field], 'native authority binding differs: ' + key)
+        require(type(value.get('authority_joined')) is bool and
+                (value['status'] != 'completed' or value['authority_joined'] is True),
+                'completed authority receipt lacks its verified join')
+    elif value['status'] == 'completed':
         require(type(value.get('identity_gate')) is bool and type(value.get('adoption_eligible')) is bool and
                 value.get('candidate_status') == ('supported' if value['adoption_eligible'] else 'blocked') and
                 (value['identity_gate'] or value['adoption_eligible'] is False),
@@ -276,6 +333,10 @@ def verify_guest(work, contract, transport, observation):
     for key in ('nonce', 'root_commit', 'source_digest', 'actor_uid', 'actor_gid', 'probe_sha256',
                 'probe_runtime_sha256', 'payload_sha256', 'runtime_files', 'build'):
         require(report.get(key) == contract[key], 'guest binding differs: ' + key)
+    if contract.get('mode') == 'authority':
+        require(report.get('mode') == 'authority' and report.get('authority') == contract['authority'] and
+                report.get('authority_source_stable') is True and report.get('consumer_stable') is True,
+                'guest authority binding or stability differs')
     for channel in ('stdout', 'stderr'):
         name = 'native.json' if channel == 'stdout' else 'native.stderr'
         require(report.get('native_' + channel + '_sha256') == transport['files'][name]['sha256'],
@@ -286,7 +347,8 @@ def verify_guest(work, contract, transport, observation):
     require(all(report.get(key) is True for key in ('native_launched', 'native_process_reaped',
         'source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
         all(report.get(key) is False for key in UNQUALIFIED), 'guest stability or qualification differs')
-    require(json.loads(read_file(output / 'sources-before.json')) == contract['source_files'] ==
+    expected_sources = source_receipt(contract['source_files'], contract.get('authority'))
+    require(json.loads(read_file(output / 'sources-before.json')) == expected_sources ==
             json.loads(read_file(output / 'sources-after.json')), 'guest source inventories differ')
     require(read_file(output / 'tools-before.json') == read_file(output / 'tools-after.json'),
             'guest tool inventories changed')
@@ -304,9 +366,12 @@ def run(args):
               'vm_launched': False, 'native_launched': False, **UNQUALIFIED}
     work = commands = None
     try:
+        authority_mode = args.authority
         require(os.environ.get('GITHUB_ACTIONS') == 'true' and
-                os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and os.environ.get('GITHUB_REF') == REF and
-                os.environ.get('GITHUB_WORKFLOW') == WORKFLOW, 'VM requires the approved fork, branch and workflow')
+                os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
+                os.environ.get('GITHUB_REF') == (AUTHORITY_REF if authority_mode else REF) and
+                os.environ.get('GITHUB_WORKFLOW') == (AUTHORITY_WORKFLOW if authority_mode else WORKFLOW),
+                'VM requires the approved fork, branch and workflow')
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'VM requires isolated Python on x86_64')
         uids, gids = os.getresuid(), os.getresgid()
@@ -323,8 +388,12 @@ def run(args):
                 'work directory differs from the fixed invocation')
         args.work.mkdir(mode=0o700)
         work, commands = args.work, shared.Commands(args.work)
-        before, tools_before, mounts_before = source_inventory(checkout), tool_inventory(args.cargo, args.rustc), shared.mount_snapshot()
-        write_json(work / 'sources-before.json', before)
+        before = source_inventory(checkout, authority=authority_mode)
+        tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
+        mounts_before = shared.mount_snapshot()
+        authority_api = authority_controller() if authority_mode else None
+        authority_before = authority_api.source_identity(checkout) if authority_mode else None
+        write_json(work / 'sources-before.json', source_receipt(before, authority_before))
         write_json(work / 'tools-before.json', tools_before)
         report.update(root_commit=commit, github_run_id=os.environ['GITHUB_RUN_ID'],
             github_run_attempt=os.environ['GITHUB_RUN_ATTEMPT'], actor_uid=1001, actor_gid=1001,
@@ -333,8 +402,16 @@ def run(args):
         require(report['initial_free_disk_bytes'] >= 12 * 1024**3, 'VM requires at least 12 GiB free runner disk')
         require(stat.S_ISCHR(Path('/dev/kvm').stat().st_mode) and os.access('/dev/kvm', os.R_OK | os.W_OK),
                 'KVM is unavailable to the ordinary runner user')
-        build, runtime, probe_hash = build_probe(checkout, work, commands, tools_before)
-        require(source_inventory(checkout) == before, 'source changed during Rust build')
+        consumer = None
+        if authority_mode:
+            consumer = work / 'authority-consumer'
+            commands.run('compile production-linked Composefs authority fixture on host',
+                ['/bin/sh', str(checkout / SERVER / 'tests/build-composefs-authority.sh'), str(consumer)], 180)
+            commands.run('ordinary Composefs capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
+            require(authority_api.source_identity(checkout) == authority_before,
+                    'authority source changed during compilation')
+        build, runtime, probe_hash = build_probe(checkout, work, commands, tools_before, consumer)
+        require(source_inventory(checkout, authority=authority_mode) == before, 'source changed during build')
         pins = json.loads(read_file(EROFS / 'vm-kernel.json'))
         report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
         extracted = work / 'kernel-extract'
@@ -355,6 +432,12 @@ def run(args):
             'source_digest': sha256(encoded(before)), 'probe_sha256': probe_hash,
             'probe_runtime_sha256': file_digest(work / 'probe-runtime.json'),
             'payload_sha256': file_digest(payload), 'kernel': kernel, 'runtime_files': runtime, 'build': build}
+        if authority_mode:
+            contract.update(format=2, mode='authority', authority={
+                **source_receipt({}, authority_before)['authority'],
+                'consumer_sha256': sha256(read_file(consumer, authority_api.MAX_CONSUMER))})
+            report.update(mode='authority', authority=contract['authority'],
+                          authority_compiler_scope='ordinary GitHub host C/C++ drivers; copied shared runtime')
         validate_contract(contract)
         write_json(work / 'guest-input.json', contract)
         input_sha = file_digest(work / 'guest-input.json')
@@ -390,16 +473,28 @@ def run(args):
                       serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
         report['transport'] = extract_guest(work, commands)
         guest, native = verify_guest(work, contract, report['transport'], report)
-        report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
-                      candidate_status=native.get('candidate_status'), observed_guest_kernel=guest['kernel']['observed_uname'])
+        report['observed_guest_kernel'] = guest['kernel']['observed_uname']
+        if authority_mode:
+            report['authority_joined'] = native['authority_joined']
+        else:
+            report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
+                          candidate_status=native.get('candidate_status'))
         verify_preparation(work, preparation, contract)
         require(file_digest(payload) == contract['payload_sha256'] and file_digest(work / 'composefs-probe') == probe_hash and
                 file_digest(work / 'guest-input.json') == input_sha and
                 file_digest(work / 'probe-runtime.json') == contract['probe_runtime_sha256'] and all(
                     sha256(read_file(work / 'probe-runtime' / name, MAX_PROBE)) == item['sha256']
                     for name, item in runtime.items()), 'VM inputs changed during execution')
-        after, tools_after = source_inventory(checkout), tool_inventory(args.cargo, args.rustc)
-        write_json(work / 'sources-after.json', after)
+        after = source_inventory(checkout, authority=authority_mode)
+        tools_after = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
+        authority_after = authority_api.source_identity(checkout) if authority_mode else None
+        if authority_mode:
+            report.update(authority_source_stable=authority_before == authority_after,
+                          consumer_stable=sha256(read_file(consumer, authority_api.MAX_CONSUMER)) ==
+                              contract['authority']['consumer_sha256'])
+            require(report['authority_source_stable'] and report['consumer_stable'],
+                    'bound authority source or consumer changed during execution')
+        write_json(work / 'sources-after.json', source_receipt(after, authority_after))
         write_json(work / 'tools-after.json', tools_after)
         report.update(source_stable=before == after, tools_stable=tools_before == tools_after,
                       host_mounts_unchanged=shared.mount_snapshot() == mounts_before, base_and_boot_artifacts_stable=True)
@@ -423,4 +518,5 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--cargo', type=Path, required=True)
     parser.add_argument('--rustc', type=Path, required=True)
+    parser.add_argument('--authority', action='store_true', help='join the source-bound Darling authority consumer')
     raise SystemExit(run(parser.parse_args()))

@@ -16,8 +16,13 @@ an authenticated guest read route. Production admission remains unavailable.
 
 The [Composefs assessment](COMPOSEFS-FIT-2026-12-04.md) led to the separately
 passing [native responsibility comparison](COMPOSEFS-INVESTIGATION-RESULTS-2026-12-04.md).
-Its next increment is a distinct dormant Composefs image/policy/FID binding;
-the native result supplies no production admission or guest qualification.
+A distinct dormant Composefs image/policy/FID binding now connects to the
+existing authority, paths and open descriptions. Its separate source-bound
+Linux 7.3 authority fixture checks cross-image and same-image policy isolation,
+old-description lifetime and confinement withdrawal. Local builds and ordinary
+refusal pass; the mounted authority profile still requires its native VM result.
+The production startup owner, authenticated guest descriptor route and trusted
+set-ID exec completion remain separate joins toward the unchanged sudo switch.
 
 The [broader reuse audit](REUSE-AUDIT-2026-12-04.md) identifies SQLite as the
 clearest replacement for existing mutable-record infrastructure, and bounded
