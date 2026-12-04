@@ -121,8 +121,8 @@ The [startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md) implements t
 dormant typed owner and its parent-only validation before Server workers/socket
 startup. Its fixed native fixture keeps one selected generation in the existing
 instance mount namespace while a launchd-like ordinary child waits. The helper
-is reaped and temporary source descriptors close before capture. An independent
-observer gates capture on the source-FD trace and measures image lock, registered
+is reaped and temporary source descriptors close before capture. That earlier
+fixture's independent observer gated capture on the source-FD trace and measured image lock, registered
 image and payload retention through process and namespace-reference retirement.
 The corrected native profile passes all five lifecycle cases and required
 fixture retirement. The linked report preserves both earlier failed attempts
@@ -141,9 +141,13 @@ implements the fixed helper, protected ancestry/code ownership and waiting-child
 handoff at the actual parent-only startup point. It executes a separately bound
 static helper with a digest and two directory descriptors, requires strict
 acknowledgment and retirement, then invokes the existing capture/drop owner.
-Local verification passes. Its first CI attempt stopped at the static OpenSSL
-link step before VM launch; the combined native result remains pending. Trusted
-policy/image selection and production admission remain absent.
+The complete native profile now passes all eleven lifecycle cases and all five
+component joins, including required cleanup, strict source-FD refusals and
+selected-image GC lifetime. Source, helper, consumer and transport bindings are
+verified. Both earlier build/fixture failures remain preserved. The successful
+coordinator lifecycle is atomic and untraced; source-FD syscall evidence comes
+from the separate dedicated-helper refusal controls. Trusted policy/image
+selection and production admission remain absent.
 
 Namespace lifetime extends through the last process
 or external reference; closing the authority root alone is not an early-GC grant.

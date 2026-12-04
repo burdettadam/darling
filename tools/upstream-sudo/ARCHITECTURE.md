@@ -27,8 +27,8 @@ through the permanent native drop.
 The [startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md) implements a
 dormant typed owner and the parent-only validation before Server workers or
 sockets. The native component fixture provides the populated-handoff test;
-live production selection remains empty. The fixture launches and reaps the
-fixed upstream helper and gates capture on independent source-FD observation
+live production selection remains empty. That earlier fixture launched and reaped
+the fixed upstream helper and gated capture on independent source-FD observation
 while a launchd-like ordinary child waits in the existing instance mount
 namespace. Its five lifecycle cases pass the corrected source-bound native
 profile, including bounded retirement of every case and the shared fixture.
@@ -49,10 +49,14 @@ now implements the fixed installed-helper boundary at the actual parent-only
 startup point. It binds protected code, repository, policy and target inputs,
 executes the dedicated static helper through fixed descriptors, and owns helper
 retirement and the waiting-child readiness handoff. The native fixture calls
-this same coordinator and retains the real startup directory pair. Local
-process/protocol and production syntax checks pass; its first CI attempt stopped
-at a static OpenSSL link prerequisite before VM launch. The combined native
-result is pending and the production request remains empty.
+this same coordinator and retains the real startup directory pair. Its complete
+Linux 7.3 native profile now passes all eleven lifecycle cases and all five
+component joins, with required cleanup and stable inputs. The same run verifies
+the dedicated helper's three source-FD refusals and 32 same-UID access denials.
+Both earlier build/fixture failures remain preserved. The fixture performs main's
+recursive slave operation but does not reproduce a live shared-master topology;
+full Server and Darwin guest startup are not established. The production request
+remains empty.
 
 The remaining joins are trusted image selection and complete production startup,
 followed by

@@ -10,42 +10,78 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
-The protected startup coordinator and dedicated static helper continuation is
-implemented and locally verified. The server source is published at
-`6d1fc484d19184afdd87e8ececa3ca3bdf460002`. Read the
-[coordinator checkpoint](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md) for the exact
-scope and current status. The native fixture now targets the same production
-coordinator, with the actual startup directory pair and fixed helper ABI. The
-first source is root `94c4cb1aa6da03b068c53ffaf4d32dcb3bb45c1c`. Its
-[run 47443062762](https://github.com/burdettadam/darling/actions/runs/47443062762)
-passed contract checks and the C++ fixture build, then stopped while linking the
-dedicated helper against the runner's static OpenSSL archive (`jent_*` symbols).
-No VM or native component cases ran. The failed attempt is preserved and the
-combined native result remains pending. Production selection remains empty;
-all wider qualifications remain disabled.
+The protected Composefs startup coordinator and dedicated static mount helper
+are implemented and pass their complete Linux 7.3 component profile. Read the
+[coordinator report](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md) and
+[evidence index](local-evidence/composefs-coordinator-2026-12-04/README.md).
 
-The corrected builder now installs the declared archive prerequisite and passes
-the static OpenSSL closure to the final `cargo rustc` helper target. A real
-Ubuntu-archive Cargo regression reproduces the original unresolved symbol and
-passes with the corrected final-target argument. The revised VM suite has 23
-tests (22 local passes, one existing loader-ownership prerequisite skip). The
-failed CI attempt, focused correction receipts and offline recovery tools are
-preserved in the coordinator evidence directory. The next native run must use
-the corrected committed source and retain the same 33/11/19 other suite counts
-and 71 coordinator checks.
+The exact tested root is `fa2260ddbcc55441c7781faa43981c7432ae8d05`, tree
+`34d35a679bbc63ad7245d0ba2f4e102b79544e76`, with server
+`5e95d19dac4b1ca26f1ad5a79169e048d6d853ef`, tree
+`4ab74d24b9172bde12d3cea75846ca6c4bf614a4`.
+[Run 47448337650](https://github.com/burdettadam/darling/actions/runs/47448337650),
+workflow attempt 1, job `145443420826`, passes on observed Linux
+`7.3.7-070307-generic`. The native test branch remains on that exact source;
+subsequent work-branch changes record results and architecture only.
 
-The corrected root `53c5450c31052f3cb77cd412feef9d71ead1f046` then ran in
-[run 47446513232](https://github.com/burdettadam/darling/actions/runs/47446513232),
-job `145437237973`. All prerequisite suites passed with no skips; the complete
-helper build and three native source-FD refusals passed. The first startup case
-stopped before coordinator preparation because its minimal legacy overlay mount
-returned `EINVAL`. Attempt 2 is recovered with all 135 source inputs, seven guest
-outputs, final inventories and outer cleanup verified. Its runtime failure and
-all false top-level joins are retained. The readonly legacy fixture correction is
-published at server `5e95d19dac4b1ca26f1ad5a79169e048d6d853ef`: authored lower
-above a fresh empty lower, with no upper/work directory. The real consumer build
-and ordinary refusal pass; repeat the same native gate on this corrected gitlink.
-No production selector is enabled.
+All five component joins are true through all four receipt layers. All eleven
+startup cases pass, including protected-input refusals, actual helper failure
+and timeout, terminal capture, parent death and retained-namespace lifetime.
+Normal and namespace-pin each report 270 assertions; the original authority,
+confinement-loss and capture/drop actors report 466, 205 and 273. All 32 recorded
+same-UID sibling denials are `EACCES`. The actual dedicated-helper source-FD
+controls preserve errno 22/95/5, with no fallback or attachment and complete
+required descriptor/lock retirement. CI checks pass with zero skips: 23 VM,
+33 startup, 11 dependency and 19 source-FD tests, plus 71 coordinator assertions.
+
+Recovery verifies all 49 root and 86 server inputs, the exact gitlink, seven
+transported guest outputs, complete final inventories, stable inputs and all
+required cleanup. The [verification receipt](local-evidence/composefs-coordinator-2026-12-04/attempt-3/verification.json)
+has SHA-256 `97065998215f5e37d1aee16c4f01bce1459cfa29018a2b260273d9d49aa659f0`.
+This run's static helper SHA-256 is
+`2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df`.
+The exact declared system OpenSSL link closure is recorded separately from the
+binary hash. It is not a complete static-system-archive content inventory.
+
+The fixture invokes the real coordinator, typed capture/drop and startup
+ownership code. It retains the actual `StartupDirectories` pair using a minimal
+readonly two-lower kernel overlay. It performs main's recursive slave operation
+in its existing namespace, but does not reproduce a live shared-master topology.
+The live production request remains empty. Full Server/launchd construction,
+authenticated guest routing and all wider qualifications remain unadmitted.
+The last full Darling guest ledger remains candidate18: **9 passed / 10 failed /
+5 not run**; unchanged sudo is **NOT_QUALIFIED**.
+
+Both earlier failures remain source-bound evidence:
+
+| Attempt | Executed source | Preserved result |
+| --- | --- | --- |
+| [1](local-evidence/composefs-coordinator-2026-12-04/attempt-1/README.md) | Root `94c4cb1`, server `6d1fc48`; run `47443062762` | Static OpenSSL link failed before VM launch. Explicit archive prerequisite and final Cargo target linkage corrected it. |
+| [2](local-evidence/composefs-coordinator-2026-12-04/attempt-2/verification.json) | Root `53c5450`, server `6d1fc48`; run `47446513232` | Static helper and native source-FD controls passed; one-lower readonly overlay setup failed before coordinator preparation. A fresh empty second lower corrected it. |
+
+Local receipts preserve the initial checks, actual Ubuntu archive link regression,
+and corrected consumer build/refusal. Offline recovery tools are committed beside
+the evidence. Full decoded logs remain in recovery scratch; no Actions artifacts
+or caches are used. Each CI log was fetched once after completion.
+
+The completed source publication journals are
+`/workspace/scratch/4008a53b65c5/publish-composefs-coordinator-server`,
+`/workspace/scratch/4008a53b65c5/publish-composefs-coordinator-root`,
+`/workspace/scratch/4008a53b65c5/publish-composefs-coordinator-static-link`,
+`/workspace/scratch/4008a53b65c5/publish-composefs-coordinator-legacy-server`, and
+`/workspace/scratch/4008a53b65c5/publish-composefs-coordinator-legacy-root`.
+Do not replay them. The results journal is
+`/workspace/scratch/4008a53b65c5/publish-composefs-coordinator-results`; inspect
+its recorded state before any recovery publication.
+
+The next coherent implementation is trusted installation selection and the
+complete real startup path, binding authored policy/image/volume identity to the
+protected installation and current launcher identity. Then connect an actual
+guest open/read route through authenticated Process/Thread identity before
+Darwin set-ID exec and unchanged sudo acceptance. Native root ownership cannot
+substitute for installation authorization or authored guest policy. SQLite
+mutable persistence and explicit database/native-file recovery remain separate
+work. The protected integration and PR branches remain outside this work track.
 
 ### Prior verified source-FD checkpoint
 

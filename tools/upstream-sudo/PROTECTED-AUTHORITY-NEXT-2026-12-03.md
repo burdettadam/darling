@@ -19,15 +19,15 @@ the empty process becomes confined before protected inputs open, followed by
 capture and the permanent real/saved-ID commit. Post-mutation failures terminate.
 The earlier EROFS capture-before-ID-change fixture remains separate evidence.
 
-## Current startup continuation
+## Earlier startup-owner continuation
 
 The [fixed-instance startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md)
 implements the dormant typed `StartupComposefsGeneration` owner and its
 parent-only validation before Server workers or sockets. The native component
 fixture provides the populated-handoff test through the same private validation;
-the live production slot remains empty. The fixture launches and reaps the
-fixed upstream mount helper, independently observes source-FD transport before
-capture, and keeps a launchd-like ordinary child waiting in the same existing
+the live production slot remains empty. That earlier fixture launched and reaped
+the fixed upstream mount helper, independently observed source-FD transport before
+capture, and kept a launchd-like ordinary child waiting in the same existing
 instance mount namespace. No second namespace transition follows capture.
 
 The five-case lifecycle passes the corrected source-bound native profile:
@@ -57,14 +57,18 @@ The [protected installed-helper coordinator](COMPOSEFS-COORDINATOR-RESULTS-2026-
 is now implemented at the real parent-only startup point, using the existing
 typed capture/drop owner. It binds protected fixed inputs, executes a dedicated
 static helper, and owns helper retirement and the waiting child's readiness.
-Local verification passes; the first CI attempt stopped while linking static
-OpenSSL, before VM launch. The combined native result is pending. The production
-request remains empty. The broader investigation executable retains its caller
+The complete native profile now passes all eleven cases, strict source-FD refusal
+controls, five component joins and required cleanup on the exact recorded
+Linux 7.3 source. It exercises real startup directory ownership and the recursive
+slave operation, but does not reproduce a live shared-master topology or full
+Server/launchd construction. Both earlier build/fixture failures remain preserved.
+The production request remains empty. The broader investigation executable retains its caller
 paths and authoring/GC commands outside this fixed helper interface.
 Keep upstream `Repo::mount_digest`, image storage and GC responsible for mount
 composition, the content store and collection.
 
-Trusted production selection and startup must bind the independently selected
+The next implementation is trusted installation selection and complete real
+startup through the existing coordinator. It must bind the independently selected
 policy/image/volume identity to the installed helper, protected ancestry,
 private instance exposure and attached-mount lifetime. Preserve image-writer
 exclusion, ordinary sibling/guest denial and retirement through the last process
