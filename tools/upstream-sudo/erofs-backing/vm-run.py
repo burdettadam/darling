@@ -393,8 +393,11 @@ def run(args):
         report['upstream_inputs'] = download_inputs(work, commands, pins)
         extracted = work / 'kernel-extract'
         extracted.mkdir(mode=0o700)
-        commands.run('inspect selected kernel package', ['/usr/bin/dpkg-deb', '-x',
-                      str(work / 'downloads/kernel-image.deb'), str(extracted)], 30)
+        # Ubuntu splits /boot artifacts between the image and modules packages.
+        # Inspect the same complete pinned pair that the root helper extracts.
+        for package in ('kernel-image.deb', 'kernel-modules.deb'):
+            commands.run('inspect selected ' + package, ['/usr/bin/dpkg-deb', '-x',
+                          str(work / 'downloads' / package), str(extracted)], 120)
         release = pins['kernel']['release']
         require(re.fullmatch(r'7\.3\.[0-9]+-[A-Za-z0-9._+-]+', release) is not None,
                 'selected release is outside the fixed Linux 7.3 family')
