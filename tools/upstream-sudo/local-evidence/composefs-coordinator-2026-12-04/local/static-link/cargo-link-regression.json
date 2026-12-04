@@ -1,0 +1,96 @@
+{
+  "archive": {
+    "bytes": 42652,
+    "path": "/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/root/usr/lib/x86_64-linux-gnu/libjitterentropy.a",
+    "sha256": "7dbd8cfa8509a78b7e8d6bab336aef8e66140e18d041bd35793113492393bcf5"
+  },
+  "binary": {
+    "bytes": 5552976,
+    "elf": {
+      "class": "ELF64",
+      "interpreter": false,
+      "machine": "x86-64",
+      "needed": [],
+      "type": "static-pie"
+    },
+    "sha256": "9668e9343d07991f6b10c82daef8d8f16ba9333b6ca681a17d92b89ad1cbf0de"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/4008a53b65c5/recovery/rust-1.100.1/bin/cargo",
+        "build",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "exit_code": 101,
+      "label": "transitive-link-failure",
+      "stderr": {
+        "bytes": 2704,
+        "sha256": "f0662e8adea87e934d84228e42d673a85227ff660a1336bb087a64500ed93369"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4008a53b65c5/recovery/rust-1.100.1/bin/cargo",
+        "rustc",
+        "--offline",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--bin",
+        "static-link-regression",
+        "--",
+        "-l",
+        "static:+verbatim=libjitterentropy.a"
+      ],
+      "exit_code": 0,
+      "label": "final-bin-link-success",
+      "stderr": {
+        "bytes": 194,
+        "sha256": "59c1172d1b6fde7086adfbb800e5481acbcf66c0a77d3b40d32d643b0a6c11e2"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/cargo-regression/target/x86_64-unknown-linux-gnu/debug/static-link-regression"
+      ],
+      "exit_code": 0,
+      "label": "linked-version-call",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8,
+        "sha256": "5f453875ce3a48fb6fac2eaa0b6147a04787b94fc1cd8eec1fa673579be9d338"
+      }
+    }
+  ],
+  "final_rustc_args": [
+    "-l",
+    "static:+verbatim=libjitterentropy.a"
+  ],
+  "format": 1,
+  "kind": "actual-ubuntu-named-archive-link-regression",
+  "native_vm_launched": false,
+  "observed_jent_version": 3060300,
+  "scope": "unprivileged minimal Cargo dependency/final-bin link; not the complete Ubuntu helper build or native VM",
+  "sources": {
+    "Cargo.toml": "[package]\nname=\"static-link-regression\"\nversion=\"0.0.0\"\nedition=\"2024\"\n[dependencies]\nleaf={path=\"leaf\"}\n",
+    "leaf/Cargo.toml": "[package]\nname=\"leaf\"\nversion=\"0.0.0\"\nedition=\"2024\"\n",
+    "leaf/build.rs": "fn main() {\n    println!(\"cargo:rustc-link-search=native=/workspace/scratch/4008a53b65c5/recovery/ubuntu-static-link/root/usr/lib/x86_64-linux-gnu\");\n    println!(\"cargo:rustc-link-arg=-l:libjitterentropy.a\");\n}\n",
+    "leaf/src/lib.rs": "unsafe extern \"C\" { fn jent_version() -> u32; }\npub fn version() -> u32 { unsafe { jent_version() } }\n",
+    "src/main.rs": "fn main() { let v = leaf::version(); assert!(v > 0); println!(\"{v}\"); }\n"
+  },
+  "status": "passed"
+}

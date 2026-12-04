@@ -20,6 +20,11 @@ api = importlib.util.module_from_spec(description)
 description.loader.exec_module(api)
 
 
+def openssl_link(raw=b'-lssl -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pthread \n'):
+    return {'command': list(api.OPENSSL_LINK_COMMAND), 'stdout': raw.decode('ascii'),
+            'stdout_sha256': api.sha256(raw), 'rustc_args': api.openssl_link_arguments(raw)}
+
+
 def contract(authority=False):
     files = {name: '1' * 64 for name in api.source_names(authority)}
     patch_contract, contract_sha = api.dependency.contract(HERE)
@@ -46,7 +51,7 @@ def contract(authority=False):
         inputs = {api.SERVER + '/tests/host/composefs_authority_test.cpp': '9' * 64}
         value.update(format=3, mode='authority', mount_helper_sha256='c' * 64, authority={'server_commit': 'a' * 40,
             'source_files': inputs, 'source_digest': api.sha256(api.encoded(inputs)), 'consumer_sha256': 'b' * 64})
-        value['build']['mount_helper'] = {**api.HELPER_BUILD, 'elf': {
+        value['build']['mount_helper'] = {**api.HELPER_BUILD, 'openssl_link': openssl_link(), 'elf': {
             'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie', 'interpreter': False, 'needed': []}}
     return value
 
@@ -70,6 +75,55 @@ def receipt(value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_openssl_static_closure_preserves_named_archive_order_and_repeats(self):
+        # Ubuntu 26.04 libcrypto.pc uses GNU's named static archive form; the
+        # pinned pkg-config crate's rustc-link-arg for it is not transitive.
+        # https://lists.ubuntu.com/archives/foundations-bugs/2026-August/551051.html
+        raw = (b'-L/usr/lib/x86_64-linux-gnu -lssl -lz -lcrypto '
+               b'-l:libjitterentropy.a -lz -lzstd -ldl -pthread\n')
+        self.assertEqual(api.openssl_link_arguments(raw), [
+            '-L', 'native=/usr/lib/x86_64-linux-gnu',
+            '-l', 'static:+verbatim=libssl.a', '-l', 'static:+verbatim=libz.a',
+            '-l', 'static:+verbatim=libcrypto.a', '-l', 'static:+verbatim=libjitterentropy.a',
+            '-l', 'static:+verbatim=libz.a', '-l', 'static:+verbatim=libzstd.a',
+            '-l', 'static:+verbatim=libdl.a', '-l', 'static:+verbatim=libpthread.a'])
+        self.assertNotIn('libjitterentropy.a', ' '.join(api.openssl_link_arguments(
+            b'-lssl -lz -lzstd -ldl -pthread -lcrypto -lz -lzstd -ldl -pthread\n')))
+
+    def test_openssl_static_closure_rejects_unbounded_or_nonlibrary_options(self):
+        for raw in (b'', b' ' * 4097, b'-lssl -lcrypto ' + b'-lz ' * 63,
+                    b'-lssl -lcrypto\xff', b'-lcrypto -lssl', b'-lssl', b'-lssl -lcrypto -lssl',
+                    b'-lssl -lcrypto -Wl,-rpath,/tmp', b'-lssl -lcrypto @args',
+                    b'-lssl -lcrypto -L/tmp', b'-lssl -lcrypto -L/usr/lib/../tmp',
+                    b'-lssl -lcrypto -l:../libjitterentropy.a', b'-lssl -lcrypto -l:libcrypto.so',
+                    b'-lssl -lcrypto -lm', b'-lssl -lcrypto $(command)'):
+            with self.subTest(raw=raw[:100]), self.assertRaises(ValueError):
+                api.openssl_link_arguments(raw)
+
+    def test_openssl_static_receipt_binds_the_final_native_arguments(self):
+        value = contract(True)
+        api.validate_contract(value)
+        for change in ('missing', 'extra', 'command', 'stdout', 'digest', 'arguments', 'order'):
+            altered = copy.deepcopy(value)
+            helper = altered['build']['mount_helper']
+            link = helper['openssl_link']
+            if change == 'missing':
+                del helper['openssl_link']
+            elif change == 'extra':
+                link['unchecked_archive'] = '/tmp/extra.a'
+            elif change == 'command':
+                link['command'] = ['/bin/sh', '-c', 'pkg-config --libs openssl']
+            elif change == 'stdout':
+                link['stdout'] = '-lssl -lcrypto\n'
+            elif change == 'digest':
+                link['stdout_sha256'] = '0' * 64
+            elif change == 'arguments':
+                link['rustc_args'].extend(('-C', 'link-arg=-shared'))
+            else:
+                link['rustc_args'][1], link['rustc_args'][3] = link['rustc_args'][3], link['rustc_args'][1]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_contract(altered)
+
     def test_static_helper_rejects_interpreter_dependencies_and_malformed_tables(self):
         def elf(*, kind=2, dynamic=(0, 0)):
             raw = bytearray(192)

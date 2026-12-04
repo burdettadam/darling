@@ -53,10 +53,14 @@ injected errno values, refuses before fallback or attachment, releases image
 locks and repeats the existing authority/capture/lifetime/cleanup controls.
 The exact patched dependency and empty feature set are part of the build contract.
 
-The next concrete increment is the protected installed helper coordinator at
-the real parent-only startup point, using the existing typed capture/drop owner.
-The investigation executable remains a component adapter with caller paths and
-authoring/GC commands; it is not an installed production admission API.
+The [protected installed-helper coordinator](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md)
+is now implemented at the real parent-only startup point, using the existing
+typed capture/drop owner. It binds protected fixed inputs, executes a dedicated
+static helper, and owns helper retirement and the waiting child's readiness.
+Local verification passes; the first CI attempt stopped while linking static
+OpenSSL, before VM launch. The combined native result is pending. The production
+request remains empty. The broader investigation executable retains its caller
+paths and authoring/GC commands outside this fixed helper interface.
 Keep upstream `Repo::mount_digest`, image storage and GC responsible for mount
 composition, the content store and collection.
 

@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/usr/bin/pkg-config",
+    "--static",
+    "--libs",
+    "openssl"
+  ],
+  "rustc_args": [
+    "-l",
+    "static:+verbatim=libssl.a",
+    "-l",
+    "static:+verbatim=libjitterentropy.a",
+    "-l",
+    "static:+verbatim=libz.a",
+    "-l",
+    "static:+verbatim=libzstd.a",
+    "-l",
+    "static:+verbatim=libdl.a",
+    "-l",
+    "static:+verbatim=libpthread.a",
+    "-l",
+    "static:+verbatim=libcrypto.a",
+    "-l",
+    "static:+verbatim=libjitterentropy.a",
+    "-l",
+    "static:+verbatim=libz.a",
+    "-l",
+    "static:+verbatim=libzstd.a",
+    "-l",
+    "static:+verbatim=libdl.a",
+    "-l",
+    "static:+verbatim=libpthread.a"
+  ],
+  "stdout": "-lssl -l:libjitterentropy.a -lz -lzstd -ldl -pthread -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pthread \n",
+  "stdout_sha256": "811b8e48c15a93f283f4890854090a40f152b0736e7575afde115a788687adc3"
+}

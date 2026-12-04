@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
           sudo -n apt-get update
           sudo -n apt-get install -y --no-install-recommends \
-            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev qemu-system-x86 qemu-utils \
+            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
             gnupg gpgv curl e2fsprogs acl
           rustup toolchain install 1.100.1 --profile minimal
           test -c /dev/kvm

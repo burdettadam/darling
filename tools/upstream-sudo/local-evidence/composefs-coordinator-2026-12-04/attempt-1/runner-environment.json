@@ -1,0 +1,15 @@
+{
+  "archive_sha256_observed": false,
+  "groups": {
+    "Operating System": "Ubuntu\n26.04.1\nLTS\n",
+    "Runner Image": "Image: ubuntu-26.04\nVersion: 20261129.15.1\nIncluded Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md\nImage Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15\n"
+  },
+  "openssl_package_setup_lines": [
+    "Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...",
+    "Setting up libssl3t64:amd64 (3.5.5-1ubuntu3.8) ...",
+    "Setting up libssl-dev:amd64 (3.5.5-1ubuntu3.8) ...",
+    "Setting up openssl (3.5.5-1ubuntu3.8) ..."
+  ],
+  "raw_log_sha256": "63449282d81ef134bd0e128d5960f7d14771a664fcc8e15e9590bb0122abbf5c",
+  "scope": "Observed CI host setup from the same decoded raw log; the Linux 7.3 guest was not launched."
+}

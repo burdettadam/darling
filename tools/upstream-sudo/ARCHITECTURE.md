@@ -44,8 +44,18 @@ helper. The checked build binds the entire patched upstream tree and both Cargo
 path packages; default upstream compatibility behavior remains available to
 other callers.
 
-The remaining joins are a protected installed helper coordinator, trusted image
-selection and complete production startup, followed by
+The [protected coordinator continuation](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md)
+now implements the fixed installed-helper boundary at the actual parent-only
+startup point. It binds protected code, repository, policy and target inputs,
+executes the dedicated static helper through fixed descriptors, and owns helper
+retirement and the waiting-child readiness handoff. The native fixture calls
+this same coordinator and retains the real startup directory pair. Local
+process/protocol and production syntax checks pass; its first CI attempt stopped
+at a static OpenSSL link prerequisite before VM launch. The combined native
+result is pending and the production request remains empty.
+
+The remaining joins are trusted image selection and complete production startup,
+followed by
 an authenticated guest descriptor route and Darwin set-ID exec completion.
 **Unchanged upstream sudo remains NOT_QUALIFIED.** The last full guest ledger
 remains **9 passed / 10 failed / 5 not run**; the component work does not replace it.

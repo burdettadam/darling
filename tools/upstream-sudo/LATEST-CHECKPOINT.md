@@ -16,8 +16,23 @@ implemented and locally verified. The server source is published at
 [coordinator checkpoint](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md) for the exact
 scope and current status. The native fixture now targets the same production
 coordinator, with the actual startup directory pair and fixed helper ABI. The
-combined native result is still pending at this source checkpoint. Production
-selection remains empty; all wider qualifications remain disabled.
+first source is root `94c4cb1aa6da03b068c53ffaf4d32dcb3bb45c1c`. Its
+[run 47443062762](https://github.com/burdettadam/darling/actions/runs/47443062762)
+passed contract checks and the C++ fixture build, then stopped while linking the
+dedicated helper against the runner's static OpenSSL archive (`jent_*` symbols).
+No VM or native component cases ran. The failed attempt is preserved and the
+combined native result remains pending. Production selection remains empty;
+all wider qualifications remain disabled.
+
+The corrected builder now installs the declared archive prerequisite and passes
+the static OpenSSL closure to the final `cargo rustc` helper target. A real
+Ubuntu-archive Cargo regression reproduces the original unresolved symbol and
+passes with the corrected final-target argument. The revised VM suite has 23
+tests (22 local passes, one existing loader-ownership prerequisite skip). The
+failed CI attempt, focused correction receipts and offline recovery tools are
+preserved in the coordinator evidence directory. The next native run must use
+the corrected committed source and retain the same 33/11/19 other suite counts
+and 71 coordinator checks.
 
 ### Prior verified source-FD checkpoint
 

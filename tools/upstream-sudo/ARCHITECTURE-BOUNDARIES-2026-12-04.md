@@ -136,18 +136,26 @@ mount creation or a proc-path retry. The native run verifies exact injected
 existing lifetimes with the strict helper. The full upstream-plus-patch inventory
 and Cargo path resolution are bound to the executed binary.
 
-Installed production mounting still needs a fixed protected helper coordinator,
-protected ancestry/runtime ownership and trusted policy/image selection. The
-investigation helper's enforced policy does not itself install or admit that
-production route. Namespace lifetime extends through the last process
+The [protected coordinator continuation](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md)
+implements the fixed helper, protected ancestry/code ownership and waiting-child
+handoff at the actual parent-only startup point. It executes a separately bound
+static helper with a digest and two directory descriptors, requires strict
+acknowledgment and retirement, then invokes the existing capture/drop owner.
+Local verification passes. Its first CI attempt stopped at the static OpenSSL
+link step before VM launch; the combined native result remains pending. Trusted
+policy/image selection and production admission remain absent.
+
+Namespace lifetime extends through the last process
 or external reference; closing the authority root alone is not an early-GC grant.
 A second namespace transition would require preserving or rebinding existing
 mount identity provenance. A persistent privileged supervisor needs a concrete
 retirement requirement. Neither follows from the component fixture.
 
-The populated typed transfer is exercised by that fixture, not full Server or
-actual launchd construction. Its private propagation does not qualify the live
-slave-propagation mount tree or retained startup directories. Capture has already
+The populated typed transfer remains a Linux fixture, without full Server or
+actual launchd construction. The new fixture retains the actual startup directory
+pair and performs main's `MS_SLAVE | MS_REC` operation, but its outer supervisor
+first makes the test mounts recursively private. This does not qualify a live
+shared-master/slave topology. Capture has already
 hashed regular payloads; the post-GC read proves reopening without a retained
 data FD, not first-ever access or full-image scale. Production startup and one
 authenticated guest open/read route remain separate joins; development handles

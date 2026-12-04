@@ -1,0 +1,108 @@
+{
+  "actual_link_regression": {
+    "bytes": 3349,
+    "sha256": "07cf17be07f7ed50aee64fcce576d0c367f65a5c3b237a99cba91943de2449af"
+  },
+  "base_root_commit": "94c4cb1aa6da03b068c53ffaf4d32dcb3bb45c1c",
+  "evidence_files": {
+    "cargo-link-regression.json": {
+      "bytes": 3349,
+      "sha256": "07cf17be07f7ed50aee64fcce576d0c367f65a5c3b237a99cba91943de2449af"
+    },
+    "final-bin-link-success.stderr": {
+      "bytes": 194,
+      "sha256": "59c1172d1b6fde7086adfbb800e5481acbcf66c0a77d3b40d32d643b0a6c11e2"
+    },
+    "final-bin-link-success.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "linked-version-call.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "linked-version-call.stdout": {
+      "bytes": 8,
+      "sha256": "5f453875ce3a48fb6fac2eaa0b6147a04787b94fc1cd8eec1fa673579be9d338"
+    },
+    "transitive-link-failure.stderr": {
+      "bytes": 2704,
+      "sha256": "f0662e8adea87e934d84228e42d673a85227ff660a1336bb087a64500ed93369"
+    },
+    "transitive-link-failure.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ubuntu-openssl-closure.json": {
+      "bytes": 873,
+      "sha256": "c928b5ab046790aeb6257e86d1f489f731aa23341f268d62169dd287b765c318"
+    },
+    "vm-contract.stderr": {
+      "bytes": 3906,
+      "sha256": "d314e8d6bb2bcf58673b383d223166003335a0f3183d3d456453656c1e4e7dc4"
+    },
+    "vm-contract.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "format": 1,
+  "jitterentropy_license": {
+    "choice": "BSD-3-Clause from BSD-3-Clause OR GPL-2",
+    "package_copyright": {
+      "bytes": 2927,
+      "sha256": "28986ed97f1cdc7c322019b6b4cbc31287a17ecb37c8435d5311ef743f0db1b5"
+    },
+    "source_copied_into_darling": false
+  },
+  "kind": "composefs-static-link-correction-local-checks",
+  "native_vm_launched": false,
+  "packages_downloaded_for_unprivileged_reproduction": {
+    "libjitterentropy3-dev.deb": {
+      "bytes": 27734,
+      "control": "Package: libjitterentropy3-dev\nVersion: 3.6.3-1\nArchitecture: amd64\n",
+      "sha256": "fa70d1a557fbe9f2a2977b332e1c654c29f3b79bc947f24b385873f63c320d18",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/j/jitterentropy-library/libjitterentropy3-dev_3.6.3-1_amd64.deb"
+    },
+    "libssl-dev.deb": {
+      "bytes": 2945138,
+      "control": "Package: libssl-dev\nVersion: 3.5.5-1ubuntu3.8\nArchitecture: amd64\n",
+      "sha256": "df2deebeefb919b8632831bd799f495becc17bf150d283c6664a3940073ee935",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl-dev_3.5.5-1ubuntu3.8_amd64v3.deb"
+    }
+  },
+  "prior_native_attempt": {
+    "job_id": 145425514544,
+    "result": "failed while statically linking the dedicated helper, before VM launch",
+    "run_id": 47443062762
+  },
+  "production_activation": false,
+  "references": [
+    "https://lists.ubuntu.com/archives/foundations-bugs/2026-August/551051.html",
+    "https://packages.ubuntu.com/resolute/libjitterentropy3-dev",
+    "https://doc.rust-lang.org/cargo/commands/cargo-rustc.html",
+    "https://doc.rust-lang.org/rustc/command-line-arguments.html#linking-modifiers-verbatim"
+  ],
+  "runtime_admitted": false,
+  "scope": "Trusted-host declared OpenSSL closure and real final-bin named-archive propagation. No complete Ubuntu helper build or VM claim.",
+  "source_files": {
+    ".github/workflows/composefs-authority-vm.yaml": "0c5e9b5f5f895d01fb38b8d1bd1965c0a58be41b70cda511ae935c8f9309c2fa",
+    "tools/upstream-sudo/composefs-backing/probe/MOUNT-HELPER.md": "e8f9aa749855bec9fc421ad47d5c74a0068387b531b105337277d4672d3ae975",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py": "aef611a624037ae6b8d76b9ee03eb03f28fd28ee7ab744c57f60fd7c4dff4fbe",
+    "tools/upstream-sudo/composefs-backing/vm-run.py": "60d8102e19f38e114b492daf53bd6f66f10c2b8905b1843cf9409148267572c5"
+  },
+  "status": "passed",
+  "sudo_qualified": false,
+  "ubuntu_libcrypto_pkg_config": {
+    "bytes": 366,
+    "content": "prefix=/usr\nexec_prefix=${prefix}\nlibdir=${exec_prefix}/lib/x86_64-linux-gnu\nincludedir=${prefix}/include \nenginesdir=${libdir}/engines-3\nmodulesdir=${libdir}/ossl-modules\n\nName: OpenSSL-libcrypto\nDescription: OpenSSL cryptography library\nVersion: 3.5.5\nLibs: -L${libdir} -lcrypto\nLibs.private: -l:libjitterentropy.a -lz -lzstd -ldl -pthread\nCflags: -I${includedir}\n",
+    "sha256": "70abc5d96356365cc48a1eb4dc6d7a1632565614fac86d35dfab85514596a444"
+  },
+  "vm_contract_tests": {
+    "exit_code": 0,
+    "passed": 22,
+    "run": 23,
+    "skip_reason": "requires native root-owned runtime libraries; this host maps the loader to another owner",
+    "skipped": 1
+  }
+}

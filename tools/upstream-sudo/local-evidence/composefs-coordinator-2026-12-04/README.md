@@ -1,9 +1,17 @@
 # Protected Composefs coordinator evidence
 
 This index accompanies the [coordinator report](../../COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md).
-The source-bound native VM run is pending at this implementation checkpoint.
+The source-bound native VM result is pending. The first CI attempt stopped at
+the static helper's OpenSSL linkage, before VM launch; its
+[failed-attempt evidence](attempt-1/) is retained separately.
 The production selector remains empty and unchanged sudo remains
 **NOT_QUALIFIED**.
+
+## Preserved native attempts
+
+| Attempt | Executed source and result |
+| --- | --- |
+| [1](attempt-1/README.md) | Root `94c4cb1`, server `6d1fc48`; all four CI host suites and 71 coordinator controls passed, then the static helper link failed before VM launch. Complete diagnostics and source verification are retained. |
 
 ## Local evidence
 
@@ -13,6 +21,11 @@ The production selector remains empty and unchanged sudo remains
 | [Helper receipt](local/helper/helper-checks.json) | Locked probe/helper builds, static ELF properties, two Rust contract tests, 13 ordinary actual-binary refusals, source-FD parser/contract checks |
 | [Startup fixture receipt](local/startup/checks.json) | Required eleven-case receipt controls, actual ordinary subprocess/descriptor/reaping checks, and real helper blocked-lock observation without mounting |
 | [VM transport receipt](local/transport/transport-checks.json) | Twenty VM schema/binding/ELF controls and validation of the actual local static binary |
+| [Static-link correction receipt](local/static-link/receipt.json) | Revised 23-test VM suite and actual Ubuntu archive through a failing dependency-local Cargo link followed by successful final-target static linking and execution |
+
+The initial helper/transport receipts retain their original source hashes. The
+static-link receipt records the subsequent build correction separately; a new
+native run must bind the complete corrected source and executable.
 
 Each receipt binds its source hashes and compact logs. The local source-FD suite
 has one documented ptrace prerequisite skip; its three real VM injections remain
@@ -44,4 +57,6 @@ Evidence is recovered once from the existing workflow's decoded job log. Exact
 guest output bytes are reconciled against the seven transport hashes; identical
 before/after inventories are stored once with explicit mappings. Recovery uses
 validators reconstructed from the executed root commit and exact server gitlink,
-not later working-tree implementations. No Actions cache or artifact is used.
+not later working-tree implementations. The [recovery tools](recovery-tools/README.md)
+are preserved with this checkpoint so the validation can be repeated after a
+workspace reset. No Actions cache or artifact is used.

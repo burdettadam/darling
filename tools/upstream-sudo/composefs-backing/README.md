@@ -172,14 +172,14 @@ view through the real dormant `StartupComposefsGeneration` capture/drop and
 validation boundary. Its internal capsule remains subject to the shared
 filesystem authority and explicit guest policy checks.
 
-The mount helper protocol and trace observation belong to the native fixture;
-the production owner accepts no arbitrary command, callback or intermediate
+The protected coordinator owns the fixed helper protocol and the atomic
+helper/capture handoff. It accepts no arbitrary command, callback or intermediate
 privilege permit. The attributed patch adds an opt-in EROFS source-FD requirement
 to the pinned upstream API, and this helper always selects it. A rejected source
 descriptor returns its original errno before mount creation or a procfs retry.
-The fixture also observes the actual mount trace before capture. Default Darling
-startup still supplies an empty owner; no trusted image selector or installed
-production helper is enabled.
+Separate source-FD fault controls trace the dedicated helper; the coordinator
+lifecycle itself is untraced. Default Darling startup still supplies an empty
+request; no trusted image selector or installed production route is enabled.
 
 The cases exercise normal exit, helper failure, wrong-image termination after
 credential mutation, abrupt parent death and a deliberately retained namespace
@@ -205,8 +205,8 @@ case result and the combined startup join.
 `startup_owner_joined` is a third component outcome, separate from
 `authority_joined` and `capture_drop_joined`. It becomes true only when the
 lifecycle case validator and the nested/outer cleanup and stability checks pass.
-All three, plus the separate source-FD refusal outcome below, must be literal
-`true` for a completed authority invocation. Receipts
+All three, plus the separate source-FD refusal and protected coordinator outcomes
+below, must be literal `true` for a completed authority invocation. Receipts
 remain bound to the exact root sources, server gitlink and executed binaries;
 the new native source files are part of those inventories.
 
@@ -293,7 +293,13 @@ the helper closes its repository, target, image and mount handles; the
 coordinator additionally waits for process retirement before capture/drop.
 
 The helper is built separately for `x86_64-unknown-linux-gnu` with
-`-C target-feature=+crt-static` and `OPENSSL_STATIC=1`. Both preparation and the
+`-C target-feature=+crt-static` and `OPENSSL_STATIC=1`. The builder queries the
+trusted host's static OpenSSL closure and supplies its ordered native-library
+arguments to the final `cargo rustc` helper target. The build receipt binds the
+query, exact output/hash and argument vector; it is not a content inventory of
+every static system archive. Ubuntu's jitterentropy development archive is an
+explicit prerequisite, with its [copyright and license notice](../COMPOSEFS-JITTERENTROPY-NOTICE.txt)
+preserved. Both preparation and the
 guest verify the exact bound bytes and bounded ELF headers: static PIE, no
 interpreter and no `DT_NEEDED` entries. This checks linkage, not a claim that
 arbitrary static executables cannot open files. The source-bound helper and the
@@ -305,10 +311,15 @@ The coordinator runs in the existing mount namespace and retires its temporary
 privileged descriptors before the existing typed capture/drop transition. Its
 waiting-child guard remains armed until the final readiness send succeeds.
 The native fixture invokes this production coordinator, retains the actual
-`StartupDirectories` pair across the parent/child split, and uses recursive
-slave propagation as main does. Its launchd-like child still supplies Linux
-process-lifetime evidence rather than Darwin guest execution or a full Server
-startup qualification.
+`StartupDirectories` pair across the parent/child split, and performs the same
+`MS_SLAVE | MS_REC` operation as main. The outer supervisor has already made its
+mounts recursively private, so a live shared-master/slave topology is not
+reproduced. Its launchd-like child supplies Linux process-lifetime evidence;
+Darwin guest execution and full Server startup remain separate qualifications.
+Coordinator-owned terminal paths retire the waiting-child guard explicitly.
+A terminal failure inside the nested capture transaction exits without guard
+unwinding; the fixture prearms the child's parent-death signal after its ID drop
+and verifies bounded retirement and reaping from the outer supervisor.
 
 `startup_coordinator_joined` is a separate required outcome through namespace,
 native, guest and host receipts. It depends on all coordinator cases, the

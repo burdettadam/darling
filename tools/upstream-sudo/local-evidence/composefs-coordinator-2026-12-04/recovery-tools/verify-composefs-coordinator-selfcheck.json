@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "checks": [
+    {
+      "name": "complete-ci-summaries",
+      "passed": true
+    },
+    {
+      "name": "changed-vm-count-refused",
+      "passed": true
+    },
+    {
+      "name": "optional-host-prerequisite-skip",
+      "passed": true
+    },
+    {
+      "name": "required-suite-skip",
+      "passed": true
+    },
+    {
+      "name": "changed-source-fd-count",
+      "passed": true
+    },
+    {
+      "name": "missing-coordinator-pass-line",
+      "passed": true
+    },
+    {
+      "name": "wrong-host-skip-reason",
+      "passed": true
+    },
+    {
+      "name": "explicit-updated-vm-count-accepted",
+      "passed": true
+    },
+    {
+      "name": "verification-requires-explicit-vm-count",
+      "passed": true
+    },
+    {
+      "name": "extract-stage-does-not-require-final-counts",
+      "passed": true
+    },
+    {
+      "name": "bounded-evidence-path",
+      "passed": true
+    },
+    {
+      "name": "absolute-log-path-refused",
+      "passed": true
+    },
+    {
+      "name": "parent-log-path-refused",
+      "passed": true
+    },
+    {
+      "name": "capture-failure-gc-tracks-actual-image",
+      "passed": true
+    },
+    {
+      "name": "capture-failure-wrong-gc-subject-refused",
+      "passed": true
+    },
+    {
+      "name": "gc-lock-digest-substitution-refused",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "log_fetch": false,
+  "end_to_end_future_receipts_verified": false
+}

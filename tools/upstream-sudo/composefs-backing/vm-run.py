@@ -39,6 +39,9 @@ MOUNT_HELPER = 'darling-composefs-mount'
 HELPER_BUILD = {'target': 'x86_64-unknown-linux-gnu',
                'rustflags': '-C target-feature=+crt-static', 'openssl_static': '1',
                'abi': 'DSCM1', 'repository_fd': 3, 'target_fd': 4}
+OPENSSL_LINK_COMMAND = ['/usr/bin/pkg-config', '--static', '--libs', 'openssl']
+OPENSSL_LINK_LIBRARIES = frozenset(('ssl', 'crypto', 'jitterentropy', 'z', 'zstd', 'dl', 'pthread'))
+OPENSSL_LINK_DIRECTORIES = ('/usr/lib/x86_64-linux-gnu', '/usr/lib')
 GUEST_OUTPUT = '/var/lib/composefs-results'
 
 
@@ -156,13 +159,78 @@ def validate_contract(value):
             'pinned Rust build contract differs')
     dependency.validate_receipt(build.get('dependency_patch'), HERE, value['source_files'], MODULE)
     if authority:
+        helper = build.get('mount_helper')
         require(isinstance(value['mount_helper_sha256'], str) and
                 re.fullmatch('[0-9a-f]{64}', value['mount_helper_sha256']) and
-                encoded(build.get('mount_helper')) == encoded({**HELPER_BUILD, 'elf': {
+                isinstance(helper, dict) and set(helper) == set(HELPER_BUILD) | {'elf', 'openssl_link'} and
+                encoded({key: helper[key] for key in (*HELPER_BUILD, 'elf')}) ==
+                encoded({**HELPER_BUILD, 'elf': {
                     'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie',
                     'interpreter': False, 'needed': []}}),
                 'dedicated static mount-helper binding differs')
+        validate_openssl_link(helper['openssl_link'])
         authority_controller().validate_contract(value['authority'])
+
+
+def openssl_link_arguments(raw):
+    """Translate the trusted system OpenSSL closure into final-bin native inputs.
+
+    The pinned pkg-config crate treats GNU -l:archive.a as rustc-link-arg. That
+    argument belongs to openssl-sys's build, so it does not reach our final bin.
+    Preserve library order and repeats, using explicit static native libraries
+    at the final cargo rustc boundary. Never evaluate or forward shell/linker text.
+    """
+    require(isinstance(raw, bytes) and 0 < len(raw) <= 4096,
+            'OpenSSL static pkg-config output exceeds its bound')
+    try:
+        tokens = raw.decode('ascii').split()
+    except UnicodeDecodeError as error:
+        raise ValueError('OpenSSL static pkg-config output is not ASCII') from error
+    require(1 <= len(tokens) <= 64, 'OpenSSL static closure token count differs')
+    arguments, libraries = [], []
+    for token in tokens:
+        if token.startswith('-L'):
+            directory = token[2:]
+            require(directory in OPENSSL_LINK_DIRECTORIES, 'OpenSSL static search directory differs')
+            arguments.extend(('-L', 'native=' + directory))
+            continue
+        if token == '-pthread':
+            name = 'pthread'
+        elif token.startswith('-l:lib') and token.endswith('.a'):
+            name = token[6:-2]
+        elif token.startswith('-l'):
+            name = token[2:]
+        else:
+            raise ValueError('unexpected OpenSSL static link option: ' + token)
+        require(name in OPENSSL_LINK_LIBRARIES, 'unexpected OpenSSL static library: ' + name)
+        libraries.append(name)
+        arguments.extend(('-l', 'static:+verbatim=lib' + name + '.a'))
+    require(libraries.count('ssl') == libraries.count('crypto') == 1 and
+            libraries.index('ssl') < libraries.index('crypto'),
+            'OpenSSL static closure lacks its ordered ssl/crypto inputs')
+    return arguments
+
+
+def validate_openssl_link(value):
+    require(isinstance(value, dict) and set(value) == {'command', 'stdout', 'stdout_sha256', 'rustc_args'} and
+            value['command'] == OPENSSL_LINK_COMMAND and isinstance(value['stdout'], str),
+            'OpenSSL static link receipt schema differs')
+    try:
+        raw = value['stdout'].encode('ascii')
+    except UnicodeEncodeError as error:
+        raise ValueError('OpenSSL static link receipt is not ASCII') from error
+    require(value['stdout_sha256'] == sha256(raw) and
+            value['rustc_args'] == openssl_link_arguments(raw),
+            'OpenSSL static link arguments differ from pkg-config closure')
+
+
+def openssl_static_link(commands):
+    _, raw, _ = commands.run('resolve system OpenSSL static link closure', OPENSSL_LINK_COMMAND, 15)
+    arguments = openssl_link_arguments(raw)
+    value = {'command': list(OPENSSL_LINK_COMMAND), 'stdout': raw.decode('ascii'),
+             'stdout_sha256': sha256(raw), 'rustc_args': arguments}
+    validate_openssl_link(value)
+    return value
 
 
 def static_helper_elf(raw):
@@ -314,13 +382,15 @@ def build_probe(checkout, work, commands, tools, consumer=None):
     target.chmod(0o555)
     helper_build = None
     if consumer is not None:
+        openssl_link = openssl_static_link(commands)
         commands.run('build dedicated static Composefs mount helper', environment +
             ['RUSTFLAGS=' + HELPER_BUILD['rustflags'], 'OPENSSL_STATIC=' + HELPER_BUILD['openssl_static'],
-             cargo, 'build', '--locked', '--release', '--bin', MOUNT_HELPER,
-             '--target', HELPER_BUILD['target'], '--manifest-path', str(manifest)] + config_args, 420)
+             cargo, 'rustc', '--locked', '--release', '--bin', MOUNT_HELPER,
+             '--target', HELPER_BUILD['target'], '--manifest-path', str(manifest)] + config_args +
+             ['--'] + openssl_link['rustc_args'], 420)
         helper_raw = reader.regular(work / 'cargo-target' / HELPER_BUILD['target'] / 'release' / MOUNT_HELPER,
                                     MAX_PROBE, contents=True, single_link=False)
-        helper_build = {**HELPER_BUILD, 'elf': static_helper_elf(helper_raw)}
+        helper_build = {**HELPER_BUILD, 'elf': static_helper_elf(helper_raw), 'openssl_link': openssl_link}
         with (work / MOUNT_HELPER).open('xb') as output:
             output.write(helper_raw)
         (work / MOUNT_HELPER).chmod(0o555)

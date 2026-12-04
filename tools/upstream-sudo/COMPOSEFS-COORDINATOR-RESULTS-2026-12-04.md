@@ -1,8 +1,9 @@
 # Protected Composefs startup coordinator — 4 December 2026
 
-Status: implementation and local verification are complete; the combined native
-run has not yet been recorded in this checkpoint. **Unchanged upstream sudo
-remains NOT_QUALIFIED.** The live production selection remains empty.
+Status: implementation and local verification are complete. The first CI
+attempt stopped while linking the static helper, before VM launch; the combined
+native result is pending. **Unchanged upstream sudo remains NOT_QUALIFIED.**
+The live production selection remains empty.
 
 This continues the verified [source-FD helper checkpoint](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md)
 at root `a99de46ab93222e2fa2916b59a33e99d5f652930` and server
@@ -51,8 +52,12 @@ The waiting child is a live direct child with the selected native UID/GID in
 all identity slots, the selected groups, no active or inheritable/ambient
 capabilities, and the matching user and mount namespaces. Its owner remains
 armed through preparation and Server construction, transferring ownership only
-after the exact final readiness byte is sent. Failure cleanup is explicit on
-paths that call `exit`, and retirement is bounded.
+after the exact final readiness byte is sent. Coordinator-owned terminal paths
+explicitly retire this guard before exiting, with bounded retirement. A terminal
+failure inside the nested capture transaction exits directly without guard
+unwinding. The fixture arms the waiting child's parent-death signal after its ID
+drop and independently verifies bounded retirement and reaping from its outer
+supervisor; the readiness socket also has an EOF failure path.
 
 After the helper is reaped, the coordinator rechecks held objects and ancestry,
 then retires its temporary root-granted descriptors. The existing
@@ -108,12 +113,19 @@ contains source-bound receipts and compact logs:
 | Coordinator process/protocol/child controls | 71 passed |
 | Existing modeled startup owner | 25 passed |
 | Startup fixture/contracts | 33 passed |
-| VM contracts | 19 passed; 1 existing runtime-loader prerequisite skip |
+| VM contracts after static-link correction | 22 passed; 1 existing runtime-loader prerequisite skip |
 | Dedicated-helper source-FD contracts | 18 passed; 1 local ptrace prerequisite skip |
 | Rust helper contracts | 2 passed |
 | Actual helper ordinary refusals | 13 passed |
 | Integrated consumer build and ordinary refusal | Passed |
 | Full production translation-unit syntax | Main, Server, coordinator and owner passed |
+| Actual Ubuntu archive through Cargo | Dependency-local link failure reproduced; final-target static link and execution passed |
+
+The initial helper and transport receipts retain their original source hashes
+and results. The [static-link correction receipt](local-evidence/composefs-coordinator-2026-12-04/local/static-link/receipt.json)
+binds the changed build inputs, 23-test VM suite and focused actual archive
+regression. These local records do not substitute for the corrected full native
+run.
 
 The local coordinator tests execute real process, descriptor, ELF, environment,
 deadline, readiness and child-identity operations with an explicitly modeled
@@ -124,8 +136,10 @@ native VM gate.
 
 The native fixture retains the actual `StartupDirectories` pair across the
 parent/child split using a small real kernel OverlayFS assembly. The child
-retires its copy before readiness. The existing instance namespace uses the
-same recursive slave propagation as main. The fixture then invokes the real
+retires its copy before readiness. The existing instance namespace performs the
+same `MS_SLAVE | MS_REC` operation as main. Its outer supervisor has already
+made the test mounts recursively private, so this does not qualify a live
+shared-master/slave propagation topology. The fixture then invokes the real
 coordinator and dedicated helper without a production callback or tracer in
 the coordinator path.
 
@@ -149,6 +163,34 @@ Authority VM input format 3 binds the helper bytes and build contract. The new
 guest and host receipts, alongside the preceding four component outcomes.
 Complete cleanup and unchanged sources, binaries, runtime and host mounts remain
 mandatory. All broader qualification flags remain false.
+
+## Native attempt 1: static link prerequisite
+
+Root source `94c4cb1aa6da03b068c53ffaf4d32dcb3bb45c1c`, tree
+`bc09abd0de2426aa7d08a2d6470d2b5aa864874f`, used server `6d1fc484d19184afdd87e8ececa3ca3bdf460002`
+in [run 47443062762](https://github.com/burdettadam/darling/actions/runs/47443062762),
+attempt 1, job `145425514544`. The contract checks and production-linked C++
+consumer build passed. Building the dedicated static helper then failed with
+undefined `jent_*` symbols from the runner's static OpenSSL archive. The VM was
+not launched and none of the native component outcomes was obtained. The failed
+attempt's exact compiler diagnostics and source provenance are preserved in the
+[attempt evidence](local-evidence/composefs-coordinator-2026-12-04/attempt-1/).
+
+The correction installs the declared jitterentropy development prerequisite and
+queries `pkg-config --static --libs openssl`. The pinned Rust pkg-config adapter
+emits the named archive as a dependency-local link argument; that argument did
+not reach the final helper executable. The builder now converts the bounded
+declared closure to ordered static native-library arguments on the final
+`cargo rustc` target. Its receipt records the command, exact output/hash and
+argument vector. Dependency pins, strict mounting policy and final ELF checks
+remain unchanged. The [jitterentropy notice](COMPOSEFS-JITTERENTROPY-NOTICE.txt)
+preserves the package's copyright and offered BSD license terms.
+
+A minimal real Cargo dependency using Ubuntu's actual jitterentropy archive
+reproduces the unresolved `jent_version` failure, then links and executes with
+the final-target native argument. The resulting test binary passes the same
+static ELF validator. This is a focused unprivileged link regression; the full
+Ubuntu helper build and native mounting remain the next CI gate.
 
 ## Remaining qualification
 
