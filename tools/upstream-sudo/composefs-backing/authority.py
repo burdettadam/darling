@@ -182,7 +182,7 @@ def namespace_run(root, fixture, uid, gid):
         inherited, inherited_mount = backing.private_proc(result)
         probe = backing.Probe(fixture['probe'], fixture['runtime'], result['commands'])
         profile = probe.call('profile')
-        require(profile['profile']['production_activation'] is False, 'upstream helper selected production activation')
+        require(profile.get('production_activation') is False, 'upstream helper selected production activation')
         repo = root / 'repository'
         generations = fixture['generations']
         built = probe.call('build', repo, generations['a']['tree'], generations['b']['tree'])

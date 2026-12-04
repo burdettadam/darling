@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 
 HERE = Path(__file__).resolve().parent
@@ -55,6 +56,41 @@ def receipt(value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_authority_consumes_the_flat_profile_before_building(self):
+        controller = api.authority_controller()
+        # Actual profile response recorded in fork run 47414213223; only the
+        # build command nests these fields under "profile" (probe/src/main.rs).
+        profile = {'command': 'profile', 'schema': 1, 'ok': True,
+            'composefs_commit': api.UPSTREAM_REV, 'composefs_version': '0.10.1',
+            'composefs_optional_features': [], 'content_verity': 'require',
+            'fsverity_algorithm': 'fsverity-sha256-12', 'fsverity_block_size': 4096,
+            'hardlinks': 'tracked', 'image_format': 'v1', 'integrity_policy': 'explicit-enabled',
+            'pre_6_15': False, 'rhel9': False, 'target': 'x86_64-unknown-linux-gnu',
+            'production_activation': False}
+        root = Path('/unused-composefs-profile-contract')
+        fixture = {'probe': root / 'probe', 'runtime': {},
+                   'generations': {label: {'tree': root / label} for label in ('a', 'b')}}
+        for activation in (False, True, None, 0):
+            value = dict(profile)
+            if activation is None:
+                del value['production_activation']
+            else:
+                value['production_activation'] = activation
+            probe = Mock()
+            probe.call.side_effect = [value, ValueError('test stopped before native build')]
+            with self.subTest(activation=activation), \
+                    patch.object(controller.backing, 'private_proc', return_value=(None, None)), \
+                    patch.object(controller.backing, 'Probe', return_value=probe), \
+                    patch.object(controller.os, 'waitpid', side_effect=ChildProcessError):
+                result = controller.namespace_run(root, fixture, 1001, 1001)
+            allowed = activation is False
+            self.assertEqual([call.args[0] for call in probe.call.call_args_list],
+                             ['profile', 'build'] if allowed else ['profile'])
+            self.assertEqual(result['error'], 'ValueError: ' + ('test stopped before native build'
+                if allowed else 'upstream helper selected production activation'))
+            self.assertFalse(result['authority_joined'])
+            self.assertFalse(result['runtime_admitted'])
+
     def test_native_schema_remains_accepted(self):
         value = contract()
         api.validate_contract(value)
