@@ -23,8 +23,17 @@ against upstream GC. See the [startup evidence index](local-evidence/composefs-s
 Local strict consumer compilation, ordinary refusals, 25 explicit-model startup
 ownership checks and direct syntax checks of all three affected production
 translation units pass. The VM/receipt contracts pass 15 tests with one existing
-local loader-precondition skip; 13 staged protocol/lifecycle contracts pass.
-Native execution of this new lifecycle is pending at this source checkpoint.
+local loader-precondition skip. The staged protocol/lifecycle suite now passes
+19 tests, including six exact authored-size partition controls.
+
+The first native attempt at root `e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4`,
+[run 47423135236](https://github.com/burdettadam/darling/actions/runs/47423135236),
+failed before starting the first lifecycle actor: the reused comparison helper
+required a 4 MiB shared object, while the authority fixture authors 64 KiB.
+This checkpoint binds that check to the equal, positive, explicitly authored
+sizes for both generations. The new regression reproduces the failure against
+the frozen original source and passes after correction. The server source is
+unchanged. Native execution of the corrected lifecycle remains pending.
 The original authority/capture controls remain in the same workflow, and a
 completed run now additionally requires `startup_owner_joined` at every receipt
 layer. The installed-helper/source-FD-only production contract, trusted selector,
@@ -275,9 +284,12 @@ transfer batch size are independent. Do not replay completed old uploads, the
 The startup server publication is complete at
 `dba11441cdbdeced260b75237bc22e10b6c6ecbc`; its verified journal is
 `publish-composefs-startup-server` under `/workspace/scratch/4008a53b65c5`.
-This matching root source checkpoint uses `publish-composefs-startup-root`.
-Read its journal and the live branch head before resuming publication. The
-new native attempt must bind this root and its exact server gitlink.
+The matching original root source is
+`e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4`, with completed journal
+`publish-composefs-startup-root`. This authored-size correction uses
+`publish-composefs-startup-partition-root`. Read its journal and the live branch
+head before resuming publication. The next native attempt must bind the corrected
+root and the unchanged exact server gitlink; preserve the failed first attempt.
 
 The preceding capture/drop source publications are complete: server
 `49bbe701d0b12df9a74fff9b4d27a5035c7d55d2` and root

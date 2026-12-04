@@ -1,0 +1,112 @@
+{
+  "all_passed": true,
+  "baseline_root": "e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling",
+      "elapsed_seconds": 0.437,
+      "returncode": 0,
+      "stderr": "test_authored_generations_must_agree_before_shared_size_is_accepted (__main__.AuthoredObjectPartition.test_authored_generations_must_agree_before_shared_size_is_accepted) ... ok\ntest_both_actual_authorship_profiles_keep_exact_shared_size (__main__.AuthoredObjectPartition.test_both_actual_authorship_profiles_keep_exact_shared_size) ... ok\ntest_one_unique_object_per_generation_remains_required (__main__.AuthoredObjectPartition.test_one_unique_object_per_generation_remains_required) ... ok\ntest_other_profile_size_is_not_an_allowlist_fallback (__main__.AuthoredObjectPartition.test_other_profile_size_is_not_an_allowlist_fallback) ... ok\ntest_reported_object_size_still_requires_matching_native_observation (__main__.AuthoredObjectPartition.test_reported_object_size_still_requires_matching_native_observation) ... ok\ntest_shared_expectations_must_be_positive_integers (__main__.AuthoredObjectPartition.test_shared_expectations_must_be_positive_integers) ... ok\ntest_deadline_kills_and_reaps_unresponsive_actor (__main__.BoundedProtocol.test_deadline_kills_and_reaps_unresponsive_actor) ... ok\ntest_output_bound_also_covers_stderr (__main__.BoundedProtocol.test_output_bound_also_covers_stderr) ... ok\ntest_staged_exchange_and_terminal_reap (__main__.BoundedProtocol.test_staged_exchange_and_terminal_reap) ... ok\ntest_terminal_stdout_is_not_silently_ignored (__main__.BoundedProtocol.test_terminal_stdout_is_not_silently_ignored) ... ok\ntest_capture_requires_source_fd_gate_and_namespace_continuity (__main__.EvidenceContract.test_capture_requires_source_fd_gate_and_namespace_continuity) ... ok\ntest_complete_lifecycle_has_only_bounded_component_join (__main__.EvidenceContract.test_complete_lifecycle_has_only_bounded_component_join) ... ok\ntest_gc_and_reaping_are_required_even_after_successful_handoff (__main__.EvidenceContract.test_gc_and_reaping_are_required_even_after_successful_handoff) ... ok\ntest_helper_refusal_requires_exact_closed_child_receipt (__main__.EvidenceContract.test_helper_refusal_requires_exact_closed_child_receipt) ... ok\ntest_missing_case_and_wrong_terminal_status_are_refused (__main__.EvidenceContract.test_missing_case_and_wrong_terminal_status_are_refused) ... ok\ntest_namespace_pin_cannot_be_treated_as_retired_while_open (__main__.EvidenceContract.test_namespace_pin_cannot_be_treated_as_retired_while_open) ... ok\ntest_qualification_fields_require_literal_false_at_both_levels (__main__.EvidenceContract.test_qualification_fields_require_literal_false_at_both_levels) ... ok\ntest_selected_entry_count_and_real_child_denial_cannot_be_dropped (__main__.EvidenceContract.test_selected_entry_count_and_real_child_denial_cannot_be_dropped) ... ok\ntest_terminal_failure_never_publishes_owner_readiness (__main__.EvidenceContract.test_terminal_failure_never_publishes_owner_readiness) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.230s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/upstream-sudo/composefs-backing/run.py",
+        "tools/upstream-sudo/composefs-backing/test-startup-contract.py"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling",
+      "elapsed_seconds": 0.034,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "diagnosis": "The shared partition helper hard-coded the original backing comparison shared payload at4MiB. Authority startup reuses that helper with authored shared payload64KiB, causing refusal before Actor creation. Fixed matching to equal positive integer shared sizes from both independently authored fixture generations; no size allowlist or partition gate removed.",
+  "diff_sha256": "823ca76efd74b4c1da30058a202cb9a154b84f6fc98e66934595f76fa0dcbf9f",
+  "existing_native_external_partition": {
+    "a_only": {
+      "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": 4096
+    },
+    "b_only": {
+      "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": 8192
+    },
+    "path": "tools/upstream-sudo/local-evidence/composefs-capture-2026-12-04/attempt-1/guest/native.json",
+    "scope": "prior passing capture/drop receipt verifies these authority payloads are external objects; not startup-owner qualification",
+    "sha256": "13e64041972ffb1113a4c0fe00473be2caaaee5608e054b238d0c1b11586ec19",
+    "shared": {
+      "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": 16408,
+      "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": 65536
+    }
+  },
+  "kind": "composefs-startup-partition-followup",
+  "regression_proof": {
+    "baseline_defect_reproduced": true,
+    "baseline_root": "e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4",
+    "baseline_run_sha256": "a72ac6743743880ac30c02ea285028dee57770be2d9dfb02a551b0e8e472242f",
+    "commands": [
+      {
+        "argv": [
+          "python3",
+          "-I",
+          "-B",
+          "-c",
+          "import pathlib, runpy, subprocess, sys, types, unittest\nroot = pathlib.Path('/workspace/scratch/4008a53b65c5/darling')\ncommit = 'e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4'\nrelative = 'tools/upstream-sudo/composefs-backing/run.py'\nnamespace = runpy.run_path(str(root / 'tools/upstream-sudo/composefs-backing/test-startup-contract.py'), run_name='partition_regression')\nfrozen = types.ModuleType('composefs_frozen_partition')\nfrozen.__file__ = str(root / relative)\nraw = subprocess.run(['git', 'show', commit + ':' + relative], cwd=root, capture_output=True, check=True).stdout\nexec(compile(raw, commit + ':' + relative, 'exec'), frozen.__dict__)\nnamespace['api'].backing = frozen\nsuite = unittest.TestSuite([namespace['AuthoredObjectPartition']('test_both_actual_authorship_profiles_keep_exact_shared_size')])\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() else 1)\n"
+        ],
+        "cwd": "/workspace/scratch/4008a53b65c5/darling",
+        "elapsed_seconds": 0.35,
+        "returncode": 1,
+        "stderr": "test_both_actual_authorship_profiles_keep_exact_shared_size (partition_regression.AuthoredObjectPartition.test_both_actual_authorship_profiles_keep_exact_shared_size) ... \n  test_both_actual_authorship_profiles_keep_exact_shared_size (partition_regression.AuthoredObjectPartition.test_both_actual_authorship_profiles_keep_exact_shared_size) (authority=True) ... ERROR\n\n======================================================================\nERROR: test_both_actual_authorship_profiles_keep_exact_shared_size (partition_regression.AuthoredObjectPartition.test_both_actual_authorship_profiles_keep_exact_shared_size) (authority=True)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/test-startup-contract.py\", line 251, in test_both_actual_authorship_profiles_keep_exact_shared_size\n    result = self.partition(self.inputs(authority))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/test-startup-contract.py\", line 246, in partition\n    return api.backing.partition(repo, built, fixture)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4:tools/upstream-sudo/composefs-backing/run.py\", line 200, in partition\n  File \"/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/image-generation-native/native.py\", line 41, in require\n    raise ValueError(message)\nValueError: external fixture object sizes differ\n\n----------------------------------------------------------------------\nRan 1 test in 0.109s\n\nFAILED (errors=1)\n",
+        "stdout": ""
+      },
+      {
+        "argv": [
+          "python3",
+          "-I",
+          "-B",
+          "tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+          "-v"
+        ],
+        "cwd": "/workspace/scratch/4008a53b65c5/darling",
+        "elapsed_seconds": 0.485,
+        "returncode": 0,
+        "stderr": "test_authored_generations_must_agree_before_shared_size_is_accepted (__main__.AuthoredObjectPartition.test_authored_generations_must_agree_before_shared_size_is_accepted) ... ok\ntest_both_actual_authorship_profiles_keep_exact_shared_size (__main__.AuthoredObjectPartition.test_both_actual_authorship_profiles_keep_exact_shared_size) ... ok\ntest_one_unique_object_per_generation_remains_required (__main__.AuthoredObjectPartition.test_one_unique_object_per_generation_remains_required) ... ok\ntest_other_profile_size_is_not_an_allowlist_fallback (__main__.AuthoredObjectPartition.test_other_profile_size_is_not_an_allowlist_fallback) ... ok\ntest_reported_object_size_still_requires_matching_native_observation (__main__.AuthoredObjectPartition.test_reported_object_size_still_requires_matching_native_observation) ... ok\ntest_shared_expectations_must_be_positive_integers (__main__.AuthoredObjectPartition.test_shared_expectations_must_be_positive_integers) ... ok\ntest_deadline_kills_and_reaps_unresponsive_actor (__main__.BoundedProtocol.test_deadline_kills_and_reaps_unresponsive_actor) ... ok\ntest_output_bound_also_covers_stderr (__main__.BoundedProtocol.test_output_bound_also_covers_stderr) ... ok\ntest_staged_exchange_and_terminal_reap (__main__.BoundedProtocol.test_staged_exchange_and_terminal_reap) ... ok\ntest_terminal_stdout_is_not_silently_ignored (__main__.BoundedProtocol.test_terminal_stdout_is_not_silently_ignored) ... ok\ntest_capture_requires_source_fd_gate_and_namespace_continuity (__main__.EvidenceContract.test_capture_requires_source_fd_gate_and_namespace_continuity) ... ok\ntest_complete_lifecycle_has_only_bounded_component_join (__main__.EvidenceContract.test_complete_lifecycle_has_only_bounded_component_join) ... ok\ntest_gc_and_reaping_are_required_even_after_successful_handoff (__main__.EvidenceContract.test_gc_and_reaping_are_required_even_after_successful_handoff) ... ok\ntest_helper_refusal_requires_exact_closed_child_receipt (__main__.EvidenceContract.test_helper_refusal_requires_exact_closed_child_receipt) ... ok\ntest_missing_case_and_wrong_terminal_status_are_refused (__main__.EvidenceContract.test_missing_case_and_wrong_terminal_status_are_refused) ... ok\ntest_namespace_pin_cannot_be_treated_as_retired_while_open (__main__.EvidenceContract.test_namespace_pin_cannot_be_treated_as_retired_while_open) ... ok\ntest_qualification_fields_require_literal_false_at_both_levels (__main__.EvidenceContract.test_qualification_fields_require_literal_false_at_both_levels) ... ok\ntest_selected_entry_count_and_real_child_denial_cannot_be_dropped (__main__.EvidenceContract.test_selected_entry_count_and_real_child_denial_cannot_be_dropped) ... ok\ntest_terminal_failure_never_publishes_owner_readiness (__main__.EvidenceContract.test_terminal_failure_never_publishes_owner_readiness) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.228s\n\nOK\n",
+        "stdout": ""
+      }
+    ],
+    "fixed_source_unchanged": true,
+    "fixed_suite_passed": true,
+    "scope": "The new exact-size regression against immutable published run.py, then the same focused suite against fixed working sources; no worktree rollback or native mounts.",
+    "source_sha256_after": {
+      "tools/upstream-sudo/composefs-backing/fixture.py": "b481473c79f7fb957c481f3dafb7fc90c8f4f14d7eab20e7c96bc29fb8cf9ff6",
+      "tools/upstream-sudo/composefs-backing/run.py": "20efd69b613d57a9def46c3e27264079f3668a8ab85471dfbf93b47b6760b643",
+      "tools/upstream-sudo/composefs-backing/startup.py": "2a7118b5e222a2d0dfd72abe49d885e6c34d32087d624a1cc4caa2a8bf40dd97",
+      "tools/upstream-sudo/composefs-backing/test-startup-contract.py": "38729f804d18ea0bef5dcc408fe8ae000f88392a43fe97f5ff5fa7f13a9eb59a"
+    }
+  },
+  "schema": 1,
+  "scope": "source-bound authored-size and partition regression controls; protected file observation is modeled; no native mount or guest qualification",
+  "source_sha256_after": {
+    "tools/upstream-sudo/composefs-backing/fixture.py": "b481473c79f7fb957c481f3dafb7fc90c8f4f14d7eab20e7c96bc29fb8cf9ff6",
+    "tools/upstream-sudo/composefs-backing/run.py": "20efd69b613d57a9def46c3e27264079f3668a8ab85471dfbf93b47b6760b643",
+    "tools/upstream-sudo/composefs-backing/startup.py": "2a7118b5e222a2d0dfd72abe49d885e6c34d32087d624a1cc4caa2a8bf40dd97",
+    "tools/upstream-sudo/composefs-backing/test-startup-contract.py": "38729f804d18ea0bef5dcc408fe8ae000f88392a43fe97f5ff5fa7f13a9eb59a"
+  },
+  "source_sha256_before": {
+    "tools/upstream-sudo/composefs-backing/fixture.py": "b481473c79f7fb957c481f3dafb7fc90c8f4f14d7eab20e7c96bc29fb8cf9ff6",
+    "tools/upstream-sudo/composefs-backing/run.py": "20efd69b613d57a9def46c3e27264079f3668a8ab85471dfbf93b47b6760b643",
+    "tools/upstream-sudo/composefs-backing/startup.py": "2a7118b5e222a2d0dfd72abe49d885e6c34d32087d624a1cc4caa2a8bf40dd97",
+    "tools/upstream-sudo/composefs-backing/test-startup-contract.py": "38729f804d18ea0bef5dcc408fe8ae000f88392a43fe97f5ff5fa7f13a9eb59a"
+  },
+  "source_stable": true
+}

@@ -22,6 +22,14 @@ The implemented server is `dba11441cdbdeced260b75237bc22e10b6c6ecbc`, tree
   hashes. The VM/receipt suite passes 15 tests, with its existing root-owned-loader
   precondition skip; the separate staged protocol/lifecycle contract suite passes
   13 tests. These tests do not mount native images or qualify guest execution.
+- `local/partition-followup.json` records the six added authored-size regression
+  controls and all 19 passing startup contract tests. The new both-profile test
+  fails specifically for the authority fixture against immutable root
+  `e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4`, then passes with the corrected helper.
+  Both generations must declare the same positive shared size, and the actual
+  common object must match it; object size and partition cardinality checks
+  remain required. Protected native file observation is modeled in this local
+  regression, and its scope does not extend to native mounts or collection.
 - `local/real-tu-syntax/receipt.json` records direct syntax compilation of the
   actual `darlingserver.cpp` and `server.cpp` production translation units with
   real production headers and freshly generated current RPC/config/rtsig inputs.
@@ -50,7 +58,23 @@ required references retire while preserving the other generation and shared
 data. The observer stays outside the tested instance namespace. The process,
 descriptor, mount and nested/outer fixture cleanup are part of the result.
 
-Native execution is pending at this implementation checkpoint. The production
+## First native attempt
+
+[Run 47423135236](https://github.com/burdettadam/darling/actions/runs/47423135236),
+job `145356609140`, at root `e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4`
+failed with `ValueError: external fixture object sizes differ` before launching
+the first startup actor. The upstream image build succeeded with the authored
+64 KiB shared object and 4096/8192-byte unique objects. The reused partition
+helper still required the original comparison fixture's 4 MiB shared size.
+The narrow correction above preserves exact fixture binding and all other gates.
+The original failed outcome is retained in [attempt-1](attempt-1/verification.json)
+separately from the corrected source. Recovery verifies 37 root and 79 server
+inputs against exact Git objects and reconciles all seven guest output hashes.
+The original 466/205/273 assertion controls and 20 sibling denials passed, and
+outer cleanup and source stability passed. All three combined join fields
+remain false because the lifecycle did not execute.
+
+Native execution of the corrected lifecycle is pending. The production
 selection is still empty, and the installed-helper/source-FD-only contract,
 complete Darling guest startup, authenticated guest routing and unchanged sudo
 remain unqualified. Every wider qualification field remains false.

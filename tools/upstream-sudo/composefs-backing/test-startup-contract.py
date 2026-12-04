@@ -5,7 +5,9 @@ import importlib.util
 from pathlib import Path
 import signal
 import sys
+from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 
 HERE = Path(__file__).resolve().parent
@@ -198,6 +200,97 @@ class BoundedProtocol(unittest.TestCase):
         finally:
             actor.close()
         self.assertTrue(actor.reaped)
+
+
+class AuthoredObjectPartition(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Use the actual authorship sizes for both existing profiles. Only the
+        # protected native file observation is modeled: these tests do not
+        # qualify root ownership, fs-verity, Composefs or upstream collection.
+        cls.fixtures = {}
+        for authority in (False, True):
+            rows = {}
+            for generation in ('a', 'b'):
+                unused_policy, unused_bytes, expected = api.backing.fixture_module.authored(
+                    b'inert partition fixture', generation, authority=authority)
+                rows[generation] = {'expected': expected}
+            cls.fixtures[authority] = {'generations': rows}
+
+    def inputs(self, authority):
+        fixture = copy.deepcopy(self.fixtures[authority])
+        repo = Path('/model-composefs-repository')
+        images, native_sizes = {}, {}
+        for generation, unique_digest, unique_path in (
+                ('a', '1' * 64, api.backing.fixture_module.A_ONLY),
+                ('b', '2' * 64, api.backing.fixture_module.B_ONLY)):
+            expected = fixture['generations'][generation]['expected']
+            objects = []
+            for digest, relative in ((unique_digest, unique_path), ('3' * 64, api.backing.fixture_module.SHARED)):
+                path = str(repo / 'objects' / digest[:2] / digest[2:])
+                objects.append({'digest': digest, 'path': path, 'size': expected[relative]['size']})
+                native_sizes[path] = expected[relative]['size']
+            digest = generation * 64
+            images[generation] = {'digest': digest, 'ref': generation,
+                'format': {'composefs_version': 1, 'erofs_block_size': 4096},
+                'object_path': str(repo / 'objects' / digest[:2] / digest[2:]), 'objects': objects,
+                'verity': {'digest': digest, 'descriptor_version': 1, 'hash_algorithm': 'sha256',
+                    'block_size': 4096, 'salt_size': 0, 'descriptor_digest_matches': True}}
+        return repo, {'images': images}, fixture, native_sizes
+
+    def partition(self, inputs):
+        repo, built, fixture, native_sizes = inputs
+        def observed(unused_repo, path):
+            return SimpleNamespace(lstat=lambda: SimpleNamespace(st_size=native_sizes[path]))
+        with mock.patch.object(api.backing, 'object_path', side_effect=observed):
+            return api.backing.partition(repo, built, fixture)
+
+    def test_both_actual_authorship_profiles_keep_exact_shared_size(self):
+        for authority, expected in ((False, 4 * 1024**2), (True, 64 * 1024)):
+            with self.subTest(authority=authority):
+                result = self.partition(self.inputs(authority))
+                self.assertEqual([row['size'] for row in result['shared']], [expected])
+                self.assertEqual(result['distinct_external_objects'], 3)
+                self.assertEqual(result['per_generation_external_objects'], {'a': 2, 'b': 2})
+
+    def test_authored_generations_must_agree_before_shared_size_is_accepted(self):
+        for authority in (False, True):
+            inputs = self.inputs(authority)
+            inputs[2]['generations']['b']['expected'][api.backing.fixture_module.SHARED]['size'] += 1
+            with self.subTest(authority=authority), self.assertRaisesRegex(ValueError, 'authored shared fixture sizes differ'):
+                self.partition(inputs)
+
+    def test_other_profile_size_is_not_an_allowlist_fallback(self):
+        for authority, wrong_size in ((False, 64 * 1024), (True, 4 * 1024**2)):
+            inputs = self.inputs(authority)
+            for generation in ('a', 'b'):
+                inputs[2]['generations'][generation]['expected'][api.backing.fixture_module.SHARED]['size'] = wrong_size
+            with self.subTest(authority=authority), self.assertRaisesRegex(ValueError, 'external fixture object sizes differ'):
+                self.partition(inputs)
+
+    def test_shared_expectations_must_be_positive_integers(self):
+        for substitute in (0, -1, True, '65536'):
+            inputs = self.inputs(True)
+            for generation in ('a', 'b'):
+                inputs[2]['generations'][generation]['expected'][api.backing.fixture_module.SHARED]['size'] = substitute
+            with self.subTest(value=substitute), self.assertRaisesRegex(ValueError, 'authored shared fixture sizes differ'):
+                self.partition(inputs)
+
+    def test_reported_object_size_still_requires_matching_native_observation(self):
+        inputs = self.inputs(True)
+        common = inputs[1]['images']['a']['objects'][1]
+        inputs[3][common['path']] += 1
+        with self.assertRaisesRegex(ValueError, 'external object size differs'):
+            self.partition(inputs)
+
+    def test_one_unique_object_per_generation_remains_required(self):
+        inputs = self.inputs(True)
+        extra = copy.deepcopy(inputs[1]['images']['a']['objects'][0])
+        extra.update(digest='4' * 64, path=str(inputs[0] / 'objects' / '44' / ('4' * 62)))
+        inputs[1]['images']['a']['objects'].append(extra)
+        inputs[3][extra['path']] = extra['size']
+        with self.assertRaisesRegex(ValueError, 'external object sharing partition differs'):
+            self.partition(inputs)
 
 
 if __name__ == '__main__':

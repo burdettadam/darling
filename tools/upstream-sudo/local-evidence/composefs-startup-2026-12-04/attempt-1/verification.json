@@ -1,0 +1,429 @@
+{
+  "actors": {
+    "actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 466,
+        "cross_generation_refused": true,
+        "descriptors_retired": true,
+        "entry_counts": [
+          12,
+          12
+        ],
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 2,
+        "native_fid_collision_observed": true,
+        "old_description_lifetime": true,
+        "policy_only_isolation": true,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "capture_drop_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 273,
+        "descriptors_retired": true,
+        "entry_count": 12,
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 1,
+        "native_transition_completed": true,
+        "production_startup": false,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true,
+        "signal_mask_restored": true
+      },
+      "retained_descriptors": 1,
+      "same_uid_siblings": 1,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "confinement_loss_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "observations": {
+        "checks": 205,
+        "confinement_loss_refused": true,
+        "descriptors_retired": true,
+        "runtime_admitted": false,
+        "sticky_withdrawal": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    }
+  },
+  "authority_joined": false,
+  "authority_source_digest": "86928e3031a57c59533fb8f6c0c0060d122f666d0127999b6db266854d46b93b",
+  "binaries_preserved": false,
+  "capture_drop_joined": false,
+  "cleanup": {
+    "all_children_reaped": true,
+    "outer_mounts_unchanged": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true,
+    "root_fixture_removed": true
+  },
+  "consumer_sha256": "3fff2319c506c4fbcce34401e3b53fd5a0e23a83ce58750d706d01435d1b9a76",
+  "format": 1,
+  "frozen_validator_checks": {
+    "actor_validated": true,
+    "capture_drop_actor_validated": true,
+    "confinement_loss_actor_validated": true,
+    "contract_validated": true,
+    "cross_layer_bindings_validated": true,
+    "native_receipt_validated": true,
+    "source": "116 hash-verified source files reconstructed from exact Git objects; no current working-tree validators used",
+    "source_membership_validated": true,
+    "startup_failure_preserved_without_validation_as_success": true,
+    "startup_lifecycle_validated": false
+  },
+  "full_job_log_preserved": false,
+  "guest_status": "failed",
+  "guest_stdout_and_stderr_match_report": true,
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 18314,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "a6cf31c675b4353590300bab44e649f9bc1e215ab9a479a563271ebf46088009",
+      "transport_match": true
+    },
+    {
+      "bytes": 42481,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "f2a69f4ba501e40aafedb922192615254f1e36e120c70a15755f5d5d1ca9873d",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 15623,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "aec19046079952d9949e2b4d2f8555d6e33ae811432e9e5f72d94d9f30361b3b",
+      "transport_match": true
+    },
+    {
+      "bytes": 15623,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "aec19046079952d9949e2b4d2f8555d6e33ae811432e9e5f72d94d9f30361b3b",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    }
+  ],
+  "host_cleanup": {
+    "host_mounts_unchanged": true,
+    "preparation_cleanup_observed": true,
+    "qemu_process_reaped": true
+  },
+  "host_status": "failed",
+  "inventory_comparison": "Exact original UTF-8 JSON bytes and final newline compared in the decoded GitHub job log.",
+  "inventory_deduplication": [
+    {
+      "bytes": 15623,
+      "identical_originals": [
+        "sources-after.json",
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 6479,
+      "identical_originals": [
+        "tools-after.json"
+      ],
+      "preserved": "tools-before.json"
+    },
+    {
+      "bytes": 2620,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "namespace_cleanup": {
+    "all_children_reaped": true,
+    "mounts_removed": true,
+    "namespace_reaped": true,
+    "private_proc_removed": true,
+    "private_proc_verified": true
+  },
+  "native_status": "failed",
+  "observed_kernel": "7.3.7-070307-generic",
+  "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+  "preserved_files": [
+    {
+      "bytes": 1423,
+      "path": "build-report.json",
+      "sha256": "3d83e0afc244edc45abbc6acfb0dfcff59fb98cb6411be3409972e89ad08946f"
+    },
+    {
+      "bytes": 18314,
+      "guest_transport_match": true,
+      "path": "guest/guest-report.json",
+      "sha256": "a6cf31c675b4353590300bab44e649f9bc1e215ab9a479a563271ebf46088009"
+    },
+    {
+      "bytes": 42481,
+      "guest_transport_match": true,
+      "path": "guest/native.json",
+      "sha256": "f2a69f4ba501e40aafedb922192615254f1e36e120c70a15755f5d5d1ca9873d"
+    },
+    {
+      "bytes": 0,
+      "guest_transport_match": true,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2620,
+      "guest_transport_match": true,
+      "path": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    {
+      "bytes": 19412,
+      "path": "guest-input.json",
+      "sha256": "a465fc364adcf991cc2caf2ea0536a13b34edf4cc0927ab69c5a0eb49704df0e"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 19330,
+      "path": "report.json",
+      "sha256": "cc2eb9da389e13b7a1b506fd21010acbed624999a6161278c1fcc390d50abce7"
+    },
+    {
+      "bytes": 15623,
+      "path": "sources-before.json",
+      "sha256": "aec19046079952d9949e2b4d2f8555d6e33ae811432e9e5f72d94d9f30361b3b"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 2569,
+      "path": "workflow.json",
+      "sha256": "1adc5297531ae555e6cc49f7dc8e7368e0f598ecac7fe5bac871b2e000ad302b"
+    }
+  ],
+  "probe_runtime_sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3",
+  "probe_sha256": "2028acbb9938cd868ba8fd400818eb329aeaaa63f55b369df0be740b83ba0c53",
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_verification": "passed",
+  "root_commit": "e6a8091b0f1dc5b8b0e9a32c92fb027bab00b3b4",
+  "root_server_gitlink_matches": true,
+  "root_tree": "6073b94882afbf20fa2185f6af71fb72093e988e",
+  "runtime_outcome": "failed",
+  "same_uid_sibling_denials": 20,
+  "server_commit": "dba11441cdbdeced260b75237bc22e10b6c6ecbc",
+  "server_tree": "a437b4761ddd2baa7b4c4146b27ee0299463f97b",
+  "source_digest": "7866f5198827c055c64a42434911dcad7967c3c01c21d68705add2ec77c9a584",
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "root": 37,
+    "server": 79
+  },
+  "stable_inputs": {
+    "authority_source_stable": true,
+    "base_and_boot_artifacts_stable": true,
+    "consumer_stable": true,
+    "source_stable": true,
+    "tools_stable": true
+  },
+  "startup": {
+    "authority_error": "ValueError: startup lifecycle result is incomplete or expands qualification",
+    "case": "normal",
+    "case_count": 1,
+    "error": "ValueError: external fixture object sizes differ",
+    "gc_lifetime_observed": false,
+    "lifecycle_cases_completed": 0,
+    "observed_external_sizes": {
+      "a": {
+        "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": 16408,
+        "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": 4096,
+        "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": 65536
+      },
+      "b": {
+        "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": 8192,
+        "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": 16408,
+        "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": 65536
+      }
+    },
+    "startup_actor_launched": false,
+    "startup_capture_attempted": false,
+    "startup_mount_attempted": false,
+    "startup_owner_joined": false,
+    "startup_readiness_published": false,
+    "status": "failed",
+    "unreached_cases": [
+      "helper-failure",
+      "capture-failure",
+      "parent-kill",
+      "namespace-pin"
+    ],
+    "upstream_build_completed": true,
+    "wrapper_error": "ValueError: startup lifecycle case failed: normal"
+  },
+  "startup_owner_joined": false,
+  "workflow_attempt": 1,
+  "workflow_job": 145356609140,
+  "workflow_run": 47423135236,
+  "wrong_image_actor": {
+    "child_reaped": true,
+    "production_startup": false,
+    "returncode": 71,
+    "runtime_admitted": false,
+    "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+    "stdout": "",
+    "wrong_image_digest": true
+  }
+}

@@ -197,9 +197,13 @@ def partition(repo, build, fixture):
     require(len(a_only) == len(b_only) == 1 and common, 'external object sharing partition differs')
     a_row, b_row = objects['a'][next(iter(a_only))], objects['b'][next(iter(b_only))]
     shared_rows = [objects['a'][digest] for digest in sorted(common)]
+    shared_a = fixture['generations']['a']['expected'][fixture_module.SHARED]['size']
+    shared_b = fixture['generations']['b']['expected'][fixture_module.SHARED]['size']
+    require(type(shared_a) is int and type(shared_b) is int and shared_a > 0 and shared_a == shared_b,
+            'authored shared fixture sizes differ')
     require(a_row['size'] == fixture['generations']['a']['expected'][fixture_module.A_ONLY]['size'] and
             b_row['size'] == fixture['generations']['b']['expected'][fixture_module.B_ONLY]['size'] and
-            any(row['size'] == 4 * 1024**2 for row in shared_rows), 'external fixture object sizes differ')
+            any(row['size'] == shared_a for row in shared_rows), 'external fixture object sizes differ')
     return {'a_only': a_row, 'b_only': b_row, 'shared': shared_rows,
             'distinct_external_objects': len(set(objects['a']) | set(objects['b'])),
             'per_generation_external_objects': {key: len(value) for key, value in objects.items()}}
