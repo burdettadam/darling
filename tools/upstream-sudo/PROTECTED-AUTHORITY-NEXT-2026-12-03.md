@@ -46,10 +46,17 @@ qualify this native lifecycle, a full linked Darling build or guest startup.
 
 ## Next coherent implementation
 
-Close the installed-helper admission gap with an enforceable source-FD-only
-contract. The current helper's
-successful return alone does not exclude the upstream EROFS proc-path fallback;
-the fixture's external trace gate supplies that observation for its experiment.
+The [source-FD helper continuation](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md)
+closes the dependency-level fallback gap. Its fixed helper always requires the
+original EROFS descriptor. The observed native profile preserves all three
+injected errno values, refuses before fallback or attachment, releases image
+locks and repeats the existing authority/capture/lifetime/cleanup controls.
+The exact patched dependency and empty feature set are part of the build contract.
+
+The next concrete increment is the protected installed helper coordinator at
+the real parent-only startup point, using the existing typed capture/drop owner.
+The investigation executable remains a component adapter with caller paths and
+authoring/GC commands; it is not an installed production admission API.
 Keep upstream `Repo::mount_digest`, image storage and GC responsible for mount
 composition, the content store and collection.
 

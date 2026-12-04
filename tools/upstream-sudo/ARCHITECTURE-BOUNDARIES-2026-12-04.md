@@ -128,10 +128,18 @@ The corrected native profile passes all five lifecycle cases and required
 fixture retirement. The linked report preserves both earlier failed attempts
 and the exact successful source and receipts.
 
-Installed production mounting still needs an enforceable source-FD-only contract,
+The [source-FD continuation](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md) adds and
+requires an opt-in policy in the exact pinned upstream dependency. It preserves
+the original image descriptor and returns rejected EROFS source-FD calls before
+mount creation or a proc-path retry. The native run verifies exact injected
+`EINVAL`, `EOPNOTSUPP` and `EIO`, descriptor and image-lock retirement, and all five
+existing lifetimes with the strict helper. The full upstream-plus-patch inventory
+and Cargo path resolution are bound to the executed binary.
+
+Installed production mounting still needs a fixed protected helper coordinator,
 protected ancestry/runtime ownership and trusted policy/image selection. The
-current helper can fall back to a proc pathname, so helper success alone does
-not establish that contract. Namespace lifetime extends through the last process
+investigation helper's enforced policy does not itself install or admit that
+production route. Namespace lifetime extends through the last process
 or external reference; closing the authority root alone is not an early-GC grant.
 A second namespace transition would require preserving or rebinding existing
 mount identity provenance. A persistent privileged supervisor needs a concrete

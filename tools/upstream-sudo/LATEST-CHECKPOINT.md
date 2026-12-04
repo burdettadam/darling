@@ -10,7 +10,7 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
-The next helper component is implemented: a small attributed patch against
+The strict helper component is implemented and passes its native profile: a small attributed patch against
 Composefs `9e20e108876790b34500e24607a76ff2e5377fc5` adds an opt-in requirement
 for the original EROFS source descriptor. The fixed helper always selects it;
 `EINVAL` and `EOPNOTSUPP` preserve their original errno before a proc-path retry
@@ -25,15 +25,41 @@ VM contract checks (one further existing runtime-loader prerequisite skip),
 twenty-eight startup controls and fifteen source-FD controls (one further local
 ptrace prerequisite skip) pass. The staged local build reaches the unchanged
 host-runtime ownership refusal; native runtime packaging remains a CI gate.
-Three required native injected errno controls and a fourth
-`source_fd_contract_joined` receipt outcome are ready to run with the full
-existing authority/capture/drop/five-case lifecycle profile. **This source
-checkpoint does not yet record that new native run.** Preserve any failed
-attempt and finish recovery/verification before promoting its component outcome.
+The exact published source `5b3aa9f98295c49d72217915aa030b249ac6a569`, tree
+`a36b7e9d3151984a06c9d6b0a064957034a485d5`, passes
+[run 47433821856](https://github.com/burdettadam/darling/actions/runs/47433821856),
+attempt 1, job `145393762332`, on observed Linux `7.3.7-070307-generic`.
+The three actual injected source-FD errors preserve `EINVAL` (22),
+`EOPNOTSUPP` (95) and `EIO` (5), each returning helper exit 2 before fallback,
+mount creation or attachment. Both descriptors close, the image lock releases,
+and the exact target/mount table remains unchanged. All five existing lifetime
+cases and required per-case/shared cleanup pass with the strict helper. The
+original actors pass 466/205/273 assertions, normal/namespace-pin actors each
+pass 263, and all 32 same-UID sibling attempts receive `EACCES`.
+
+All four component outcomes, including `source_fd_contract_joined`, are true
+through all four receipt layers; all ten broader flags stay false. Recovery
+verified all 124 executed source inputs, the exact dependency patch/tree and
+seven guest transport outputs, with complete final inventories and stability.
+All four CI suites pass with zero skips: 18 VM, 28 startup, 11 dependency,
+16 source-FD controls. The [verification receipt](local-evidence/composefs-source-fd-2026-12-04/attempt-1/verification.json)
+has SHA-256 `49952d40436ef542ac53eebafaf92e1d729443bb74967a346db1b79fd2fa190e`.
+See the [complete source-FD report](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md).
 No installed production helper, trusted selector or real guest startup is enabled.
 The server gitlink remains `dba11441cdbdeced260b75237bc22e10b6c6ecbc`.
+The next implementation is the protected installed helper coordinator at the
+real parent-only startup point, retaining the tested typed capture/drop owner.
 
-### Last completed native startup checkpoint
+The source publication journal is complete at
+`/workspace/scratch/4008a53b65c5/publish-composefs-source-fd-complete`; do not
+replay it. The results publication journal is
+`/workspace/scratch/4008a53b65c5/publish-composefs-source-fd-results`. The older
+unpublished `publish-composefs-source-fd` plan predates adding the preserved logs;
+do not publish it. The native test branch remains on exact executed source
+`5b3aa9f98295c49d72217915aa030b249ac6a569`; the work branch additionally holds
+these results-only documentation/evidence updates.
+
+### Prior native startup checkpoint
 
 The dormant fixed-instance Composefs startup owner is implemented at server
 `dba11441cdbdeced260b75237bc22e10b6c6ecbc`. It retains the independently selected
@@ -437,10 +463,12 @@ The plain-EROFS investigation remains its own control. Capture hashes regular
 payloads before readiness; later opening proves descriptor retirement and
 reopening, not first-ever access or full-image startup performance.
 
-The next production admission work is an enforceable source-FD-only installed
-helper contract, protected ancestry/runtime ownership and trusted selection.
-The current mount probe requires external source-FD observation; success alone
-does not exclude its upstream proc-path fallback. Preserve image-writer exclusion,
+The strict source-FD helper component now passes its own
+[native profile](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md), including all three
+injected refusals and fresh lifetime/cleanup evidence. The next production
+admission work is the fixed protected installed helper coordinator, protected
+ancestry/runtime ownership and trusted selection. Keep the independent native
+trace controls alongside the helper's enforced policy. Preserve image-writer exclusion,
 ordinary sibling/guest denial, and existing mount identity. The empty-generation
 branch still restores dumpability one and must never handle a populated immutable
 owner. The component uses private propagation; live slave propagation, retained

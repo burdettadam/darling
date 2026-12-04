@@ -35,8 +35,17 @@ profile, including bounded retirement of every case and the shared fixture.
 Local model, ordinary-refusal and direct production-translation-unit
 syntax checks do not constitute a full linked Darling build or guest run.
 
-The remaining joins are an installed helper with an enforceable source-FD-only
-contract, trusted image selection and complete production startup, followed by
+The [source-FD helper continuation](COMPOSEFS-SOURCE-FD-RESULTS-2026-12-04.md)
+now enforces the original EROFS image descriptor through a small pinned upstream
+policy patch. Native injected `EINVAL`, `EOPNOTSUPP` and `EIO` return their original
+errno before fallback or attachment, retire both descriptors and leave no image
+lock behind. The same run repeats all five lifetimes and cleanup with the strict
+helper. The checked build binds the entire patched upstream tree and both Cargo
+path packages; default upstream compatibility behavior remains available to
+other callers.
+
+The remaining joins are a protected installed helper coordinator, trusted image
+selection and complete production startup, followed by
 an authenticated guest descriptor route and Darwin set-ID exec completion.
 **Unchanged upstream sudo remains NOT_QUALIFIED.** The last full guest ledger
 remains **9 passed / 10 failed / 5 not run**; the component work does not replace it.
