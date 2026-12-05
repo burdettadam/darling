@@ -8,6 +8,25 @@ The server implementation is published at
 `6cea720693d667e5ec55ab7be7a8c2b06beb0db1`, tree
 `a8b77f1362f13c749ff49525288369cd84f871d1`.
 
+## First CI attempt
+
+[Run 47462635861](https://github.com/burdettadam/darling/actions/runs/47462635861),
+workflow attempt 1, job `145491642071`, executed root
+`83db7962b26b2e1dd93ef97f93c6edd7f27f5dab`, tree
+`9d42610a39eeb9272f05691b1f64ab8664874430`. It failed during submodule
+initialization, before build tools, local CI gates or VM execution. The relative
+bootstrap and pthread URLs resolved to unavailable public fork repositories.
+The [failure receipt](attempt-1/failure.json), [workflow metadata](attempt-1/workflow.json)
+and [complete decoded log](attempt-1/job.log) are preserved.
+
+The correction sets only the workflow-local clone URLs to the public
+`darlinghq/darling-bootstrap_cmds` and `darlinghq/darling-libpthread` repositories.
+Both upstream repositories contain the exact already-recorded commits,
+`85ad4719da80171d0850e983430a214f073fb523` and
+`a19a89daeb2dcc26bf98287830bbae15cf5d1277`, respectively. Neither gitlinks nor
+tracked `.gitmodules` change. Server/XNU still use the existing fork URLs.
+This failure is not a native runtime result and is not treated as a passed test.
+
 ## Preserved local evidence
 
 [The local receipt](local/checks.json) records the logs, counts and binary hash.

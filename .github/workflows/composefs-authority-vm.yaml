@@ -25,6 +25,10 @@ jobs:
         run: |
           set -euo pipefail
           git submodule sync -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread
+          # These unmodified native header/tool dependencies are not forked.
+          # Keep their recorded gitlinks; override only relative clone URLs.
+          git config --local submodule.src/external/bootstrap_cmds.url https://github.com/darlinghq/darling-bootstrap_cmds.git
+          git config --local submodule.src/external/libpthread.url https://github.com/darlinghq/darling-libpthread.git
           git submodule update --init --depth 1 -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread
       - name: Prepare the fixed VM and C++ and Rust build tools
         run: |

@@ -1,0 +1,27 @@
+{
+  "build_started": false,
+  "darwin_guest_qualified": false,
+  "executed_root": "83db7962b26b2e1dd93ef97f93c6edd7f27f5dab",
+  "failure": "Relative bootstrap_cmds and libpthread URLs resolved to unavailable public burdettadam fork URLs; unauthenticated clones failed before compilation.",
+  "failure_stage": "submodule initialization",
+  "format": 1,
+  "job_id": 145491642071,
+  "job_log": {
+    "bytes": 50718,
+    "sha256": "ecf58eeda307272acd342e35886d8d2efeb2547219661da52954b1ca565374f7"
+  },
+  "launchd_qualified": false,
+  "native_server_executed": false,
+  "next_correction": "Workflow-local canonical public darlinghq URLs for the same bootstrap_cmds/libpthread commits; tracked gitlinks and .gitmodules unchanged.",
+  "public_guest_syscalls": false,
+  "root_tree": "9d42610a39eeb9272f05691b1f64ab8664874430",
+  "run_id": 47462635861,
+  "server_gitlink": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+  "status": "failed-before-build",
+  "sudo_qualified": false,
+  "vm_started": false,
+  "workflow_metadata": {
+    "bytes": 2514,
+    "sha256": "8ec945c280b91e77326e6925a37f0c8d6b7735cbfc6381f19cb1f816af8b9512"
+  }
+}

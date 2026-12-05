@@ -28,6 +28,14 @@ inputs, tools and copied runtime closure. Full runtime proof is **pending** unti
 the new run and frozen-source recovery complete. The verified selection run
 below remains the latest executed native baseline.
 
+The first new CI attempt, run `47462635861`, stopped before compilation because
+relative bootstrap/pthread submodule URLs resolved to unavailable public fork
+repositories. Its complete log and source-bound failure receipt are preserved
+in [the continuation evidence](local-evidence/composefs-server-startup-2026-12-04/README.md).
+The workflow now overrides only those two clone URLs to the public upstream
+repositories containing the same pinned commits. No runtime result is inferred
+from the failed checkout.
+
 ### Last verified selector checkpoint
 
 Trusted installation selection and the real parent startup call site are now

@@ -1,0 +1,789 @@
+﻿2026-12-05T01:38:33.1779479Z Current runner version: '2.338.2'
+2026-12-05T01:38:33.1803674Z ##[group]Runner Image Provisioner
+2026-12-05T01:38:33.1804521Z Hosted Compute Agent
+2026-12-05T01:38:33.1805100Z Version: 20261111.635
+2026-12-05T01:38:33.1805860Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T01:38:33.1806620Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T01:38:33.1807368Z Worker ID: {bdde42a9-54c9-495c-9753-b31d1adbff65}
+2026-12-05T01:38:33.1808111Z Region: us-east-1
+2026-12-05T01:38:33.1808729Z Cloud: AWS
+2026-12-05T01:38:33.1809271Z ##[endgroup]
+2026-12-05T01:38:33.1810741Z ##[group]Operating System
+2026-12-05T01:38:33.1811391Z Ubuntu
+2026-12-05T01:38:33.1811900Z 26.04.1
+2026-12-05T01:38:33.1812710Z LTS
+2026-12-05T01:38:33.1813224Z ##[endgroup]
+2026-12-05T01:38:33.1813876Z ##[group]Runner Image
+2026-12-05T01:38:33.1814486Z Image: ubuntu-26.04
+2026-12-05T01:38:33.1815057Z Version: 20261129.15.1
+2026-12-05T01:38:33.1816412Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T01:38:33.1818075Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T01:38:33.1819072Z ##[endgroup]
+2026-12-05T01:38:33.1820200Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T01:38:33.1822750Z Contents: read
+2026-12-05T01:38:33.1823358Z Metadata: read
+2026-12-05T01:38:33.1823935Z ##[endgroup]
+2026-12-05T01:38:33.1826204Z Secret source: Actions
+2026-12-05T01:38:33.1827202Z Cache mode: write
+2026-12-05T01:38:33.1827896Z Prepare workflow directory
+2026-12-05T01:38:33.2164822Z Prepare all required actions
+2026-12-05T01:38:33.2235747Z Getting action download info
+2026-12-05T01:38:33.3567093Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T01:38:35.2728757Z Complete job name: linux73_composefs_authority
+2026-12-05T01:38:35.3479617Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T01:38:35.3481192Z with:
+2026-12-05T01:38:35.3482078Z   persist-credentials: false
+2026-12-05T01:38:35.3483611Z   repository: burdettadam/darling
+2026-12-05T01:38:35.3490767Z   token: ***
+2026-12-05T01:38:35.3491521Z   ssh-strict: true
+2026-12-05T01:38:35.3492481Z   ssh-user: git
+2026-12-05T01:38:35.3493249Z   clean: true
+2026-12-05T01:38:35.3494068Z   sparse-checkout-cone-mode: true
+2026-12-05T01:38:35.3494975Z   fetch-depth: 1
+2026-12-05T01:38:35.3495905Z   fetch-tags: false
+2026-12-05T01:38:35.3496705Z   show-progress: true
+2026-12-05T01:38:35.3497485Z   lfs: false
+2026-12-05T01:38:35.3498212Z   submodules: false
+2026-12-05T01:38:35.3499049Z   set-safe-directory: true
+2026-12-05T01:38:35.3499986Z   allow-unsafe-pr-checkout: false
+2026-12-05T01:38:35.3501155Z ##[endgroup]
+2026-12-05T01:38:38.3642702Z Syncing repository: burdettadam/darling
+2026-12-05T01:38:38.3645041Z ##[group]Getting Git version info
+2026-12-05T01:38:38.3645651Z Working directory is '/home/runner/work/darling/darling'
+2026-12-05T01:38:38.3646474Z [command]/usr/bin/git version
+2026-12-05T01:38:38.3647069Z git version 2.56.1
+2026-12-05T01:38:38.3663732Z ##[endgroup]
+2026-12-05T01:38:38.3668000Z Temporarily overriding HOME='/home/runner/work/_temp/d1572b50-f8d2-4391-9d7d-1883067bb26b' before making global git config changes
+2026-12-05T01:38:38.3668790Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:38:38.3670400Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-05T01:38:38.3754137Z Deleting the contents of '/home/runner/work/darling/darling'
+2026-12-05T01:38:38.3754913Z ##[group]Initializing the repository
+2026-12-05T01:38:38.3755344Z [command]/usr/bin/git init /home/runner/work/darling/darling
+2026-12-05T01:38:38.4327591Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T01:38:38.4328530Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T01:38:38.4329312Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T01:38:38.4330261Z hint: call:
+2026-12-05T01:38:38.4330580Z hint:
+2026-12-05T01:38:38.4331013Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T01:38:38.4331490Z hint:
+2026-12-05T01:38:38.4331933Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T01:38:38.4332797Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T01:38:38.4333374Z hint:
+2026-12-05T01:38:38.4333765Z hint: 	git branch -m <name>
+2026-12-05T01:38:38.4334162Z hint:
+2026-12-05T01:38:38.4334657Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T01:38:38.4356402Z Initialized empty Git repository in /home/runner/work/darling/darling/.git/
+2026-12-05T01:38:38.4364231Z [command]/usr/bin/git remote add origin https://github.com/burdettadam/darling
+2026-12-05T01:38:38.4454815Z ##[endgroup]
+2026-12-05T01:38:38.4455612Z ##[group]Disabling automatic garbage collection
+2026-12-05T01:38:38.4456392Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T01:38:38.4457899Z ##[endgroup]
+2026-12-05T01:38:38.4458567Z ##[group]Setting up auth
+2026-12-05T01:38:38.4459535Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:38:38.4481615Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:38:38.6918260Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:38:38.6938671Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:38:38.7147657Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:38:38.7168522Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:38:38.7341689Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T01:38:38.7367297Z ##[endgroup]
+2026-12-05T01:38:38.7368020Z ##[group]Fetching the repository
+2026-12-05T01:38:38.7373428Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +83db7962b26b2e1dd93ef97f93c6edd7f27f5dab:refs/remotes/origin/test/sudo-composefs-authority-linux73
+2026-12-05T01:38:40.9823172Z From https://github.com/burdettadam/darling
+2026-12-05T01:38:40.9829535Z  * [new ref]           83db7962b26b2e1dd93ef97f93c6edd7f27f5dab -> origin/test/sudo-composefs-authority-linux73
+2026-12-05T01:38:40.9831065Z ##[endgroup]
+2026-12-05T01:38:40.9831651Z ##[group]Determining the checkout info
+2026-12-05T01:38:40.9832471Z ##[endgroup]
+2026-12-05T01:38:40.9840812Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T01:38:40.9893419Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T01:38:40.9908273Z ##[group]Checking out the ref
+2026-12-05T01:38:40.9913073Z [command]/usr/bin/git checkout --progress --force -B test/sudo-composefs-authority-linux73 refs/remotes/origin/test/sudo-composefs-authority-linux73
+2026-12-05T01:38:41.8519326Z Switched to a new branch 'test/sudo-composefs-authority-linux73'
+2026-12-05T01:38:41.8526363Z branch 'test/sudo-composefs-authority-linux73' set up to track 'origin/test/sudo-composefs-authority-linux73'.
+2026-12-05T01:38:41.8555874Z ##[endgroup]
+2026-12-05T01:38:41.8602014Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T01:38:41.8621256Z 83db7962b26b2e1dd93ef97f93c6edd7f27f5dab
+2026-12-05T01:38:41.8628249Z ##[group]Removing auth
+2026-12-05T01:38:41.8631222Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:38:41.8652915Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:38:41.8892845Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:38:41.8909227Z http.https://github.com/.extraheader
+2026-12-05T01:38:41.8914395Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T01:38:41.8935565Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:38:41.9154006Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:38:41.9172559Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:38:41.9378211Z ##[endgroup]
+2026-12-05T01:38:41.9529632Z ##[group]Run set -euo pipefail
+2026-12-05T01:38:41.9530021Z [36;1mset -euo pipefail[0m
+2026-12-05T01:38:41.9530620Z [36;1mgit submodule sync -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread[0m
+2026-12-05T01:38:41.9531320Z [36;1mgit submodule update --init --depth 1 -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread[0m
+2026-12-05T01:38:41.9554177Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:38:41.9554494Z ##[endgroup]
+2026-12-05T01:38:42.0039237Z Submodule 'src/external/bootstrap_cmds' (https://github.com/burdettadam/darling-bootstrap_cmds.git) registered for path 'src/external/bootstrap_cmds'
+2026-12-05T01:38:42.0040439Z Submodule 'src/external/darlingserver' (https://github.com/burdettadam/darlingserver.git) registered for path 'src/external/darlingserver'
+2026-12-05T01:38:42.0044124Z Submodule 'src/external/libpthread' (https://github.com/burdettadam/darling-libpthread.git) registered for path 'src/external/libpthread'
+2026-12-05T01:38:42.0046319Z Submodule 'src/external/xnu' (https://github.com/burdettadam/darling-xnu.git) registered for path 'src/external/xnu'
+2026-12-05T01:38:42.0075270Z Cloning into '/home/runner/work/darling/darling/src/external/bootstrap_cmds'...
+2026-12-05T01:38:42.0553722Z fatal: could not read Username for 'https://github.com': No such device or address
+2026-12-05T01:38:42.0565594Z fatal: clone of 'https://github.com/burdettadam/darling-bootstrap_cmds.git' into submodule path '/home/runner/work/darling/darling/src/external/bootstrap_cmds' failed
+2026-12-05T01:38:42.0566365Z Failed to clone 'src/external/bootstrap_cmds'. Retry scheduled
+2026-12-05T01:38:42.0584343Z Cloning into '/home/runner/work/darling/darling/src/external/darlingserver'...
+2026-12-05T01:38:42.6149862Z Cloning into '/home/runner/work/darling/darling/src/external/libpthread'...
+2026-12-05T01:38:42.6644055Z fatal: could not read Username for 'https://github.com': No such device or address
+2026-12-05T01:38:42.6654378Z fatal: clone of 'https://github.com/burdettadam/darling-libpthread.git' into submodule path '/home/runner/work/darling/darling/src/external/libpthread' failed
+2026-12-05T01:38:42.6655238Z Failed to clone 'src/external/libpthread'. Retry scheduled
+2026-12-05T01:38:42.6674525Z Cloning into '/home/runner/work/darling/darling/src/external/xnu'...
+2026-12-05T01:38:43.4420015Z Cloning into '/home/runner/work/darling/darling/src/external/bootstrap_cmds'...
+2026-12-05T01:38:43.4805167Z fatal: could not read Username for 'https://github.com': No such device or address
+2026-12-05T01:38:43.4817996Z fatal: clone of 'https://github.com/burdettadam/darling-bootstrap_cmds.git' into submodule path '/home/runner/work/darling/darling/src/external/bootstrap_cmds' failed
+2026-12-05T01:38:43.4818975Z Failed to clone 'src/external/bootstrap_cmds' a second time, aborting
+2026-12-05T01:38:43.4839294Z ##[error]Process completed with exit code 1.
+2026-12-05T01:38:43.4901762Z ##[group]Run set -euo pipefail
+2026-12-05T01:38:43.4902353Z [36;1mset -euo pipefail[0m
+2026-12-05T01:38:43.4902760Z [36;1m{[0m
+2026-12-05T01:38:43.4903198Z [36;1m  printf '# Composefs authority on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"[0m
+2026-12-05T01:38:43.4903794Z [36;1m  printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$INVESTIGATION_OUTCOME"[0m
+2026-12-05T01:38:43.4905224Z [36;1m  printf 'These source-bound experiments run the protected startup coordinator, dedicated static mount helper and actual native Server constructor and event loop with authenticated native RPC. They bind the complete native build inventory, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not qualify Darwin guest execution, launchd, sudo, production backing, or any wider activation. The fixed VM has no guest network or host folder shares.\n'[0m
+2026-12-05T01:38:43.4906698Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-05T01:38:43.4907084Z [36;1minvestigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"[0m
+2026-12-05T01:38:43.4907624Z [36;1mfor name in report.json commands.json build-report.json guest-input.json prepare-report.json \[0m
+2026-12-05T01:38:43.4908262Z [36;1m  probe-runtime.json sources-before.json sources-after.json tools-before.json tools-after.json \[0m
+2026-12-05T01:38:43.4908880Z [36;1m  server-startup/build-inventory.json server-startup/build-receipt.json server-startup/runtime.json \[0m
+2026-12-05T01:38:43.4909392Z [36;1m  guest/guest-report.json guest/native.json guest/native.stderr \[0m
+2026-12-05T01:38:43.4909868Z [36;1m  guest/sources-before.json guest/sources-after.json guest/tools-before.json guest/tools-after.json; do[0m
+2026-12-05T01:38:43.4910337Z [36;1m  if [[ -f "$investigation_work/$name" ]]; then[0m
+2026-12-05T01:38:43.4910675Z [36;1m    printf '::group::composefs-authority-linux73/%s\n' "$name"[0m
+2026-12-05T01:38:43.4911048Z [36;1m    cat "$investigation_work/$name"[0m
+2026-12-05T01:38:43.4911343Z [36;1m    printf '\n::endgroup::\n'[0m
+2026-12-05T01:38:43.4911594Z [36;1m  fi[0m
+2026-12-05T01:38:43.4911808Z [36;1mdone[0m
+2026-12-05T01:38:43.4912080Z [36;1mfor log in "$investigation_work"/server-startup-build/*.log; do[0m
+2026-12-05T01:38:43.4912557Z [36;1m  [[ -f "$log" && -r "$log" ]] || continue[0m
+2026-12-05T01:38:43.4913017Z [36;1m  printf '::group::composefs-authority-linux73/server-startup-build/%s\n' "${log##*/}"[0m
+2026-12-05T01:38:43.4913388Z [36;1m  cat "$log"[0m
+2026-12-05T01:38:43.4913630Z [36;1m  printf '\n::endgroup::\n'[0m
+2026-12-05T01:38:43.4913874Z [36;1mdone[0m
+2026-12-05T01:38:43.4914137Z [36;1mprintf '::group::composefs-authority-linux73/Cargo.lock\n'[0m
+2026-12-05T01:38:43.4914549Z [36;1mcat tools/upstream-sudo/composefs-backing/probe/Cargo.lock[0m
+2026-12-05T01:38:43.4914875Z [36;1mprintf '\n::endgroup::\n'[0m
+2026-12-05T01:38:43.4915292Z [36;1mif [[ -d "$investigation_work/commands" ]]; then[0m
+2026-12-05T01:38:43.4915664Z [36;1m  for log in "$investigation_work"/commands/*; do[0m
+2026-12-05T01:38:43.4915971Z [36;1m    [[ -f "$log" ]] || continue[0m
+2026-12-05T01:38:43.4916329Z [36;1m    printf '::group::composefs-authority-linux73/commands/%s\n' "${log##*/}"[0m
+2026-12-05T01:38:43.4916663Z [36;1m    cat "$log"[0m
+2026-12-05T01:38:43.4916897Z [36;1m    printf '\n::endgroup::\n'[0m
+2026-12-05T01:38:43.4917150Z [36;1m  done[0m
+2026-12-05T01:38:43.4917367Z [36;1mfi[0m
+2026-12-05T01:38:43.4917911Z [36;1mfor log in "$investigation_work"/prepare-*.log; do[0m
+2026-12-05T01:38:43.4918220Z [36;1m  [[ -f "$log" && -r "$log" ]] || continue[0m
+2026-12-05T01:38:43.4918556Z [36;1m  printf '::group::composefs-authority-linux73/%s\n' "${log##*/}"[0m
+2026-12-05T01:38:43.4918979Z [36;1m  cat "$log"[0m
+2026-12-05T01:38:43.4919269Z [36;1m  printf '\n::endgroup::\n'[0m
+2026-12-05T01:38:43.4919529Z [36;1mdone[0m
+2026-12-05T01:38:43.4919907Z [36;1mif [[ -f "$investigation_work/serial.log" ]]; then[0m
+2026-12-05T01:38:43.4920306Z [36;1m  printf '::group::composefs-authority-linux73/serial-tail.log\n'[0m
+2026-12-05T01:38:43.4920755Z [36;1m  tail -n 250 "$investigation_work/serial.log"[0m
+2026-12-05T01:38:43.4921047Z [36;1m  printf '\n::endgroup::\n'[0m
+2026-12-05T01:38:43.4921300Z [36;1mfi[0m
+2026-12-05T01:38:43.4939076Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:38:43.4939387Z env:
+2026-12-05T01:38:43.4939614Z   INVESTIGATION_OUTCOME: skipped
+2026-12-05T01:38:43.4939871Z ##[endgroup]
+2026-12-05T01:38:43.4973821Z ##[group]composefs-authority-linux73/Cargo.lock
+2026-12-05T01:38:43.4991485Z # This file is automatically @generated by Cargo.
+2026-12-05T01:38:43.4991838Z # It is not intended for manual editing.
+2026-12-05T01:38:43.4992385Z version = 4
+2026-12-05T01:38:43.4992582Z 
+2026-12-05T01:38:43.4992694Z [[package]]
+2026-12-05T01:38:43.4992981Z name = "anyhow"
+2026-12-05T01:38:43.4993263Z version = "1.0.105"
+2026-12-05T01:38:43.4993648Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.4994234Z checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+2026-12-05T01:38:43.4994569Z 
+2026-12-05T01:38:43.4994741Z [[package]]
+2026-12-05T01:38:43.4994997Z name = "bitflags"
+2026-12-05T01:38:43.4995270Z version = "2.13.2"
+2026-12-05T01:38:43.4995646Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.4996345Z checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+2026-12-05T01:38:43.4996660Z 
+2026-12-05T01:38:43.4996766Z [[package]]
+2026-12-05T01:38:43.4997049Z name = "bytes"
+2026-12-05T01:38:43.4997327Z version = "1.12.2"
+2026-12-05T01:38:43.4997677Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.4998186Z checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+2026-12-05T01:38:43.4998451Z 
+2026-12-05T01:38:43.4998531Z [[package]]
+2026-12-05T01:38:43.4998843Z name = "cc"
+2026-12-05T01:38:43.4999101Z version = "1.13.0"
+2026-12-05T01:38:43.4999385Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.4999796Z checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+2026-12-05T01:38:43.5000137Z dependencies = [
+2026-12-05T01:38:43.5000361Z  "find-msvc-tools",
+2026-12-05T01:38:43.5000727Z  "jobserver",
+2026-12-05T01:38:43.5000936Z  "libc",
+2026-12-05T01:38:43.5001127Z  "shlex",
+2026-12-05T01:38:43.5001309Z ]
+2026-12-05T01:38:43.5001448Z 
+2026-12-05T01:38:43.5001568Z [[package]]
+2026-12-05T01:38:43.5001771Z name = "cfg-if"
+2026-12-05T01:38:43.5001987Z version = "1.0.5"
+2026-12-05T01:38:43.5002467Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5002853Z checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+2026-12-05T01:38:43.5003147Z 
+2026-12-05T01:38:43.5003226Z [[package]]
+2026-12-05T01:38:43.5003426Z name = "chacha20"
+2026-12-05T01:38:43.5003638Z version = "0.10.2"
+2026-12-05T01:38:43.5003924Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5004330Z checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+2026-12-05T01:38:43.5004705Z dependencies = [
+2026-12-05T01:38:43.5004924Z  "cfg-if",
+2026-12-05T01:38:43.5005127Z  "cpufeatures",
+2026-12-05T01:38:43.5005345Z  "rand_core",
+2026-12-05T01:38:43.5005540Z ]
+2026-12-05T01:38:43.5005657Z 
+2026-12-05T01:38:43.5005760Z [[package]]
+2026-12-05T01:38:43.5005963Z name = "composefs"
+2026-12-05T01:38:43.5006202Z version = "0.10.1"
+2026-12-05T01:38:43.5006421Z dependencies = [
+2026-12-05T01:38:43.5006628Z  "anyhow",
+2026-12-05T01:38:43.5006901Z  "composefs-ioctls",
+2026-12-05T01:38:43.5007127Z  "fn-error-context",
+2026-12-05T01:38:43.5007328Z  "hex",
+2026-12-05T01:38:43.5007538Z  "log",
+2026-12-05T01:38:43.5007728Z  "once_cell",
+2026-12-05T01:38:43.5007945Z  "openssl",
+2026-12-05T01:38:43.5008147Z  "rand",
+2026-12-05T01:38:43.5008336Z  "rustix",
+2026-12-05T01:38:43.5008563Z  "serde",
+2026-12-05T01:38:43.5008902Z  "serde_json",
+2026-12-05T01:38:43.5009123Z  "serde_repr",
+2026-12-05T01:38:43.5009331Z  "thiserror",
+2026-12-05T01:38:43.5009590Z  "tokio",
+2026-12-05T01:38:43.5009789Z  "tokio-stream",
+2026-12-05T01:38:43.5010013Z  "xxhash-rust",
+2026-12-05T01:38:43.5010203Z  "zerocopy",
+2026-12-05T01:38:43.5010415Z  "zstd",
+2026-12-05T01:38:43.5010604Z ]
+2026-12-05T01:38:43.5010710Z 
+2026-12-05T01:38:43.5010829Z [[package]]
+2026-12-05T01:38:43.5011050Z name = "composefs-ioctls"
+2026-12-05T01:38:43.5011268Z version = "0.10.1"
+2026-12-05T01:38:43.5011497Z dependencies = [
+2026-12-05T01:38:43.5011701Z  "rustix",
+2026-12-05T01:38:43.5011895Z  "thiserror",
+2026-12-05T01:38:43.5012111Z ]
+2026-12-05T01:38:43.5012376Z 
+2026-12-05T01:38:43.5012456Z [[package]]
+2026-12-05T01:38:43.5012679Z name = "composefs-probe"
+2026-12-05T01:38:43.5012905Z version = "0.1.0"
+2026-12-05T01:38:43.5013103Z dependencies = [
+2026-12-05T01:38:43.5013368Z  "anyhow",
+2026-12-05T01:38:43.5013562Z  "composefs",
+2026-12-05T01:38:43.5013764Z  "libc",
+2026-12-05T01:38:43.5013958Z  "rustix",
+2026-12-05T01:38:43.5014139Z  "serde_json",
+2026-12-05T01:38:43.5014376Z  "tokio",
+2026-12-05T01:38:43.5014562Z ]
+2026-12-05T01:38:43.5014667Z 
+2026-12-05T01:38:43.5014755Z [[package]]
+2026-12-05T01:38:43.5014967Z name = "cpufeatures"
+2026-12-05T01:38:43.5015181Z version = "0.3.1"
+2026-12-05T01:38:43.5015512Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5015906Z checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+2026-12-05T01:38:43.5016233Z dependencies = [
+2026-12-05T01:38:43.5016446Z  "libc",
+2026-12-05T01:38:43.5016638Z ]
+2026-12-05T01:38:43.5016752Z 
+2026-12-05T01:38:43.5016853Z [[package]]
+2026-12-05T01:38:43.5017047Z name = "errno"
+2026-12-05T01:38:43.5017237Z version = "0.3.15"
+2026-12-05T01:38:43.5017578Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5017977Z checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
+2026-12-05T01:38:43.5018371Z dependencies = [
+2026-12-05T01:38:43.5018578Z  "libc",
+2026-12-05T01:38:43.5018765Z  "windows-sys",
+2026-12-05T01:38:43.5018991Z ]
+2026-12-05T01:38:43.5019080Z 
+2026-12-05T01:38:43.5019182Z [[package]]
+2026-12-05T01:38:43.5019387Z name = "find-msvc-tools"
+2026-12-05T01:38:43.5019636Z version = "0.1.17"
+2026-12-05T01:38:43.5019911Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5020312Z checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
+2026-12-05T01:38:43.5020568Z 
+2026-12-05T01:38:43.5020671Z [[package]]
+2026-12-05T01:38:43.5020893Z name = "fn-error-context"
+2026-12-05T01:38:43.5021123Z version = "0.2.1"
+2026-12-05T01:38:43.5021400Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5021792Z checksum = "2cd66269887534af4b0c3e3337404591daa8dc8b9b2b3db71f9523beb4bafb41"
+2026-12-05T01:38:43.5022133Z dependencies = [
+2026-12-05T01:38:43.5022485Z  "proc-macro2",
+2026-12-05T01:38:43.5022743Z  "quote",
+2026-12-05T01:38:43.5022951Z  "syn 2.0.119",
+2026-12-05T01:38:43.5023192Z ]
+2026-12-05T01:38:43.5023284Z 
+2026-12-05T01:38:43.5023403Z [[package]]
+2026-12-05T01:38:43.5023611Z name = "foreign-types"
+2026-12-05T01:38:43.5023852Z version = "0.3.2"
+2026-12-05T01:38:43.5024128Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5024521Z checksum = "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+2026-12-05T01:38:43.5024865Z dependencies = [
+2026-12-05T01:38:43.5025104Z  "foreign-types-shared",
+2026-12-05T01:38:43.5025401Z ]
+2026-12-05T01:38:43.5025517Z 
+2026-12-05T01:38:43.5025621Z [[package]]
+2026-12-05T01:38:43.5025840Z name = "foreign-types-shared"
+2026-12-05T01:38:43.5026087Z version = "0.1.1"
+2026-12-05T01:38:43.5026374Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5026774Z checksum = "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+2026-12-05T01:38:43.5027025Z 
+2026-12-05T01:38:43.5027101Z [[package]]
+2026-12-05T01:38:43.5027376Z name = "futures-core"
+2026-12-05T01:38:43.5027618Z version = "0.3.34"
+2026-12-05T01:38:43.5027973Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5028443Z checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+2026-12-05T01:38:43.5028668Z 
+2026-12-05T01:38:43.5028770Z [[package]]
+2026-12-05T01:38:43.5028958Z name = "getrandom"
+2026-12-05T01:38:43.5029184Z version = "0.4.3"
+2026-12-05T01:38:43.5029464Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5029841Z checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
+2026-12-05T01:38:43.5030167Z dependencies = [
+2026-12-05T01:38:43.5030367Z  "cfg-if",
+2026-12-05T01:38:43.5030564Z  "libc",
+2026-12-05T01:38:43.5030795Z  "r-efi",
+2026-12-05T01:38:43.5030987Z  "rand_core",
+2026-12-05T01:38:43.5031192Z ]
+2026-12-05T01:38:43.5031280Z 
+2026-12-05T01:38:43.5031380Z [[package]]
+2026-12-05T01:38:43.5031582Z name = "hex"
+2026-12-05T01:38:43.5031806Z version = "0.4.3"
+2026-12-05T01:38:43.5032112Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5032672Z checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+2026-12-05T01:38:43.5032931Z 
+2026-12-05T01:38:43.5033009Z [[package]]
+2026-12-05T01:38:43.5033209Z name = "itoa"
+2026-12-05T01:38:43.5033465Z version = "1.0.19"
+2026-12-05T01:38:43.5033721Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5034123Z checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+2026-12-05T01:38:43.5034345Z 
+2026-12-05T01:38:43.5034446Z [[package]]
+2026-12-05T01:38:43.5034646Z name = "jobserver"
+2026-12-05T01:38:43.5034877Z version = "0.1.35"
+2026-12-05T01:38:43.5035150Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5035542Z checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
+2026-12-05T01:38:43.5035901Z dependencies = [
+2026-12-05T01:38:43.5036107Z  "getrandom",
+2026-12-05T01:38:43.5036328Z  "libc",
+2026-12-05T01:38:43.5036515Z ]
+2026-12-05T01:38:43.5036597Z 
+2026-12-05T01:38:43.5036724Z [[package]]
+2026-12-05T01:38:43.5036919Z name = "libc"
+2026-12-05T01:38:43.5037111Z version = "0.2.191"
+2026-12-05T01:38:43.5037464Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5037841Z checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+2026-12-05T01:38:43.5038049Z 
+2026-12-05T01:38:43.5038172Z [[package]]
+2026-12-05T01:38:43.5038374Z name = "linux-raw-sys"
+2026-12-05T01:38:43.5038618Z version = "0.12.1"
+2026-12-05T01:38:43.5039022Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5039410Z checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+2026-12-05T01:38:43.5039651Z 
+2026-12-05T01:38:43.5039778Z [[package]]
+2026-12-05T01:38:43.5039982Z name = "log"
+2026-12-05T01:38:43.5040196Z version = "0.4.35"
+2026-12-05T01:38:43.5040500Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5040895Z checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+2026-12-05T01:38:43.5041148Z 
+2026-12-05T01:38:43.5041236Z [[package]]
+2026-12-05T01:38:43.5041442Z name = "memchr"
+2026-12-05T01:38:43.5041679Z version = "2.8.3"
+2026-12-05T01:38:43.5041959Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5042501Z checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+2026-12-05T01:38:43.5042737Z 
+2026-12-05T01:38:43.5042844Z [[package]]
+2026-12-05T01:38:43.5043054Z name = "mio"
+2026-12-05T01:38:43.5043276Z version = "1.2.5"
+2026-12-05T01:38:43.5043556Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5043930Z checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
+2026-12-05T01:38:43.5044239Z dependencies = [
+2026-12-05T01:38:43.5044464Z  "libc",
+2026-12-05T01:38:43.5044672Z  "wasi",
+2026-12-05T01:38:43.5044983Z  "windows-sys",
+2026-12-05T01:38:43.5045190Z ]
+2026-12-05T01:38:43.5045335Z 
+2026-12-05T01:38:43.5045424Z [[package]]
+2026-12-05T01:38:43.5045645Z name = "once_cell"
+2026-12-05T01:38:43.5045870Z version = "1.21.4"
+2026-12-05T01:38:43.5046139Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5046531Z checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+2026-12-05T01:38:43.5046783Z 
+2026-12-05T01:38:43.5046857Z [[package]]
+2026-12-05T01:38:43.5047060Z name = "openssl"
+2026-12-05T01:38:43.5047301Z version = "0.10.82"
+2026-12-05T01:38:43.5047575Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5047971Z checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+2026-12-05T01:38:43.5048310Z dependencies = [
+2026-12-05T01:38:43.5048542Z  "bitflags",
+2026-12-05T01:38:43.5048766Z  "cfg-if",
+2026-12-05T01:38:43.5048963Z  "foreign-types",
+2026-12-05T01:38:43.5049200Z  "libc",
+2026-12-05T01:38:43.5049406Z  "openssl-macros",
+2026-12-05T01:38:43.5049625Z  "openssl-sys",
+2026-12-05T01:38:43.5049890Z ]
+2026-12-05T01:38:43.5049985Z 
+2026-12-05T01:38:43.5050077Z [[package]]
+2026-12-05T01:38:43.5050305Z name = "openssl-macros"
+2026-12-05T01:38:43.5050534Z version = "0.1.1"
+2026-12-05T01:38:43.5050806Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5051220Z checksum = "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
+2026-12-05T01:38:43.5051554Z dependencies = [
+2026-12-05T01:38:43.5051780Z  "proc-macro2",
+2026-12-05T01:38:43.5051988Z  "quote",
+2026-12-05T01:38:43.5052388Z  "syn 2.0.119",
+2026-12-05T01:38:43.5052627Z ]
+2026-12-05T01:38:43.5052720Z 
+2026-12-05T01:38:43.5052825Z [[package]]
+2026-12-05T01:38:43.5053044Z name = "openssl-sys"
+2026-12-05T01:38:43.5053267Z version = "0.9.118"
+2026-12-05T01:38:43.5053537Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5053969Z checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+2026-12-05T01:38:43.5054312Z dependencies = [
+2026-12-05T01:38:43.5054526Z  "cc",
+2026-12-05T01:38:43.5054737Z  "libc",
+2026-12-05T01:38:43.5054953Z  "pkg-config",
+2026-12-05T01:38:43.5055198Z  "vcpkg",
+2026-12-05T01:38:43.5055389Z ]
+2026-12-05T01:38:43.5055480Z 
+2026-12-05T01:38:43.5055582Z [[package]]
+2026-12-05T01:38:43.5055809Z name = "pin-project-lite"
+2026-12-05T01:38:43.5056040Z version = "0.2.19"
+2026-12-05T01:38:43.5056342Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5056743Z checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+2026-12-05T01:38:43.5057003Z 
+2026-12-05T01:38:43.5057069Z [[package]]
+2026-12-05T01:38:43.5057308Z name = "pkg-config"
+2026-12-05T01:38:43.5057531Z version = "0.3.34"
+2026-12-05T01:38:43.5057806Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5058183Z checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+2026-12-05T01:38:43.5058410Z 
+2026-12-05T01:38:43.5058498Z [[package]]
+2026-12-05T01:38:43.5058711Z name = "proc-macro2"
+2026-12-05T01:38:43.5058926Z version = "1.0.107"
+2026-12-05T01:38:43.5059217Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5059613Z checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+2026-12-05T01:38:43.5059952Z dependencies = [
+2026-12-05T01:38:43.5060177Z  "unicode-ident",
+2026-12-05T01:38:43.5060388Z ]
+2026-12-05T01:38:43.5060475Z 
+2026-12-05T01:38:43.5060574Z [[package]]
+2026-12-05T01:38:43.5060777Z name = "quote"
+2026-12-05T01:38:43.5060979Z version = "1.0.47"
+2026-12-05T01:38:43.5061251Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5061634Z checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+2026-12-05T01:38:43.5061974Z dependencies = [
+2026-12-05T01:38:43.5062349Z  "proc-macro2",
+2026-12-05T01:38:43.5062560Z ]
+2026-12-05T01:38:43.5062638Z 
+2026-12-05T01:38:43.5062847Z [[package]]
+2026-12-05T01:38:43.5063060Z name = "r-efi"
+2026-12-05T01:38:43.5063251Z version = "6.0.0"
+2026-12-05T01:38:43.5063591Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5063980Z checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+2026-12-05T01:38:43.5064223Z 
+2026-12-05T01:38:43.5064312Z [[package]]
+2026-12-05T01:38:43.5064541Z name = "rand"
+2026-12-05T01:38:43.5064749Z version = "0.10.4"
+2026-12-05T01:38:43.5065042Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5065419Z checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+2026-12-05T01:38:43.5065735Z dependencies = [
+2026-12-05T01:38:43.5065958Z  "chacha20",
+2026-12-05T01:38:43.5066150Z  "getrandom",
+2026-12-05T01:38:43.5066349Z  "rand_core",
+2026-12-05T01:38:43.5066536Z ]
+2026-12-05T01:38:43.5066645Z 
+2026-12-05T01:38:43.5066705Z [[package]]
+2026-12-05T01:38:43.5066926Z name = "rand_core"
+2026-12-05T01:38:43.5067155Z version = "0.10.1"
+2026-12-05T01:38:43.5067424Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5067790Z checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+2026-12-05T01:38:43.5068001Z 
+2026-12-05T01:38:43.5068090Z [[package]]
+2026-12-05T01:38:43.5068345Z name = "rustix"
+2026-12-05T01:38:43.5068648Z version = "1.1.6"
+2026-12-05T01:38:43.5068957Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5069425Z checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+2026-12-05T01:38:43.5069809Z dependencies = [
+2026-12-05T01:38:43.5070080Z  "bitflags",
+2026-12-05T01:38:43.5070396Z  "errno",
+2026-12-05T01:38:43.5070600Z  "libc",
+2026-12-05T01:38:43.5070813Z  "linux-raw-sys",
+2026-12-05T01:38:43.5071058Z  "windows-sys",
+2026-12-05T01:38:43.5071302Z ]
+2026-12-05T01:38:43.5071484Z 
+2026-12-05T01:38:43.5071599Z [[package]]
+2026-12-05T01:38:43.5071888Z name = "serde"
+2026-12-05T01:38:43.5072317Z version = "1.0.229"
+2026-12-05T01:38:43.5072657Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5073120Z checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+2026-12-05T01:38:43.5073492Z dependencies = [
+2026-12-05T01:38:43.5073716Z  "serde_core",
+2026-12-05T01:38:43.5073968Z  "serde_derive",
+2026-12-05T01:38:43.5074232Z ]
+2026-12-05T01:38:43.5074318Z 
+2026-12-05T01:38:43.5074450Z [[package]]
+2026-12-05T01:38:43.5074676Z name = "serde_core"
+2026-12-05T01:38:43.5074905Z version = "1.0.229"
+2026-12-05T01:38:43.5075231Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5075714Z checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+2026-12-05T01:38:43.5076195Z dependencies = [
+2026-12-05T01:38:43.5076429Z  "serde_derive",
+2026-12-05T01:38:43.5076648Z ]
+2026-12-05T01:38:43.5076781Z 
+2026-12-05T01:38:43.5076893Z [[package]]
+2026-12-05T01:38:43.5077132Z name = "serde_derive"
+2026-12-05T01:38:43.5077406Z version = "1.0.229"
+2026-12-05T01:38:43.5077753Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5078241Z checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+2026-12-05T01:38:43.5078767Z dependencies = [
+2026-12-05T01:38:43.5079034Z  "proc-macro2",
+2026-12-05T01:38:43.5079247Z  "quote",
+2026-12-05T01:38:43.5079496Z  "syn 3.0.10",
+2026-12-05T01:38:43.5079715Z ]
+2026-12-05T01:38:43.5079830Z 
+2026-12-05T01:38:43.5079964Z [[package]]
+2026-12-05T01:38:43.5080204Z name = "serde_json"
+2026-12-05T01:38:43.5080449Z version = "1.0.154"
+2026-12-05T01:38:43.5080775Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5081230Z checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+2026-12-05T01:38:43.5081637Z dependencies = [
+2026-12-05T01:38:43.5081879Z  "itoa",
+2026-12-05T01:38:43.5082119Z  "memchr",
+2026-12-05T01:38:43.5082558Z  "serde",
+2026-12-05T01:38:43.5082792Z  "serde_core",
+2026-12-05T01:38:43.5083244Z  "zmij",
+2026-12-05T01:38:43.5083582Z ]
+2026-12-05T01:38:43.5083678Z 
+2026-12-05T01:38:43.5083849Z [[package]]
+2026-12-05T01:38:43.5084090Z name = "serde_repr"
+2026-12-05T01:38:43.5084318Z version = "0.1.21"
+2026-12-05T01:38:43.5084628Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5085019Z checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
+2026-12-05T01:38:43.5085336Z dependencies = [
+2026-12-05T01:38:43.5085561Z  "proc-macro2",
+2026-12-05T01:38:43.5085761Z  "quote",
+2026-12-05T01:38:43.5086002Z  "syn 3.0.10",
+2026-12-05T01:38:43.5086197Z ]
+2026-12-05T01:38:43.5086283Z 
+2026-12-05T01:38:43.5086371Z [[package]]
+2026-12-05T01:38:43.5086584Z name = "shlex"
+2026-12-05T01:38:43.5086781Z version = "2.0.1"
+2026-12-05T01:38:43.5087050Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5087468Z checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+2026-12-05T01:38:43.5087728Z 
+2026-12-05T01:38:43.5087808Z [[package]]
+2026-12-05T01:38:43.5088042Z name = "signal-hook-registry"
+2026-12-05T01:38:43.5088303Z version = "1.4.8"
+2026-12-05T01:38:43.5088594Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5088996Z checksum = "c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b"
+2026-12-05T01:38:43.5089343Z dependencies = [
+2026-12-05T01:38:43.5089561Z  "errno",
+2026-12-05T01:38:43.5089750Z  "libc",
+2026-12-05T01:38:43.5089929Z ]
+2026-12-05T01:38:43.5090075Z 
+2026-12-05T01:38:43.5090150Z [[package]]
+2026-12-05T01:38:43.5090351Z name = "syn"
+2026-12-05T01:38:43.5090594Z version = "2.0.119"
+2026-12-05T01:38:43.5090875Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5091264Z checksum = "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+2026-12-05T01:38:43.5091605Z dependencies = [
+2026-12-05T01:38:43.5091806Z  "proc-macro2",
+2026-12-05T01:38:43.5092010Z  "quote",
+2026-12-05T01:38:43.5092350Z  "unicode-ident",
+2026-12-05T01:38:43.5092573Z ]
+2026-12-05T01:38:43.5092703Z 
+2026-12-05T01:38:43.5092788Z [[package]]
+2026-12-05T01:38:43.5092977Z name = "syn"
+2026-12-05T01:38:43.5093204Z version = "3.0.10"
+2026-12-05T01:38:43.5093480Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5093881Z checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+2026-12-05T01:38:43.5094219Z dependencies = [
+2026-12-05T01:38:43.5094419Z  "proc-macro2",
+2026-12-05T01:38:43.5094607Z  "quote",
+2026-12-05T01:38:43.5094820Z  "unicode-ident",
+2026-12-05T01:38:43.5095032Z ]
+2026-12-05T01:38:43.5095135Z 
+2026-12-05T01:38:43.5095224Z [[package]]
+2026-12-05T01:38:43.5095427Z name = "thiserror"
+2026-12-05T01:38:43.5095646Z version = "2.0.21"
+2026-12-05T01:38:43.5095928Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5096330Z checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+2026-12-05T01:38:43.5096661Z dependencies = [
+2026-12-05T01:38:43.5096880Z  "thiserror-impl",
+2026-12-05T01:38:43.5097078Z ]
+2026-12-05T01:38:43.5097195Z 
+2026-12-05T01:38:43.5097280Z [[package]]
+2026-12-05T01:38:43.5097495Z name = "thiserror-impl"
+2026-12-05T01:38:43.5097700Z version = "2.0.21"
+2026-12-05T01:38:43.5098019Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5098402Z checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+2026-12-05T01:38:43.5098736Z dependencies = [
+2026-12-05T01:38:43.5098958Z  "proc-macro2",
+2026-12-05T01:38:43.5099185Z  "quote",
+2026-12-05T01:38:43.5099398Z  "syn 3.0.10",
+2026-12-05T01:38:43.5099590Z ]
+2026-12-05T01:38:43.5099690Z 
+2026-12-05T01:38:43.5099775Z [[package]]
+2026-12-05T01:38:43.5099987Z name = "tokio"
+2026-12-05T01:38:43.5100189Z version = "1.54.1"
+2026-12-05T01:38:43.5100490Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5100961Z checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+2026-12-05T01:38:43.5101296Z dependencies = [
+2026-12-05T01:38:43.5101522Z  "bytes",
+2026-12-05T01:38:43.5101756Z  "libc",
+2026-12-05T01:38:43.5101956Z  "mio",
+2026-12-05T01:38:43.5102286Z  "pin-project-lite",
+2026-12-05T01:38:43.5102513Z  "signal-hook-registry",
+2026-12-05T01:38:43.5102776Z  "tokio-macros",
+2026-12-05T01:38:43.5102977Z  "windows-sys",
+2026-12-05T01:38:43.5103205Z ]
+2026-12-05T01:38:43.5103290Z 
+2026-12-05T01:38:43.5103388Z [[package]]
+2026-12-05T01:38:43.5103585Z name = "tokio-macros"
+2026-12-05T01:38:43.5103826Z version = "2.7.2"
+2026-12-05T01:38:43.5104090Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5104464Z checksum = "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
+2026-12-05T01:38:43.5104780Z dependencies = [
+2026-12-05T01:38:43.5104976Z  "proc-macro2",
+2026-12-05T01:38:43.5105191Z  "quote",
+2026-12-05T01:38:43.5105377Z  "syn 3.0.10",
+2026-12-05T01:38:43.5105592Z ]
+2026-12-05T01:38:43.5105689Z 
+2026-12-05T01:38:43.5105786Z [[package]]
+2026-12-05T01:38:43.5105981Z name = "tokio-stream"
+2026-12-05T01:38:43.5106217Z version = "0.1.19"
+2026-12-05T01:38:43.5106481Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5106846Z checksum = "a3d06f0b082ba57c26b79407372e57cf2a1e28124f78e9479fe80322cf53420b"
+2026-12-05T01:38:43.5107180Z dependencies = [
+2026-12-05T01:38:43.5107379Z  "futures-core",
+2026-12-05T01:38:43.5107648Z  "pin-project-lite",
+2026-12-05T01:38:43.5107873Z  "tokio",
+2026-12-05T01:38:43.5108058Z ]
+2026-12-05T01:38:43.5108155Z 
+2026-12-05T01:38:43.5108248Z [[package]]
+2026-12-05T01:38:43.5108453Z name = "unicode-ident"
+2026-12-05T01:38:43.5108675Z version = "1.0.27"
+2026-12-05T01:38:43.5108932Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5109292Z checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+2026-12-05T01:38:43.5109550Z 
+2026-12-05T01:38:43.5109622Z [[package]]
+2026-12-05T01:38:43.5109821Z name = "vcpkg"
+2026-12-05T01:38:43.5110051Z version = "0.2.15"
+2026-12-05T01:38:43.5110313Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5110680Z checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+2026-12-05T01:38:43.5110916Z 
+2026-12-05T01:38:43.5111018Z [[package]]
+2026-12-05T01:38:43.5111221Z name = "wasi"
+2026-12-05T01:38:43.5111435Z version = "0.11.1+wasi-snapshot-preview1"
+2026-12-05T01:38:43.5111748Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5112130Z checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+2026-12-05T01:38:43.5112534Z 
+2026-12-05T01:38:43.5112639Z [[package]]
+2026-12-05T01:38:43.5112851Z name = "windows-link"
+2026-12-05T01:38:43.5113059Z version = "0.2.1"
+2026-12-05T01:38:43.5113381Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5113757Z checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+2026-12-05T01:38:43.5114053Z 
+2026-12-05T01:38:43.5114137Z [[package]]
+2026-12-05T01:38:43.5114342Z name = "windows-sys"
+2026-12-05T01:38:43.5114538Z version = "0.61.2"
+2026-12-05T01:38:43.5114821Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5115220Z checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+2026-12-05T01:38:43.5115543Z dependencies = [
+2026-12-05T01:38:43.5115756Z  "windows-link",
+2026-12-05T01:38:43.5115937Z ]
+2026-12-05T01:38:43.5116036Z 
+2026-12-05T01:38:43.5116141Z [[package]]
+2026-12-05T01:38:43.5116333Z name = "xxhash-rust"
+2026-12-05T01:38:43.5116537Z version = "0.8.21"
+2026-12-05T01:38:43.5116821Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5117194Z checksum = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
+2026-12-05T01:38:43.5117443Z 
+2026-12-05T01:38:43.5117548Z [[package]]
+2026-12-05T01:38:43.5117738Z name = "zerocopy"
+2026-12-05T01:38:43.5117937Z version = "0.8.66"
+2026-12-05T01:38:43.5118298Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5118761Z checksum = "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a"
+2026-12-05T01:38:43.5119165Z dependencies = [
+2026-12-05T01:38:43.5119373Z  "zerocopy-derive",
+2026-12-05T01:38:43.5119568Z ]
+2026-12-05T01:38:43.5119715Z 
+2026-12-05T01:38:43.5119800Z [[package]]
+2026-12-05T01:38:43.5120039Z name = "zerocopy-derive"
+2026-12-05T01:38:43.5120267Z version = "0.8.66"
+2026-12-05T01:38:43.5120526Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5120890Z checksum = "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94"
+2026-12-05T01:38:43.5121247Z dependencies = [
+2026-12-05T01:38:43.5121442Z  "proc-macro2",
+2026-12-05T01:38:43.5121634Z  "quote",
+2026-12-05T01:38:43.5121819Z  "syn 2.0.119",
+2026-12-05T01:38:43.5122009Z ]
+2026-12-05T01:38:43.5122136Z 
+2026-12-05T01:38:43.5122364Z [[package]]
+2026-12-05T01:38:43.5122579Z name = "zmij"
+2026-12-05T01:38:43.5122787Z version = "1.0.23"
+2026-12-05T01:38:43.5123056Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5123457Z checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+2026-12-05T01:38:43.5123710Z 
+2026-12-05T01:38:43.5123791Z [[package]]
+2026-12-05T01:38:43.5123978Z name = "zstd"
+2026-12-05T01:38:43.5124160Z version = "0.14.5"
+2026-12-05T01:38:43.5124446Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5124833Z checksum = "465cb081cac3a28a84ef547702dba1fe0f4a9f22e4e57a0b675ceee028c2af80"
+2026-12-05T01:38:43.5125206Z dependencies = [
+2026-12-05T01:38:43.5125399Z  "zstd-safe",
+2026-12-05T01:38:43.5125581Z ]
+2026-12-05T01:38:43.5125683Z 
+2026-12-05T01:38:43.5125790Z [[package]]
+2026-12-05T01:38:43.5125999Z name = "zstd-safe"
+2026-12-05T01:38:43.5126203Z version = "8.4.0"
+2026-12-05T01:38:43.5126483Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5126873Z checksum = "9b09bddd92c53b91833f4df03e0ea07e02d8367cfcd15a3b9acda94fc273f793"
+2026-12-05T01:38:43.5127217Z dependencies = [
+2026-12-05T01:38:43.5127473Z  "zstd-sys",
+2026-12-05T01:38:43.5127673Z ]
+2026-12-05T01:38:43.5127774Z 
+2026-12-05T01:38:43.5127874Z [[package]]
+2026-12-05T01:38:43.5128068Z name = "zstd-sys"
+2026-12-05T01:38:43.5128299Z version = "2.2.0+zstd.1.6.0"
+2026-12-05T01:38:43.5128605Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:38:43.5128983Z checksum = "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160"
+2026-12-05T01:38:43.5129330Z dependencies = [
+2026-12-05T01:38:43.5129534Z  "cc",
+2026-12-05T01:38:43.5129736Z  "pkg-config",
+2026-12-05T01:38:43.5129981Z ]
+2026-12-05T01:38:43.5130068Z 
+2026-12-05T01:38:43.5130409Z ##[endgroup]
+2026-12-05T01:38:43.5221910Z Post job cleanup.
+2026-12-05T01:38:43.5865966Z [command]/usr/bin/git version
+2026-12-05T01:38:43.5890340Z git version 2.56.1
+2026-12-05T01:38:43.5914561Z Temporarily overriding HOME='/home/runner/work/_temp/89190717-3714-43ef-924e-631d28da6f54' before making global git config changes
+2026-12-05T01:38:43.5915682Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:38:43.5918255Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-05T01:38:43.5948501Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:38:43.5971734Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:38:43.6186074Z Entering 'src/external/darlingserver'
+2026-12-05T01:38:43.6237942Z Entering 'src/external/xnu'
+2026-12-05T01:38:43.6321091Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:38:43.6330360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:38:43.6524679Z Entering 'src/external/darlingserver'
+2026-12-05T01:38:43.6571163Z Entering 'src/external/xnu'
+2026-12-05T01:38:43.6615128Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:38:43.6637349Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:38:43.6845668Z Entering 'src/external/darlingserver'
+2026-12-05T01:38:43.6861071Z file:/home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config	remote.origin.url
+2026-12-05T01:38:43.6878550Z Entering 'src/external/xnu'
+2026-12-05T01:38:43.6893934Z file:/home/runner/work/darling/darling/.git/modules/src/external/xnu/config	remote.origin.url
+2026-12-05T01:38:43.6921384Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:38:43.6947058Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/xnu/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:38:43.7067919Z Cleaning up orphan processes
+2026-12-05T01:38:43.7320430Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
