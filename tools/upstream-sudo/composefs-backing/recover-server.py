@@ -49,6 +49,10 @@ REQUIRED_READONLY_COMPILED = tuple(SERVER + '/' + name for name in (
     'internal-include/darlingserver/inert-pipe.hpp',
     'internal-include/darlingserver/filesystem-descriptor-lease.hpp',
     'include/darlingserver/readonly-filesystem-protocol.h'))
+REQUIRED_READONLY_ADAPTER_COMPILED = tuple(
+    'src/external/xnu/darling/src/libsystem_kernel/emulation/' + name for name in (
+        'src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c',
+        'include/xnu_syscall/bsd/helper/misc/readonly_descriptor.h'))
 REQUIRED_GENERATED = (
     'CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json', 'build-mig',
     'src/startup/rtsig.h', 'src/include/darling-config.h',
@@ -293,7 +297,7 @@ def source_closure(args, sources, binding, builder):
     return counts
 
 
-def build_evidence(args, contract, builder, *, readonly_transport=False):
+def build_evidence(args, contract, builder, *, readonly_transport=False, readonly_adapter=False):
     """Bind observed build inputs/outputs; never claim a reproduced binary."""
     binding = contract['server_startup']
     binding_schema(binding, args.root_commit, args.server_commit)
@@ -340,6 +344,9 @@ def build_evidence(args, contract, builder, *, readonly_transport=False):
     if readonly_transport:
         require(set(REQUIRED_READONLY_COMPILED).issubset(compiled),
                 'actual read-only descriptor transport compilation is absent')
+    if readonly_adapter:
+        require(readonly_transport and set(REQUIRED_READONLY_ADAPTER_COMPILED).issubset(compiled),
+                'actual dormant read-only adapter compilation is absent')
     require(all(name in sources['files'] and row == sources['files'][name] and row.get('kind') == 'file'
                 for name, row in compiled.items()), 'compiled input escapes its Git source closure')
     generated = inventory['generated_inputs']
@@ -417,6 +424,7 @@ def build_evidence(args, contract, builder, *, readonly_transport=False):
     require(total <= 128 * 1024**2, 'native runtime closure exceeds VM bound')
     return {'validated': True, 'source_counts': source_counts, 'source_files': len(sources['files']),
             'readonly_transport_sources_checked': readonly_transport,
+            'readonly_adapter_sources_checked': readonly_adapter,
             'repositories': sources['repositories'], 'source_digest': binding['source_digest'],
             'compiled_project_inputs': len(compiled), 'generated_inputs': len(generated),
             'system_inputs': len(system), 'production_sources': receipt['production_sources'],
@@ -588,7 +596,9 @@ def verify(args):
     require(sha((args.evidence / 'probe-runtime.json').read_bytes()) == contract['probe_runtime_sha256'],
             'probe runtime manifest hash differs')
     readonly_transport = callable(getattr(server, 'validate_readonly_transport', None))
-    build = build_evidence(args, contract, builder, readonly_transport=readonly_transport)
+    readonly_adapter = bool(getattr(server, 'READONLY_ADAPTER_OBSERVATIONS', ()))
+    build = build_evidence(args, contract, builder, readonly_transport=readonly_transport,
+                          readonly_adapter=readonly_adapter)
     helper_hash = contract['mount_helper_sha256']
     for report in (host, guest):
         for key in ('nonce', 'root_commit', 'source_digest', 'probe_sha256', 'probe_runtime_sha256',
@@ -675,6 +685,7 @@ def verify(args):
         'qualification_flags': flags, 'sudo_qualification': 'NOT_QUALIFIED',
         'scope': {'native_server_continuation_validated': continuation['validated'],
                   'native_readonly_descriptor_transport_validated': readonly_transport and continuation['validated'],
+                  'native_dormant_readonly_adapter_validated': readonly_adapter and continuation['validated'],
                   'production_selection_enabled': False, 'launchd_executed': False, 'macho_guest_executed': False,
                   'actual_launchd_descendants_qualified': False, 'public_guest_syscalls_qualified': False,
                   'authenticated_guest_routing_qualified': False},

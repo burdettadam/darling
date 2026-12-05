@@ -1,0 +1,247 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/upstream-sudo/server-startup/test-build.py",
+    "-v",
+    "SourceClosure.test_adapter_include_mapping_retains_exact_project_input",
+    "SourceClosure.test_adapter_mapping_cannot_admit_another_tree_or_untracked_header"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "duration_seconds": 0.3648328639974352,
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T04:46:10.034053+00:00",
+  "format": 1,
+  "kind": "offline-root-test-capture",
+  "log": {
+    "bytes": 410,
+    "path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/root-adapter-mapping-build.log",
+    "sha256": "5fb2cefd290950d46262dd824d78462ea889598d65046fb10dd7e8ee327beaf7"
+  },
+  "scope": "Offline contract/refusal tests only; no Server execution, VM build, mount, or guest qualification.",
+  "source_after": {
+    "files": {
+      "tools/upstream-sudo/composefs-backing/authority.py": {
+        "bytes": 32819,
+        "sha256": "66670356d906d0d9c8a977046bb12457a47098af8f25b21767cbd3c03e987b27"
+      },
+      "tools/upstream-sudo/composefs-backing/dependency.py": {
+        "bytes": 11859,
+        "sha256": "685f8e2278a5b67ca52a906adf876eaf7b76d3bd3a081e711bfddf605bbab2f7"
+      },
+      "tools/upstream-sudo/composefs-backing/fixture.py": {
+        "bytes": 8517,
+        "sha256": "b481473c79f7fb957c481f3dafb7fc90c8f4f14d7eab20e7c96bc29fb8cf9ff6"
+      },
+      "tools/upstream-sudo/composefs-backing/mount-helper-fd-exec.py": {
+        "bytes": 1384,
+        "sha256": "bffd2d7aacd4f4ed21b29630d0f93840b7fda4036e40920104b04cb53f437cc6"
+      },
+      "tools/upstream-sudo/composefs-backing/pack-server-inventory.py": {
+        "bytes": 10717,
+        "sha256": "bcc784ec0eff0396252fca339e5ed4920ecba6172a4373a0dc85bd621243aa7b"
+      },
+      "tools/upstream-sudo/composefs-backing/recover-selection.py": {
+        "bytes": 23456,
+        "sha256": "abadffa99ffc55f5bac2671e71d65975390dcd76098421d4f3609cf3909b63b3"
+      },
+      "tools/upstream-sudo/composefs-backing/recover-server.py": {
+        "bytes": 47711,
+        "sha256": "979981bbc1d709d9c1c16ef298cc3860e07a15ff62f09d482d6d948b19a6bf66"
+      },
+      "tools/upstream-sudo/composefs-backing/run.py": {
+        "bytes": 47232,
+        "sha256": "f511c2f310497c9965906865c8b6bb6c02af1c55bfc6b30976d348b2d730b7db"
+      },
+      "tools/upstream-sudo/composefs-backing/server.py": {
+        "bytes": 32715,
+        "sha256": "7e9c0f8d39728368a39cf72fad69f1edc34e0fa9c5bef58d41639c5ebd79de30"
+      },
+      "tools/upstream-sudo/composefs-backing/source-fd.py": {
+        "bytes": 17187,
+        "sha256": "da054b7c253db8cde308b0dc6bf34cf3eb2104e4d5ee7483b7e2612b7782ec0a"
+      },
+      "tools/upstream-sudo/composefs-backing/startup.py": {
+        "bytes": 68517,
+        "sha256": "757eba8c72aa4c3f89a0fece3c1b167c35189bf92e06206d2160fe37ca6fec96"
+      },
+      "tools/upstream-sudo/composefs-backing/test-dependency-contract.py": {
+        "bytes": 8971,
+        "sha256": "33ab463e0899e769cc86bbd575d6bbc3d6847d9f1c08c24110d7affbfe19d6bf"
+      },
+      "tools/upstream-sudo/composefs-backing/test-fixture.py": {
+        "bytes": 6205,
+        "sha256": "85d941cd1a54a764b0992237531b78bfdbe01df24609056eed126d6f6ce639ae"
+      },
+      "tools/upstream-sudo/composefs-backing/test-selection-recovery.py": {
+        "bytes": 6706,
+        "sha256": "2ee9235ac9c99405bbccdfb3b0112d33d46e86605ff89e7eb9f8147ad885ca02"
+      },
+      "tools/upstream-sudo/composefs-backing/test-server-contract.py": {
+        "bytes": 18607,
+        "sha256": "afff70ed73ecf51d28b90e05c06d6f85b8c911cabb5ffb4e9bc92d09a14a9dd4"
+      },
+      "tools/upstream-sudo/composefs-backing/test-server-inventory-packing.py": {
+        "bytes": 11212,
+        "sha256": "7d3536a7bbabe7936d64cbfe92497be52820f886920f4d89448c2e331673e525"
+      },
+      "tools/upstream-sudo/composefs-backing/test-server-recovery.py": {
+        "bytes": 34716,
+        "sha256": "9bf0247ba0386f345e6e089edfbdb4ad73c3b75f92db9abdf53d41c0424dde28"
+      },
+      "tools/upstream-sudo/composefs-backing/test-source-fd-contract.py": {
+        "bytes": 21183,
+        "sha256": "a34c41e0a6bfcf6deb328a6b5582956400022b88b257c3dac9e6d086e59c6ca2"
+      },
+      "tools/upstream-sudo/composefs-backing/test-startup-contract.py": {
+        "bytes": 46100,
+        "sha256": "7573c4c8d2f6d24e845de8a959cad466bc9905d5788bb0cce1de1e0f7b62e091"
+      },
+      "tools/upstream-sudo/composefs-backing/test-vm-contract.py": {
+        "bytes": 39267,
+        "sha256": "4639cae21dcd5a63d3431eab20851dd7b64fb03d611bf790c909446e2d326f68"
+      },
+      "tools/upstream-sudo/composefs-backing/vm-guest.py": {
+        "bytes": 13115,
+        "sha256": "da16c5a48410d4590e061358c76a8364b5d3a3fbae646eca3401ec2a3b1cf12f"
+      },
+      "tools/upstream-sudo/composefs-backing/vm-prepare.py": {
+        "bytes": 15437,
+        "sha256": "fbedeb36b0b6221ce50c519c34e52314bc1d8a0226d1ae17a7156019523a152f"
+      },
+      "tools/upstream-sudo/composefs-backing/vm-run.py": {
+        "bytes": 58471,
+        "sha256": "abc05bb9f596289f7259c21d535484f7f0f43cb713904be0ebe0e5241df85999"
+      },
+      "tools/upstream-sudo/server-startup/CMakeLists.txt": {
+        "bytes": 7008,
+        "sha256": "fd0ae3b9533c6d9bd138838a81b73711fee6589b3c4080da7796d3d7f5dff4b4"
+      },
+      "tools/upstream-sudo/server-startup/build.py": {
+        "bytes": 26157,
+        "sha256": "c2c715399ca2ecd0914149311ed39284edfac07e6ff4d58ae2a63c538e19ee79"
+      },
+      "tools/upstream-sudo/server-startup/test-build.py": {
+        "bytes": 29912,
+        "sha256": "8f19bc022ea3c7c554d3ee0eea3da3c360a7efdce34eb8aae72b42de9ed7a818"
+      }
+    },
+    "root_head": "6032c61c0f7a5b67b5be8a49c56817cbb0a5be34"
+  },
+  "source_before": {
+    "files": {
+      "tools/upstream-sudo/composefs-backing/authority.py": {
+        "bytes": 32819,
+        "sha256": "66670356d906d0d9c8a977046bb12457a47098af8f25b21767cbd3c03e987b27"
+      },
+      "tools/upstream-sudo/composefs-backing/dependency.py": {
+        "bytes": 11859,
+        "sha256": "685f8e2278a5b67ca52a906adf876eaf7b76d3bd3a081e711bfddf605bbab2f7"
+      },
+      "tools/upstream-sudo/composefs-backing/fixture.py": {
+        "bytes": 8517,
+        "sha256": "b481473c79f7fb957c481f3dafb7fc90c8f4f14d7eab20e7c96bc29fb8cf9ff6"
+      },
+      "tools/upstream-sudo/composefs-backing/mount-helper-fd-exec.py": {
+        "bytes": 1384,
+        "sha256": "bffd2d7aacd4f4ed21b29630d0f93840b7fda4036e40920104b04cb53f437cc6"
+      },
+      "tools/upstream-sudo/composefs-backing/pack-server-inventory.py": {
+        "bytes": 10717,
+        "sha256": "bcc784ec0eff0396252fca339e5ed4920ecba6172a4373a0dc85bd621243aa7b"
+      },
+      "tools/upstream-sudo/composefs-backing/recover-selection.py": {
+        "bytes": 23456,
+        "sha256": "abadffa99ffc55f5bac2671e71d65975390dcd76098421d4f3609cf3909b63b3"
+      },
+      "tools/upstream-sudo/composefs-backing/recover-server.py": {
+        "bytes": 47711,
+        "sha256": "979981bbc1d709d9c1c16ef298cc3860e07a15ff62f09d482d6d948b19a6bf66"
+      },
+      "tools/upstream-sudo/composefs-backing/run.py": {
+        "bytes": 47232,
+        "sha256": "f511c2f310497c9965906865c8b6bb6c02af1c55bfc6b30976d348b2d730b7db"
+      },
+      "tools/upstream-sudo/composefs-backing/server.py": {
+        "bytes": 32715,
+        "sha256": "7e9c0f8d39728368a39cf72fad69f1edc34e0fa9c5bef58d41639c5ebd79de30"
+      },
+      "tools/upstream-sudo/composefs-backing/source-fd.py": {
+        "bytes": 17187,
+        "sha256": "da054b7c253db8cde308b0dc6bf34cf3eb2104e4d5ee7483b7e2612b7782ec0a"
+      },
+      "tools/upstream-sudo/composefs-backing/startup.py": {
+        "bytes": 68517,
+        "sha256": "757eba8c72aa4c3f89a0fece3c1b167c35189bf92e06206d2160fe37ca6fec96"
+      },
+      "tools/upstream-sudo/composefs-backing/test-dependency-contract.py": {
+        "bytes": 8971,
+        "sha256": "33ab463e0899e769cc86bbd575d6bbc3d6847d9f1c08c24110d7affbfe19d6bf"
+      },
+      "tools/upstream-sudo/composefs-backing/test-fixture.py": {
+        "bytes": 6205,
+        "sha256": "85d941cd1a54a764b0992237531b78bfdbe01df24609056eed126d6f6ce639ae"
+      },
+      "tools/upstream-sudo/composefs-backing/test-selection-recovery.py": {
+        "bytes": 6706,
+        "sha256": "2ee9235ac9c99405bbccdfb3b0112d33d46e86605ff89e7eb9f8147ad885ca02"
+      },
+      "tools/upstream-sudo/composefs-backing/test-server-contract.py": {
+        "bytes": 18607,
+        "sha256": "afff70ed73ecf51d28b90e05c06d6f85b8c911cabb5ffb4e9bc92d09a14a9dd4"
+      },
+      "tools/upstream-sudo/composefs-backing/test-server-inventory-packing.py": {
+        "bytes": 11212,
+        "sha256": "7d3536a7bbabe7936d64cbfe92497be52820f886920f4d89448c2e331673e525"
+      },
+      "tools/upstream-sudo/composefs-backing/test-server-recovery.py": {
+        "bytes": 34716,
+        "sha256": "9bf0247ba0386f345e6e089edfbdb4ad73c3b75f92db9abdf53d41c0424dde28"
+      },
+      "tools/upstream-sudo/composefs-backing/test-source-fd-contract.py": {
+        "bytes": 21183,
+        "sha256": "a34c41e0a6bfcf6deb328a6b5582956400022b88b257c3dac9e6d086e59c6ca2"
+      },
+      "tools/upstream-sudo/composefs-backing/test-startup-contract.py": {
+        "bytes": 46100,
+        "sha256": "7573c4c8d2f6d24e845de8a959cad466bc9905d5788bb0cce1de1e0f7b62e091"
+      },
+      "tools/upstream-sudo/composefs-backing/test-vm-contract.py": {
+        "bytes": 39267,
+        "sha256": "4639cae21dcd5a63d3431eab20851dd7b64fb03d611bf790c909446e2d326f68"
+      },
+      "tools/upstream-sudo/composefs-backing/vm-guest.py": {
+        "bytes": 13115,
+        "sha256": "da16c5a48410d4590e061358c76a8364b5d3a3fbae646eca3401ec2a3b1cf12f"
+      },
+      "tools/upstream-sudo/composefs-backing/vm-prepare.py": {
+        "bytes": 15437,
+        "sha256": "fbedeb36b0b6221ce50c519c34e52314bc1d8a0226d1ae17a7156019523a152f"
+      },
+      "tools/upstream-sudo/composefs-backing/vm-run.py": {
+        "bytes": 58471,
+        "sha256": "abc05bb9f596289f7259c21d535484f7f0f43cb713904be0ebe0e5241df85999"
+      },
+      "tools/upstream-sudo/server-startup/CMakeLists.txt": {
+        "bytes": 7008,
+        "sha256": "fd0ae3b9533c6d9bd138838a81b73711fee6589b3c4080da7796d3d7f5dff4b4"
+      },
+      "tools/upstream-sudo/server-startup/build.py": {
+        "bytes": 26157,
+        "sha256": "c2c715399ca2ecd0914149311ed39284edfac07e6ff4d58ae2a63c538e19ee79"
+      },
+      "tools/upstream-sudo/server-startup/test-build.py": {
+        "bytes": 29912,
+        "sha256": "8f19bc022ea3c7c554d3ee0eea3da3c360a7efdce34eb8aae72b42de9ed7a818"
+      }
+    },
+    "root_head": "6032c61c0f7a5b67b5be8a49c56817cbb0a5be34"
+  },
+  "source_unchanged": true,
+  "started_utc": "2026-12-05T04:46:09.665235+00:00",
+  "tests_run": 2,
+  "unittest_ok": true
+}

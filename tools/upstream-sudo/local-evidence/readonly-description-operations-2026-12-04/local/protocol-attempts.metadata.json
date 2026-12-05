@@ -1,0 +1,163 @@
+{
+  "authoritative_final_counts": {
+    "generated_client_checks": 282,
+    "generator_tests": 11,
+    "legacy_rpc_checks": 148,
+    "missing_provider_checks": 4,
+    "production_queue_checks": 24,
+    "real_handler_checks": 131,
+    "registration_ordering_checks": 24
+  },
+  "entries": [
+    {
+      "bytes": 24496,
+      "command": "sh tests/run-readonly-filesystem-protocol.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-first.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "protocol-first",
+      "note": "Historical failed fixture expectation: wrong reply number returns the existing communication-error status; test expected bad-message. Client stopped at 282 checks, 1 failure; later phases did not run.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-protocol-first.log",
+      "prior_observed_exit_code": 1,
+      "sha256": "788fe372cb689e28cd572f9efa19cbdf246ad79a1990f46047b6f513340006f1",
+      "summary_lines": [
+        "Ran 11 tests in 0.019s",
+        "FAIL: sequential-read replies validate shape and operation status before publishing the count",
+        "readonly filesystem protocol controls: 282 checks, 1 failures"
+      ]
+    },
+    {
+      "bytes": 24895,
+      "command": "sh tests/run-readonly-filesystem-protocol.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-second.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "protocol-second",
+      "note": "Historical failed fixture setup: implicit wrapper had no socket, so it returned broken-pipe before reaching explicit missing-CLOEXEC-provider refusal. Client 282/282 passed; missing-provider phase stopped at 4 checks, 2 failures.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-protocol-second.log",
+      "prior_observed_exit_code": 1,
+      "sha256": "b3b047322f39697bc84dad4e7ee57d44f50c48f9319e3d663ed31928c8fc7131",
+      "summary_lines": [
+        "Ran 11 tests in 0.021s",
+        "readonly filesystem protocol controls: 282 checks, 0 failures",
+        "FAIL: a provider without atomic CLOEXEC receive refuses open and preserves every output",
+        "FAIL: a missing atomic receive provider refuses before reading any pathname bytes",
+        "readonly filesystem protocol controls: 4 checks, 2 failures"
+      ]
+    },
+    {
+      "bytes": 38412,
+      "command": "sh tests/run-readonly-filesystem-protocol.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-third.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "protocol-third",
+      "note": "Intermediate complete pass before the five-operation queue batch was added: queue had 13 checks.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-protocol-third.log",
+      "prior_observed_exit_code": 0,
+      "sha256": "7e1fcda18edf0a679323fc02e3359932b42c70e0cf918f6318d0424145c564df",
+      "summary_lines": [
+        "Ran 11 tests in 0.017s",
+        "readonly filesystem protocol controls: 282 checks, 0 failures",
+        "readonly filesystem protocol controls: 4 checks, 0 failures",
+        "readonly filesystem dispatch controls: 131 checks, 0 failures",
+        "readonly filesystem queue controls: 13 checks, 0 failures",
+        "readonly filesystem registration controls: 24 checks, 0 failures"
+      ]
+    },
+    {
+      "bytes": 38412,
+      "command": "ASAN_OPTIONS=detect_leaks=0 READONLY_PROTOCOL_SANITIZE=1 sh tests/run-readonly-filesystem-protocol.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-sanitized.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "protocol-sanitized",
+      "note": "Intermediate address/undefined-behavior pass before the queue batch; leak sanitizer disabled due executor ptrace.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-protocol-sanitized.log",
+      "prior_observed_exit_code": 0,
+      "sha256": "c77c3f467c8d193ff1b3d1239962a07ad5549bce15bc214c834fd2c624907fd0",
+      "summary_lines": [
+        "Ran 11 tests in 0.020s",
+        "readonly filesystem protocol controls: 282 checks, 0 failures",
+        "readonly filesystem protocol controls: 4 checks, 0 failures",
+        "readonly filesystem dispatch controls: 131 checks, 0 failures",
+        "readonly filesystem queue controls: 13 checks, 0 failures",
+        "readonly filesystem registration controls: 24 checks, 0 failures"
+      ]
+    },
+    {
+      "bytes": 39494,
+      "command": "sh tests/run-readonly-filesystem-protocol.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-final.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "protocol-final",
+      "note": "Authoritative final normal protocol suite, including five-operation queue batch.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-protocol-final.log",
+      "prior_observed_exit_code": 0,
+      "sha256": "25b15030de060da86a95abee3c43ac5d4f6d37061824fc5bd88b942276c6a742",
+      "summary_lines": [
+        "Ran 11 tests in 0.017s",
+        "readonly filesystem protocol controls: 282 checks, 0 failures",
+        "readonly filesystem protocol controls: 4 checks, 0 failures",
+        "readonly filesystem dispatch controls: 131 checks, 0 failures",
+        "readonly filesystem queue controls: 24 checks, 0 failures",
+        "readonly filesystem registration controls: 24 checks, 0 failures"
+      ]
+    },
+    {
+      "bytes": 39494,
+      "command": "ASAN_OPTIONS=detect_leaks=0 READONLY_PROTOCOL_SANITIZE=1 sh tests/run-readonly-filesystem-protocol.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-final-sanitized.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "protocol-final-sanitized",
+      "note": "Authoritative final address/undefined-behavior protocol suite; leak sanitizer was disabled and is not claimed.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-protocol-final-sanitized.log",
+      "prior_observed_exit_code": 0,
+      "sha256": "27d6e6e928779a2eaeefe83381217ffb0f639502fdf4181df72f580489f2553c",
+      "summary_lines": [
+        "Ran 11 tests in 0.018s",
+        "readonly filesystem protocol controls: 282 checks, 0 failures",
+        "readonly filesystem protocol controls: 4 checks, 0 failures",
+        "readonly filesystem dispatch controls: 131 checks, 0 failures",
+        "readonly filesystem queue controls: 24 checks, 0 failures",
+        "readonly filesystem registration controls: 24 checks, 0 failures"
+      ]
+    },
+    {
+      "bytes": 222,
+      "command": "sh tests/run-rpc-reply-fd.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-legacy-rpc.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "legacy-rpc",
+      "note": "Execution stopped with the explicit LeakSanitizer ptrace unsupported-environment diagnostic. No passing assertion count is claimed for this invocation.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-legacy-rpc.log",
+      "prior_observed_exit_code": 1,
+      "sha256": "405f7875133b72e4674edbfb8d11aa16b94e5c7363b6ef700551501cb23f6421",
+      "summary_lines": [
+        "==16==LeakSanitizer has encountered a fatal error.",
+        "==16==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+      ]
+    },
+    {
+      "bytes": 25,
+      "command": "ASAN_OPTIONS=detect_leaks=0 sh tests/run-rpc-reply-fd.sh",
+      "copied_log": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-legacy-rpc-no-lsan.log",
+      "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+      "exit_provenance": "Prior tool execution result in this agent thread; copied log was not rerun in this capture.",
+      "name": "legacy-rpc-no-lsan",
+      "note": "Legacy generated reply/descriptor controls passed 148/148 with leak sanitizer disabled.",
+      "original_log": "/workspace/scratch/0f3db3f6377a/descriptor-next-legacy-rpc-no-lsan.log",
+      "prior_observed_exit_code": 0,
+      "sha256": "f7fbae45f134f040175ff0cf3f3ab310a85cf7b9d70f57d83c53539907aa421f",
+      "summary_lines": [
+        "148 of 148 checks passed"
+      ]
+    }
+  ],
+  "format": 1,
+  "kind": "protocol-attempt-history",
+  "scope": "Focused local protocol/handler/queue/registry evidence; no actual Server or guest execution claim."
+}

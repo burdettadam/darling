@@ -45,15 +45,23 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'native_backing_access_denied', 'internal_filesystem_observer', 'client_reaped',
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
-READONLY_PROTOCOL = {'format': 1, 'protocol_version': 1, 'path_maximum': 4095,
-                     'read_limit': 4096, 'capabilities': 7}
+READONLY_PROTOCOL = {'format': 2, 'protocol_version': 1, 'path_maximum': 4095,
+                     'read_limit': 4096, 'capabilities': 255}
+READONLY_ADAPTER_OBSERVATIONS = ('native_dormant_adapter_chain',
+    'adapter_pinned_native_fallback', 'adapter_terminal_refusal')
 READONLY_OBSERVATIONS = ('generated_status_open_read_at', 'recorded_metadata', 'inert_writer_only',
     'bounded_positional_bytes', 'failure_outputs_preserved', 'native_dup_close_lifetime',
     'descriptor_reuse_refused', 'wrong_kernel_objects_refused', 'queued_writer_retained',
     'last_close_reader_retired', 'foreign_process_refused', 'credential_drop_retained_read',
     'repeat_checkin_retained_lease', 'saved_id_fresh_open', 'native_and_macho_exec_refused',
-    'exec_refusal_preserved_lease', 'process_death_revoked')
-READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'sequential_read_qualified', 'fork_exec_inheritance')
+    'exec_refusal_preserved_lease', 'process_death_revoked',
+    'generated_read_seek_describe_set_flags', 'sequential_bytes_and_shared_cursor',
+    'positional_read_preserved_cursor', 'seek_bounds_and_output_preserved',
+    'recorded_description_metadata', 'shared_status_flags', 'native_descriptor_classification',
+    'unknown_fifo_terminal_refusal', 'classification_reuse_and_alias',
+    'rejected_operations_preserve_state') + READONLY_ADAPTER_OBSERVATIONS
+READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'public_sequential_read_qualified',
+                       'public_guest_memory_delivery', 'fork_exec_inheritance')
 
 
 def reference(raw):

@@ -32,6 +32,8 @@ SOURCE_ROOTS = ('CMakeLists.txt', 'cmake', 'basic-headers', 'src/include', 'src/
 SOURCE_REPOSITORIES = ('', 'src/external/darlingserver', 'src/external/bootstrap_cmds',
                        'src/external/xnu', 'src/external/libpthread')
 CMAKE_REPOSITORIES = ('', 'src/external/darlingserver', 'src/external/bootstrap_cmds')
+ADAPTER_INCLUDE_LINK = 'readonly-adapter-include/darling/emulation'
+ADAPTER_SOURCE_INCLUDE = 'src/external/xnu/darling/src/libsystem_kernel/emulation/include'
 ENVIRONMENT = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
                'LC_ALL': 'C', 'LANG': 'C', 'TZ': 'UTC'}
 
@@ -310,11 +312,27 @@ def dependency_inventory(checkout, build, sources):
                     dependencies[key] = sources['files'][key]
                 elif path.is_relative_to(build):
                     # Linker records also consume real objects/static archives.
-                    require(resolved.is_relative_to(build), 'generated compiler dependency escapes build')
-                    key = str(resolved.relative_to(build))
-                    require(len(key) <= 4096 and re.fullmatch('[A-Za-z0-9_./+-]+', key),
-                            'unsupported generated dependency path: ' + key)
-                    generated[key] = regular(resolved)
+                    if resolved.is_relative_to(build):
+                        key = str(resolved.relative_to(build))
+                        require(len(key) <= 4096 and re.fullmatch('[A-Za-z0-9_./+-]+', key),
+                                'unsupported generated dependency path: ' + key)
+                        generated[key] = regular(resolved)
+                    else:
+                        # The unchanged XNU source uses darling/emulation/...;
+                        # CMake supplies exactly this include-name mapping. It
+                        # consumes pinned project bytes, not generated headers.
+                        link = build / ADAPTER_INCLUDE_LINK
+                        target = checkout / ADAPTER_SOURCE_INCLUDE
+                        require(path.is_relative_to(link) and link.is_symlink() and
+                                link.resolve(strict=True) == target.resolve(strict=True) and
+                                '..' not in path.relative_to(link).parts and
+                                resolved == (target / path.relative_to(link)).resolve(strict=True) and
+                                resolved.is_relative_to(checkout),
+                                'generated compiler dependency escapes build or approved adapter mapping')
+                        key = str(resolved.relative_to(checkout))
+                        require(key in sources['files'] and sources['files'][key]['kind'] == 'file',
+                                'adapter input outside bound source closure: ' + key)
+                        dependencies[key] = sources['files'][key]
                 else:
                     key = str(resolved)
                     require(len(key) <= 4096 and not re.search(r'\s|:|[\x00-\x1f]', key),

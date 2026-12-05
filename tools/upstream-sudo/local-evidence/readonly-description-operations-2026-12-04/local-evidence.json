@@ -1,0 +1,178 @@
+{
+  "files": [
+    {
+      "bytes": 1509,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/SHA256SUMS",
+      "path": "local/SHA256SUMS",
+      "sha256": "b14d051384a0801ce86da8dcda04b3f5662415114d5dfa67f231a29289fb5c7a"
+    },
+    {
+      "bytes": 25,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-legacy-rpc-no-lsan.log",
+      "path": "local/descriptor-next-legacy-rpc-no-lsan.log",
+      "sha256": "f7fbae45f134f040175ff0cf3f3ab310a85cf7b9d70f57d83c53539907aa421f"
+    },
+    {
+      "bytes": 222,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-legacy-rpc.log",
+      "path": "local/descriptor-next-legacy-rpc.log",
+      "sha256": "405f7875133b72e4674edbfb8d11aa16b94e5c7363b6ef700551501cb23f6421"
+    },
+    {
+      "bytes": 39494,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-final-sanitized.log",
+      "path": "local/descriptor-next-protocol-final-sanitized.log",
+      "sha256": "27d6e6e928779a2eaeefe83381217ffb0f639502fdf4181df72f580489f2553c"
+    },
+    {
+      "bytes": 39494,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-final.log",
+      "path": "local/descriptor-next-protocol-final.log",
+      "sha256": "25b15030de060da86a95abee3c43ac5d4f6d37061824fc5bd88b942276c6a742"
+    },
+    {
+      "bytes": 24496,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-first.log",
+      "path": "local/descriptor-next-protocol-first.log",
+      "sha256": "788fe372cb689e28cd572f9efa19cbdf246ad79a1990f46047b6f513340006f1"
+    },
+    {
+      "bytes": 38412,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-sanitized.log",
+      "path": "local/descriptor-next-protocol-sanitized.log",
+      "sha256": "c77c3f467c8d193ff1b3d1239962a07ad5549bce15bc214c834fd2c624907fd0"
+    },
+    {
+      "bytes": 24895,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-second.log",
+      "path": "local/descriptor-next-protocol-second.log",
+      "sha256": "b3b047322f39697bc84dad4e7ee57d44f50c48f9319e3d663ed31928c8fc7131"
+    },
+    {
+      "bytes": 38412,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/descriptor-next-protocol-third.log",
+      "path": "local/descriptor-next-protocol-third.log",
+      "sha256": "7e1fcda18edf0a679323fc02e3359932b42c70e0cf918f6318d0424145c564df"
+    },
+    {
+      "bytes": 9783,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/protocol-attempts.metadata.json",
+      "path": "local/protocol-attempts.metadata.json",
+      "sha256": "dcbbc8df9658c5d0cc5b5ce97ba30f7e17cc83c0ad0aef68b7e6c317966566a8"
+    },
+    {
+      "bytes": 410,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/root-adapter-mapping-build.log",
+      "path": "local/root-adapter-mapping-build.log",
+      "sha256": "5fb2cefd290950d46262dd824d78462ea889598d65046fb10dd7e8ee327beaf7"
+    },
+    {
+      "bytes": 10825,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/root-adapter-mapping-build.metadata.json",
+      "path": "local/root-adapter-mapping-build.metadata.json",
+      "sha256": "7cc9f51666c75d26bc4409c1ec86662815a34108d7b84cc13fdd7e1005623612"
+    },
+    {
+      "bytes": 2357,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/root-server-contract.log",
+      "path": "local/root-server-contract.log",
+      "sha256": "16ffd4ac19fa7ba2b413b7e03871a0bc79f3d413ddcea3701136b377270cb89f"
+    },
+    {
+      "bytes": 10668,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/root-server-contract.metadata.json",
+      "path": "local/root-server-contract.metadata.json",
+      "sha256": "761f516b4393ab3001efd1507bb3378a3e6d974a2c93ad7edac13cfad6a9c174"
+    },
+    {
+      "bytes": 4097,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/root-server-recovery.log",
+      "path": "local/root-server-recovery.log",
+      "sha256": "08400bf8b0c68fbd59add31c28d31404d3b7a667c55dda13c3ea01264a544fad"
+    },
+    {
+      "bytes": 10668,
+      "original_path": "/workspace/scratch/0f3db3f6377a/final-readonly-operations-local/root-server-recovery.metadata.json",
+      "path": "local/root-server-recovery.metadata.json",
+      "sha256": "f418d95424fa1f03d3742b70af7bfa6dcbc27ed9b907b279b1a38f781ea319e8"
+    },
+    {
+      "bytes": 17765,
+      "original_path": "/workspace/scratch/0f3db3f6377a/readonly-descriptions-open-description-attempt1.log",
+      "path": "local/readonly-descriptions-open-description-attempt1.log",
+      "sha256": "2117d532b1785983acdbd5d55a26b35f894566fd6fb0362ce143b808276d0f02"
+    },
+    {
+      "bytes": 27525,
+      "original_path": "/workspace/scratch/0f3db3f6377a/readonly-descriptions-process-attempt1.log",
+      "path": "local/readonly-descriptions-process-attempt1.log",
+      "sha256": "55b2bcb3c165491cdf08588b9dfbb409a6ee9bd2fac2d11472ea9fca9710f913"
+    },
+    {
+      "bytes": 24559,
+      "original_path": "/workspace/scratch/0f3db3f6377a/readonly-descriptions-process-baseline.log",
+      "path": "local/readonly-descriptions-process-baseline.log",
+      "sha256": "067fe179f6f6e58ee5afbf6b18de5672fa4e810e4f362a1d4faf399d1f7ee7d6"
+    },
+    {
+      "bytes": 27681,
+      "original_path": "/workspace/scratch/0f3db3f6377a/readonly-descriptions-process-final.log",
+      "path": "local/readonly-descriptions-process-final.log",
+      "sha256": "419bdd643923ef6459106e104387a6407d1fb8c2e12769544c6b27130a2f3c51"
+    },
+    {
+      "bytes": 237,
+      "original_path": "/workspace/scratch/0f3db3f6377a/xnu-readonly-host-build/adapter-host-address-undefined.txt",
+      "path": "local/adapter-host-address-undefined.txt",
+      "sha256": "2c8969a019adf1100ad7db932d92c2ca41f023e957698670e9dbf04a64642954"
+    },
+    {
+      "bytes": 181,
+      "original_path": "/workspace/scratch/0f3db3f6377a/xnu-readonly-host-build/adapter-host-final.txt",
+      "path": "local/adapter-host-final.txt",
+      "sha256": "47ea3c9eeed8b8c0bb0e35861c0928d8555ef094e856f873fd07c44f2389db47"
+    },
+    {
+      "bytes": 383,
+      "original_path": "/workspace/scratch/0f3db3f6377a/xnu-readonly-host-build/adapter-host-sanitized.txt",
+      "path": "local/adapter-host-sanitized.txt",
+      "sha256": "ee1df47346c40c0ab1bdf910030b63a8eacbf60fd9b41312bbe80117c2d2acb8"
+    }
+  ],
+  "format": 1,
+  "kind": "readonly-description-operations-focused-local-evidence",
+  "pre_execution_review_corrections": [
+    "Native adapter fixture local name denied renamed deniedOpen to avoid existing declaration collision.",
+    "Build inventory recognizes only the exact generated adapter include mapping to pinned tracked XNU bytes."
+  ],
+  "root_controls": {
+    "adapter_mapping_build": 2,
+    "full_build_suite_executed_locally": false,
+    "server_contract": 14,
+    "server_recovery": 24
+  },
+  "sanitizers": {
+    "adapter_final_fixture_address_undefined": false,
+    "adapter_production_source_address_undefined": true,
+    "final_protocol_address_undefined": true,
+    "leak": false
+  },
+  "scope": {
+    "host_component_tests": true,
+    "native_server_vm_qualified": false,
+    "public_darwin_fd_abi_qualified": false,
+    "sudo_qualified": false
+  },
+  "server_published_commit": "aeda684071f268654ea6877ef01f32ea3acfc3e0",
+  "server_tree": "f223058175ee6c1183e87ced2372ffdd5795675c",
+  "source_scope": "The final Server/XNU trees are the enclosing candidate inputs. Intermediate/failing logs retain their historical scope. Root control metadata pins exact before/after file hashes.",
+  "uncaptured_attempts": [
+    {
+      "kind": "XNU strict generated-header compile failure",
+      "raw_log_preserved": false,
+      "record": "Original tool output and XNU readonly-descriptor README; generated rpc.h always_inline/unused-function warnings under -Werror. Restricting generated/server headers to -isystem passed while adapter diagnostics stayed strict."
+    }
+  ],
+  "xnu_published_commit": "55a8753bc9a8580f121e6eab9ba9a444f536e9c6",
+  "xnu_tree": "64a23f7091414cf6ce44520666e0ae8bc7045084"
+}

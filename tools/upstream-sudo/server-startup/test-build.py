@@ -48,6 +48,8 @@ class SourceClosure(unittest.TestCase):
                     write(repository / source, '// inventory fixture\n')
             if relative == 'src/external/xnu':
                 write(repository / 'osfmk/mach/message.h', '// pinned public-header fixture\n')
+                write(repository / 'darling/src/libsystem_kernel/emulation/include/common/base.h',
+                      '// pinned adapter-header fixture\n')
             if relative:
                 git(repository, 'add', '.')
                 git(repository, 'commit', '-qm', 'source fixture')
@@ -86,6 +88,31 @@ class SourceClosure(unittest.TestCase):
         self.assertIn('src/external/xnu/Makefile', sources['files'])
         self.assertEqual(sources['repositories']['src/external/xnu']['commit'],
                          git(self.root / 'src/external/xnu', 'rev-parse', 'HEAD'))
+
+    def test_adapter_include_mapping_retains_exact_project_input(self):
+        directory = self.dependencies()
+        link = directory / build.ADAPTER_INCLUDE_LINK
+        link.parent.mkdir(parents=True)
+        link.symlink_to(self.root / build.ADAPTER_SOURCE_INCLUDE)
+        sources = build.source_inventory(self.root)
+        result = build.dependency_inventory(self.root, self.dependencies(link / 'common/base.h'), sources)
+        key = build.ADAPTER_SOURCE_INCLUDE + '/common/base.h'
+        self.assertEqual(result['compiled_project_inputs'][key], sources['files'][key])
+        self.assertNotIn(build.ADAPTER_INCLUDE_LINK + '/common/base.h', result['generated_inputs'])
+
+    def test_adapter_mapping_cannot_admit_another_tree_or_untracked_header(self):
+        directory = self.dependencies()
+        link = directory / build.ADAPTER_INCLUDE_LINK
+        link.parent.mkdir(parents=True)
+        sources = build.source_inventory(self.root)
+        link.symlink_to(self.root / 'src/external/xnu/osfmk/mach')
+        with self.assertRaisesRegex(RuntimeError, 'approved adapter mapping'):
+            build.dependency_inventory(self.root, self.dependencies(link / 'message.h'), sources)
+        link.unlink()
+        link.symlink_to(self.root / build.ADAPTER_SOURCE_INCLUDE)
+        write(self.root / build.ADAPTER_SOURCE_INCLUDE / 'untracked.h', '// not in the selected tree\n')
+        with self.assertRaisesRegex(RuntimeError, 'outside bound source closure'):
+            build.dependency_inventory(self.root, self.dependencies(link / 'untracked.h'), sources)
 
     def test_dirty_compiler_source_refused(self):
         write(self.root / 'src/external/darlingserver/src/server.cpp', '// changed\n')

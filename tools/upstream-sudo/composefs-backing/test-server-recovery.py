@@ -63,6 +63,8 @@ class GitSources:
             else:
                 self.file(relative, 'include/native-header.h', ('offline header: ' + relative + '\n').encode())
                 if relative == 'src/external/xnu':
+                    for name in recovery.REQUIRED_READONLY_ADAPTER_COMPILED:
+                        self.file(relative, name[len(relative) + 1:], ('offline adapter: ' + name + '\n').encode())
                     for name in XNU_ART_PATHS:
                         self.file(relative, name, ('offline image-name control: ' + name + '\n').encode())
             self.commit(relative)
@@ -223,6 +225,7 @@ class ServerRecovery(unittest.TestCase):
         self.assertFalse(proof['binary_reproduced'])
         self.assertFalse(proof['generated_bytes_preserved'])
         self.assertFalse(proof['readonly_transport_sources_checked'])
+        self.assertFalse(proof['readonly_adapter_sources_checked'])
 
     def test_readonly_transport_requires_its_actual_compiled_source_closure(self):
         inventory = self.model()
@@ -244,6 +247,26 @@ class ServerRecovery(unittest.TestCase):
         self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
         with self.assertRaisesRegex(ValueError, 'transport compilation is absent'):
             recovery.build_evidence(self.args, contract, self.builder, readonly_transport=True)
+
+    def test_adapter_join_requires_actual_xnu_source_and_header_compilation(self):
+        inventory = self.model()
+        for name in (*recovery.REQUIRED_READONLY_COMPILED, *recovery.REQUIRED_READONLY_ADAPTER_COMPILED):
+            inventory['compiled_project_inputs'][name] = copy.deepcopy(inventory['sources']['files'][name])
+        contract, _ = self.package(inventory)
+        proof = recovery.build_evidence(self.args, contract, self.builder,
+                                        readonly_transport=True, readonly_adapter=True)
+        self.assertTrue(proof['readonly_adapter_sources_checked'])
+        self.assertFalse(proof['binary_reproduced'])
+        for name in recovery.REQUIRED_READONLY_ADAPTER_COMPILED:
+            changed = copy.deepcopy(inventory)
+            del changed['compiled_project_inputs'][name]
+            contract, _ = self.package(changed)
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'adapter compilation is absent'):
+                recovery.build_evidence(self.args, contract, self.builder,
+                                        readonly_transport=True, readonly_adapter=True)
+        contract, _ = self.package(inventory)
+        with self.assertRaisesRegex(ValueError, 'adapter compilation is absent'):
+            recovery.build_evidence(self.args, contract, self.builder, readonly_adapter=True)
 
     def test_pinned_xnu_image_names_retain_exact_git_blob_binding(self):
         entries = recovery.tree_files(self.fixture.root / 'src/external/xnu',

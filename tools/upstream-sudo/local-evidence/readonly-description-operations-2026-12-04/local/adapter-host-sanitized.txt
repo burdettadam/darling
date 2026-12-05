@@ -1,0 +1,5 @@
+READONLY_ADAPTER_SANITIZE=1 sh darling/tests/readonly-descriptor/run-host.sh /workspace/scratch/5ab327458473/darlingserver-descriptor-transport cc
+==22==LeakSanitizer has encountered a fatal error.
+==22==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==22==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+exit_status=1

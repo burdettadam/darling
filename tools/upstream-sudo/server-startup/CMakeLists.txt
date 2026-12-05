@@ -99,5 +99,26 @@ target_compile_options(server_startup_native_rpc PRIVATE
 add_dependencies(server_startup_native_rpc generate_dserver_rpc_wrappers)
 target_link_libraries(server-startup-test PRIVATE server_startup_native_rpc)
 
+# Compile the dormant guest-side adapter unchanged as native C and exercise it
+# against the same generated transport and actual Server. Only the fixture's
+# entry point receives these additional includes; shared Server translation
+# units must retain identical production compiler settings.
+set(emulation_source "${DARLING_CHECKOUT}/src/external/xnu/darling/src/libsystem_kernel/emulation")
+set(adapter_include "${CMAKE_BINARY_DIR}/readonly-adapter-include")
+file(MAKE_DIRECTORY "${adapter_include}/darling")
+file(CREATE_LINK "${emulation_source}/include" "${adapter_include}/darling/emulation" SYMBOLIC)
+add_library(server_startup_readonly_adapter STATIC
+    "${emulation_source}/src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c")
+set_target_properties(server_startup_readonly_adapter PROPERTIES
+    C_STANDARD 11 C_EXTENSIONS ON
+    INCLUDE_DIRECTORIES "${adapter_include}")
+target_include_directories(server_startup_readonly_adapter SYSTEM PRIVATE
+    "${server_source}/include" "${server_binary}/include")
+add_dependencies(server_startup_readonly_adapter generate_dserver_rpc_wrappers)
+target_link_libraries(server_startup_readonly_adapter PRIVATE server_startup_native_rpc)
+set_property(SOURCE "${server_source}/tests/host/server_startup_test.cpp"
+    APPEND PROPERTY INCLUDE_DIRECTORIES "${adapter_include}")
+target_link_libraries(server-startup-test PRIVATE server_startup_readonly_adapter)
+
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/server-startup-targets.json" CONTENT
     "{\"production\":\"$<TARGET_FILE:darlingserver>\",\"fixture\":\"$<TARGET_FILE:server-startup-test>\",\"production_source_count\":${production_source_count}}\n")

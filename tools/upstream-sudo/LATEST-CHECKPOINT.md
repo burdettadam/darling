@@ -10,6 +10,31 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+The [shared read-only operations and dormant Darwin adapter](COMPOSEFS-READONLY-OPERATIONS-2026-12-04.md)
+are implemented and pass focused local controls. The root selects Server
+`aeda684071f268654ea6877ef01f32ea3acfc3e0`, tree
+`f223058175ee6c1183e87ced2372ffdd5795675c`, and XNU
+`55a8753bc9a8580f121e6eab9ba9a444f536e9c6`, tree
+`64a23f7091414cf6ce44520666e0ae8bc7045084`.
+
+The combined native Server/VM gate is pending for this source checkpoint.
+The real fixture compiles the actual dormant adapter and requires 30 read-only
+observations, including shared read/seek/status/flags and explicit classification.
+Recovery requires the actual compiled adapter source/header. Local controls pass
+11 generator tests, 282 client, 4 missing-provider, 131 handler/reply, 24 queue,
+24 dispatch, 346 Process, 218 open-description, 148 existing RPC and 65 adapter
+checks, plus 14 root receipt, 24 recovery and two exact include-mapping tests.
+
+The [next milestone](READONLY-DESCRIPTOR-NEXT.md) completes the public guest
+descriptor boundary and a selected initial Mach-O probe. It must address the
+existing selected exec guard and loader-image contract, guest-memory/cancellation,
+complete metadata and open policy, ordinary-pipe routing and the other descriptor
+operations. Production selection remains disabled; the full guest ledger stays
+**9 passed / 10 failed / 5 not run**. Public Darwin files, fork/exec inheritance,
+launchd/Mach-O execution and unchanged sudo remain unqualified.
+
+### Previous verified native descriptor transport
+
 The [authenticated read-only descriptor transport](COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md)
 **passes its actual native Server/VM gate and frozen-source recovery**.
 It supplies bounded generated status/open/read-at RPCs, Process-owned inert pipe
@@ -37,22 +62,18 @@ The [evidence index](local-evidence/readonly-descriptor-transport-2026-12-04/REA
 preserves earlier focused failures and verified lossless native/build inventories.
 The job log was fetched once and the new native run passed without rerunning it.
 
-**Next: complete shared read-only file-description operations.** The
-[next milestone](READONLY-DESCRIPTOR-NEXT.md) specifies sequential read, seek,
-recorded metadata/status, file-status flags and explicit managed/native routing
-before the dormant Darwin adapter. Retain internal native IPC routing and the
-existing paused acknowledgment boundary. Sequential guest reads, the public
-Darwin FD ABI, fork/exec inheritance, launchd/Mach-O execution and unchanged sudo
-remain unqualified. Production selection remains disabled; the full guest ledger
-stays **9 passed / 10 failed / 5 not run**.
+At that checkpoint, the next increment was shared read-only description
+operations and a dormant adapter. Those sources are now implemented above;
+their native gate is separate from this historical transport result. Internal
+native IPC routing and the paused acknowledgment boundary remain intact.
 
 The previously interrupted results publication completed at root
 `141c9b3590078254785b5ddfbb571222066d6d21`, with the exact tree of local recovered
 candidate `957058ba4def1800778ca329969c9d3e3aeace60`. Source publication journals
 `publish-readonly-server` and `publish-readonly-root` are under
-`/workspace/scratch/0f3db3f6377a`; do not replay completed steps. The native test
-branch remains on the exact executed root above. Subsequent results/roadmap
-commits do not replace the executed source.
+`/workspace/scratch/0f3db3f6377a`; do not replay completed steps. At that checkpoint, the native test
+branch retained the exact executed root above. Subsequent results/roadmap
+commits do not replace historical executed source.
 
 ### Last verified native Server startup
 

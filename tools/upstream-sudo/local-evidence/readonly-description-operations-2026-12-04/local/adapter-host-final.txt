@@ -1,0 +1,3 @@
+sh darling/tests/readonly-descriptor/run-host.sh /workspace/scratch/5ab327458473/darlingserver-descriptor-transport cc
+dormant readonly adapter: 65 checks, 0 failures
+exit_status=0

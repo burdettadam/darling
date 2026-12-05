@@ -137,7 +137,7 @@ class ActualServerEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             api.validate_result(value)
 
-    def test_native_transport_does_not_qualify_public_or_sequential_io(self):
+    def test_native_transport_does_not_qualify_public_guest_io(self):
         for key in api.READONLY_UNQUALIFIED:
             for replacement in (None, True, 0):
                 value = model()
