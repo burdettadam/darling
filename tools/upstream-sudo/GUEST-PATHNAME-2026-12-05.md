@@ -1,7 +1,7 @@
 # Dormant guest pathname acquisition
 
 This increment acquires a bounded guest pathname before entering the existing
-private read-only open path. **Focused hosted native validation is pending.**
+private read-only open path. **Focused hosted native validation passes.**
 It qualifies neither actual guest execution nor public descriptor routing.
 Unchanged upstream sudo remains **NOT_QUALIFIED**.
 
@@ -69,11 +69,28 @@ deliberately stricter control, not a claim that Linux iovecs are indivisible.
 An independent source/test review found no correctness blocker and confirmed
 the unchanged public and acknowledgment boundaries.
 
+## Hosted native result
+
+[Run 47542020019](https://github.com/burdettadam/darling/actions/runs/47542020019),
+attempt 1, job `145742182182`, executed root
+`74432d276bf9b9af12a21793ff916ac1469f4010`, tree
+`c12a350f56b14c1f681a0750cf6f77fc5597e5c4`, selecting the exact Server and XNU
+commits above. Both affected production modules compiled with strict warnings.
+The actual native suites passed **39 memory checks and 131 adapter checks, zero
+failures**, on their first hosted attempt. The workflow verified selected commits
+and clean source worktrees before/after execution. No VM/core rebuild, cache,
+artifact upload or paid infrastructure was used.
+
+The [unchanged decoded job log](local-evidence/guest-pathname-2026-12-05/hosted-attempt-1/job.log),
+[workflow metadata](local-evidence/guest-pathname-2026-12-05/hosted-attempt-1/workflow.json)
+and [verification receipt](local-evidence/guest-pathname-2026-12-05/hosted-attempt-1/verification.json)
+preserve the actual outcome. The local EPERM failures above remain unchanged.
+These controls use actual native memory transfers with the existing host RPC
+fixture; they do not execute a Mach-O guest or qualify public guest routing.
+
 ## Remaining gate and provenance
 
-Run the focused hosted native controls against the exact published source and
-preserve their actual output before claiming the target totals. The local build
-does not establish native-copy behavior. This dormant entry also supplies no
+The focused hosted result establishes this dormant helper's native-copy controls. This dormant entry also supplies no
 public open flags, relative anchors, complete metadata layout, sequential guest
 delivery, cancellation contract, descriptor inheritance or managed execution.
 Public routing and production selection remain inactive; the paused push-reply

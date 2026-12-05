@@ -51,13 +51,17 @@ The dormant guest-pathname prerequisite is implemented in XNU
 `ccbd9d44206c66caae9cace748a7f132de9d311c` on `work/sudo-guest-pathname`.
 It copies at native page boundaries through the existing counted-copy helper,
 then reuses private open policy and descriptor adoption. Public wrappers remain
-inactive. [Source and local evidence](GUEST-PATHNAME-2026-12-05.md) preserve the
-local memory-copy EPERM failures. Its short hosted native gate is pending; this
-new source is not covered by the earlier initial Mach-O result.
+inactive. [Source and evidence](GUEST-PATHNAME-2026-12-05.md) preserve the local
+memory-copy EPERM failures and passing hosted native result:
+[run 47542020019](https://github.com/burdettadam/darling/actions/runs/47542020019)
+at root `74432d276bf9b9af12a21793ff916ac1469f4010` passes **39 memory/pathname
+checks and 131 adapter checks, zero failures**. The test branch
+`test/sudo-guest-pathname-native` retains that exact source. This is native helper
+coverage; the earlier Mach-O result does not qualify these new guest paths.
 
 Remaining gates, in dependency order:
 
-1. Finish guest pathname/metadata policy and sequential delivery that commits
+1. Finish guest path routing/metadata policy and sequential delivery that commits
    only bytes copied to guest memory. Preserve cancellation and lifetime rules.
 2. Qualify public guest file operations with the actual provider. The existing
    push-reply acknowledgment dependency remains held; do not activate public
