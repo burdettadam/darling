@@ -83,14 +83,11 @@ if(NOT excluded_main EQUAL 1)
 endif()
 add_executable(server-startup-test ${fixture_sources}
     "${server_source}/tests/host/server_startup_test.cpp")
-# Derive production properties instead of maintaining a second include,
-# definition, option or native library list.
-foreach(property INCLUDE_DIRECTORIES COMPILE_DEFINITIONS COMPILE_OPTIONS LINK_LIBRARIES LINK_OPTIONS)
-    get_target_property(value darlingserver ${property})
-    if(value)
-        set_property(TARGET server-startup-test PROPERTY ${property} "${value}")
-    endif()
-endforeach()
+# Derive effective production settings, including directory definitions that
+# get_target_property(COMPILE_DEFINITIONS) does not expose. The builder compares
+# every shared TU's generated compiler command before compiling either target.
+include("${CMAKE_CURRENT_SOURCE_DIR}/NativeTarget.cmake")
+inherit_native_target(server-startup-test darlingserver)
 add_dependencies(server-startup-test generate_dserver_rpc_wrappers rtsig_h)
 
 add_library(server_startup_native_rpc STATIC "${server_binary}/src/rpc.c")

@@ -115,6 +115,88 @@ def tool_inventory():
     return result
 
 
+def compile_equivalence(checkout, build):
+    """Require identical compiler inputs/options for every shared Server TU.
+
+    Compare generated commands before compiling. Only object/dependency output
+    destinations differ; definitions, include order, compiler, language mode and
+    all other options must match exactly. No compiler or target is run here.
+    """
+    path = build / 'compile_commands.json'
+    raw = path.read_bytes()
+    require(0 < len(raw) <= MAX_INVENTORY, 'native compile command inventory is unbounded')
+    entries = json.loads(raw)
+    require(isinstance(entries, list), 'native compile commands are not a list')
+    commands = {'darlingserver': {}, 'server-startup-test': {}}
+    output_options = ('-o', '-MF', '-MT', '-MQ')
+    for row in entries:
+        require(isinstance(row, dict) and isinstance(row.get('directory'), str) and
+                isinstance(row.get('file'), str), 'invalid native compile command entry')
+        directory = Path(row['directory'])
+        require(directory.is_absolute(), 'relative native compile working directory')
+        arguments = row.get('arguments')
+        if arguments is None:
+            require(isinstance(row.get('command'), str), 'native compile command is absent')
+            arguments = shlex.split(row['command'])
+        require(isinstance(arguments, list) and arguments and
+                all(isinstance(word, str) and word for word in arguments),
+                'invalid native compiler arguments')
+        require(arguments.count('-o') == 1 and arguments.index('-o') + 1 < len(arguments),
+                'native object destination is absent or ambiguous')
+        output = Path(arguments[arguments.index('-o') + 1])
+        output = (directory / output).resolve()
+        owners = [name for name in commands
+                  if any(output.parts[index:index + 2] == ('CMakeFiles', name + '.dir')
+                         for index in range(len(output.parts) - 1))]
+        if not owners:
+            continue
+        require(len(owners) == 1 and output.is_relative_to(build), 'native target object escapes build')
+        target = owners[0]
+        source = (directory / row['file']).resolve()
+        require(source.is_relative_to(checkout) and source.suffix == '.cpp',
+                'unexpected native Server translation unit')
+        require(arguments.count('-c') == 1 and arguments.index('-c') + 1 < len(arguments) and
+                Path(arguments[arguments.index('-c') + 1]).is_absolute() and
+                Path(arguments[arguments.index('-c') + 1]).resolve() == source,
+                'native Server compiler source differs from its entry')
+        require(Path(arguments[0]).is_absolute() and not any(word.startswith('@') for word in arguments),
+                'native Server compiler or response file cannot be compared directly')
+        normalized = []
+        index = 0
+        while index < len(arguments):
+            word = arguments[index]
+            if word in output_options:
+                require(index + 1 < len(arguments), 'native compiler output argument is missing')
+                normalized.extend((word, '<output-destination>'))
+                index += 2
+                continue
+            # Distinct target working directories must not make identical
+            # relative include spellings resolve to different input trees.
+            if word in ('-I', '-isystem', '-iquote', '-idirafter', '-include', '-imacros'):
+                require(index + 1 < len(arguments) and Path(arguments[index + 1]).is_absolute(),
+                        'relative native compiler include input cannot be compared')
+            elif word.startswith('-I') and len(word) > 2:
+                require(Path(word[2:]).is_absolute(), 'relative native compiler include input cannot be compared')
+            normalized.append(word)
+            index += 1
+        key = str(source.relative_to(checkout))
+        require(key not in commands[target], 'duplicate native Server compile command: ' + key)
+        commands[target][key] = normalized
+    production, fixture = commands['darlingserver'], commands['server-startup-test']
+    server = 'src/external/darlingserver/'
+    main, test = server + 'src/darlingserver.cpp', server + 'tests/host/server_startup_test.cpp'
+    require(set(production) - set(fixture) == {main} and set(fixture) - set(production) == {test},
+            'native Server and fixture source membership differs beyond their entry points')
+    shared = sorted(set(production) & set(fixture))
+    require(shared, 'no shared native Server compile commands')
+    for source in shared:
+        require(production[source] == fixture[source],
+                'native Server compiler options differ for ' + source + ': ' +
+                json.dumps({'production': production[source], 'fixture': fixture[source]}, sort_keys=True))
+    return {'shared_sources': len(shared), 'production_sources': len(production),
+            'fixture_sources': len(fixture), 'compile_commands': {'bytes': len(raw), 'sha256': digest(raw)}}
+
+
 def dependency_inventory(checkout, build, sources):
     dependencies, generated, system = {}, {}, {}
     depfiles = sorted(build.rglob('*.d'))
@@ -225,13 +307,25 @@ def main():
                  '-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF']
     commands = [configure, [tools['cmake']['path'], '--build', str(build), '--parallel', str(args.jobs),
                             '--target', 'darlingserver', 'server-startup-test']]
-    for name, command in zip(('configure', 'build'), commands):
-        with (work / (name + '.log')).open('xb') as log:
-            subprocess.run(command, env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
-                           timeout=900, check=True)
-    require(sources == source_inventory(checkout), 'source changed during native build')
+    with (work / 'configure.log').open('xb') as log:
+        subprocess.run(configure, env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
+                       timeout=900, check=True)
     targets = json.loads((build / 'server-startup-targets.json').read_text())
     require(targets['production_source_count'] >= 30, 'production target source list is unexpectedly reduced')
+    with (work / 'build.log').open('xb') as log:
+        try:
+            equivalence = compile_equivalence(checkout, build)
+            require(equivalence['production_sources'] == targets['production_source_count'],
+                    'native compile commands do not cover the complete production target')
+        except (OSError, RuntimeError, ValueError) as error:
+            log.write(('Native compiler command gate refused before build: ' + str(error) + '\n').encode('utf-8'))
+            raise
+        log.write(b'Shared native Server compiler commands verified: ' + encoded(equivalence))
+        log.flush()
+        subprocess.run(commands[1], env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
+                       timeout=900, check=True)
+    require(equivalence == compile_equivalence(checkout, build), 'native compiler commands changed during build')
+    require(sources == source_inventory(checkout), 'source changed during native build')
     binaries, packaged = {}, {}
     for key, name in (('production', 'darlingserver'), ('fixture', 'server-startup-test')):
         built = Path(targets[key])

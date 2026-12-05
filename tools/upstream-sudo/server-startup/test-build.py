@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Source-closure refusal controls; no native qualification is claimed here."""
+"""Source/build refusal controls and a small CMake scope model, not Server proof."""
+import copy
 import importlib.util
+import json
 import os
 from pathlib import Path
+import shlex
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -141,6 +145,178 @@ class SourceClosure(unittest.TestCase):
         os.rename(repository / '.git', Path(self.temporary.name) / 'retired-git')
         with self.assertRaises(RuntimeError):
             build.source_inventory(self.root)
+
+
+class CompileCommands(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name) / 'checkout'
+        self.directory = Path(self.temporary.name) / 'build'
+        self.directory.mkdir()
+        server = self.root / 'src/external/darlingserver'
+        shared = server / 'src/server.cpp'
+        self.rows = []
+        for target, sources in (
+                ('darlingserver', (shared, server / 'src/darlingserver.cpp')),
+                ('server-startup-test', (shared, server / 'tests/host/server_startup_test.cpp'))):
+            cwd = self.directory / ('src/external/darlingserver' if target == 'darlingserver' else '')
+            for source in sources:
+                destination = 'CMakeFiles/' + target + '.dir/' + source.name + '.o'
+                self.rows.append({'directory': str(cwd), 'file': str(source), 'arguments': [
+                    '/usr/bin/c++', '-DDARLING', '-DDSERVER_SINGLE_THREADED=1',
+                    '-I' + str(self.root / 'first'), '-I' + str(self.root / 'second'),
+                    '-O3', '-pthread', '-std=c++17', '-MD', '-MT', destination,
+                    '-MF', destination + '.d', '-o', destination, '-c', str(source)]})
+
+    def verify(self, rows=None):
+        write(self.directory / 'compile_commands.json', json.dumps(self.rows if rows is None else rows))
+        return build.compile_equivalence(self.root, self.directory)
+
+    def test_only_output_destinations_may_differ(self):
+        rows = copy.deepcopy(self.rows)
+        # CMake may emit either argv or a shell-quoted command; compare tokens.
+        rows[2]['command'] = shlex.join(rows[2].pop('arguments'))
+        result = self.verify(rows)
+        self.assertEqual(result['shared_sources'], 1)
+        self.assertEqual(result['production_sources'], 2)
+
+    def test_definition_compiler_and_language_changes_refused(self):
+        for old, new in (('-DDSERVER_SINGLE_THREADED=1', '-DDSERVER_SINGLE_THREADED=0'),
+                         ('-DDARLING', '-DOTHER'), ('/usr/bin/c++', '/usr/bin/other-c++'),
+                         ('-std=c++17', '-std=c++20'), ('-O3', '-O0'), ('-pthread', '-fno-exceptions')):
+            with self.subTest(option=old):
+                rows = copy.deepcopy(self.rows)
+                row = rows[2]['arguments']
+                row[row.index(old)] = new
+                with self.assertRaisesRegex(RuntimeError, 'compiler options differ'):
+                    self.verify(rows)
+        rows = copy.deepcopy(self.rows)
+        rows[2]['arguments'].remove('-DDSERVER_SINGLE_THREADED=1')
+        with self.assertRaisesRegex(RuntimeError, 'compiler options differ'):
+            self.verify(rows)
+
+    def test_include_leaks_order_and_relative_inputs_refused(self):
+        first, second = '-I' + str(self.root / 'first'), '-I' + str(self.root / 'second')
+        for change in ('leak', 'order', 'relative'):
+            with self.subTest(change=change):
+                rows = copy.deepcopy(self.rows)
+                arguments = rows[2]['arguments']
+                if change == 'leak':
+                    arguments.insert(1, '-I' + str(self.root / 'basic-headers'))
+                elif change == 'order':
+                    index = arguments.index(first)
+                    arguments[index:index + 2] = [second, first]
+                else:
+                    arguments[arguments.index(first)] = '-Irelative-headers'
+                with self.assertRaisesRegex(RuntimeError, 'compiler (options differ|include input)'):
+                    self.verify(rows)
+
+    def test_shared_membership_or_duplicates_refused(self):
+        for rows in (self.rows[:2] + self.rows[3:], self.rows + [self.rows[2]]):
+            with self.subTest(entries=len(rows)):
+                with self.assertRaisesRegex(RuntimeError, 'membership differs|duplicate'):
+                    self.verify(rows)
+
+    def test_dependency_mode_changes_refused(self):
+        rows = copy.deepcopy(self.rows)
+        arguments = rows[2]['arguments']
+        arguments[arguments.index('-MD')] = '-MMD'
+        with self.assertRaisesRegex(RuntimeError, 'compiler options differ'):
+            self.verify(rows)
+
+
+class CMakeScopeModel(unittest.TestCase):
+    """Exercise the actual inheritance helper in a tiny independent C++ model."""
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name) / 'checkout'
+        self.cmake = shutil.which(os.environ.get('CMAKE', 'cmake'))
+        self.compiler = shutil.which('g++')
+        self.assertIsNotNone(self.cmake, 'CMake is required; set CMAKE to its absolute path if needed')
+        self.assertIsNotNone(self.compiler, 'G++ is required for the CMake scope model')
+        write(self.root / 'CMakeLists.txt', '''cmake_minimum_required(VERSION 3.20)
+project(native_scope_model CXX)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+add_compile_definitions(ROOT_DEFINITION=1)
+add_compile_options(-DROOT_OPTION=1)
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/root-include")
+add_subdirectory(src/external/darlingserver)
+# Reproduce the adapter's later bootstrap include and unrelated parent options.
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/basic-headers")
+add_compile_options(-DROOT_LATE_OPTION=1)
+add_executable(server-startup-test
+    src/external/darlingserver/src/shared.cpp
+    src/external/darlingserver/tests/host/server_startup_test.cpp)
+include("''' + str(HERE / 'NativeTarget.cmake') + '''")
+if(MODEL_OLD_COPY)
+    foreach(property INCLUDE_DIRECTORIES COMPILE_DEFINITIONS COMPILE_OPTIONS LINK_LIBRARIES LINK_OPTIONS)
+        get_target_property(value darlingserver ${property})
+        if(value)
+            set_property(TARGET server-startup-test PROPERTY ${property} "${value}")
+        endif()
+    endforeach()
+else()
+    inherit_native_target(server-startup-test darlingserver)
+endif()
+''')
+        server = self.root / 'src/external/darlingserver'
+        write(server / 'CMakeLists.txt', '''option(MODEL_SINGLE_THREADED "Scope model policy" ON)
+add_compile_definitions(DIRECTORY_BEFORE=1 MODEL_SINGLE_THREADED=$<BOOL:${MODEL_SINGLE_THREADED}>)
+add_compile_options(-DDIRECTORY_OPTION=1)
+add_library(scope_contract INTERFACE)
+target_compile_definitions(scope_contract INTERFACE INTERFACE_DEFINITION=1)
+add_executable(darlingserver src/darlingserver.cpp src/shared.cpp)
+target_compile_definitions(darlingserver PRIVATE TARGET_DEFINITION=1)
+target_compile_options(darlingserver PRIVATE -DTARGET_OPTION=1)
+target_link_libraries(darlingserver PRIVATE scope_contract)
+# Definitions apply to an existing target; later options do not.
+add_compile_definitions(DIRECTORY_AFTER=1)
+add_compile_options(-DLATE_OPTION=1)
+''')
+        write(server / 'src/shared.cpp', '''#if !defined(ROOT_DEFINITION) || !defined(ROOT_OPTION) || \\
+    !defined(DIRECTORY_BEFORE) || !defined(DIRECTORY_AFTER) || \\
+    !defined(DIRECTORY_OPTION) || !defined(TARGET_DEFINITION) || \\
+    !defined(TARGET_OPTION) || !defined(INTERFACE_DEFINITION) || \\
+    !defined(MODEL_SINGLE_THREADED)
+#error effective production compilation policy was not inherited
+#endif
+#if defined(LATE_OPTION) || defined(ROOT_LATE_OPTION)
+#error later directory options leaked into an existing production target
+#endif
+int shared() { return 0; }
+''')
+        for name in ('src/darlingserver.cpp', 'tests/host/server_startup_test.cpp'):
+            write(server / name, 'int shared(); int main() { return shared(); }\n')
+
+    def command(self, arguments):
+        result = subprocess.run(arguments, env=build.ENVIRONMENT, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout.decode('utf-8', errors='replace'))
+
+    def configure(self, name, *options):
+        directory = Path(self.temporary.name) / name
+        self.command([self.cmake, '-S', str(self.root), '-B', str(directory), '-G', 'Unix Makefiles',
+                      '-DCMAKE_CXX_COMPILER=' + self.compiler, *options])
+        return directory
+
+    def test_effective_directory_and_target_settings_compile(self):
+        for mode in ('ON', 'OFF'):
+            with self.subTest(policy=mode):
+                directory = self.configure('fixed-' + mode, '-DMODEL_SINGLE_THREADED=' + mode)
+                result = build.compile_equivalence(self.root, directory)
+                self.assertEqual(result['shared_sources'], 1)
+                self.command([self.cmake, '--build', str(directory), '--target',
+                              'darlingserver', 'server-startup-test'])
+                self.assertEqual(result, build.compile_equivalence(self.root, directory))
+
+    def test_old_target_only_copy_refused_before_compile(self):
+        directory = self.configure('old-copy', '-DMODEL_OLD_COPY=ON')
+        with self.assertRaisesRegex(RuntimeError, 'compiler options differ'):
+            build.compile_equivalence(self.root, directory)
+        self.assertFalse(any(directory.glob('**/CMakeFiles/darlingserver.dir/**/*.o')))
+        self.assertFalse(any(directory.glob('**/CMakeFiles/server-startup-test.dir/**/*.o')))
 
 
 if __name__ == '__main__':

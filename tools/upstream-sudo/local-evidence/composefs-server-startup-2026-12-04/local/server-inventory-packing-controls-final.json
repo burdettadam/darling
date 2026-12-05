@@ -1,0 +1,51 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/test-server-inventory-packing.py"
+  ],
+  "completed_utc": "2026-12-05T01:53:31.659759+00:00",
+  "exit_code": 0,
+  "format": 1,
+  "guest_executed": false,
+  "kind": "offline-inventory-publication-controls",
+  "log": {
+    "bytes": 105,
+    "path": "/workspace/scratch/5ab327458473/server-inventory-packing-controls-final.log",
+    "sha256": "da53977967a01c55b0263e51c91d9acb6d2c9ec44cddee9a42db41d61a0ea92d"
+  },
+  "native_build_executed": false,
+  "native_server_executed": false,
+  "root_head": "1f767d92f792d30324a44c1cec70c79886b68338",
+  "sources_after": {
+    "pack-server-inventory.md": {
+      "bytes": 5310,
+      "sha256": "1f5b327368a023b60f36c5d0aac26f518cd0e61f4e352a9764feea3f7c3b7da4"
+    },
+    "pack-server-inventory.py": {
+      "bytes": 10717,
+      "sha256": "bcc784ec0eff0396252fca339e5ed4920ecba6172a4373a0dc85bd621243aa7b"
+    },
+    "test-server-inventory-packing.py": {
+      "bytes": 11212,
+      "sha256": "7d3536a7bbabe7936d64cbfe92497be52820f886920f4d89448c2e331673e525"
+    }
+  },
+  "sources_before": {
+    "pack-server-inventory.md": {
+      "bytes": 5310,
+      "sha256": "1f5b327368a023b60f36c5d0aac26f518cd0e61f4e352a9764feea3f7c3b7da4"
+    },
+    "pack-server-inventory.py": {
+      "bytes": 10717,
+      "sha256": "bcc784ec0eff0396252fca339e5ed4920ecba6172a4373a0dc85bd621243aa7b"
+    },
+    "test-server-inventory-packing.py": {
+      "bytes": 11212,
+      "sha256": "7d3536a7bbabe7936d64cbfe92497be52820f886920f4d89448c2e331673e525"
+    }
+  },
+  "sources_stable": true,
+  "started_utc": "2026-12-05T01:53:27.382876+00:00"
+}

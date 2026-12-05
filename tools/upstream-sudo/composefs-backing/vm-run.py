@@ -82,6 +82,7 @@ AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
 ))))
 SERVER_STARTUP_SOURCE_NAMES = tuple(sorted(set(AUTHORITY_SOURCE_NAMES + (
     SERVER_STARTUP + '/build.py', SERVER_STARTUP + '/CMakeLists.txt',
+    SERVER_STARTUP + '/NativeTarget.cmake',
     SERVER_STARTUP + '/test-build.py', SERVER_STARTUP + '/README.md',
 ))))
 AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined',

@@ -10,7 +10,7 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
-The next milestone is implemented locally: `StartupFilesystem` selects either
+The next milestone is implemented: `StartupFilesystem` selects either
 legacy declarations or the already-authored private Composefs context before
 Server workers and sockets start. The original waiting native child's retained
 pidfd binds first Process attachment; actual check-in calls the private adapter
@@ -36,6 +36,16 @@ The workflow now overrides only those two clone URLs to the public upstream
 repositories containing the same pinned commits. No runtime result is inferred
 from the failed checkout.
 
+The second attempt, run `47463646466`, passed checkout, all six Python suites
+and the 71 coordinator/18 owner checks. The production Server target built,
+but fixture compilation exposed missing inherited CMake directory definitions.
+Its complete log and failure receipt are preserved alongside the first attempt.
+The adapter now derives those definitions and compares the effective compiler
+commands for every shared source before compilation. Sixteen focused controls,
+including real CMake/G++ models, pass. The next source candidate still requires
+the native execution and frozen-source recovery described in the
+[Server continuation report](COMPOSEFS-SERVER-STARTUP-RESULTS-2026-12-04.md).
+
 ### Last verified selector checkpoint
 
 Trusted installation selection and the real parent startup call site are now
@@ -58,8 +68,9 @@ attempt 1, job `145463346879`, executed root
 `7a0fae4fb3b2262c991621a5c1998b1a45d69062`, and server
 `6c4c5c77bbf338f95f161080e74333d34ebcc255`, tree
 `af77a0f244701139229e7011d611dc79a1225324`, on observed Linux
-`7.3.7-070307-generic`. The native test branch remains on that exact source;
-the following work-branch commit records results only.
+`7.3.7-070307-generic`. At that checkpoint the native test branch remained on
+that exact source and the following work-branch commit recorded results only.
+It has since advanced to the Server continuation candidates above.
 
 CI passes with zero skips: 23 VM, 47 startup, 11 dependency and 19 source-FD
 tests, plus 71 coordinator checks. Normal and namespace-pin each report 274

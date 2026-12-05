@@ -32,6 +32,25 @@ every component HEAD must equal the root gitlink. Only `darlingserver` and
 `server-startup-test` are built; this does not install or run a complete CLI
 runtime and does not invoke the historical sudo ledger.
 
+`NativeTarget.cmake` derives the fixture's settings from the production target
+and its owning directory. Directory definitions are evaluated when CMake
+generates the build and are not returned by the target's `COMPILE_DEFINITIONS`
+property. Directory options, in contrast, are already captured in the target's
+`COMPILE_OPTIONS` when it is created; later directory options must not be added.
+This preserves the selected production settings without hardcoding their values.
+
+After configuration and before compilation, the builder compares every shared
+Server C++ translation unit in `compile_commands.json`. The only permitted source
+membership difference is the two entry points. Compiler, definitions, language
+mode, include order and all remaining options must match exactly; only object
+and dependency output destinations are excluded from comparison. Relative
+include inputs and response files are refused because identical spellings from
+different target working directories would not establish identical inputs. The
+complete production source count must also agree. A mismatch is preserved in
+`build.log` and stops the build before either executable is compiled. The command
+inventory is checked again after compilation, and its bytes are hashed in the
+existing generated-input inventory. No additional VM or receipt schema is used.
+
 The output directory contains:
 
 | File | Meaning |
@@ -49,12 +68,19 @@ VM runtime packer carries the library union; it must include every entry in
 `runtime_executed=false`, `darwin_guest_qualified=false` and
 `launchd_qualified=false`.
 
-The nine `test-build.py` controls check source and dependency refusals, including
+The sixteen `test-build.py` controls check source and dependency refusals, including
 dirty sources, moved gitlinks, untracked consumed headers, project symlinks that
 escape the checkout, missing component repositories, and canonical generated
 and system paths containing lexical parent components. A header-only Makefile repository
-must retain its exact gitlink without being mistaken for a CMake project. These are metadata
-tests, not native runtime evidence.
+must retain its exact gitlink without being mistaken for a CMake project.
+Compiler-command controls reject missing definitions, option differences, include
+leaks or reordering, missing or duplicate shared sources, and dependency-mode
+changes. A small independent CMake/G++ scope model uses the actual inheritance
+helper, builds under both model policy values, and demonstrates that the previous
+target-only copy is refused before model compilation. This model explicitly does
+not compile Darling Server. CMake, G++ and Make are required for these controls;
+set `CMAKE` to an absolute executable path when CMake is outside `PATH`. These
+checks are build-control evidence, not native Server or Darwin runtime evidence.
 
 ## Fixture and outer supervisor
 

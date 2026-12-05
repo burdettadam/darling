@@ -27,6 +27,32 @@ Both upstream repositories contain the exact already-recorded commits,
 tracked `.gitmodules` change. Server/XNU still use the existing fork URLs.
 This failure is not a native runtime result and is not treated as a passed test.
 
+## Second CI attempt
+
+[Run 47463646466](https://github.com/burdettadam/darling/actions/runs/47463646466),
+workflow attempt 1, job `145494981245`, executed root
+`1f767d92f792d30324a44c1cec70c79886b68338`, tree
+`46ffe1906884ddfb4ef799a72453d75aa589f3ee`. Checkout and tool preparation passed.
+All six Python suites passed with zero skips: 27 VM, 48 startup, 11 Server,
+9 build, 11 dependency and 19 source-FD tests. The coordinator and owner phases
+passed 71 and 18 checks respectively.
+
+The production `darlingserver` target built. The fixture then failed to compile
+because target-only CMake property copying omitted directory definitions,
+including `DSERVER_SINGLE_THREADED`. No final binary receipt was produced and no
+VM launched. The [failure record](attempt-2/failure.json),
+[host report](attempt-2/report.json), [workflow metadata](attempt-2/workflow.json)
+and [complete decoded log](attempt-2/job.log) preserve that exact outcome.
+
+The correction derives effective production directory definitions without
+hardcoding their values. Before compilation, a new gate compares every shared
+Server translation unit's effective compiler settings, allowing only output
+destinations to differ. It repeats the comparison after compilation and uses the
+existing command inventory digest. The [local validation](local/server-startup-build-controls-cmake-scope.json)
+passes **16 controls**, including real CMake/G++ scope models for both threading
+settings and rejection of the previous target-only configuration. This remains
+build-adapter validation, not native Server execution.
+
 ## Real-tree build inventory review
 
 After the exact header repositories were materialized, the first local full
@@ -44,6 +70,18 @@ verifier must reject. The separate
 records **9 passing controls** with stable before/after adapter source hashes.
 The intermediate eight-control receipt and log remain beside it. These controls
 do not execute or qualify the Server.
+
+The [real-tree source preflight](local/server-source-inventory-real-tree-8764877ba895.log.json)
+then passed against clean, exact header repositories: 9,207 source entries,
+including 8,763 regular files and 444 symlinks. It read 106,724,564 regular source
+bytes and emitted a 1,548,113-byte inventory. This observation is source inventory
+only, before native compilation.
+
+The separate [publication helper controls](local/server-inventory-packing-controls-final.json)
+pass seven checks for lossless bounded inventory chunks, including a 16 MiB round
+trip and rejection of a coherently substituted bundle against the independent
+original digest. This helper will preserve a recovered inventory too large for
+one Git API payload. It changes no runtime or recovery qualification.
 
 ## Preserved local evidence
 
