@@ -17,8 +17,8 @@ pipes.
 The next source increment adds
 [explicit final-symlink policy](FINAL-SYMLINK-POLICY-2026-12-04.md): capability
 512, total mask 1023. It connects the existing recorded resolver to an appended
-private RPC and dormant adapter entry. Its focused controls pass; its actual
-native gate remains pending. Historical receipts below retain their original
+private RPC and dormant adapter entry. Its actual native gate and frozen
+recovery pass with 380 assertions and 44 transport observations. Historical receipts below retain their original
 capability masks and source identities.
 
 The dormant XNU adapter captures a native `F_DUPFD_CLOEXEC` alias before
@@ -228,7 +228,7 @@ limits to newly received leases and retain per-alias descriptor flags.
   attributes and native-owner substitution do not supply those guest fields.
 - Preserve open flags, directory/relative anchors and special-device routing.
   Explicit final Follow/Reject now passes through the private absolute regular
-  read-only open path; its native acceptance remains pending. The transport
+  read-only open path and passes its native acceptance gate. The transport
   still carries no public open flags.
 - Complete descriptor limits, per-alias flags, native/managed `dup2` replacement
   and existing close/dup subsystem hooks. The native retained reference for one

@@ -10,6 +10,25 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+The [explicit final-symlink milestone](FINAL-SYMLINK-POLICY-2026-12-04.md)
+**passes its actual native Server/VM gate and frozen-source recovery**.
+[Run 47493625695](https://github.com/burdettadam/darling/actions/runs/47493625695),
+attempt 1, job `145591692638`, executes root
+`a7bcbc42cdd1ec2a6c9fdee29c39be570b5f7b7c`, tree
+`c244eb3f415ca46ceb987cbccaa139a13e542ba5`.
+The fixture passes **380 assertions and 44 positive transport observations**.
+All **30 counted-memory, 114 adapter and 23 ordinary-pipe checks** pass with
+zero failures, alongside all 16 startup cases, seven component joins,
+32 sibling denials and required GC/cleanup checks.
+
+Recovery verifies **9,241 tracked source entries and 843 compiled project
+inputs**. The
+[verification receipt](local-evidence/final-symlink-policy-2026-12-04/native-attempt-1/verification.json)
+has SHA-256
+`26caa1cf7d57878a43bc64ea015403dbbf5c807e48464fd5a31c6b19e822831e`.
+The [native evidence index](local-evidence/final-symlink-policy-2026-12-04/native-attempt-1/README.md)
+preserves original receipts and lossless bounded inventories.
+
 Recovery continued from the screenshot through the later saved source and
 actual hosted logs. Root `c821a3eafb2951322096f9d6fedee3bcbda4f176` publishes
 the recovered results, kernel-async fixture repair and public read/pread count
@@ -28,8 +47,9 @@ The current source also implements
 existing private open path and dormant XNU adapter. Version 1 gains capability
 512 (mask 1023); the original open and previous capability requirements remain
 compatible. Focused controls pass, with the same eight recorded local
-memory-copy EPERM failures as baseline. Actual native policy execution remains
-pending. The continuation report records the required cases and boundaries.
+memory-copy EPERM failures as baseline; the native run above passes all of those
+checks. The continuation report records the qualified private cases and the
+remaining public guest boundaries.
 
 Current component sources are Server
 `9c15691198741caf00cbc71effa090d8e668f9b2` (tree
@@ -37,7 +57,14 @@ Current component sources are Server
 `6e9166f393ecc50cb5a8957bc740ff90e9055b86` (tree
 `5f813db0552af33c68bf24025c6b7daae44d4bc9`). The root gitlinks select these exact
 published fork commits. [Focused evidence](local-evidence/final-symlink-policy-2026-12-04/README.md)
-keeps native execution pending until its own receipt is recovered.
+preserves the local results separately from the genuine native receipt.
+
+The corrected core and initial Mach-O gate runs separately from this same
+executed root in
+[run 47493627306](https://github.com/burdettadam/darling/actions/runs/47493627306).
+Its pre-build controls pass; core compilation and guest execution remain
+pending at this checkpoint. The native descriptor result does not substitute
+for that gate.
 
 The [counted positional delivery and owned ordinary-pipe milestone](COUNTED-DELIVERY-PIPE-PROVENANCE-2026-12-04.md)
 **passes its actual native Server/VM gate and frozen-source recovery**.

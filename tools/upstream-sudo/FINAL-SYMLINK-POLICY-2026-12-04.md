@@ -3,7 +3,8 @@
 This continuation starts from recovered root
 `c821a3eafb2951322096f9d6fedee3bcbda4f176`. It carries the existing recorded
 resolver's final-component policy through authenticated RPC and the dormant
-XNU adapter. The native Server gate is pending for this source candidate.
+XNU adapter. The actual native Server gate and frozen-source recovery pass
+for executed root `a7bcbc42cdd1ec2a6c9fdee29c39be570b5f7b7c`.
 Public Darwin descriptor routing and unchanged upstream sudo remain
 **NOT_QUALIFIED**.
 
@@ -36,6 +37,31 @@ managed exec and descriptor inheritance remain separate work.
 
 ## Focused controls and native acceptance
 
+[Run 47493625695](https://github.com/burdettadam/darling/actions/runs/47493625695),
+attempt 1, job `145591692638`, executes root
+`a7bcbc42cdd1ec2a6c9fdee29c39be570b5f7b7c`, tree
+`c244eb3f415ca46ceb987cbccaa139a13e542ba5`, selecting Server
+`9c15691198741caf00cbc71effa090d8e668f9b2` and XNU
+`6e9166f393ecc50cb5a8957bc740ff90e9055b86`.
+
+The actual Server fixture passes **380 assertions and 44 positive transport
+observations**, including all five explicit policy observations. The native
+counted-memory, adapter and ordinary-pipe controls pass **30, 114 and 23
+checks** respectively, each with zero failures. All 16 startup cases, seven
+component joins, 32 sibling denials and required lifetime/GC/cleanup checks
+pass. CI additionally passes 36 VM, 48 startup, 14 Server, 32 build, 11
+dependency and 19 source-FD contract tests, plus 71 coordinator and 18 startup
+filesystem assertions.
+
+Frozen-source recovery checks **9,241 tracked source entries and 843 compiled
+project inputs**. Its
+[verification receipt](local-evidence/final-symlink-policy-2026-12-04/native-attempt-1/verification.json)
+has SHA-256
+`26caa1cf7d57878a43bc64ea015403dbbf5c807e48464fd5a31c6b19e822831e`.
+The [native evidence index](local-evidence/final-symlink-policy-2026-12-04/native-attempt-1/README.md)
+preserves original receipts and lossless bounded inventories. The full job log
+was fetched once, and the successful run was not repeated.
+
 Host controls use the real generator, generated client, extracted production
 handlers, Message/FD ownership, dispatcher and Process filesystem code:
 
@@ -52,8 +78,8 @@ handlers, Message/FD ownership, dispatcher and Process filesystem code:
 | EROFS VM contracts | 11 tests pass |
 | Frozen recovery contracts | 27 tests pass, covering historical 12-entry and current 14-entry fixtures |
 
-The adapter failures are preserved as failures. All added policy controls pass,
-but local controls do not replace the genuine native memory and Server gate.
+The local adapter failures are preserved as failures. All added policy controls
+pass, and the separate native run above passes every adapter and memory check.
 The first root contract invocation also preserves its missing-install-helper
 failure from the sparse checkout; materializing the existing tracked helper
 allowed the unchanged import chain to run.
