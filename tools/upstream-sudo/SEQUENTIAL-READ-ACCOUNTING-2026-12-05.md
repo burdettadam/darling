@@ -58,8 +58,8 @@ that output is retained. With `DSERVER_IMAGE_PUBLISHER_ROOT` set to the existing
 root checkout, the unchanged baseline passes 394/394 controls. Baseline and
 candidate receipts are retained in the evidence directory below. The candidate
 passes **282/282 description controls** (64 added) and **394/394 Process controls**.
-Both suites compile with strict warnings; source whitespace checks pass. Hosted execution
-is pending at this source checkpoint:
+Both suites compile with strict warnings; source whitespace checks pass. All
+original local outputs remain byte-identical:
 [`local-evidence/sequential-read-accounting-2026-12-05/`](local-evidence/sequential-read-accounting-2026-12-05/).
 
 The focused hosted workflow selects the exact Server gitlink, runs the
@@ -67,6 +67,24 @@ description and Process publication suites, and checks unchanged sources before
 and after. It uses the existing public GitHub runner and `ci-approval`
 environment, with no caches or artifact uploads. It does not build or execute a
 Mach-O guest, full Server fixture or Composefs VM.
+
+## Hosted native result
+
+[Run 47545616491](https://github.com/burdettadam/darling/actions/runs/47545616491),
+attempt 1, job `145753447876`, passes **282/282 description controls and 394/394
+Process controls**. All nine job steps succeeded. The executed root is
+`13b3572c6ec4cc0e3b95765427f833978812ae43`, tree
+`7abf92c9fed6868fc59e999607461c656407fefd`, selecting the exact Server commit
+above. Branch `test/sudo-sequential-read-accounting-native` retains that source;
+this result-only update does not change the executed revision.
+
+The [verification receipt](local-evidence/sequential-read-accounting-2026-12-05/hosted-attempt-1/verification.json)
+binds both complete-count lines, the selected Server source, workflow/job
+metadata and all successful steps. The original decoded job log is 105,562 bytes,
+SHA-256 `a76b6ed6e921900fc50d0ec04c8b8499b05ec5d1a6d409292769e463e4b17e3d`,
+and is preserved unchanged with those metadata files. The workflow checks clean
+tracked sources before and after execution. This verifies the stated native
+accounting controls and does not qualify actual guest-memory delivery.
 
 ## Remaining delivery and lifetime gate
 

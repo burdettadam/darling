@@ -85,7 +85,7 @@ are complete. The current state is:
    qualifies the bounded initial profile, not later image replacement, inherited
    descriptors or set-ID transitions. See the [latest checkpoint](LATEST-CHECKPOINT.md)
    for exact executed revisions and the recovered evidence boundary.
-4. **Prepared sequential-read accounting: implemented, focused controls.**
+4. **Prepared sequential-read accounting: focused native controls passed.**
    The existing shared-description transaction now separates fetching file
    bytes from accepting a bounded cursor increment. Trusted-vector readers use
    the same mechanism with their full byte count. The

@@ -124,7 +124,7 @@
       "sha256": "2e496d34602690ec0832b624d4953626c854143c1a7093f5f41aa1e401a1dcf1"
     }
   ],
-  "hosted_status": "pending",
+  "hosted_status": "passed",
   "notes": [
     "The first isolated Process baseline stops because the actual root image publisher path was not supplied. Its output is preserved unchanged; attempt 2 supplies that existing path.",
     "All source reads use actual native pread. Acceptance counts are trusted fixture inputs.",
@@ -135,5 +135,13 @@
   "server_published_commit": "04d080d0b3844bab07d86b6eb70f68fc33d05cdf",
   "server_tree": "748a81d15721cf1db882bfd8e8d63cef1e4ed7b9",
   "server_branch": "work/sudo-sequential-read-accounting",
-  "independent_review": "No correctness blocker; original assertions preserved; 64 added description checks; source and controls remain preparation-only."
+  "independent_review": "No correctness blocker; original assertions preserved; 64 added description checks; source and controls remain preparation-only.",
+  "hosted": {
+    "run_id": 47545616491,
+    "attempt": 1,
+    "job_id": 145753447876,
+    "root_commit": "13b3572c6ec4cc0e3b95765427f833978812ae43",
+    "verification": "hosted-attempt-1/verification.json",
+    "verification_sha256": "9a8ee8a7b3bed9dda89248d0355077afd99f7402a76375aeec0f26e963b21eb4"
+  }
 }

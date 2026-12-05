@@ -64,8 +64,10 @@ Prepared sequential-read accounting in Server
 cursor progress within the existing description lock. Existing trusted reads
 accept the full result. The [implementation and evidence](SEQUENTIAL-READ-ACCOUNTING-2026-12-05.md)
 record partial/zero acceptance, abandonment, state/refusal and alias controls.
-Local suites pass 282/282 description and 394/394 Process controls; hosted
-execution is pending at this source checkpoint.
+Local and hosted suites pass **282/282 description and 394/394 Process controls**.
+[Run 47545616491](https://github.com/burdettadam/darling/actions/runs/47545616491)
+executes root `13b3572c6ec4cc0e3b95765427f833978812ae43`; branch
+`test/sudo-sequential-read-accounting-native` retains that exact source.
 This is a prerequisite: no new guest-memory operation or RPC is active. Native
 target/image lifetime and irrevocable completion remain required before delivery.
 
