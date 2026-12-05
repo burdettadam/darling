@@ -51,6 +51,11 @@ jobs:
           python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py
           timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh
           timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh
+          printf '%s\n' 'BEGIN counted memory and owned pipe controls'
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/user-memory/run-host.sh cc
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/readonly-descriptor/run-host.sh src/external/darlingserver cc
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-native-pipe.sh
+          printf '%s\n' 'END counted memory and owned pipe controls'
       - name: Run Composefs authority and actual native Server startup investigations
         id: investigate
         run: |

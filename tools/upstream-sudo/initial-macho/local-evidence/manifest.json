@@ -1,0 +1,147 @@
+{
+  "checks": {
+    "initial_image_helper": 33,
+    "loader_exec": 61,
+    "loader_image": 32,
+    "python_contract_tests": 22,
+    "vm_contract_tests": 36,
+    "vm_local_known_skips": 1
+  },
+  "format": 1,
+  "kind": "initial-macho-local-source-controls",
+  "macho_guest_executed": false,
+  "native_selected_fixture_executed": false,
+  "preserved_files": {
+    "contracts-attempt-1.log": {
+      "bytes": 118,
+      "sha256": "afe33b7203828aec153280b76aca72fa1d8bb68cac5c418ff36a47b94d254641"
+    },
+    "contracts-attempt-2.log": {
+      "bytes": 121,
+      "sha256": "43ce3a73e354d366bd80cf6d1016e3523e4466d5b85d8c16efb1cdc30278f4c7"
+    },
+    "explicit-elf-loader-identity-probe.json": {
+      "bytes": 297,
+      "sha256": "8b1b85fbfa2ed24f6048d2c9803c6c37b4aba712da513611a5d9330ffc6a563d"
+    },
+    "initial-image-helper-attempt-1.log": {
+      "bytes": 35,
+      "sha256": "1a3be4a5cdbbd09b3566290da637fb62936035a103cb6e4823cbf1f68198ca64"
+    },
+    "initial-image-helper-final.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-image-helper-final.metadata.json": {
+      "bytes": 466,
+      "sha256": "1908abf5c84381a10ad08e4c1a78641de6a5a3252af522d02632bfd418828322"
+    },
+    "initial-image-helper-run-final.log": {
+      "bytes": 35,
+      "sha256": "1a3be4a5cdbbd09b3566290da637fb62936035a103cb6e4823cbf1f68198ca64"
+    },
+    "initial-image-helper-run-final.metadata.json": {
+      "bytes": 288,
+      "sha256": "f36d4b6cf3860d56b178645233fd92f058796a50087a3e40c13ef1bd72a562f8"
+    },
+    "loader-transition-image-attempt-1.log": {
+      "bytes": 9222,
+      "sha256": "05ffdeff6a0415989358f977b72c9c349da0ea01d78d903f574428edb6860c49"
+    },
+    "loader-transition-image-final.log": {
+      "bytes": 9222,
+      "sha256": "f0d57317193e3a8c5bd81110c1edae4bcfe311e89ce34cc8a61edeb33699e597"
+    },
+    "loader-transition-image-final.metadata.json": {
+      "bytes": 377,
+      "sha256": "f8c32778e7df50d4648c4b91e7d28af7caeb61022aef1e15829313c4af28be9f"
+    },
+    "vm-integration/README.md": {
+      "bytes": 3752,
+      "sha256": "8c8bce15d1f05ca20dacc3093926be303a407f0d227decd2c47b01d8e544c4ba"
+    },
+    "vm-integration/SHA256SUMS": {
+      "bytes": 1595,
+      "sha256": "e89f4e0825678b372c0c5d2647d37eb7a5153c1a9d5c3c0c671c6dc731d5d161"
+    },
+    "vm-integration/default-profile-attempt-1.log": {
+      "bytes": 4594,
+      "sha256": "c5f1aaa9c25a32720d36cdf8ab31a478d27d3c68920acc96892ac7dba4f46108"
+    },
+    "vm-integration/default-profile-attempt-1.metadata.json": {
+      "bytes": 384,
+      "sha256": "cb3d1195312e7f2fb80f754c5041a99e25495156d83a1c34f5213fbe6ece6831"
+    },
+    "vm-integration/final-derived-count-diff-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vm-integration/final-derived-count-diff-check.metadata.json": {
+      "bytes": 569,
+      "sha256": "9d55cef3cc6b4a8563c8f132656e46a01207a202130d3eedb6a369ca6a12f3b8"
+    },
+    "vm-integration/final-diff-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vm-integration/final-diff-check.metadata.json": {
+      "bytes": 569,
+      "sha256": "9d55cef3cc6b4a8563c8f132656e46a01207a202130d3eedb6a369ca6a12f3b8"
+    },
+    "vm-integration/optional-profile-attempt-1.log": {
+      "bytes": 5766,
+      "sha256": "b3d7cc404febfba51f74f1132d92c9ba3f0f128ef21b2d77d203166c9c2d6a8c"
+    },
+    "vm-integration/optional-profile-attempt-1.metadata.json": {
+      "bytes": 384,
+      "sha256": "1a33f5060b1de988df24669a1fa1b14ce9800754dff7c6480928e87b3cdaedcb"
+    },
+    "vm-integration/optional-profile-attempt-2.log": {
+      "bytes": 6104,
+      "sha256": "2930521a9b0109e700d074fd0fa7d413c437f733b6bea81af84376ec3d826934"
+    },
+    "vm-integration/optional-profile-attempt-2.metadata.json": {
+      "bytes": 1162,
+      "sha256": "1803dfdbc368ac4a38b49e73f5be044dca531d7b68f919c7950011fee38824ab"
+    },
+    "vm-integration/optional-profile-derived-count-final.log": {
+      "bytes": 6104,
+      "sha256": "ede55c62ea40e2efcdc97fee09df9c9fe2952ac81f0dadc828637feb0489006a"
+    },
+    "vm-integration/optional-profile-derived-count-final.metadata.json": {
+      "bytes": 1162,
+      "sha256": "5684e4355f1e6fefd41bf97a193696eaf694955413747d660049cccc3a87aaa0"
+    },
+    "vm-integration/optional-profile-final.log": {
+      "bytes": 6104,
+      "sha256": "38a11db3fe2bb20a2a7270fef8841e4ede18a2394cd3349d0ce36f6e6259fe85"
+    },
+    "vm-integration/optional-profile-final.metadata.json": {
+      "bytes": 1162,
+      "sha256": "04c7d7bd5b409eab34a30996f31caee7c562e71c48981a3d2e5e6301ffe761d8"
+    },
+    "vm-integration/owned-source-manifest.json": {
+      "bytes": 1167,
+      "sha256": "5fd46afdf050ea7705fd2d91bcf240cb7e4cb3d667025f600543ab99c8d8ae2e"
+    }
+  },
+  "source_files": {
+    ".github/workflows/initial-macho-vm.yaml": "eac94ad9924dc9211ebfaabd4c6160440f658690d506f78ca1cd9cfdf55102d4",
+    "src/startup/mldr/CMakeLists.txt": "f7d02472bdf5ce7665633c54e5c998a36c3012d8a87dc74057d24fe290226d7f",
+    "src/startup/mldr/initial_image.c": "c88bc209b2c62a3def6ed42a58510eb173a9e03738e1e81409c46319d7d3c41f",
+    "src/startup/mldr/initial_image.h": "df4b2e516297806f4844e24cf88fc7beae297136464eca6e30af8967222bd30e",
+    "src/startup/mldr/loader.h": "1988aafe7bbe0c4ec2eeb78b72d9d967af9d5320224d0e3042de5ccf486068f4",
+    "src/startup/mldr/mldr.c": "cec8f8efd68bb00eb3ff69ba6e82062e4f18cad6470ac014cb06e91c013191d0",
+    "tests/mldr/exec_image.c": "7efec57eaae4b80b3e1133eb72d73b2a64a72e9663438d2e37db724399da8a21",
+    "tests/mldr/initial_image.c": "61ffaf1d4c0829e6c2846d632ba73010d96c7b90c71ec9f8be38fc136b2c2e5b",
+    "tests/mldr/run-exec-transition.py": "19651028e90bbe2dab00a2981ee06def55828b7eb9884756de11b27d2b765fca",
+    "tools/upstream-sudo/initial-macho/README.md": "f575b77cc8577188f02fccbe665933f003edf57c8607f83949dbe31b9fc68599",
+    "tools/upstream-sudo/initial-macho/build.py": "cf0823b7b6d0dfc23801356deba52135f7cc8a0542da059da774956d56af8ae2",
+    "tools/upstream-sudo/initial-macho/contract.py": "806b7069f9c5685bca8af86cc3bce77f3888a56acf80f47cf97744c69b5cde8a",
+    "tools/upstream-sudo/initial-macho/fixture.py": "b8a4fb6229842e63c7ebb738c73e46b19ede6172386af210895882140ff254ef",
+    "tools/upstream-sudo/initial-macho/initial_macho_test.cpp": "c34aca3b5c9e78c781dfbd78585e01a936e0acd7c29dcb14d8d35611b28acb5c",
+    "tools/upstream-sudo/initial-macho/recover.py": "bee4a1d409b27d52218781d31659ef5545ba3bb27a453f7197413af99e08d3f1",
+    "tools/upstream-sudo/initial-macho/tests.py": "6f9aea96e6fd043375318b8319ae9e7626f526a65cc8eb08f52bc38bc3321ae1"
+  },
+  "source_state": "Uncommitted candidate before parent-owned root publication; source hashes recorded at evidence preservation."
+}

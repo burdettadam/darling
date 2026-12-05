@@ -241,8 +241,12 @@ def namespace_run(root, fixture, uid, gid):
               'commands': [], **backing.UNQUALIFIED}
     if 'server_startup' in fixture:
         result['server_startup_joined'] = False
+    if 'initial_macho' in fixture:
+        result.update(initial_macho_joined=False, macho_initial_execution_qualified=False)
     mounted, inherited, inherited_mount = [], None, None
     try:
+        require('initial_macho' not in fixture or 'server_startup' in fixture,
+                'initial Mach-O namespace requires the actual Server fixture')
         inherited, inherited_mount = backing.private_proc(result)
         probe = backing.Probe(fixture['probe'], fixture['runtime'], result['commands'])
         profile = probe.call('profile')
@@ -320,6 +324,10 @@ def namespace_run(root, fixture, uid, gid):
             server = load('composefs_authority_actual_server', HERE / 'server.py')
             result['server_startup'] = server.run_case(root, fixture, uid, gid)
             server.validate_result(result['server_startup'])
+        if 'initial_macho' in fixture:
+            initial = backing.vm.initial_macho_fixture()
+            result['initial_macho'] = initial.run_cases(root, fixture, uid, gid)
+            initial.validate_result(result['initial_macho'], fixture['initial_macho'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result.update(status='blocked' if isinstance(error, native.Blocked) else 'failed',
@@ -362,6 +370,11 @@ def namespace_run(root, fixture, uid, gid):
     if 'server_startup' in fixture:
         result['server_startup_joined'] = result['installed_selector_joined'] and \
             result.get('server_startup', {}).get('server_startup_joined') is True
+    if 'initial_macho' in fixture:
+        result['initial_macho_joined'] = result.get('server_startup_joined') is True and \
+            result.get('initial_macho', {}).get('initial_macho_joined') is True
+        result['macho_initial_execution_qualified'] = result['initial_macho_joined'] and \
+            result.get('initial_macho', {}).get('macho_initial_execution_qualified') is True
     backing.compact_command_duplicates(result)
     require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
     return result
@@ -371,6 +384,9 @@ def run(args):
     server_options = [getattr(args, name, None) for name in
         ('server_startup_test', 'server_startup_sha256', 'server_startup_receipt', 'server_startup_receipt_sha256')]
     server_enabled = any(value is not None for value in server_options)
+    initial_options = [getattr(args, name, None) for name in
+        ('initial_macho_binding', 'initial_macho_binding_sha256')]
+    initial_enabled = any(value is not None for value in initial_options)
     result = {'kind': 'darling-composefs-authority-native', 'status': 'blocked', 'nonce': args.nonce,
         'source_digest': args.source_digest, 'authority_source_digest': args.authority_source_digest,
         'server_commit': args.server_commit, 'consumer_sha256': args.consumer_sha256,
@@ -384,16 +400,26 @@ def run(args):
         **backing.UNQUALIFIED}
     if server_enabled:
         result['server_startup_joined'] = False
+    if initial_enabled:
+        result.update(initial_macho_joined=False, macho_initial_execution_qualified=False,
+                      initial_macho_binding_sha256=getattr(args, 'initial_macho_binding_sha256', None))
     root, pin = None, None
     try:
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'authority requires isolated Python on x86_64')
         require(not server_enabled or all(value is not None for value in server_options),
                 'actual Server startup requires the complete binary/receipt invocation')
+        require(not initial_enabled or (server_enabled and all(value is not None for value in initial_options)),
+                'initial Mach-O requires Server startup and a complete binding invocation')
         if server_enabled:
             require(all(isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) for value in
                 (args.server_startup_sha256, args.server_startup_receipt_sha256)),
                 'invalid actual Server binary or receipt digest')
+        if initial_enabled:
+            require(args.initial_macho_binding == Path(backing.vm.INITIAL_MACHO_DIRECTORY) / 'binding.json' and
+                    isinstance(args.initial_macho_binding_sha256, str) and
+                    re.fullmatch('[0-9a-f]{64}', args.initial_macho_binding_sha256),
+                    'invalid initial Mach-O binding path or digest')
         require(shared.credentials('self')['uids'] == [0] * 4 and shared.credentials('self')['gids'] == [0] * 4,
                 'authority requires actual native root identities')
         require(args.actor_uid == args.actor_gid == 1001 and re.fullmatch('[0-9a-f]{32}', args.nonce) and
@@ -407,7 +433,8 @@ def run(args):
         require(os.stat('/proc/self/ns/user').st_ino == os.stat('/proc/1/ns/user').st_ino,
                 'authority user namespace differs from PID 1')
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-        before = backing.vm.source_inventory(args.checkout, committed=False, authority=True, server_startup=server_enabled)
+        before = backing.vm.source_inventory(args.checkout, committed=False, authority=True,
+                                            server_startup=server_enabled, initial_macho=initial_enabled)
         authority_before = source_files(args.checkout)
         require(sha256(encoded(before)) == args.source_digest and
                 sha256(encoded(authority_before)) == args.authority_source_digest, 'authority source binding differs')
@@ -427,6 +454,18 @@ def run(args):
             observed = path.lstat()
             require(observed.st_uid == observed.st_gid == 0 and not stat.S_IMODE(observed.st_mode) & 0o022 and
                     not stat.S_ISLNK(observed.st_mode), 'unprotected authority runtime input')
+        initial_binding = initial_manifest = None
+        if initial_enabled:
+            initial_raw = read_regular(args.initial_macho_binding, backing.vm.MAX_INPUT)
+            require(sha256(initial_raw) == args.initial_macho_binding_sha256,
+                    'initial Mach-O binding bytes differ')
+            initial_binding = json.loads(initial_raw)
+            backing.vm.initial_macho_api().validate_binding(initial_binding)
+            require(initial_raw == encoded(initial_binding) and
+                    initial_binding['server_commit'] == args.server_commit,
+                    'initial Mach-O binding is noncanonical or selects another Server')
+            initial_manifest = backing.vm.initial_macho_runtime_matches(initial_binding,
+                Path(backing.vm.INITIAL_MACHO_DIRECTORY), reader=read_regular)
         outer = Path('/proc/self/mountinfo').read_bytes()
         dumpability_policy = Path('/proc/sys/fs/suid_dumpable').read_text()
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
@@ -444,11 +483,16 @@ def run(args):
             fixture['server_startup'] = {'fixture': str(args.server_startup_test),
                 'fixture_sha256': args.server_startup_sha256, 'receipt': str(args.server_startup_receipt),
                 'receipt_sha256': args.server_startup_receipt_sha256}
+        if initial_enabled:
+            fixture['initial_macho'] = initial_binding
         result['publications'] = {label: row['publication'] for label, row in fixture['generations'].items()}
         result['selections'] = {label: {key: str(value) if isinstance(value, Path) else value
             for key, value in row['selection'].items()} for label, row in fixture['generations'].items()}
         result['commands'] = commands
-        result['authority'] = native.isolated(root, fixture, args.actor_uid, args.actor_gid, operation=namespace_run)
+        isolation = {'observation_seconds': backing.vm.execution_timeouts(initial_macho=True)['namespace']} \
+            if initial_enabled else {}
+        result['authority'] = native.isolated(root, fixture, args.actor_uid, args.actor_gid,
+                                             operation=namespace_run, **isolation)
         for label, row in fixture['generations'].items():
             require(read_regular(row['published_directory'] / 'generation.json') == row['published_manifest'],
                     'original production publication changed: ' + label)
@@ -457,12 +501,18 @@ def run(args):
             if 'tree' in row:
                 require(native.inventory(row['tree']) == row['projection'], 'native projection changed: ' + label)
         require(backing.vm.source_inventory(args.checkout, committed=False, authority=True,
-                                           server_startup=server_enabled) == before and
+                                           server_startup=server_enabled, initial_macho=initial_enabled) == before and
                 source_files(args.checkout) == authority_before and
                 sha256(read_regular(args.consumer, MAX_CONSUMER)) == args.consumer_sha256 and
                 sha256(read_regular(args.mount_helper, backing.MAX_PROBE)) == args.mount_helper_sha256 and
                 sha256(read_regular(args.probe, backing.MAX_PROBE)) == args.probe_sha256,
                 'authority sources or executables changed')
+        if initial_enabled:
+            require(sha256(read_regular(args.initial_macho_binding, backing.vm.MAX_INPUT)) ==
+                    args.initial_macho_binding_sha256 and
+                    backing.vm.initial_macho_runtime_matches(initial_binding,
+                        Path(backing.vm.INITIAL_MACHO_DIRECTORY), reader=read_regular) == initial_manifest,
+                    'initial Mach-O authority inputs changed')
         result['outer_mounts_unchanged'] = Path('/proc/self/mountinfo').read_bytes() == outer
         require(result['outer_mounts_unchanged'] and Path('/proc/sys/fs/suid_dumpable').read_text() == dumpability_policy,
                 'authority changed outer mounts or dumpability policy')
@@ -499,6 +549,11 @@ def run(args):
     if server_enabled:
         result['server_startup_joined'] = result['installed_selector_joined'] and \
             result.get('authority', {}).get('server_startup_joined') is True
+    if initial_enabled:
+        result['initial_macho_joined'] = result.get('server_startup_joined') is True and \
+            result.get('authority', {}).get('initial_macho_joined') is True
+        result['macho_initial_execution_qualified'] = result['initial_macho_joined'] and \
+            result.get('authority', {}).get('macho_initial_execution_qualified') is True
     return result
 
 
@@ -515,6 +570,8 @@ def main():
         parser.add_argument('--' + name, type=Path)
     for name in ('server-startup-sha256', 'server-startup-receipt-sha256'):
         parser.add_argument('--' + name)
+    parser.add_argument('--initial-macho-binding', type=Path)
+    parser.add_argument('--initial-macho-binding-sha256')
     result = run(parser.parse_args())
     sys.stdout.buffer.write(encoded(result))
     return 0 if result['status'] == 'completed' else 2

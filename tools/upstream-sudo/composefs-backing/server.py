@@ -45,10 +45,15 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'native_backing_access_denied', 'internal_filesystem_observer', 'client_reaped',
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
-READONLY_PROTOCOL = {'format': 2, 'protocol_version': 1, 'path_maximum': 4095,
-                     'read_limit': 4096, 'capabilities': 255}
+READONLY_PROTOCOL = {'format': 3, 'protocol_version': 1, 'path_maximum': 4095,
+                     'read_limit': 4096, 'capabilities': 511}
 READONLY_ADAPTER_OBSERVATIONS = ('native_dormant_adapter_chain',
     'adapter_pinned_native_fallback', 'adapter_terminal_refusal')
+READONLY_MEMORY_OBSERVATIONS = ('native_counted_positional_delivery',
+    'native_partial_delivery_preserves_cursor', 'native_guest_memory_refusals')
+NATIVE_PIPE_OBSERVATIONS = ('generated_native_pipe_create', 'owned_native_pipe_classification',
+    'native_pipe_alias_and_reuse', 'native_pipe_endpoint_semantics',
+    'native_pipe_foreign_refused', 'native_pipe_process_retirement')
 READONLY_OBSERVATIONS = ('generated_status_open_read_at', 'recorded_metadata', 'inert_writer_only',
     'bounded_positional_bytes', 'failure_outputs_preserved', 'native_dup_close_lifetime',
     'descriptor_reuse_refused', 'wrong_kernel_objects_refused', 'queued_writer_retained',
@@ -59,9 +64,10 @@ READONLY_OBSERVATIONS = ('generated_status_open_read_at', 'recorded_metadata', '
     'positional_read_preserved_cursor', 'seek_bounds_and_output_preserved',
     'recorded_description_metadata', 'shared_status_flags', 'native_descriptor_classification',
     'unknown_fifo_terminal_refusal', 'classification_reuse_and_alias',
-    'rejected_operations_preserve_state') + READONLY_ADAPTER_OBSERVATIONS
+    'rejected_operations_preserve_state') + READONLY_ADAPTER_OBSERVATIONS + \
+    READONLY_MEMORY_OBSERVATIONS + NATIVE_PIPE_OBSERVATIONS
 READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'public_sequential_read_qualified',
-                       'public_guest_memory_delivery', 'fork_exec_inheritance')
+                       'public_guest_memory_delivery', 'public_native_pipe_abi', 'fork_exec_inheritance')
 
 
 def reference(raw):

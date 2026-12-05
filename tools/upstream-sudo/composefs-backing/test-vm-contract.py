@@ -25,8 +25,9 @@ def openssl_link(raw=b'-lssl -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pth
             'stdout_sha256': api.sha256(raw), 'rustc_args': api.openssl_link_arguments(raw)}
 
 
-def contract(authority=False, *, server_startup=False):
-    files = {name: '1' * 64 for name in api.source_names(authority, server_startup=server_startup)}
+def contract(authority=False, *, server_startup=False, initial_macho=False):
+    files = {name: '1' * 64 for name in api.source_names(authority,
+        server_startup=server_startup, initial_macho=initial_macho)}
     patch_contract, contract_sha = api.dependency.contract(HERE)
     files[api.MODULE + '/' + api.dependency.CONTRACT] = contract_sha
     files[api.MODULE + '/' + api.dependency.PATCH] = patch_contract['patch_sha256']
@@ -61,6 +62,15 @@ def contract(authority=False, *, server_startup=False):
             'build_receipt': {'bytes': 1024, 'sha256': 'a' * 64},
             'runtime_manifest': {'bytes': 512, 'sha256': 'b' * 64},
             'binaries': {name: {'bytes': 1024, 'sha256': 'c' * 64} for name in api.SERVER_BINARIES}})
+    if initial_macho:
+        value.update(format=5, initial_macho={
+            'format': 1, 'root_commit': value['root_commit'],
+            'server_commit': value['authority']['server_commit'], 'xnu_commit': 'd' * 40,
+            **{name: {'bytes': 1024, 'sha256': 'e' * 64} for name in
+               ('core_receipt', 'core_inventory', 'runtime_manifest', 'native_runtime',
+                'fixture_receipt', 'fixture', 'mldr')},
+            'images': {name: {'bytes': 1024, 'sha256': digit * 64} for name, digit in
+                       (('signed', '1'), ('unsigned', '2'), ('tampered', '3'))}})
     return value
 
 
@@ -105,6 +115,281 @@ def server_payload(directory, value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_initial_macho_has_a_distinct_fifth_format_and_source_membership(self):
+        value = contract(True, server_startup=True, initial_macho=True)
+        api.validate_contract(value)
+        name = 'tools/upstream-sudo/initial-macho/contract.py'
+        self.assertIn(name, value['source_files'])
+        self.assertNotIn(name, contract(True, server_startup=True)['source_files'])
+        for changed in ('format', 'format-type', 'mode', 'server', 'binding', 'sources', 'root_commit', 'server_commit', 'extra'):
+            altered = copy.deepcopy(value)
+            if changed == 'format':
+                altered['format'] = 4
+            elif changed == 'format-type':
+                altered['format'] = 5.0
+            elif changed == 'mode':
+                del altered['mode']
+            elif changed == 'server':
+                del altered['server_startup']
+            elif changed == 'binding':
+                del altered['initial_macho']
+            elif changed == 'sources':
+                del altered['source_files'][name]
+                altered['source_digest'] = api.sha256(api.encoded(altered['source_files']))
+            elif changed == 'extra':
+                altered['initial_macho_directory'] = '/tmp/unbound'
+            else:
+                altered['initial_macho'][changed] = '0' * 40
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                api.validate_contract(altered)
+        for authority, server in ((False, False), (False, True), (True, False)):
+            with self.subTest(authority=authority, server=server), self.assertRaises(ValueError):
+                api.source_names(authority, server_startup=server, initial_macho=True)
+
+    def test_initial_macho_workflow_does_not_reuse_a_historical_profile(self):
+        self.assertEqual(api.workflow_profile(), (api.REF, api.WORKFLOW))
+        self.assertEqual(api.workflow_profile(authority=True), (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
+        self.assertEqual(api.workflow_profile(authority=True, server_startup=True),
+                         (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
+        self.assertEqual(api.workflow_profile(authority=True, server_startup=True, initial_macho=True),
+                         ('refs/heads/test/sudo-initial-macho-linux73', 'Initial Mach-O bootstrap on Linux 7.3'))
+        for options in ({'server_startup': True}, {'initial_macho': True},
+                        {'authority': True, 'initial_macho': True}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                api.workflow_profile(**options)
+
+    def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
+        ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}
+        initial = {'namespace': 815, 'native': 900, 'controller': 910, 'qemu': 1080, 'watch': 1090}
+        self.assertEqual(api.execution_timeouts(), ordinary)
+        self.assertEqual(api.execution_timeouts(initial_macho=False), ordinary)
+        self.assertEqual(api.execution_timeouts(initial_macho=True), initial)
+        self.assertEqual({key: initial[key] - ordinary[key] for key in ordinary},
+                         {key: 3 * 240 for key in ordinary})
+        for invalid in (None, 0, 1, 'initial'):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                api.execution_timeouts(initial_macho=invalid)
+
+    def test_namespace_timeout_is_validated_and_forwarded_without_global_changes(self):
+        native = api.load('initial_namespace_timeout_control', HERE.parent / 'erofs-backing/native.py')
+        # Exercise the real wrapper's wait forwarding with controlled namespace
+        # primitives. This never opens or changes a real namespace.
+        for options, expected in (({}, 95), ({'observation_seconds': 815}, 815)):
+            with self.subTest(options=options), \
+                 patch.object(native.os, 'open', return_value=11), \
+                 patch.object(native.os, 'pidfd_open', side_effect=[12, 15]), \
+                 patch.object(native.os, 'pipe', return_value=(13, 14)), \
+                 patch.object(native.os, 'fork', return_value=12345), \
+                 patch.object(native.os, 'close'), \
+                 patch.object(native.os, 'waitpid', return_value=(12345, 0)), \
+                 patch.object(native, 'LIBC', Mock(unshare=Mock(return_value=0), setns=Mock(return_value=0))), \
+                 patch.object(native.select, 'select', side_effect=[([13], [], []), ([15], [], [])]) as select_call, \
+                 patch.object(native.shared, 'receive', return_value={'status': 'completed'}):
+                result = native.isolated(Path('/root/control'), {}, 1001, 1001, **options)
+                self.assertIs(result['namespace_reaped'], True)
+                self.assertEqual(select_call.call_args_list[0].args[-1], expected)
+                self.assertEqual(select_call.call_args_list[1].args[-1], 10)
+        for invalid in (None, True, False, 0, -1, 901, '95', 1.5):
+            with self.subTest(invalid=invalid), \
+                 patch.object(native.os, 'open', side_effect=AssertionError('must reject before native resources')), \
+                 self.assertRaises(ValueError):
+                native.isolated(Path('/root/control'), {}, 1001, 1001, observation_seconds=invalid)
+
+    def test_initial_macho_completion_needs_its_own_validated_fixture_result(self):
+        value = contract(True, server_startup=True, initial_macho=True)
+        proof = {'fixture-control': 'the initial validator must run'}
+        native = dict(receipt(value), server_startup_joined=True,
+            initial_macho_joined=True, macho_initial_execution_qualified=True,
+            initial_macho_binding_sha256=api.sha256(api.encoded(value['initial_macho'])),
+            authority={'server_startup': {'server-control': True}, 'initial_macho': proof,
+                       'initial_macho_joined': True, 'macho_initial_execution_qualified': True})
+        server, initial = Mock(), Mock()
+        with patch.object(api, 'load', return_value=server), patch.object(api, 'initial_macho_fixture', return_value=initial):
+            api.verify_native(native, value)
+        server.validate_result.assert_called_once_with(native['authority']['server_startup'], value['server_startup'])
+        initial.validate_result.assert_called_once_with(proof, value['initial_macho'])
+        for field in ('initial_macho_joined', 'macho_initial_execution_qualified'):
+            for changed in (None, False, 0, 1):
+                altered = copy.deepcopy(native)
+                if changed is None:
+                    del altered[field]
+                else:
+                    altered[field] = changed
+                with self.subTest(field=field, changed=changed), patch.object(api, 'load', return_value=server), \
+                     self.assertRaises(ValueError):
+                    api.verify_native(altered, value)
+        with patch.object(api, 'load', return_value=server), self.assertRaises(ValueError):
+            api.verify_native(dict(native, initial_macho_binding_sha256='0' * 64), value)
+        for field in ('initial_macho_joined', 'macho_initial_execution_qualified'):
+            altered = copy.deepcopy(native)
+            altered['authority'][field] = False
+            with self.subTest(namespace_field=field), patch.object(api, 'load', return_value=server), \
+                 self.assertRaises(ValueError):
+                api.verify_native(altered, value)
+        initial.validate_result.side_effect = ValueError('incomplete initial cases')
+        with patch.object(api, 'load', return_value=server), patch.object(api, 'initial_macho_fixture', return_value=initial), \
+             self.assertRaises(ValueError):
+            api.verify_native(native, value)
+
+    def test_initial_macho_failed_or_unrequested_results_cannot_promote_execution(self):
+        value = contract(True, server_startup=True, initial_macho=True)
+        blocked = dict(receipt(value), status='blocked', server_startup_joined=False,
+            initial_macho_joined=False, macho_initial_execution_qualified=False,
+            initial_macho_binding_sha256=api.sha256(api.encoded(value['initial_macho'])),
+            **{key: False for key in api.AUTHORITY_OUTCOMES})
+        api.verify_native(blocked, value)
+        for key in ('initial_macho_joined', 'macho_initial_execution_qualified'):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.verify_native(dict(blocked, **{key: True}), value)
+        old = contract(True)
+        for extra in ({'initial_macho_joined': False}, {'macho_initial_execution_qualified': True},
+                      {'initial_macho_binding_sha256': '0' * 64},
+                      {'initial_macho': {}}, {'authority': {'initial_macho': {}}},
+                      {'authority': {'macho_initial_execution_qualified': True}}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                api.verify_native(dict(receipt(old), **extra), old)
+
+    def test_initial_macho_runtime_is_bound_to_the_copied_loader_dependencies(self):
+        # This checks packaging/delegation only, with inert manifest bytes.
+        # It does not synthesize a native execution or a valid core build.
+        with tempfile.TemporaryDirectory(prefix='initial-runtime-contract-') as temporary:
+            directory = Path(temporary)
+            value = contract(True, server_startup=True, initial_macho=True)
+            binding = value['initial_macho']
+            manifest = {'format': 1, 'libraries': value['runtime_files'],
+                        'ldd_output_sha256': {'mldr': 'f' * 64}}
+            raw = api.encoded(manifest)
+            (directory / 'native-runtime.json').write_bytes(raw)
+            binding['native_runtime'] = {'bytes': len(raw), 'sha256': api.sha256(raw)}
+            verifier = Mock()
+            verifier.verify_payload.return_value = {'manifest-control': 'payload was checked'}
+            with patch.object(api, 'initial_macho_api', return_value=verifier):
+                self.assertEqual(api.initial_macho_runtime_matches(binding, directory, value['runtime_files']),
+                                 verifier.verify_payload.return_value)
+                verifier.verify_payload.assert_called_once_with(binding, directory)
+                with self.assertRaises(ValueError):
+                    api.initial_macho_runtime_matches(binding, directory, {})
+                altered = copy.deepcopy(value['runtime_files'])
+                altered['ld-linux-x86-64.so.2']['sha256'] = '0' * 64
+                with self.assertRaises(ValueError):
+                    api.initial_macho_runtime_matches(binding, directory, altered)
+                (directory / 'native-runtime.json').write_bytes(raw + b' ')
+                with self.assertRaises(ValueError):
+                    api.initial_macho_runtime_matches(binding, directory, value['runtime_files'])
+
+    def test_initial_macho_authority_reads_only_fixed_runtime_paths(self):
+        value = contract(True, server_startup=True, initial_macho=True)
+        binding = value['initial_macho']
+        library = b'inert-native-library-control'
+        libraries = {'ld-linux-x86-64.so.2': {'source_path': '/unavailable/host/path',
+            'bytes': len(library), 'sha256': api.sha256(library)}}
+        manifest = {'format': 1, 'libraries': libraries, 'ldd_output_sha256': {'mldr': 'f' * 64}}
+        raw = api.encoded(manifest)
+        binding['native_runtime'] = {'bytes': len(raw), 'sha256': api.sha256(raw)}
+        directory = Path(api.INITIAL_MACHO_DIRECTORY)
+        reads = []
+        def reader(path, maximum):
+            reads.append(path)
+            if path == directory / 'native-runtime.json':
+                return raw
+            self.assertEqual(path, Path(api.RUNTIME_DIRECTORY) / 'ld-linux-x86-64.so.2')
+            self.assertEqual(maximum, len(library))
+            return library
+        verifier = Mock()
+        with patch.object(api, 'initial_macho_api', return_value=verifier):
+            api.initial_macho_runtime_matches(binding, directory, reader=reader)
+        self.assertEqual(reads, [directory / 'native-runtime.json',
+                                 Path(api.RUNTIME_DIRECTORY) / 'ld-linux-x86-64.so.2'])
+
+    def test_initial_server_build_rechecks_the_same_optional_source_profile(self):
+        # Packaging controls use inert bytes and a controlled source collector.
+        # Both the first validation and later stability check must select the
+        # optional fixture closure; the default closure cannot substitute for it.
+        with tempfile.TemporaryDirectory(prefix='initial-source-profile-') as temporary:
+            work = Path(temporary)
+            checkout = work / 'checkout'
+            checkout.mkdir()
+            directory = work / api.SERVER_PAYLOAD
+            directory.mkdir()
+            build_dir = work / 'server-startup-build/build'
+            build_dir.mkdir(parents=True)
+            value = contract(True, server_startup=True)
+            build = server_payload(directory, value)
+            # Use a different production membership to ensure the shared count
+            # is derived from this receipt rather than a historical literal.
+            build['production_sources'] = 41
+            binding = value['server_startup']
+            def artifact(path, raw):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                return {'bytes': len(raw), 'sha256': api.sha256(raw)}
+            project = {'src/native.cpp': {'bytes': 5, 'sha256': api.sha256(b'base\n')},
+                       'tools/upstream-sudo/initial-macho/initial_macho_test.cpp':
+                           {'bytes': 8, 'sha256': api.sha256(b'initial\n')}}
+            sources = {'files': project, 'repositories': {
+                '.': {'commit': binding['root_commit']},
+                api.SERVER: {'commit': binding['server_commit']},
+                'src/external/xnu': {'commit': 'd' * 40},
+                'src/external/bootstrap_cmds': {'commit': binding['bootstrap_commit']}}}
+            original = copy.deepcopy(sources)
+            del original['files']['tools/upstream-sudo/initial-macho/initial_macho_test.cpp']
+            generated = artifact(build_dir / 'generated/header.h', b'generated header\n')
+            system_path = work / 'system-header.h'
+            system = artifact(system_path, b'system header\n')
+            targets = {}
+            for kind, name in (('production', 'darlingserver'), ('fixture', 'server-startup-test')):
+                targets[kind] = str(build_dir / name)
+                artifact(build_dir / name, (directory / name).read_bytes())
+            initial_bytes = b'\x7fELF-inert-initial-fixture-control'
+            initial_built = artifact(build_dir / 'initial-macho-test', initial_bytes)
+            initial_packaged = artifact(directory / 'initial-macho-test', initial_bytes)
+            targets['initial_fixture'] = str(build_dir / 'initial-macho-test')
+            initial = {'fixture': {'built': initial_built, 'packaged': initial_packaged},
+                'runtime': {'format': 1, 'libraries': value['runtime_files'],
+                            'ldd_output_sha256': {'initial-macho-test': 'f' * 64}}, 'shared_sources': 40}
+            tools = {'control': 'fixed tools'}
+            inventory = {'format': 1, 'sources': sources, 'binaries': build['binaries'],
+                'runtime': json.loads((directory / 'runtime.json').read_bytes()), 'tools': tools,
+                'compiled_project_inputs': project, 'generated_inputs': {'generated/header.h': generated},
+                'system_inputs': {str(system_path): {**system, 'resolved_path': str(system_path)}},
+                'configuration': {'target_summary': targets}, 'initial_macho': initial}
+            build.update(source_digest=api.sha256(api.encoded(sources)), source_files=2,
+                         compiled_project_inputs=2, generated_inputs=1, system_inputs=1,
+                         build_inventory=artifact(directory / 'build-inventory.json', api.encoded(inventory)))
+            server_receipt = artifact(directory / 'build-receipt.json', api.encoded(build))
+            optional = {'format': 1, 'kind': 'actual-native-initial-macho-build',
+                'root_commit': binding['root_commit'], 'server_commit': binding['server_commit'],
+                'xnu_commit': 'd' * 40, 'fixture': initial['fixture'], 'server_build_receipt': server_receipt,
+                'build_inventory': build['build_inventory'], 'shared_sources': 40,
+                'native_only': True, 'macho_guest_executed': False}
+            artifact(directory / 'initial-macho-receipt.json', api.encoded(optional))
+            builder = Mock()
+            builder.tool_inventory.return_value = tools
+            builder.source_inventory.side_effect = lambda path, **options: \
+                sources if options.get('initial_macho') is True else original
+            with patch.object(api, 'server_build_api', return_value=builder):
+                expected = api.verify_server_build(checkout, work, sources, initial_macho=True)
+                self.assertEqual(api.verify_server_build(checkout, work, sources, expected,
+                                                        initial_macho=True), expected)
+                (build_dir / 'initial-macho-test').write_bytes(initial_bytes + b'changed')
+                with self.assertRaisesRegex(ValueError, 'built initial Mach-O fixture changed'):
+                    api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
+                (build_dir / 'initial-macho-test').write_bytes(initial_bytes)
+                altered = dict(optional, server_build_receipt={'bytes': 1, 'sha256': '0' * 64})
+                (directory / 'initial-macho-receipt.json').write_bytes(api.encoded(altered))
+                with self.assertRaisesRegex(ValueError, 'not linked'):
+                    api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
+                (directory / 'initial-macho-receipt.json').write_bytes(api.encoded(optional))
+                with self.assertRaises(ValueError):
+                    api.verify_server_build(checkout, work, sources, expected)
+                builder.source_inventory.return_value = original
+                builder.source_inventory.side_effect = None
+                with self.assertRaises(ValueError):
+                    api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
+            self.assertEqual(builder.source_inventory.call_args_list[0].kwargs, {'initial_macho': True})
+            self.assertEqual(builder.source_inventory.call_args_list[1].kwargs, {'initial_macho': True})
+            self.assertEqual(builder.source_inventory.call_args_list[-2].kwargs, {})
+
     def test_server_startup_has_an_explicit_fourth_format_and_source_closure(self):
         value = contract(True, server_startup=True)
         api.validate_contract(value)

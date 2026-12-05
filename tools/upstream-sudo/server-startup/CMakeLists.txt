@@ -3,6 +3,7 @@
 # No replacement Server, Process, Thread, duct-tape or generated RPC definitions.
 cmake_minimum_required(VERSION 3.20)
 project(darling_server_startup_native C CXX ASM)
+option(DARLING_INITIAL_MACHO_FIXTURE "Build the selected first-launch Mach-O fixture" OFF)
 
 if(NOT DEFINED DARLING_CHECKOUT OR NOT IS_ABSOLUTE "${DARLING_CHECKOUT}")
     message(FATAL_ERROR "DARLING_CHECKOUT must be the absolute pinned root checkout")
@@ -108,7 +109,8 @@ set(adapter_include "${CMAKE_BINARY_DIR}/readonly-adapter-include")
 file(MAKE_DIRECTORY "${adapter_include}/darling")
 file(CREATE_LINK "${emulation_source}/include" "${adapter_include}/darling/emulation" SYMBOLIC)
 add_library(server_startup_readonly_adapter STATIC
-    "${emulation_source}/src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c")
+    "${emulation_source}/src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c"
+    "${emulation_source}/src/common/user_memory.c")
 set_target_properties(server_startup_readonly_adapter PROPERTIES
     C_STANDARD 11 C_EXTENSIONS ON
     INCLUDE_DIRECTORIES "${adapter_include}")
@@ -120,5 +122,21 @@ set_property(SOURCE "${server_source}/tests/host/server_startup_test.cpp"
     APPEND PROPERTY INCLUDE_DIRECTORIES "${adapter_include}")
 target_link_libraries(server-startup-test PRIVATE server_startup_readonly_adapter)
 
+set(initial_fixture_json "")
+if(DARLING_INITIAL_MACHO_FIXTURE)
+    set(initial_entry "${DARLING_CHECKOUT}/tools/upstream-sudo/initial-macho/initial_macho_test.cpp")
+    set(mldr_source "${DARLING_CHECKOUT}/src/startup/mldr")
+    add_executable(initial-macho-test ${fixture_sources} "${initial_entry}")
+    inherit_native_target(initial-macho-test darlingserver)
+    add_dependencies(initial-macho-test generate_dserver_rpc_wrappers rtsig_h)
+    # The real loader provides guest RPC. Only its source-descriptor validator
+    # is shared with the native launch fixture; no native RPC client is linked.
+    add_library(initial_macho_source STATIC "${mldr_source}/initial_image.c")
+    set_target_properties(initial_macho_source PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
+    set_property(SOURCE "${initial_entry}" APPEND PROPERTY INCLUDE_DIRECTORIES "${mldr_source}")
+    target_link_libraries(initial-macho-test PRIVATE initial_macho_source)
+    set(initial_fixture_json ",\"initial_fixture\":\"$<TARGET_FILE:initial-macho-test>\"")
+endif()
+
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/server-startup-targets.json" CONTENT
-    "{\"production\":\"$<TARGET_FILE:darlingserver>\",\"fixture\":\"$<TARGET_FILE:server-startup-test>\",\"production_source_count\":${production_source_count}}\n")
+    "{\"production\":\"$<TARGET_FILE:darlingserver>\",\"fixture\":\"$<TARGET_FILE:server-startup-test>\",\"production_source_count\":${production_source_count}${initial_fixture_json}}\n")

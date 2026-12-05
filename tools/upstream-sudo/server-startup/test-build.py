@@ -362,9 +362,39 @@ class CompileCommands(unittest.TestCase):
                     '-O3', '-pthread', '-std=c++17', '-MD', '-MT', destination,
                     '-MF', destination + '.d', '-o', destination, '-c', str(source)]})
 
-    def verify(self, rows=None):
+    def verify(self, rows=None, *, initial_macho=False):
         write(self.directory / 'compile_commands.json', json.dumps(self.rows if rows is None else rows))
-        return build.compile_equivalence(self.root, self.directory)
+        return build.compile_equivalence(self.root, self.directory, initial_macho=initial_macho)
+
+    def initial_rows(self):
+        rows = copy.deepcopy(self.rows)
+        for source in (self.rows[0]['file'], str(self.root / 'tools/upstream-sudo/initial-macho/initial_macho_test.cpp')):
+            row = copy.deepcopy(self.rows[2])
+            row['file'] = source
+            arguments = row['arguments']
+            arguments[-1] = source
+            for index, word in enumerate(arguments):
+                arguments[index] = word.replace('server-startup-test.dir', 'initial-macho-test.dir')
+            rows.append(row)
+        return rows
+
+    def test_initial_fixture_requires_complete_production_membership(self):
+        result = self.verify(self.initial_rows(), initial_macho=True)
+        self.assertEqual(result['initial_fixture_sources'], result['production_sources'])
+        for rows in (self.rows, self.initial_rows()[:-2] + self.initial_rows()[-1:]):
+            with self.assertRaisesRegex(RuntimeError, 'initial Mach-O fixture source membership'):
+                self.verify(rows, initial_macho=True)
+
+    def test_initial_fixture_compiler_settings_cannot_drift(self):
+        rows = self.initial_rows()
+        rows[-2]['arguments'].insert(1, '-I' + str(self.root / 'loader-only-headers'))
+        with self.assertRaisesRegex(RuntimeError, 'initial Mach-O fixture compiler options differ'):
+            self.verify(rows, initial_macho=True)
+
+    def test_initial_fixture_entrypoint_has_private_includes(self):
+        rows = self.initial_rows()
+        rows[-1]['arguments'].insert(1, '-I' + str(self.root / 'src/startup/mldr'))
+        self.assertEqual(self.verify(rows, initial_macho=True)['shared_sources'], 1)
 
     def test_only_output_destinations_may_differ(self):
         rows = copy.deepcopy(self.rows)

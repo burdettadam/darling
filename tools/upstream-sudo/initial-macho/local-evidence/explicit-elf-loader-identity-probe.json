@@ -1,0 +1,7 @@
+{
+  "command_loader": "/lib64/ld-linux-x86-64.so.2",
+  "intended_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "returncode": 0,
+  "stdout": "{\"native_exe\": \"/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\", \"argv\": [\"-c\"]}\n",
+  "stderr": ""
+}

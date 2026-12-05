@@ -679,7 +679,9 @@ def namespace_run(root, fixture, uid, gid):
     return result
 
 
-def isolated(root, fixture, uid, gid, *, operation=None):
+def isolated(root, fixture, uid, gid, *, operation=None, observation_seconds=95):
+    require(type(observation_seconds) is int and 1 <= observation_seconds <= 900,
+            'invalid bounded namespace observation timeout')
     original_namespace = os.open('/proc/self/ns/pid', os.O_RDONLY | os.O_CLOEXEC)
     parent_lifetime = os.pidfd_open(os.getpid())
     reader, writer = os.pipe()
@@ -710,7 +712,7 @@ def isolated(root, fixture, uid, gid, *, operation=None):
         os.close(writer)
         writer = None
         descriptor = os.pidfd_open(pid)
-        require(select.select([reader], [], [], 95)[0], 'namespace observation deadline expired')
+        require(select.select([reader], [], [], observation_seconds)[0], 'namespace observation deadline expired')
         result = shared.receive(reader, limit=262144)
         require(select.select([descriptor], [], [], 10)[0], 'namespace completion deadline expired')
         status = os.waitpid(pid, 0)[1]

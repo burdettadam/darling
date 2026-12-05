@@ -1,0 +1,42 @@
+{
+  "base_server": "aeda684071f268654ea6877ef01f32ea3acfc3e0",
+  "scope": "Process-owned native-pipe provenance; no public guest activation or authenticated import",
+  "owned_files": {
+    "include/darlingserver/readonly-filesystem-protocol.h": "f6de8949616c48a3ad0327c2db4682b87c3b39bd00ab0c394290aa2cb491e978",
+    "internal-include/darlingserver/filesystem-descriptor-lease.hpp": "e02e1de1d81e4d41684cfde580c14a096d57e8cbf494cdb8481bd0287df6c532",
+    "internal-include/darlingserver/filesystem-process-state.hpp": "4aff7f07ccae58dbb5571d0087ac3adfad281749255dd8412c8a74c229c69197",
+    "internal-include/darlingserver/process.hpp": "7ca18bb3d5d050824cedf7346dbc33e9dbb8e891ea58e57a5c0cbdf47d9f6f1a",
+    "internal-include/darlingserver/native-pipe.hpp": "3f6f3c8a0768982d173217ec0a353af8f6aa9cd6883180233c8901d37aff5f73",
+    "scripts/generate-rpc-wrappers.py": "6d8f1528275f990d2fdde429bfc5ddbaf67c1a0f93c7e158fd005c2249e224fb",
+    "src/call.cpp": "9570791369edc4d5f96fa3a3e35491e86c6057837ea92ee008a559d61af1ef0c",
+    "src/process-filesystem.cpp": "3c63dd2fd109ea7f47057006ee9786a4dfa18039d86f4d0cec17c1692a56b699",
+    "src/process-readonly-filesystem.cpp": "8d81e139433c13ae735ae058d7390b518bcdec03f71d8c2f02167e5d6e56fd23",
+    "tests/host/process-filesystem-stubs/darlingserver/process.hpp": "48696839f621a27a768031981716392abf84ebb7fe0fd7ea3b02d2a82592b328",
+    "tests/host/process_filesystem_test.cpp": "14d051a330b44706e11b6b1f953410851e4e7011634a675db17d781d4035d097",
+    "tests/host/readonly-filesystem-generator-test.py": "4f582cd47f56b0444e7a25def3541ece83fa584f2317c6670ce017fbbcd51b78",
+    "tests/host/readonly_filesystem_dispatch_test.cpp": "068ebcbb27334c8ee6307859b3e1bb4553c83dddf48c37889db399a19ea4594f",
+    "tests/host/readonly_filesystem_protocol_test.c": "f9fab79a64927c65529489f44740bb1f77e86a1ef36933d447aafecbd3585251",
+    "tests/host/native_pipe_test.cpp": "ef82d921ca2e6b2e97c73e248a381d7a56d39478a7d9f8767f56994a38d4455b",
+    "tests/run-readonly-filesystem-protocol.sh": "9b26a2e78e3a3a17b967efeb73430e8a06957d96288f2c807e219fc16ea11fc0",
+    "tests/run-native-pipe.sh": "c2193eb007663f178ee0e83207c61ed77d7e32eb1dd028157aa13e3e0354d0f8"
+  },
+  "evidence": {
+    "component-attempt-1.log": "a8be77845b8a306b6481595b261ac89268cc6a146ca4db95001d5309e6697be2",
+    "component-sanitized-attempt-1.log": "405f7875133b72e4674edbfb8d11aa16b94e5c7363b6ef700551501cb23f6421",
+    "component-sanitized-attempt-2.log": "a8be77845b8a306b6481595b261ac89268cc6a146ca4db95001d5309e6697be2",
+    "opath-native-attempt-1.log": "424cb83d6febd4b88891975f0fbbaaa529245a5255b5dcf3b7c049514b1bcf4a",
+    "process-attempt-1.log": "e2e4c1d694a5d6ae338a759e4850796feb04bc081506a221c5dd3fb4c6524217",
+    "process-sanitized-attempt-1.log": "4ff16f94c4d3fa02cf8a97ca794d84c74899ff49392080c978be905900e21e0c",
+    "process-sanitized-attempt-2.log": "e2e4c1d694a5d6ae338a759e4850796feb04bc081506a221c5dd3fb4c6524217",
+    "protocol-attempt-1.log": "f2c4f03e18cfa6d7d115766d8f9e359806a356fe46b53173016dd471e8b95305",
+    "protocol-sanitized-attempt-1.log": "12981ab135834d121601e5e148f07184194e4cc577fc458254395edd429f6c7d",
+    "protocol-sanitized-attempt-2.log": "ed38953d6626c9d5c4f61ed2b5b19ec0051b11034b7f73ae1df4855efca84533"
+  },
+  "prior_131_abi": {
+    "schemas": "dc0aa006e53759999eed0d73103791d7e360cbecbbb17a9d294665e3e7d17365",
+    "structures": "e1a99a3390aa6a856907f3a59851b4a86f26b068e0361434abd4f62babc31e6a",
+    "prototypes": "eec2ceab1a75c6e36ed06570a6bef58d8f7937adaf55e9e8464b025aab593a1e",
+    "numbers": "fc990ca75093fa2a21cb387f42491884d791c1c085ba0ed8fb9ffa92ab60a5c6"
+  },
+  "sanitizer_scope": "ASan and UBSan passed with ASAN_OPTIONS=detect_leaks=0; first attempts preserve LeakSanitizer ptrace incompatibility"
+}

@@ -45,6 +45,7 @@ def main():
 
     source = read('src/startup/mldr/mldr.c')
     threads = read('src/startup/mldr/elfcalls/threads.c')
+    initial_image = 'mldr_initial_image_from_env' in source
     with tempfile.TemporaryDirectory(prefix='darling-loader-exec-') as temporary:
         work = Path(temporary)
         staged = work / 'loader'
@@ -52,6 +53,9 @@ def main():
         for relative in ['loader.h', 'stack.c', 'elfcalls/elfcalls.h', 'fat_slice.h', 'fat_slice.c',
                          'image_protection.h', 'image_protection.c']:
             (staged / relative).write_text(read('src/startup/mldr/' + relative))
+        if initial_image:
+            for relative in ('initial_image.h', 'initial_image.c'):
+                (staged / relative).write_text(read('src/startup/mldr/' + relative))
         config = read('src/include/darling-config.h.in')
         system_root = re.search(r'(?m)^#define SYSTEM_ROOT .+$', config)
         if not system_root:
@@ -77,12 +81,14 @@ def main():
                    '-pthread', '-I' + str(work), '-I' + str(staged), '-I' + str(server / 'include'),
                    '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0'),
                    '-DMLDR_HAS_IMAGE_PROTOCOL=' + ('1' if image_protocol else '0'),
+                   '-DMLDR_HAS_INITIAL_IMAGE=' + ('1' if initial_image else '0'),
                    '-DMLDR_HAS_PTRAUTH_RESULT=' + ('1' if ptrauth_result else '0')]
         if args.sanitize:
             command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
-        subprocess.run(command + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
+        helper = [str(staged / 'initial_image.c')] if initial_image else []
+        subprocess.run(command + helper + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
         result = subprocess.run([str(work / 'test')], timeout=20)
-        subprocess.run(command + [str(fixture.with_name('exec_image.c')),
+        subprocess.run(command + helper + [str(fixture.with_name('exec_image.c')),
                        str(staged / 'fat_slice.c'), str(staged / 'image_protection.c'),
                        '-o', str(work / 'image-test')], check=True, timeout=30)
         image_result = subprocess.run([str(work / 'image-test'), str(work)], timeout=20)

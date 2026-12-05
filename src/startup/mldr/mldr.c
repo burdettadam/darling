@@ -307,7 +307,8 @@ int main(int argc, char** argv, char** envp)
 			ENV_VAR_MATCHES("__mldr_nofile=")   ||
 			ENV_VAR_MATCHES("__mldr_layout_retry=") ||
 			ENV_VAR_MATCHES(DSERVER_EXEC_ENV_PREFIX) ||
-			ENV_VAR_MATCHES(DSERVER_EXEC_IMAGE_ENV_PREFIX)
+			ENV_VAR_MATCHES(DSERVER_EXEC_IMAGE_ENV_PREFIX) ||
+			ENV_VAR_MATCHES(MLDR_INITIAL_IMAGE_ENV_PREFIX)
 		) {
 			char* removed_env = mldr_load_results.envp[i];
 
@@ -382,13 +383,17 @@ int main(int argc, char** argv, char** envp)
 void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char** argv, struct load_results* lr)
 {
 	int fd;
-	bool inherited_source = !expect_dylinker && lr->has_exec_image;
+	bool inherited_source = !expect_dylinker && (lr->has_exec_image || lr->has_initial_image);
 
 	if (inherited_source) {
 		// The guest already opened this source. Keep that object through
 		// classification and every retry; its diagnostic pathname is not a
 		// substitute if the descriptor is missing or invalid.
-		fd = lr->exec_image_fd;
+		fd = lr->has_initial_image ? lr->initial_image_fd : lr->exec_image_fd;
+		if (lr->has_initial_image && mldr_initial_image_validate(fd) < 0) {
+			fprintf(stderr, "mldr: invalid initial image descriptor\n");
+			exit(1);
+		}
 		struct stat st;
 		int flags = fcntl(fd, F_GETFL);
 		if (flags < 0 || (flags & O_ACCMODE) != O_RDONLY ||
@@ -400,8 +405,8 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 			exit(1);
 		}
 	} else {
-		// Initial launches, managed scripts and dyld retain their existing
-		// pathname route. Only the direct main-image handoff is bound here.
+		// Descriptor-free initial launches, managed scripts and dyld retain
+		// their pathname route. Owned main-image handoffs never fall back here.
 		fd = open(path, O_RDONLY);
 	}
 	if (fd < 0)
@@ -411,8 +416,10 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 	}
 
 	load_from_fd(fd, path, forced_arch, expect_dylinker, argv, lr);
-	if (inherited_source)
-		lr->exec_image_fd = -1;
+	if (inherited_source) {
+		if (lr->has_initial_image) lr->initial_image_fd = -1;
+		else lr->exec_image_fd = -1;
+	}
 	close(fd);
 }
 
@@ -603,6 +610,13 @@ static void process_special_env(struct load_results* lr) {
 		fprintf(stderr, "mldr: invalid or unbound " DSERVER_EXEC_IMAGE_ENV_NAME " descriptor\n");
 		exit(1);
 	}
+	if (!mldr_initial_image_from_env((const char* const*)lr->envp,
+		&lr->initial_image_fd, &lr->has_initial_image) ||
+		(lr->has_initial_image && (lr->has_exec_transition || lr->has_exec_image ||
+			mldr_initial_image_validate(lr->initial_image_fd) < 0))) {
+		fprintf(stderr, "mldr: invalid or conflicting initial image descriptor\n");
+		exit(1);
+	}
 
 	lr->bprefs[0] = lr->bprefs[1] = lr->bprefs[2] = lr->bprefs[3] = 0;
 	str = getenv("__mldr_bprefs");
@@ -662,6 +676,7 @@ static void unset_special_env() {
 	unsetenv(LAYOUT_RETRY_ENV);
 	unsetenv(DSERVER_EXEC_ENV_NAME);
 	unsetenv(DSERVER_EXEC_IMAGE_ENV_NAME);
+	unsetenv(MLDR_INITIAL_IMAGE_ENV_NAME);
 };
 
 int __mldr_inherited_nofile_limit(unsigned int limits[2]) {
@@ -901,6 +916,14 @@ static bool map_main_stack_i386(struct load_results* lr, unsigned long reserve) 
 static int checkin_process(struct load_results* lr, void* stack_hint, int lifetime_reader) {
 	int code;
 	if (!lr->has_exec_transition) {
+		// Every address-layout retry has finished before this first check-in.
+		// The owned initial source must not leak through any later exec.
+		if (lr->has_initial_image) {
+			if ((code = mldr_initial_image_validate(lr->initial_image_fd)) < 0) return code;
+			int flags = fcntl(lr->initial_image_fd, F_GETFD);
+			if (flags < 0 || fcntl(lr->initial_image_fd, F_SETFD, flags | FD_CLOEXEC) < 0)
+				return -errno;
+		}
 		// Initial registration must deliver its lifetime reader before any
 		// ordinary RPC could create this Process without the descriptor.
 		code = dserver_rpc_checkin(false, 0, stack_hint, lifetime_reader);
@@ -1122,7 +1145,11 @@ static int code_signing_gate(int fd, uint64_t image_offset, struct load_results*
 	uint32_t flags = 0;
 	int code;
 
-	if (own_code_signing_state(&state))
+	bool have_state = own_code_signing_state(&state);
+	if (lr->has_initial_image && (!have_state ||
+		state.code_signing_policy != dserver_code_signing_policy_enforce))
+		refuse_executable("cannot be admitted without observed signing enforcement");
+	if (have_state)
 		policy = state.code_signing_policy;
 	if (policy > dserver_code_signing_policy_enforce)
 		policy = dserver_code_signing_policy_enforce;

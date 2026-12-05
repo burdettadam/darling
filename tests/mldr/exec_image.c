@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/mman.h>
 #include <sys/wait.h>
 #include <unistd.h>
 #pragma GCC diagnostic push
@@ -317,10 +318,51 @@ static void descriptor_zero(void) {
           "descriptor zero is consumed as an owned source and closed exactly once");
     cleanup_source(fd);
 }
+#if MLDR_HAS_INITIAL_IMAGE
+static void initial_sources(void) {
+    for (unsigned enforced = 0; enforced < 2; ++enforced) {
+        reset();
+        int writer = memfd_create("loader-initial-control", MFD_ALLOW_SEALING | MFD_CLOEXEC);
+        uint32_t magic = MH_MAGIC_64;
+        require(writer >= 0 && write(writer, &magic, 4) == 4 && write(writer, "init", 4) == 4,
+            "create inert initial source");
+        require(fcntl(writer, F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL) == 0,
+            "seal initial source");
+        char path[64]; snprintf(path, sizeof(path), "/proc/self/fd/%d", writer);
+        int reader = open(path, O_RDONLY); require(reader >= 0, "read-only sealed initial source");
+        close(writer);
+        struct load_results lr = {0};
+        lr.has_initial_image = true; lr.initial_image_fd = reader;
+        tracked_source = expected_source = reader;
+        signing_policy = enforced ? dserver_code_signing_policy_enforce : dserver_code_signing_policy_off;
+        use_gate = true;
+        int result = invoke(&lr, false);
+        if (enforced) {
+            CHECK(result == 0 && source_seen && registered_snapshot && !memcmp(mapping_bytes, "init", 4),
+                "initial source reaches existing enforcement and sealed mapping without an exec identity");
+            CHECK(!path_opens && source_closes == 1 && lr.initial_image_fd == -1 && !lr.has_exec_transition,
+                "initial source closes once with no pathname fallback or fake exec transition");
+        } else {
+            CHECK(result == 1 && refuse_seen && register_calls == 0 && !path_opens,
+                "initial owned-image route refuses absent enforcement before registration or mapping");
+        }
+        cleanup_source(reader);
+    }
+    reset(); int fd = thin_image(source_path, "orig", MH_MAGIC_64, NULL);
+    struct load_results lr = {0}; lr.has_initial_image = true; lr.initial_image_fd = fd;
+    tracked_source = expected_source = fd;
+    CHECK(invoke(&lr, false) == 1 && !main_calls && !path_opens,
+        "unsealed initial image is refused without reopening its diagnostic name");
+    cleanup_source(fd);
+}
+#endif
 int main(int argc, char** argv) {
     require(argc == 2, "private fixture directory argument"); fixture_directory = argv[1];
     alarm(15);
     ordinary_handoff(); changed_names(); fat_and_retry(); path_roles(); snapshot_roles(); rejected_sources(); descriptor_zero();
+#if MLDR_HAS_INITIAL_IMAGE
+    initial_sources();
+#endif
     printf("loader image checks=%u failures=%u\n", checks, failures);
     return failures ? 1 : 0;
 }

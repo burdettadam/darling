@@ -1,0 +1,369 @@
+// First Mach-O launch by the original selected-startup child. This fixture uses
+// the production Server and mldr. It does not enable a public filesystem route,
+// forge an exec transition, or hand any selected backing descriptor to a guest.
+#include <darlingserver/server.hpp>
+#include <darlingserver/process.hpp>
+#include <darlingserver/thread.hpp>
+#include <darlingserver/registry.hpp>
+#include <darlingserver/startup-composefs-coordinator.hpp>
+#include <darlingserver/startup-filesystem.hpp>
+#include <darlingserver/system-config.hpp>
+#include "initial_image.h"
+#include <algorithm>
+#include <atomic>
+#include <cerrno>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <dirent.h>
+#include <fcntl.h>
+#include <grp.h>
+#include <iterator>
+#include <linux/capability.h>
+#include <linux/magic.h>
+#include <linux/memfd.h>
+#include <openssl/sha.h>
+#include <poll.h>
+#include <sched.h>
+#include <signal.h>
+#include <stdexcept>
+#include <string>
+#include <sys/fsuid.h>
+#include <sys/mount.h>
+#include <sys/prctl.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/statfs.h>
+#include <sys/statvfs.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <thread>
+#include <unistd.h>
+#include <vector>
+
+using namespace DarlingServer;
+using namespace DarlingServer::Filesystem;
+
+namespace {
+std::atomic<unsigned> checks{0};
+constexpr const char* payload = "/opt/initial-macho";
+void require(bool value, const char* label) {
+    if (!value) throw std::runtime_error(label);
+    ++checks;
+}
+void okay(int value, const char* label) {
+    if (value) throw std::runtime_error(std::string(label) + ": " + std::to_string(value));
+    ++checks;
+}
+std::vector<int> numbers(const char* path, bool descriptors = false) {
+    DIR* directory = opendir(path);
+    require(directory, "open exact native inventory");
+    const int own = dirfd(directory);
+    std::vector<int> result;
+    while (true) {
+        errno = 0;
+        dirent* entry = readdir(directory);
+        if (!entry) { const int error = errno; closedir(directory); require(!error, "complete inventory"); break; }
+        if (entry->d_name[0] == '.') continue;
+        char* end = nullptr;
+        long value = strtol(entry->d_name, &end, 10);
+        require(end && !*end && value >= 0 && value <= INT32_MAX, "bounded inventory member");
+        if (!descriptors || value != own) result.push_back(static_cast<int>(value));
+    }
+    std::sort(result.begin(), result.end());
+    return result;
+}
+std::vector<int> descriptors() { return numbers("/proc/self/fd", true); }
+std::vector<int> added(const std::vector<int>& after, const std::vector<int>& before) {
+    std::vector<int> result;
+    std::set_difference(after.begin(), after.end(), before.begin(), before.end(), std::back_inserter(result));
+    return result;
+}
+std::string jsonNumbers(const std::vector<int>& values) {
+    std::string result = "[";
+    for (int value : values) { if (result.size() > 1) result += ','; result += std::to_string(value); }
+    return result + ']';
+}
+bool isPidfd(int descriptor) {
+    char target[128];
+    auto path = "/proc/self/fd/" + std::to_string(descriptor);
+    ssize_t length = readlink(path.c_str(), target, sizeof(target));
+    require(length > 0 && length < static_cast<ssize_t>(sizeof(target)), "bounded descriptor target");
+    return std::string(target, static_cast<size_t>(length)) == "anon_inode:[pidfd]";
+}
+DeclarationGeneration digest(const char* text) {
+    DeclarationGeneration result{};
+    require(strlen(text) == result.size() * 2, "exact digest length");
+    auto digit = [](char value) { return value >= '0' && value <= '9' ? value - '0' :
+        value >= 'a' && value <= 'f' ? value - 'a' + 10 : -1; };
+    for (size_t index = 0; index < result.size(); ++index) {
+        int high = digit(text[index * 2]), low = digit(text[index * 2 + 1]);
+        require(high >= 0 && low >= 0, "canonical source digest");
+        result[index] = static_cast<uint8_t>((high << 4) | low);
+    }
+    return result;
+}
+void expectByte(int descriptor, char expected, int timeout = 45000) {
+    pollfd pending{descriptor, POLLIN, 0};
+    require(poll(&pending, 1, timeout) == 1 && pending.revents & POLLIN, "bounded startup phase wait");
+    char value = 0;
+    require(read(descriptor, &value, 1) == 1 && value == expected, "exact startup phase");
+}
+void ordinaryIdentity(uid_t uid, gid_t gid, bool dumpable) {
+    uid_t real, effective, saved;
+    gid_t groupReal, groupEffective, groupSaved, supplementary;
+    require(getresuid(&real, &effective, &saved) == 0 && real == uid && effective == uid && saved == uid &&
+        setfsuid(static_cast<uid_t>(-1)) == static_cast<int>(uid), "all native user IDs are ordinary");
+    require(getresgid(&groupReal, &groupEffective, &groupSaved) == 0 && groupReal == gid &&
+        groupEffective == gid && groupSaved == gid && setfsgid(static_cast<gid_t>(-1)) == static_cast<int>(gid) &&
+        getgroups(1, &supplementary) == 1 && supplementary == gid, "all native group IDs are ordinary");
+    __user_cap_header_struct header{_LINUX_CAPABILITY_VERSION_3, 0};
+    __user_cap_data_struct data[2]{};
+    require(syscall(SYS_capget, &header, data) == 0, "observe native capabilities");
+    for (const auto& item : data) require(!item.effective && !item.permitted && !item.inheritable, "empty native capabilities");
+    require(prctl(PR_GET_DUMPABLE) == (dumpable ? 1 : 0) && prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) == 1,
+        "native confinement is retained");
+}
+StartupDirectories prefixDirectories(const char* lowerPath, const char* mountPath, uid_t uid, gid_t gid) {
+    const std::string mountName(mountPath);
+    require(mountName.size() > 6 && mountName.substr(mountName.size() - 6) == "/mount", "fixed prefix mount leaf");
+    auto parent = mountName.substr(0, mountName.size() - 6);
+    for (const char* leaf : {"upper", "work"}) {
+        auto path = parent + '/' + leaf;
+        require(mkdir(path.c_str(), 0700) == 0 && chown(path.c_str(), uid, gid) == 0, "fresh ordinary prefix layer");
+    }
+    FD lower(open(lowerPath, O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+    FD upper(open((parent + "/upper").c_str(), O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+    FD work(open((parent + "/work").c_str(), O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+    require(lower.fd() >= 0 && upper.fd() >= 0 && work.fd() >= 0, "pin prefix inputs");
+    auto options = "lowerdir=/proc/self/fd/" + std::to_string(lower.fd()) + ",upperdir=/proc/self/fd/" +
+        std::to_string(upper.fd()) + ",workdir=/proc/self/fd/" + std::to_string(work.fd());
+    require(mount("overlay", mountPath, "overlay", MS_NOSUID | MS_NODEV, options.c_str()) == 0, "mount writable prefix");
+    FD mounted(open(mountPath, O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+    struct statfs filesystem{}; struct stat state{};
+    require(mounted.fd() >= 0 && fstatfs(mounted.fd(), &filesystem) == 0 && filesystem.f_type == OVERLAYFS_SUPER_MAGIC &&
+        !(filesystem.f_flags & ST_RDONLY) && fstat(mounted.fd(), &state) == 0 && state.st_uid == uid &&
+        state.st_gid == gid && (state.st_mode & 07777) == 0700, "actual private writable prefix");
+    auto result = StartupDirectories::captureRootKernelOverlay(lower.fd(), mounted.fd());
+    require(result.available() && result.state() == StartupDirectories::State::Captured, "capture actual startup directories");
+    return result;
+}
+
+FD sealedImage(const char* source, const DeclarationGeneration& expected) {
+    FD input(open(source, O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
+    struct stat before{}, after{};
+    require(input.fd() >= 0 && fstat(input.fd(), &before) == 0 && S_ISREG(before.st_mode) && before.st_uid == 0 &&
+        (before.st_mode & 07777) == 0444 && before.st_size > 32 && before.st_size <= MLDR_INITIAL_IMAGE_MAX,
+        "root-owned bounded initial image source");
+    std::vector<uint8_t> bytes(static_cast<size_t>(before.st_size));
+    size_t cursor = 0;
+    while (cursor < bytes.size()) {
+        auto count = read(input.fd(), bytes.data() + cursor, bytes.size() - cursor);
+        if (count < 0 && errno == EINTR) continue;
+        require(count > 0, "complete source image read"); cursor += static_cast<size_t>(count);
+    }
+    uint8_t extra;
+    require(read(input.fd(), &extra, 1) == 0 && fstat(input.fd(), &after) == 0 && before.st_dev == after.st_dev &&
+        before.st_ino == after.st_ino && before.st_size == after.st_size && before.st_mtim.tv_sec == after.st_mtim.tv_sec &&
+        before.st_mtim.tv_nsec == after.st_mtim.tv_nsec && before.st_ctim.tv_sec == after.st_ctim.tv_sec &&
+        before.st_ctim.tv_nsec == after.st_ctim.tv_nsec, "initial source stayed stable");
+    DeclarationGeneration observed{};
+    require(SHA256(bytes.data(), bytes.size(), observed.data()) && observed == expected, "initial image matches bound source bytes");
+    FD writable(syscall(SYS_memfd_create, "darling-initial-image", MFD_CLOEXEC | MFD_ALLOW_SEALING));
+    require(writable.fd() >= 0, "own initial image snapshot");
+    cursor = 0;
+    while (cursor < bytes.size()) {
+        auto count = write(writable.fd(), bytes.data() + cursor, bytes.size() - cursor);
+        if (count < 0 && errno == EINTR) continue;
+        require(count > 0, "complete image snapshot write"); cursor += static_cast<size_t>(count);
+    }
+    require(fcntl(writable.fd(), F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL) == 0,
+        "seal image contents and size irreversibly");
+    auto aliasPath = "/proc/self/fd/" + std::to_string(writable.fd());
+    FD readonly(open(aliasPath.c_str(), O_RDONLY | O_CLOEXEC));
+    okay(mldr_initial_image_validate(readonly.fd()), "production initial-image ownership validator");
+    writable = FD();
+    require(fcntl(readonly.fd(), F_SETFD, 0) == 0, "transfer only owned image across first native exec");
+    return readonly;
+}
+
+[[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid) {
+    try {
+        require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
+        require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
+            setgroups(1, &gid) == 0 && setresgid(gid, gid, gid) == 0 && setresuid(uid, uid, uid) == 0,
+            "permanent original-child native identity drop");
+        __user_cap_header_struct header{_LINUX_CAPABILITY_VERSION_3, 0}; __user_cap_data_struct empty[2]{};
+        require(syscall(SYS_capset, &header, empty) == 0 && prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0 &&
+            prctl(PR_SET_DUMPABLE, 1) == 0 && prctl(PR_SET_PDEATHSIG, SIGKILL) == 0, "ordinary child confinement");
+        ordinaryIdentity(uid, gid, true);
+        require(descriptors() == std::vector<int>({0, 1, 2, control}), "original child has only startup control descriptor");
+        const char ready = 'R';
+        require(send(control, &ready, 1, MSG_NOSIGNAL) == 1, "announce waiting original child");
+        expectByte(control, '.');
+        // Only the selected coordinator can release this phase. No executable
+        // or runtime FD alters the independently observed startup descriptor set.
+        for (int index : {2, 5, 7}) {
+            errno = 0; int refused = open(argv[index], O_RDONLY | O_CLOEXEC);
+            if (refused >= 0) close(refused);
+            require(refused == -1 && errno == EACCES, "ordinary child cannot open selected backing path");
+        }
+        FD image = sealedImage(argv[16], digest(argv[17]));
+        close(control);
+        auto carrier = std::string("1:") + std::to_string(image.fd());
+        auto socketPath = std::string(argv[12]) + "/.darlingserver.sock";
+        require(clearenv() == 0 && setenv("__mldr_sockpath", socketPath.c_str(), 1) == 0 &&
+            setenv("__mldr_DYLD_ROOT_PATH", argv[15], 1) == 0 &&
+            setenv(MLDR_INITIAL_IMAGE_ENV_NAME, carrier.c_str(), 1) == 0,
+            "only explicit first-launch loader environment");
+        // The packaged ELF interpreter/RPATH point at the copied native
+        // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
+        // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
+        execl(argv[14], argv[14],
+            "/initial-policy-caller", "caller", static_cast<char*>(nullptr));
+        throw std::runtime_error("native exec of source-bound mldr failed");
+    } catch (const std::exception& error) {
+        fprintf(stderr, "FAIL initial Mach-O child: %s (errno=%d)\n", error.what(), errno); _exit(1);
+    }
+}
+
+void observe(Server* server, pid_t childPid, int control, std::string caseName) {
+    try {
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
+        std::shared_ptr<Process> process;
+        std::shared_ptr<Thread> thread;
+        uint64_t initialSigningGeneration = 0;
+        bool credentialsObserved = false;
+        int status = 0;
+        while (true) {
+            if (!process) {
+                auto found = processRegistry().lookupEntryByID(childPid);
+                if (found) {
+                    process = *found;
+                    auto state = process->codeSigningState();
+                    require(state.generation > 0 && state.code_signing_policy == dserver_code_signing_policy_enforce,
+                        "first observed guest signing state has enforcement and an identity");
+                    initialSigningGeneration = state.generation;
+                }
+            }
+            if (!thread) { auto found = threadRegistry().lookupEntryByID(childPid); if (found) thread = *found; }
+            if (process && !credentialsObserved) {
+                dserver_process_info_t info{};
+                if (process->credentialSnapshot(info) == 0) {
+                    require(info.real_uid == 0 && info.effective_uid == 0 && info.saved_uid == 0 &&
+                        info.real_gid == 0 && info.effective_gid == 0 && info.saved_gid == 0,
+                        "initial guest identity comes from actual dtape task");
+                    credentialsObserved = true;
+                }
+            }
+            pid_t ended = waitpid(childPid, &status, WNOHANG);
+            if (ended == childPid) break;
+            require((ended == 0 || (ended < 0 && errno == EINTR)) && std::chrono::steady_clock::now() < deadline,
+                "bounded original Mach-O child execution and reap");
+            std::this_thread::yield();
+        }
+        close(control);
+        require(process && thread && credentialsObserved && process->id() == childPid && process->nsid() == 1 &&
+            thread->id() == childPid && thread->nsid() == 1 && thread->process() == process,
+            "original child registered real authenticated Process and Thread");
+        const auto signing = process->codeSigningState();
+        require(signing.code_signing_policy == dserver_code_signing_policy_enforce &&
+            signing.generation == initialSigningGeneration && initialSigningGeneration > 0,
+            "actual Process inherited enforcement before initial check-in");
+        const bool signedCase = caseName == "signed";
+        const uint32_t expected = signedCase ? dserver_cs_status_valid : caseName == "unsigned" ?
+            dserver_cs_status_unsigned : dserver_cs_status_invalid;
+        // This original child is PID 1 in its own namespace. Linux filters
+        // its same-namespace self SIGKILL, so mldr's existing terminal _exit(1)
+        // remains the observed refusal. Do not change production signal code
+        // or reinterpret this as an ordinary post-startup exec termination.
+        require(signing.status == expected && WIFEXITED(status) && WEXITSTATUS(status) == (signedCase ? 0 : 1),
+            "observed signing classification and exact namespace-init termination");
+        require(server->startupFilesystem().source() == StartupFilesystem::Source::Composefs &&
+            server->installationDeclarations().state() == InstallationDeclarations::State::Empty,
+            "actual Server keeps selected source without loading legacy declarations");
+        okay(server->startupFilesystem().status(), "selected owner confinement survives first launch");
+        process.reset(); thread.reset();
+        const auto retirement = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+        while (processRegistry().lookupEntryByID(childPid) || threadRegistry().lookupEntryByID(childPid)) {
+            require(std::chrono::steady_clock::now() < retirement, "actual Process and Thread retirement is bounded");
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false}\n",
+            caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
+            static_cast<unsigned long long>(initialSigningGeneration),
+            static_cast<unsigned long long>(signing.generation));
+        fflush(stdout);
+    } catch (const std::exception& error) {
+        fprintf(stderr, "FAIL initial Mach-O observer: %s (errno=%d)\n", error.what(), errno); _exit(1);
+    }
+}
+}
+
+int main(int argc, char** argv) {
+    try {
+        require(argc == 19 && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho"), "fixed initial fixture arguments");
+        for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
+        const std::string caseName(argv[18]);
+        require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered") &&
+            std::string(argv[14]) == std::string(payload) + "/runtime/usr/libexec/darling/mldr" &&
+            std::string(argv[15]) == std::string(payload) + "/runtime" &&
+            std::string(argv[16]) == std::string(payload) + "/images/" + caseName,
+            "fixed bound loader, runtime and initial image paths");
+        require(!getuid() && !geteuid() && !getgid() && !getegid() && !strcmp(argv[8], "1001") && !strcmp(argv[9], "1001"),
+            "root startup and fixed ordinary identity");
+        const uid_t uid = 1001; const gid_t gid = 1001;
+        const auto manifest = digest(argv[4]), image = digest(argv[6]); (void)digest(argv[17]);
+        require(strlen(argv[3]) == 32, "exact generation identifier");
+        const pid_t supervisor = getppid(), serverPid = getpid();
+        require(setgroups(1, &gid) == 0 && prctl(PR_SET_PDEATHSIG, SIGKILL) == 0 && getppid() == supervisor &&
+            prctl(PR_SET_DUMPABLE, 0) == 0 && descriptors() == std::vector<int>({0, 1, 2}), "single-threaded confined startup");
+        auto directories = prefixDirectories(argv[11], argv[12], uid, gid);
+        const std::vector<int> directoryFds{directories.installedLower()->descriptor(), directories.assembledPrefix()->descriptor()};
+        int pair[2]; require(socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair) == 0, "original child control socket");
+        pid_t childPid = syscall(SYS_clone, CLONE_NEWPID | SIGCHLD, nullptr, nullptr, nullptr, 0);
+        require(childPid >= 0, "clone original selected startup child");
+        if (!childPid) { close(pair[0]); directories.reset(); child(pair[1], argv, uid, gid); }
+        close(pair[1]); expectByte(pair[0], 'R');
+        printf("{\"phase\":\"instance\",\"host_pid\":%d,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"child_control_fd\":%d,\"startup_directory_fds\":%s,\"real_startup_directories\":true,\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448}\n",
+            serverPid, childPid, childPid, pair[0], pair[1], jsonNumbers(directoryFds).c_str(), uid, gid);
+        fflush(stdout); expectByte(STDIN_FILENO, 'M');
+        auto before = descriptors();
+        StartupComposefsChild childGuard;
+        okay(StartupComposefsChild::adopt(childPid, pair[0], childGuard), "retain original selected child pidfd");
+        auto guardFds = added(descriptors(), before); require(guardFds.size() == 1, "one startup guard pidfd");
+        before = descriptors();
+        StartupComposefsRequest request;
+        okay(StartupComposefsRequest::installedSelection(argv[10], uid, gid, {gid}, request), "actual installed selection request");
+        StartupComposefsGeneration prepared;
+        okay(StartupComposefsCoordinator::prepare(std::move(request), childGuard, prepared), "actual helper capture and native drop");
+        ordinaryIdentity(uid, gid, false);
+        require(prctl(PR_SET_PDEATHSIG, SIGKILL) == 0 && getppid() == supervisor, "ordinary Server parent lifetime");
+        const ComposefsGeneration* selected = nullptr; okay(prepared.get(selected), "completed selected owner");
+        require(selected && selected->identifier() == argv[3] && selected->manifestDigest() == manifest && selected->imageVerityDigest() == image,
+            "selected image and declaration binding");
+        auto rootFds = added(descriptors(), before);
+        require(rootFds.size() == 1 && fcntl(rootFds[0], F_GETFD) & FD_CLOEXEC && numbers("/proc/self/task").size() == 1,
+            "single thread and exact retained selected backing root");
+        dserver_system_config_t config{}; config.version = DSERVER_SYSTEM_CONFIG_VERSION; config.size = sizeof(config);
+        config.present = DSERVER_SYSTEM_CONFIG_HAS_CODE_SIGNING_POLICY; config.code_signing_policy = dserver_code_signing_policy_enforce;
+        bool first = false; okay(SystemConfig::sharedInstance().apply(config, first), "install signing enforcement before Process construction");
+        require(first && SystemConfig::sharedInstance().current().generation == 1, "first and only signing configuration");
+        before = descriptors(); signal(SIGPIPE, SIG_IGN); Message::initializeServerCredentials();
+        auto* server = new Server(argv[12], std::move(directories), {}, std::move(prepared), &childGuard);
+        require(!prepared && server->startupFilesystem().source() == StartupFilesystem::Source::Composefs, "actual Server consumes selected startup owner");
+        std::vector<int> processFds, serverFds;
+        for (int fd : added(descriptors(), before)) (isPidfd(fd) ? processFds : serverFds).push_back(fd);
+        require(processFds.size() == 1 && serverFds.size() == 4, "exact actual Server startup closure");
+        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448}\n",
+            serverPid, rootFds[0], jsonNumbers(rootFds).c_str(), childPid, childPid, pair[0], jsonNumbers(directoryFds).c_str(),
+            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid);
+        fflush(stdout); expectByte(STDIN_FILENO, 'G');
+        std::thread(observe, server, childPid, pair[0], caseName).detach();
+        okay(childGuard.allowReady(), "release original child only after actual Server readiness");
+        server->start(); throw std::runtime_error("actual Server loop returned");
+    } catch (const std::exception& error) {
+        fprintf(stderr, "FAIL initial Mach-O startup: %s (errno=%d)\n", error.what(), errno); return 1;
+    }
+}

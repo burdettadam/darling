@@ -20,6 +20,7 @@ set(mldr_sources
 	mldr.c
 	socket_bitmap.c
 	image_protection.c
+	initial_image.c
 	interpreter_path.c
 	fat_slice.c
 	exec_policy.c
@@ -176,6 +177,11 @@ endif()
 add_executable(mldr_exec_policy_test ${CMAKE_SOURCE_DIR}/tests/mldr/exec_policy.c exec_policy.c)
 target_include_directories(mldr_exec_policy_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME mldr_exec_policy COMMAND mldr_exec_policy_test)
+
+add_executable(mldr_initial_image_test ${CMAKE_SOURCE_DIR}/tests/mldr/initial_image.c initial_image.c)
+target_include_directories(mldr_initial_image_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME mldr_initial_image COMMAND mldr_initial_image_test)
+set_tests_properties(mldr_initial_image PROPERTIES TIMEOUT 15)
 
 # Actual loader startup/stack/retry and held-image bodies with controlled RPC and mapping boundaries.
 add_test(NAME mldr_exec_transition

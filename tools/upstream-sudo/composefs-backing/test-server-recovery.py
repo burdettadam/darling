@@ -34,19 +34,23 @@ def reference(raw):
 
 
 class GitSources:
-    def __init__(self, root):
+    def __init__(self, root, *, initial_macho=False):
         self.root = root
         self.files = {}
         self.repositories = {}
         self.commits = {}
         root.mkdir()
         self.git(root, 'init', '--quiet', '--initial-branch=offline-control')
-        for name in recovery.SOURCE_ROOTS:
+        roots = recovery.SOURCE_ROOTS + (recovery.INITIAL_MACHO_SOURCE_ROOTS if initial_macho else ())
+        for name in roots:
             if name.endswith(('.txt', '.c', '.h')):
                 path = name
             else:
                 path = name + '/control-source.h'
             self.file('', path, ('offline source: ' + path + '\n').encode())
+        if initial_macho:
+            for name in recovery.REQUIRED_INITIAL_MACHO_COMPILED:
+                self.file('', name, ('offline initial input: ' + name + '\n').encode())
         self.file('', 'src/include/control-target.h', b'offline target\n')
         self.link('', 'src/include/control-link.h', 'control-target.h')
         for relative in recovery.SOURCE_REPOSITORIES[1:]:
@@ -55,7 +59,8 @@ class GitSources:
             self.git(repository, 'init', '--quiet', '--initial-branch=offline-control')
             self.file(relative, 'CMakeLists.txt', ('offline repository: ' + relative + '\n').encode())
             if relative == recovery.SERVER:
-                for name in (*recovery.REQUIRED_COMPILED, *recovery.REQUIRED_READONLY_COMPILED):
+                for name in (*recovery.REQUIRED_COMPILED, *recovery.REQUIRED_READONLY_COMPILED,
+                             *recovery.REQUIRED_NATIVE_PIPE_COMPILED):
                     self.file(relative, name[len(relative) + 1:], ('offline input: ' + name + '\n').encode())
                 self.file(relative, 'duct-tape/src/task.c', b'offline duct-tape input\n')
             elif relative == recovery.BOOTSTRAP:
@@ -63,12 +68,13 @@ class GitSources:
             else:
                 self.file(relative, 'include/native-header.h', ('offline header: ' + relative + '\n').encode())
                 if relative == 'src/external/xnu':
-                    for name in recovery.REQUIRED_READONLY_ADAPTER_COMPILED:
+                    for name in (*recovery.REQUIRED_READONLY_ADAPTER_COMPILED,
+                                 *recovery.REQUIRED_READONLY_MEMORY_COMPILED):
                         self.file(relative, name[len(relative) + 1:], ('offline adapter: ' + name + '\n').encode())
                     for name in XNU_ART_PATHS:
                         self.file(relative, name, ('offline image-name control: ' + name + '\n').encode())
             self.commit(relative)
-        for name in recovery.SOURCE_ROOTS:
+        for name in roots:
             self.git(root, 'add', '--', name)
         for relative, commit in self.commits.items():
             self.git(root, 'update-index', '--add', '--cacheinfo', '160000,' + commit + ',' + relative)
@@ -267,6 +273,69 @@ class ServerRecovery(unittest.TestCase):
         contract, _ = self.package(inventory)
         with self.assertRaisesRegex(ValueError, 'adapter compilation is absent'):
             recovery.build_evidence(self.args, contract, self.builder, readonly_adapter=True)
+
+    def test_counted_memory_and_owned_pipe_require_their_compiled_inputs(self):
+        inventory = self.model()
+        for name in (*recovery.REQUIRED_READONLY_COMPILED, *recovery.REQUIRED_READONLY_ADAPTER_COMPILED,
+                     *recovery.REQUIRED_READONLY_MEMORY_COMPILED, *recovery.REQUIRED_NATIVE_PIPE_COMPILED):
+            inventory['compiled_project_inputs'][name] = copy.deepcopy(inventory['sources']['files'][name])
+        flags = dict(readonly_transport=True, readonly_adapter=True, readonly_memory=True, native_pipes=True)
+        contract, _ = self.package(inventory)
+        proof = recovery.build_evidence(self.args, contract, self.builder, **flags)
+        self.assertTrue(proof['readonly_memory_sources_checked'])
+        self.assertTrue(proof['native_pipe_sources_checked'])
+        for name in (*recovery.REQUIRED_READONLY_MEMORY_COMPILED, *recovery.REQUIRED_NATIVE_PIPE_COMPILED):
+            changed = copy.deepcopy(inventory)
+            del changed['compiled_project_inputs'][name]
+            contract, _ = self.package(changed)
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'compilation is absent'):
+                recovery.build_evidence(self.args, contract, self.builder, **flags)
+        contract, _ = self.package()
+        for flag in ('readonly_memory', 'native_pipes'):
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, 'compilation is absent'):
+                recovery.build_evidence(self.args, contract, self.builder, **{flag: True})
+
+    def test_optional_initial_build_has_explicit_closure_targets_and_runtime(self):
+        self.fixture = GitSources(Path(self.work.name) / 'initial-checkout', initial_macho=True)
+        self.args.checkout = self.fixture.root
+        self.args.root_commit = self.fixture.commits['']
+        self.args.server_commit = self.fixture.commits[recovery.SERVER]
+        self.builder = SimpleNamespace(SOURCE_ROOTS=recovery.SOURCE_ROOTS,
+            SOURCE_REPOSITORIES=recovery.SOURCE_REPOSITORIES,
+            INITIAL_MACHO_SOURCE_ROOTS=recovery.INITIAL_MACHO_SOURCE_ROOTS)
+        inventory = self.model()
+        for name in recovery.REQUIRED_INITIAL_MACHO_COMPILED:
+            inventory['compiled_project_inputs'][name] = copy.deepcopy(inventory['sources']['files'][name])
+        configuration = inventory['configuration']
+        configuration['commands'][0].append('-DDARLING_INITIAL_MACHO_FIXTURE=ON')
+        configuration['commands'][1].append('initial-macho-test')
+        configuration['target_summary']['initial_fixture'] = '/native/build/initial-macho-test'
+        runtime = copy.deepcopy(inventory['runtime'])
+        runtime['ldd_output_sha256'] = {'initial-macho-test': recovery.sha(b'unexecuted initial inspection')}
+        inventory['initial_macho'] = {'fixture': {'built': reference(b'unexecuted initial built'),
+            'packaged': reference(b'unexecuted initial packaged')}, 'runtime': runtime, 'shared_sources': 39}
+        contract, _ = self.package(inventory)
+        with self.assertRaisesRegex(ValueError, 'inventory schema differs'):
+            recovery.build_evidence(self.args, contract, self.builder)
+        contract.update(format=5, initial_macho={'offline-model': True})
+        proof = recovery.build_evidence(self.args, contract, self.builder)
+        self.assertEqual(proof['initial_macho_native_build'], inventory['initial_macho'])
+        for change in ('source', 'configure', 'target', 'count', 'runtime'):
+            altered = copy.deepcopy(inventory)
+            if change == 'source':
+                del altered['compiled_project_inputs'][recovery.REQUIRED_INITIAL_MACHO_COMPILED[0]]
+            elif change == 'configure':
+                altered['configuration']['commands'][0].pop()
+            elif change == 'target':
+                altered['configuration']['target_summary']['initial_fixture'] = '/foreign/initial-macho-test'
+            elif change == 'count':
+                altered['initial_macho']['shared_sources'] -= 1
+            else:
+                altered['initial_macho']['runtime']['libraries']['ld-linux-x86-64.so.2']['sha256'] = 'a' * 64
+            contract, _ = self.package(altered)
+            contract.update(format=5, initial_macho={'offline-model': True})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                recovery.build_evidence(self.args, contract, self.builder)
 
     def test_pinned_xnu_image_names_retain_exact_git_blob_binding(self):
         entries = recovery.tree_files(self.fixture.root / 'src/external/xnu',
@@ -557,6 +626,22 @@ class ServerRecovery(unittest.TestCase):
             recovery.ci_checks(raw.replace('PASS: owner second\n', '').encode(), args)
         with self.assertRaisesRegex(ValueError, 'exactly six'):
             recovery.ci_checks(raw.replace('Ran 10 tests in 0.01s\n\nOK\n', '').encode(), args)
+        args.expected_user_memory_checks = 30
+        args.expected_readonly_adapter_checks = 102
+        args.expected_native_pipe_checks = 2
+        phase = ('BEGIN counted memory and owned pipe controls\n'
+                 'counted user memory: 30 checks, 0 failures\n'
+                 'dormant readonly adapter: 102 checks, 0 failures\n'
+                 'PASS: pipe first\nPASS: pipe second\nnative pipe controls: 2 checks passed\n'
+                 'END counted memory and owned pipe controls\n')
+        result = recovery.ci_checks((raw + phase).encode(), args, counted_controls=True)
+        self.assertEqual(result['counted-native-controls']['readonly_adapter']['checks'], 102)
+        for changed in ('', phase.replace('102 checks', '101 checks'),
+                        phase.replace('PASS: pipe second\n', ''), phase.replace('0 failures', '1 failures', 1)):
+            with self.subTest(phase=changed), self.assertRaises(ValueError):
+                recovery.ci_checks((raw + changed).encode(), args, counted_controls=True)
+        with self.assertRaisesRegex(ValueError, 'unreviewed counted'):
+            recovery.ci_checks((raw + phase).encode(), args)
 
 
 if __name__ == '__main__':

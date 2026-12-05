@@ -1,0 +1,20 @@
+{
+  "arguments": [
+    "cc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Isrc/startup/mldr",
+    "tests/mldr/initial_image.c",
+    "src/startup/mldr/initial_image.c",
+    "-o",
+    "/workspace/scratch/0f3db3f6377a/initial-macho-local/initial-image-final"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "returncode": 0,
+  "log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

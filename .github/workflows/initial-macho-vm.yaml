@@ -1,0 +1,139 @@
+name: Initial Mach-O bootstrap on Linux 7.3
+
+on:
+  push:
+    branches: [test/sudo-initial-macho-linux73]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: initial-macho-linux73-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux73_initial_macho:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-linux73'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare production core dependencies and fixed VM tools
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          # Same disposable-runner space preparation as actions.yaml. No
+          # checkout, user workspace, build output or evidence is removed.
+          sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends devscripts equivs git-lfs \
+            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
+            gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+          mkdir -p "$RUNNER_TEMP/initial-macho-dependencies"
+          cd "$RUNNER_TEMP/initial-macho-dependencies"
+          sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo -n apt-get clean
+          rustup toolchain install 1.100.1 --profile minimal
+          test -c /dev/kvm
+          sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
+      - name: Materialize exact recursive core source and LFS inputs
+        run: |
+          set -euo pipefail
+          unset GIT_LFS_SKIP_SMUDGE
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          git submodule foreach --recursive 'git lfs install --local && git lfs pull'
+          git submodule status --recursive
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Check initial image contracts and selected native controls
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          cc -std=c11 -Wall -Wextra -Werror -Isrc/startup/mldr \
+            tests/mldr/initial_image.c src/startup/mldr/initial_image.c -o "$RUNNER_TEMP/initial-image-controls"
+          "$RUNNER_TEMP/initial-image-controls"
+          python3 -I -B tests/mldr/run-exec-transition.py --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py
+          python3 -I -B tools/upstream-sudo/server-startup/test-build.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh
+      - name: Build source-bound mldr dyld libSystem and owned policy caller
+        id: core
+        run: |
+          set -euo pipefail
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          timeout -s KILL 8100 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 </dev/null
+      - name: Run selected native startup and initial Mach-O execution
+        id: investigate
+        run: |
+          set -euo pipefail
+          composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          timeout -s KILL 3000 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+      - name: Preserve source build and initial execution evidence
+        if: always()
+        env:
+          CORE_OUTCOME: ${{ steps.core.outcome }}
+          INVESTIGATION_OUTCOME: ${{ steps.investigate.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '# Initial Mach-O bootstrap on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
+            printf 'The source-built core and unchanged policy caller are joined to the original selected startup child. Signing enforcement precedes Process construction. Signed, unsigned and tampered owned images share the production loader. Only a completed validated run qualifies this bounded first execution. Public guest file routing, managed exec, fork inheritance, launchd, sudo and production selection remain unqualified. The fixed VM has no guest network or host directory shares. No cache or artifact upload is used.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          for name in core-build-receipt.json core-build-inventory.json runtime-manifest.json native-runtime.json; do
+            if [[ -f "$RUNNER_TEMP/initial-macho-core/$name" ]]; then
+              printf '::group::composefs-authority-linux73/initial-macho-core/%s\n' "$name"
+              cat "$RUNNER_TEMP/initial-macho-core/$name"
+              printf '\n::endgroup::\n'
+            fi
+          done
+          for file in "$RUNNER_TEMP"/initial-macho-core-build/*.json "$RUNNER_TEMP"/initial-macho-core-build/*.log; do
+            [[ -f "$file" && -r "$file" ]] || continue
+            printf '::group::composefs-authority-linux73/initial-macho-core-build/%s\n' "${file##*/}"
+            cat "$file"
+            printf '\n::endgroup::\n'
+          done
+          investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for name in report.json commands.json build-report.json guest-input.json prepare-report.json \
+            probe-runtime.json sources-before.json sources-after.json tools-before.json tools-after.json \
+            server-startup/build-inventory.json server-startup/build-receipt.json server-startup/runtime.json \
+            server-startup/initial-macho-receipt.json \
+            guest/guest-report.json guest/native.json guest/native.stderr \
+            guest/sources-before.json guest/sources-after.json guest/tools-before.json guest/tools-after.json; do
+            if [[ -f "$investigation_work/$name" ]]; then
+              printf '::group::composefs-authority-linux73/%s\n' "$name"
+              cat "$investigation_work/$name"
+              printf '\n::endgroup::\n'
+            fi
+          done
+          for file in "$investigation_work"/server-startup-build/*.log "$investigation_work"/commands/* "$investigation_work"/prepare-*.log; do
+            [[ -f "$file" && -r "$file" ]] || continue
+            printf '::group::composefs-authority-linux73/%s\n' "${file#"$investigation_work/"}"
+            cat "$file"
+            printf '\n::endgroup::\n'
+          done
+          printf '::group::composefs-authority-linux73/Cargo.lock\n'
+          cat tools/upstream-sudo/composefs-backing/probe/Cargo.lock
+          printf '\n::endgroup::\n'
+          if [[ -f "$investigation_work/serial.log" ]]; then
+            printf '::group::composefs-authority-linux73/serial-tail.log\n'
+            tail -n 250 "$investigation_work/serial.log"
+            printf '\n::endgroup::\n'
+          fi

@@ -24,6 +24,8 @@ REF = 'refs/heads/test/sudo-composefs-linux73'
 WORKFLOW = 'Composefs investigation on Linux 7.3'
 AUTHORITY_REF = 'refs/heads/test/sudo-composefs-authority-linux73'
 AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
+INITIAL_MACHO_REF = 'refs/heads/test/sudo-initial-macho-linux73'
+INITIAL_MACHO_WORKFLOW = 'Initial Mach-O bootstrap on Linux 7.3'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
 UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
@@ -37,6 +39,8 @@ MAX_SERVER_RECEIPT = 16 * 1024
 SERVER_STARTUP = 'tools/upstream-sudo/server-startup'
 SERVER_PAYLOAD = 'server-startup'
 SERVER_BINARIES = ('darlingserver', 'server-startup-test')
+INITIAL_MACHO_PAYLOAD = 'initial-macho'
+INITIAL_MACHO_DIRECTORY = '/opt/initial-macho'
 RUNTIME_DIRECTORY = '/opt/composefs-runtime'
 RUNTIME_MANIFEST = {'loader': RUNTIME_DIRECTORY + '/ld-linux-x86-64.so.2',
                     'library_path': RUNTIME_DIRECTORY}
@@ -94,18 +98,54 @@ def authority_controller():
     return load('composefs_vm_authority', HERE / 'authority.py')
 
 
-def source_names(authority=False, *, server_startup=False):
+def initial_macho_api():
+    return load('composefs_initial_macho_contract', HERE.parent / 'initial-macho/contract.py')
+
+
+def initial_macho_fixture():
+    return load('composefs_initial_macho_fixture', HERE.parent / 'initial-macho/fixture.py')
+
+
+def workflow_profile(*, authority=False, server_startup=False, initial_macho=False):
+    require(not server_startup or authority, '--server-startup requires --authority')
+    require(not initial_macho or (authority and server_startup),
+            '--initial-macho-build requires --authority and --server-startup')
+    if initial_macho:
+        return INITIAL_MACHO_REF, INITIAL_MACHO_WORKFLOW
+    return (AUTHORITY_REF, AUTHORITY_WORKFLOW) if authority else (REF, WORKFLOW)
+
+
+def execution_timeouts(*, initial_macho=False):
+    """Fixed investigation ceilings; ordinary/default profiles keep their limits.
+
+    Each of the three initial cases reserves actor phases 20+35+45+15,
+    six bounded probe commands at 20 seconds, and the 5-second retirement
+    retry window: 240 seconds. Add that to the existing namespace/native/VM
+    budgets, retaining their cleanup and boot/shutdown headroom. These are
+    failure-path ceilings, not a change to production runtime timing.
+    """
+    require(type(initial_macho) is bool, 'invalid initial Mach-O timeout profile')
+    additional = 3 * (20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
+    return {name: seconds + additional for name, seconds in
+            (('namespace', 95), ('native', 180), ('controller', 190), ('qemu', 360), ('watch', 370))}
+
+
+def source_names(authority=False, *, server_startup=False, initial_macho=False):
     require(not server_startup or authority, 'Server startup requires authority mode')
+    require(not initial_macho or (authority and server_startup),
+            'Initial Mach-O requires authority and Server startup')
+    if initial_macho:
+        return tuple(sorted(set(SERVER_STARTUP_SOURCE_NAMES + initial_macho_api().source_names())))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
     return AUTHORITY_SOURCE_NAMES if authority else SOURCE_NAMES
 
 
-def source_inventory(checkout, *, committed=True, authority=False, server_startup=False):
+def source_inventory(checkout, *, committed=True, authority=False, server_startup=False, initial_macho=False):
     require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
             HERE == checkout / MODULE, 'Composefs source checkout is not canonical')
     result = {}
-    for name in source_names(authority, server_startup=server_startup):
+    for name in source_names(authority, server_startup=server_startup, initial_macho=initial_macho):
         raw = read_file(checkout / name, MAX_SOURCE)
         if committed:
             expected = subprocess.check_output(['/usr/bin/git', '-C', str(checkout),
@@ -125,14 +165,18 @@ def source_receipt(files, authority=None):
 def validate_contract(value):
     authority = isinstance(value, dict) and value.get('mode') == 'authority'
     server_startup = isinstance(value, dict) and 'server_startup' in value
+    initial_macho = isinstance(value, dict) and 'initial_macho' in value
     fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid', 'source_files',
               'source_digest', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256',
               'kernel', 'runtime_files', 'build'}
     require(isinstance(value, dict) and set(value) == fields |
             ({'mode', 'authority', 'mount_helper_sha256'} if authority else set()) |
-            ({'server_startup'} if server_startup else set()) and
+            ({'server_startup'} if server_startup else set()) |
+            ({'initial_macho'} if initial_macho else set()) and
             (not server_startup or authority) and
-            value['format'] == (4 if server_startup else 3 if authority else 1) and
+            (not initial_macho or (authority and server_startup)) and
+            (not initial_macho or type(value['format']) is int) and
+            value['format'] == (5 if initial_macho else 4 if server_startup else 3 if authority else 1) and
             value['kind'] == 'darling-composefs-vm-input' and
             value['actor_uid'] == value['actor_gid'] == 1001, 'Composefs invocation schema differs')
     for key, size in (('nonce', 32), ('root_commit', 40), ('source_digest', 64), ('probe_sha256', 64),
@@ -140,7 +184,7 @@ def validate_contract(value):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{' + str(size) + '}', value[key]),
                 'invalid invocation field: ' + key)
     require(isinstance(value['source_files'], dict) and set(value['source_files']) ==
-            set(source_names(authority, server_startup=server_startup)) and
+            set(source_names(authority, server_startup=server_startup, initial_macho=initial_macho)) and
             all(isinstance(item, str) and re.fullmatch('[0-9a-f]{64}', item)
                 for item in value['source_files'].values()) and
             sha256(encoded(value['source_files'])) == value['source_digest'], 'source map differs')
@@ -195,6 +239,11 @@ def validate_contract(value):
         require(value['server_startup']['root_commit'] == value['root_commit'] and
                 value['server_startup']['server_commit'] == value['authority']['server_commit'],
                 'Server build does not match the selected root/server commits')
+    if initial_macho:
+        initial_macho_api().validate_binding(value['initial_macho'])
+        require(value['initial_macho']['root_commit'] == value['root_commit'] and
+                value['initial_macho']['server_commit'] == value['server_startup']['server_commit'],
+                'Initial Mach-O build does not match the selected root/server commits')
 
 
 def bounded_reference(value, maximum):
@@ -282,11 +331,53 @@ def server_runtime_matches(binding, directory, runtime, reader=read_file):
     return payload
 
 
+def initial_macho_runtime_matches(binding, directory, runtime=None, reader=read_file):
+    """Bind the fixed Mach-O payload and its loader to the shared ELF runtime."""
+    manifest = initial_macho_api().verify_payload(binding, directory)
+    reference = binding['native_runtime']
+    raw = reader(directory / 'native-runtime.json', reference['bytes'])
+    require(len(raw) == reference['bytes'] and sha256(raw) == reference['sha256'],
+            'Initial Mach-O native runtime reference differs')
+    native_runtime = json.loads(raw)
+    require(isinstance(native_runtime, dict) and
+            set(native_runtime) == {'format', 'libraries', 'ldd_output_sha256'} and
+            type(native_runtime['format']) is int and native_runtime['format'] == 1 and
+            isinstance(native_runtime['libraries'], dict) and
+            0 < len(native_runtime['libraries']) <= 32 and
+            'ld-linux-x86-64.so.2' in native_runtime['libraries'] and
+            isinstance(native_runtime['ldd_output_sha256'], dict) and
+            set(native_runtime['ldd_output_sha256']) == {'mldr'} and
+            isinstance(native_runtime['ldd_output_sha256']['mldr'], str) and
+            re.fullmatch('[0-9a-f]{64}', native_runtime['ldd_output_sha256']['mldr']),
+            'Initial Mach-O native runtime manifest differs')
+    total = 0
+    for name, entry in native_runtime['libraries'].items():
+        require(isinstance(name, str) and re.fullmatch('[A-Za-z0-9_.+-]+', name) and
+                name not in ('.', '..') and isinstance(entry, dict) and
+                set(entry) == {'source_path', 'bytes', 'sha256'} and
+                isinstance(entry['source_path'], str) and entry['source_path'].startswith('/') and
+                bounded_reference({key: entry[key] for key in ('bytes', 'sha256')}, MAX_PROBE),
+                'Initial Mach-O native runtime object differs')
+        total += entry['bytes']
+        if runtime is None:
+            # The authority has the fixed installed runtime, not host source
+            # paths. Measure those protected bytes without resolving a path
+            # supplied by the build inventory.
+            raw = reader(Path(RUNTIME_DIRECTORY) / name, entry['bytes'])
+            require(len(raw) == entry['bytes'] and sha256(raw) == entry['sha256'],
+                    'Installed initial Mach-O native runtime differs: ' + name)
+        else:
+            require(runtime.get(name) == entry,
+                    'Copied runtime does not contain the bound initial Mach-O loader library: ' + name)
+    require(total <= MAX_RUNTIME, 'Initial Mach-O native runtime exceeds the shared bound')
+    return manifest
+
+
 def server_build_api():
     return load('composefs_native_server_build', HERE.parent / 'server-startup/build.py')
 
 
-def verify_server_build(checkout, work, expected_sources, expected=None):
+def verify_server_build(checkout, work, expected_sources, expected=None, *, initial_macho=False):
     """Rehash the full native closure before staging and after VM execution."""
     directory, build = work / SERVER_PAYLOAD, work / 'server-startup-build/build'
     receipt_raw = read_file(directory / 'build-receipt.json', MAX_SERVER_RECEIPT)
@@ -307,7 +398,8 @@ def verify_server_build(checkout, work, expected_sources, expected=None):
             'Server build inventory or original source snapshot differs')
     adapter = server_build_api()
     try:
-        require(adapter.source_inventory(checkout) == expected_sources and
+        sources = adapter.source_inventory(checkout, **({'initial_macho': True} if initial_macho else {}))
+        require(sources == expected_sources and
                 adapter.tool_inventory() == inventory['tools'], 'Server source or build tools changed')
     except RuntimeError as error:
         raise ValueError('Server build identity refused: ' + str(error)) from error
@@ -330,6 +422,55 @@ def verify_server_build(checkout, work, expected_sources, expected=None):
         path = Path(targets[kind])
         require(path.is_absolute() and path.is_relative_to(build) and
                 observed(path) == receipt['binaries'][name]['built'], 'built Server executable changed')
+    if initial_macho:
+        initial = inventory.get('initial_macho')
+        optional_raw = read_file(directory / 'initial-macho-receipt.json', MAX_SERVER_RECEIPT)
+        optional = json.loads(optional_raw)
+        require(type(receipt['production_sources']) is int and receipt['production_sources'] >= 2,
+                'native production source membership is invalid')
+        shared_sources = receipt['production_sources'] - 1
+        require(isinstance(initial, dict) and set(initial) == {'fixture', 'runtime', 'shared_sources'} and
+                type(initial['shared_sources']) is int and initial['shared_sources'] == shared_sources and
+                isinstance(initial['fixture'], dict) and set(initial['fixture']) == {'built', 'packaged'} and
+                bounded_reference(initial['fixture']['built'], 256 * 1024**2) and
+                bounded_reference(initial['fixture']['packaged'], MAX_PROBE),
+                'optional native fixture inventory differs')
+        require(isinstance(optional, dict) and set(optional) == {'format', 'kind', 'root_commit',
+                'server_commit', 'xnu_commit', 'fixture', 'server_build_receipt', 'build_inventory',
+                'shared_sources', 'native_only', 'macho_guest_executed'} and
+                type(optional['format']) is int and optional['format'] == 1 and
+                optional['kind'] == 'actual-native-initial-macho-build' and
+                optional['root_commit'] == binding['root_commit'] and
+                optional['server_commit'] == binding['server_commit'] and
+                optional['xnu_commit'] == expected_sources['repositories']['src/external/xnu']['commit'] and
+                optional['fixture'] == initial['fixture'] and
+                optional['server_build_receipt'] == binding['build_receipt'] and
+                optional['build_inventory'] == binding['build_inventory'] and
+                type(optional['shared_sources']) is int and optional['shared_sources'] == shared_sources and
+                optional['native_only'] is True and optional['macho_guest_executed'] is False,
+                'optional native fixture receipt is not linked to the validated Server build')
+        runtime = initial['runtime']
+        require(isinstance(runtime, dict) and set(runtime) == {'format', 'libraries', 'ldd_output_sha256'} and
+                type(runtime['format']) is int and runtime['format'] == 1 and
+                isinstance(runtime['libraries'], dict) and runtime['libraries'] and
+                'ld-linux-x86-64.so.2' in runtime['libraries'] and
+                all(inventory['runtime']['libraries'].get(name) == entry
+                    for name, entry in runtime['libraries'].items()) and
+                isinstance(runtime['ldd_output_sha256'], dict) and
+                set(runtime['ldd_output_sha256']) == {'initial-macho-test'} and
+                isinstance(runtime['ldd_output_sha256']['initial-macho-test'], str) and
+                re.fullmatch('[0-9a-f]{64}', runtime['ldd_output_sha256']['initial-macho-test']),
+                'optional native fixture runtime escapes the bound Server library closure')
+        path = Path(targets['initial_fixture'])
+        require(path.is_absolute() and path.is_relative_to(build) and
+                observed(path) == initial['fixture']['built'], 'built initial Mach-O fixture changed')
+        packaged = read_file(directory / 'initial-macho-test', MAX_PROBE)
+        require(packaged.startswith(b'\x7fELF') and
+                {'bytes': len(packaged), 'sha256': sha256(packaged)} == initial['fixture']['packaged'],
+                'packaged initial Mach-O fixture changed')
+    else:
+        require('initial_macho' not in inventory and 'initial_fixture' not in targets,
+                'unrequested initial Mach-O native build')
     for name, field in (('source_files', expected_sources['files']),
                         ('compiled_project_inputs', inventory['compiled_project_inputs']),
                         ('generated_inputs', inventory['generated_inputs']), ('system_inputs', inventory['system_inputs'])):
@@ -595,6 +736,8 @@ def verify_preparation(work, report, contract):
                 ('rootfs_removed', 'mounts_removed', 'ext4_verity_feature')) and
             all(report.get(key) is False for key in UNQUALIFIED),
             'Composefs preparation or cleanup is incomplete')
+    require('initial_macho_joined' not in report and 'macho_initial_execution_qualified' not in report,
+            'VM preparation cannot qualify initial Mach-O execution')
     for key in ('root_commit', 'source_digest', 'source_files', 'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build'):
         require(report.get(key) == contract[key], 'preparation binding differs: ' + key)
     if contract.get('mode') == 'authority':
@@ -606,6 +749,13 @@ def verify_preparation(work, report, contract):
                 'preparation Server startup binding differs')
     else:
         require('server_startup' not in report, 'unrequested Server startup preparation')
+    if 'initial_macho' in contract:
+        require(report.get('initial_macho') == contract['initial_macho'] and
+                report.get('initial_macho_staged') is True,
+                'preparation initial Mach-O binding or staging differs')
+    else:
+        require('initial_macho' not in report and 'initial_macho_staged' not in report,
+                'unrequested initial Mach-O preparation')
     # The shared validator owns artifact bounds, ownership, hashes and kernel
     # binding. Its two old source digest fields both bind our one complete map.
     adapted = dict(contract, vm_source_digest=contract['source_digest'])
@@ -668,6 +818,24 @@ def verify_native(value, contract):
                 value.get('candidate_status') == ('supported' if value['adoption_eligible'] else 'blocked') and
                 (value['identity_gate'] or value['adoption_eligible'] is False),
                 'candidate status cannot hide an identity refusal')
+    if 'initial_macho' in contract:
+        require(value.get('initial_macho_binding_sha256') == sha256(encoded(contract['initial_macho'])) and
+                all(type(value.get(key)) is bool and value[key] is (value['status'] == 'completed')
+                    for key in ('initial_macho_joined', 'macho_initial_execution_qualified')),
+                'native initial Mach-O binding or outcome differs from completion')
+        if value['status'] == 'completed':
+            require(isinstance(value.get('authority'), dict) and
+                    all(value['authority'].get(key) is True for key in
+                        ('initial_macho_joined', 'macho_initial_execution_qualified')),
+                    'namespace initial Mach-O outcome differs from native completion')
+            initial_macho_fixture().validate_result(
+                value.get('authority', {}).get('initial_macho'), contract['initial_macho'])
+    else:
+        require(all(key not in value for key in ('initial_macho_joined',
+                    'macho_initial_execution_qualified', 'initial_macho_binding_sha256', 'initial_macho')) and
+                all(key not in value.get('authority', {}) for key in
+                    ('initial_macho', 'initial_macho_joined', 'macho_initial_execution_qualified')),
+                'unrequested native initial Mach-O evidence')
 
 
 def verify_guest(work, contract, transport, observation):
@@ -694,6 +862,14 @@ def verify_guest(work, contract, transport, observation):
     else:
         require('server_startup' not in report and 'server_startup_joined' not in report,
                 'unrequested guest Server startup evidence')
+    if 'initial_macho' in contract:
+        require(report.get('initial_macho') == contract['initial_macho'] and
+                report.get('initial_macho_stable') is True,
+                'guest initial Mach-O binding or stability differs')
+    else:
+        require(all(key not in report for key in ('initial_macho', 'initial_macho_joined',
+                    'initial_macho_stable', 'macho_initial_execution_qualified')),
+                'unrequested guest initial Mach-O evidence')
     for channel in ('stdout', 'stderr'):
         name = 'native.json' if channel == 'stdout' else 'native.stderr'
         require(report.get('native_' + channel + '_sha256') == transport['files'][name]['sha256'],
@@ -709,6 +885,10 @@ def verify_guest(work, contract, transport, observation):
         require(type(report.get('server_startup_joined')) is bool and
                 report['server_startup_joined'] is native['server_startup_joined'],
                 'guest Server startup outcome differs from native evidence')
+    if 'initial_macho' in contract:
+        require(all(type(report.get(key)) is bool and report[key] is native[key]
+                    for key in ('initial_macho_joined', 'macho_initial_execution_qualified')),
+                'guest initial Mach-O outcome differs from native evidence')
     require(all(report.get(key) is True for key in ('native_launched', 'native_process_reaped',
         'source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
         all(report.get(key) is False for key in UNQUALIFIED), 'guest stability or qualification differs')
@@ -733,15 +913,21 @@ def run(args):
     try:
         authority_mode = args.authority
         server_mode = args.server_startup
-        require(not server_mode or authority_mode, '--server-startup requires --authority')
+        initial_core = getattr(args, 'initial_macho_build', None)
+        initial_mode = initial_core is not None
+        expected_ref, expected_workflow = workflow_profile(authority=authority_mode,
+            server_startup=server_mode, initial_macho=initial_mode)
+        timeouts = execution_timeouts(initial_macho=initial_mode)
         if authority_mode:
             report.update({key: False for key in AUTHORITY_OUTCOMES})
         if server_mode:
             report['server_startup_joined'] = False
+        if initial_mode:
+            report.update(initial_macho_joined=False, macho_initial_execution_qualified=False)
         require(os.environ.get('GITHUB_ACTIONS') == 'true' and
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
-                os.environ.get('GITHUB_REF') == (AUTHORITY_REF if authority_mode else REF) and
-                os.environ.get('GITHUB_WORKFLOW') == (AUTHORITY_WORKFLOW if authority_mode else WORKFLOW),
+                os.environ.get('GITHUB_REF') == expected_ref and
+                os.environ.get('GITHUB_WORKFLOW') == expected_workflow,
                 'VM requires the approved fork, branch and workflow')
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'VM requires isolated Python on x86_64')
@@ -759,7 +945,11 @@ def run(args):
                 'work directory differs from the fixed invocation')
         args.work.mkdir(mode=0o700)
         work, commands = args.work, shared.Commands(args.work)
-        before = source_inventory(checkout, authority=authority_mode, server_startup=server_mode)
+        if initial_mode:
+            require(initial_core.is_absolute() and initial_core.resolve(strict=True) == initial_core and
+                    initial_core.is_dir(), 'initial Mach-O build directory must be canonical')
+        before = source_inventory(checkout, authority=authority_mode,
+                                  server_startup=server_mode, initial_macho=initial_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
         mounts_before = shared.mount_snapshot()
         authority_api = authority_controller() if authority_mode else None
@@ -773,7 +963,7 @@ def run(args):
         require(report['initial_free_disk_bytes'] >= 12 * 1024**3, 'VM requires at least 12 GiB free runner disk')
         require(stat.S_ISCHR(Path('/dev/kvm').stat().st_mode) and os.access('/dev/kvm', os.R_OK | os.W_OK),
                 'KVM is unavailable to the ordinary runner user')
-        consumer, server_binding, server_sources = None, None, None
+        consumer, server_binding, server_sources, initial_binding = None, None, None, None
         if authority_mode:
             consumer = work / 'authority-consumer'
             commands.run('compile production-linked Composefs authority fixture on host',
@@ -783,20 +973,37 @@ def run(args):
                     'authority source changed during compilation')
         if server_mode:
             try:
-                server_sources = server_build_api().source_inventory(checkout)
+                server_sources = server_build_api().source_inventory(checkout,
+                    **({'initial_macho': True} if initial_mode else {}))
             except RuntimeError as error:
                 raise ValueError('Server build sources refused: ' + str(error)) from error
-            commands.run('build actual native Server and startup fixture on host',
-                ['/usr/bin/python3', '-I', '-B', str(checkout / SERVER_STARTUP / 'build.py'),
+            server_command = ['/usr/bin/python3', '-I', '-B', str(checkout / SERVER_STARTUP / 'build.py'),
                  '--checkout', str(checkout), '--work', str(work / 'server-startup-build'),
-                 '--output', str(work / SERVER_PAYLOAD)], 920)
-            server_binding = verify_server_build(checkout, work, server_sources)
+                 '--output', str(work / SERVER_PAYLOAD)]
+            if initial_mode:
+                server_command.append('--initial-macho')
+            commands.run('build actual native Server and startup fixture on host', server_command, 920)
+            server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_mode)
+        additional = tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES) if server_mode else ()
+        if initial_mode:
+            initial_api = initial_macho_api()
+            initial_binding = initial_api.make_binding(initial_core, work / SERVER_PAYLOAD)
+            require(initial_binding['root_commit'] == commit and
+                    initial_binding['server_commit'] == server_binding['server_commit'],
+                    'initial Mach-O build selected different source commits')
+            initial_api.stage_payload(initial_binding, initial_core, work / SERVER_PAYLOAD,
+                                      work / INITIAL_MACHO_PAYLOAD)
+            additional += (work / SERVER_PAYLOAD / 'initial-macho-test',
+                           initial_api.runtime_loader(initial_binding, initial_core))
         build, runtime, probe_hash = build_probe(checkout, work, commands, tools_before, consumer,
-            tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES) if server_mode else ())
+                                                additional)
         if server_mode:
             server_runtime_matches(server_binding, work / SERVER_PAYLOAD, runtime)
+        if initial_mode:
+            initial_macho_runtime_matches(initial_binding, work / INITIAL_MACHO_PAYLOAD, runtime)
         runtime_sources_stable(runtime)
-        require(source_inventory(checkout, authority=authority_mode, server_startup=server_mode) == before,
+        require(source_inventory(checkout, authority=authority_mode,
+                                 server_startup=server_mode, initial_macho=initial_mode) == before,
                 'source changed during build')
         pins = json.loads(read_file(EROFS / 'vm-kernel.json'))
         report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
@@ -830,6 +1037,10 @@ def run(args):
             report.update(server_startup=server_binding, server_startup_build_stable=False,
                           server_startup_stable=False,
                           server_compiler_scope='actual native Server closure; copied host ELF runtime')
+        if initial_mode:
+            contract.update(format=5, initial_macho=initial_binding)
+            report.update(initial_macho=initial_binding, initial_macho_build_stable=False,
+                          initial_macho_stable=False)
         validate_contract(contract)
         write_json(work / 'guest-input.json', contract)
         input_sha = file_digest(work / 'guest-input.json')
@@ -855,12 +1066,12 @@ def run(args):
         serial = work / 'serial.log'
         report['vm_launched'] = True
         boot, _, _ = commands.run('boot isolated Composefs Linux 7.3 investigation',
-            ['/usr/bin/timeout', '-s', 'KILL', '360', '/usr/bin/qemu-system-x86_64',
+            ['/usr/bin/timeout', '-s', 'KILL', str(timeouts['qemu']), '/usr/bin/qemu-system-x86_64',
              '-machine', 'q35,accel=kvm', '-cpu', 'host', '-smp', '2', '-m', '2048',
              '-kernel', str(work / 'kernel'), '-initrd', str(work / 'initrd'), '-append', commandline,
              '-drive', 'file=' + str(work / 'run.qcow2') + ',format=qcow2,if=virtio,cache=none',
              '-nic', 'none', '-display', 'none', '-monitor', 'none', '-serial', 'file:' + str(serial),
-             '-no-reboot'], 370, allowed=None, watched=((serial, shared.MAX_SERIAL),))
+             '-no-reboot'], timeouts['watch'], allowed=None, watched=((serial, shared.MAX_SERIAL),))
         report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'],
                       serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
         report['transport'] = extract_guest(work, commands)
@@ -879,10 +1090,16 @@ def run(args):
                     for name, item in runtime.items()), 'VM inputs changed during execution')
         runtime_sources_stable(runtime)
         if server_mode:
-            verify_server_build(checkout, work, server_sources, server_binding)
+            verify_server_build(checkout, work, server_sources, server_binding, initial_macho=initial_mode)
             server_runtime_matches(server_binding, work / SERVER_PAYLOAD, runtime)
             report.update(server_startup_build_stable=True, server_startup_stable=True)
-        after = source_inventory(checkout, authority=authority_mode, server_startup=server_mode)
+        if initial_mode:
+            require(initial_macho_api().make_binding(initial_core, work / SERVER_PAYLOAD) == initial_binding,
+                    'initial Mach-O source build changed during VM execution')
+            initial_macho_runtime_matches(initial_binding, work / INITIAL_MACHO_PAYLOAD, runtime)
+            report.update(initial_macho_build_stable=True, initial_macho_stable=True)
+        after = source_inventory(checkout, authority=authority_mode,
+                                 server_startup=server_mode, initial_macho=initial_mode)
         tools_after = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
         authority_after = authority_api.source_identity(checkout) if authority_mode else None
         if authority_mode:
@@ -903,6 +1120,9 @@ def run(args):
             report.update({key: native[key] for key in AUTHORITY_OUTCOMES})
         if server_mode:
             report['server_startup_joined'] = native['server_startup_joined']
+        if initial_mode:
+            report.update({key: native[key] for key in
+                           ('initial_macho_joined', 'macho_initial_execution_qualified')})
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['vm_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))
@@ -923,4 +1143,6 @@ if __name__ == '__main__':
     parser.add_argument('--authority', action='store_true', help='join the source-bound Darling authority consumer')
     parser.add_argument('--server-startup', action='store_true',
                         help='also exercise the actual native Server startup; requires --authority')
+    parser.add_argument('--initial-macho-build', type=Path,
+                        help='bind a core runtime build to initial Mach-O cases; requires --authority --server-startup')
     raise SystemExit(run(parser.parse_args()))

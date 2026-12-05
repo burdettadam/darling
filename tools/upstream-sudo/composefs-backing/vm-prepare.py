@@ -29,12 +29,14 @@ require, regular, encoded, digest = shared.require, shared.regular, shared.encod
 
 class Preparation(shared.Preparation):
     """Adapt only the fixed payload, packages and ext4 feature of shared staging."""
-    def __init__(self, args, report, value, probe, runtime, consumer, helper, server_data=None):
+    def __init__(self, args, report, value, probe, runtime, consumer, helper,
+                 server_data=None, initial_manifest=None):
         super().__init__(args, report)
         self.value, self.probe, self.runtime = value, probe, runtime
         self.consumer = consumer
         self.helper = helper
         self.server_data = server_data
+        self.initial_manifest = initial_manifest
         self.extras_staged = False
 
     def inside(self, name):
@@ -84,6 +86,15 @@ class Preparation(shared.Preparation):
                         0o555 if leaf in contract_api.SERVER_BINARIES else 0o444)
                 contract_api.server_runtime_matches(self.value['server_startup'], destination,
                     self.value['runtime_files'], lambda path, bound: regular(path, bound, contents=True))
+            if self.initial_manifest is not None:
+                destination = self.inside('opt/' + contract_api.INITIAL_MACHO_PAYLOAD)
+                contract_api.initial_macho_api().copy_payload(self.value['initial_macho'],
+                    self.work / contract_api.INITIAL_MACHO_PAYLOAD, destination)
+                require(contract_api.initial_macho_runtime_matches(self.value['initial_macho'],
+                    destination, self.value['runtime_files'],
+                    lambda path, bound: regular(path, bound, contents=True)) == self.initial_manifest,
+                    'staged initial Mach-O payload differs')
+                self.report['initial_macho_staged'] = True
             arguments = list(arguments)
             require(arguments[-3] == '-d' and arguments[3:5] == ['-L', 'erofs-vm-root'],
                     'shared ext4 preparation command changed')
@@ -135,9 +146,10 @@ def invocation(args):
     contract_api.validate_contract(value)
     authority_mode = value.get('mode') == 'authority'
     sources = {name: regular(args.checkout / name, shared.MAX_SOURCE, contents=True)
-               for name in contract_api.source_names(authority_mode, server_startup='server_startup' in value)}
+               for name in contract_api.source_names(authority_mode,
+                   server_startup='server_startup' in value, initial_macho='initial_macho' in value)}
     require({name: digest(data) for name, data in sources.items()} == value['source_files'], 'source bytes differ')
-    consumer = helper = server_data = None
+    consumer = helper = server_data = initial_manifest = None
     if authority_mode:
         authority = contract_api.authority_controller()
         bound = value['authority']
@@ -159,6 +171,10 @@ def invocation(args):
         require(regular(args.work / contract_api.SERVER_PAYLOAD / 'build-inventory.json',
                         contract_api.MAX_SERVER_INVENTORY) == value['server_startup']['build_inventory'],
                 'full Server build inventory differs from its compact binding')
+    if 'initial_macho' in value:
+        initial_manifest = contract_api.initial_macho_runtime_matches(value['initial_macho'],
+            args.work / contract_api.INITIAL_MACHO_PAYLOAD, value['runtime_files'],
+            lambda path, bound: regular(path, bound, contents=True))
     require(sum(map(len, sources.values())) <= 32 * 1024**2, 'combined source bytes exceed bound')
     probe = regular(args.work / 'composefs-probe', contract_api.MAX_PROBE, contents=True)
     payload = regular(args.work / 'native-payload', 1024**2, contents=True)
@@ -171,7 +187,7 @@ def invocation(args):
     require(all(len(data) == value['runtime_files'][name]['bytes'] and
                 digest(data) == value['runtime_files'][name]['sha256'] for name, data in runtime.items()),
             'copied runtime bytes differ')
-    return value, raw, sources, payload, probe, runtime, consumer, helper, server_data
+    return value, raw, sources, payload, probe, runtime, consumer, helper, server_data, initial_manifest
 
 
 def run(args):
@@ -181,7 +197,7 @@ def run(args):
               'commands': [], 'tools': {}, 'artifacts': {}, **contract_api.UNQUALIFIED}
     preparation, locked, completed = None, False, False
     try:
-        value, raw, sources, payload, probe, runtime, consumer, helper, server_data = invocation(args)
+        value, raw, sources, payload, probe, runtime, consumer, helper, server_data, initial_manifest = invocation(args)
         report.update({key: value[key] for key in ('root_commit', 'source_digest', 'source_files',
                       'probe_sha256', 'probe_runtime_sha256', 'runtime_files', 'build')})
         report['kernel_release'] = shared.RELEASE
@@ -190,10 +206,13 @@ def run(args):
                           mount_helper_sha256=value['mount_helper_sha256'])
         if server_data is not None:
             report['server_startup'] = value['server_startup']
+        if initial_manifest is not None:
+            report.update(initial_macho=value['initial_macho'], initial_macho_staged=False)
         os.chown(args.work, 0, 0)
         locked = True
         os.umask(0o022)
-        preparation = Preparation(args, report, value, probe, runtime, consumer, helper, server_data)
+        preparation = Preparation(args, report, value, probe, runtime, consumer, helper,
+                                  server_data, initial_manifest)
         preparation.build_composefs(value, raw, sources, payload)
         require(all(regular(args.checkout / name, shared.MAX_SOURCE)['sha256'] == digest(data)
                     for name, data in sources.items()) and
@@ -216,6 +235,11 @@ def run(args):
                     regular(args.work / contract_api.SERVER_PAYLOAD / 'build-inventory.json',
                         contract_api.MAX_SERVER_INVENTORY) == value['server_startup']['build_inventory'],
                     'Server startup preparation inputs changed')
+        if initial_manifest is not None:
+            require(contract_api.initial_macho_runtime_matches(value['initial_macho'],
+                        args.work / contract_api.INITIAL_MACHO_PAYLOAD, value['runtime_files'],
+                        lambda path, bound: regular(path, bound, contents=True)) == initial_manifest,
+                    'initial Mach-O preparation inputs changed')
         completed = True
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report['error'] = type(error).__name__ + ': ' + str(error)

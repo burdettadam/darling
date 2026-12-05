@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Build the production core graph and package a bounded initial guest runtime.
+
+No installed host runtime, cached build, replacement syscalls, downloaded Apple
+images or prebuilt Darling libraries are accepted. This builder never executes
+a guest; the existing VM controller owns that separately bound experiment.
+"""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import struct
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+contract = load('initial_macho_build_contract', HERE / 'contract.py')
+native = load('initial_macho_native_builder', HERE.parent / 'server-startup/build.py')
+require, encoded, reference = contract.require, contract.encoded, contract.reference
+ENVIRONMENT = dict(native.ENVIRONMENT)
+MAX_SOURCE_FILE = 256 * 1024**2
+CONFIGURATION = ('-G', 'Unix Makefiles', '-DCMAKE_INSTALL_PREFIX=/usr', '-DCOMPONENTS=core',
+    '-DDARLING_BUILD_MACHO=ON', '-DDARLING_ARCHS=x86_64', '-DCMAKE_BUILD_TYPE=Release',
+    '-DSWIFT_TOOLCHAIN=OFF', '-DENABLE_METAL=OFF', '-DDARLING_NO_CCACHE=ON',
+    '-DADHOC_CODESIGN=ON', '-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF',
+    '-DCMAKE_C_COMPILER=/usr/bin/clang', '-DCMAKE_CXX_COMPILER=/usr/bin/clang++',
+    '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON')
+RUNTIME_COMPONENTS = ('usr/lib', contract.MLDR)
+INTERPRETER = '/opt/composefs-runtime/ld-linux-x86-64.so.2'
+LIBRARY_PATH = '/opt/composefs-runtime'
+
+
+def tool_inventory():
+    result = native.tool_inventory()
+    path = shutil.which('patchelf', path=ENVIRONMENT['PATH'])
+    require(path is not None, 'missing explicit ELF packaging tool: patchelf')
+    resolved = Path(path).resolve(strict=True)
+    result['patchelf'] = {'path': path, 'resolved_path': str(resolved), **native.regular(resolved),
+        'version': native.run([path, '--version'], timeout=20).decode('utf-8').splitlines()[0]}
+    return result
+
+
+def git(directory, *arguments):
+    return subprocess.run(['git', '-C', str(directory), *arguments], env=ENVIRONMENT,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=90).stdout
+
+
+def source_inventory(checkout):
+    """Record all materialized tracked inputs, including recursive gitlinks.
+
+    Blob identities and materialized hashes are both retained so LFS payloads
+    can be checked against their committed pointers during offline recovery.
+    """
+    repositories, files, queue = {}, {}, [('.', None)]
+    total = 0
+    while queue:
+        relative, expected = queue.pop(0)
+        directory = checkout if relative == '.' else checkout / relative
+        require(Path(git(directory, 'rev-parse', '--show-toplevel').decode().strip()).resolve() == directory.resolve(),
+                'unmaterialized core source repository: ' + relative)
+        require(not git(directory, 'status', '--porcelain', '--untracked-files=no').strip(),
+                'dirty core source repository: ' + relative)
+        commit = git(directory, 'rev-parse', 'HEAD').decode().strip()
+        require(expected is None or commit == expected, 'core repository differs from selected gitlink: ' + relative)
+        repositories[relative] = {'commit': commit, 'tree': git(directory, 'rev-parse', 'HEAD^{tree}').decode().strip()}
+        for raw in git(directory, 'ls-files', '--stage', '-z').split(b'\0'):
+            if not raw:
+                continue
+            metadata, spelling = raw.split(b'\t', 1)
+            mode, blob, stage = metadata.decode().split()
+            name = spelling.decode('utf-8')
+            contract.relative_name(name)
+            require(stage == '0', 'unmerged core source input')
+            key = name if relative == '.' else relative + '/' + name
+            path = directory / name
+            if mode == '160000':
+                queue.append((key, blob))
+                continue
+            require(key not in files and mode in ('100644', '100755', '120000'), 'unexpected tracked core source mode')
+            if mode == '120000':
+                require(path.is_symlink(), 'tracked core source link was replaced')
+                target = os.readlink(path)
+                row = {'kind': 'symlink', 'target': target, **reference(os.fsencode(target))}
+            else:
+                raw = contract.read_regular(path, MAX_SOURCE_FILE)
+                row = {'kind': 'file', **reference(raw)}
+                total += len(raw)
+                require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
+            files[key] = {'repository': relative, 'path': name, 'mode': mode, 'blob': blob, **row}
+    require(len(repositories) >= 5 and len(files) >= 1000 and
+            'src/startup/mldr/initial_image.c' in files and 'tools/upstream-sudo/policy/command.c' in files,
+            'core source closure is incomplete')
+    return {'repositories': repositories, 'files': files, 'bytes': total}
+
+
+class Commands:
+    def __init__(self, work):
+        self.work, self.rows = work, []
+
+    def run(self, label, arguments, *, environment=None, timeout=7200):
+        require(re.fullmatch('[a-z0-9-]+', label), 'invalid build stage')
+        path = self.work / (label + '.log')
+        row = {'stage': label, 'arguments': [str(item) for item in arguments], 'status': 'started'}
+        self.rows.append(row)
+        started = time.monotonic()
+        try:
+            with path.open('xb') as output:
+                result = subprocess.run(row['arguments'], env=environment or ENVIRONMENT,
+                    stdout=output, stderr=subprocess.STDOUT, timeout=timeout, check=False)
+            row.update(status='completed' if result.returncode == 0 else 'failed', returncode=result.returncode)
+            require(result.returncode == 0, label + ' failed; original output: ' + str(path))
+        except subprocess.TimeoutExpired:
+            row.update(status='timed-out')
+            raise
+        finally:
+            row['elapsed_seconds'] = round(time.monotonic() - started, 3)
+            if path.is_file():
+                row['log'] = reference(contract.read_regular(path, MAX_SOURCE_FILE))
+            (self.work / 'commands.json').write_bytes(encoded(self.rows))
+
+
+def compiled_inventory(checkout, build, sources):
+    project, generated, system, mappings = {}, {}, {}, {}
+    depfiles = sorted(build.rglob('*.d'))
+    require(depfiles, 'core compiler dependency files are absent')
+    for depfile in depfiles:
+        raw = contract.read_regular(depfile, contract.MAX_INVENTORY)
+        for spelling in native.make_dependencies(raw.decode('utf-8')):
+            path = Path(spelling)
+            if not path.is_absolute():
+                path = native.dependency_directory(depfile, build) / path
+            resolved = path.resolve(strict=True)
+            if resolved.is_relative_to(checkout):
+                key = str(resolved.relative_to(checkout))
+                require(key in sources['files'] and sources['files'][key]['kind'] == 'file',
+                        'core compiler input is outside frozen tracked source: ' + key)
+                project[key] = {field: sources['files'][key][field] for field in ('bytes', 'sha256')}
+                if path.is_relative_to(build):
+                    # Production CMake creates SDK/include aliases. Record each
+                    # compiler-consumed spelling and its exact tracked target.
+                    mappings[str(path.relative_to(build))] = key
+            elif resolved.is_relative_to(build):
+                generated[str(resolved.relative_to(build))] = native.regular(resolved, MAX_SOURCE_FILE)
+            else:
+                require(any(resolved.is_relative_to(Path(base)) for base in ('/usr', '/lib', '/lib64')),
+                        'core compiler consumes an undeclared external input: ' + str(resolved))
+                state = resolved.stat()
+                require(state.st_uid == 0 and not state.st_mode & 0o022, 'unprotected core system input')
+                system[str(resolved)] = native.regular(resolved, MAX_SOURCE_FILE)
+        generated[str(depfile.relative_to(build))] = reference(raw)
+    for pattern in ('CMakeCache.txt', 'compile_commands.json', '**/link.txt', '**/flags.make',
+                    '**/build.make', '**/DependInfo.cmake', 'build-mig'):
+        for path in sorted(build.glob(pattern)):
+            generated[str(path.relative_to(build))] = native.regular(path, MAX_SOURCE_FILE)
+    required = ('src/startup/mldr/mldr.c', 'src/startup/mldr/initial_image.c',
+                'src/startup/mldr/loader.c')
+    require(all(name in project for name in required) and
+            any('/dyld/' in name for name in project) and
+            any('/libsystem_kernel/' in name for name in project), 'required loader/dyld/kernel compiled inputs absent')
+    return {'compiled_project_inputs': project, 'generated_inputs': generated,
+            'system_inputs': system, 'generated_include_mappings': mappings}
+
+
+def macho_sections(raw):
+    require(len(raw) >= 32, 'short owned Mach-O output')
+    magic, cpu, subtype, kind, count, size, flags, reserved = struct.unpack_from('<8I', raw)
+    require(magic == 0xfeedfacf and cpu == 0x01000007 and kind == 2 and count <= 4096 and
+            32 + size <= len(raw), 'owned probe is not a bounded thin x86_64 Mach-O executable')
+    cursor, signature, text = 32, None, None
+    for unused in range(count):
+        require(cursor + 8 <= 32 + size, 'truncated owned image load command')
+        command, length = struct.unpack_from('<2I', raw, cursor)
+        require(length >= 8 and length % 8 == 0 and cursor + length <= 32 + size,
+                'invalid owned image load command')
+        if command == 0x1d:
+            require(length == 16 and signature is None, 'invalid owned code signature command')
+            offset, length_bytes = struct.unpack_from('<2I', raw, cursor + 8)
+            require(offset >= 32 + size and length_bytes > 0 and offset + length_bytes <= len(raw),
+                    'invalid owned code signature range')
+            signature = (offset, length_bytes)
+        if command == 0x19:
+            require(length >= 72, 'truncated owned segment')
+            section_count = struct.unpack_from('<I', raw, cursor + 64)[0]
+            require(72 + section_count * 80 <= length, 'truncated owned sections')
+            for index in range(section_count):
+                section = cursor + 72 + index * 80
+                if raw[section:section + 16].rstrip(b'\0') == b'__text' and raw[section + 16:section + 32].rstrip(b'\0') == b'__TEXT':
+                    length_bytes, offset = struct.unpack_from('<QI', raw, section + 40)
+                    require(text is None and length_bytes > 0 and offset >= 32 + size and offset + length_bytes <= len(raw),
+                            'invalid owned text section')
+                    text = (offset, length_bytes)
+        cursor += length
+    require(cursor == 32 + size and text is not None, 'owned probe lacks exact command table or text')
+    return signature, text
+
+
+def package_runtime(stage, output):
+    installed = stage / 'usr/libexec/darling'
+    runtime = output / 'runtime'
+    runtime.mkdir(mode=0o755)
+    # This is an explicit bootstrap profile, not a whole guest installation.
+    # It contains the built library tree and mldr, and cannot carry the normal
+    # /Volumes/SystemRoot aliases, mutable temp directories or an SDK/toolchain.
+    for name in RUNTIME_COMPONENTS:
+        source, destination = installed / name, runtime / name
+        require(source.exists() and not source.is_symlink(), 'required installed runtime component absent: ' + name)
+        destination.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+        if source.is_dir():
+            shutil.copytree(source, destination, symlinks=True)
+        else:
+            shutil.copyfile(source, destination)
+            destination.chmod(0o755)
+    # Archives and libtool descriptions are link-time inputs, not loader inputs.
+    # The exact omission profile is part of the build receipt and manifest.
+    omitted = []
+    for path in sorted((runtime / 'usr/lib').rglob('*')):
+        if path.suffix in ('.a', '.la') and (path.is_file() or path.is_symlink()):
+            omitted.append(str(path.relative_to(runtime))); path.unlink()
+    return runtime, omitted
+
+
+def write(path, value, maximum=contract.MAX_INVENTORY):
+    raw = encoded(value)
+    require(len(raw) <= maximum, 'initial build receipt exceeds bound: ' + path.name)
+    with path.open('xb') as stream:
+        stream.write(raw)
+    return reference(raw)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--checkout', type=Path, required=True)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--jobs', type=int, default=4)
+    args = parser.parse_args()
+    checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
+    require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
+            not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
+            not work.is_relative_to(output) and not output.is_relative_to(work), 'fresh ordinary out-of-source core build required')
+    work.mkdir(parents=True, mode=0o755); output.mkdir(parents=True, mode=0o755)
+    commands = Commands(work)
+    report = {'format': 1, 'kind': 'darling-initial-macho-core-build', 'status': 'failed',
+              'stubs': False, 'macho_guest_executed': False}
+    started = time.monotonic()
+    try:
+        sources = source_inventory(checkout)
+        tools = tool_inventory()
+        require(tools['clang']['path'] == '/usr/bin/clang' and tools['clang++']['path'] == '/usr/bin/clang++',
+                'core build requires the explicit system Clang toolchain')
+        build, stage = work / 'build', work / 'stage'
+        commands.run('configure', ['cmake', '-S', checkout, '-B', build, *CONFIGURATION], timeout=900)
+        commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs], timeout=7200)
+        install_environment = {**ENVIRONMENT, 'DESTDIR': str(stage)}
+        commands.run('install', ['cmake', '--install', build], environment=install_environment, timeout=900)
+        # Prove staging retained the exact built loader/kernel/dyld, instead of
+        # accidentally collecting a pre-existing host installation.
+        for built, installed in (
+            ('src/startup/mldr/mldr', contract.MLDR),
+            ('src/external/dyld/dyld', 'usr/lib/dyld'),
+            ('src/external/xnu/darling/src/libsystem_kernel/libsystem_kernel.dylib', 'usr/lib/system/libsystem_kernel.dylib')):
+            require(native.regular(build / built) == native.regular(stage / 'usr/libexec/darling' / installed),
+                    'installed runtime does not equal source-built image: ' + installed)
+        probe = work / 'probe'; (probe / 'toolchain').mkdir(parents=True)
+        linker = stage / 'usr/libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld'
+        require(linker.exists(), 'production staged Mach-O linker is absent')
+        (probe / 'toolchain/ld').symlink_to(linker)
+        (output / 'images').mkdir(mode=0o755)
+        probe_environment = {**ENVIRONMENT, 'DARLING_SRC': str(checkout), 'DARLING_PREFIX': str(stage / 'usr'),
+                             'BUILD_DIR': str(probe), 'HOST_CLANG': '/usr/bin/clang'}
+        unsigned = output / 'images/unsigned'
+        commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
+            checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
+            '-o', unsigned], environment=probe_environment, timeout=120)
+        raw = contract.read_regular(unsigned)
+        require(macho_sections(raw)[0] is None, 'unsigned control unexpectedly carries a code signature')
+        signed = output / 'images/signed'; shutil.copyfile(unsigned, signed)
+        commands.run('sign-policy-caller', [build / 'src/buildtools/adhoc-sign', signed], timeout=120)
+        signed_raw = contract.read_regular(signed)
+        signature, text = macho_sections(signed_raw)
+        require(signature is not None, 'source-built signing did not add a code signature')
+        tampered = bytearray(signed_raw); tampered[text[0]] ^= 1
+        (output / 'images/tampered').write_bytes(tampered)
+        require(macho_sections(tampered)[0] == signature, 'tampered control changed signature structure')
+        for name in contract.CASES:
+            (output / 'images' / name).chmod(0o444)
+        runtime_path, omitted = package_runtime(stage, output)
+        built_mldr = build / 'src/startup/mldr/mldr'
+        installed_mldr = stage / 'usr/libexec/darling' / contract.MLDR
+        packaged_mldr = runtime_path / contract.MLDR
+        runtime = native.runtime_inventory({'mldr': built_mldr})
+        needed = native.run([tools['patchelf']['path'], '--print-needed', built_mldr]).decode('ascii').splitlines()
+        require(needed and len(needed) <= 32 and all(re.fullmatch('[A-Za-z0-9_.+-]+', name) for name in needed),
+                'unexpected native loader dependency names')
+        packaging_command = [tools['patchelf']['path'], '--set-interpreter', INTERPRETER,
+                             '--force-rpath', '--set-rpath', LIBRARY_PATH, str(packaged_mldr)]
+        commands.run('package-mldr', packaging_command, timeout=60)
+        require(native.run([tools['patchelf']['path'], '--print-interpreter', packaged_mldr]).decode('ascii').strip() == INTERPRETER and
+                native.run([tools['patchelf']['path'], '--print-rpath', packaged_mldr]).decode('ascii').strip() == LIBRARY_PATH and
+                native.run([tools['patchelf']['path'], '--print-needed', packaged_mldr]).decode('ascii').splitlines() == needed,
+                'packaged native loader interpreter, RPATH or dependencies differ')
+        mldr_stages = {'built': native.regular(built_mldr), 'installed': native.regular(installed_mldr),
+                       'packaged': native.regular(packaged_mldr)}
+        shutil.copyfile(built_mldr, output / 'mldr-native-build')
+        (output / 'mldr-native-build').chmod(0o555)
+        require(native.regular(output / 'mldr-native-build') == mldr_stages['built'], 'host runtime-inspection ELF differs')
+        require(mldr_stages['built'] == mldr_stages['installed'] and mldr_stages['packaged'] != mldr_stages['built'],
+                'native loader packaging stage is not explicit')
+        runtime_manifest = contract.tree_manifest(runtime_path)
+        require(sources == source_inventory(checkout), 'core source changed during compilation or signing')
+        compiled = compiled_inventory(checkout, build, sources)
+        require(tools == tool_inventory(), 'native build tools changed during core build')
+        repositories = sources['repositories']
+        report.update(root_commit=repositories['.']['commit'],
+            server_commit=repositories['src/external/darlingserver']['commit'],
+            xnu_commit=repositories['src/external/xnu']['commit'])
+        inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
+            'tools': tools, 'configuration': list(CONFIGURATION), 'commands': commands.rows,
+            'runtime_components': list(RUNTIME_COMPONENTS), 'omitted_link_inputs': omitted,
+            'mldr_stages': mldr_stages,
+            'elf_packaging': {'arguments': packaging_command, 'interpreter': INTERPRETER, 'rpath': LIBRARY_PATH,
+                             'needed': needed, 'runtime_inspection_stage': 'built'},
+            'policy_caller': {'source': 'tools/upstream-sudo/policy/command.c',
+                'source_file': {key: sources['files']['tools/upstream-sudo/policy/command.c'][key] for key in ('bytes', 'sha256')},
+                'signed_text_offset': text[0], 'tampered_byte_xor': 1}, **compiled}
+        report.update(core_inventory=write(output / 'core-build-inventory.json', inventory),
+            runtime_manifest=write(output / 'runtime-manifest.json', runtime_manifest),
+            native_runtime=write(output / 'native-runtime.json', runtime),
+            mldr=native.regular(output / 'runtime' / contract.MLDR),
+            mldr_stages=mldr_stages,
+            images={name: native.regular(output / 'images' / name) for name in contract.CASES},
+            source_files=len(sources['files']), compiled_project_inputs=len(compiled['compiled_project_inputs']),
+            status='completed', elapsed_seconds=round(time.monotonic() - started, 3))
+        write(output / 'core-build-receipt.json', report, contract.MAX_RECEIPT)
+        print(json.dumps(report, sort_keys=True))
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        report.update(error=type(error).__name__ + ': ' + str(error), elapsed_seconds=round(time.monotonic() - started, 3))
+        raise
+    finally:
+        (work / 'build-result.json').write_bytes(encoded(report))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        print('Initial Mach-O core build failed: ' + str(error), file=sys.stderr)
+        raise SystemExit(1)

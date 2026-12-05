@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+"""Typed, bounded payload binding for the initial Mach-O bootstrap fixture."""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+
+HERE = Path(__file__).resolve().parent
+MODULE = 'tools/upstream-sudo/initial-macho'
+PAYLOAD = Path('/opt/initial-macho')
+MLDR = 'usr/libexec/darling/mldr'
+CASES = ('signed', 'unsigned', 'tampered')
+MAX_FILE = 64 * 1024**2
+MAX_RUNTIME = 512 * 1024**2
+MAX_INVENTORY = 64 * 1024**2
+MAX_RECEIPT = 256 * 1024
+META = {'core_receipt': ('core-build-receipt.json', MAX_RECEIPT),
+        'core_inventory': ('core-build-inventory.json', MAX_INVENTORY),
+        'runtime_manifest': ('runtime-manifest.json', MAX_INVENTORY),
+        'native_runtime': ('native-runtime.json', MAX_RECEIPT),
+        'fixture_receipt': ('fixture-receipt.json', MAX_RECEIPT)}
+FALSE_SCOPES = ('public_guest_file_syscalls_qualified', 'managed_exec_qualified',
+                'fork_exec_inheritance_qualified', 'launchd_qualified',
+                'sudo_qualified', 'production_selection_enabled')
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n').encode()
+
+
+def reference(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def read_regular(path, maximum=MAX_FILE):
+    descriptor = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        before = os.fstat(descriptor)
+        require(stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= maximum,
+                'invalid bounded regular file: ' + str(path))
+        blocks, size = [], 0
+        while True:
+            block = os.read(descriptor, min(1024 * 1024, maximum + 1 - size))
+            if not block:
+                break
+            blocks.append(block)
+            size += len(block)
+            require(size <= maximum, 'file exceeded bound while reading: ' + str(path))
+        after = os.fstat(descriptor)
+        require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns) ==
+                (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns) and
+                size == before.st_size, 'file changed while reading: ' + str(path))
+        return b''.join(blocks)
+    finally:
+        os.close(descriptor)
+
+
+def validate_reference(value, maximum=MAX_FILE):
+    require(isinstance(value, dict) and set(value) == {'bytes', 'sha256'} and
+            type(value['bytes']) is int and 0 <= value['bytes'] <= maximum and
+            isinstance(value['sha256'], str) and re.fullmatch('[0-9a-f]{64}', value['sha256']),
+            'invalid initial Mach-O artifact reference')
+
+
+def source_names():
+    return tuple(sorted((MODULE + '/' + name for name in
+        ('contract.py', 'build.py', 'fixture.py', 'recover.py', 'tests.py', 'README.md',
+         'initial_macho_test.cpp')))) + (
+        '.github/workflows/initial-macho-vm.yaml',
+        'src/startup/mldr/mldr.c', 'src/startup/mldr/loader.h',
+        'src/startup/mldr/loader.c', 'src/startup/mldr/initial_image.c',
+        'src/startup/mldr/initial_image.h', 'src/startup/mldr/CMakeLists.txt',
+        'tests/mldr/initial_image.c', 'tests/mldr/exec_image.c',
+        'tests/mldr/run-exec-transition.py', 'tools/upstream-sudo/policy/command.c',
+        'tools/upstream-sudo/darling-clang',
+        'tools/upstream-sudo/composefs-backing/recover-server.py',
+        'tools/upstream-sudo/composefs-backing/recover-selection.py',
+        'tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/recovery-tools/verify-composefs-coordinator.py',
+        'tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/recovery-tools/recover-composefs-attempt3.py',
+        'tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/recovery-tools/verify-startup-recovery.py')
+
+
+def relative_name(value):
+    require(isinstance(value, str) and 0 < len(value) < 4096 and '\\' not in value,
+            'invalid runtime member name')
+    path = PurePosixPath(value)
+    require(value != '.' and not path.is_absolute() and '..' not in path.parts and '.' not in path.parts and
+            str(path) == value, 'runtime member escapes its root')
+    return path
+
+
+def link_target(name, target):
+    require(isinstance(target, str) and target and not target.startswith('/') and
+            '\\' not in target and len(target) < 4096, 'runtime symlink must stay relative')
+    parts = list(PurePosixPath(name).parent.parts)
+    for part in PurePosixPath(target).parts:
+        if part == '..':
+            require(parts, 'runtime symlink escapes its root')
+            parts.pop()
+        elif part != '.':
+            parts.append(part)
+    require(parts, 'runtime symlink targets the root')
+    return '/'.join(parts)
+
+
+def tree_manifest(directory):
+    directory = Path(directory)
+    require(directory.is_dir() and not directory.is_symlink(), 'runtime root is not a directory')
+    entries, total = {}, 0
+    for parent, directories, files in os.walk(directory, followlinks=False):
+        for leaf in sorted(directories + files):
+            path = Path(parent) / leaf
+            name = str(path.relative_to(directory))
+            relative_name(name)
+            state = path.lstat()
+            mode = stat.S_IMODE(state.st_mode)
+            if stat.S_ISLNK(state.st_mode):
+                target = os.readlink(path)
+                link_target(name, target)
+                entries[name] = {'kind': 'symlink', 'target': target}
+            elif stat.S_ISDIR(state.st_mode):
+                require(not mode & 0o7022, 'runtime directory has unsafe mode: ' + name)
+                entries[name] = {'kind': 'directory', 'mode': mode}
+            else:
+                require(stat.S_ISREG(state.st_mode), 'special file in runtime: ' + name)
+                require(not mode & 0o7022, 'runtime file has unsafe mode: ' + name)
+                row = reference(read_regular(path))
+                total += row['bytes']
+                require(total <= MAX_RUNTIME, 'core runtime exceeds bounded fixture size')
+                entries[name] = {'kind': 'file', 'mode': mode, **row}
+    result = {'format': 1, 'kind': 'darling-initial-macho-runtime', 'entries': entries, 'bytes': total}
+    validate_manifest(result)
+    return result
+
+
+def validate_manifest(value):
+    require(isinstance(value, dict) and set(value) == {'format', 'kind', 'entries', 'bytes'} and
+            type(value['format']) is int and value['format'] == 1 and value['kind'] == 'darling-initial-macho-runtime' and
+            isinstance(value['entries'], dict) and 5 <= len(value['entries']) <= 30000,
+            'invalid core runtime manifest')
+    entries, total = value['entries'], 0
+    for name, row in entries.items():
+        path = relative_name(name)
+        if str(path.parent) != '.':
+            require(entries.get(str(path.parent), {}).get('kind') == 'directory',
+                    'runtime parent is absent or not a directory')
+        require(isinstance(row, dict), 'invalid runtime entry')
+        if row.get('kind') == 'symlink':
+            require(set(row) == {'kind', 'target'}, 'invalid runtime link fields')
+            target, visited = name, set()
+            while entries.get(target, {}).get('kind') == 'symlink':
+                require(target not in visited and len(visited) < 40, 'runtime symlink loop')
+                visited.add(target)
+                target = link_target(target, entries[target]['target'])
+            require(target in entries, 'runtime symlink target is absent')
+        else:
+            require(row.get('kind') in ('file', 'directory') and type(row.get('mode')) is int and
+                    0 <= row['mode'] <= 0o777 and not row['mode'] & 0o022,
+                    'invalid runtime member mode')
+            if row['kind'] == 'file':
+                require(set(row) == {'kind', 'mode', 'bytes', 'sha256'}, 'invalid runtime file fields')
+                validate_reference({key: row[key] for key in ('bytes', 'sha256')})
+                total += row['bytes']
+            else:
+                require(set(row) == {'kind', 'mode'}, 'invalid runtime directory fields')
+    require(total == value['bytes'] and total <= MAX_RUNTIME, 'runtime byte count differs')
+    for name in (MLDR, 'usr/lib/dyld', 'usr/lib/libSystem.B.dylib',
+                 'usr/lib/system/libsystem_kernel.dylib'):
+        require(entries.get(name, {}).get('kind') == 'file', 'required runtime image is absent: ' + name)
+    return value
+
+
+def validate_binding(value):
+    fields = {'format', 'root_commit', 'server_commit', 'xnu_commit', 'core_receipt', 'core_inventory',
+              'runtime_manifest', 'native_runtime', 'fixture_receipt', 'fixture', 'mldr', 'images'}
+    require(isinstance(value, dict) and set(value) == fields and type(value['format']) is int and value['format'] == 1,
+            'invalid initial Mach-O binding schema')
+    for key in ('root_commit', 'server_commit', 'xnu_commit'):
+        require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
+                'invalid initial Mach-O source identity')
+    for key, (_, maximum) in META.items():
+        validate_reference(value[key], maximum)
+    for key in ('fixture', 'mldr'):
+        validate_reference(value[key])
+        require(value[key]['bytes'] > 0, 'empty executable binding')
+    require(isinstance(value['images'], dict) and set(value['images']) == set(CASES),
+            'missing initial image cases')
+    for row in value['images'].values():
+        validate_reference(row)
+        require(row['bytes'] > 32, 'empty Mach-O image case')
+    require(len({row['sha256'] for row in value['images'].values()}) == 3,
+            'initial positive and negative images are not distinct')
+    return value
+
+
+def make_binding(core_dir, native_dir):
+    core_dir, native_dir = Path(core_dir), Path(native_dir)
+    core_raw = read_regular(core_dir / 'core-build-receipt.json', MAX_RECEIPT)
+    native_raw = read_regular(native_dir / 'initial-macho-receipt.json', MAX_RECEIPT)
+    base_raw = read_regular(native_dir / 'build-receipt.json', MAX_RECEIPT)
+    inventory_raw = read_regular(native_dir / 'build-inventory.json', MAX_INVENTORY)
+    core, native = json.loads(core_raw), json.loads(native_raw)
+    base, inventory = json.loads(base_raw), json.loads(inventory_raw)
+    require(type(core.get('format')) is int and core['format'] == 1 and
+            core.get('kind') == 'darling-initial-macho-core-build' and core.get('status') == 'completed' and
+            core.get('stubs') is False and core.get('macho_guest_executed') is False,
+            'initial core build is absent or misqualified')
+    require(type(native.get('format')) is int and native['format'] == 1 and
+            native.get('kind') == 'actual-native-initial-macho-build' and
+            native.get('native_only') is True and native.get('macho_guest_executed') is False and
+            base.get('kind') == 'actual-native-server-build' and type(base.get('production_sources')) is int and
+            base['production_sources'] >= 30 and native.get('shared_sources') == base['production_sources'] - 1,
+            'native initial fixture build is incomplete')
+    require(native.get('server_build_receipt') == reference(base_raw) and
+            native.get('build_inventory') == base.get('build_inventory') == reference(inventory_raw) and
+            inventory.get('initial_macho', {}).get('fixture') == native.get('fixture') and
+            inventory.get('initial_macho', {}).get('shared_sources') == native['shared_sources'] and
+            all(native.get(key) == base.get(key) for key in ('root_commit', 'server_commit')) and
+            native.get('xnu_commit') == inventory.get('sources', {}).get('repositories', {}).get(
+                'src/external/xnu', {}).get('commit'), 'initial fixture does not join actual native Server build')
+    runtime = inventory.get('initial_macho', {}).get('runtime', {})
+    require(runtime.get('format') == 1 and isinstance(runtime.get('libraries'), dict) and
+            isinstance(runtime.get('ldd_output_sha256'), dict) and set(runtime['ldd_output_sha256']) == {'initial-macho-test'} and
+            all(inventory.get('runtime', {}).get('libraries', {}).get(name) == row
+                for name, row in runtime['libraries'].items()), 'initial fixture runtime differs from native Server closure')
+    require(all(core.get(key) == native.get(key) for key in ('root_commit', 'server_commit', 'xnu_commit')),
+            'core runtime and selected Server fixture use different source candidates')
+    value = {key: core[key] for key in ('root_commit', 'server_commit', 'xnu_commit')}
+    value.update(format=1, core_receipt=reference(core_raw), fixture_receipt=reference(native_raw),
+                 fixture=native['fixture']['packaged'], mldr=core['mldr'], images=core['images'])
+    for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
+        value[key] = core[key]
+    validate_binding(value)
+    require(reference(read_regular(native_dir / 'initial-macho-test')) == value['fixture'],
+            'native initial fixture bytes differ')
+    require(reference(read_regular(core_dir / 'runtime' / MLDR)) == value['mldr'], 'built loader differs')
+    for name in CASES:
+        require(reference(read_regular(core_dir / 'images' / name)) == value['images'][name],
+                'built initial image differs: ' + name)
+    for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
+        require(reference(read_regular(core_dir / META[key][0], META[key][1])) == value[key],
+                'core receipt link differs: ' + key)
+    stages = core.get('mldr_stages')
+    require(isinstance(stages, dict) and set(stages) == {'built', 'installed', 'packaged'} and
+            stages['built'] == stages['installed'] and stages['packaged'] == value['mldr'] and
+            stages['packaged'] != stages['built'], 'core loader packaging stages differ')
+    for row in stages.values():
+        validate_reference(row)
+    core_inventory = json.loads(read_regular(core_dir / 'core-build-inventory.json', MAX_INVENTORY))
+    require(core_inventory.get('mldr_stages') == stages and
+            core_inventory.get('elf_packaging', {}).get('runtime_inspection_stage') == 'built' and
+            core_inventory.get('elf_packaging', {}).get('interpreter') == '/opt/composefs-runtime/ld-linux-x86-64.so.2' and
+            core_inventory.get('elf_packaging', {}).get('rpath') == '/opt/composefs-runtime',
+            'core loader packaging does not join its compiler inventory')
+    runtime_loader(value, core_dir)
+    return value
+
+
+def runtime_loader(binding, core_dir):
+    """Exact unchanged built ELF for host ldd; never the guest executable.
+
+    The packaged loader names the fixed guest ELF interpreter. Inspecting that
+    pathname on the build host would require an unrelated host fallback. The
+    core receipt binds this original and the packaging records unchanged
+    DT_NEEDED; only the final packaged bytes are staged into the VM.
+    """
+    validate_binding(binding)
+    core_dir = Path(core_dir)
+    raw = read_regular(core_dir / 'core-build-receipt.json', MAX_RECEIPT)
+    require(reference(raw) == binding['core_receipt'], 'runtime inspection receipt differs')
+    core = json.loads(raw)
+    stages = core.get('mldr_stages', {})
+    require(set(stages) == {'built', 'installed', 'packaged'} and stages['built'] == stages['installed'] and
+            stages['packaged'] == binding['mldr'], 'runtime inspection loader stages differ')
+    path = core_dir / 'mldr-native-build'
+    source = read_regular(path)
+    require(source.startswith(b'\x7fELF') and reference(source) == stages['built'],
+            'runtime inspection original loader differs')
+    return path
+
+
+def stage_payload(binding, core_dir, native_dir, destination):
+    core_dir, native_dir, destination = map(Path, (core_dir, native_dir, destination))
+    require(make_binding(core_dir, native_dir) == binding, 'initial payload source changed')
+    require(not destination.exists() and not destination.is_symlink(), 'initial payload destination exists')
+    destination.mkdir(mode=0o755)
+    manifest = validate_manifest(json.loads(read_regular(core_dir / 'runtime-manifest.json', MAX_INVENTORY)))
+    require(tree_manifest(core_dir / 'runtime') == manifest, 'core runtime tree changed before staging')
+    shutil.copytree(core_dir / 'runtime', destination / 'runtime', symlinks=True)
+    (destination / 'images').mkdir(mode=0o755)
+    for name in CASES:
+        shutil.copyfile(core_dir / 'images' / name, destination / 'images' / name)
+        (destination / 'images' / name).chmod(0o444)
+    for key, (leaf, _) in META.items():
+        source = native_dir / 'initial-macho-receipt.json' if key == 'fixture_receipt' else core_dir / leaf
+        shutil.copyfile(source, destination / leaf)
+        (destination / leaf).chmod(0o444)
+    shutil.copyfile(native_dir / 'initial-macho-test', destination / 'initial-macho-test')
+    (destination / 'initial-macho-test').chmod(0o555)
+    (destination / 'binding.json').write_bytes(encoded(binding))
+    (destination / 'binding.json').chmod(0o444)
+    return verify_payload(binding, destination)
+
+
+def verify_payload(binding, directory):
+    validate_binding(binding)
+    directory = Path(directory)
+    def protected(path, expected, kind):
+        state = path.lstat()
+        require((stat.S_ISDIR(state.st_mode) if kind == 'directory' else stat.S_ISREG(state.st_mode)) and
+                stat.S_IMODE(state.st_mode) == expected, 'unsafe initial payload mode: ' + str(path))
+    protected(directory, 0o755, 'directory')
+    protected(directory / 'runtime', 0o755, 'directory')
+    protected(directory / 'images', 0o755, 'directory')
+    protected(directory / 'binding.json', 0o444, 'file')
+    require(read_regular(directory / 'binding.json', MAX_RECEIPT) == encoded(binding),
+            'staged initial binding differs')
+    require(set(os.listdir(directory)) == {'runtime', 'images', 'initial-macho-test', 'binding.json'} |
+            {value[0] for value in META.values()}, 'unexpected initial payload member')
+    for key, (leaf, maximum) in META.items():
+        protected(directory / leaf, 0o444, 'file')
+        require(reference(read_regular(directory / leaf, maximum)) == binding[key],
+                'staged initial receipt differs: ' + key)
+    protected(directory / 'initial-macho-test', 0o555, 'file')
+    require(reference(read_regular(directory / 'initial-macho-test')) == binding['fixture'],
+            'staged native initial fixture differs')
+    require(set(os.listdir(directory / 'images')) == set(CASES), 'unexpected initial image member')
+    for name in CASES:
+        protected(directory / 'images' / name, 0o444, 'file')
+        require(reference(read_regular(directory / 'images' / name)) == binding['images'][name],
+                'staged initial image differs: ' + name)
+    manifest = validate_manifest(json.loads(read_regular(directory / 'runtime-manifest.json', MAX_INVENTORY)))
+    require(tree_manifest(directory / 'runtime') == manifest and
+            reference(read_regular(directory / 'runtime' / MLDR)) == binding['mldr'],
+            'staged core runtime differs')
+    return manifest
+
+
+def copy_payload(binding, source, destination):
+    """Copy one already-bound payload into a fresh privileged rootfs location.
+
+    The caller supplies the fixed destination directory. Content and relative
+    symlinks are accepted only from the exact bounded manifest, and are checked
+    again after copying. No source path is interpreted as a runtime authority.
+    """
+    source, destination = Path(source), Path(destination)
+    manifest = verify_payload(binding, source)
+    require(not destination.exists() and not destination.is_symlink(), 'initial payload destination exists')
+    # The preparer may have root privileges while the build belongs to an
+    # ordinary user. Pin every source ancestor with O_NOFOLLOW, require that
+    # objects belong to that same owner, and validate bytes before publishing
+    # them. A check followed by copytree would reopen raced paths as root.
+    expected = {'runtime': {'kind': 'directory', 'mode': 0o755},
+                'images': {'kind': 'directory', 'mode': 0o755},
+                'binding.json': {'kind': 'file', 'mode': 0o444, **reference(encoded(binding))},
+                'initial-macho-test': {'kind': 'file', 'mode': 0o555, **binding['fixture']}}
+    expected.update({'runtime/' + name: row for name, row in manifest['entries'].items()})
+    expected.update({leaf: {'kind': 'file', 'mode': 0o444, **binding[key]} for key, (leaf, _) in META.items()})
+    expected.update({'images/' + name: {'kind': 'file', 'mode': 0o444, **row} for name, row in binding['images'].items()})
+    destination.mkdir(mode=0o755)
+    root = os.open(source, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    owner = os.fstat(root).st_uid
+    try:
+        for name in sorted(expected, key=lambda value: (value.count('/'), value)):
+            row, parent = expected[name], os.dup(root)
+            try:
+                parts = relative_name(name).parts
+                for part in parts[:-1]:
+                    child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=parent)
+                    os.close(parent); parent = child
+                    require(os.fstat(parent).st_uid == owner, 'source payload ancestor changed owner')
+                state = os.stat(parts[-1], dir_fd=parent, follow_symlinks=False)
+                require(state.st_uid == owner, 'source payload object changed owner')
+                target = destination / name
+                if row['kind'] == 'symlink':
+                    require(stat.S_ISLNK(state.st_mode) and os.readlink(parts[-1], dir_fd=parent) == row['target'],
+                            'source runtime link changed')
+                    target.symlink_to(row['target'])
+                elif row['kind'] == 'directory':
+                    require(stat.S_ISDIR(state.st_mode) and stat.S_IMODE(state.st_mode) == row['mode'],
+                            'source runtime directory changed')
+                    target.mkdir(mode=0o755)
+                else:
+                    fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK, dir_fd=parent)
+                    try:
+                        opened = os.fstat(fd)
+                        require(stat.S_ISREG(opened.st_mode) and opened.st_uid == owner and
+                                stat.S_IMODE(opened.st_mode) == row['mode'] and opened.st_size == row['bytes'],
+                                'source payload regular file changed')
+                        # Metadata inventories have their own bound, which is
+                        # already represented by the validated binding.
+                        blocks, remaining = [], row['bytes']
+                        while remaining:
+                            block = os.read(fd, min(1024 * 1024, remaining))
+                            require(block, 'source payload shortened during copy')
+                            blocks.append(block); remaining -= len(block)
+                        require(not os.read(fd, 1), 'source payload grew during copy')
+                        raw = b''.join(blocks)
+                        require(reference(raw) == {key: row[key] for key in ('bytes', 'sha256')},
+                                'source payload content changed')
+                    finally:
+                        os.close(fd)
+                    with target.open('xb') as output:
+                        output.write(raw)
+                    target.chmod(row['mode'])
+            finally:
+                os.close(parent)
+        for name, row in expected.items():
+            if row['kind'] == 'directory':
+                (destination / name).chmod(row['mode'])
+        verify_payload(binding, source)
+    finally:
+        os.close(root)
+    return verify_payload(binding, destination)

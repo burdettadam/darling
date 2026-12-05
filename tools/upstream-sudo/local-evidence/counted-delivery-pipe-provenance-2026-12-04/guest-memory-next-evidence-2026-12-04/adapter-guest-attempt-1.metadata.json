@@ -1,0 +1,15 @@
+{
+  "command": [
+    "sh",
+    "darling/tests/readonly-descriptor/run-host.sh",
+    "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+    "cc"
+  ],
+  "cwd": "/workspace/scratch/0f3db3f6377a/xnu-readonly-adapter",
+  "started_utc": "2026-12-05T05:39:54.273575+00:00",
+  "completed_utc": "2026-12-05T05:39:54.581942+00:00",
+  "exit_code": 1,
+  "log_sha256": "a9928f3c5c6d102e9734001961af30b594af407b1617fe9993ad141cdb5fda46",
+  "source_head": "55a8753bc9a8580f121e6eab9ba9a444f536e9c6",
+  "tracked_diff_sha256": "381fd2b27bd343ed29f23b0bea9fd85a462811a083832875a51db4d37090143f"
+}

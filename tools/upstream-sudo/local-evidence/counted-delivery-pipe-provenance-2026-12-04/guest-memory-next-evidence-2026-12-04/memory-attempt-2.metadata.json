@@ -1,0 +1,14 @@
+{
+  "command": [
+    "sh",
+    "darling/tests/user-memory/run-host.sh",
+    "cc"
+  ],
+  "cwd": "/workspace/scratch/0f3db3f6377a/xnu-readonly-adapter",
+  "started_utc": "2026-12-05T05:39:54.116592+00:00",
+  "completed_utc": "2026-12-05T05:39:54.260197+00:00",
+  "exit_code": 1,
+  "log_sha256": "e4a66cd98ce28447c3774367f51319e182cee6b2eaf733d4eeeb462a5820173e",
+  "source_head": "55a8753bc9a8580f121e6eab9ba9a444f536e9c6",
+  "tracked_diff_sha256": "381fd2b27bd343ed29f23b0bea9fd85a462811a083832875a51db4d37090143f"
+}

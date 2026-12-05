@@ -2,7 +2,8 @@
 """Build the actual native Server closure and emit a separately bound inventory.
 
 This does not install a runtime, start Darling, or claim Darwin qualification.
-Only the two explicit native executables are built. The parent VM controller
+The two existing native executables and an optional first-launch fixture are
+built explicitly. The parent VM controller
 owns execution and packages the library closure described by runtime.json.
 """
 import argparse
@@ -31,6 +32,7 @@ SOURCE_ROOTS = ('CMakeLists.txt', 'cmake', 'basic-headers', 'src/include', 'src/
                         'sys/_types', 'sys/_pthread', 'sys/_types.h', 'sys/appleapiopts.h'))
 SOURCE_REPOSITORIES = ('', 'src/external/darlingserver', 'src/external/bootstrap_cmds',
                        'src/external/xnu', 'src/external/libpthread')
+INITIAL_MACHO_SOURCE_ROOTS = ('src/startup/mldr', 'tools/upstream-sudo/initial-macho')
 CMAKE_REPOSITORIES = ('', 'src/external/darlingserver', 'src/external/bootstrap_cmds')
 ADAPTER_INCLUDE_LINK = 'readonly-adapter-include/darling/emulation'
 ADAPTER_SOURCE_INCLUDE = 'src/external/xnu/darling/src/libsystem_kernel/emulation/include'
@@ -70,7 +72,7 @@ def git(checkout, *arguments):
     return run(['git', '-C', checkout, *arguments]).decode('utf-8').strip()
 
 
-def source_inventory(checkout):
+def source_inventory(checkout, *, initial_macho=False):
     """Conservative closure: entire native component/header/build-tool trees."""
     files = {}
     repositories = {}
@@ -90,7 +92,8 @@ def source_inventory(checkout):
             require(len(recorded) == 4 and recorded[:2] == ['160000', 'commit'] and recorded[2] == commit,
                     'submodule does not equal its root gitlink: ' + relative)
         repositories[relative or '.'] = {'commit': commit, 'tree': tree}
-        arguments = ['ls-files', '-z', '--'] + (list(SOURCE_ROOTS) if not relative else [])
+        roots = SOURCE_ROOTS + (INITIAL_MACHO_SOURCE_ROOTS if initial_macho else ())
+        arguments = ['ls-files', '-z', '--'] + (list(roots) if not relative else [])
         names = run(['git', '-C', repository, *arguments]).decode('utf-8').split('\0')
         for name in names:
             if not name:
@@ -117,7 +120,7 @@ def tool_inventory():
     return result
 
 
-def compile_equivalence(checkout, build):
+def compile_equivalence(checkout, build, *, initial_macho=False):
     """Require identical compiler inputs/options for every shared Server TU.
 
     Compare generated commands before compiling. Only object/dependency output
@@ -130,6 +133,8 @@ def compile_equivalence(checkout, build):
     entries = json.loads(raw)
     require(isinstance(entries, list), 'native compile commands are not a list')
     commands = {'darlingserver': {}, 'server-startup-test': {}}
+    if initial_macho:
+        commands['initial-macho-test'] = {}
     output_options = ('-o', '-MF', '-MT', '-MQ')
     for row in entries:
         require(isinstance(row, dict) and isinstance(row.get('directory'), str) and
@@ -195,8 +200,20 @@ def compile_equivalence(checkout, build):
         require(production[source] == fixture[source],
                 'native Server compiler options differ for ' + source + ': ' +
                 json.dumps({'production': production[source], 'fixture': fixture[source]}, sort_keys=True))
-    return {'shared_sources': len(shared), 'production_sources': len(production),
-            'fixture_sources': len(fixture), 'compile_commands': {'bytes': len(raw), 'sha256': digest(raw)}}
+    result = {'shared_sources': len(shared), 'production_sources': len(production),
+              'fixture_sources': len(fixture), 'compile_commands': {'bytes': len(raw), 'sha256': digest(raw)}}
+    if initial_macho:
+        initial = commands['initial-macho-test']
+        entry = 'tools/upstream-sudo/initial-macho/initial_macho_test.cpp'
+        require(set(production) - set(initial) == {main} and set(initial) - set(production) == {entry},
+                'initial Mach-O fixture source membership differs beyond its entry point')
+        require(sorted(set(production) & set(initial)) == shared,
+                'initial Mach-O fixture does not share the complete Server source set')
+        for source in shared:
+            require(production[source] == initial[source],
+                    'initial Mach-O fixture compiler options differ for ' + source)
+        result['initial_fixture_sources'] = len(initial)
+    return result
 
 
 def make_dependencies(raw):
@@ -397,6 +414,7 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=min(os.cpu_count() or 1, 4))
+    parser.add_argument('--initial-macho', action='store_true')
     args = parser.parse_args()
     checkout = args.checkout.resolve(strict=True)
     work, output = args.work.resolve(), args.output.resolve()
@@ -405,7 +423,7 @@ def main():
     require(all(not re.search(r'\s|:', str(path)) for path in (checkout, work, output)),
             'paths with whitespace or colons are unsupported')
     require(not work.exists() and not output.exists(), 'build and output directories must be fresh')
-    sources = source_inventory(checkout)
+    sources = source_inventory(checkout, initial_macho=args.initial_macho)
     tools = tool_inventory()
     work.mkdir(parents=True, mode=0o700)
     output.mkdir(parents=True, mode=0o700)
@@ -417,14 +435,19 @@ def main():
                  '-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF']
     commands = [configure, [tools['cmake']['path'], '--build', str(build), '--parallel', str(args.jobs),
                             '--target', 'darlingserver', 'server-startup-test']]
+    if args.initial_macho:
+        configure.append('-DDARLING_INITIAL_MACHO_FIXTURE=ON')
+        commands[1].append('initial-macho-test')
     with (work / 'configure.log').open('xb') as log:
         subprocess.run(configure, env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
                        timeout=900, check=True)
     targets = json.loads((build / 'server-startup-targets.json').read_text())
+    require(set(targets) == {'production', 'fixture', 'production_source_count'} |
+            ({'initial_fixture'} if args.initial_macho else set()), 'native target summary differs')
     require(targets['production_source_count'] >= 30, 'production target source list is unexpectedly reduced')
     with (work / 'build.log').open('xb') as log:
         try:
-            equivalence = compile_equivalence(checkout, build)
+            equivalence = compile_equivalence(checkout, build, initial_macho=args.initial_macho)
             require(equivalence['production_sources'] == targets['production_source_count'],
                     'native compile commands do not cover the complete production target')
         except (OSError, RuntimeError, ValueError) as error:
@@ -434,8 +457,10 @@ def main():
         log.flush()
         subprocess.run(commands[1], env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
                        timeout=900, check=True)
-    require(equivalence == compile_equivalence(checkout, build), 'native compiler commands changed during build')
-    require(sources == source_inventory(checkout), 'source changed during native build')
+    require(equivalence == compile_equivalence(checkout, build, initial_macho=args.initial_macho),
+            'native compiler commands changed during build')
+    require(sources == source_inventory(checkout, initial_macho=args.initial_macho),
+            'source changed during native build')
     binaries, packaged = {}, {}
     for key, name in (('production', 'darlingserver'), ('fixture', 'server-startup-test')):
         built = Path(targets[key])
@@ -449,10 +474,27 @@ def main():
         packaged[name] = destination
     runtime = runtime_inventory(packaged)
     runtime_reference = write(output / 'runtime.json', runtime)
+    initial = None
+    if args.initial_macho:
+        built = Path(targets['initial_fixture'])
+        original = regular(built)
+        destination = output / 'initial-macho-test'
+        shutil.copyfile(built, destination)
+        destination.chmod(0o755)
+        run([tools['strip']['path'], '--strip-debug', destination], timeout=60)
+        require(destination.read_bytes()[:4] == b'\x7fELF', 'initial Mach-O fixture is not native ELF')
+        initial_runtime = runtime_inventory({'initial-macho-test': destination})
+        require(all(runtime['libraries'].get(name) == row
+                    for name, row in initial_runtime['libraries'].items()),
+                'initial Mach-O fixture requires libraries outside the bound native Server runtime')
+        initial = {'fixture': {'built': original, 'packaged': regular(destination, MAX_BINARY)},
+                   'runtime': initial_runtime, 'shared_sources': equivalence['shared_sources']}
     inventory = {'format': FORMAT, 'sources': sources, 'tools': tools,
                  'configuration': {'commands': commands, 'target_summary': targets},
                  **dependency_inventory(checkout, build, sources), 'binaries': binaries,
                  'runtime': runtime}
+    if initial is not None:
+        inventory['initial_macho'] = initial
     inventory_reference = write(output / 'build-inventory.json', inventory)
     receipt = {'format': FORMAT, 'kind': 'actual-native-server-build',
                'root_commit': sources['repositories']['.']['commit'],
@@ -468,7 +510,15 @@ def main():
                'production_sources': targets['production_source_count'],
                'stubs': False, 'runtime_executed': False, 'darwin_guest_qualified': False,
                'launchd_qualified': False}
-    write(output / 'build-receipt.json', receipt, 16 * 1024)
+    receipt_reference = write(output / 'build-receipt.json', receipt, 16 * 1024)
+    if initial is not None:
+        write(output / 'initial-macho-receipt.json', {
+            'format': FORMAT, 'kind': 'actual-native-initial-macho-build',
+            'root_commit': receipt['root_commit'], 'server_commit': receipt['server_commit'],
+            'xnu_commit': sources['repositories']['src/external/xnu']['commit'],
+            'fixture': initial['fixture'], 'server_build_receipt': receipt_reference,
+            'build_inventory': inventory_reference, 'shared_sources': initial['shared_sources'],
+            'native_only': True, 'macho_guest_executed': False}, 16 * 1024)
     print(json.dumps(receipt, sort_keys=True))
 
 

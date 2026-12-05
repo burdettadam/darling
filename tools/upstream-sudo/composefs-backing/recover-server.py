@@ -32,6 +32,7 @@ SOURCE_ROOTS = ('CMakeLists.txt', 'cmake', 'basic-headers', 'src/include', 'src/
                     ('mach', 'i386', 'machine', 'libkern', 'sys/_types', 'sys/_pthread',
                      'sys/_types.h', 'sys/appleapiopts.h'))
 SOURCE_REPOSITORIES = ('', SERVER, BOOTSTRAP, 'src/external/xnu', 'src/external/libpthread')
+INITIAL_MACHO_SOURCE_ROOTS = ('src/startup/mldr', 'tools/upstream-sudo/initial-macho')
 BINARIES = ('darlingserver', 'server-startup-test')
 TOOLS = ('cmake', 'clang', 'clang++', 'make', 'bison', 'flex', 'python3', 'strip', 'ldd', 'ar', 'ld', 'git')
 MAX_INVENTORY = 16 * 1024**2
@@ -53,6 +54,12 @@ REQUIRED_READONLY_ADAPTER_COMPILED = tuple(
     'src/external/xnu/darling/src/libsystem_kernel/emulation/' + name for name in (
         'src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c',
         'include/xnu_syscall/bsd/helper/misc/readonly_descriptor.h'))
+REQUIRED_READONLY_MEMORY_COMPILED = tuple(
+    'src/external/xnu/darling/src/libsystem_kernel/emulation/' + name for name in (
+        'src/common/user_memory.c', 'include/common/user_memory.h'))
+REQUIRED_NATIVE_PIPE_COMPILED = (SERVER + '/internal-include/darlingserver/native-pipe.hpp',)
+REQUIRED_INITIAL_MACHO_COMPILED = ('src/startup/mldr/initial_image.c',
+    'src/startup/mldr/initial_image.h', 'tools/upstream-sudo/initial-macho/initial_macho_test.cpp')
 REQUIRED_GENERATED = (
     'CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json', 'build-mig',
     'src/startup/rtsig.h', 'src/include/darling-config.h',
@@ -255,11 +262,16 @@ def blob_observations(checkout, entries):
     return results
 
 
-def source_closure(args, sources, binding, builder):
+def source_closure(args, sources, binding, builder, *, initial_macho=False):
     fields(sources, ('repositories', 'files'), 'native source inventory')
     require(tuple(builder.SOURCE_ROOTS) == SOURCE_ROOTS and
             tuple(builder.SOURCE_REPOSITORIES) == SOURCE_REPOSITORIES,
             'frozen builder source-closure contract differs')
+    roots = SOURCE_ROOTS
+    if initial_macho:
+        require(tuple(getattr(builder, 'INITIAL_MACHO_SOURCE_ROOTS', ())) == INITIAL_MACHO_SOURCE_ROOTS,
+                'frozen initial Mach-O builder source-closure contract differs')
+        roots += INITIAL_MACHO_SOURCE_ROOTS
     fields(sources['repositories'], (name or '.' for name in SOURCE_REPOSITORIES), 'native source repositories')
     require(isinstance(sources['files'], dict) and 0 < len(sources['files']) <= 90000,
             'native source file inventory is unbounded')
@@ -281,7 +293,7 @@ def source_closure(args, sources, binding, builder):
         checkout = args.checkout if relative == '.' else args.checkout / relative
         require(git_bytes(checkout, 'rev-parse', commit + '^{tree}').decode().strip() == row['tree'],
                 'native source tree differs: ' + relative)
-        entries = tree_files(checkout, commit, SOURCE_ROOTS if relative == '.' else ())
+        entries = tree_files(checkout, commit, roots if relative == '.' else ())
         observed = blob_observations(checkout, entries)
         counts[relative] = len(entries)
         for name, (mode, object_id) in entries.items():
@@ -297,9 +309,11 @@ def source_closure(args, sources, binding, builder):
     return counts
 
 
-def build_evidence(args, contract, builder, *, readonly_transport=False, readonly_adapter=False):
+def build_evidence(args, contract, builder, *, readonly_transport=False, readonly_adapter=False,
+                   readonly_memory=False, native_pipes=False):
     """Bind observed build inputs/outputs; never claim a reproduced binary."""
     binding = contract['server_startup']
+    initial_macho = contract.get('initial_macho') is not None
     binding_schema(binding, args.root_commit, args.server_commit)
     raw = {}
     for name in BUILD_FILES:
@@ -311,7 +325,8 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
         raw_binding(raw['server-startup/' + name], binding[key], key, bound)
     inventory, receipt, runtime = (read_json(args.evidence / name) for name in BUILD_FILES)
     fields(inventory, ('format', 'sources', 'tools', 'configuration', 'compiled_project_inputs',
-                       'generated_inputs', 'system_inputs', 'binaries', 'runtime'), 'native build inventory')
+                       'generated_inputs', 'system_inputs', 'binaries', 'runtime') +
+           (('initial_macho',) if initial_macho else ()), 'native build inventory')
     fields(receipt, ('format', 'kind', 'root_commit', 'server_commit', 'bootstrap_commit', 'source_digest',
                      'build_inventory', 'runtime_manifest', 'binaries', 'source_files',
                      'compiled_project_inputs', 'generated_inputs', 'system_inputs', 'elapsed_seconds',
@@ -335,7 +350,7 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
         metadata(row['packaged'], name + ' packaged', MAX_BINARY, 1)
         require(row['packaged'] == binding['binaries'][name], 'packaged native binary identity differs: ' + name)
     sources = inventory['sources']
-    source_counts = source_closure(args, sources, binding, builder)
+    source_counts = source_closure(args, sources, binding, builder, initial_macho=initial_macho)
     compiled = inventory['compiled_project_inputs']
     require(isinstance(compiled, dict) and set(REQUIRED_COMPILED).issubset(compiled) and
             any(name.startswith(SERVER + '/duct-tape/') for name in compiled) and
@@ -347,6 +362,15 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
     if readonly_adapter:
         require(readonly_transport and set(REQUIRED_READONLY_ADAPTER_COMPILED).issubset(compiled),
                 'actual dormant read-only adapter compilation is absent')
+    if readonly_memory:
+        require(readonly_adapter and set(REQUIRED_READONLY_MEMORY_COMPILED).issubset(compiled),
+                'actual counted guest-memory compilation is absent')
+    if native_pipes:
+        require(readonly_transport and set(REQUIRED_NATIVE_PIPE_COMPILED).issubset(compiled),
+                'actual owned native-pipe compilation is absent')
+    if initial_macho:
+        require(set(REQUIRED_INITIAL_MACHO_COMPILED).issubset(compiled),
+                'actual initial Mach-O fixture and source validator compilation is absent')
     require(all(name in sources['files'] and row == sources['files'][name] and row.get('kind') == 'file'
                 for name, row in compiled.items()), 'compiled input escapes its Git source closure')
     generated = inventory['generated_inputs']
@@ -375,7 +399,8 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
     configuration = inventory['configuration']
     fields(configuration, ('commands', 'target_summary'), 'native build configuration')
     targets = configuration['target_summary']
-    fields(targets, ('production', 'fixture', 'production_source_count'), 'native target summary')
+    fields(targets, ('production', 'fixture', 'production_source_count') +
+           (('initial_fixture',) if initial_macho else ()), 'native target summary')
     require(type(targets['production_source_count']) is int and 30 <= targets['production_source_count'] <= 1000 and
             targets['production_source_count'] == receipt['production_sources'], 'native production source count differs')
     for key, name in (('production', 'darlingserver'), ('fixture', 'server-startup-test')):
@@ -386,7 +411,9 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
             all(isinstance(row, list) and all(isinstance(word, str) for word in row) for row in commands),
             'native build command inventory differs')
     configure, build = commands
-    require(len(configure) == 12 and configure[0] == tools['cmake']['path'] and configure[1] == '-S' and
+    require(len(configure) == 12 + int(initial_macho) and
+            (not initial_macho or configure[-1] == '-DDARLING_INITIAL_MACHO_FIXTURE=ON') and
+            configure[0] == tools['cmake']['path'] and configure[1] == '-S' and
             configure[3] == '-B' and configure[5:7] == ['-G', 'Unix Makefiles'] and
             configure[7].startswith('-DDARLING_CHECKOUT=') and
             configure[8:12] == ['-DCMAKE_C_COMPILER=' + tools['clang']['path'],
@@ -397,9 +424,10 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
     require(configure[2] == checkout_path + '/' + BUILD_MODULE and
             targets['production'] == build_path + '/' + SERVER + '/darlingserver' and
             targets['fixture'] == build_path + '/server-startup-test', 'native target or adapter root differs')
-    require(len(build) == 8 and build[:4] == [tools['cmake']['path'], '--build', build_path, '--parallel'] and
+    require(len(build) == 8 + int(initial_macho) and build[:4] == [tools['cmake']['path'], '--build', build_path, '--parallel'] and
             build[4].isdigit() and 1 <= int(build[4]) <= 8 and
-            build[5:] == ['--target', 'darlingserver', 'server-startup-test'], 'native target build command differs')
+            build[5:] == ['--target', 'darlingserver', 'server-startup-test'] +
+                (['initial-macho-test'] if initial_macho else []), 'native target build command differs')
     for field, value in (('source_files', sources['files']), ('compiled_project_inputs', compiled),
                          ('generated_inputs', generated), ('system_inputs', system)):
         require(type(receipt[field]) is int and receipt[field] == len(value), 'native build input count differs: ' + field)
@@ -422,9 +450,33 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
         require(contract['runtime_files'].get(name) == row, 'native runtime is absent from the actual VM payload: ' + name)
         total += row['bytes']
     require(total <= 128 * 1024**2, 'native runtime closure exceeds VM bound')
+    initial_summary = None
+    if initial_macho:
+        require(targets['initial_fixture'] == build_path + '/initial-macho-test',
+                'initial Mach-O native fixture path differs')
+        initial = inventory['initial_macho']
+        fields(initial, ('fixture', 'runtime', 'shared_sources'), 'initial Mach-O native build inventory')
+        fields(initial['fixture'], ('built', 'packaged'), 'initial Mach-O native fixture stages')
+        for stage, row in initial['fixture'].items():
+            metadata(row, 'initial Mach-O fixture ' + stage, MAX_BLOB if stage == 'built' else MAX_BINARY, 1)
+        require(type(initial['shared_sources']) is int and
+                initial['shared_sources'] == receipt['production_sources'] - 1,
+                'initial Mach-O shared source count differs')
+        observed_runtime = initial['runtime']
+        fields(observed_runtime, ('format', 'libraries', 'ldd_output_sha256'), 'initial Mach-O native runtime')
+        require(type(observed_runtime['format']) is int and observed_runtime['format'] == 1 and
+                isinstance(observed_runtime['libraries'], dict) and observed_runtime['libraries'] and
+                all(libraries.get(name) == row for name, row in observed_runtime['libraries'].items()),
+                'initial Mach-O native runtime escapes the Server payload')
+        fields(observed_runtime['ldd_output_sha256'], ('initial-macho-test',), 'initial native runtime inspection')
+        hexadecimal(observed_runtime['ldd_output_sha256']['initial-macho-test'], 64, 'initial native runtime inspection')
+        initial_summary = initial
     return {'validated': True, 'source_counts': source_counts, 'source_files': len(sources['files']),
             'readonly_transport_sources_checked': readonly_transport,
             'readonly_adapter_sources_checked': readonly_adapter,
+            'readonly_memory_sources_checked': readonly_memory,
+            'native_pipe_sources_checked': native_pipes,
+            'initial_macho_native_build': initial_summary,
             'repositories': sources['repositories'], 'source_digest': binding['source_digest'],
             'compiled_project_inputs': len(compiled), 'generated_inputs': len(generated),
             'system_inputs': len(system), 'production_sources': receipt['production_sources'],
@@ -531,9 +583,33 @@ def server_summary(value, validator, binding, independent_policy, helper_hash):
     return {'present': True, 'validated': complete, 'proof': value}
 
 
-def ci_checks(raw, args):
+def ci_checks(raw, args, *, counted_controls=False):
     """Verify the added suites while reusing the original four-suite check."""
     log = transport_log(raw)
+    counted = None
+    begin, end = 'BEGIN counted memory and owned pipe controls\n', 'END counted memory and owned pipe controls\n'
+    if counted_controls:
+        require(log.count(begin) == log.count(end) == 1, 'counted memory and native pipe CI phase is incomplete')
+        first, last = log.index(begin), log.index(end)
+        require(first < last, 'counted memory and native pipe CI phase order differs')
+        phase = log[first + len(begin):last]
+        counted = {}
+        patterns = (
+            ('user_memory', r'^counted user memory: (\d+) checks, 0 failures$', 'expected_user_memory_checks'),
+            ('readonly_adapter', r'^dormant readonly adapter: (\d+) checks, 0 failures$', 'expected_readonly_adapter_checks'),
+            ('native_pipe', r'^native pipe controls: (\d+) checks passed$', 'expected_native_pipe_checks'))
+        for name, pattern, argument in patterns:
+            matches = list(re.finditer(pattern, phase, re.MULTILINE))
+            expected = getattr(args, argument, None)
+            require(type(expected) is int and expected > 0 and len(matches) == 1 and
+                    int(matches[0].group(1)) == expected, 'counted native CI assertion count differs: ' + name)
+            counted[name] = {'checks': expected, 'failures': 0}
+        require(not re.search(r'^(?:FAIL|BLOCKED):', phase, re.MULTILINE), 'counted native CI phase contains a refusal')
+        require(len(re.findall(r'^PASS: [^\n]+$', phase, re.MULTILINE)) == counted['native_pipe']['checks'],
+                'native pipe component CI PASS count differs')
+        log = log[:first] + log[last + len(end):]
+    else:
+        require(begin not in log and end not in log, 'unreviewed counted native CI phase')
     suites = list(re.finditer(r'^Ran (\d+) tests in ([0-9.]+)s\n\s*\n(OK[^\n]*)\n', log, re.MULTILINE))
     require(len(suites) == 6, 'native Server CI must report exactly six Python contract suites')
     server, build_suite = suites[2:4]
@@ -569,6 +645,8 @@ def ci_checks(raw, args):
     result['startup-filesystem'] = {'assertions': len(observed), 'passed': len(observed), 'failed': 0,
         'command': 'timeout -s KILL 60 sh ' + SERVER + '/tests/run-startup-filesystem.sh',
         'scope': 'Ordinary owner/legacy/refusal controls; no successful protected capture is fabricated.'}
+    if counted is not None:
+        result['counted-native-controls'] = counted
     return result
 
 
@@ -591,14 +669,17 @@ def verify(args):
                 'native build bytes differ from their original log group: ' + name)
     source, counts, api, lifecycle, authority, server, builder = freeze(args, contract, read('sources-before.json'))
     job = common.workflow_checks(workflow, args, host, native)
-    ci = ci_checks(raw_log, args)
+    ci = ci_checks(raw_log, args, counted_controls=bool(getattr(server, 'READONLY_MEMORY_OBSERVATIONS', ())))
     require(read('build-report.json') == contract['build'] == host['build'] == guest['build'], 'helper build binding differs')
     require(sha((args.evidence / 'probe-runtime.json').read_bytes()) == contract['probe_runtime_sha256'],
             'probe runtime manifest hash differs')
     readonly_transport = callable(getattr(server, 'validate_readonly_transport', None))
     readonly_adapter = bool(getattr(server, 'READONLY_ADAPTER_OBSERVATIONS', ()))
+    readonly_memory = bool(getattr(server, 'READONLY_MEMORY_OBSERVATIONS', ()))
+    native_pipes = bool(getattr(server, 'NATIVE_PIPE_OBSERVATIONS', ()))
     build = build_evidence(args, contract, builder, readonly_transport=readonly_transport,
-                          readonly_adapter=readonly_adapter)
+                          readonly_adapter=readonly_adapter, readonly_memory=readonly_memory,
+                          native_pipes=native_pipes)
     helper_hash = contract['mount_helper_sha256']
     for report in (host, guest):
         for key in ('nonce', 'root_commit', 'source_digest', 'probe_sha256', 'probe_runtime_sha256',
@@ -686,6 +767,8 @@ def verify(args):
         'scope': {'native_server_continuation_validated': continuation['validated'],
                   'native_readonly_descriptor_transport_validated': readonly_transport and continuation['validated'],
                   'native_dormant_readonly_adapter_validated': readonly_adapter and continuation['validated'],
+                  'native_counted_positional_delivery_validated': readonly_memory and continuation['validated'],
+                  'native_owned_pipe_provenance_validated': native_pipes and continuation['validated'],
                   'production_selection_enabled': False, 'launchd_executed': False, 'macho_guest_executed': False,
                   'actual_launchd_descendants_qualified': False, 'public_guest_syscalls_qualified': False,
                   'authenticated_guest_routing_qualified': False},
@@ -715,6 +798,8 @@ def main():
         parser.add_argument('--expected-' + name, type=int)
     parser.add_argument('--expected-dependency-tests', type=int, default=11)
     parser.add_argument('--expected-source-fd-tests', type=int, default=19)
+    for name in ('user-memory-checks', 'readonly-adapter-checks', 'native-pipe-checks'):
+        parser.add_argument('--expected-' + name, type=int)
     args = parser.parse_args()
     require(sys.flags.isolated and sys.dont_write_bytecode, 'use python3 -I -B')
     for name in ('root_commit', 'server_commit'):

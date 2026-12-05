@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "started_utc": "2026-12-05T06:08:39.731756+00:00",
+  "completed_utc": "2026-12-05T06:08:42.304155+00:00",
+  "exit_code": 0,
+  "log_sha256": "38a11db3fe2bb20a2a7270fef8841e4ede18a2394cd3349d0ce36f6e6259fe85",
+  "owned_sources": {
+    "tools/upstream-sudo/composefs-backing/vm-run.py": "09c03cec9e7a7c08b78ede024393e9ca21a3866edbd330ca02c817c9f763606e",
+    "tools/upstream-sudo/composefs-backing/vm-prepare.py": "f024de81fecbfc849f7a832af74197a64db8465c6c5cd9dcd319ec458e54ed9f",
+    "tools/upstream-sudo/composefs-backing/vm-guest.py": "5c3bd70ffb300a5e0d8ebc0cb85f7eb44f3730fe1cc977052adc425332e9e1e1",
+    "tools/upstream-sudo/composefs-backing/authority.py": "292e4cab07df634853a37dd1d31cc399bbdf7cec571329c93ff929ec0580a728",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py": "f2f5308f3858da0d43c4e467ca93287e14daaddf38eed268cbc774370132f07d",
+    "tools/upstream-sudo/erofs-backing/native.py": "1a5cfc36b5820509f9fe813d9a7a0ea9799ca2f1e2d24c316299a245ebe6e838"
+  }
+}

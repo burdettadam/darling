@@ -1,0 +1,54 @@
+FF...............FF.........F...
+======================================================================
+FAIL: test_effective_directory_and_target_settings_compile (__main__.CMakeScopeModel.test_effective_directory_and_target_settings_compile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 460, in setUp
+    self.assertIsNotNone(self.cmake, 'CMake is required; set CMAKE to its absolute path if needed')
+AssertionError: unexpectedly None : CMake is required; set CMAKE to its absolute path if needed
+
+======================================================================
+FAIL: test_old_target_only_copy_refused_before_compile (__main__.CMakeScopeModel.test_old_target_only_copy_refused_before_compile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 460, in setUp
+    self.assertIsNotNone(self.cmake, 'CMake is required; set CMAKE to its absolute path if needed')
+AssertionError: unexpectedly None : CMake is required; set CMAKE to its absolute path if needed
+
+======================================================================
+FAIL: test_custom_command_missing_absolute_prerequisite_refused (__main__.SourceClosure.test_custom_command_missing_absolute_prerequisite_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 272, in test_custom_command_missing_absolute_prerequisite_refused
+    directory, depfile, source, _ = self.custom_dependency()
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 236, in custom_dependency
+    self.assertIsNotNone(cmake, 'CMake is required for the custom dependency model')
+AssertionError: unexpectedly None : CMake is required for the custom dependency model
+
+======================================================================
+FAIL: test_custom_command_relative_prerequisite_still_refused (__main__.SourceClosure.test_custom_command_relative_prerequisite_still_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 278, in test_custom_command_relative_prerequisite_still_refused
+    directory, depfile, _, _ = self.custom_dependency()
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 236, in custom_dependency
+    self.assertIsNotNone(cmake, 'CMake is required for the custom dependency model')
+AssertionError: unexpectedly None : CMake is required for the custom dependency model
+
+======================================================================
+FAIL: test_real_custom_command_absolute_prerequisites_need_no_directory (__main__.SourceClosure.test_real_custom_command_absolute_prerequisites_need_no_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 260, in test_real_custom_command_absolute_prerequisites_need_no_directory
+    directory, depfile, source, header = self.custom_dependency()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/server-startup/test-build.py", line 236, in custom_dependency
+    self.assertIsNotNone(cmake, 'CMake is required for the custom dependency model')
+AssertionError: unexpectedly None : CMake is required for the custom dependency model
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.196s
+
+FAILED (failures=5)

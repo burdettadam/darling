@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <darlingserver/exec-transition.h>
+#include "initial_image.h"
 
 struct load_results {
 	unsigned long mh;
@@ -35,6 +36,11 @@ struct load_results {
 	// retries and is distinct from any sealed code-signing mapping snapshot.
 	int exec_image_fd;
 	bool has_exec_image;
+
+	// Distinct first-launch owned source. Mutually exclusive with either
+	// managed exec carrier; carries no guest or native credential authority.
+	int initial_image_fd;
+	bool has_initial_image;
 
 	// seal the read-only segments of the images mldr maps (code_signing_gate())
 	bool seal_images;

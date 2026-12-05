@@ -1,0 +1,11 @@
+{
+  "arguments": [
+    "/workspace/scratch/0f3db3f6377a/initial-macho-local/initial-image-final"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "returncode": 0,
+  "log": {
+    "bytes": 35,
+    "sha256": "1a3be4a5cdbbd09b3566290da637fb62936035a103cb6e4823cbf1f68198ca64"
+  }
+}

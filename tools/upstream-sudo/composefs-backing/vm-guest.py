@@ -17,6 +17,7 @@ PROBE = Path('/opt/composefs-probe')
 CONSUMER = Path('/opt/authority-consumer')
 MOUNT_HELPER = Path('/opt/darling-composefs-mount')
 SERVER_PAYLOAD = Path('/opt/server-startup')
+INITIAL_MACHO_PAYLOAD = Path('/opt/initial-macho')
 PAYLOAD = Path('/opt/native-payload')
 RUNTIME_MANIFEST = Path('/opt/composefs-probe-runtime.json')
 OUTPUT = Path('/var/lib/composefs-results')
@@ -49,7 +50,7 @@ def write_result(name, value):
 def sources(value):
     result = {name: sha256(read_owned_file(CHECKOUT / name, api.MAX_SOURCE))
               for name in api.source_names(value.get('mode') == 'authority',
-                                           server_startup='server_startup' in value)}
+                  server_startup='server_startup' in value, initial_macho='initial_macho' in value)}
     if value.get('mode') == 'authority':
         authority = api.authority_controller()
         bound = value['authority']
@@ -73,6 +74,9 @@ def runtime(value):
     if 'server_startup' in value:
         api.server_runtime_matches(value['server_startup'], SERVER_PAYLOAD,
                                    value['runtime_files'], read_owned_file)
+    if 'initial_macho' in value:
+        api.initial_macho_runtime_matches(value['initial_macho'], INITIAL_MACHO_PAYLOAD,
+                                          value['runtime_files'], read_owned_file)
     raw = read_owned_file(RUNTIME_MANIFEST, api.MAX_INPUT)
     require(sha256(raw) == value['probe_runtime_sha256'] and json.loads(raw) == api.RUNTIME_MANIFEST,
             'protected loader manifest differs')
@@ -131,6 +135,7 @@ def run():
         value = json.loads(raw)
         api.validate_contract(value)
         authority_mode = value.get('mode') == 'authority'
+        timeouts = api.execution_timeouts(initial_macho='initial_macho' in value)
         words = Path('/proc/cmdline').read_text().split()
         require(shared.boot_marker(words, 'darling.composefs_vm') == value['nonce'] and
                 shared.boot_marker(words, 'darling.composefs_input_sha256') == sha256(raw),
@@ -146,6 +151,9 @@ def run():
         if 'server_startup' in value:
             report.update(server_startup=value['server_startup'], server_startup_stable=False,
                           server_startup_joined=False)
+        if 'initial_macho' in value:
+            report.update(initial_macho=value['initial_macho'], initial_macho_stable=False,
+                          initial_macho_joined=False, macho_initial_execution_qualified=False)
         OUTPUT.mkdir(mode=0o700)
         output_ready = True
         report['root_filesystem'] = shared.root_filesystem()
@@ -157,7 +165,7 @@ def run():
         write_result('sources-before.json', before)
         write_result('tools-before.json', tools_before)
         report['kernel'] = kernel_before
-        command = ['/usr/bin/timeout', '-s', 'KILL', '180', '/usr/bin/python3', '-I', '-B',
+        command = ['/usr/bin/timeout', '-s', 'KILL', str(timeouts['native']), '/usr/bin/python3', '-I', '-B',
             str(HERE / ('authority.py' if authority_mode else 'run.py')), '--checkout', str(CHECKOUT), '--probe', str(PROBE),
             '--probe-sha256', value['probe_sha256'], '--probe-runtime', str(RUNTIME_MANIFEST),
             '--probe-runtime-sha256', value['probe_runtime_sha256'], '--source-digest', value['source_digest'],
@@ -174,10 +182,14 @@ def run():
                         '--server-startup-sha256', bound['binaries']['server-startup-test']['sha256'],
                         '--server-startup-receipt', str(SERVER_PAYLOAD / 'build-receipt.json'),
                         '--server-startup-receipt-sha256', bound['build_receipt']['sha256']]
+        if 'initial_macho' in value:
+            command += ['--initial-macho-binding', str(INITIAL_MACHO_PAYLOAD / 'binding.json'),
+                        '--initial-macho-binding-sha256', sha256(encoded(value['initial_macho']))]
         report.update(command=command, native_launched=True)
         inherited_umask = os.umask(0o077)
         try:
-            status = shared.controller.launch(command, OUTPUT / 'native.json', OUTPUT / 'native.stderr', 190)
+            status = shared.controller.launch(command, OUTPUT / 'native.json', OUTPUT / 'native.stderr',
+                                              timeouts['controller'])
         finally:
             os.umask(inherited_umask)
         report.update(native_exit_code=status, native_process_reaped=True,
@@ -194,6 +206,8 @@ def run():
                           consumer_stable=True)  # runtime(value) verified the bound consumer both times.
         if 'server_startup' in value:
             report['server_startup_stable'] = True  # Both runtime observations checked the complete payload.
+        if 'initial_macho' in value:
+            report['initial_macho_stable'] = True  # Both observations verified the exact fixed payload.
         require(all(report[key] for key in ('source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
                 sha256(read_owned_file(INPUT, api.MAX_INPUT)) == report['input_sha256'] and
                 sha256(read_owned_file(PAYLOAD, 1024**2)) == value['payload_sha256'], 'protected VM inputs changed')
@@ -210,6 +224,9 @@ def run():
                           candidate_status=native.get('candidate_status'))
         if 'server_startup' in value:
             report['server_startup_joined'] = native['server_startup_joined']
+        if 'initial_macho' in value:
+            report.update({key: native[key] for key in
+                           ('initial_macho_joined', 'macho_initial_execution_qualified')})
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['native_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))

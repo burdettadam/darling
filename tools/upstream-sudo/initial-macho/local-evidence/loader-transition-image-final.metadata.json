@@ -1,0 +1,18 @@
+{
+  "arguments": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/mldr/run-exec-transition.py",
+    "--source-root",
+    "/workspace/scratch/4008a53b65c5/darling",
+    "--cc",
+    "cc"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "returncode": 0,
+  "log": {
+    "bytes": 9222,
+    "sha256": "f0d57317193e3a8c5bd81110c1edae4bcfe311e89ce34cc8a61edeb33699e597"
+  }
+}
