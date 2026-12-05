@@ -1,0 +1,112 @@
+# Actual native Server startup qualification
+
+This adapter builds the production `darlingserver` executable and an ELF fixture
+containing every source in its actual CMake target except `src/darlingserver.cpp`.
+The fixture has its own entry point and links the same real duct-tape, code
+signature parser and libsimple targets. It also compiles the actual generated
+RPC wrapper implementation with a Linux socket provider. There are no substitute
+Server, Process, Thread, task, registry or RPC implementations.
+
+The scope is native production Server integration. The fixture does not execute
+the production launcher's `main`, launchd, Mach-O code, a Darwin open/read syscall,
+or unchanged sudo. Its filesystem observer invokes the existing internal opaque
+handle APIs on an actually registered Process and Thread. Those observations must
+not be promoted to public guest descriptor or Darwin runtime qualification.
+
+## Build
+
+Use the root checkout's exact gitlinks for `darlingserver`, `bootstrap_cmds`,
+`xnu` and `libpthread`. The last two provide the public header bytes reached by
+bootstrap's original source-SDK symlinks; they are not built as Mach-O targets.
+Clang, CMake 3.20 or later, Make, Python 3, Bison, Flex, OpenSSL 3 development
+headers, LibXml2 development headers and native binutils are required.
+
+```sh
+python3 -B tools/upstream-sudo/server-startup/build.py \
+  --checkout "$DARLING_SRC" --work "$SERVER_BUILD_WORK" \
+  --output "$SERVER_PAYLOAD" --jobs 4
+```
+
+Both output directories must be fresh. All tracked inputs must be clean and
+every component HEAD must equal the root gitlink. Only `darlingserver` and
+`server-startup-test` are built; this does not install or run a complete CLI
+runtime and does not invoke the historical sudo ledger.
+
+The output directory contains:
+
+| File | Meaning |
+| --- | --- |
+| `darlingserver` | Production main and its complete native implementation, compiled but not executed by this proof |
+| `server-startup-test` | Actual native Server fixture with generated RPC client code |
+| `build-inventory.json` | Full source trees, source-SDK symlink maps, resolved compiler input closure, generated inputs, system headers, tool identities, configuration, and binary/runtime hashes |
+| `build-receipt.json` | Compact counts, source commits, source digest and byte-length/SHA-256 bindings to the complete inventory and runtime manifest |
+| `runtime.json` | Exact ELF shared-library closure from the two produced executables |
+
+The full inventory is separate from the VM report. Its canonical JSON bytes
+include a final newline and are bound by SHA-256 and byte length. The existing
+VM runtime packer carries the library union; it must include every entry in
+`runtime.json` exactly. A successful build receipt always records
+`runtime_executed=false`, `darwin_guest_qualified=false` and
+`launchd_qualified=false`.
+
+The seven `test-build.py` controls check source and dependency refusals, including
+dirty sources, moved gitlinks, untracked consumed headers, project symlinks that
+escape the checkout, missing component repositories, and canonical generated
+paths containing lexical parent components. These are metadata
+tests, not native runtime evidence.
+
+## Fixture and outer supervisor
+
+The fixture uses the established startup-owner argument layout:
+
+```text
+server-startup-test --installed GENERATION_PATH GENERATION_ID MANIFEST_SHA256
+  IMAGE_PATH IMAGE_VERITY_SHA256 PRIVATE_MOUNT UID GID INSTALLATION LOWER PREFIX
+```
+
+`PREFIX` is a fresh `/tmp/darling-server-prefix-<case>/mount` directory with an
+ordinary-user-traversable parent. The fixture creates fresh `upper` and `work`
+siblings, mounts a real writable legacy OverlayFS there, and captures those
+actual startup directory references. Its logical prefix root is owned by the
+specified ordinary native UID/GID with mode 0700. The selected immutable
+Composefs installation remains separately protected by native root.
+
+The fixture starts as native root in an existing private mount namespace. It
+clones an ordinary native ELF client as PID 1 of a child PID namespace before
+opening protected selection inputs. Its three stdout records are:
+
+1. `phase=instance`: the native client is blocked on the real startup readiness
+   socket. The fixture waits up to 45 seconds for supervisor byte `M`.
+2. `ready=true`, `phase=server-ready`: the real coordinator completed the helper
+   and capture/drop transaction, independently supplied generation/manifest/image
+   values match the owner, and the actual Server constructor consumed that owner
+   before workers and the listener. Descriptor lists separate the retained root,
+   real legacy directories, original child guard, duplicated startup pidfd and
+   four native server event/socket descriptors. The fixture waits up to 45 seconds
+   for supervisor byte `G`, permitting live-GC observation.
+3. `passed=true`: actual generated check-in and credential calls completed;
+   internal filesystem observations and negative controls passed; both native
+   clients exited and were reaped; the initial Process and Thread were removed
+   from the actual registries. The real Server loop remains running. The external
+   supervisor must kill/reap its exact process and retire every namespace holder
+   before checking final GC and deleting the native writable prefix.
+
+The native client allows 120 seconds for the real guard's readiness byte, then
+uses five-second RPC send/receive timeouts and bounded observer phase waits. The
+outer VM controller still owns the overall process deadline. The legacy
+`launchd_pid`/`launchd_waiting` wire field names are retained for the existing
+supervisor; this PID is explicitly the ELF native client in this profile.
+
+The client first receives a server-owned guest-root credential tuple. The
+observer opens the authored mode-0000 configuration, duplicates its open
+description and selects a relative directory. Actual credential RPCs temporarily
+drop guest effective IDs to 999:888; a fresh open must fail with `EACCES` while the
+already-authorized description keeps its cursor and can still read. A repeated
+real check-in must preserve that table and directory. Saved-ID restoration must
+permit a fresh read. A separate actual native process must be refused the
+original startup child's retained-pidfd authority. Guest credential changes
+never change the client's native UID/GID or grant private backing access.
+
+The outer controller also observes the server process, descriptor provenance,
+same-native-UID denial, current mount state and GC behavior independently. No
+stdout boolean substitutes for those external observations.

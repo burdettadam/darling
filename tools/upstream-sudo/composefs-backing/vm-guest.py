@@ -16,6 +16,7 @@ INPUT = Path('/opt/composefs-input.json')
 PROBE = Path('/opt/composefs-probe')
 CONSUMER = Path('/opt/authority-consumer')
 MOUNT_HELPER = Path('/opt/darling-composefs-mount')
+SERVER_PAYLOAD = Path('/opt/server-startup')
 PAYLOAD = Path('/opt/native-payload')
 RUNTIME_MANIFEST = Path('/opt/composefs-probe-runtime.json')
 OUTPUT = Path('/var/lib/composefs-results')
@@ -47,7 +48,8 @@ def write_result(name, value):
 
 def sources(value):
     result = {name: sha256(read_owned_file(CHECKOUT / name, api.MAX_SOURCE))
-              for name in api.source_names(value.get('mode') == 'authority')}
+              for name in api.source_names(value.get('mode') == 'authority',
+                                           server_startup='server_startup' in value)}
     if value.get('mode') == 'authority':
         authority = api.authority_controller()
         bound = value['authority']
@@ -68,6 +70,9 @@ def runtime(value):
         require(sha256(helper) == value['mount_helper_sha256'] and
                 api.static_helper_elf(helper) == value['build']['mount_helper']['elf'],
                 'protected static mount helper differs')
+    if 'server_startup' in value:
+        api.server_runtime_matches(value['server_startup'], SERVER_PAYLOAD,
+                                   value['runtime_files'], read_owned_file)
     raw = read_owned_file(RUNTIME_MANIFEST, api.MAX_INPUT)
     require(sha256(raw) == value['probe_runtime_sha256'] and json.loads(raw) == api.RUNTIME_MANIFEST,
             'protected loader manifest differs')
@@ -138,6 +143,9 @@ def run():
                           mount_helper_sha256=value['mount_helper_sha256'], mount_helper_stable=False,
                           authority_source_stable=False, consumer_stable=False,
                           **{key: False for key in api.AUTHORITY_OUTCOMES})
+        if 'server_startup' in value:
+            report.update(server_startup=value['server_startup'], server_startup_stable=False,
+                          server_startup_joined=False)
         OUTPUT.mkdir(mode=0o700)
         output_ready = True
         report['root_filesystem'] = shared.root_filesystem()
@@ -160,6 +168,12 @@ def run():
             command += ['--consumer', str(CONSUMER), '--consumer-sha256', bound['consumer_sha256'],
                         '--mount-helper', str(MOUNT_HELPER), '--mount-helper-sha256', value['mount_helper_sha256'],
                         '--authority-source-digest', bound['source_digest'], '--server-commit', bound['server_commit']]
+        if 'server_startup' in value:
+            bound = value['server_startup']
+            command += ['--server-startup-test', str(SERVER_PAYLOAD / 'server-startup-test'),
+                        '--server-startup-sha256', bound['binaries']['server-startup-test']['sha256'],
+                        '--server-startup-receipt', str(SERVER_PAYLOAD / 'build-receipt.json'),
+                        '--server-startup-receipt-sha256', bound['build_receipt']['sha256']]
         report.update(command=command, native_launched=True)
         inherited_umask = os.umask(0o077)
         try:
@@ -178,6 +192,8 @@ def run():
             report.update(authority_source_stable=before['authority'] == after['authority'],
                           mount_helper_stable=True,  # runtime(value) checked the bound helper twice.
                           consumer_stable=True)  # runtime(value) verified the bound consumer both times.
+        if 'server_startup' in value:
+            report['server_startup_stable'] = True  # Both runtime observations checked the complete payload.
         require(all(report[key] for key in ('source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
                 sha256(read_owned_file(INPUT, api.MAX_INPUT)) == report['input_sha256'] and
                 sha256(read_owned_file(PAYLOAD, 1024**2)) == value['payload_sha256'], 'protected VM inputs changed')
@@ -192,6 +208,8 @@ def run():
         else:
             report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
                           candidate_status=native.get('candidate_status'))
+        if 'server_startup' in value:
+            report['server_startup_joined'] = native['server_startup_joined']
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['native_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))

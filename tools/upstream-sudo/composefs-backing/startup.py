@@ -536,6 +536,7 @@ def owner_observation(actor, value, initial, target, uid, gid, namespace):
             value.get('startup_owner_consumed') is True and value.get('launchd_waiting') is True and
             value.get('startup_coordinator_joined') is True and value.get('strict_helper_policy_enforced') is True and
             value.get('installed_selector_joined') is True and value.get('selector_invoked') is True and
+            value.get('startup_filesystem_prepared') is True and value.get('legacy_declarations_unused') is True and
             value.get('host_pid') == actor.pid and value.get('launchd_pid') == actor.launchd_pid and
             value.get('dumpable') == 0 and type(value.get('retained_descriptors')) is int and
             value['retained_descriptors'] == 1, 'startup coordinator did not complete its confined typed handoff')
@@ -546,11 +547,22 @@ def owner_observation(actor, value, initial, target, uid, gid, namespace):
     guards = value.get('child_guard_fds')
     require(isinstance(guards, list) and len(guards) == 1 and type(guards[0]) is int and guards[0] > 2,
             'startup owner did not retain its exact child lifetime guard')
-    expected = [0, 1, 2] + controls + roots + legacy + guards
+    process_fds = value.get('startup_process_fds')
+    require(isinstance(process_fds, list) and len(process_fds) == 1 and
+            type(process_fds[0]) is int and process_fds[0] > 2,
+            'startup filesystem did not retain the original initial-process lifetime')
+    expected = [0, 1, 2] + controls + roots + legacy + guards + process_fds
     require(len(expected) == len(set(expected)) and controls == protocol_descriptors(initial) and
             legacy == legacy_descriptors(initial), 'startup reference ownership changed')
     observed = descriptor_observation(actor.pid, expected, socket_fds=controls,
-        path_fds=legacy + roots, pid_fds=guards)
+        path_fds=legacy + roots, pid_fds=guards + process_fds)
+    pidfds = {}
+    for descriptor in guards + process_fds:
+        raw = Path('/proc', str(actor.pid), 'fdinfo', str(descriptor)).read_text()
+        matched = re.search(r'^Pid:\s+([0-9]+)$', raw, re.M)
+        require(matched is not None and int(matched[1]) == actor.launchd_pid,
+                'startup retained pidfd does not identify the actual initial child')
+        pidfds[str(descriptor)] = int(matched[1])
     require(observed['targets'][str(roots[0])] == str(target), 'startup owner retained a different root')
     require(namespace_identity(actor.pid) == namespace_identity(actor.launchd_pid) == namespace,
             'startup coordinator changed the established instance namespace')
@@ -561,6 +573,7 @@ def owner_observation(actor, value, initial, target, uid, gid, namespace):
                 [0, 1, 2, child_control], socket_fds=[child_control]),
             'no_data_descriptor_before_release': True, 'namespace_unchanged': True,
             'real_startup_directories_preserved': True, 'ready_child_guard_retained': True,
+            'initial_process_lifetime_retained': True, 'pidfd_processes': pidfds,
             'same_uid_sibling': native.sibling(uid, gid, target, value)}
 
 
@@ -577,6 +590,7 @@ def validate_owner_final(value, entry_count):
                 'explicit_guest_policy_enforced', 'shared_paths_and_descriptions', 'signal_mask_restored',
                 'launchd_access_denied', 'instance_mount_namespace_preserved', 'startup_coordinator_joined',
                 'installed_selector_joined', 'selector_invoked',
+                'startup_filesystem_prepared', 'legacy_declarations_unused', 'initial_process_lifetime_verified',
                 'real_startup_directories_preserved', 'coordinator_ready_guard_completed')),
             'startup owner did not demonstrate the complete selected handoff and retirement')
     return observations
@@ -907,7 +921,7 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
     return result
 
 
-def validate_selector(row):
+def validate_selector(row, *, invocation='--startup-owner'):
     """Join actual authoring, protected file readback and native selector outcome."""
     name, selector = row['name'], row.get('selector')
     require(isinstance(selector, dict), 'installed selector observations are absent')
@@ -919,9 +933,10 @@ def validate_selector(row):
             expected['launcher_uid'] == expected['launcher_gid'] == 1001,
             'installed selection does not bind measured helper/image and current launcher')
     command = row.get('command')
-    require(isinstance(command, list) and command.count('--startup-owner') == 1,
+    require(invocation in ('--startup-owner', '--installed') and
+            isinstance(command, list) and command.count(invocation) == 1,
             'startup invocation evidence is absent')
-    at = command.index('--startup-owner')
+    at = command.index(invocation)
     require(len(command) - at in (12, 13) and command[at + 2] == expected['generation_id'] and
             command[at + 3] == expected['manifest_sha256'] and command[at + 5] == expected['image_fsverity_sha256'] and
             command[at + 7:at + 9] == [str(expected['launcher_uid']), str(expected['launcher_gid'])] and
@@ -1043,14 +1058,26 @@ def validate_result(value):
                     row.get('mounted_image_policy_mismatch') is True and row.get('readiness_published') is False,
                     'capture failure did not reach the native terminal boundary')
         else:
+            ready = row.get('ready', {})
+            process_fds, guard_fds = ready.get('startup_process_fds'), ready.get('child_guard_fds')
+            child = ready.get('launchd_pid')
+            require(type(child) is int and child > 0 and row.get('initial', {}).get('launchd_pid') == child and
+                    isinstance(process_fds, list) and len(process_fds) == 1 and
+                    isinstance(guard_fds, list) and len(guard_fds) == 1 and
+                    all(type(fd) is int and fd > 2 for fd in process_fds + guard_fds) and
+                    len(set(process_fds + guard_fds)) == 2 and
+                    row.get('owner', {}).get('pidfd_processes') == {str(fd): child for fd in process_fds + guard_fds},
+                    'startup process lifetime differs from original child/guard')
             require(row.get('ready', {}).get('startup_coordinator_joined') is True and
                     row['ready'].get('strict_helper_policy_enforced') is True and
                     row['ready'].get('installed_selector_joined') is True and row['ready'].get('selector_invoked') is True and
+                    row['ready'].get('startup_filesystem_prepared') is True and
+                    row['ready'].get('legacy_declarations_unused') is True and
                     row.get('live_gc', {}).get('selected_unique_retained') is True and
                     row['live_gc'].get('selected_image_retained') is True and
                     all(row.get('owner', {}).get(key) is True for key in ('namespace_unchanged',
                         'no_data_descriptor_before_release', 'real_startup_directories_preserved',
-                        'ready_child_guard_retained')),
+                        'ready_child_guard_retained', 'initial_process_lifetime_retained')),
                     'startup live GC, strict helper or owned namespace handoff is incomplete')
             if name == 'parent-kill':
                 require(row.get('abrupt_parent_death_observed') is True, 'startup kill control was not observed')

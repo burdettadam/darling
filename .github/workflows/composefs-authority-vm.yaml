@@ -21,18 +21,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Initialize the exact Darling server gitlink
+      - name: Initialize the exact native Server and bootstrap header gitlinks
         run: |
           set -euo pipefail
-          git submodule sync -- src/external/darlingserver
-          git submodule update --init --depth 1 -- src/external/darlingserver
+          git submodule sync -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread
+          git submodule update --init --depth 1 -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread
       - name: Prepare the fixed VM and C++ and Rust build tools
         run: |
           set -euo pipefail
           sudo -n apt-get update
           sudo -n apt-get install -y --no-install-recommends \
             erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
-            gnupg gpgv curl e2fsprogs acl
+            gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev
           rustup toolchain install 1.100.1 --profile minimal
           test -c /dev/kvm
           sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
@@ -41,10 +41,13 @@ jobs:
           set -euo pipefail
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
           python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py
+          python3 -I -B tools/upstream-sudo/server-startup/test-build.py
           python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py
           python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py
           timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh
-      - name: Run Composefs authority and protected startup coordinator investigations
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh
+      - name: Run Composefs authority and actual native Server startup investigations
         id: investigate
         run: |
           set -euo pipefail
@@ -52,7 +55,7 @@ jobs:
           composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
           timeout -s KILL 1650 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
-            --authority --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --authority --server-startup --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
       - name: Preserve build, VM and authority evidence
         if: always()
@@ -63,11 +66,12 @@ jobs:
           {
             printf '# Composefs authority on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$INVESTIGATION_OUTCOME"
-            printf 'These source-bound component experiments run the protected startup coordinator and dedicated static mount helper, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not admit guest execution, sudo, production backing, or any wider qualification. The fixed VM has no guest network or host folder shares.\n'
+            printf 'These source-bound experiments run the protected startup coordinator, dedicated static mount helper and actual native Server constructor and event loop with authenticated native RPC. They bind the complete native build inventory, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not qualify Darwin guest execution, launchd, sudo, production backing, or any wider activation. The fixed VM has no guest network or host folder shares.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for name in report.json commands.json build-report.json guest-input.json prepare-report.json \
             probe-runtime.json sources-before.json sources-after.json tools-before.json tools-after.json \
+            server-startup/build-inventory.json server-startup/build-receipt.json server-startup/runtime.json \
             guest/guest-report.json guest/native.json guest/native.stderr \
             guest/sources-before.json guest/sources-after.json guest/tools-before.json guest/tools-after.json; do
             if [[ -f "$investigation_work/$name" ]]; then
@@ -75,6 +79,12 @@ jobs:
               cat "$investigation_work/$name"
               printf '\n::endgroup::\n'
             fi
+          done
+          for log in "$investigation_work"/server-startup-build/*.log; do
+            [[ -f "$log" && -r "$log" ]] || continue
+            printf '::group::composefs-authority-linux73/server-startup-build/%s\n' "${log##*/}"
+            cat "$log"
+            printf '\n::endgroup::\n'
           done
           printf '::group::composefs-authority-linux73/Cargo.lock\n'
           cat tools/upstream-sudo/composefs-backing/probe/Cargo.lock

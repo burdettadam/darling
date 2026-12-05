@@ -10,6 +10,26 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+The next milestone is implemented locally: `StartupFilesystem` selects either
+legacy declarations or the already-authored private Composefs context before
+Server workers and sockets start. The original waiting native child's retained
+pidfd binds first Process attachment; actual check-in calls the private adapter
+before consuming fork readiness. Repeated check-in keeps the same cwd and open
+descriptions. Attachment of other native origins, fork inheritance, public Darwin
+descriptor routing and activation remain separate boundaries; unsupported creation-mask
+import and selected-state fork/detach operations refuse explicitly.
+
+A new native-only build and Linux 7.3 profile are being prepared to execute the
+actual Server constructor/loop with generated RPC wrappers and real registered
+Process/Thread objects. Its filesystem observations use the internal handle API;
+it does not execute launchd, Mach-O guest code or public Darwin file syscalls.
+The build binds the root/server/bootstrap/XNU/pthread source trees, generated
+inputs, tools and copied runtime closure. Full runtime proof is **pending** until
+the new run and frozen-source recovery complete. The verified selection run
+below remains the latest executed native baseline.
+
+### Last verified selector checkpoint
+
 Trusted installation selection and the real parent startup call site are now
 implemented. Read the [selection report](COMPOSEFS-SELECTION-RESULTS-2026-12-04.md)
 and [installer contract](../install/composefs-installation-selection.md).

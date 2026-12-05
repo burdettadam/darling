@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Focused offline recovery controls using temporary Git objects and model JSON.
+
+No build, protected capture, mount, Server execution or guest result is modeled
+as measured evidence. These controls exercise rejection and exact byte binding.
+"""
+import contextlib
+import copy
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from types import SimpleNamespace
+import unittest
+
+
+HERE = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location('native_server_recovery_control', HERE / 'recover-server.py')
+recovery = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(recovery)
+
+
+def reference(raw):
+    return {'bytes': len(raw), 'sha256': recovery.sha(raw)}
+
+
+class GitSources:
+    def __init__(self, root):
+        self.root = root
+        self.files = {}
+        self.repositories = {}
+        self.commits = {}
+        root.mkdir()
+        self.git(root, 'init', '--quiet', '--initial-branch=offline-control')
+        for name in recovery.SOURCE_ROOTS:
+            if name.endswith(('.txt', '.c', '.h')):
+                path = name
+            else:
+                path = name + '/control-source.h'
+            self.file('', path, ('offline source: ' + path + '\n').encode())
+        self.file('', 'src/include/control-target.h', b'offline target\n')
+        self.link('', 'src/include/control-link.h', 'control-target.h')
+        for relative in recovery.SOURCE_REPOSITORIES[1:]:
+            repository = root / relative
+            repository.mkdir(parents=True)
+            self.git(repository, 'init', '--quiet', '--initial-branch=offline-control')
+            self.file(relative, 'CMakeLists.txt', ('offline repository: ' + relative + '\n').encode())
+            if relative == recovery.SERVER:
+                for name in recovery.REQUIRED_COMPILED:
+                    self.file(relative, name[len(relative) + 1:], ('offline input: ' + name + '\n').encode())
+                self.file(relative, 'duct-tape/src/task.c', b'offline duct-tape input\n')
+            elif relative == recovery.BOOTSTRAP:
+                self.file(relative, 'migcom.tproj/mig.c', b'offline bootstrap input\n')
+            else:
+                self.file(relative, 'include/native-header.h', ('offline header: ' + relative + '\n').encode())
+            self.commit(relative)
+        for name in recovery.SOURCE_ROOTS:
+            self.git(root, 'add', '--', name)
+        for relative, commit in self.commits.items():
+            self.git(root, 'update-index', '--add', '--cacheinfo', '160000,' + commit + ',' + relative)
+        self.commit('', add=False)
+
+    @staticmethod
+    def git(root, *arguments):
+        return subprocess.check_output(['/usr/bin/git', '-c', 'user.name=Offline recovery control',
+            '-c', 'user.email=offline-control@example.invalid', '-c', 'commit.gpgsign=false',
+            '-C', str(root), *arguments], stderr=subprocess.PIPE).decode().strip()
+
+    def file(self, relative, name, raw):
+        path = self.root / relative / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        self.files[path.relative_to(self.root).as_posix()] = {'kind': 'file', **reference(raw)}
+
+    def link(self, relative, name, target):
+        path = self.root / relative / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to(target)
+        self.files[path.relative_to(self.root).as_posix()] = {
+            'kind': 'symlink', 'target': target, 'sha256': recovery.sha(target.encode())}
+
+    def commit(self, relative, add=True):
+        repository = self.root / relative
+        if add:
+            self.git(repository, 'add', '--all')
+        self.git(repository, 'commit', '--quiet', '-m', 'Create isolated offline source control')
+        commit = self.git(repository, 'rev-parse', 'HEAD')
+        tree = self.git(repository, 'rev-parse', 'HEAD^{tree}')
+        self.commits[relative] = commit
+        self.repositories[relative or '.'] = {'commit': commit, 'tree': tree}
+
+    @property
+    def sources(self):
+        return {'repositories': copy.deepcopy(self.repositories), 'files': copy.deepcopy(self.files)}
+
+
+class ServerRecovery(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary = tempfile.TemporaryDirectory(prefix='darling-server-recovery-git-')
+        cls.fixture = GitSources(Path(cls.temporary.name) / 'checkout')
+        cls.builder = SimpleNamespace(SOURCE_ROOTS=recovery.SOURCE_ROOTS,
+                                      SOURCE_REPOSITORIES=recovery.SOURCE_REPOSITORIES)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory(prefix='darling-server-recovery-files-')
+        self.addCleanup(self.work.cleanup)
+        base = Path(self.work.name)
+        self.args = SimpleNamespace(checkout=self.fixture.root,
+            root_commit=self.fixture.commits[''], server_commit=self.fixture.commits[recovery.SERVER],
+            work=base / 'work', evidence=base / 'evidence', raw_log=base / 'job.log',
+            workflow=base / 'workflow.json')
+
+    def model(self):
+        sources = self.fixture.sources
+        tools = {name: {'path': '/usr/bin/' + name, 'resolved_path': '/usr/bin/' + name,
+                        'version': 'offline tool identity control', **reference(name.encode())}
+                 for name in recovery.TOOLS}
+        binaries = {name: {'built': reference(('unexecuted built ' + name).encode()),
+                           'packaged': reference(('unexecuted packaged ' + name).encode())}
+                    for name in recovery.BINARIES}
+        runtime = {'format': 1, 'libraries': {'ld-linux-x86-64.so.2': {
+            'source_path': '/usr/lib/ld-linux-x86-64.so.2', **reference(b'unexecuted loader')}},
+            'ldd_output_sha256': {name: recovery.sha(name.encode()) for name in recovery.BINARIES}}
+        compiled = {name: copy.deepcopy(sources['files'][name]) for name in recovery.REQUIRED_COMPILED}
+        for name in (recovery.SERVER + '/duct-tape/src/task.c', recovery.BOOTSTRAP + '/migcom.tproj/mig.c'):
+            compiled[name] = copy.deepcopy(sources['files'][name])
+        generated = {name: reference(('unexecuted generated ' + name).encode())
+                     for name in (*recovery.REQUIRED_GENERATED, 'CMakeFiles/native.dir/link.txt',
+                                  'CMakeFiles/native.dir/flags.make')}
+        configuration = {'commands': [
+            ['/usr/bin/cmake', '-S', '/pinned/checkout/' + recovery.BUILD_MODULE, '-B', '/native/build',
+             '-G', 'Unix Makefiles', '-DDARLING_CHECKOUT=/pinned/checkout',
+             '-DCMAKE_C_COMPILER=/usr/bin/clang', '-DCMAKE_CXX_COMPILER=/usr/bin/clang++',
+             '-DCMAKE_BUILD_TYPE=Release', '-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF'],
+            ['/usr/bin/cmake', '--build', '/native/build', '--parallel', '4',
+             '--target', 'darlingserver', 'server-startup-test']],
+            'target_summary': {'production': '/native/build/' + recovery.SERVER + '/darlingserver',
+                'fixture': '/native/build/server-startup-test', 'production_source_count': 40}}
+        inventory = {'format': 1, 'sources': sources, 'tools': tools, 'configuration': configuration,
+            'compiled_project_inputs': compiled, 'generated_inputs': generated,
+            'system_inputs': {'/usr/include/stdio.h': {'resolved_path': '/usr/include/stdio.h',
+                                                     **reference(b'unexecuted system header')}},
+            'binaries': binaries, 'runtime': runtime}
+        return inventory
+
+    def package(self, inventory=None, receipt_changes=None, binding_changes=None, vm_runtime=None, write=True):
+        inventory = self.model() if inventory is None else inventory
+        runtime_raw = recovery.encoded(inventory['runtime'])
+        inventory_raw = recovery.encoded(inventory)
+        receipt = {'format': 1, 'kind': 'actual-native-server-build',
+            'root_commit': self.args.root_commit, 'server_commit': self.args.server_commit,
+            'bootstrap_commit': self.fixture.commits[recovery.BOOTSTRAP],
+            'source_digest': recovery.sha(recovery.encoded(inventory['sources'])),
+            'build_inventory': reference(inventory_raw), 'runtime_manifest': reference(runtime_raw),
+            'binaries': copy.deepcopy(inventory['binaries']), 'source_files': len(inventory['sources']['files']),
+            'compiled_project_inputs': len(inventory['compiled_project_inputs']),
+            'generated_inputs': len(inventory['generated_inputs']), 'system_inputs': len(inventory['system_inputs']),
+            'elapsed_seconds': 0.5, 'production_sources': 40, 'stubs': False,
+            'runtime_executed': False, 'darwin_guest_qualified': False, 'launchd_qualified': False}
+        receipt.update(receipt_changes or {})
+        receipt_raw = recovery.encoded(receipt)
+        binding = {key: receipt[key] for key in ('root_commit', 'server_commit', 'bootstrap_commit',
+            'source_digest', 'build_inventory', 'runtime_manifest')}
+        binding.update(format=1, build_receipt=reference(receipt_raw),
+                       binaries={name: row['packaged'] for name, row in inventory['binaries'].items()})
+        binding.update(binding_changes or {})
+        contract = {'format': 4, 'server_startup': binding,
+                    'runtime_files': inventory['runtime']['libraries'] if vm_runtime is None else vm_runtime}
+        groups = dict(zip(recovery.BUILD_FILES, (inventory_raw, receipt_raw, runtime_raw)))
+        if write:
+            for parent in (self.args.work, self.args.evidence):
+                for name, raw in groups.items():
+                    path = parent / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+        return contract, groups
+
+    def test_complete_git_and_build_model_has_explicit_nonexecution_scope(self):
+        contract, _ = self.package()
+        proof = recovery.build_evidence(self.args, contract, self.builder)
+        self.assertEqual(set(proof['repositories']), {name or '.' for name in recovery.SOURCE_REPOSITORIES})
+        self.assertTrue(proof['validated'])
+        self.assertFalse(proof['binary_reproduced'])
+        self.assertFalse(proof['generated_bytes_preserved'])
+
+    def test_coherent_source_substitution_still_fails_against_exact_git_blob(self):
+        inventory = self.model()
+        name = recovery.SERVER + '/src/process.cpp'
+        inventory['sources']['files'][name] = {'kind': 'file', **reference(b'substituted source')}
+        inventory['compiled_project_inputs'][name] = inventory['sources']['files'][name]
+        contract, _ = self.package(inventory)
+        with self.assertRaisesRegex(ValueError, 'Git source content or kind differs'):
+            recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_omitted_unused_source_extra_source_and_changed_symlink_are_refused(self):
+        for alteration in ('omit', 'extra', 'symlink'):
+            with self.subTest(alteration=alteration):
+                inventory = self.model()
+                files = inventory['sources']['files']
+                if alteration == 'omit':
+                    del files['cmake/control-source.h']
+                elif alteration == 'extra':
+                    files['undeclared/native.c'] = {'kind': 'file', **reference(b'extra')}
+                else:
+                    files['src/include/control-link.h'] = {'kind': 'symlink', 'target': 'different.h',
+                                                          'sha256': recovery.sha(b'different.h')}
+                contract, _ = self.package(inventory)
+                with self.assertRaisesRegex(ValueError, 'Git source (content or kind|membership) differs'):
+                    recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_dependency_gitlinks_and_repository_trees_are_independent_authority(self):
+        for alteration in ('bootstrap', 'xnu-tree'):
+            with self.subTest(alteration=alteration):
+                inventory = self.model()
+                if alteration == 'bootstrap':
+                    inventory['sources']['repositories'][recovery.BOOTSTRAP]['commit'] = 'a' * 40
+                    contract, _ = self.package(inventory, receipt_changes={'bootstrap_commit': 'a' * 40})
+                else:
+                    inventory['sources']['repositories']['src/external/xnu']['tree'] = 'b' * 40
+                    contract, _ = self.package(inventory)
+                with self.assertRaisesRegex(ValueError, '(gitlink|tree) differs'):
+                    recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_recovery_reads_the_selected_commit_not_changed_working_sources(self):
+        path = self.fixture.root / recovery.SERVER / 'src/process.cpp'
+        original = path.read_bytes()
+        try:
+            path.write_bytes(b'uncommitted unrelated work\n')
+            contract, _ = self.package()
+            self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        finally:
+            path.write_bytes(original)
+
+    def test_compiled_inputs_cannot_escape_or_omit_actual_process_source(self):
+        for alteration in ('value', 'omit'):
+            with self.subTest(alteration=alteration):
+                inventory = self.model()
+                name = recovery.SERVER + '/src/process.cpp'
+                if alteration == 'value':
+                    inventory['compiled_project_inputs'][name] = {'kind': 'file', **reference(b'unbound compiler input')}
+                else:
+                    del inventory['compiled_project_inputs'][name]
+                contract, _ = self.package(inventory)
+                with self.assertRaisesRegex(ValueError, '(compiled input escapes|compilation is absent)'):
+                    recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_generated_inventory_requires_rpc_and_safe_relative_names(self):
+        for alteration in ('rpc', 'escape'):
+            with self.subTest(alteration=alteration):
+                inventory = self.model()
+                if alteration == 'rpc':
+                    del inventory['generated_inputs'][recovery.SERVER + '/src/rpc.c']
+                else:
+                    inventory['generated_inputs']['../escape'] = reference(b'outside build')
+                contract, _ = self.package(inventory)
+                with self.assertRaisesRegex(ValueError, '(generated build inventory is incomplete|path is unsafe)'):
+                    recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_binary_identity_and_runtime_payload_are_separately_bound(self):
+        contract, _ = self.package(binding_changes={'binaries': {
+            name: reference(b'another binary') for name in recovery.BINARIES}})
+        with self.assertRaisesRegex(ValueError, 'packaged native binary identity differs'):
+            recovery.build_evidence(self.args, contract, self.builder)
+        contract, _ = self.package(vm_runtime={})
+        with self.assertRaisesRegex(ValueError, 'runtime is absent from the actual VM payload'):
+            recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_build_cannot_claim_execution_and_receipt_hashes_cannot_be_stale(self):
+        contract, _ = self.package(receipt_changes={'runtime_executed': True})
+        with self.assertRaisesRegex(ValueError, 'promotes execution'):
+            recovery.build_evidence(self.args, contract, self.builder)
+        contract, _ = self.package()
+        changed = self.args.evidence / recovery.BUILD_FILES[0]
+        changed.write_bytes(changed.read_bytes() + b' ')
+        with self.assertRaisesRegex(ValueError, 'preserved native build bytes differ'):
+            recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_host_group_parser_preserves_original_bytes_and_refuses_substitution_paths(self):
+        _, groups = self.package(write=False)
+        log = b''.join(('::group::composefs-authority-linux73/' + name + '\n').encode() + raw +
+                       b'\n::endgroup::\n' for name, raw in groups.items())
+        self.assertEqual(recovery.build_log_groups(log), groups)
+        stamped = b''.join(b'2026-12-05T01:02:03.1234567Z ' + line for line in log.splitlines(keepends=True))
+        self.assertEqual(recovery.build_log_groups(stamped), groups)
+        with self.assertRaisesRegex(ValueError, 'duplicate native build evidence group'):
+            recovery.build_log_groups(log + log)
+        with self.assertRaisesRegex(ValueError, 'absent or truncated'):
+            recovery.build_log_groups(log.rsplit(b'::endgroup::', 1)[0])
+        with self.assertRaisesRegex(ValueError, 'unsafe evidence group'):
+            recovery.build_log_groups(log + b'::group::composefs-authority-linux73/../escape\n{}\n\n::endgroup::\n')
+
+    def test_actual_extractor_keeps_all_seven_guest_outputs_unchanged(self):
+        contract, groups = self.package(write=False)
+        native = {'status': 'failed', **{name: False for name in recovery.selection.OUTCOMES}}
+        guest_outputs = {'native.json': recovery.encoded(native), 'native.stderr': b'offline model\n',
+            'guest-report.json': recovery.encoded({'status': 'failed'}),
+            'sources-before.json': b'{"offline-source":true}\n', 'sources-after.json': b'{"offline-source":true}\n',
+            'tools-before.json': b'{"offline-tools":true}\n', 'tools-after.json': b'{"offline-tools":true}\n'}
+        host = {'status': 'failed', 'transport': {'files': {
+            name: {'status': 'extracted', **reference(raw)} for name, raw in guest_outputs.items()}}}
+        groups.update({'report.json': recovery.encoded(host), 'build-report.json': b'{}\n',
+            'guest-input.json': recovery.encoded(contract), 'probe-runtime.json': b'{}\n',
+            'sources-before.json': guest_outputs['sources-before.json'],
+            'sources-after.json': guest_outputs['sources-after.json'],
+            'tools-before.json': b'{"host-tools":true}\n', 'tools-after.json': b'{"host-tools":true}\n'})
+        groups.update({'guest/' + name: raw for name, raw in guest_outputs.items()})
+        self.args.raw_log.write_bytes(b''.join(('::group::composefs-authority-linux73/' + name + '\n').encode() +
+            raw + b'\n::endgroup::\n' for name, raw in groups.items()))
+        self.args.workflow.write_bytes(b'{"offline-model":true}\n')
+        with contextlib.redirect_stdout(io.StringIO()):
+            recovery.extract(self.args)
+        extraction = recovery.read_json(self.args.work / 'extraction.json')
+        recovery.selection.transport(self.args, host, extraction)
+        self.assertEqual(len(extraction['guest_transport_reconciliation']), 7)
+        for name, raw in guest_outputs.items():
+            self.assertEqual((self.args.work / 'guest' / name).read_bytes(), raw)
+        self.assertEqual({path.relative_to(self.args.evidence).as_posix()
+                          for path in self.args.evidence.rglob('*') if path.is_file()}, set(recovery.ORIGINAL_FILES))
+
+    def test_failed_server_proof_stays_failed_and_qualification_cannot_expand(self):
+        flags = {'launchd_executed': False, 'public_guest_syscalls': False,
+                 'production_startup': False, 'runtime_admitted': False, 'production_main_executed': False}
+        calls = []
+        validator = SimpleNamespace(QUALIFICATIONS=flags,
+                                   validate_result=lambda *args: calls.append(args))
+        value = {'status': 'failed', 'server_startup_joined': False, **flags}
+        before = copy.deepcopy(value)
+        result = recovery.server_summary(value, validator, {}, None, None)
+        self.assertFalse(result['validated'])
+        self.assertEqual(value, before)
+        self.assertEqual(calls, [])
+        value['launchd_executed'] = True
+        with self.assertRaisesRegex(ValueError, 'unsupported runtime scope'):
+            recovery.server_summary(value, validator, {}, None, None)
+
+    def test_completed_subproof_cannot_replace_independent_policy_or_gc_image(self):
+        flags = {'launchd_executed': False, 'public_guest_syscalls': False, 'runtime_admitted': False}
+        validator = SimpleNamespace(QUALIFICATIONS=flags, validate_result=lambda *args: None)
+        policy = {'generation_id': 'a' * 32, 'manifest_sha256': 'b' * 64}
+        helper, image = 'c' * 64, 'd' * 64
+        value = {'status': 'completed', 'server_startup_joined': True, **flags,
+            'installed_helper_sha256': helper, 'independently_selected_digest': image,
+            'selector': {'expected': {**policy, 'helper_sha256': helper, 'image_fsverity_sha256': image}},
+            'build_images': {'images': {'a': {'digest': image}}},
+            'live_gc': {'image_lock': {'digest': image}, 'lock_observations': [{'digest': image}]},
+            'retired_gc': {'image_lock': {'digest': image}, 'lock_observations': [{'digest': image}]}}
+        self.assertTrue(recovery.server_summary(value, validator, {}, policy, helper)['validated'])
+        changed = copy.deepcopy(value)
+        changed['selector']['expected']['generation_id'] = 'e' * 32
+        with self.assertRaisesRegex(ValueError, 'independent outer selection'):
+            recovery.server_summary(changed, validator, {}, policy, helper)
+        changed = copy.deepcopy(value)
+        changed['retired_gc']['lock_observations'][0]['digest'] = 'e' * 64
+        with self.assertRaisesRegex(ValueError, 'GC observation differs'):
+            recovery.server_summary(changed, validator, {}, policy, helper)
+
+    def test_duplicate_json_members_and_old_input_format_are_refused(self):
+        path = Path(self.work.name) / 'ambiguous.json'
+        path.write_bytes(b'{"format":1,"format":2}\n')
+        with self.assertRaisesRegex(ValueError, 'duplicate JSON member'):
+            recovery.read_json(path)
+        with self.assertRaisesRegex(ValueError, 'requires authority input format 4'):
+            recovery.freeze(self.args, {'format': 3, 'mode': 'authority'}, {})
+
+    def test_six_ci_suites_and_both_cpp_assertion_groups_are_counted_separately(self):
+        args = SimpleNamespace(expected_vm_tests=30, expected_startup_tests=48, expected_server_tests=10, expected_build_tests=6,
+            expected_dependency_tests=11, expected_source_fd_tests=19,
+            expected_coordinator_checks=3, expected_startup_filesystem_checks=2)
+        raw = ''.join('Ran %d tests in 0.01s\n\nOK\n' % count for count in (30, 48, 10, 6, 11, 19))
+        raw += 'PASS: first\nPASS: second\nPASS: third\n3 coordinator checks passed\n'
+        raw += 'PASS: owner first\nPASS: owner second\n2 startup filesystem checks passed\n'
+        result = recovery.ci_checks(raw.encode(), args)
+        self.assertEqual(result['coordinator']['assertions'], 3)
+        self.assertEqual(result['startup-filesystem']['assertions'], 2)
+        self.assertEqual(result['server']['tests'], 10)
+        self.assertEqual(result['build']['tests'], 6)
+        with self.assertRaisesRegex(ValueError, 'startup filesystem CI assertion count'):
+            recovery.ci_checks(raw.replace('PASS: owner second\n', '').encode(), args)
+        with self.assertRaisesRegex(ValueError, 'exactly six'):
+            recovery.ci_checks(raw.replace('Ran 10 tests in 0.01s\n\nOK\n', '').encode(), args)
+
+
+if __name__ == '__main__':
+    unittest.main()

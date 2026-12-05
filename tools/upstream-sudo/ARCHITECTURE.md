@@ -74,6 +74,32 @@ lifecycle cases and six component joins with actual installer publication,
 required cleanup and exact source/transport recovery. It preserves the original
 source-FD and access-denial controls. This is a component qualification.
 
+The next [native Server continuation](server-startup/README.md) introduces a
+single startup filesystem owner. The selected branch consumes the captured
+authored policy/object context and leaves legacy declarations empty; the legacy
+branch retains its existing directory/catalog behavior. Ownership is established
+before the actual Server starts worker threads or opens its listener.
+
+The selected Process bridge accepts its first attachment only for the original
+waiting native child, bound by duplicating the coordinator guard's existing
+pidfd. Real check-in passes the registered Process/main Thread to this private
+adapter before fork readiness can be consumed. Attachment rechecks process and
+thread membership, exec sequence and attachment state under the existing locks.
+Repeated check-in preserves the same context, cwd and open descriptions. No
+caller-authored context or arbitrary native image descriptor enters this route.
+There is no guest umask import yet, so selected creation/umask operations refuse;
+development detach and fork capture cannot replace or inherit the startup state.
+
+Its source-bound native fixture is prepared to run the real Server constructor,
+event loop, generated check-in/credential RPCs and actual registries. The native
+observer calls internal filesystem methods on those registered objects. This
+is a new runtime gate, currently pending; it is not a public Darwin file syscall
+route. The production main is compiled but not executed. Neither the legacy
+prefix nor an opaque internal handle becomes the selected image's guest file
+descriptor. Full launchd, descriptor allocation/lifetime across fork and exec,
+Darwin file routing and end-to-end sudo still need their own implementation and
+evidence. Composefs and SQLite responsibilities remain unchanged.
+
 The remaining joins are complete production startup, followed by
 an authenticated guest descriptor route and Darwin set-ID exec completion.
 **Unchanged upstream sudo remains NOT_QUALIFIED.** The last full guest ledger

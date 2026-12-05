@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Build the actual native Server closure and emit a separately bound inventory.
+
+This does not install a runtime, start Darling, or claim Darwin qualification.
+Only the two explicit native executables are built. The parent VM controller
+owns execution and packages the library closure described by runtime.json.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import stat
+import subprocess
+import sys
+import time
+
+
+HERE = Path(__file__).resolve().parent
+FORMAT = 1
+MAX_FILE = 256 * 1024**2
+MAX_BINARY = 32 * 1024**2
+MAX_INVENTORY = 16 * 1024**2
+SDK_INCLUDE = 'Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/'
+SOURCE_ROOTS = ('CMakeLists.txt', 'cmake', 'basic-headers', 'src/include', 'src/libsimple',
+                'src/startup/rtsig.c', 'tools/upstream-sudo/server-startup') + tuple(
+                    SDK_INCLUDE + name for name in ('mach', 'i386', 'machine', 'libkern',
+                        'sys/_types', 'sys/_pthread', 'sys/_types.h', 'sys/appleapiopts.h'))
+SOURCE_REPOSITORIES = ('', 'src/external/darlingserver', 'src/external/bootstrap_cmds',
+                       'src/external/xnu', 'src/external/libpthread')
+ENVIRONMENT = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
+               'LC_ALL': 'C', 'LANG': 'C', 'TZ': 'UTC'}
+
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n').encode('ascii')
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def regular(path, maximum=MAX_FILE):
+    info = path.stat()
+    require(stat.S_ISREG(info.st_mode) and 0 <= info.st_size <= maximum, 'invalid bounded file: ' + str(path))
+    raw = path.read_bytes()
+    require(len(raw) == info.st_size and path.stat().st_mtime_ns == info.st_mtime_ns,
+            'file changed during observation: ' + str(path))
+    return {'bytes': len(raw), 'sha256': digest(raw)}
+
+
+def run(arguments, cwd=None, timeout=60):
+    result = subprocess.run([str(item) for item in arguments], cwd=cwd, env=ENVIRONMENT,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, check=True)
+    return result.stdout
+
+
+def git(checkout, *arguments):
+    return run(['git', '-C', checkout, *arguments]).decode('utf-8').strip()
+
+
+def source_inventory(checkout):
+    """Conservative closure: entire native component/header/build-tool trees."""
+    files = {}
+    repositories = {}
+    for relative in SOURCE_REPOSITORIES:
+        repository = checkout / relative
+        require((repository / 'CMakeLists.txt').is_file(), 'missing materialized source: ' + str(repository))
+        require(Path(git(repository, 'rev-parse', '--show-toplevel')).resolve() == repository.resolve(),
+                'component is not its own materialized repository: ' + str(repository))
+        require(git(repository, 'status', '--porcelain', '--untracked-files=no') == '',
+                'tracked source is dirty: ' + str(repository))
+        commit = git(repository, 'rev-parse', 'HEAD')
+        tree = git(repository, 'rev-parse', 'HEAD^{tree}')
+        if relative:
+            recorded = git(checkout, 'ls-tree', 'HEAD', '--', relative).split()
+            require(len(recorded) == 4 and recorded[:2] == ['160000', 'commit'] and recorded[2] == commit,
+                    'submodule does not equal its root gitlink: ' + relative)
+        repositories[relative or '.'] = {'commit': commit, 'tree': tree}
+        arguments = ['ls-files', '-z', '--'] + (list(SOURCE_ROOTS) if not relative else [])
+        names = run(['git', '-C', repository, *arguments]).decode('utf-8').split('\0')
+        for name in names:
+            if not name:
+                continue
+            path = repository / name
+            key = str(path.relative_to(checkout))
+            if path.is_symlink():
+                target = os.readlink(path)
+                files[key] = {'kind': 'symlink', 'target': target, 'sha256': digest(target.encode('utf-8'))}
+            else:
+                files[key] = {'kind': 'file', **regular(path)}
+    require(any(name.endswith('/server_startup_test.cpp') for name in files), 'fixture is not tracked')
+    return {'repositories': repositories, 'files': files}
+
+
+def tool_inventory():
+    result = {}
+    for name in ('cmake', 'clang', 'clang++', 'make', 'bison', 'flex', 'python3', 'strip', 'ldd', 'ar', 'ld', 'git'):
+        found = shutil.which(name, path=ENVIRONMENT['PATH'])
+        require(found is not None, 'missing native build dependency: ' + name)
+        resolved = Path(found).resolve(strict=True)
+        result[name] = {'path': found, 'resolved_path': str(resolved), **regular(resolved),
+                        'version': run([found, '--version'], timeout=20).decode('utf-8').splitlines()[0]}
+    return result
+
+
+def dependency_inventory(checkout, build, sources):
+    dependencies, generated, system = {}, {}, {}
+    depfiles = sorted(build.rglob('*.d'))
+    require(depfiles, 'native compiler dependency files are absent')
+    for depfile in depfiles:
+        raw = depfile.read_text(encoding='utf-8').replace('\\\n', ' ')
+        if ': ' not in raw:
+            continue
+        # This adapter refuses whitespace/colon in checkout/build paths. The
+        # remaining Make escaping of system headers is handled by shlex.
+        for name in shlex.split(raw.split(': ', 1)[1]):
+            path = Path(name)
+            if not path.is_absolute():
+                path = build / path
+            require(path.exists(), 'missing compiler dependency: ' + str(path))
+            if path.is_relative_to(checkout):
+                # Bootstrap's actual public headers traverse tracked SDK
+                # symlinks. Bind the entire maps above and verify the real
+                # compiler input resolves to a separately hashed source file.
+                resolved = path.resolve(strict=True)
+                require(resolved.is_relative_to(checkout), 'project compiler dependency escapes checkout')
+                key = str(resolved.relative_to(checkout))
+                require(key in sources['files'] and sources['files'][key]['kind'] == 'file',
+                        'compiler input outside bound source closure: ' + key)
+                dependencies[key] = sources['files'][key]
+            elif path.is_relative_to(build):
+                # Production includes use lexical ../ components (for example
+                # duct-tape/../include/rpc.h). Record the exact canonical input,
+                # so the downstream bounded-path verifier need not accept '..'.
+                resolved = path.resolve(strict=True)
+                require(resolved.is_relative_to(build), 'generated compiler dependency escapes build')
+                generated[str(resolved.relative_to(build))] = regular(resolved)
+            else:
+                resolved = path.resolve(strict=True)
+                system[str(path)] = {'resolved_path': str(resolved), **regular(resolved)}
+    for pattern in ('CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json',
+                    '**/link.txt', '**/flags.make', '**/build.make', '**/DependInfo.cmake',
+                    'build-mig', 'src/startup/rtsig.h', 'src/include/darling-config.h',
+                    'src/external/darlingserver/src/rpc.c', 'src/external/darlingserver/include/darlingserver/rpc.h',
+                    'src/external/darlingserver/internal-include/darlingserver/rpc.internal.h'):
+        for path in sorted(build.glob(pattern)):
+            generated[str(path.relative_to(build))] = regular(path)
+    require(any(name.endswith('src/server.cpp') for name in dependencies), 'actual Server TU not compiled')
+    require(any(name.endswith('src/process.cpp') for name in dependencies), 'actual Process TU not compiled')
+    require(any(name.endswith('src/thread.cpp') for name in dependencies), 'actual Thread TU not compiled')
+    require(any('/duct-tape/' in name for name in dependencies), 'actual duct-tape not compiled')
+    return {'compiled_project_inputs': dependencies, 'generated_inputs': generated, 'system_inputs': system}
+
+
+def runtime_inventory(executables):
+    libraries, inventories = {}, {}
+    for name, path in executables.items():
+        raw = run(['ldd', path], timeout=20)
+        inventories[name] = digest(raw)
+        for line in raw.decode('ascii').splitlines():
+            words = line.split()
+            if not words or words[0].startswith('linux-vdso.'):
+                continue
+            spelling = words[2] if len(words) >= 3 and words[1] == '=>' else words[0]
+            require(spelling.startswith('/') and 'not found' not in line, 'unresolved runtime dependency')
+            path = Path(spelling).resolve(strict=True)
+            info = path.stat()
+            require(info.st_uid == 0 and not info.st_mode & 0o022, 'unprotected native runtime library')
+            entry = {'source_path': str(path), **regular(path, MAX_BINARY)}
+            key = Path(spelling).name
+            require(re.fullmatch(r'[A-Za-z0-9_.+-]+', key), 'invalid runtime library name')
+            require(key not in libraries or libraries[key] == entry, 'conflicting native runtime libraries')
+            libraries[key] = entry
+    require(len(libraries) <= 32 and sum(value['bytes'] for value in libraries.values()) <= 128 * 1024**2,
+            'native runtime closure exceeds existing VM bound')
+    return {'format': FORMAT, 'libraries': libraries, 'ldd_output_sha256': inventories}
+
+
+def write(path, value, maximum=MAX_INVENTORY):
+    raw = encoded(value)
+    require(len(raw) <= maximum, 'receipt exceeds bound: ' + path.name)
+    with path.open('xb') as output:
+        output.write(raw)
+    return {'bytes': len(raw), 'sha256': digest(raw)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--checkout', type=Path, required=True)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--jobs', type=int, default=min(os.cpu_count() or 1, 4))
+    args = parser.parse_args()
+    checkout = args.checkout.resolve(strict=True)
+    work, output = args.work.resolve(), args.output.resolve()
+    require(0 < args.jobs <= 8, 'bounded parallelism is required')
+    require(HERE == checkout / 'tools/upstream-sudo/server-startup', 'adapter must come from the bound checkout')
+    require(all(not re.search(r'\s|:', str(path)) for path in (checkout, work, output)),
+            'paths with whitespace or colons are unsupported')
+    require(not work.exists() and not output.exists(), 'build and output directories must be fresh')
+    sources = source_inventory(checkout)
+    tools = tool_inventory()
+    work.mkdir(parents=True, mode=0o700)
+    output.mkdir(parents=True, mode=0o700)
+    build = work / 'build'
+    start = time.monotonic()
+    configure = [tools['cmake']['path'], '-S', str(HERE), '-B', str(build), '-G', 'Unix Makefiles',
+                 '-DDARLING_CHECKOUT=' + str(checkout), '-DCMAKE_C_COMPILER=' + tools['clang']['path'],
+                 '-DCMAKE_CXX_COMPILER=' + tools['clang++']['path'], '-DCMAKE_BUILD_TYPE=Release',
+                 '-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF']
+    commands = [configure, [tools['cmake']['path'], '--build', str(build), '--parallel', str(args.jobs),
+                            '--target', 'darlingserver', 'server-startup-test']]
+    for name, command in zip(('configure', 'build'), commands):
+        with (work / (name + '.log')).open('xb') as log:
+            subprocess.run(command, env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
+                           timeout=900, check=True)
+    require(sources == source_inventory(checkout), 'source changed during native build')
+    targets = json.loads((build / 'server-startup-targets.json').read_text())
+    require(targets['production_source_count'] >= 30, 'production target source list is unexpectedly reduced')
+    binaries, packaged = {}, {}
+    for key, name in (('production', 'darlingserver'), ('fixture', 'server-startup-test')):
+        built = Path(targets[key])
+        original = regular(built)
+        destination = output / name
+        shutil.copyfile(built, destination)
+        destination.chmod(0o755)
+        run([tools['strip']['path'], '--strip-debug', destination], timeout=60)
+        require(destination.read_bytes()[:4] == b'\x7fELF', 'native output is not ELF')
+        binaries[name] = {'built': original, 'packaged': regular(destination, MAX_BINARY)}
+        packaged[name] = destination
+    runtime = runtime_inventory(packaged)
+    runtime_reference = write(output / 'runtime.json', runtime)
+    inventory = {'format': FORMAT, 'sources': sources, 'tools': tools,
+                 'configuration': {'commands': commands, 'target_summary': targets},
+                 **dependency_inventory(checkout, build, sources), 'binaries': binaries,
+                 'runtime': runtime}
+    inventory_reference = write(output / 'build-inventory.json', inventory)
+    receipt = {'format': FORMAT, 'kind': 'actual-native-server-build',
+               'root_commit': sources['repositories']['.']['commit'],
+               'server_commit': sources['repositories']['src/external/darlingserver']['commit'],
+               'bootstrap_commit': sources['repositories']['src/external/bootstrap_cmds']['commit'],
+               'source_digest': digest(encoded(sources)),
+               'build_inventory': inventory_reference, 'runtime_manifest': runtime_reference,
+               'binaries': binaries, 'source_files': len(sources['files']),
+               'compiled_project_inputs': len(inventory['compiled_project_inputs']),
+               'generated_inputs': len(inventory['generated_inputs']),
+               'system_inputs': len(inventory['system_inputs']),
+               'elapsed_seconds': round(time.monotonic() - start, 3),
+               'production_sources': targets['production_source_count'],
+               'stubs': False, 'runtime_executed': False, 'darwin_guest_qualified': False,
+               'launchd_qualified': False}
+    write(output / 'build-receipt.json', receipt, 16 * 1024)
+    print(json.dumps(receipt, sort_keys=True))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as error:
+        print('Native Server build failed: ' + str(error), file=sys.stderr)
+        raise SystemExit(1)

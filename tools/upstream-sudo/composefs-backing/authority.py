@@ -41,10 +41,11 @@ SOURCE_FILES = tuple(name for name in source_api.SOURCE_FILES if name not in (
     'tests/host/erofs_authority_test.cpp', 'tests/build-erofs-authority.sh')) + (
     'tests/host/composefs_authority_test.cpp', 'tests/build-composefs-authority.sh',
     'src/startup-composefs-generation.cpp', 'src/startup-composefs-coordinator.cpp',
-    'src/startup-composefs-selection.cpp',
+    'src/startup-composefs-selection.cpp', 'src/startup-filesystem.cpp', 'src/process-startup-filesystem.cpp',
     'src/darlingserver.cpp', 'CMakeLists.txt', 'tests/run-startup-composefs-coordinator.sh',
     'tests/host/startup_composefs_coordinator_test.cpp', 'tests/host/startup_composefs_helper_test.c',
-    'tests/run-startup-composefs-selection.sh', 'tests/host/startup_composefs_selection_test.cpp')
+    'tests/run-startup-composefs-selection.sh', 'tests/host/startup_composefs_selection_test.cpp',
+    'tests/run-startup-filesystem.sh', 'tests/host/startup_filesystem_test.cpp')
 SOURCE_DIRECTORIES = source_api.SOURCE_DIRECTORIES
 COLLIDING_GENERATION = 'c' * 32
 
@@ -238,6 +239,8 @@ def namespace_run(root, fixture, uid, gid):
               'source_fd_contract_joined': False, 'startup_coordinator_joined': False,
               'installed_selector_joined': False,
               'commands': [], **backing.UNQUALIFIED}
+    if 'server_startup' in fixture:
+        result['server_startup_joined'] = False
     mounted, inherited, inherited_mount = [], None, None
     try:
         inherited, inherited_mount = backing.private_proc(result)
@@ -313,6 +316,10 @@ def namespace_run(root, fixture, uid, gid):
         startup = load('composefs_authority_startup', HERE / 'startup.py')
         result['startup'] = startup.run_cases(root, fixture, uid, gid)
         startup.validate_result(result['startup'])
+        if 'server_startup' in fixture:
+            server = load('composefs_authority_actual_server', HERE / 'server.py')
+            result['server_startup'] = server.run_case(root, fixture, uid, gid)
+            server.validate_result(result['server_startup'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result.update(status='blocked' if isinstance(error, native.Blocked) else 'failed',
@@ -352,12 +359,18 @@ def namespace_run(root, fixture, uid, gid):
         result.get('startup', {}).get('startup_coordinator_joined') is True
     result['installed_selector_joined'] = result['startup_coordinator_joined'] and \
         result.get('startup', {}).get('installed_selector_joined') is True
+    if 'server_startup' in fixture:
+        result['server_startup_joined'] = result['installed_selector_joined'] and \
+            result.get('server_startup', {}).get('server_startup_joined') is True
     backing.compact_command_duplicates(result)
     require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
     return result
 
 
 def run(args):
+    server_options = [getattr(args, name, None) for name in
+        ('server_startup_test', 'server_startup_sha256', 'server_startup_receipt', 'server_startup_receipt_sha256')]
+    server_enabled = any(value is not None for value in server_options)
     result = {'kind': 'darling-composefs-authority-native', 'status': 'blocked', 'nonce': args.nonce,
         'source_digest': args.source_digest, 'authority_source_digest': args.authority_source_digest,
         'server_commit': args.server_commit, 'consumer_sha256': args.consumer_sha256,
@@ -369,10 +382,18 @@ def run(args):
         'capture_drop_joined': False, 'startup_owner_joined': False, 'source_fd_contract_joined': False,
         'startup_coordinator_joined': False, 'installed_selector_joined': False,
         **backing.UNQUALIFIED}
+    if server_enabled:
+        result['server_startup_joined'] = False
     root, pin = None, None
     try:
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'authority requires isolated Python on x86_64')
+        require(not server_enabled or all(value is not None for value in server_options),
+                'actual Server startup requires the complete binary/receipt invocation')
+        if server_enabled:
+            require(all(isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) for value in
+                (args.server_startup_sha256, args.server_startup_receipt_sha256)),
+                'invalid actual Server binary or receipt digest')
         require(shared.credentials('self')['uids'] == [0] * 4 and shared.credentials('self')['gids'] == [0] * 4,
                 'authority requires actual native root identities')
         require(args.actor_uid == args.actor_gid == 1001 and re.fullmatch('[0-9a-f]{32}', args.nonce) and
@@ -386,7 +407,7 @@ def run(args):
         require(os.stat('/proc/self/ns/user').st_ino == os.stat('/proc/1/ns/user').st_ino,
                 'authority user namespace differs from PID 1')
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-        before = backing.vm.source_inventory(args.checkout, committed=False, authority=True)
+        before = backing.vm.source_inventory(args.checkout, committed=False, authority=True, server_startup=server_enabled)
         authority_before = source_files(args.checkout)
         require(sha256(encoded(before)) == args.source_digest and
                 sha256(encoded(authority_before)) == args.authority_source_digest, 'authority source binding differs')
@@ -419,6 +440,10 @@ def run(args):
         shared.write_new(fixture['probe'], probe_raw, 0o555)
         shared.write_new(fixture['consumer'], consumer, 0o555)
         shared.write_new(fixture['mount_helper'], helper, 0o555)
+        if server_enabled:
+            fixture['server_startup'] = {'fixture': str(args.server_startup_test),
+                'fixture_sha256': args.server_startup_sha256, 'receipt': str(args.server_startup_receipt),
+                'receipt_sha256': args.server_startup_receipt_sha256}
         result['publications'] = {label: row['publication'] for label, row in fixture['generations'].items()}
         result['selections'] = {label: {key: str(value) if isinstance(value, Path) else value
             for key, value in row['selection'].items()} for label, row in fixture['generations'].items()}
@@ -431,7 +456,8 @@ def run(args):
                     row['selection']['manifest_sha256'], 'selected policy changed: ' + label)
             if 'tree' in row:
                 require(native.inventory(row['tree']) == row['projection'], 'native projection changed: ' + label)
-        require(backing.vm.source_inventory(args.checkout, committed=False, authority=True) == before and
+        require(backing.vm.source_inventory(args.checkout, committed=False, authority=True,
+                                           server_startup=server_enabled) == before and
                 source_files(args.checkout) == authority_before and
                 sha256(read_regular(args.consumer, MAX_CONSUMER)) == args.consumer_sha256 and
                 sha256(read_regular(args.mount_helper, backing.MAX_PROBE)) == args.mount_helper_sha256 and
@@ -470,6 +496,9 @@ def run(args):
         result.get('authority', {}).get('startup_coordinator_joined') is True
     result['installed_selector_joined'] = result['startup_coordinator_joined'] and \
         result.get('authority', {}).get('installed_selector_joined') is True
+    if server_enabled:
+        result['server_startup_joined'] = result['installed_selector_joined'] and \
+            result.get('authority', {}).get('server_startup_joined') is True
     return result
 
 
@@ -482,6 +511,10 @@ def main():
     for name in ('nonce', 'source-digest', 'payload-sha256', 'authority-source-digest',
                  'consumer-sha256', 'server-commit', 'probe-sha256', 'probe-runtime-sha256', 'mount-helper-sha256'):
         parser.add_argument('--' + name, required=True)
+    for name in ('server-startup-test', 'server-startup-receipt'):
+        parser.add_argument('--' + name, type=Path)
+    for name in ('server-startup-sha256', 'server-startup-receipt-sha256'):
+        parser.add_argument('--' + name)
     result = run(parser.parse_args())
     sys.stdout.buffer.write(encoded(result))
     return 0 if result['status'] == 'completed' else 2

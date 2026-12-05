@@ -1,0 +1,112 @@
+{
+  "actual_native_server_executed": false,
+  "component_binary": {
+    "bytes": 13338392,
+    "sha256": "d1645a656099f9bb345e2818ab61e85e6cdfc1bf6fe867514731b35e0d360e41"
+  },
+  "counts": {
+    "build_contract_tests": 7,
+    "exec_attempt_checks": 150,
+    "process_filesystem_checks": 280,
+    "recovery_contract_tests": 15,
+    "server_evidence_contract_tests": 10,
+    "startup_contract_tests": 48,
+    "startup_owner_checks": 18,
+    "vm_contract_skips": 1,
+    "vm_contract_tests": 27
+  },
+  "darwin_guest_qualified": false,
+  "format": 1,
+  "implementation_commit_at_recording": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+  "implementation_tree_at_recording": "a8b77f1362f13c749ff49525288369cd84f871d1",
+  "kind": "local-startup-owner-and-process-checks",
+  "known_local_skip": "Copied native loader ownership is mapped in this environment. Actual runtime packing remains a CI gate.",
+  "launchd_qualified": false,
+  "local_check_binding_limit": "The exec, Process and startup owner working-tree checks did not record before-run source digests; their logs are retained without claiming exact-commit execution. The separate VM and builder receipts provide their own explicit before/after bindings. The implementation commit is a recording reference only.",
+  "logs": [
+    {
+      "bytes": 704,
+      "file": "startup-filesystem-local-initial.log",
+      "original": "/workspace/scratch/5ab327458473/startup-filesystem-local-initial.log",
+      "sha256": "cfea1117d623b780b931d7ac6e42f59db09e73b3cdd3cefc55b7b0e8c6fb4b6c"
+    },
+    {
+      "bytes": 1420,
+      "file": "startup-filesystem-local.log",
+      "original": "/workspace/scratch/5ab327458473/startup-filesystem-local.log",
+      "sha256": "a34aeeeee5917a93ee94003366c5005c322de3dcee0285926ca556810a5d0937"
+    },
+    {
+      "bytes": 147,
+      "file": "startup-owner-contract-final.log",
+      "original": "/workspace/scratch/5ab327458473/startup-owner-contract-final.log",
+      "sha256": "a0ebd4534c1ed0a36be14ff376fbcaecd61e4fd5704afd219001ffe8e523ffd9"
+    },
+    {
+      "bytes": 138,
+      "file": "server-vm-contract-bound.log",
+      "original": "/workspace/scratch/5ab327458473/server-vm-contract-bound.log",
+      "sha256": "a2381ce1cb7112b81cc174ef94de849dcef6b2cea8db79958514b6ea19295dab"
+    },
+    {
+      "bytes": 109,
+      "file": "server-evidence-contract-bound.log",
+      "original": "/workspace/scratch/5ab327458473/server-evidence-contract-bound.log",
+      "sha256": "87f1ae458e6d1d46a428078a154fbbcad6bac4f7263c5eff0ec3464055fbb84c"
+    },
+    {
+      "bytes": 21209,
+      "file": "server-vm-local-checks.json",
+      "original": "/workspace/scratch/5ab327458473/server-vm-local-checks.json",
+      "sha256": "efb3f2d723458de1a57d471aededd146ec65000204bcb64572f6dfb1d7fb5732"
+    },
+    {
+      "bytes": 0,
+      "file": "composefs-authority-component-next-build.log",
+      "original": "/workspace/scratch/5ab327458473/composefs-authority-component-next-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 135,
+      "file": "composefs-authority-component-next-refusal.log",
+      "original": "/workspace/scratch/5ab327458473/composefs-authority-component-next-refusal.log",
+      "sha256": "d095d28a2a98c02e97d78fbcb18295dee8b8a32f4991d9534fd51b64188ac6d9"
+    },
+    {
+      "bytes": 12453,
+      "file": "exec-attempts.log",
+      "original": "/tmp/darling-startup-checkin-exec-attempts.log",
+      "sha256": "55f361599ec2ef21c8ec3c4f830e9673d746f199db76080f38e07e076e5236d8"
+    },
+    {
+      "bytes": 21833,
+      "file": "process-filesystem.log",
+      "original": "/tmp/darling-startup-process-filesystem.log",
+      "sha256": "04380b049fb24e108a6d58a7bf99a8643d01bd105d24a14c3373d7874453af8e"
+    },
+    {
+      "bytes": 105,
+      "file": "build-controls.log",
+      "sha256": "4703086b9c4ebf62bb03eb1d51dc82950105fa67c09731b8ae7c6c5ef5cbdce8"
+    },
+    {
+      "bytes": 2228,
+      "file": "build-controls.json",
+      "sha256": "0e5e7c5f58f2664955d3bfea197f5dcf236a6c493499511e550eff642576c53d"
+    },
+    {
+      "bytes": 114,
+      "file": "recovery-controls.log",
+      "sha256": "ed08808e00f70d7a1ebcda2dc318aa5760e408fa928dfca27690210fc7abd28c"
+    }
+  ],
+  "public_guest_syscalls": false,
+  "recovery_source_at_recording": {
+    "recover-server.py": "28fbe9d590abf3dbe0fe42b2a287f61f5df1cac48b2585e31af41a7837fadd34",
+    "test-server-recovery.py": "fffb2a91c4bbde7c60e91d244da34377dd682fbe04e1d839fcb7bf3c8bc383d1"
+  },
+  "retained_initial_failure": "Intentional self-move control initially triggered -Werror; the test now moves through an alias. Production owner was unchanged by that test-only correction.",
+  "source_bound_vm_receipt": "server-vm-local-checks.json",
+  "source_bound_vm_receipt_scope": "Before/after hashes bind the local VM/Server evidence tests as recorded. A subsequent builder-only canonical generated-path correction has its own focused receipt.",
+  "sudo_qualified": false
+}

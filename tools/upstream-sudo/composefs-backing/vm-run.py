@@ -32,6 +32,11 @@ MAX_PROBE = 32 * 1024**2
 MAX_RUNTIME = 128 * 1024**2
 MAX_SOURCE = 2 * 1024**2
 MAX_INPUT = 256 * 1024
+MAX_SERVER_INVENTORY = 16 * 1024**2
+MAX_SERVER_RECEIPT = 16 * 1024
+SERVER_STARTUP = 'tools/upstream-sudo/server-startup'
+SERVER_PAYLOAD = 'server-startup'
+SERVER_BINARIES = ('darlingserver', 'server-startup-test')
 RUNTIME_DIRECTORY = '/opt/composefs-runtime'
 RUNTIME_MANIFEST = {'loader': RUNTIME_DIRECTORY + '/ld-linux-x86-64.so.2',
                     'library_path': RUNTIME_DIRECTORY}
@@ -72,7 +77,12 @@ AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/test-vm-contract.py', MODULE + '/startup.py', MODULE + '/test-startup-contract.py',
     MODULE + '/source-fd.py', MODULE + '/test-source-fd-contract.py',
     MODULE + '/mount-helper-fd-exec.py',
+    MODULE + '/server.py', MODULE + '/test-server-contract.py',
     'tools/install/select-composefs-installation.py',
+))))
+SERVER_STARTUP_SOURCE_NAMES = tuple(sorted(set(AUTHORITY_SOURCE_NAMES + (
+    SERVER_STARTUP + '/build.py', SERVER_STARTUP + '/CMakeLists.txt',
+    SERVER_STARTUP + '/test-build.py', SERVER_STARTUP + '/README.md',
 ))))
 AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined',
                       'source_fd_contract_joined', 'startup_coordinator_joined',
@@ -83,15 +93,18 @@ def authority_controller():
     return load('composefs_vm_authority', HERE / 'authority.py')
 
 
-def source_names(authority=False):
+def source_names(authority=False, *, server_startup=False):
+    require(not server_startup or authority, 'Server startup requires authority mode')
+    if server_startup:
+        return SERVER_STARTUP_SOURCE_NAMES
     return AUTHORITY_SOURCE_NAMES if authority else SOURCE_NAMES
 
 
-def source_inventory(checkout, *, committed=True, authority=False):
+def source_inventory(checkout, *, committed=True, authority=False, server_startup=False):
     require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
             HERE == checkout / MODULE, 'Composefs source checkout is not canonical')
     result = {}
-    for name in source_names(authority):
+    for name in source_names(authority, server_startup=server_startup):
         raw = read_file(checkout / name, MAX_SOURCE)
         if committed:
             expected = subprocess.check_output(['/usr/bin/git', '-C', str(checkout),
@@ -110,19 +123,23 @@ def source_receipt(files, authority=None):
 
 def validate_contract(value):
     authority = isinstance(value, dict) and value.get('mode') == 'authority'
+    server_startup = isinstance(value, dict) and 'server_startup' in value
     fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid', 'source_files',
               'source_digest', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256',
               'kernel', 'runtime_files', 'build'}
     require(isinstance(value, dict) and set(value) == fields |
-            ({'mode', 'authority', 'mount_helper_sha256'} if authority else set()) and
-            value['format'] == (3 if authority else 1) and
+            ({'mode', 'authority', 'mount_helper_sha256'} if authority else set()) |
+            ({'server_startup'} if server_startup else set()) and
+            (not server_startup or authority) and
+            value['format'] == (4 if server_startup else 3 if authority else 1) and
             value['kind'] == 'darling-composefs-vm-input' and
             value['actor_uid'] == value['actor_gid'] == 1001, 'Composefs invocation schema differs')
     for key, size in (('nonce', 32), ('root_commit', 40), ('source_digest', 64), ('probe_sha256', 64),
                       ('probe_runtime_sha256', 64), ('payload_sha256', 64)):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{' + str(size) + '}', value[key]),
                 'invalid invocation field: ' + key)
-    require(isinstance(value['source_files'], dict) and set(value['source_files']) == set(source_names(authority)) and
+    require(isinstance(value['source_files'], dict) and set(value['source_files']) ==
+            set(source_names(authority, server_startup=server_startup)) and
             all(isinstance(item, str) and re.fullmatch('[0-9a-f]{64}', item)
                 for item in value['source_files'].values()) and
             sha256(encoded(value['source_files'])) == value['source_digest'], 'source map differs')
@@ -172,6 +189,155 @@ def validate_contract(value):
                 'dedicated static mount-helper binding differs')
         validate_openssl_link(helper['openssl_link'])
         authority_controller().validate_contract(value['authority'])
+    if server_startup:
+        validate_server_binding(value['server_startup'])
+        require(value['server_startup']['root_commit'] == value['root_commit'] and
+                value['server_startup']['server_commit'] == value['authority']['server_commit'],
+                'Server build does not match the selected root/server commits')
+
+
+def bounded_reference(value, maximum):
+    return (isinstance(value, dict) and set(value) == {'bytes', 'sha256'} and
+            type(value['bytes']) is int and 0 < value['bytes'] <= maximum and
+            isinstance(value['sha256'], str) and re.fullmatch('[0-9a-f]{64}', value['sha256']))
+
+
+def validate_server_binding(value):
+    require(isinstance(value, dict) and set(value) == {
+        'format', 'root_commit', 'server_commit', 'bootstrap_commit', 'source_digest',
+        'build_inventory', 'build_receipt', 'runtime_manifest', 'binaries'} and
+        type(value['format']) is int and value['format'] == 1,
+        'Server startup binding schema differs')
+    for field, length in (('root_commit', 40), ('server_commit', 40), ('bootstrap_commit', 40),
+                          ('source_digest', 64)):
+        require(isinstance(value[field], str) and re.fullmatch('[0-9a-f]{' + str(length) + '}', value[field]),
+                'invalid Server startup binding: ' + field)
+    for field, bound in (('build_inventory', MAX_SERVER_INVENTORY), ('build_receipt', MAX_SERVER_RECEIPT),
+                         ('runtime_manifest', MAX_INPUT)):
+        require(bounded_reference(value[field], bound), 'invalid Server build reference: ' + field)
+    require(isinstance(value['binaries'], dict) and set(value['binaries']) == set(SERVER_BINARIES) and
+            all(bounded_reference(entry, MAX_PROBE) for entry in value['binaries'].values()),
+            'Server startup executable bindings differ')
+
+
+def server_payload(binding, directory, reader=read_file):
+    """Verify the small guest payload without copying the full host inventory."""
+    validate_server_binding(binding)
+    result = {}
+    for name, reference in {**binding['binaries'], 'build-receipt.json': binding['build_receipt'],
+                            'runtime.json': binding['runtime_manifest']}.items():
+        raw = reader(directory / name, reference['bytes'])
+        require(len(raw) == reference['bytes'] and sha256(raw) == reference['sha256'],
+                'Server startup payload differs: ' + name)
+        if name in SERVER_BINARIES:
+            require(raw.startswith(b'\x7fELF'), 'Server startup executable is not ELF: ' + name)
+        result[name] = raw
+    receipt = json.loads(result['build-receipt.json'])
+    require(isinstance(receipt, dict) and type(receipt.get('format')) is int and receipt['format'] == 1 and
+            receipt.get('kind') == 'actual-native-server-build' and
+            all(receipt.get(key) == binding[key] for key in ('root_commit', 'server_commit',
+                'bootstrap_commit', 'source_digest', 'build_inventory', 'runtime_manifest')) and
+            isinstance(receipt.get('binaries'), dict) and set(receipt['binaries']) == set(SERVER_BINARIES) and
+            all(isinstance(receipt['binaries'][name], dict) and
+                set(receipt['binaries'][name]) == {'built', 'packaged'} and
+                receipt['binaries'][name]['packaged'] == binding['binaries'][name] and
+                bounded_reference(receipt['binaries'][name]['built'], 256 * 1024**2)
+                for name in SERVER_BINARIES) and
+            all(receipt.get(key) is False for key in ('stubs', 'runtime_executed',
+                'darwin_guest_qualified', 'launchd_qualified')) and
+            all(type(receipt.get(key)) is int and receipt[key] > 0 for key in
+                ('source_files', 'compiled_project_inputs', 'generated_inputs', 'system_inputs')) and
+            type(receipt.get('production_sources')) is int and receipt['production_sources'] >= 30,
+            'Server startup build receipt does not bind the real native build')
+    manifest = json.loads(result['runtime.json'])
+    require(isinstance(manifest, dict) and set(manifest) == {'format', 'libraries', 'ldd_output_sha256'} and
+            type(manifest['format']) is int and manifest['format'] == 1 and
+            isinstance(manifest['libraries'], dict) and
+            0 < len(manifest['libraries']) <= 32 and
+            'ld-linux-x86-64.so.2' in manifest['libraries'] and
+            isinstance(manifest['ldd_output_sha256'], dict) and
+            set(manifest['ldd_output_sha256']) == set(SERVER_BINARIES) and
+            all(isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value)
+                for value in manifest['ldd_output_sha256'].values()),
+            'Server startup runtime manifest differs')
+    total = 0
+    for name, entry in manifest['libraries'].items():
+        require(isinstance(name, str) and re.fullmatch('[A-Za-z0-9_.+-]+', name) and
+                name not in ('.', '..') and isinstance(entry, dict) and
+                set(entry) == {'source_path', 'bytes', 'sha256'} and
+                isinstance(entry['source_path'], str) and entry['source_path'].startswith('/') and
+                bounded_reference({key: entry[key] for key in ('bytes', 'sha256')}, MAX_PROBE),
+                'Server startup runtime object differs')
+        total += entry['bytes']
+    require(total <= MAX_RUNTIME, 'Server startup runtime exceeds existing VM bound')
+    return result
+
+
+def server_runtime_matches(binding, directory, runtime, reader=read_file):
+    payload = server_payload(binding, directory, reader)
+    libraries = json.loads(payload['runtime.json'])['libraries']
+    require(all(runtime.get(name) == entry for name, entry in libraries.items()),
+            'copied runtime does not contain the actual Server library closure')
+    return payload
+
+
+def server_build_api():
+    return load('composefs_native_server_build', HERE.parent / 'server-startup/build.py')
+
+
+def verify_server_build(checkout, work, expected_sources, expected=None):
+    """Rehash the full native closure before staging and after VM execution."""
+    directory, build = work / SERVER_PAYLOAD, work / 'server-startup-build/build'
+    receipt_raw = read_file(directory / 'build-receipt.json', MAX_SERVER_RECEIPT)
+    inventory_raw = read_file(directory / 'build-inventory.json', MAX_SERVER_INVENTORY)
+    receipt, inventory = json.loads(receipt_raw), json.loads(inventory_raw)
+    binding = {key: receipt[key] for key in ('root_commit', 'server_commit', 'bootstrap_commit',
+        'source_digest', 'build_inventory', 'runtime_manifest')}
+    binding.update(format=1, build_receipt={'bytes': len(receipt_raw), 'sha256': sha256(receipt_raw)},
+                   binaries={name: receipt['binaries'][name]['packaged'] for name in SERVER_BINARIES})
+    validate_server_binding(binding)
+    require(expected is None or binding == expected, 'Server startup build binding changed')
+    payload = server_payload(binding, directory)
+    require(binding['build_inventory'] == {'bytes': len(inventory_raw), 'sha256': sha256(inventory_raw)} and
+            inventory.get('format') == 1 and inventory.get('sources') == expected_sources and
+            sha256(encoded(expected_sources)) == binding['source_digest'] and
+            inventory.get('binaries') == receipt['binaries'] and
+            inventory.get('runtime') == json.loads(payload['runtime.json']),
+            'Server build inventory or original source snapshot differs')
+    adapter = server_build_api()
+    try:
+        require(adapter.source_inventory(checkout) == expected_sources and
+                adapter.tool_inventory() == inventory['tools'], 'Server source or build tools changed')
+    except RuntimeError as error:
+        raise ValueError('Server build identity refused: ' + str(error)) from error
+    reader = load('composefs_server_artifact_reader', EROFS / 'vm-prepare.py')
+    def observed(path):
+        return reader.regular(path.resolve(strict=True), 256 * 1024**2, single_link=False)
+    for name, entry in inventory['compiled_project_inputs'].items():
+        require(expected_sources['files'].get(name) == entry, 'compiled Server input is outside source inventory')
+    for name, entry in inventory['generated_inputs'].items():
+        path = Path(name)
+        require(not path.is_absolute() and path.parts and '..' not in path.parts and
+                observed(build / path) == entry, 'generated Server build input changed')
+    for name, entry in inventory['system_inputs'].items():
+        path = Path(name)
+        require(path.is_absolute() and str(path.resolve(strict=True)) == entry['resolved_path'] and
+                observed(path) == {key: entry[key] for key in ('bytes', 'sha256')},
+                'native Server system build input changed')
+    targets = inventory['configuration']['target_summary']
+    for kind, name in (('production', 'darlingserver'), ('fixture', 'server-startup-test')):
+        path = Path(targets[kind])
+        require(path.is_absolute() and path.is_relative_to(build) and
+                observed(path) == receipt['binaries'][name]['built'], 'built Server executable changed')
+    for name, field in (('source_files', expected_sources['files']),
+                        ('compiled_project_inputs', inventory['compiled_project_inputs']),
+                        ('generated_inputs', inventory['generated_inputs']), ('system_inputs', inventory['system_inputs'])):
+        require(receipt[name] == len(field), 'Server build inventory count differs: ' + name)
+    for repository, field in (('.', 'root_commit'), (SERVER, 'server_commit'),
+                              ('src/external/bootstrap_cmds', 'bootstrap_commit')):
+        require(expected_sources['repositories'][repository]['commit'] == binding[field],
+                'Server build repository identity differs')
+    return binding
 
 
 def openssl_link_arguments(raw):
@@ -317,8 +483,8 @@ def pack_runtime(target, work, commands, additional=()):
     runtime = work / 'probe-runtime'
     runtime.mkdir(mode=0o700)
     inventory, inventories = {}, {}
-    for index, executable in enumerate((target,) + tuple(additional)):
-        _, raw_ldd, _ = commands.run('inventory ' + ('probe' if index == 0 else 'authority') +
+    for executable in (target,) + tuple(additional):
+        _, raw_ldd, _ = commands.run('inventory ' + executable.name +
             ' runtime libraries', ['/usr/bin/ldd', str(executable)], 15)
         inventories[executable.name] = sha256(raw_ldd)
         seen = set()
@@ -351,7 +517,14 @@ def pack_runtime(target, work, commands, additional=()):
     return inventory, sha256(encoded(inventories)) if additional else inventories[target.name]
 
 
-def build_probe(checkout, work, commands, tools, consumer=None):
+def runtime_sources_stable(inventory):
+    for entry in inventory.values():
+        raw = read_file(Path(entry['source_path']), MAX_PROBE)
+        require(len(raw) == entry['bytes'] and sha256(raw) == entry['sha256'],
+                'host source runtime changed after packaging')
+
+
+def build_probe(checkout, work, commands, tools, consumer=None, additional=()):
     cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
                    'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
@@ -400,7 +573,8 @@ def build_probe(checkout, work, commands, tools, consumer=None):
                 {key: patch_receipt[key] for key in ('source_digest', 'tracked_files', 'source_bytes')} and
                 file_digest(manifest.parent / 'Cargo.lock') == lock_before,
                 'patched dependency or Cargo lock changed during helper build')
-    inventory, ldd_sha256 = pack_runtime(target, work, commands, (consumer,) if consumer is not None else ())
+    inventory, ldd_sha256 = pack_runtime(target, work, commands,
+        ((consumer,) if consumer is not None else ()) + tuple(additional))
     build = {'rust_version': RUST_VERSION, 'upstream_rev': UPSTREAM_REV,
              'lockfile_sha256': file_digest(manifest.parent / 'Cargo.lock'),
              'default_features': False, 'features': [], 'resolved_composefs': resolved,
@@ -426,6 +600,11 @@ def verify_preparation(work, report, contract):
         require(report.get('mode') == 'authority' and report.get('authority') == contract['authority'] and
                 report.get('mount_helper_sha256') == contract['mount_helper_sha256'],
                 'preparation authority binding differs')
+    if 'server_startup' in contract:
+        require(report.get('server_startup') == contract['server_startup'],
+                'preparation Server startup binding differs')
+    else:
+        require('server_startup' not in report, 'unrequested Server startup preparation')
     # The shared validator owns artifact bounds, ownership, hashes and kernel
     # binding. Its two old source digest fields both bind our one complete map.
     adapted = dict(contract, vm_source_digest=contract['source_digest'])
@@ -459,6 +638,9 @@ def verify_native(value, contract):
                 'outer_mounts_unchanged', 'private_proc_verified', 'private_proc_removed')),
             'native cleanup or private procfs was not verified')
     require(value.get('status') in ('completed', 'blocked', 'failed'), 'native execution status differs')
+    if 'server_startup' not in contract:
+        require('server_startup_joined' not in value,
+                'unrequested native Server startup outcome')
     if authority:
         require(value.get('mount_helper_sha256') == contract['mount_helper_sha256'],
                 'native dedicated helper binding differs')
@@ -469,6 +651,17 @@ def verify_native(value, contract):
                 (value['status'] != 'completed' or value['authority_joined'] is True) and
                 all(value[key] is (value['status'] == 'completed') for key in AUTHORITY_OUTCOMES[1:]),
                 'authority receipt lacks its verified authority, capture/drop, instance-lifetime or source-FD joins')
+        if 'server_startup' in contract:
+            require(type(value.get('server_startup_joined')) is bool and
+                    value['server_startup_joined'] is (value['status'] == 'completed'),
+                    'native Server startup outcome is absent or disagrees with completion')
+            if value['status'] == 'completed':
+                load('composefs_native_server_result', HERE / 'server.py').validate_result(
+                    value.get('authority', {}).get('server_startup'), contract['server_startup'])
+        else:
+            require('server_startup_joined' not in value and
+                    'server_startup' not in value.get('authority', {}),
+                    'unrequested native Server startup evidence')
     elif value['status'] == 'completed':
         require(type(value.get('identity_gate')) is bool and type(value.get('adoption_eligible')) is bool and
                 value.get('candidate_status') == ('supported' if value['adoption_eligible'] else 'blocked') and
@@ -493,6 +686,13 @@ def verify_guest(work, contract, transport, observation):
                 report.get('mount_helper_stable') is True and
                 report.get('authority_source_stable') is True and report.get('consumer_stable') is True,
                 'guest authority binding or stability differs')
+    if 'server_startup' in contract:
+        require(report.get('server_startup') == contract['server_startup'] and
+                report.get('server_startup_stable') is True,
+                'guest Server startup binding or stability differs')
+    else:
+        require('server_startup' not in report and 'server_startup_joined' not in report,
+                'unrequested guest Server startup evidence')
     for channel in ('stdout', 'stderr'):
         name = 'native.json' if channel == 'stdout' else 'native.stderr'
         require(report.get('native_' + channel + '_sha256') == transport['files'][name]['sha256'],
@@ -504,6 +704,10 @@ def verify_guest(work, contract, transport, observation):
         require(all(type(report.get(key)) is bool and report[key] is native[key]
                     for key in AUTHORITY_OUTCOMES),
                 'guest authority component outcomes differ from native evidence')
+    if 'server_startup' in contract:
+        require(type(report.get('server_startup_joined')) is bool and
+                report['server_startup_joined'] is native['server_startup_joined'],
+                'guest Server startup outcome differs from native evidence')
     require(all(report.get(key) is True for key in ('native_launched', 'native_process_reaped',
         'source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable')) and
         all(report.get(key) is False for key in UNQUALIFIED), 'guest stability or qualification differs')
@@ -527,8 +731,12 @@ def run(args):
     work = commands = None
     try:
         authority_mode = args.authority
+        server_mode = args.server_startup
+        require(not server_mode or authority_mode, '--server-startup requires --authority')
         if authority_mode:
             report.update({key: False for key in AUTHORITY_OUTCOMES})
+        if server_mode:
+            report['server_startup_joined'] = False
         require(os.environ.get('GITHUB_ACTIONS') == 'true' and
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
                 os.environ.get('GITHUB_REF') == (AUTHORITY_REF if authority_mode else REF) and
@@ -550,7 +758,7 @@ def run(args):
                 'work directory differs from the fixed invocation')
         args.work.mkdir(mode=0o700)
         work, commands = args.work, shared.Commands(args.work)
-        before = source_inventory(checkout, authority=authority_mode)
+        before = source_inventory(checkout, authority=authority_mode, server_startup=server_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
         mounts_before = shared.mount_snapshot()
         authority_api = authority_controller() if authority_mode else None
@@ -564,7 +772,7 @@ def run(args):
         require(report['initial_free_disk_bytes'] >= 12 * 1024**3, 'VM requires at least 12 GiB free runner disk')
         require(stat.S_ISCHR(Path('/dev/kvm').stat().st_mode) and os.access('/dev/kvm', os.R_OK | os.W_OK),
                 'KVM is unavailable to the ordinary runner user')
-        consumer = None
+        consumer, server_binding, server_sources = None, None, None
         if authority_mode:
             consumer = work / 'authority-consumer'
             commands.run('compile production-linked Composefs authority fixture on host',
@@ -572,8 +780,23 @@ def run(args):
             commands.run('ordinary Composefs capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
             require(authority_api.source_identity(checkout) == authority_before,
                     'authority source changed during compilation')
-        build, runtime, probe_hash = build_probe(checkout, work, commands, tools_before, consumer)
-        require(source_inventory(checkout, authority=authority_mode) == before, 'source changed during build')
+        if server_mode:
+            try:
+                server_sources = server_build_api().source_inventory(checkout)
+            except RuntimeError as error:
+                raise ValueError('Server build sources refused: ' + str(error)) from error
+            commands.run('build actual native Server and startup fixture on host',
+                ['/usr/bin/python3', '-I', '-B', str(checkout / SERVER_STARTUP / 'build.py'),
+                 '--checkout', str(checkout), '--work', str(work / 'server-startup-build'),
+                 '--output', str(work / SERVER_PAYLOAD)], 920)
+            server_binding = verify_server_build(checkout, work, server_sources)
+        build, runtime, probe_hash = build_probe(checkout, work, commands, tools_before, consumer,
+            tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES) if server_mode else ())
+        if server_mode:
+            server_runtime_matches(server_binding, work / SERVER_PAYLOAD, runtime)
+        runtime_sources_stable(runtime)
+        require(source_inventory(checkout, authority=authority_mode, server_startup=server_mode) == before,
+                'source changed during build')
         pins = json.loads(read_file(EROFS / 'vm-kernel.json'))
         report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
         extracted = work / 'kernel-extract'
@@ -601,6 +824,11 @@ def run(args):
             report.update(mode='authority', authority=contract['authority'],
                           mount_helper_sha256=contract['mount_helper_sha256'],
                           authority_compiler_scope='ordinary GitHub host C/C++ drivers; copied shared runtime')
+        if server_mode:
+            contract.update(format=4, server_startup=server_binding)
+            report.update(server_startup=server_binding, server_startup_build_stable=False,
+                          server_startup_stable=False,
+                          server_compiler_scope='actual native Server closure; copied host ELF runtime')
         validate_contract(contract)
         write_json(work / 'guest-input.json', contract)
         input_sha = file_digest(work / 'guest-input.json')
@@ -639,7 +867,7 @@ def run(args):
         report['observed_guest_kernel'] = guest['kernel']['observed_uname']
         if authority_mode:
             report['authority_joined'] = native['authority_joined']
-        else:
+        if not authority_mode:
             report.update(identity_gate=native.get('identity_gate'), adoption_eligible=native.get('adoption_eligible'),
                           candidate_status=native.get('candidate_status'))
         verify_preparation(work, preparation, contract)
@@ -648,7 +876,12 @@ def run(args):
                 file_digest(work / 'probe-runtime.json') == contract['probe_runtime_sha256'] and all(
                     sha256(read_file(work / 'probe-runtime' / name, MAX_PROBE)) == item['sha256']
                     for name, item in runtime.items()), 'VM inputs changed during execution')
-        after = source_inventory(checkout, authority=authority_mode)
+        runtime_sources_stable(runtime)
+        if server_mode:
+            verify_server_build(checkout, work, server_sources, server_binding)
+            server_runtime_matches(server_binding, work / SERVER_PAYLOAD, runtime)
+            report.update(server_startup_build_stable=True, server_startup_stable=True)
+        after = source_inventory(checkout, authority=authority_mode, server_startup=server_mode)
         tools_after = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
         authority_after = authority_api.source_identity(checkout) if authority_mode else None
         if authority_mode:
@@ -667,6 +900,8 @@ def run(args):
         report['status'] = native['status']
         if authority_mode:
             report.update({key: native[key] for key in AUTHORITY_OUTCOMES})
+        if server_mode:
+            report['server_startup_joined'] = native['server_startup_joined']
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['vm_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))
@@ -685,4 +920,6 @@ if __name__ == '__main__':
     parser.add_argument('--cargo', type=Path, required=True)
     parser.add_argument('--rustc', type=Path, required=True)
     parser.add_argument('--authority', action='store_true', help='join the source-bound Darling authority consumer')
+    parser.add_argument('--server-startup', action='store_true',
+                        help='also exercise the actual native Server startup; requires --authority')
     raise SystemExit(run(parser.parse_args()))

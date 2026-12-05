@@ -1,0 +1,19 @@
+PASS: actual ordinary catalog remains valid untrusted declaration input
+PASS: explicit guest values are preserved separately from native ownership
+PASS: production reader refuses caller-owned ordinary catalog ancestry
+PASS: server startup preserves the real legacy declaration result without admitting authority
+PASS: startup moves the exact legacy pair without extra retained descriptors
+PASS: legacy declarations supply neither a selected Process context nor initial identity
+PASS: an absent protected capsule stays absent through the owner
+PASS: move construction retires the old owner without duplicating retained state
+PASS: move assignment preserves only the selected source owner's directory pair
+PASS: self-move preserves the live startup owner
+PASS: final startup owner retirement releases both legacy directory references
+PASS: ordinary reader and ownership controls retire every descriptor
+PASS: unregistered startup remains explicit and does not open a catalog pathname
+PASS: unregistered startup remains explicit and does not open a catalog pathname
+PASS: unregistered startup remains explicit and does not open a catalog pathname
+PASS: legacy selection refuses a guarded selected child without consuming its lifetime
+PASS: refused child remains owned and is reaped through the original guard
+PASS: all actual descriptors retire without global guest authority activation
+18 startup filesystem checks passed

@@ -1,0 +1,174 @@
+# Recover one actual native Server continuation
+
+`recover-server.py` verifies a completed decoded Actions job log for authority
+input format 4. It preserves the six existing component joins and sixteen
+startup lifecycle cases, then verifies the separately bound native Server
+build and continuation. Format 3 continues to use `recover-selection.py`.
+Neither recovery driver fetches logs, builds code, executes a native fixture,
+mounts a filesystem, modifies a Git repository or publishes evidence.
+
+```sh
+python3 -I -B tools/upstream-sudo/composefs-backing/recover-server.py \
+  --raw-log /absolute/recovery/run-RUN-job-JOB.log \
+  --workflow /absolute/recovery/workflow.json \
+  --checkout /absolute/darling \
+  --root-commit FULL_EXECUTED_ROOT_COMMIT \
+  --server-commit FULL_EXECUTED_SERVER_COMMIT \
+  --work /absolute/recovery/server-attempt-1 \
+  --evidence /absolute/evidence/server-attempt-1 \
+  --expected-vm-tests 27 \
+  --expected-startup-tests 48 \
+  --expected-server-tests 10 \
+  --expected-build-tests 7 \
+  --expected-coordinator-checks 71 \
+  --expected-startup-filesystem-checks 18
+```
+
+The counts above identify the reviewed milestone's suites. Supply the counts
+actually reviewed for the executed commit; the driver has no implicit defaults
+for these six options. Existing dependency and source-FD counts default to 11
+and 19 and can be supplied explicitly. The exact CI order is VM, startup,
+Server contract, native build, dependency, source-FD, coordinator assertions,
+then startup-filesystem assertions. The original source-FD allowance for one
+observed optional strace/ptrace prerequisite skip remains explicit in the
+verification output. The other Python suites must report no skips.
+
+Work and evidence directories must be absent or empty on extraction. The
+default `--stage all` extracts and verifies once. `--stage extract` preserves
+the original bytes first; `--stage verify` verifies those bytes without
+repeating extraction. Verification refuses a differing existing output instead
+of replacing an earlier result.
+
+## Original evidence remains unchanged
+
+The driver imports the existing selection recovery and historical pure helpers
+without modifying them. The historical extractor still reconstructs and
+reconciles exactly seven guest output files:
+
+- `guest-report.json`
+- `native.json`
+- `native.stderr`
+- `sources-before.json`
+- `sources-after.json`
+- `tools-before.json`
+- `tools-after.json`
+
+Source/tool inventories retain the existing exact-byte deduplication. The
+format-4 source receipts still contain root source files plus the authority
+source binding; the optional Server build is bound in the invocation and report
+fields instead of adding another transported guest output.
+
+Three additional host log groups are preserved as original files:
+
+- `server-startup/build-inventory.json`
+- `server-startup/build-receipt.json`
+- `server-startup/runtime.json`
+
+Verification compares each of these files with both its extracted work copy
+and the actual corresponding log group. The compact invocation binding must
+match its byte count and SHA-256. Full build inventory JSON is bounded at
+16 MiB, the compact build receipt at 16 KiB, and the runtime manifest at 1 MiB.
+The original canonical bytes are never reformatted to fit a log or publication
+limit. A separate lossless publication representation, if necessary, must
+reassemble those exact bytes and preserve their original digest; that is not
+permission to truncate the inventory or omit its source entries.
+
+## Exact source and native build closure
+
+The requested root and server commits must match the workflow metadata, actual
+Git trees and root's server gitlink. The driver reconstructs only the declared
+root/server validator inputs from those Git objects, checking every SHA-256.
+The reconstructed format-4 VM, lifecycle, source-FD, selector, dependency and
+Server validators then validate the receipts. Current working files are never
+substituted for executed source bytes.
+
+The full native build inventory has a separate, larger source closure. Its
+builder declares the root build support, native adapter and required SDK include
+trees, plus complete Darling server, bootstrap commands, XNU and libpthread
+repository trees. Recovery verifies the frozen builder's exact declared closure
+contract and enumerates those trees from the selected commits. The bootstrap,
+XNU and libpthread commits must match the exact root gitlinks; all five recorded
+tree IDs must match their Git objects.
+
+Every declared regular file is checked against its Git blob's byte count and
+SHA-256. Every declared symlink is checked against the tracked target string and
+digest. Missing unused files, additional files, changed file kinds, substituted
+symlink targets and coherent but foreign source maps are refused. Git blobs are
+read in bounded batches and are not materialized as executable build inputs.
+
+The actual compiler-input map must be a matching subset of that complete
+source map and include the real Server, Process, Thread, startup join, production
+main, fixture, generated-client hook, duct-tape and native bootstrap inputs.
+The builder records resolved project header inputs separately from the tracked
+SDK symlink map, so an unbound external header cannot become a project input.
+Recovery also requires the generated RPC files, MIG tool, generated configuration
+and signal header, compiler command inventory and native target/link metadata.
+
+The preserved receipt and compact binding must agree on source counts, full
+inventory hash, source digest, runtime manifest, actual production and fixture
+binary identities, and built-versus-packaged stages. The configuration must
+build exactly `darlingserver` and `server-startup-test` from the pinned adapter
+with native Clang and the explicit inactive credential-token option. The build
+receipt must state that it uses no replacement stubs and has not executed or
+qualified a guest runtime.
+
+The runtime manifest retains both binaries' `ldd` observation hashes. Every
+declared native Server library, including the dynamic loader, must be present
+with the same identity in the actual VM runtime payload's inventory. System
+headers, build tools and generated files remain separately identified and
+bounded; they do not acquire Git-source provenance.
+
+These are **hash-bound build observations**. Binary files, system headers and
+generated build-file bytes are not included in the recovered evidence and are
+not reproduced by this driver. The host producer rehashes them before and after
+the VM invocation. Offline recovery verifies that recorded chain and the exact
+Git source closure; it does not claim a reproducible build or recover missing
+binary bytes.
+
+## Native Server proof and retained qualification limits
+
+The existing frozen startup validator checks all sixteen lifecycle cases,
+including the stronger selected owner and original-child pidfd fields. Its
+compact detail table is validated and expanded only for inspection; original
+`guest/native.json` bytes remain unchanged.
+
+The additional compact proof lives at
+`native.authority.server_startup`. The frozen
+`server.validate_result(proof, binding)` verifies actual Server construction
+and loop observations, generated check-in and credential RPCs, kernel Process
+authentication, actual registered Process/Thread objects, selected-origin and
+pidfd observations, internal Process reads/open descriptions, permission
+denials, repeated check-in state, child and registry retirement, supervisor
+teardown, mount lifetime and cleanup. The executed fixture and its original
+build receipt must match the host's compact binding.
+
+Recovery independently matches the Server case's selector generation and
+manifest to the outer policy-A selection, the helper to the invocation, and
+the image/GC lock observations to the selected image digest. The original six
+outcomes remain unchanged; `server_startup_joined` is a separate format-4 flag
+checked across host, guest, native and namespace reports.
+
+A valid failed run remains failed. A partial failed Server proof cannot retain
+its join or expand any frozen qualification flag. A successful recovery only
+means the preserved evidence passed its exact validators. The final
+`verification.json` reports native Server continuation separately from all
+broader limitations: no launchd execution, no Mach-O guest execution, no public
+Darwin filesystem syscall route, no production main execution and no sudo
+qualification. Production `darlingserver` is built and its identity recorded;
+the native fixture executes the shared production Server code with its own
+bounded supervisor.
+
+## Focused offline controls
+
+```sh
+python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py
+```
+
+These controls use temporary Git repositories and deliberately invented JSON.
+They test exact commit/tree/gitlink/blob and symlink binding; coherent source
+substitutions; omitted conservative inputs; compiler and generated-input escape
+refusal; binary and runtime identity; immutable original log-group extraction;
+all seven unchanged guest outputs through the actual historical extractor;
+independent policy/GC joins; failure preservation; duplicate JSON keys; and the
+six Python/two C++ CI summaries. They run no compiler, native fixture or guest,
+and their model acceptance is not native execution evidence.

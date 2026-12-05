@@ -25,8 +25,8 @@ def openssl_link(raw=b'-lssl -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pth
             'stdout_sha256': api.sha256(raw), 'rustc_args': api.openssl_link_arguments(raw)}
 
 
-def contract(authority=False):
-    files = {name: '1' * 64 for name in api.source_names(authority)}
+def contract(authority=False, *, server_startup=False):
+    files = {name: '1' * 64 for name in api.source_names(authority, server_startup=server_startup)}
     patch_contract, contract_sha = api.dependency.contract(HERE)
     files[api.MODULE + '/' + api.dependency.CONTRACT] = contract_sha
     files[api.MODULE + '/' + api.dependency.PATCH] = patch_contract['patch_sha256']
@@ -53,6 +53,14 @@ def contract(authority=False):
             'source_files': inputs, 'source_digest': api.sha256(api.encoded(inputs)), 'consumer_sha256': 'b' * 64})
         value['build']['mount_helper'] = {**api.HELPER_BUILD, 'openssl_link': openssl_link(), 'elf': {
             'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie', 'interpreter': False, 'needed': []}}
+    if server_startup:
+        value.update(format=4, server_startup={
+            'format': 1, 'root_commit': value['root_commit'], 'server_commit': value['authority']['server_commit'],
+            'bootstrap_commit': 'd' * 40, 'source_digest': 'e' * 64,
+            'build_inventory': {'bytes': 4096, 'sha256': 'f' * 64},
+            'build_receipt': {'bytes': 1024, 'sha256': 'a' * 64},
+            'runtime_manifest': {'bytes': 512, 'sha256': 'b' * 64},
+            'binaries': {name: {'bytes': 1024, 'sha256': 'c' * 64} for name in api.SERVER_BINARIES}})
     return value
 
 
@@ -74,7 +82,125 @@ def receipt(value):
     return result
 
 
+def server_payload(directory, value):
+    """Inert bytes for packaging controls, never executed as a native proof."""
+    binding = value['server_startup']
+    def write(name, raw):
+        (directory / name).write_bytes(raw)
+        return {'bytes': len(raw), 'sha256': api.sha256(raw)}
+    for name in api.SERVER_BINARIES:
+        binding['binaries'][name] = write(name, b'\x7fELF-inert-contract-control-' + name.encode('ascii'))
+    runtime = {'format': 1, 'libraries': value['runtime_files'],
+               'ldd_output_sha256': {name: '1' * 64 for name in api.SERVER_BINARIES}}
+    binding['runtime_manifest'] = write('runtime.json', api.encoded(runtime))
+    build = {key: binding[key] for key in ('root_commit', 'server_commit', 'bootstrap_commit',
+                                          'source_digest', 'build_inventory', 'runtime_manifest')}
+    build.update(format=1, kind='actual-native-server-build',
+                 binaries={name: {'built': entry, 'packaged': entry} for name, entry in binding['binaries'].items()},
+                 source_files=100, compiled_project_inputs=80, generated_inputs=10, system_inputs=20,
+                 production_sources=40, stubs=False, runtime_executed=False,
+                 darwin_guest_qualified=False, launchd_qualified=False)
+    binding['build_receipt'] = write('build-receipt.json', api.encoded(build))
+    return build
+
+
 class ContractTests(unittest.TestCase):
+    def test_server_startup_has_an_explicit_fourth_format_and_source_closure(self):
+        value = contract(True, server_startup=True)
+        api.validate_contract(value)
+        self.assertIn(api.SERVER_STARTUP + '/build.py', value['source_files'])
+        self.assertNotIn(api.SERVER_STARTUP + '/build.py', contract(True)['source_files'])
+        self.assertNotIn('server_startup', api.source_receipt(value['source_files'], value['authority']))
+        for changed in ('format', 'mode', 'sources', 'root_commit', 'server_commit', 'missing-binding'):
+            altered = copy.deepcopy(value)
+            if changed == 'format':
+                altered['format'] = 3
+            elif changed == 'mode':
+                del altered['mode']
+            elif changed == 'sources':
+                del altered['source_files'][api.SERVER_STARTUP + '/build.py']
+                altered['source_digest'] = api.sha256(api.encoded(altered['source_files']))
+            elif changed == 'missing-binding':
+                del altered['server_startup']
+            else:
+                altered['server_startup'][changed] = '0' * 40
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                api.validate_contract(altered)
+        with self.assertRaises(ValueError):
+            api.source_names(False, server_startup=True)
+
+    def test_server_startup_compact_binding_requires_both_binaries_and_full_inventory_digest(self):
+        for changed in ('inventory', 'receipt', 'runtime', 'production', 'fixture', 'extra', 'size', 'digest'):
+            binding = contract(True, server_startup=True)['server_startup']
+            if changed in ('inventory', 'receipt', 'runtime'):
+                del binding[{'inventory': 'build_inventory', 'receipt': 'build_receipt',
+                             'runtime': 'runtime_manifest'}[changed]]
+            elif changed in ('production', 'fixture'):
+                del binding['binaries']['darlingserver' if changed == 'production' else 'server-startup-test']
+            elif changed == 'extra':
+                binding['binaries']['../unbound'] = binding['binaries']['darlingserver']
+            elif changed == 'size':
+                binding['build_inventory']['bytes'] = api.MAX_SERVER_INVENTORY + 1
+            else:
+                binding['source_digest'] = 'HEAD'
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                api.validate_server_binding(binding)
+
+    def test_server_payload_binds_receipt_executables_and_copied_runtime(self):
+        with tempfile.TemporaryDirectory(prefix='server-payload-contract-') as temporary:
+            directory = Path(temporary)
+            value = contract(True, server_startup=True)
+            build = server_payload(directory, value)
+            binding = value['server_startup']
+            payload = api.server_runtime_matches(binding, directory, value['runtime_files'])
+            self.assertEqual(set(payload), set(api.SERVER_BINARIES) | {'build-receipt.json', 'runtime.json'})
+            with self.assertRaises(ValueError):
+                api.server_runtime_matches(binding, directory, {})
+            original = (directory / 'darlingserver').read_bytes()
+            (directory / 'darlingserver').write_bytes(original + b'changed')
+            with self.assertRaises(ValueError):
+                api.server_payload(binding, directory)
+            (directory / 'darlingserver').write_bytes(original)
+            # Even a digest-bound receipt cannot turn a stub or different build
+            # identity into the required actual native Server closure.
+            for changed in ('stubs', 'root_commit', 'build_inventory', 'fixture'):
+                altered = copy.deepcopy(build)
+                if changed == 'stubs':
+                    altered['stubs'] = True
+                elif changed == 'root_commit':
+                    altered['root_commit'] = '0' * 40
+                elif changed == 'build_inventory':
+                    altered['build_inventory']['sha256'] = '0' * 64
+                else:
+                    altered['binaries']['server-startup-test']['packaged']['sha256'] = '0' * 64
+                raw = api.encoded(altered)
+                (directory / 'build-receipt.json').write_bytes(raw)
+                changed_binding = dict(binding, build_receipt={'bytes': len(raw), 'sha256': api.sha256(raw)})
+                with self.subTest(changed=changed), self.assertRaises(ValueError):
+                    api.server_payload(changed_binding, directory)
+
+    def test_server_join_cannot_be_inferred_from_six_component_joins(self):
+        value = contract(True, server_startup=True)
+        native = receipt(value)
+        for flag in (None, False, 0, 1):
+            altered = dict(native)
+            if flag is not None:
+                altered['server_startup_joined'] = flag
+            with self.subTest(flag=flag), self.assertRaises(ValueError):
+                api.verify_native(altered, value)
+        old = contract(True)
+        with self.assertRaises(ValueError):
+            api.verify_native(dict(receipt(old), server_startup_joined=True), old)
+        blocked = dict(native, status='blocked', server_startup_joined=False,
+                       **{key: False for key in api.AUTHORITY_OUTCOMES})
+        api.verify_native(blocked, value)
+        proof = {'contract-control': 'validation-must-run'}
+        verifier = Mock()
+        with patch.object(api, 'load', return_value=verifier):
+            api.verify_native(dict(native, server_startup_joined=True,
+                                   authority={'server_startup': proof}), value)
+        verifier.validate_result.assert_called_once_with(proof, value['server_startup'])
+
     def test_openssl_static_closure_preserves_named_archive_order_and_repeats(self):
         # Ubuntu 26.04 libcrypto.pc uses GNU's named static archive form; the
         # pinned pkg-config crate's rustc-link-arg for it is not transitive.
