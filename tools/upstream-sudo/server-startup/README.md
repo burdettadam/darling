@@ -49,10 +49,11 @@ VM runtime packer carries the library union; it must include every entry in
 `runtime_executed=false`, `darwin_guest_qualified=false` and
 `launchd_qualified=false`.
 
-The seven `test-build.py` controls check source and dependency refusals, including
+The nine `test-build.py` controls check source and dependency refusals, including
 dirty sources, moved gitlinks, untracked consumed headers, project symlinks that
 escape the checkout, missing component repositories, and canonical generated
-paths containing lexical parent components. These are metadata
+and system paths containing lexical parent components. A header-only Makefile repository
+must retain its exact gitlink without being mistaken for a CMake project. These are metadata
 tests, not native runtime evidence.
 
 ## Fixture and outer supervisor

@@ -19,7 +19,7 @@ python3 -I -B tools/upstream-sudo/composefs-backing/recover-server.py \
   --expected-vm-tests 27 \
   --expected-startup-tests 48 \
   --expected-server-tests 11 \
-  --expected-build-tests 7 \
+  --expected-build-tests 9 \
   --expected-coordinator-checks 71 \
   --expected-startup-filesystem-checks 18
 ```

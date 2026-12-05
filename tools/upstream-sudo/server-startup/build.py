@@ -31,6 +31,7 @@ SOURCE_ROOTS = ('CMakeLists.txt', 'cmake', 'basic-headers', 'src/include', 'src/
                         'sys/_types', 'sys/_pthread', 'sys/_types.h', 'sys/appleapiopts.h'))
 SOURCE_REPOSITORIES = ('', 'src/external/darlingserver', 'src/external/bootstrap_cmds',
                        'src/external/xnu', 'src/external/libpthread')
+CMAKE_REPOSITORIES = ('', 'src/external/darlingserver', 'src/external/bootstrap_cmds')
 ENVIRONMENT = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
                'LC_ALL': 'C', 'LANG': 'C', 'TZ': 'UTC'}
 
@@ -73,7 +74,9 @@ def source_inventory(checkout):
     repositories = {}
     for relative in SOURCE_REPOSITORIES:
         repository = checkout / relative
-        require((repository / 'CMakeLists.txt').is_file(), 'missing materialized source: ' + str(repository))
+        require(repository.is_dir(), 'missing materialized source: ' + str(repository))
+        if relative in CMAKE_REPOSITORIES:
+            require((repository / 'CMakeLists.txt').is_file(), 'missing CMake source: ' + str(repository))
         require(Path(git(repository, 'rev-parse', '--show-toplevel')).resolve() == repository.resolve(),
                 'component is not its own materialized repository: ' + str(repository))
         require(git(repository, 'status', '--porcelain', '--untracked-files=no') == '',
@@ -146,7 +149,10 @@ def dependency_inventory(checkout, build, sources):
                 generated[str(resolved.relative_to(build))] = regular(resolved)
             else:
                 resolved = path.resolve(strict=True)
-                system[str(path)] = {'resolved_path': str(resolved), **regular(resolved)}
+                # Clang commonly spells libstdc++ headers through gcc/../../..
+                # paths. Both live verification and offline recovery consume
+                # canonical absolute keys for the actual system header bytes.
+                system[str(resolved)] = {'resolved_path': str(resolved), **regular(resolved)}
     for pattern in ('CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json',
                     '**/link.txt', '**/flags.make', '**/build.make', '**/DependInfo.cmake',
                     'build-mig', 'src/startup/rtsig.h', 'src/include/darling-config.h',

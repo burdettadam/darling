@@ -33,7 +33,10 @@ class SourceClosure(unittest.TestCase):
             git(repository, 'init', '-q')
             git(repository, 'config', 'user.name', 'Native closure test')
             git(repository, 'config', 'user.email', 'closure-test@example.invalid')
-            write(repository / 'CMakeLists.txt', '# source-inventory fixture only\n')
+            # Root XNU is a source/header provider with a Makefile, not a
+            # CMake project. Do not let synthetic fixtures hide that boundary.
+            marker = 'Makefile' if relative == 'src/external/xnu' else 'CMakeLists.txt'
+            write(repository / marker, '# source-inventory fixture only\n')
             if relative == 'src/external/darlingserver':
                 for source in ('src/server.cpp', 'src/process.cpp', 'src/thread.cpp', 'duct-tape/src/init.c',
                                'tests/host/server_startup_test.cpp'):
@@ -72,6 +75,13 @@ class SourceClosure(unittest.TestCase):
         self.assertEqual(sources['files'][build.SDK_INCLUDE + 'mach/message.h']['kind'], 'symlink')
         self.assertEqual(len(sources['repositories']), len(build.SOURCE_REPOSITORIES))
 
+    def test_header_only_repository_needs_no_cmake_project(self):
+        self.assertFalse((self.root / 'src/external/xnu/CMakeLists.txt').exists())
+        sources = build.source_inventory(self.root)
+        self.assertIn('src/external/xnu/Makefile', sources['files'])
+        self.assertEqual(sources['repositories']['src/external/xnu']['commit'],
+                         git(self.root / 'src/external/xnu', 'rev-parse', 'HEAD'))
+
     def test_dirty_compiler_source_refused(self):
         write(self.root / 'src/external/darlingserver/src/server.cpp', '// changed\n')
         with self.assertRaisesRegex(RuntimeError, 'dirty'):
@@ -99,6 +109,16 @@ class SourceClosure(unittest.TestCase):
         result = build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
         self.assertEqual(list(result['generated_inputs']), ['include/rpc.h'])
         self.assertEqual(result['generated_inputs']['include/rpc.h'], build.regular(directory / 'include/rpc.h'))
+
+    def test_system_parent_components_are_canonical(self):
+        system = Path(self.temporary.name) / 'system'
+        (system / 'gcc/version').mkdir(parents=True)
+        header = system / 'include/cxx.h'
+        write(header, '// native compiler system-header fixture\n')
+        directory = self.dependencies(system / 'gcc/version/../../include/cxx.h')
+        result = build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
+        self.assertEqual(result['system_inputs'], {
+            str(header): {'resolved_path': str(header), **build.regular(header)}})
 
     def test_project_symlink_escape_refused(self):
         target = Path(self.temporary.name) / 'outside.h'

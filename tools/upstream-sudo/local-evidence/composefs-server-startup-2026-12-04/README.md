@@ -27,6 +27,24 @@ Both upstream repositories contain the exact already-recorded commits,
 tracked `.gitmodules` change. Server/XNU still use the existing fork URLs.
 This failure is not a native runtime result and is not treated as a passed test.
 
+## Real-tree build inventory review
+
+After the exact header repositories were materialized, the first local full
+inventory refused XNU because it incorrectly required every repository to have
+a `CMakeLists.txt`. XNU is a Makefile/header provider. The
+[original refusal](local/server-source-inventory-real-tree-60f64dfd8de7.log.json)
+is preserved. CMake markers are now required only for actual CMake participants;
+every header provider still requires its own repository, exact gitlink and clean
+tracked state. No source check was overridden to run the inventory.
+
+Generated and system dependency paths are also canonicalized, so Clang's
+legitimate `..` spellings cannot create a build receipt that the offline path
+verifier must reject. The separate
+[final focused receipt](local/server-startup-build-controls-system-path.json)
+records **9 passing controls** with stable before/after adapter source hashes.
+The intermediate eight-control receipt and log remain beside it. These controls
+do not execute or qualify the Server.
+
 ## Preserved local evidence
 
 [The local receipt](local/checks.json) records the logs, counts and binary hash.
