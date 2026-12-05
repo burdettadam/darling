@@ -20,8 +20,8 @@ Description: Extra components for Darling
 Package: darling-core
 Architecture: all
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${macho:Depends}, darling-core-native (= ${source:Version}), xdg-user-dirs
-Breaks: darling-system (<< ${source:Version})
-Replaces: darling-system (<< ${source:Version})
+Breaks: darling-system (<< ${source:Version}), darling-cli-gui-common (<< ${source:Version})
+Replaces: darling-system (<< ${source:Version}), darling-cli-gui-common (<< ${source:Version})
 Description: Darling core components
  Core components of Darling. The Mach-O binaries are universal (i386, x86_64
  and arm64), so this package is the same for every host architecture.
@@ -62,7 +62,7 @@ Conflicts: darling-gui, darling-gui-stubs
 
 Package: darling-cli-gui-common
 Architecture: all
-Depends: ${shlibs:Depends}, ${misc:Depends}, ${macho:Depends}, darling-system
+Depends: ${shlibs:Depends}, ${misc:Depends}, ${macho:Depends}, darling-system, darling-core (>= ${source:Version})
 Description: Darling CLI and GUI common components
  Components of Darling that are shared between the CLI and GUI components
 

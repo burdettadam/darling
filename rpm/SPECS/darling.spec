@@ -92,6 +92,8 @@ Summary:    Darling core components
 Group:      Utility
 BuildArch:  noarch
 Requires:   darling-core-native = %{version}-%{release} xdg-user-dirs
+# The D-Bus wrapper moved here from cli-gui-common; older packages still own it.
+Conflicts:  darling-cli-gui-common < %{version}-%{release}
 
 %description core
 Core components of Darling
@@ -127,7 +129,7 @@ libffi built for use within Darling
 Summary:    Darling CLI and GUI common components
 Group:      Utility
 BuildArch:  noarch
-Requires:   darling-system
+Requires:   darling-system darling-core >= %{version}-%{release}
 
 %description cli-gui-common
 Components of Darling that are shared between the CLI and GUI components

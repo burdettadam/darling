@@ -116,6 +116,18 @@ class SpecParsed(unittest.TestCase):
         self.assertFalse([r for r in aarch64 if '(x86-' in r], aarch64)
         self.assertIn('glibc-devel(aarch-64)', aarch64)
 
+    def test_dbus_wrapper_package_transition(self):
+        fields = self.rpmspec('x86_64', '-q', '--qf',
+                             '%{name}|%{version}-%{release}|'
+                             '[%{CONFLICTNAME}:%{CONFLICTFLAGS:depflags}:%{CONFLICTVERSION},]|'
+                             '[%{REQUIRENAME}:%{REQUIREFLAGS:depflags}:%{REQUIREVERSION},]\n')
+        packages = {name: (version, conflicts.split(','), requires.split(','))
+                    for name, version, conflicts, requires in (line.split('|') for line in fields)}
+        version, conflicts, _ = packages['darling-core']
+        self.assertIn('darling-cli-gui-common:<:' + version, conflicts)
+        version, _, requires = packages['darling-cli-gui-common']
+        self.assertIn('darling-core:>=:' + version, requires)
+
 
 SONAME = 'libwrapped.so.9'
 
@@ -304,6 +316,8 @@ class SpecBuiltWithStub(unittest.TestCase):
                         continue
                     name, _, version = line.partition(' ')
                     wanted = line.replace('  ', ' ').strip() if version.strip() else name
+                    # Every local fixture package has the same EVR; equality also satisfies >=.
+                    wanted = wanted.replace(' >= ', ' = ')
                     self.assertIn(wanted, provided, '%s: %s requires %s' % (target, rpm.name, wanted))
 
     def dependencies(self, rpm, kind):

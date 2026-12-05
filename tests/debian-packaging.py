@@ -96,6 +96,27 @@ class Packaging(unittest.TestCase):
         self.assertEqual({name for name, arch in packages.items() if arch != 'all'},
                          {'darling-core-native'})
 
+    def test_core_dbus_package_transition(self):
+        # Resolve the real control template as dpkg will when building the packages.
+        controls = {}
+        for package in ('darling-core', 'darling-cli-gui-common'):
+            staging = self.root / 'debian' / package
+            staging.mkdir(exist_ok=True)
+            result = self.run_command('dpkg-gencontrol', '-p' + package, '-P' + str(staging),
+                                      '-Vshlibs:Depends=', '-Vmisc:Depends=', '-Vmacho:Depends=', '-O')
+            self.assertEqual(result.returncode, 0, result.stdout)
+            controls[package] = dict(line.split(': ', 1) for line in result.stdout.splitlines()
+                                     if ': ' in line and not line.startswith(' '))
+        core = controls['darling-core']
+        common = controls['darling-cli-gui-common']
+        # Core takes over the wrapper from older packages; upgrading the old owner
+        # first must also require a core version that now supplies the wrapper.
+        for field in ('Breaks', 'Replaces'):
+            self.assertIn('darling-cli-gui-common (<< ' + core['Version'] + ')',
+                          core[field].split(', '))
+        self.assertIn('darling-core (>= ' + common['Version'] + ')',
+                      common['Depends'].split(', '))
+
 
 if __name__ == '__main__':
     if not (shutil.which('dh_install') and shutil.which('dh_makeshlibs')):
