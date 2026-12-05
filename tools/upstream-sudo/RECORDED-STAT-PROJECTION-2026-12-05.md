@@ -17,4 +17,25 @@ headers with their primitive types mapped on Linux x86_64. No ARM64/32-bit
 guest, complete SDK, full Mach-O build or Composefs VM is executed. Public
 stat, statfs, getattrlist, sequential delivery and sudo remain unqualified.
 
-Focused native validation pending.
+## Verified native result
+
+[Run 47580915932](https://github.com/burdettadam/darling/actions/runs/47580915932), attempt 1,
+job `145864919809`, completed successfully at root `54ba9490a9b8792a69d078032711cbe63e81d02f`, tree
+`c7edff876d39dc896ccdd6eb2c4cfeee791d583c`. All job steps passed: **24/24 recorded-stat projection
+checks**, 39/39 counted memory and 172/172 adapter controls. The actual
+selected source identities and clean worktrees were verified. The
+[verification receipt](local-evidence/recorded-stat-projection-2026-12-05/hosted-attempt-1/verification.json)
+and [decoded job log](local-evidence/recorded-stat-projection-2026-12-05/hosted-attempt-1/job.log)
+preserve the exact outcome. No new full guest or mounted authority execution
+is implied. The source compiles both layout projection bodies in the x86_64
+host fixture; it does not qualify the full SDK or 32-bit/ARM64 guest layouts.
+
+## Remaining join
+
+Provide policy-selected complete guest values from the same admitted object,
+including a consistent logical device allocation, the read-only object ordinal
+within its exact canonical identity domain, explicit guest timestamps and
+creation-time availability, block accounting, flags and file generation.
+Coordinate the identity with statfs and getattrlist. A missing field must
+not be synthesized to make the converter succeed. No production activation
+or public managed routing before the composed guest contract is established.

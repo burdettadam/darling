@@ -115,6 +115,13 @@ are complete. The current state is:
    both tested identities. Public device/inode projection, sequential/vector
    cancellation and the actual guest remain independent gates.
 
+8. **Checked recorded stat conversion: native controls passed.**
+   The dormant regular-file converter rejects missing source groups and
+   narrowing, handles both selected inode layouts, and requires birth time
+   for the wide layout. [Projection results](RECORDED-STAT-PROJECTION-2026-12-05.md)
+   document the explicit-field contract; no complete guest metadata policy
+   or public stat ABI is qualified.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and
