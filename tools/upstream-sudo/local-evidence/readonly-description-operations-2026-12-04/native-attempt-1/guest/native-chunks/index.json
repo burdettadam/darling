@@ -1,0 +1,36 @@
+{
+  "chunk_bytes": 65536,
+  "chunks": [
+    {
+      "bytes": 65536,
+      "file": "part-0000.txt",
+      "offset": 0,
+      "sha256": "33b3cc05c0d027e88f95e2f6bf88272c23f4d499f6f0b7b9fd83deb58c309403"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0001.txt",
+      "offset": 65536,
+      "sha256": "9e520d71e41310dba5e8699ec7fa6b5b526911b755475cefe6a440077e4ffb79"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0002.txt",
+      "offset": 131072,
+      "sha256": "1f3a67642b0b702bc017c4fcc0fc2e76a10ce1150e565ef1441f8a96dba026b0"
+    },
+    {
+      "bytes": 48817,
+      "file": "part-0003.txt",
+      "offset": 196608,
+      "sha256": "8b833abf69d044665a20897d95fd77424afd0203bc0c5088628f3a30f5354609"
+    }
+  ],
+  "encoding": "ascii-json",
+  "file": {
+    "bytes": 245425,
+    "sha256": "9d74855b1baf4a00180ce9100472fa9215d8c960cd40e88bcaa1c480b7b898e5"
+  },
+  "format": 1,
+  "kind": "darling-composefs-ascii-json-chunks"
+}

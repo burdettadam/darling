@@ -2,8 +2,9 @@
 
 This directory preserves the focused controls for the shared read-only
 description operations and dormant XNU adapter. The separate actual native
-Server/VM gate is pending at the enclosing source checkpoint. Nothing here
-qualifies public Darwin file calls, production selection, guest execution or sudo.
+Server/VM gate now passes in [native attempt 1](native-attempt-1/README.md).
+Local logs retain their focused scope. No result qualifies public Darwin file
+calls, production selection, guest execution or sudo.
 
 `local-evidence.json` records original paths, byte counts and SHA-256 for all 23
 copied logs and metadata files. The final Server and XNU source trees are pinned

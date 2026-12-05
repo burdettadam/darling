@@ -5,7 +5,7 @@ This roadmap follows the inspected Darling and darlingserver source on
 decision. **Public Darwin descriptor routing and production selection remain
 disabled. Unchanged upstream sudo remains NOT_QUALIFIED.**
 
-## Completed source milestone; native qualification pending
+## Completed native milestone
 
 The source now implements **shared sequential read, seek, recorded description
 status, file-status flags and explicit descriptor classification**, alongside
@@ -28,44 +28,77 @@ memory handling or syscall cancellation semantics. No public wrapper calls it.
 Every unknown FIFO object is conservatively refused, including read and
 read/write endpoints; ordinary pipe routing remains a public-activation gate.
 
-Focused local controls pass, and the actual native Server fixture has been
-extended to call the unchanged production adapter through generated RPCs.
-**The new composed native Server/VM run and frozen-source recovery are pending
-at this source checkpoint.** Fixture assertions and receipt fields describe the
-required execution; they are not a completed result. Preserve the prior passing
-transport evidence separately. See the
+The source-only checkpoint was followed by successful native
+[run 47480654679, attempt 1](https://github.com/burdettadam/darling/actions/runs/47480654679)
+and frozen-source recovery. The actual Server/VM fixture reports **323 checks,
+30 read-only transport observations, 16 startup cases and seven joined
+components**. Its compiled closure includes the unchanged production adapter C
+source and header. The
+[verification receipt](local-evidence/readonly-description-operations-2026-12-04/native-attempt-1/verification.json)
+has SHA-256
+`995c69e7d4648d08888274c767cc7b2b35ed98f0c2ee19806c373ab7e9f4f85e`.
+See the [completed operations report](COMPOSEFS-READONLY-OPERATIONS-2026-12-04.md)
+for executed revisions and build evidence; the
+[earlier transport qualification](COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md)
+remains separate historical evidence. This native run uses the Linux fixture
+provider; it does not execute Mach-O code or the XNU guest provider. See the
 [adapter contract and controls](../../src/external/xnu/darling/tests/readonly-descriptor/README.md).
 
-## Next milestone sequence
+## Next development streams
 
-1. **Qualify the exact composed native source.** Freeze the root, server and XNU
-   revisions, build both native executables, run the existing Server/VM profile
-   and recover its frozen source/compiled-input evidence. Require the new
-   shared-operation and adapter observations alongside the original startup,
-   credential, alias and retirement cases. Keep public guest and production
-   qualification flags false; record an executed result only after it exists.
-2. **Complete the public read-only descriptor contract while routing stays
-   dormant.** Develop guest memory/result delivery, full recorded metadata and
-   open/path semantics, and ordinary native descriptor classification through
-   the shared layers below. These bounded implementation areas can proceed in
-   parallel. The private 4096-byte RPC limit is not the public read-count
-   contract, and a server-committed cursor update is not a completed guest copy.
-3. **Establish a source-bound initial Mach-O bootstrap.** Connect an owned
-   initial guest probe to the actual selected startup child and existing loader
-   registration. Bind the initial image and required loader/runtime inputs to
-   the selected candidate. Preserve image validation, signing checks, stack
-   construction, captured child identity and native confinement. The current
-   normal startup and image restrictions below must be resolved explicitly.
-4. **Execute one coherent public guest profile.** Through public APIs, open a
-   declared regular file, inspect its guest metadata, read sequentially and
-   positionally, seek, share state through aliases, exercise flags and close,
-   and verify permission denial and terminal managed refusals. Include the
-   relevant memory, cancellation, native descriptor and cleanup controls before
-   activating the supported operation set. Do not let untouched operations
-   expose the lease's inert-pipe behavior.
+The native gate above is complete. The following bounded source work can proceed
+in parallel while public routing remains dormant:
 
-This first Mach-O profile is a proposed bounded qualification target. It does
-not establish general application installation, writable prefixes, descriptor
+1. **Counted guest memory delivery, then positional reads.** First implement a
+   shared lower-level copy primitive around native `process_vm_readv` /
+   `process_vm_writev` that preserves the actual byte count. Existing
+   `sq_copyin` / `sq_copyout` in XNU emulation
+   `src/xnu_syscall/mach/impl/mach_sq.c` and
+   Server `Process::_readOrWriteMemory` in `src/process.cpp` report only complete
+   transfer success. Preserve those callers' complete-object contract; a failed
+   copy can already have changed a destination prefix, as the Server
+   `tests/host/process_memory_test.cpp` demonstrates. Qualify bounded positional
+   delivery first, with zero-length, inaccessible-page and positive-short-copy
+   controls. Audit the current `int len` read/pread declarations, dispatch and
+   result widths before claiming public count support. Sequential cursor commit,
+   partial delivery, cancellation and restart ordering remain a separate design
+   and acceptance gate; a later copy cannot undo an already committed cursor.
+2. **Positive ordinary-pipe provenance.** The proposed next slice is a
+   Process-owned record of ordinary pipes created by the Server, permitting
+   native classification only through that owned provenance. This is
+   **unimplemented and requires native controls**. An identity-only pin must
+   establish that tracking cannot retain a reader/writer in a way that delays
+   EOF or suppresses `EPIPE`, including alias close, descriptor reuse and Process
+   retirement. Unknown FIFO objects and imported `SCM_RIGHTS` FIFO endpoints
+   remain terminal refusals; matching an untrusted FIFO or receiving a
+   classification error never permits native fallback.
+3. **Source-bound initial Mach-O bootstrap.** Build the existing production
+   `COMPONENTS=core`, Mach-O-enabled, x86-64 graph: matching `mldr`, dyld,
+   libSystem/libsystem_kernel, linker and signer. Build and sign the existing
+   `tools/upstream-sudo/policy/command.c` and run its `caller` mode as the first
+   small public-credential probe. Reuse `darling-clang` and the matching-runtime
+   build/signing recipes, not the native-only Server CMake graph. The original
+   retained startup child must native-exec the exact loader before its first
+   check-in, preserving native credential drop, pidfd identity and confinement.
+   Bind the owned initial image and runtime closure explicitly; do not invent
+   an exec transition or reuse an inert lease as image data. Establish signing
+   enforcement through existing `SystemConfig` before Process construction,
+   then verify signed entry and invalid-image refusal. Default policy is off,
+   so a signed binary alone does not qualify enforcement. Keep the bootstrap
+   runtime separate from private selected backing roots.
+
+After these streams and the remaining metadata/open/path contracts below are
+ready, **execute one coherent public guest profile**. Through public APIs, open a
+declared regular file, inspect its guest metadata, read sequentially and
+positionally, seek, share state through aliases, exercise flags and close,
+and verify permission denial and terminal managed refusals. Include the
+relevant memory, cancellation, native descriptor and cleanup controls before
+activating the supported operation set. Do not let untouched operations
+expose the lease's inert-pipe behavior.
+
+The initial bootstrap and subsequent read-only Mach-O profiles are bounded
+qualification targets. They do not establish general application installation,
+writable prefixes, descriptor
 fork/exec inheritance, launchd, set-ID execution or sudo. Those later joins
 retain their independent implementation and acceptance gates.
 
@@ -83,7 +116,9 @@ exec admission deliberately refuse selected Composefs image replacement.
 | `src/external/darlingserver/src/call.cpp` | Selected Composefs checkout returns `EOPNOTSUPP` before mutating the exec listener. |
 | `src/external/darlingserver/src/process.cpp` | `Process::noteExecCheckout` refuses a selected startup filesystem before publishing an exec attempt. |
 | `src/external/darlingserver/src/process-startup-filesystem.cpp` | First attachment belongs to the retained original native child; fork children and already-replaced images cannot obtain a fresh selected root/table through check-in. |
-| `src/startup/mldr/mldr.c` | Initial registration and managed exec are distinct. Inherited executable input must be a native read-only regular descriptor; initial images and dyld still have their existing pathname route. |
+| `src/startup/mldr/mldr.c` | Initial registration and managed exec are distinct. The existing exec-image carrier is rejected without its exec transition; initial images and dyld still use pathnames. An independently owned initial-image contract must retain the existing regular-file/signing checks. |
+| `src/external/darlingserver/src/system-config.cpp` and `src/external/darlingserver/src/process.cpp` | Signing defaults to off; the initial Process snapshots current policy and permits its initial image registration. Apply enforcement before constructing that Process. |
+| `cmake/darling_parse_components.cmake`, `src/CMakeLists.txt` and `tools/upstream-sudo/darling-clang` | Existing core runtime selection and source-SDK/matching-library cross-build route; the native Server fixture does not build this Mach-O closure. |
 
 An inert pipe writer lease cannot satisfy the loader's native regular-file,
 read-access and seek requirements. Do not pass it as an executable image or
@@ -156,7 +191,11 @@ above. Atomic close-on-exec reception and private adoption are implemented;
 public per-alias descriptor behavior and limits remain to be integrated. Keep
 internal transport reads/closes on their native path so a future filesystem
 adapter cannot recursively route its own IPC. Preserve the earlier paused
-acknowledgment implementation.
+acknowledgment implementation unchanged. It currently waits through
+`sys_read_nocancel` in `src/linux_premigration/resources/dserver-rpc-defs.c`.
+Work on that native-only acknowledgment path remains paused. Resolving it is a
+separate activation dependency; public read routing must not be enabled while
+it could intercept that call.
 
 Preserve the wrappers' cancellation split and native-to-Darwin errno conversion.
 Establish guest input/output-memory handling and partial-transfer behavior before
@@ -165,11 +204,13 @@ limits to newly received leases and retain per-alias descriptor flags.
 
 ## Gates before public activation
 
-- Establish fault-safe guest input/output-memory handling, cancellation and
-  partial progress for public counts, including counts larger than one private
-  RPC. Specify what the caller observes when a sequential operation commits
-  before its reply or output copy fails. Do not retry a possibly committed
-  operation automatically or use trusted-buffer `memcpy` as guest copyout.
+- Establish counted, fault-safe guest input/output-memory handling and qualify
+  positional delivery before public sequential reads. Preserve the wrappers'
+  `CANCELATION_POINT` / `LINUX_SYSCALL_C` split and audit their current `int len`
+  ABI before supporting counts beyond one private RPC. Specify cursor commit,
+  delivered bytes and caller-visible interruption together, including lost
+  replies or failed output copies. Do not automatically retry a possibly
+  committed operation or use trusted-buffer `memcpy` as guest copyout.
 - Specify complete guest `stat` identity, timestamps, blocks, flags, and layout
   conversion. The current recorded tuple is not a Darwin stat structure; pipe
   attributes and native-owner substitution do not supply those guest fields.

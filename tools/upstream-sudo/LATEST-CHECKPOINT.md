@@ -11,27 +11,53 @@ acceptance-ledger validation as a routine gate.
 ## Current continuation
 
 The [shared read-only operations and dormant Darwin adapter](COMPOSEFS-READONLY-OPERATIONS-2026-12-04.md)
-are implemented and pass focused local controls. The root selects Server
+**pass their actual native Server/VM gate and frozen-source recovery**.
+The new operations share the existing server-owned cursor and flags. The actual
+XNU adapter is compiled unchanged as native C and executed through real
+generated RPCs and authenticated Process/Thread state.
+
+[Run 47480654679](https://github.com/burdettadam/darling/actions/runs/47480654679),
+attempt 1, job `145550527380`, executed root
+`91e138a75a09ab671db775e60518f7a95e25ee99`, tree
+`843dfde6a0842a1f0abe4ff648ceb14c657e36fe`, selecting Server
 `aeda684071f268654ea6877ef01f32ea3acfc3e0`, tree
 `f223058175ee6c1183e87ced2372ffdd5795675c`, and XNU
 `55a8753bc9a8580f121e6eab9ba9a444f536e9c6`, tree
 `64a23f7091414cf6ce44520666e0ae8bc7045084`.
 
-The combined native Server/VM gate is pending for this source checkpoint.
-The real fixture compiles the actual dormant adapter and requires 30 read-only
-observations, including shared read/seek/status/flags and explicit classification.
-Recovery requires the actual compiled adapter source/header. Local controls pass
-11 generator tests, 282 client, 4 missing-provider, 131 handler/reply, 24 queue,
-24 dispatch, 346 Process, 218 open-description, 148 existing RPC and 65 adapter
-checks, plus 14 root receipt, 24 recovery and two exact include-mapping tests.
+The native fixture passes **323 assertions**, all **30 read-only observations**,
+all **16 earlier startup cases**, all **seven component joins** and the required
+cleanup/GC boundaries. All 32 sibling access denials remain valid. Both native
+executables build with identical effective settings for 39 shared Server
+translation units; the adapter is an additional C target.
 
-The [next milestone](READONLY-DESCRIPTOR-NEXT.md) completes the public guest
-descriptor boundary and a selected initial Mach-O probe. It must address the
-existing selected exec guard and loader-image contract, guest-memory/cancellation,
-complete metadata and open policy, ordinary-pipe routing and the other descriptor
-operations. Production selection remains disabled; the full guest ledger stays
-**9 passed / 10 failed / 5 not run**. Public Darwin files, fork/exec inheritance,
-launchd/Mach-O execution and unchanged sudo remain unqualified.
+CI passes with no skips: **27 VM, 48 startup, 14 Server, 29 build, 11 dependency,
+19 source-FD tests, 71 coordinator and 18 startup-filesystem assertions**.
+Recovery verifies 9,229 tracked source entries and 840 compiled project inputs,
+including the exact adapter source/header. The
+[verification receipt](local-evidence/readonly-description-operations-2026-12-04/native-attempt-1/verification.json)
+has SHA-256
+`995c69e7d4648d08888274c767cc7b2b35ed98f0c2ee19806c373ab7e9f4f85e`.
+The run passed on its first attempt; its full log was fetched once. The
+[evidence index](local-evidence/readonly-description-operations-2026-12-04/README.md)
+preserves local successes/failures and lossless native inventories.
+
+**Next: public guest boundaries and initial Mach-O startup.** The
+[next milestone](READONLY-DESCRIPTOR-NEXT.md) describes parallel counted
+guest-memory delivery, ordinary-pipe provenance, complete metadata/open policy
+and a source-bound initial loader/runtime fixture. The existing selected exec
+guard, paused acknowledgment path and descriptor ownership boundaries remain.
+Production selection stays disabled; the full guest ledger remains
+**9 passed / 10 failed / 5 not run**. Public Darwin file operations, fork/exec
+inheritance, launchd/Mach-O execution and unchanged sudo remain unqualified.
+The successful adapter join uses the native provider, not the XNU guest S2C
+runtime.
+
+Completed source publication journals are `publish-readonly-operations-server`,
+`publish-readonly-operations-xnu` and `publish-readonly-operations-root` under
+`/workspace/scratch/0f3db3f6377a`. Do not replay completed steps. The native test
+branch retains the executed root above; subsequent results commits do not
+replace that source.
 
 ### Previous verified native descriptor transport
 
@@ -537,8 +563,8 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `09a4e608eaf30e23016674e04bf10a35e56ce273` |
-| `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `aeda684071f268654ea6877ef01f32ea3acfc3e0` |
+| `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `55a8753bc9a8580f121e6eab9ba9a444f536e9c6` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 | `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
 | `burdettadam/darling-liblzma` | `work/producer-guest-metadata` | `5571a7bf2915eb43165e84d53cd298041dc6b7a1` |
@@ -546,7 +572,7 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 The preceding root merge `d2bcdc2952c672c79e80bd7aca70e7c6eb4ce120` combined
 upstream `master` at `1afb443bc60b6fdcc67ec8afbbdad891d7226462`
 with first parent `db8e943651d6d0407481b6401b5c73d8870c0de5`. The server's preceding
-merge, and the current XNU and Libinfo commits, preserve both ordered parents
+merge, and the preceding XNU and Libinfo merge commits, preserve both ordered parents
 from their respective upstream `main` merges. Libutil selects
 `423b1cc3da30228714511ba1deca8d228401a697`,
 whose tree equals the prior PTY fix. PCRE remains

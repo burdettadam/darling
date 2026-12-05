@@ -18,11 +18,14 @@ and through the actual dormant XNU adapter, including real SCM_RIGHTS writer
 leases and native close/dup lifetime. These are internal native routes, not a
 public Darwin descriptor ABI or Darwin runtime qualification.
 
-**The expanded read/seek/status/flags/classification profile below is implemented;
-its native CI run has not yet been executed.** The earlier positional-read
-transport's native results remain in
-[the transport report](../COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md). That report
-does not qualify the new operations or the newly joined XNU adapter.
+**The expanded read/seek/status/flags/classification profile passes its actual
+native CI run and frozen-source recovery.** [Run 47480654679](https://github.com/burdettadam/darling/actions/runs/47480654679)
+executes all 323 Server assertions and all 30 read-only observations. The
+[operations report](../COMPOSEFS-READONLY-OPERATIONS-2026-12-04.md) records exact
+source and evidence bindings. The earlier positional-read transport's native
+results remain separately preserved in
+[the transport report](../COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md).
+The native adapter join does not execute the XNU guest receive/S2C provider.
 
 ## Build
 

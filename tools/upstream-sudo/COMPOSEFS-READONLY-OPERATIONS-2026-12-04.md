@@ -3,8 +3,8 @@
 4 December 2026, America/Denver. This increment completes the shared read-only
 description operations and implements the private Darwin-side adapter planned
 after the [qualified transport milestone](COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md).
-Focused local controls pass. The combined actual native Server/VM execution is
-the next gate; this source checkpoint does not claim that run has passed.
+Focused local controls, the combined actual native Server/VM execution and
+frozen-source recovery all pass. The native run succeeded on its first attempt.
 **Unchanged upstream sudo remains NOT_QUALIFIED.**
 
 The root source candidate selects Server
@@ -13,8 +13,11 @@ The root source candidate selects Server
 `55a8753bc9a8580f121e6eab9ba9a444f536e9c6`, tree
 `64a23f7091414cf6ce44520666e0ae8bc7045084`.
 Both are published on the existing development branches in the user's forks.
-The root's enclosing source commit and the separate executed candidate identify
-the matching build, receipt validator and recovery implementation.
+[Run 47480654679](https://github.com/burdettadam/darling/actions/runs/47480654679),
+attempt 1, job `145550527380`, executed root
+`91e138a75a09ab671db775e60518f7a95e25ee99`, tree
+`843dfde6a0842a1f0abe4ff648ceb14c657e36fe`. The native test branch retains that
+exact executed source. This subsequent results publication does not change it.
 
 ## What changed
 
@@ -100,9 +103,44 @@ LeakSanitizer's refusal under the local ptrace environment remains preserved.
 
 The [local evidence index](local-evidence/readonly-description-operations-2026-12-04/README.md)
 binds the original logs by byte length and SHA-256, including early failures and
-their corrections. The full native build and its 29 build controls require the
-existing CI toolchain and are a separate gate. Focused host evidence does not
-qualify guest execution or public descriptor semantics.
+their corrections. The full native build and its 29 build controls also pass
+in the existing CI toolchain, as recorded below. Focused host evidence retains
+its local scope; no result qualifies public guest descriptor semantics.
+
+## Verified native execution
+
+The actual native Server fixture passes **323 assertions**, including all
+**30 read-only observations**. All **16 earlier startup cases** and **seven
+component joins** pass through the host, VM, namespace and native receipts.
+All 32 recorded same-UID sibling access denials remain valid. Required process,
+descriptor and namespace cleanup, live/retired GC and stable-input checks pass.
+
+The production Server and fixture each build from 40 Server sources; all 39
+shared translation units retain identical effective compiler settings. The
+actual XNU adapter is an additional native C static target. The observed native
+build took 70.468 seconds. CI controls pass with no skips: 27 VM, 48 startup,
+14 Server, 29 build, 11 dependency and 19 source-FD tests, followed by
+71 coordinator and 18 startup-filesystem assertions.
+
+Frozen-source recovery verifies **9,229 tracked source entries**, **840 compiled
+project inputs**, 753 generated inputs and 567 system inputs. It checks the
+exact committed adapter C source/header, generated transport and native fixture
+provider against the compiler-observed closure. Independent review confirmed
+the same source bindings and actual runtime observations.
+
+The [verification receipt](local-evidence/readonly-description-operations-2026-12-04/native-attempt-1/verification.json)
+has SHA-256
+`995c69e7d4648d08888274c767cc7b2b35ed98f0c2ee19806c373ab7e9f4f85e`.
+It reports native Server continuation, read-only descriptor transport and the
+dormant adapter as validated. Public guest syscall/routing, Mach-O, launchd,
+production-selection and fork/exec scopes remain false.
+
+The [native evidence index](local-evidence/readonly-description-operations-2026-12-04/native-attempt-1/README.md)
+preserves original receipts and independently checked lossless inventory/runtime
+chunks. The completed job log was fetched once. No run was repeated, no binary
+was downloaded or rebuilt during recovery, and the native fixture uses its
+Linux RPC provider. This does not execute or qualify the XNU guest receive/S2C
+provider.
 
 ## Remaining work toward installers and unchanged sudo
 
