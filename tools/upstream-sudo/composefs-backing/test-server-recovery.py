@@ -192,6 +192,29 @@ class ServerRecovery(unittest.TestCase):
                     path.write_bytes(raw)
         return contract, groups
 
+    def extraction_groups(self):
+        contract, groups = self.package(write=False)
+        native = {'status': 'failed', **{name: False for name in recovery.selection.OUTCOMES}}
+        guest_outputs = {'native.json': recovery.encoded(native), 'native.stderr': b'offline model\n',
+            'guest-report.json': recovery.encoded({'status': 'failed'}),
+            'sources-before.json': b'{"offline-source":true}\n', 'sources-after.json': b'{"offline-source":true}\n',
+            'tools-before.json': b'{"offline-tools":true}\n', 'tools-after.json': b'{"offline-tools":true}\n'}
+        host = {'status': 'failed', 'transport': {'files': {
+            name: {'status': 'extracted', **reference(raw)} for name, raw in guest_outputs.items()}}}
+        groups.update({'report.json': recovery.encoded(host), 'build-report.json': b'{}\n',
+            'guest-input.json': recovery.encoded(contract), 'probe-runtime.json': b'{}\n',
+            'sources-before.json': guest_outputs['sources-before.json'],
+            'sources-after.json': guest_outputs['sources-after.json'],
+            'tools-before.json': b'{"host-tools":true}\n', 'tools-after.json': b'{"host-tools":true}\n'})
+        groups.update({'guest/' + name: raw for name, raw in guest_outputs.items()})
+        return groups, guest_outputs, host
+
+    @staticmethod
+    def grouped_log(groups, inventory_separator=b'\n'):
+        return b''.join(('::group::composefs-authority-linux73/' + name + '\n').encode() + raw +
+                       (inventory_separator if name == recovery.BUILD_FILES[0] else b'\n') +
+                       b'::endgroup::\n' for name, raw in groups.items())
+
     def test_complete_git_and_build_model_has_explicit_nonexecution_scope(self):
         contract, _ = self.package()
         proof = recovery.build_evidence(self.args, contract, self.builder)
@@ -348,22 +371,8 @@ class ServerRecovery(unittest.TestCase):
             recovery.build_log_groups(log + b'::group::composefs-authority-linux73/../escape\n{}\n\n::endgroup::\n')
 
     def test_actual_extractor_keeps_all_seven_guest_outputs_unchanged(self):
-        contract, groups = self.package(write=False)
-        native = {'status': 'failed', **{name: False for name in recovery.selection.OUTCOMES}}
-        guest_outputs = {'native.json': recovery.encoded(native), 'native.stderr': b'offline model\n',
-            'guest-report.json': recovery.encoded({'status': 'failed'}),
-            'sources-before.json': b'{"offline-source":true}\n', 'sources-after.json': b'{"offline-source":true}\n',
-            'tools-before.json': b'{"offline-tools":true}\n', 'tools-after.json': b'{"offline-tools":true}\n'}
-        host = {'status': 'failed', 'transport': {'files': {
-            name: {'status': 'extracted', **reference(raw)} for name, raw in guest_outputs.items()}}}
-        groups.update({'report.json': recovery.encoded(host), 'build-report.json': b'{}\n',
-            'guest-input.json': recovery.encoded(contract), 'probe-runtime.json': b'{}\n',
-            'sources-before.json': guest_outputs['sources-before.json'],
-            'sources-after.json': guest_outputs['sources-after.json'],
-            'tools-before.json': b'{"host-tools":true}\n', 'tools-after.json': b'{"host-tools":true}\n'})
-        groups.update({'guest/' + name: raw for name, raw in guest_outputs.items()})
-        self.args.raw_log.write_bytes(b''.join(('::group::composefs-authority-linux73/' + name + '\n').encode() +
-            raw + b'\n::endgroup::\n' for name, raw in groups.items()))
+        groups, guest_outputs, host = self.extraction_groups()
+        self.args.raw_log.write_bytes(self.grouped_log(groups))
         self.args.workflow.write_bytes(b'{"offline-model":true}\n')
         with contextlib.redirect_stdout(io.StringIO()):
             recovery.extract(self.args)
@@ -374,6 +383,73 @@ class ServerRecovery(unittest.TestCase):
             self.assertEqual((self.args.work / 'guest' / name).read_bytes(), raw)
         self.assertEqual({path.relative_to(self.args.evidence).as_posix()
                           for path in self.args.evidence.rglob('*') if path.is_file()}, set(recovery.ORIGINAL_FILES))
+
+    def test_chunk_bom_timestamp_framing_preserves_exact_build_payloads(self):
+        _, groups = self.package(write=False)
+        timestamp = b'2026-12-05T02:31:45.0688137Z '
+        plain = self.grouped_log(groups)
+        stamped = b''.join(timestamp + line for line in plain.splitlines(keepends=True))
+        stamped = stamped.replace(timestamp + b'\n', b'\xef\xbb\xbf' + timestamp + b'\n', 1)
+        raw = b'\xef\xbb\xbf' + timestamp + b'runner log chunk\n' + stamped
+        self.assertEqual(recovery.build_log_groups(raw), groups)
+        self.assertEqual(recovery.transport_log(raw), 'runner log chunk\n' + plain.decode())
+
+    def test_payload_bom_and_malformed_or_repeated_prefixes_are_refused(self):
+        _, groups = self.package(write=False)
+        timestamp = b'2026-12-05T02:31:45.0688137Z '
+        for separator in (b'\xef\xbb\xbf\n', b'\xef\xbb\xbf2026-12-05T02:31:45Z\n',
+                          timestamp + timestamp + b'\n', b'\xef\xbb\xbf\xef\xbb\xbf' + timestamp + b'\n',
+                          b' ' + b'\xef\xbb\xbf' + timestamp + b'\n'):
+            with self.subTest(separator=separator):
+                with self.assertRaisesRegex(ValueError, '(payload|separator)'):
+                    recovery.build_log_groups(self.grouped_log(groups, separator))
+        changed = dict(groups)
+        changed[recovery.BUILD_FILES[0]] = changed[recovery.BUILD_FILES[0]].replace(b'{', b'{\xef\xbb\xbf', 1)
+        with self.assertRaisesRegex(ValueError, 'payload has a BOM'):
+            recovery.build_log_groups(self.grouped_log(changed))
+        changed = dict(groups)
+        changed[recovery.BUILD_FILES[0]] = timestamp + timestamp + changed[recovery.BUILD_FILES[0]]
+        with self.assertRaisesRegex(ValueError, 'repeated transport prefix'):
+            recovery.build_log_groups(self.grouped_log(changed))
+
+    def test_corrected_host_groups_keep_historical_copy_and_original_log(self):
+        groups, guest_outputs, host = self.extraction_groups()
+        prefix = b'\xef\xbb\xbf2026-12-05T02:31:45.0688137Z '
+        raw_log = self.grouped_log(groups, prefix + b'\n')
+        self.args.raw_log.write_bytes(raw_log)
+        self.args.workflow.write_bytes(b'{"offline-model":true}\n')
+        with contextlib.redirect_stdout(io.StringIO()):
+            recovery.extract(self.args)
+        self.assertEqual(self.args.raw_log.read_bytes(), raw_log)
+        extraction = recovery.read_json(self.args.work / 'extraction.json')
+        self.assertEqual(extraction['full_job_log_sha256'], recovery.sha(raw_log))
+        recovery.selection.transport(self.args, host, extraction)
+        for name in recovery.BUILD_FILES:
+            self.assertEqual((self.args.work / name).read_bytes(), groups[name])
+            self.assertEqual((self.args.evidence / name).read_bytes(), groups[name])
+        historical = self.args.work / 'historical-build-groups' / recovery.BUILD_FILES[0]
+        self.assertEqual(historical.read_bytes(), groups[recovery.BUILD_FILES[0]] + prefix)
+        for name, raw in guest_outputs.items():
+            self.assertEqual((self.args.work / 'guest' / name).read_bytes(), raw)
+        self.assertEqual({path.relative_to(self.args.evidence).as_posix()
+                          for path in self.args.evidence.rglob('*') if path.is_file()}, set(recovery.ORIGINAL_FILES))
+        with self.assertRaisesRegex(ValueError, 'fresh evidence directory'):
+            recovery.extract(self.args)
+        self.assertEqual(historical.read_bytes(), groups[recovery.BUILD_FILES[0]] + prefix)
+
+    def test_host_payload_hash_must_match_before_any_group_is_promoted(self):
+        groups, _, _ = self.extraction_groups()
+        name = recovery.BUILD_FILES[0]
+        groups[name] = groups[name].replace(b'"format":1', b'"format":2', 1)
+        raw_log = self.grouped_log(groups, b'\xef\xbb\xbf2026-12-05T02:31:45.0688137Z \n')
+        self.args.raw_log.write_bytes(raw_log)
+        self.args.workflow.write_bytes(b'{"offline-model":true}\n')
+        with contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, 'build_inventory bytes differ'):
+                recovery.extract(self.args)
+        self.assertEqual(self.args.raw_log.read_bytes(), raw_log)
+        self.assertTrue(all(not (self.args.evidence / entry).exists() for entry in recovery.BUILD_FILES))
+        self.assertFalse((self.args.work / 'historical-build-groups').exists())
 
     def test_failed_server_proof_stays_failed_and_qualification_cannot_expand(self):
         flags = {'launchd_executed': False, 'public_guest_syscalls': False,

@@ -10,66 +10,71 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
-The next milestone is implemented: `StartupFilesystem` selects either
-legacy declarations or the already-authored private Composefs context before
-Server workers and sockets start. The original waiting native child's retained
-pidfd binds first Process attachment; actual check-in calls the private adapter
-before consuming fork readiness. Repeated check-in keeps the same cwd and open
-descriptions. Attachment of other native origins, fork inheritance, public Darwin
-descriptor routing and activation remain separate boundaries; unsupported creation-mask
-import and selected-state fork/detach operations refuse explicitly.
+The selected filesystem ownership and **actual native Server continuation now
+pass**. `StartupFilesystem` establishes either legacy declarations or the captured
+private Composefs context before Server workers and sockets start. The original
+waiting child's retained pidfd binds first Process attachment. Actual check-in
+attaches before consuming fork readiness, and repeated check-in preserves cwd,
+open descriptions and shared offsets.
 
-A new native-only build and Linux 7.3 profile are being prepared to execute the
-actual Server constructor/loop with generated RPC wrappers and real registered
-Process/Thread objects. Its filesystem observations use the internal handle API;
-it does not execute launchd, Mach-O guest code or public Darwin file syscalls.
-The build binds the root/server/bootstrap/XNU/pthread source trees, generated
-inputs, tools and copied runtime closure. Full runtime proof is **pending** until
-the new run and frozen-source recovery complete. The verified selection run
-below remains the latest executed native baseline.
+[Run 47467560941](https://github.com/burdettadam/darling/actions/runs/47467560941),
+workflow attempt 1, job `145508034391`, executed root
+`af0820ee6b8c23e14b4151053bc3fafdf51e6c95`, tree
+`bb218deb2f6b5b77421f0e8dd302f6ce94160690`, and server
+`6cea720693d667e5ec55ab7be7a8c2b06beb0db1`, tree
+`a8b77f1362f13c749ff49525288369cd84f871d1`. Both native executables built;
+all 38 shared translation units had identical effective compiler settings.
+The actual Server fixture passes **249 assertions**, with real generated
+check-in/credential RPCs, Process/Thread registries, credential-denied fresh opens,
+retained reads, repeated check-in, saved-ID restoration and bounded retirement.
+All **seven joins** pass through all four receipt layers, and all **sixteen earlier
+startup lifecycle cases** remain passing. Live and retired GC preserve the
+required image/content lifetime and the other generation.
 
-The first new CI attempt, run `47462635861`, stopped before compilation because
-relative bootstrap/pthread submodule URLs resolved to unavailable public fork
-repositories. Its complete log and source-bound failure receipt are preserved
-in [the continuation evidence](local-evidence/composefs-server-startup-2026-12-04/README.md).
-The workflow now overrides only those two clone URLs to the public upstream
-repositories containing the same pinned commits. No runtime result is inferred
-from the failed checkout.
+CI controls pass with zero skips: **27 VM, 48 startup, 11 Server, 27 build,
+11 dependency and 19 source-FD tests**, plus **71 coordinator** and **18 startup
+filesystem assertions**. Frozen-source recovery verifies all 9,208 tracked
+source entries, the exact root/server gitlink, all transported files and the
+observed compiler/generated/system/runtime closure. The
+[verification receipt](local-evidence/composefs-server-startup-2026-12-04/attempt-5/verification.json)
+has SHA-256 `f0eedcf602396e2a8d6136b189f579af07218be44ce2b6699aa71ec73f5a8047`.
+See the [Server results](COMPOSEFS-SERVER-STARTUP-RESULTS-2026-12-04.md) and
+[evidence index](local-evidence/composefs-server-startup-2026-12-04/README.md).
 
-The second attempt, run `47463646466`, passed checkout, all six Python suites
-and the 71 coordinator/18 owner checks. The production Server target built,
-but fixture compilation exposed missing inherited CMake directory definitions.
-Its complete log and failure receipt are preserved alongside the first attempt.
-The adapter now derives those definitions and compares the effective compiler
-commands for every shared source before compilation. Sixteen focused controls,
-including real CMake/G++ models, pass. The next source candidate still requires
-the native execution and frozen-source recovery described in the
-[Server continuation report](COMPOSEFS-SERVER-STARTUP-RESULTS-2026-12-04.md).
+Four earlier CI attempts remain preserved: checkout URL resolution, fixture
+CMake scope, linker Make-rule parsing, and absolute MIG custom dependencies.
+The first recovery of the successful fifth run also remains preserved: an
+Actions chunk BOM/timestamp contaminated a host-group separator. A scoped
+transport parser correction passes **21 recovery controls** and the fresh
+recovery now succeeds against the original successful run. All 316 earlier
+raw-log/workflow/failed-recovery artifacts remain byte- and mtime-identical.
+The 1,938,096-byte build inventory is published losslessly in bounded chunks,
+with its independently recorded byte count and digest. Native binaries and
+generated source bytes were not recovered or rebuilt; their original observed
+hashes are preserved. No completed native run was rerun or replaced.
 
-The third attempt, run `47465188900`, passed those gates and compiled both
-native executables. All 38 shared Server translation units had identical
-compiler settings; each target contained 39 source files. Post-build inventory
-then refused a linker depfile's empty Make rule as a nonexistent filename.
-The runtime-library manifest and full failed log are preserved, but the final
-binary/build receipts were not emitted and the VM did not start. The next
-correction parses the actual dependency rules and their target working
-directories while retaining all real compiler and linker inputs.
-The corrected adapter passes 24 focused controls. Seventeen recovery controls
-also pass after admitting the six legitimate XNU `@2x` names solely in tracked
-Git source enumeration; generated and frozen path guards are unchanged.
+**The next milestone is authenticated read-only descriptor transport.** It adds
+bounded absolute-path open, recorded metadata and reads at a supplied offset.
+Each Process owns its existing file description through an inert pipe writer
+lease; real descriptor identity and authenticated Process/Thread state authorize
+each operation. Duplication/final-close lifetime and independent Process/image
+revocation must be verified before public Darwin wrapper activation.
 
-The fourth attempt, run `47466736424`, again built both executables and passed
-all preliminary gates, including 24 build controls. Inventory reached a native
-MIG custom-command depfile outside a `CMakeFiles/<target>.dir` directory and
-refused its unknown working directory before examining its prerequisites.
-Absolute inputs need no working-directory inference; only relative inputs do.
-The next fix makes that distinction and retains the unknown-relative refusal.
-The complete failure is preserved. A separate source-only pass matched all
-9,208 actual files/symlinks against the exact candidate's Git objects with
-unchanged before/after source bytes; no VM or Server execution is inferred.
-The custom-command correction now passes 27 focused build controls, including
-real CMake/GCC dependency generation with absolute paths and explicit refusals
-for missing absolute inputs and unowned relative inputs.
+The production main is built but not executed. The fixture client is native ELF;
+its filesystem observations use the internal handle API. Public Darwin file
+routing, launchd/Mach-O execution, fork/exec descriptor behavior, Darwin set-ID
+execution and unchanged sudo remain unqualified. Production selection remains
+disabled. The full guest ledger stays **9 passed / 10 failed / 5 not run**.
+Composefs immutable storage and GC remain separate from SQLite mutable records
+and database/native-file recovery.
+
+The completed source journals include `publish-server-startup-server`,
+`publish-server-startup-root`, `publish-server-startup-empty-lower`,
+`publish-server-startup-upstream-urls`, `publish-server-startup-real-inventory`,
+`publish-server-startup-cmake-scope`, `publish-server-startup-linker-dependencies`
+and `publish-server-startup-custom-dependencies` under the session scratch
+workspaces. Do not replay completed publication steps. The successful executed
+source above is distinct from subsequent results-only commits.
 
 ### Last verified selector checkpoint
 
@@ -106,12 +111,11 @@ all seven transported outputs, and independent policy/helper/image/launcher
 bindings. The [verification receipt](local-evidence/composefs-selection-2026-12-04/attempt-1/verification.json)
 has SHA-256 `0aa1c10f0a0a021d7d272025e0bee44237c1c3d9b88ccb05aed06659caf949b6`.
 
-Full Server/launchd
-construction, authenticated guest routing and unchanged sudo remain unqualified;
-the guest ledger remains **9 passed / 10 failed / 5 not run**.
-Next complete the full startup join between the selected private view and Server
-installation declarations, then connect authenticated guest open/read routing
-before Darwin set-ID exec and unchanged sudo acceptance. The configured selector
+At the selector checkpoint, full Server/launchd construction, authenticated guest
+routing and unchanged sudo remained unqualified. The actual native Server join
+is now verified above; launchd and public Darwin routing still require their
+own implementation and acceptance. The guest ledger remains
+**9 passed / 10 failed / 5 not run**. The configured selector
 does not activate guest authority. SQLite persistence and database/native-file
 recovery remain separate work.
 

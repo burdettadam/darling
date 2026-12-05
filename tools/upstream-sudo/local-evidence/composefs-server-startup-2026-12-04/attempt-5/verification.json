@@ -1,0 +1,4854 @@
+{
+  "actors": {
+    "actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 466,
+        "cross_generation_refused": true,
+        "descriptors_retired": true,
+        "entry_counts": [
+          12,
+          12
+        ],
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 2,
+        "native_fid_collision_observed": true,
+        "old_description_lifetime": true,
+        "policy_only_isolation": true,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "capture_drop_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 273,
+        "descriptors_retired": true,
+        "entry_count": 12,
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 1,
+        "native_transition_completed": true,
+        "production_startup": false,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true,
+        "signal_mask_restored": true
+      },
+      "retained_descriptors": 1,
+      "same_uid_siblings": 1,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "confinement_loss_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 205,
+        "confinement_loss_refused": true,
+        "descriptors_retired": true,
+        "runtime_admitted": false,
+        "sticky_withdrawal": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    }
+  },
+  "all_component_gates_passed": true,
+  "authority_source_digest": "56b46d912fc3ee18fc18875b07fd7eb7a20fed9a727788e1ae5cc90329c79480",
+  "binaries_preserved": false,
+  "ci_contract_checks": {
+    "build": {
+      "command": "python3 -I -B tools/upstream-sudo/server-startup/test-build.py",
+      "elapsed_seconds": 4.378,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 27
+    },
+    "coordinator": {
+      "assertions": 71,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh",
+      "failed": 0,
+      "passed": 71,
+      "scope": "Ordinary fixed-exec/child mechanics with a test-only static executable and model capture refusal."
+    },
+    "dependency": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py",
+      "elapsed_seconds": 0.162,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "server": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py",
+      "elapsed_seconds": 0.014,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "source-fd": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py",
+      "elapsed_seconds": 0.355,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 19
+    },
+    "startup": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+      "elapsed_seconds": 1.87,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 48
+    },
+    "startup-filesystem": {
+      "assertions": 18,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh",
+      "failed": 0,
+      "passed": 18,
+      "scope": "Ordinary owner/legacy/refusal controls; no successful protected capture is fabricated."
+    },
+    "vm": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "elapsed_seconds": 2.246,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 27
+    }
+  },
+  "cleanup": {
+    "host": {
+      "host_mounts_unchanged": true,
+      "preparation_cleanup_observed": true,
+      "qemu_process_reaped": true
+    },
+    "namespace": {
+      "all_children_reaped": true,
+      "mounts_removed": true,
+      "namespace_reaped": true,
+      "private_proc_removed": true,
+      "private_proc_verified": true
+    },
+    "native": {
+      "all_children_reaped": true,
+      "outer_mounts_unchanged": true,
+      "private_proc_removed": true,
+      "private_proc_verified": true,
+      "root_fixture_removed": true
+    }
+  },
+  "consumer_sha256": "c9a4a8b43e9bd0685a6f506248767193da549f938fa35003aa24b16d9c6c24d8",
+  "dependency_patch": {
+    "contract_sha256": "e5ec9e8bc924ef39f8faf88cf2aaab2c0951bde28faf15a2583762d5a301429a",
+    "patch_sha256": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+    "patched_tree": "635675f725ce05ad24f6f2accbbbc851db17720f",
+    "source_bytes": 3641398,
+    "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+    "tracked_files": 295,
+    "upstream_tree": "7f3394f71441abec6b9d810093943064969cb8b5"
+  },
+  "format": 1,
+  "frozen_validators_only": true,
+  "full_job_log_bytes": 3245092,
+  "full_job_log_preserved_in_evidence": false,
+  "full_job_log_sha256": "51149629dff06082727302996bfb15f35fc8cf1731c4683f513b7a3a1550f737",
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 23356,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "0a73121dbc669e802c7a29aa37a1ba29182870aa16cb0ecbd25d9c02343bc35f",
+      "transport_match": true
+    },
+    {
+      "bytes": 244123,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 20313,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "813466eecd956813af88f9fdbd1b152e75f44593b7abfc61da5e88db06ded2a3",
+      "transport_match": true
+    },
+    {
+      "bytes": 20313,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "813466eecd956813af88f9fdbd1b152e75f44593b7abfc61da5e88db06ded2a3",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    }
+  ],
+  "guest_validator_error": null,
+  "helper_build": {
+    "abi": "DSCM1",
+    "elf": {
+      "class": "ELF64",
+      "interpreter": false,
+      "machine": "x86-64",
+      "needed": [],
+      "type": "static-pie"
+    },
+    "openssl_link": {
+      "command": [
+        "/usr/bin/pkg-config",
+        "--static",
+        "--libs",
+        "openssl"
+      ],
+      "rustc_args": [
+        "-l",
+        "static:+verbatim=libssl.a",
+        "-l",
+        "static:+verbatim=libcrypto.a",
+        "-l",
+        "static:+verbatim=libjitterentropy.a",
+        "-l",
+        "static:+verbatim=libz.a",
+        "-l",
+        "static:+verbatim=libzstd.a",
+        "-l",
+        "static:+verbatim=libdl.a",
+        "-l",
+        "static:+verbatim=libpthread.a"
+      ],
+      "stdout": "-lssl -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pthread\n",
+      "stdout_sha256": "7c6f041b8e2f05e2670afd7c8c0bc362698e1e240188c0b83de67ac07c21b984"
+    },
+    "openssl_static": "1",
+    "repository_fd": 3,
+    "rustflags": "-C target-feature=+crt-static",
+    "target": "x86_64-unknown-linux-gnu",
+    "target_fd": 4
+  },
+  "inventory_comparison": "Exact original UTF-8 JSON bytes and final newline compared in the decoded GitHub job log.",
+  "inventory_deduplication": [
+    {
+      "bytes": 20313,
+      "identical_originals": [
+        "sources-after.json",
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 6479,
+      "identical_originals": [
+        "tools-after.json"
+      ],
+      "preserved": "tools-before.json"
+    },
+    {
+      "bytes": 2620,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "kind": "darling-composefs-native-server-recovery-verification",
+  "mount_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+  "native_build": {
+    "binaries": {
+      "darlingserver": {
+        "built": {
+          "bytes": 3295840,
+          "sha256": "f09799b23395fe5dfae4c931783b05c27b48cef2badd6493a6d4212200a59a7e"
+        },
+        "packaged": {
+          "bytes": 3290416,
+          "sha256": "f407f93ef31b11a74ff1f94f4f74dbbb0668f356b7f85d39010986614cc3793d"
+        }
+      },
+      "server-startup-test": {
+        "built": {
+          "bytes": 3454560,
+          "sha256": "b8ec4127437ec99e27c673f33ab71794cc97ec6a08eab395ed2634ca1c8f1430"
+        },
+        "packaged": {
+          "bytes": 3449088,
+          "sha256": "d46f394a260ff8bcee03a92e3be29d87ffeb3780b2ce965287b10d9e9670a462"
+        }
+      }
+    },
+    "binary_reproduced": false,
+    "build_inventory": {
+      "bytes": 1938096,
+      "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+    },
+    "build_receipt": {
+      "bytes": 1239,
+      "sha256": "92e3131d6998c232b4163ad82eff9fe80cf235077c4b095d16341349905817c1"
+    },
+    "compiled_project_inputs": 828,
+    "generated_bytes_preserved": false,
+    "generated_inputs": 739,
+    "production_sources": 39,
+    "proof_scope": "Exact Git source closure and hash-bound observed compiler/generated/system/tool/binary/runtime inventories; no rebuild or binary bytes preserved.",
+    "repositories": {
+      ".": {
+        "commit": "af0820ee6b8c23e14b4151053bc3fafdf51e6c95",
+        "tree": "bb218deb2f6b5b77421f0e8dd302f6ce94160690"
+      },
+      "src/external/bootstrap_cmds": {
+        "commit": "85ad4719da80171d0850e983430a214f073fb523",
+        "tree": "e95ff2ef7518882974cccb45ae2427c4514e683e"
+      },
+      "src/external/darlingserver": {
+        "commit": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+        "tree": "a8b77f1362f13c749ff49525288369cd84f871d1"
+      },
+      "src/external/libpthread": {
+        "commit": "a19a89daeb2dcc26bf98287830bbae15cf5d1277",
+        "tree": "d7b78b545e764dbee1291e39d10ec3916a23a90a"
+      },
+      "src/external/xnu": {
+        "commit": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+        "tree": "1c30adf84330cf4dbd77559471f52abcb43aa319"
+      }
+    },
+    "runtime_inspections": {
+      "darlingserver": "391f625a7f0a14e3aed3d76f37238b1a03915c06e5f04976d1380ea893872865",
+      "server-startup-test": "c28be65b57aa92806fc8a666a443a5c02f40f2b522df6a4a2a2d1f57fa0981ed"
+    },
+    "runtime_libraries": {
+      "ld-linux-x86-64.so.2": {
+        "bytes": 250768,
+        "sha256": "1fe5c066cc2b552c8bf2a50f1a53d8e7054c19beadea4442dbd5128190b126f0",
+        "source_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+      },
+      "libc.so.6": {
+        "bytes": 2206992,
+        "sha256": "883d187bcffe07c648cc89570f75fc7fccbedb56bc2b960b070271ae7b191126",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      "libcrypto.so.3": {
+        "bytes": 6386528,
+        "sha256": "688cc367d43cd2839cd65800a7b9205a83a43fc694652a29398879f02716d5ff",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3"
+      },
+      "libgcc_s.so.1": {
+        "bytes": 183008,
+        "sha256": "54136d206555a71414389995ea4f284730c83edb8faad99f5a722ba6663b5470",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1"
+      },
+      "libm.so.6": {
+        "bytes": 919848,
+        "sha256": "c5f5b1313b8efd37fbbe61ab49832fb1780aeda203e1cc3d6adeb0bab0682e7d",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libm.so.6"
+      },
+      "libstdc++.so.6": {
+        "bytes": 2764384,
+        "sha256": "51c87d96c1058a08dd8ad0f7cf2af7c8e7824977dd54fe60a0cad2e157382e2b",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35"
+      },
+      "libxml2.so.16": {
+        "bytes": 1469592,
+        "sha256": "ebd4bd26287cec33470877b3e65924b9c7a45462ea44977e48bc82e4d980c9f6",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libxml2.so.16.1.2"
+      },
+      "libz.so.1": {
+        "bytes": 121272,
+        "sha256": "da78d3cbf7c96c9a8d2f6428c9e3e499488cb921673353a699478d12dea75e44",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1"
+      },
+      "libzstd.so.1": {
+        "bytes": 751768,
+        "sha256": "086554979dc7896c657e676942f71421ccccca788003335512d1a4e62b81671b",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      }
+    },
+    "runtime_manifest": {
+      "bytes": 1719,
+      "sha256": "0fef46596bb862303d18e55438cc64e043447e23d9113066303660f9bb9d14a8"
+    },
+    "source_counts": {
+      ".": 525,
+      "src/external/bootstrap_cmds": 46,
+      "src/external/darlingserver": 2565,
+      "src/external/libpthread": 206,
+      "src/external/xnu": 5866
+    },
+    "source_digest": "10fc540538fa6b7bb1055e9e5975334feadbe8cb32a0769a454c2665b12525f8",
+    "source_files": 9208,
+    "system_inputs": 566,
+    "validated": true
+  },
+  "native_validator_error": null,
+  "outcomes_by_layer": {
+    "guest": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "installed_selector_joined": true,
+      "server_startup_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    },
+    "host": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "installed_selector_joined": true,
+      "server_startup_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    },
+    "namespace": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "installed_selector_joined": true,
+      "server_startup_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    },
+    "native": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "installed_selector_joined": true,
+      "server_startup_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    }
+  },
+  "preserved_files": [
+    {
+      "bytes": 24024,
+      "path": "report.json",
+      "sha256": "f146e22b53016a076c5b9a20fd9a1bd11eacfea7751bd1a6a4cf3bc00a6198cb"
+    },
+    {
+      "bytes": 2505,
+      "path": "build-report.json",
+      "sha256": "fb877e19d1bbda67b5b44d94f3582ca07b8940b76988e3ae4472fff44340c83c"
+    },
+    {
+      "bytes": 26302,
+      "path": "guest-input.json",
+      "sha256": "1d24aebdb0be6e040c8ffd126ed2f4037c3e2ef4b1466c1a98f829944d20cc94"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 20313,
+      "path": "sources-before.json",
+      "sha256": "813466eecd956813af88f9fdbd1b152e75f44593b7abfc61da5e88db06ded2a3"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 23356,
+      "path": "guest/guest-report.json",
+      "sha256": "0a73121dbc669e802c7a29aa37a1ba29182870aa16cb0ecbd25d9c02343bc35f"
+    },
+    {
+      "bytes": 244123,
+      "path": "guest/native.json",
+      "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+    },
+    {
+      "bytes": 0,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2620,
+      "path": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    {
+      "bytes": 2514,
+      "path": "workflow.json",
+      "sha256": "c3034c50ce7b4aef8644d881b230953b1367f72e313bef05b0616d68a1817e8b"
+    },
+    {
+      "bytes": 1938096,
+      "path": "server-startup/build-inventory.json",
+      "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+    },
+    {
+      "bytes": 1239,
+      "path": "server-startup/build-receipt.json",
+      "sha256": "92e3131d6998c232b4163ad82eff9fe80cf235077c4b095d16341349905817c1"
+    },
+    {
+      "bytes": 1719,
+      "path": "server-startup/runtime.json",
+      "sha256": "0fef46596bb862303d18e55438cc64e043447e23d9113066303660f9bb9d14a8"
+    }
+  ],
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_tools_sha256": {
+    "recover-composefs-attempt3.py": "4800e4aa9bb92876e40e31df2ab26a4ea8e06b740751a883faae0dfae633d0af",
+    "recover-selection.py": "abadffa99ffc55f5bac2671e71d65975390dcd76098421d4f3609cf3909b63b3",
+    "recover-server.py": "d581f0873bdadcde234920b33ad85124e7ba0071349aaf5204dd94dea07affb3",
+    "verify-composefs-coordinator.py": "d88578ffc9cb07af1397049160955382bcd0f6202c9fe916d3631de31201f39d",
+    "verify-startup-recovery.py": "bb102314bc14fb945d79bb8a1730d18a3dc0c38139648ff52abc47db98b77390"
+  },
+  "recovery_verification": "passed",
+  "root_commit": "af0820ee6b8c23e14b4151053bc3fafdf51e6c95",
+  "root_server_gitlink_matches": true,
+  "root_tree": "bb218deb2f6b5b77421f0e8dd302f6ce94160690",
+  "runtime_outcome": "completed",
+  "same_uid_sibling_denials": {
+    "original_authority_and_capture_drop": 20,
+    "startup": 12,
+    "total": 32
+  },
+  "scope": {
+    "actual_launchd_descendants_qualified": false,
+    "authenticated_guest_routing_qualified": false,
+    "launchd_executed": false,
+    "macho_guest_executed": false,
+    "native_server_continuation_validated": true,
+    "production_selection_enabled": false,
+    "public_guest_syscalls_qualified": false
+  },
+  "server_commit": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+  "server_startup": {
+    "present": true,
+    "proof": {
+      "all_children_reaped": true,
+      "build": {
+        "fixture_binary": {
+          "bytes": 3449088,
+          "sha256": "d46f394a260ff8bcee03a92e3be29d87ffeb3780b2ce965287b10d9e9670a462"
+        },
+        "receipt": {
+          "binaries": {
+            "darlingserver": {
+              "built": {
+                "bytes": 3295840,
+                "sha256": "f09799b23395fe5dfae4c931783b05c27b48cef2badd6493a6d4212200a59a7e"
+              },
+              "packaged": {
+                "bytes": 3290416,
+                "sha256": "f407f93ef31b11a74ff1f94f4f74dbbb0668f356b7f85d39010986614cc3793d"
+              }
+            },
+            "server-startup-test": {
+              "built": {
+                "bytes": 3454560,
+                "sha256": "b8ec4127437ec99e27c673f33ab71794cc97ec6a08eab395ed2634ca1c8f1430"
+              },
+              "packaged": {
+                "bytes": 3449088,
+                "sha256": "d46f394a260ff8bcee03a92e3be29d87ffeb3780b2ce965287b10d9e9670a462"
+              }
+            }
+          },
+          "bootstrap_commit": "85ad4719da80171d0850e983430a214f073fb523",
+          "build_inventory": {
+            "bytes": 1938096,
+            "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+          },
+          "compiled_project_inputs": 828,
+          "darwin_guest_qualified": false,
+          "elapsed_seconds": 48.513,
+          "format": 1,
+          "generated_inputs": 739,
+          "kind": "actual-native-server-build",
+          "launchd_qualified": false,
+          "production_sources": 39,
+          "root_commit": "af0820ee6b8c23e14b4151053bc3fafdf51e6c95",
+          "runtime_executed": false,
+          "runtime_manifest": {
+            "bytes": 1719,
+            "sha256": "0fef46596bb862303d18e55438cc64e043447e23d9113066303660f9bb9d14a8"
+          },
+          "server_commit": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+          "source_digest": "10fc540538fa6b7bb1055e9e5975334feadbe8cb32a0769a454c2665b12525f8",
+          "source_files": 9208,
+          "stubs": false,
+          "system_inputs": 566
+        },
+        "receipt_file": {
+          "bytes": 1239,
+          "sha256": "92e3131d6998c232b4163ad82eff9fe80cf235077c4b095d16341349905817c1"
+        }
+      },
+      "build_images": {
+        "command": "build",
+        "images": {
+          "a": {
+            "build_elapsed_ms": 4,
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "format": {
+              "composefs_version": 1,
+              "erofs_block_size": 4096
+            },
+            "object_path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/d1/e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "objects": [
+              {
+                "digest": "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+                "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/5b/57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+                "size": 16408
+              },
+              {
+                "digest": "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+                "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/5d/414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+                "size": 4096
+              },
+              {
+                "digest": "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb",
+                "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/e4/7b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb",
+                "size": 65536
+              }
+            ],
+            "ref": "a",
+            "size": 16384,
+            "verity": {
+              "block_size": 4096,
+              "data_size": 16384,
+              "descriptor_digest_matches": true,
+              "descriptor_version": 1,
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "hash_algorithm": "sha256",
+              "hash_algorithm_id": 1,
+              "log_block_size": 12,
+              "salt_size": 0
+            }
+          },
+          "b": {
+            "build_elapsed_ms": 2,
+            "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+            "format": {
+              "composefs_version": 1,
+              "erofs_block_size": 4096
+            },
+            "object_path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/c0/73088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+            "objects": [
+              {
+                "digest": "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e",
+                "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/22/446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e",
+                "size": 8192
+              },
+              {
+                "digest": "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+                "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/5b/57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+                "size": 16408
+              },
+              {
+                "digest": "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb",
+                "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/e4/7b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb",
+                "size": 65536
+              }
+            ],
+            "ref": "b",
+            "size": 16384,
+            "verity": {
+              "block_size": 4096,
+              "data_size": 16384,
+              "descriptor_digest_matches": true,
+              "descriptor_version": 1,
+              "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+              "hash_algorithm": "sha256",
+              "hash_algorithm_id": 1,
+              "log_block_size": 12,
+              "salt_size": 0
+            }
+          }
+        },
+        "ok": true,
+        "profile": {
+          "composefs_commit": "9e20e108876790b34500e24607a76ff2e5377fc5",
+          "composefs_optional_features": [],
+          "composefs_version": "0.10.1",
+          "content_verity": "require",
+          "erofs_source_fd_required": true,
+          "fsverity_algorithm": "fsverity-sha256-12",
+          "fsverity_block_size": 4096,
+          "hardlinks": "tracked",
+          "image_format": "v1",
+          "integrity_policy": "explicit-enabled",
+          "pre_6_15": false,
+          "proc_source_fallback": false,
+          "production_activation": false,
+          "rhel9": false,
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "repository": "/root/darling-image-control-qcg9jaga/installed/repo",
+        "schema": 1,
+        "storage_after_a": {
+          "allocated_bytes": 143360,
+          "files": 5,
+          "logical_bytes": 102643,
+          "unique_files": 5
+        },
+        "storage_after_b": {
+          "allocated_bytes": 184320,
+          "files": 7,
+          "logical_bytes": 127219,
+          "unique_files": 7
+        }
+      },
+      "command": [
+        "/opt/composefs-runtime/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/composefs-runtime",
+        "/opt/server-startup/server-startup-test",
+        "--installed",
+        "/root/darling-image-control-qcg9jaga/installed/generation",
+        "cccccccccccccccccccccccccccccccc",
+        "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+        "/root/darling-image-control-qcg9jaga/installed/repo/objects/d1/e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "/root/darling-image-control-qcg9jaga/installed/mount",
+        "1001",
+        "1001",
+        "/root/darling-image-control-qcg9jaga/installed",
+        "/root/darling-image-control-qcg9jaga/legacy-lower",
+        "/tmp/darling-server-prefix-4ruw5g5x/mount"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/opt/composefs-runtime/ld-linux-x86-64.so.2",
+            "--library-path",
+            "/opt/composefs-runtime",
+            "/root/darling-image-control-b95s710c/code/composefs-probe",
+            "build",
+            "/root/darling-image-control-qcg9jaga/installed/repo",
+            "/root/darling-image-control-b95s710c/a/projection",
+            "/root/darling-image-control-b95s710c/b/projection"
+          ],
+          "elapsed_ms": 17.26,
+          "label": "composefs-1-build",
+          "returncode": 0,
+          "stderr": "",
+          "stdout_bytes": 3329,
+          "stdout_json_at": [
+            "build_images"
+          ],
+          "stdout_sha256": "28c39acd4271f7db42cc90433973cbfd0af33c59c64d6de5806a35d8bc34c0cf",
+          "terminal_observed": true
+        },
+        {
+          "argv": [
+            "/opt/composefs-runtime/ld-linux-x86-64.so.2",
+            "--library-path",
+            "/opt/composefs-runtime",
+            "/root/darling-image-control-b95s710c/code/composefs-probe",
+            "remove-ref",
+            "/root/darling-image-control-qcg9jaga/installed/repo",
+            "a"
+          ],
+          "elapsed_ms": 7.765,
+          "label": "composefs-2-remove-ref",
+          "returncode": 0,
+          "stderr": "",
+          "stdout_bytes": 159,
+          "stdout_json_at": [
+            "remove_ref"
+          ],
+          "stdout_sha256": "3873470944c7fec7b3db0f31cb45d86dd8f5a3bfcf0fb90a2d0028ebe6c1badf",
+          "terminal_observed": true
+        },
+        {
+          "argv": [
+            "/opt/composefs-runtime/ld-linux-x86-64.so.2",
+            "--library-path",
+            "/opt/composefs-runtime",
+            "/root/darling-image-control-b95s710c/code/composefs-probe",
+            "object-lock",
+            "/root/darling-image-control-qcg9jaga/installed/repo",
+            "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d"
+          ],
+          "elapsed_ms": 5.975,
+          "label": "composefs-3-object-lock",
+          "returncode": 0,
+          "stderr": "",
+          "stdout_bytes": 137,
+          "stdout_json_at": [
+            "live_gc",
+            "image_lock"
+          ],
+          "stdout_sha256": "67e7ff809c33f34e350bfece7e026f5dcf289b26fcad9ac010bb6a09a2fe6a8d",
+          "terminal_observed": true
+        },
+        {
+          "argv": [
+            "/opt/composefs-runtime/ld-linux-x86-64.so.2",
+            "--library-path",
+            "/opt/composefs-runtime",
+            "/root/darling-image-control-b95s710c/code/composefs-probe",
+            "gc",
+            "/root/darling-image-control-qcg9jaga/installed/repo"
+          ],
+          "elapsed_ms": 7.806,
+          "label": "composefs-4-gc",
+          "returncode": 0,
+          "stderr": "",
+          "stdout_bytes": 200,
+          "stdout_json_at": [
+            "live_gc",
+            "gc"
+          ],
+          "stdout_sha256": "a2c63b4d0b5ebddc29b98e69521826d8893a48b2ebebb97d0eef87e4e97ee8d5",
+          "terminal_observed": true
+        },
+        {
+          "argv": [
+            "/opt/composefs-runtime/ld-linux-x86-64.so.2",
+            "--library-path",
+            "/opt/composefs-runtime",
+            "/root/darling-image-control-b95s710c/code/composefs-probe",
+            "object-lock",
+            "/root/darling-image-control-qcg9jaga/installed/repo",
+            "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d"
+          ],
+          "elapsed_ms": 6.266,
+          "label": "composefs-5-object-lock",
+          "returncode": 0,
+          "stderr": "",
+          "stdout_bytes": 138,
+          "stdout_json_at": [
+            "retired_gc",
+            "image_lock"
+          ],
+          "stdout_sha256": "c0fa4e4c1f3d0ca6d064eb3654155c9b9d9069e8fba87364c12e47b12997fdf4",
+          "terminal_observed": true
+        },
+        {
+          "argv": [
+            "/opt/composefs-runtime/ld-linux-x86-64.so.2",
+            "--library-path",
+            "/opt/composefs-runtime",
+            "/root/darling-image-control-b95s710c/code/composefs-probe",
+            "gc",
+            "/root/darling-image-control-qcg9jaga/installed/repo"
+          ],
+          "elapsed_ms": 7.567,
+          "label": "composefs-6-gc",
+          "returncode": 0,
+          "stderr": "",
+          "stdout_bytes": 204,
+          "stdout_json_at": [
+            "retired_gc",
+            "gc"
+          ],
+          "stdout_sha256": "17c0a7937c408538b3464f2720386c0636393296f74248cc5133edff67450255",
+          "terminal_observed": true
+        }
+      ],
+      "continuous_integrity_qualified": false,
+      "executables_unchanged": true,
+      "external_objects": {
+        "a_only": {
+          "digest": "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+          "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/5d/414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6",
+          "size": 4096
+        },
+        "b_only": {
+          "digest": "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e",
+          "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/22/446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e",
+          "size": 8192
+        },
+        "distinct_external_objects": 4,
+        "per_generation_external_objects": {
+          "a": 3,
+          "b": 3
+        },
+        "shared": [
+          {
+            "digest": "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+            "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/5b/57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362",
+            "size": 16408
+          },
+          {
+            "digest": "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb",
+            "path": "/root/darling-image-control-qcg9jaga/installed/repo/objects/e4/7b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb",
+            "size": 65536
+          }
+        ]
+      },
+      "fixture": {
+        "gid": 0,
+        "identity": [
+          64768,
+          131285
+        ],
+        "mode": 448,
+        "path": "/root/darling-image-control-qcg9jaga",
+        "uid": 0
+      },
+      "guest_execution_qualified": false,
+      "guest_root_authority_qualified": false,
+      "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+      "initial": {
+        "child_control_fd": 4,
+        "host_pid": 246,
+        "launchd_pid": 247,
+        "launchd_waiting": true,
+        "native_client_pid": 247,
+        "phase": "instance",
+        "prefix_native_gid": 1001,
+        "prefix_native_mode": 448,
+        "prefix_native_uid": 1001,
+        "prefix_writable_overlay": true,
+        "protocol_fds": [
+          3
+        ],
+        "real_startup_directories": true,
+        "startup_directory_fds": [
+          8,
+          9
+        ]
+      },
+      "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+      "instance": {
+        "child_pid_namespace_init": true,
+        "launchd_credentials": {
+          "capabilities": {
+            "CapAmb": 0,
+            "CapEff": 0,
+            "CapInh": 0,
+            "CapPrm": 0
+          },
+          "gids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "groups": [
+            1001
+          ],
+          "no_new_privileges": 1,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ]
+        },
+        "launchd_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "flags": {},
+          "targets": {
+            "0": "pipe:[8077]",
+            "1": "pipe:[8078]",
+            "2": "pipe:[8079]",
+            "4": "socket:[8951]"
+          }
+        },
+        "launchd_waiting_before_mount": true,
+        "namespace": {
+          "device": 7,
+          "inode": 4026532159
+        },
+        "owner_credentials": {
+          "capabilities": {
+            "CapAmb": 0,
+            "CapEff": 2199023255551,
+            "CapInh": 0,
+            "CapPrm": 2199023255551
+          },
+          "gids": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "groups": [
+            1001
+          ],
+          "no_new_privileges": 0,
+          "uids": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "owner_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            3,
+            8,
+            9
+          ],
+          "flags": {
+            "8": 2686976,
+            "9": 2686976
+          },
+          "targets": {
+            "0": "pipe:[8077]",
+            "1": "pipe:[8078]",
+            "2": "pipe:[8079]",
+            "3": "socket:[8950]",
+            "8": "/root/darling-image-control-qcg9jaga/legacy-lower",
+            "9": "/tmp/darling-server-prefix-4ruw5g5x/mount"
+          }
+        },
+        "real_startup_directories": true,
+        "shared_master_topology_reproduced": false,
+        "slave_transition_in_existing_instance": true
+      },
+      "kind": "darling-composefs-actual-native-server",
+      "launchd_executed": false,
+      "legacy_lower": {
+        "entries": [],
+        "gid": 0,
+        "identity": [
+          64768,
+          131322
+        ],
+        "mode": 448,
+        "path": "/root/darling-image-control-qcg9jaga/legacy-lower",
+        "uid": 0
+      },
+      "legacy_lower_unchanged": true,
+      "live_gc": {
+        "gc": {
+          "command": "gc",
+          "images_pruned": 0,
+          "objects_bytes": 0,
+          "objects_removed": 0,
+          "ok": true,
+          "schema": 1,
+          "storage": {
+            "allocated_bytes": 184320,
+            "files": 7,
+            "logical_bytes": 127219,
+            "unique_files": 7
+          },
+          "streams_pruned": 0
+        },
+        "image_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": true,
+          "ok": true,
+          "schema": 1
+        },
+        "image_presence": {
+          "a": {
+            "object": true,
+            "registration": true
+          },
+          "b": {
+            "object": true,
+            "registration": true
+          }
+        },
+        "lock_observations": [
+          {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          }
+        ],
+        "observer_outside_instance": true,
+        "presence": {
+          "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+          "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+          "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+          "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+        },
+        "remaining_generation_preserved": true,
+        "selected_image_retained": true,
+        "selected_unique_retained": true
+      },
+      "migration_qualified": false,
+      "name": "server-normal",
+      "namespace_retired": true,
+      "observations": {
+        "actual_dtape_runtime": true,
+        "actual_process_thread": true,
+        "actual_server_constructor": true,
+        "actual_server_loop": true,
+        "checks": 249,
+        "client_reaped": true,
+        "client_status": 0,
+        "darwin_guest_qualified": false,
+        "foreign_native_process_refused": true,
+        "generated_rpc_checkin": true,
+        "generated_rpc_credentials": true,
+        "internal_filesystem_observer": true,
+        "kernel_authenticated_client": true,
+        "launchd_qualified": false,
+        "native_backing_access_denied": true,
+        "private_mode_denial": true,
+        "production_startup": false,
+        "registries_retired": true,
+        "repeat_checkin_preserved_state": true,
+        "retained_description_read": true,
+        "runtime_admitted": false,
+        "saved_id_restore": true,
+        "server_teardown_by_supervisor": true
+      },
+      "outer_mounts_unchanged": true,
+      "outside_mountpoint_empty": true,
+      "overlay_copy_up_qualified": false,
+      "owner": {
+        "client_credentials": {
+          "capabilities": {
+            "CapAmb": 0,
+            "CapEff": 0,
+            "CapInh": 0,
+            "CapPrm": 0
+          },
+          "gids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "groups": [
+            1001
+          ],
+          "no_new_privileges": 1,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ]
+        },
+        "client_descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "flags": {},
+          "targets": {
+            "0": "pipe:[8077]",
+            "1": "pipe:[8078]",
+            "2": "pipe:[8079]",
+            "4": "socket:[8951]"
+          }
+        },
+        "client_has_no_backing_descriptor": true,
+        "descriptors": {
+          "descriptors": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            32
+          ],
+          "flags": {
+            "10": 524290,
+            "11": 526338,
+            "32": 2818048,
+            "4": 524290,
+            "5": 524290,
+            "6": 526338,
+            "7": 526338,
+            "8": 2686976,
+            "9": 2686976
+          },
+          "targets": {
+            "0": "pipe:[8077]",
+            "1": "pipe:[8078]",
+            "10": "anon_inode:[eventpoll]",
+            "11": "anon_inode:[timerfd]",
+            "2": "pipe:[8079]",
+            "3": "socket:[8950]",
+            "32": "/root/darling-image-control-qcg9jaga/installed/mount",
+            "4": "anon_inode:[pidfd]",
+            "5": "anon_inode:[pidfd]",
+            "6": "socket:[8968]",
+            "7": "anon_inode:[eventfd]",
+            "8": "/root/darling-image-control-qcg9jaga/legacy-lower",
+            "9": "/tmp/darling-server-prefix-4ruw5g5x/mount"
+          }
+        },
+        "independent_credentials": {
+          "capabilities": {
+            "CapAmb": 0,
+            "CapEff": 0,
+            "CapInh": 0,
+            "CapPrm": 0
+          },
+          "gids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "groups": [
+            1001
+          ],
+          "no_new_privileges": 1,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ]
+        },
+        "initial_process_lifetime_retained": true,
+        "legacy_directories_separate_from_private_image": true,
+        "legacy_lower_identity": [
+          64768,
+          131322
+        ],
+        "legacy_prefix_has_no_private_payload": true,
+        "namespace_unchanged": true,
+        "pidfd_processes": {
+          "4": 247,
+          "5": 247
+        },
+        "prefix": {
+          "gid": 1001,
+          "mode": 448,
+          "socket_mode": 384,
+          "uid": 1001
+        },
+        "same_uid_sibling": {
+          "independent_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "initial": {
+            "host_pid": 250,
+            "ready": true
+          },
+          "observations": {
+            "denials": {
+              "broker_proc_root": 13,
+              "broker_root_fd": 13,
+              "direct_payload": 13,
+              "direct_tree": 13
+            },
+            "identity": {
+              "bounding_capabilities": 2199023255551,
+              "capabilities": {
+                "CapAmb": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "dumpable": 0,
+              "gids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "groups": [
+                1001
+              ],
+              "no_new_privileges": 1,
+              "securebits": 0,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            }
+          },
+          "reaped": true,
+          "sibling": null
+        }
+      },
+      "package_lifecycle_qualified": false,
+      "power_loss_recovery_qualified": false,
+      "prefix_cleanup": {
+        "exact_root_retired": true,
+        "mount_boundary_preserved": true,
+        "object_limit": 32,
+        "objects": 5,
+        "server_diagnostic": null
+      },
+      "prefix_fixture": {
+        "gid": 1001,
+        "identity": [
+          64768,
+          131286
+        ],
+        "mode": 448,
+        "path": "/tmp/darling-server-prefix-4ruw5g5x",
+        "uid": 1001
+      },
+      "prefix_fixture_removed": true,
+      "production_backing_qualified": false,
+      "production_main_executed": false,
+      "production_startup": false,
+      "public_guest_syscalls": false,
+      "ready": {
+        "child_guard_fds": [
+          4
+        ],
+        "dumpable": 0,
+        "host_pid": 246,
+        "installed_selector_joined": true,
+        "launchd_pid": 247,
+        "launchd_waiting": true,
+        "native_client_pid": 247,
+        "native_transition": true,
+        "phase": "server-ready",
+        "prefix_native_gid": 1001,
+        "prefix_native_mode": 448,
+        "prefix_native_uid": 1001,
+        "prefix_writable_overlay": true,
+        "protocol_fds": [
+          3
+        ],
+        "ready": true,
+        "retained_descriptors": 1,
+        "root_fd": 32,
+        "root_fds": [
+          32
+        ],
+        "selector_invoked": true,
+        "server_fds": [
+          6,
+          7,
+          10,
+          11
+        ],
+        "single_native_thread_before_owner": true,
+        "source_mode": "composefs",
+        "startup_coordinator_joined": true,
+        "startup_directory_fds": [
+          8,
+          9
+        ],
+        "startup_owner": true,
+        "startup_owner_consumed": true,
+        "startup_process_fds": [
+          5
+        ],
+        "strict_helper_policy_enforced": true,
+        "typed_handoff_completed": true
+      },
+      "remove_ref": {
+        "command": "remove-ref",
+        "ok": true,
+        "previous_target": "../d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "ref": "a",
+        "removed": true,
+        "schema": 1
+      },
+      "retired_gc": {
+        "gc": {
+          "command": "gc",
+          "images_pruned": 1,
+          "objects_bytes": 20480,
+          "objects_removed": 2,
+          "ok": true,
+          "schema": 1,
+          "storage": {
+            "allocated_bytes": 151552,
+            "files": 5,
+            "logical_bytes": 106739,
+            "unique_files": 5
+          },
+          "streams_pruned": 0
+        },
+        "image_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "image_presence": {
+          "a": {
+            "object": false,
+            "registration": false
+          },
+          "b": {
+            "object": true,
+            "registration": true
+          }
+        },
+        "lock_observations": [
+          {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          }
+        ],
+        "observer_outside_instance": true,
+        "presence": {
+          "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+          "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+          "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+          "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+        },
+        "remaining_generation_preserved": true,
+        "selected_image_retained": false,
+        "selected_unique_retained": false
+      },
+      "root_fixture_removed": true,
+      "runtime_admitted": false,
+      "selector": {
+        "after": {
+          "bytes": 480,
+          "gid": 0,
+          "identity": [
+            64768,
+            131321
+          ],
+          "links": 1,
+          "mode": 384,
+          "path": "/root/darling-image-control-qcg9jaga/installed/selection.json",
+          "present": true,
+          "record": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+          "uid": 0
+        },
+        "before": {
+          "bytes": 480,
+          "gid": 0,
+          "identity": [
+            64768,
+            131321
+          ],
+          "links": 1,
+          "mode": 384,
+          "path": "/root/darling-image-control-qcg9jaga/installed/selection.json",
+          "present": true,
+          "record": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+          "uid": 0
+        },
+        "expected": {
+          "format": 1,
+          "generation_id": "cccccccccccccccccccccccccccccccc",
+          "guest_activation": false,
+          "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+          "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "kind": "darling-composefs-startup-selection",
+          "launcher_gid": 1001,
+          "launcher_uid": 1001,
+          "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+          "volume_id": "a7000000000000000000000000000031"
+        },
+        "publication": {
+          "development_untrusted": false,
+          "format": 1,
+          "guest_execution_qualified": false,
+          "image_fsverity_measured": true,
+          "indexed_overlay_qualified": false,
+          "kind": "darling-composefs-selection-result",
+          "migration_qualified": false,
+          "native_backing_access_qualified": false,
+          "native_root_protection_observed": true,
+          "package_lifecycle_qualified": false,
+          "pending_cleanup": "published-retained",
+          "pending_name": ".selection-pending-880916ec06d59c743fe84ee7afaa7c2f",
+          "power_loss_recovery_qualified": false,
+          "publication_attempted": true,
+          "runtime_admitted": false,
+          "selection_path": "/root/darling-image-control-qcg9jaga/installed/selection.json",
+          "selection_published": true,
+          "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+          "status": "selection-published-unadmitted",
+          "trusted_selection_qualified": false
+        }
+      },
+      "server_startup_joined": true,
+      "status": "completed",
+      "supervisor_teardown_observed": true,
+      "terminal": {
+        "launchd": {
+          "adopted_by_observer": false,
+          "pid": 247,
+          "reaped": true,
+          "returncode": null
+        },
+        "observed_helper": null,
+        "parent_reaped": true,
+        "returncode": -9,
+        "stderr": "",
+        "stdout_records": 3,
+        "terminal_stdout_empty": true
+      },
+      "trusted_selection_qualified": false
+    },
+    "validated": true
+  },
+  "server_tree": "a8b77f1362f13c749ff49525288369cd84f871d1",
+  "source_digest": "7bc16ad72400a7bcce8afb696fbc745978694eaa3ef7de48230bb9b7fad88deb",
+  "source_fd_contract": {
+    "cases": {
+      "EINVAL": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 22,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 22\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 22,
+        "mounts_unchanged": true,
+        "name": "EINVAL",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131275
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131275
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3188,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 22,
+          "injected_name": "EINVAL",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "04a30441f3c276b64686794699c384f235f5794bb228dd21547e6207645b5a4f",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      },
+      "EIO": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 5,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 5\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 5,
+        "mounts_unchanged": true,
+        "name": "EIO",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131279
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131279
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3187,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 5,
+          "injected_name": "EIO",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "cf8ea5ad4fca5c7fd8ecad608e5c1de3a4c1939e36779dda3cfbdf85005f515f",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      },
+      "EOPNOTSUPP": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 95,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 95\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 95,
+        "mounts_unchanged": true,
+        "name": "EOPNOTSUPP",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131277
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131277
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3199,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 95,
+          "injected_name": "EOPNOTSUPP",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "97375a02269c8d99fa93be36b69d2e1bda7ff66e71aa60ba015b7d4168134631",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      }
+    },
+    "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+    "helper_binary_checked_before_after": true,
+    "installed_helper_qualified": false,
+    "mount_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+    "present": true,
+    "production_startup": false,
+    "profile": {
+      "command": "profile",
+      "composefs_commit": "9e20e108876790b34500e24607a76ff2e5377fc5",
+      "composefs_optional_features": [],
+      "composefs_version": "0.10.1",
+      "content_verity": "require",
+      "erofs_source_fd_required": true,
+      "fsverity_algorithm": "fsverity-sha256-12",
+      "fsverity_block_size": 4096,
+      "hardlinks": "tracked",
+      "image_format": "v1",
+      "integrity_policy": "explicit-enabled",
+      "ok": true,
+      "pre_6_15": false,
+      "proc_source_fallback": false,
+      "production_activation": false,
+      "rhel9": false,
+      "schema": 1,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "source_fd_contract_joined": true,
+    "status": "completed",
+    "validated": true
+  },
+  "source_hashes_match_commits": true,
+  "stable_inputs": {
+    "guest": {
+      "authority_source_stable": true,
+      "consumer_stable": true,
+      "kernel_artifacts_stable": true,
+      "mount_helper_stable": true,
+      "runtime_stable": true,
+      "server_startup_stable": true,
+      "source_stable": true,
+      "tools_stable": true
+    },
+    "host": {
+      "authority_source_stable": true,
+      "base_and_boot_artifacts_stable": true,
+      "consumer_stable": true,
+      "mount_helper_stable": true,
+      "server_startup_build_stable": true,
+      "server_startup_stable": true,
+      "source_stable": true,
+      "tools_stable": true
+    }
+  },
+  "startup": {
+    "all_children_reaped": true,
+    "case_count": 16,
+    "cases": {
+      "capture-failure": {
+        "all_children_reaped": true,
+        "capture_entered": true,
+        "collection_subject_digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+        "collection_subject_generation": "b",
+        "independently_selected_digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "a",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": false,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-c1jtiwuc/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "24b18cdce4955c924bae0acd8523aa8aca830d88069fa3ff34578015657322bf",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-c1jtiwuc/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "24b18cdce4955c924bae0acd8523aa8aca830d88069fa3ff34578015657322bf",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-aa966e86c4e40dbcc6767452eb7a912e",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-c1jtiwuc/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "24b18cdce4955c924bae0acd8523aa8aca830d88069fa3ff34578015657322bf",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 77,
+            "reaped": true,
+            "returncode": -9
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 71,
+          "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-failure": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-i6rceps9/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-i6rceps9/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-a79b50b29f44661c3fd066c0f9acf168",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-i6rceps9/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 65,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 71,
+          "stderr": "Cannot complete protected Composefs startup: helper: Invalid argument (errno=22)\n",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-hash-mismatch": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -116,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-seea448m/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "1f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "2bea38707a5f14b0813dff5ad3fcf7bbedd55ecc655df8cab4bc0aa1001e27a3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-seea448m/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "1f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "2bea38707a5f14b0813dff5ad3fcf7bbedd55ecc655df8cab4bc0aa1001e27a3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-83a346349e4a35c4ff9d2ef7fda42ed4",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-seea448m/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 200,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-parent-kill": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-nt4lwtc4/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-nt4lwtc4/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-f97510ebdb2d2de7e38094c028e7fa36",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-nt4lwtc4/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 235,
+            "reaped": true,
+            "returncode": -9
+          },
+          "observed_helper": {
+            "adopted_by_observer": true,
+            "pid": 236,
+            "reaped": true,
+            "returncode": -9
+          },
+          "parent_reaped": true,
+          "returncode": -9,
+          "stderr": "",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-timeout": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-5g9gqadk/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-5g9gqadk/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-dcacb41f099156546f0a01545df97371",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-5g9gqadk/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 223,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": {
+            "adopted_by_observer": false,
+            "pid": 224,
+            "reaped": true,
+            "returncode": null
+          },
+          "parent_reaped": true,
+          "returncode": 71,
+          "stderr": "Cannot complete protected Composefs startup: helper: Connection timed out (errno=110)\n",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "launcher-mismatch": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -1,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-yrryu9e5/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1002,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "6dff44048263284b6839b4aae209c6c4727fdfee193bc88a05bb913de6479713",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-yrryu9e5/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1002,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "6dff44048263284b6839b4aae209c6c4727fdfee193bc88a05bb913de6479713",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-b4226b0648254778c35bea1921e5233a",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-yrryu9e5/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 189,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "malformed-selection": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -22,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 19,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-9hul2jk0/installed/selection.json",
+            "present": true,
+            "record": null,
+            "sha256": "ae4dbeb8fe650f9715c40867c548047a40170191f8f65993f48d79cbb65577c9",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 19,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-9hul2jk0/installed/selection.json",
+            "present": true,
+            "record": null,
+            "sha256": "ae4dbeb8fe650f9715c40867c548047a40170191f8f65993f48d79cbb65577c9",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-87f654f9d9b21e0d912b7796301b7d62",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-9hul2jk0/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 178,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "missing-selection": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -2,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "path": "/root/darling-image-control-q6wrppon/installed/selection.json",
+            "present": false
+          },
+          "before": {
+            "path": "/root/darling-image-control-q6wrppon/installed/selection.json",
+            "present": false
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-3ed51e99cebc9008b0b8296c23a146f8",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-q6wrppon/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 167,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "namespace-pin": {
+        "all_children_reaped": true,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_only_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_pin_closed": true,
+        "namespace_pin_outlived_all_processes": true,
+        "namespace_retired": true,
+        "observations": {
+          "checks": 284,
+          "child_reaped": true,
+          "child_status": 0,
+          "coordinator_ready_guard_completed": true,
+          "descriptors_retired": true,
+          "entry_count": 12,
+          "explicit_guest_policy_enforced": true,
+          "idle_backing_descriptors": 1,
+          "initial_process_lifetime_verified": true,
+          "installed_selector_joined": true,
+          "instance_mount_namespace_preserved": true,
+          "launchd_access_denied": true,
+          "legacy_declarations_unused": true,
+          "native_transition_completed": true,
+          "production_startup": false,
+          "real_startup_directories_preserved": true,
+          "runtime_admitted": false,
+          "selector_invoked": true,
+          "shared_paths_and_descriptions": true,
+          "signal_mask_restored": true,
+          "startup_coordinator_joined": true,
+          "startup_filesystem_prepared": true,
+          "startup_owner_consumed": true,
+          "typed_handoff_completed": true
+        },
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "ready": {
+          "child_guard_fds": [
+            4
+          ],
+          "dumpable": 0,
+          "host_pid": 103,
+          "installed_selector_joined": true,
+          "launchd_pid": 104,
+          "launchd_waiting": true,
+          "legacy_declarations_unused": true,
+          "native_transition": true,
+          "protocol_fds": [
+            3
+          ],
+          "ready": true,
+          "retained_descriptors": 1,
+          "root_fd": 32,
+          "root_fds": [
+            32
+          ],
+          "selector_invoked": true,
+          "startup_coordinator_joined": true,
+          "startup_directory_fds": [
+            9,
+            10
+          ],
+          "startup_filesystem_prepared": true,
+          "startup_owner": true,
+          "startup_owner_consumed": true,
+          "startup_process_fds": [
+            5
+          ],
+          "strict_helper_policy_enforced": true,
+          "typed_handoff_completed": true
+        },
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-pfhtg8ta/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-pfhtg8ta/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-d43d41a16a642de7ef09741232ddd976",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-pfhtg8ta/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 104,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout_records": 3,
+          "terminal_stdout_empty": true
+        }
+      },
+      "normal": {
+        "all_children_reaped": true,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_retired": true,
+        "observations": {
+          "checks": 284,
+          "child_reaped": true,
+          "child_status": 0,
+          "coordinator_ready_guard_completed": true,
+          "descriptors_retired": true,
+          "entry_count": 12,
+          "explicit_guest_policy_enforced": true,
+          "idle_backing_descriptors": 1,
+          "initial_process_lifetime_verified": true,
+          "installed_selector_joined": true,
+          "instance_mount_namespace_preserved": true,
+          "launchd_access_denied": true,
+          "legacy_declarations_unused": true,
+          "native_transition_completed": true,
+          "production_startup": false,
+          "real_startup_directories_preserved": true,
+          "runtime_admitted": false,
+          "selector_invoked": true,
+          "shared_paths_and_descriptions": true,
+          "signal_mask_restored": true,
+          "startup_coordinator_joined": true,
+          "startup_filesystem_prepared": true,
+          "startup_owner_consumed": true,
+          "typed_handoff_completed": true
+        },
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "ready": {
+          "child_guard_fds": [
+            4
+          ],
+          "dumpable": 0,
+          "host_pid": 49,
+          "installed_selector_joined": true,
+          "launchd_pid": 50,
+          "launchd_waiting": true,
+          "legacy_declarations_unused": true,
+          "native_transition": true,
+          "protocol_fds": [
+            3
+          ],
+          "ready": true,
+          "retained_descriptors": 1,
+          "root_fd": 32,
+          "root_fds": [
+            32
+          ],
+          "selector_invoked": true,
+          "startup_coordinator_joined": true,
+          "startup_directory_fds": [
+            9,
+            10
+          ],
+          "startup_filesystem_prepared": true,
+          "startup_owner": true,
+          "startup_owner_consumed": true,
+          "startup_process_fds": [
+            5
+          ],
+          "strict_helper_policy_enforced": true,
+          "typed_handoff_completed": true
+        },
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-jp4wz41s/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-jp4wz41s/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-04a38feba76c7cc754a70ef8cf900c92",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-jp4wz41s/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 50,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout_records": 3,
+          "terminal_stdout_empty": true
+        }
+      },
+      "parent-kill": {
+        "all_children_reaped": true,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "ready": {
+          "child_guard_fds": [
+            4
+          ],
+          "dumpable": 0,
+          "host_pid": 88,
+          "installed_selector_joined": true,
+          "launchd_pid": 89,
+          "launchd_waiting": true,
+          "legacy_declarations_unused": true,
+          "native_transition": true,
+          "protocol_fds": [
+            3
+          ],
+          "ready": true,
+          "retained_descriptors": 1,
+          "root_fd": 32,
+          "root_fds": [
+            32
+          ],
+          "selector_invoked": true,
+          "startup_coordinator_joined": true,
+          "startup_directory_fds": [
+            9,
+            10
+          ],
+          "startup_filesystem_prepared": true,
+          "startup_owner": true,
+          "startup_owner_consumed": true,
+          "startup_process_fds": [
+            5
+          ],
+          "strict_helper_policy_enforced": true,
+          "typed_handoff_completed": true
+        },
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-97osg_nf/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-97osg_nf/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-3e96c670236fba4a12d4e726f13df654",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-97osg_nf/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 89,
+            "reaped": true,
+            "returncode": -9
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": -9,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "runtime-mismatch": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -8,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "c9a4a8b43e9bd0685a6f506248767193da549f938fa35003aa24b16d9c6c24d8",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-u5svvs5k/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "c9a4a8b43e9bd0685a6f506248767193da549f938fa35003aa24b16d9c6c24d8",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "beb11f91335fbf9094f719444b3b98abb914663262696f291dcc86ed4c98ff2a",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-u5svvs5k/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "c9a4a8b43e9bd0685a6f506248767193da549f938fa35003aa24b16d9c6c24d8",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "beb11f91335fbf9094f719444b3b98abb914663262696f291dcc86ed4c98ff2a",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "c9a4a8b43e9bd0685a6f506248767193da549f938fa35003aa24b16d9c6c24d8",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-ee8d32146f8f91a8f0150e0a862d4fa6",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-u5svvs5k/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "beb11f91335fbf9094f719444b3b98abb914663262696f291dcc86ed4c98ff2a",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 145,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "selection-mismatch": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -22,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-zfwvf291/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "00000000000000000000000000000000"
+            },
+            "sha256": "9d4710f6998e846087078eba948518099699c3040c50a12672539cc7035fc3fa",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-zfwvf291/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "00000000000000000000000000000000"
+            },
+            "sha256": "9d4710f6998e846087078eba948518099699c3040c50a12672539cc7035fc3fa",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-de9aac30faea90ccc425badb4500c919",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-zfwvf291/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 156,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "stale-selection": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -116,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": true,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131320
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-t1xwj_0b/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-t1xwj_0b/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-005583c004f1daea4924e6d5b43cb611",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-t1xwj_0b/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 211,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "unprotected-ancestry": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -1,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-nbkbuoq1/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-nbkbuoq1/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-2f4f95ccc34eb15549c3096f578a0873",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-nbkbuoq1/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 133,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "unprotected-helper": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "descriptors_retired": true,
+          "error": -1,
+          "helper_started": false,
+          "installed_selector_joined": true,
+          "phase": "installation-refused",
+          "selector_invoked": true,
+          "selector_record_replaced": false,
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+        "installed_selector_joined": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selector": {
+          "after": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-2wckpxrt/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "before": {
+            "bytes": 480,
+            "gid": 0,
+            "identity": [
+              64768,
+              131319
+            ],
+            "links": 1,
+            "mode": 384,
+            "path": "/root/darling-image-control-2wckpxrt/installed/selection.json",
+            "present": true,
+            "record": {
+              "format": 1,
+              "generation_id": "cccccccccccccccccccccccccccccccc",
+              "guest_activation": false,
+              "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+              "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "kind": "darling-composefs-startup-selection",
+              "launcher_gid": 1001,
+              "launcher_uid": 1001,
+              "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+              "volume_id": "a7000000000000000000000000000031"
+            },
+            "sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "uid": 0
+          },
+          "expected": {
+            "format": 1,
+            "generation_id": "cccccccccccccccccccccccccccccccc",
+            "guest_activation": false,
+            "helper_sha256": "7f674f81770226fa480f765eea0a2e8a9756942b4b4656c14befd4faa6296b43",
+            "image_fsverity_sha256": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "kind": "darling-composefs-startup-selection",
+            "launcher_gid": 1001,
+            "launcher_uid": 1001,
+            "manifest_sha256": "d7fc6d3fc7cb2a4dc2adf5cc7911b6db56fa07b95e74105fdaa9dcbbe7cfd6bd",
+            "volume_id": "a7000000000000000000000000000031"
+          },
+          "publication": {
+            "development_untrusted": false,
+            "format": 1,
+            "guest_execution_qualified": false,
+            "image_fsverity_measured": true,
+            "indexed_overlay_qualified": false,
+            "kind": "darling-composefs-selection-result",
+            "migration_qualified": false,
+            "native_backing_access_qualified": false,
+            "native_root_protection_observed": true,
+            "package_lifecycle_qualified": false,
+            "pending_cleanup": "published-retained",
+            "pending_name": ".selection-pending-e959b1735fabd9e694cfeadbcc21afdc",
+            "power_loss_recovery_qualified": false,
+            "publication_attempted": true,
+            "runtime_admitted": false,
+            "selection_path": "/root/darling-image-control-2wckpxrt/installed/selection.json",
+            "selection_published": true,
+            "selection_sha256": "72bb704647f41640d2722f6cb840e7e5548c5dcf98687474dc5f587196f171f3",
+            "status": "selection-published-unadmitted",
+            "trusted_selection_qualified": false
+          }
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 122,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      }
+    },
+    "detail_entries": 118,
+    "entry_count": 12,
+    "installed_selector_joined": true,
+    "outer_mounts_unchanged": true,
+    "present": true,
+    "production_startup": false,
+    "same_existing_namespace_through_capture": true,
+    "startup_coordinator_joined": true,
+    "startup_owner_joined": true,
+    "status": "completed",
+    "upstream_gc_lifetime_verified": true,
+    "validated": true
+  },
+  "statuses": {
+    "guest": "completed",
+    "host": "completed",
+    "namespace": "completed",
+    "native": "completed"
+  },
+  "sudo_qualification": "NOT_QUALIFIED",
+  "unobserved_inventories": [],
+  "validator_source_counts": {
+    "root": 57,
+    "server": 95
+  },
+  "workflow_attempt": 1,
+  "workflow_job": 145508034391,
+  "workflow_run": 47467560941,
+  "wrong_image_actor": {
+    "child_reaped": true,
+    "production_startup": false,
+    "returncode": 71,
+    "runtime_admitted": false,
+    "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+    "stdout": "",
+    "wrong_image_digest": true
+  }
+}

@@ -2,7 +2,8 @@
 
 This continuation introduces the single Server startup filesystem owner and the
 original-child Process attachment, plus a source-bound full native Server build
-and Linux 7.3 runtime proof. The native run is pending at this source checkpoint.
+and Linux 7.3 runtime proof. The fifth run and frozen-source recovery now pass;
+the earlier failed attempts and local preparation checks remain below.
 
 The server implementation is published at
 `6cea720693d667e5ec55ab7be7a8c2b06beb0db1`, tree
@@ -132,6 +133,40 @@ The [procedure](local/source-closure-ci4-5cb64d8.py) and
 [stage log](local/source-closure-ci4-5cb64d8.log) are retained. This is source
 verification only, not a native build receipt or execution result.
 
+## Fifth CI attempt: verified actual native Server
+
+[Run 47467560941](https://github.com/burdettadam/darling/actions/runs/47467560941),
+workflow attempt 1, job `145508034391`, executed root
+`af0820ee6b8c23e14b4151053bc3fafdf51e6c95`, tree
+`bb218deb2f6b5b77421f0e8dd302f6ce94160690`, with server `6cea720693d667e5ec55ab7be7a8c2b06beb0db1`.
+Both targets built with equivalent settings for all 38 shared translation units.
+All preliminary gates pass with zero skips: 27 VM, 48 startup, 11 Server,
+27 build, 11 dependency, 19 source-FD tests, 71 coordinator and 18 owner assertions.
+
+The actual Server passes **249 assertions**. All seven component joins are true
+through the host, guest-controller, native supervisor and namespace reports.
+The sixteen earlier startup lifecycle cases, source-FD refusal controls, 32
+same-UID access denials and required cleanup remain passing. The real client
+uses generated credential/check-in RPCs; the native observer checks filesystem
+behavior on actual registered Process/Thread objects. The production main is
+compiled only; no launchd, Mach-O client or public Darwin filesystem call runs.
+
+[The complete attempt index](attempt-5/README.md) links original recovered
+reports, source/runtime inventories, workflow metadata and the
+[verification receipt](attempt-5/verification.json). Its SHA-256 is
+`f0eedcf602396e2a8d6136b189f579af07218be44ce2b6699aa71ec73f5a8047`.
+The original 1,938,096-byte build inventory is represented by lossless bounded
+chunks, verified and reassembled against the independent original digest
+`737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918`.
+
+The first offline recovery refused an Actions BOM/timestamp on a blank host
+separator. That refusal remains preserved. The format-4 parser now removes
+exactly one anchored transport prefix and verifies all three host groups before
+promotion; historical work bytes and the original raw log remain unchanged.
+All 21 focused recovery controls pass, as does fresh recovery of this same run.
+A source-bound receipt confirms all 316 earlier raw/workflow/failed-recovery
+artifacts are byte- and mtime-identical. No CI or native rerun was needed.
+
 ## Real-tree build inventory review
 
 After the exact header repositories were materialized, the first local full
@@ -192,7 +227,7 @@ headers. Those tool outputs were not saved as log files; the builder receipt
 records that limitation rather than inventing a persisted syntax log.
 
 No local check executes a full native Server, launchd, Mach-O guest, public Darwin
-filesystem syscall or unchanged sudo. Runtime qualification requires the new
+filesystem syscall or unchanged sudo. Runtime qualification comes from the separate fifth
 source-bound Linux 7.3 run and frozen-source recovery described in
 [the native build contract](../../server-startup/README.md) and
 [the recovery contract](../../composefs-backing/recover-server.md).
@@ -209,4 +244,5 @@ existing coordinator cases are unchanged. The separate
 [empty-lower receipt](local/server-empty-lower-contract.json) records **11 passed
 controls**, including ten negative substitutions within the new test. It binds
 the exact before/after controller and test bytes and does not supersede earlier
-logs. The actual Server execution gate remains pending.
+logs. This pre-run control is distinct from the subsequently verified fifth
+actual Server execution above.

@@ -74,7 +74,7 @@ lifecycle cases and six component joins with actual installer publication,
 required cleanup and exact source/transport recovery. It preserves the original
 source-FD and access-denial controls. This is a component qualification.
 
-The next [native Server continuation](server-startup/README.md) introduces a
+The verified [native Server continuation](COMPOSEFS-SERVER-STARTUP-RESULTS-2026-12-04.md) introduces a
 single startup filesystem owner. The selected branch consumes the captured
 authored policy/object context and leaves legacy declarations empty; the legacy
 branch retains its existing directory/catalog behavior. Ownership is established
@@ -90,18 +90,25 @@ caller-authored context or arbitrary native image descriptor enters this route.
 There is no guest umask import yet, so selected creation/umask operations refuse;
 development detach and fork capture cannot replace or inherit the startup state.
 
-Its source-bound native fixture is prepared to run the real Server constructor,
+Its source-bound native fixture now passes with the real Server constructor,
 event loop, generated check-in/credential RPCs and actual registries. The native
-observer calls internal filesystem methods on those registered objects. This
-is a new runtime gate, currently pending; it is not a public Darwin file syscall
-route. The production main is compiled but not executed. Neither the legacy
+observer calls internal filesystem methods on those registered objects. Run
+`47467560941` and frozen-source recovery verify 249 Server assertions, all seven
+component joins and the sixteen preserved startup lifecycle cases, including
+required cleanup and live/retired GC. This qualifies the native Server join;
+public Darwin file syscall routing remains separate. The production main is compiled but not executed. Neither the legacy
 prefix nor an opaque internal handle becomes the selected image's guest file
 descriptor. Full launchd, descriptor allocation/lifetime across fork and exec,
 Darwin file routing and end-to-end sudo still need their own implementation and
 evidence. Composefs and SQLite responsibilities remain unchanged.
 
-The remaining joins are complete production startup, followed by
-an authenticated guest descriptor route and Darwin set-ID exec completion.
+The next implementation adds bounded authenticated read-only open and positional
+read transport, explicit recorded metadata and Process-owned inert descriptor
+leases. Actual kernel identity binds a lease; numeric descriptor values alone
+confer no authority. Native duplication and final-close lifetime must coexist
+with independent Process/image revocation. Public Darwin wrappers, sequential
+read/copyout completion, descriptor fork/exec behavior, complete production
+startup and Darwin set-ID exec remain later joins.
 **Unchanged upstream sudo remains NOT_QUALIFIED.** The last full guest ledger
 remains **9 passed / 10 failed / 5 not run**; the component work does not replace it.
 

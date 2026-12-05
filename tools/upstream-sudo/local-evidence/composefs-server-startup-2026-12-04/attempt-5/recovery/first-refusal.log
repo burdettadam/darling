@@ -1,0 +1,3 @@
+{"stage": "extracted", "log_sha256": "51149629dff06082727302996bfb15f35fc8cf1731c4683f513b7a3a1550f737", "statuses": {"host": "completed", "guest": "completed", "native": "completed"}, "guest_outputs": 7}
+{"stage": "native-build-extracted", "host_build_groups": ["server-startup/build-inventory.json", "server-startup/build-receipt.json", "server-startup/runtime.json"], "guest_outputs_unchanged": 7}
+{"recovery_verification": "refused", "error": "ValueError: build_inventory bytes differ"}

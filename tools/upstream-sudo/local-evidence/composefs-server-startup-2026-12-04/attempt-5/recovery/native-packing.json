@@ -1,0 +1,132 @@
+{
+  "actions": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+        "pack",
+        "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-framing-evidence/guest/native.json",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/local-evidence/composefs-server-startup-2026-12-04/attempt-5/guest/native-chunks"
+      ],
+      "exit_code": 0,
+      "observation": {
+        "action": "pack",
+        "chunks": 4,
+        "file": {
+          "bytes": 244123,
+          "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+        },
+        "format": 1,
+        "independent_reference_matched": false
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+        "verify",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/local-evidence/composefs-server-startup-2026-12-04/attempt-5/guest/native-chunks",
+        "--expected-bytes",
+        "244123",
+        "--expected-sha256",
+        "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+      ],
+      "exit_code": 0,
+      "observation": {
+        "action": "verify",
+        "chunks": 4,
+        "file": {
+          "bytes": 244123,
+          "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+        },
+        "format": 1,
+        "independent_reference_matched": true
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+        "reassemble",
+        "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/local-evidence/composefs-server-startup-2026-12-04/attempt-5/guest/native-chunks",
+        "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-publication-native-reassembled.json",
+        "--expected-bytes",
+        "244123",
+        "--expected-sha256",
+        "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+      ],
+      "exit_code": 0,
+      "observation": {
+        "action": "reassemble",
+        "chunks": 4,
+        "file": {
+          "bytes": 244123,
+          "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+        },
+        "format": 1,
+        "independent_reference_matched": true
+      }
+    }
+  ],
+  "byte_for_byte_equal_to_original": true,
+  "chunk_count": 4,
+  "elapsed_seconds": 0.174,
+  "format": 1,
+  "helper": {
+    "bytes": 10717,
+    "path": "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/pack-server-inventory.py",
+    "sha256": "bcc784ec0eff0396252fca339e5ed4920ecba6172a4373a0dc85bd621243aa7b"
+  },
+  "helper_unchanged": true,
+  "independent_reference": {
+    "bytes": 244123,
+    "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+  },
+  "independent_reference_origin": "original report.json transport.files.native.json and verification.json preserved_files",
+  "index": {
+    "bytes": 942,
+    "sha256": "2e21287e4dfa25bf6c3830bc80497b8647b695785fd93530f89ab8d932d2c76d"
+  },
+  "kind": "ci5-lossless-native-report-publication",
+  "log": {
+    "bytes": 576,
+    "sha256": "29ad5bac8e5ff9855945ae0067e7d47bab6cc971354b272d9314d44ef04e57ba"
+  },
+  "maximum_chunk_bytes": 65536,
+  "native_execution": false,
+  "original_inventory_packing_receipts_unchanged": {
+    "recovery/packing.json": {
+      "bytes": 4152,
+      "sha256": "4a4c1e96dca2bec5450254125c716ffea16e16f326632f2b7d0fed85e0ff01f4"
+    },
+    "recovery/packing.log": {
+      "bytes": 582,
+      "sha256": "b9f6378d52bc8e6d595a058628fdab0ef1ee70f980242908113893f8c4255708"
+    },
+    "server-startup/build-inventory-chunks/index.json": {
+      "bytes": 5455,
+      "sha256": "26b6bbf756bb06a04fa0532ed92dbaced17d1d59b768501c824923e33f08b6a8"
+    }
+  },
+  "original_scratch_report_unchanged": true,
+  "qualification_added": false,
+  "reason": {
+    "encoding": "json.dumps({base_tree:40 zeros,tree:[{path:root-relative path,mode:100644,type:blob,content:UTF-8 bytes}]},ensure_ascii=False,separators=(comma,colon)).encode()",
+    "maximum_payload_bytes": 262144,
+    "raw_bytes": 244123,
+    "serialized_single_file_tree_payload_bytes": 268001,
+    "unpublished_original_path": "guest/native.json"
+  },
+  "reassembled": {
+    "bytes": 244123,
+    "path": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-publication-native-reassembled.json",
+    "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+  },
+  "unpublished_copy_removed_only_after_verified_roundtrip": true
+}

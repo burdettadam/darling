@@ -73,6 +73,22 @@ limit. A separate lossless publication representation, if necessary, must
 reassemble those exact bytes and preserve their original digest; that is not
 permission to truncate the inventory or omit its source entries.
 
+The format-4 host-group parser recognizes one timestamp prefix at the start of
+a log line, optionally preceded by a single UTF-8 byte-order mark from an
+Actions log chunk. It removes only that transport prefix. A mark inside the
+payload, repeated prefixes, malformed separators and non-ASCII host payloads
+are refused. No payload whitespace is trimmed and no JSON is reserialized.
+
+The historical extractor still reads the original raw log and reconciles the
+seven guest outputs. Before host build groups are promoted, the format-4 parser
+reconstructs their bytes independently and checks all three original byte-count
+and SHA-256 bindings in `guest-input.json`. If the historical extractor retained
+chunk framing in a host group, that fresh work copy is preserved under
+`work/historical-build-groups/` before the verified bytes are written to the
+normal work and evidence paths. The raw log, its extraction identity and all
+previous failed recovery directories remain unchanged. Verification repeats
+the independent parse and exact-byte comparisons.
+
 ## Exact source and native build closure
 
 The requested root and server commits must match the workflow metadata, actual
@@ -176,6 +192,7 @@ They test exact commit/tree/gitlink/blob and symlink binding; coherent source
 substitutions; the pinned XNU image names with synthetic contents; unchanged
 path and generated-input refusals; omitted conservative inputs; compiler and
 generated-input escape refusal; binary and runtime identity; immutable original log-group extraction;
+anchored chunk framing, payload-tamper refusal and preserved historical work copies;
 all seven unchanged guest outputs through the actual historical extractor;
 independent policy/GC joins; failure preservation; duplicate JSON keys; and the
 six Python/two C++ CI summaries. They run no compiler, native fixture or guest,

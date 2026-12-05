@@ -1,0 +1,3 @@
+{"action": "pack", "chunks": 4, "file": {"bytes": 244123, "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"}, "format": 1, "independent_reference_matched": false}
+{"action": "verify", "chunks": 4, "file": {"bytes": 244123, "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"}, "format": 1, "independent_reference_matched": true}
+{"action": "reassemble", "chunks": 4, "file": {"bytes": 244123, "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"}, "format": 1, "independent_reference_matched": true}

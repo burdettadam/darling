@@ -417,39 +417,73 @@ def build_evidence(args, contract, builder):
             'proof_scope': 'Exact Git source closure and hash-bound observed compiler/generated/system/tool/binary/runtime inventories; no rebuild or binary bytes preserved.'}
 
 
+LOG_PREFIX = re.compile(r'^(?:\ufeff)?\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z ')
+
+
+def transport_log(raw):
+    """Decode one anchored Actions prefix; never strip payload BOMs or padding."""
+    require(isinstance(raw, bytes) and len(raw) <= 128 * 1024**2,
+            'decoded job log exceeds recovery bound')
+    return ''.join(LOG_PREFIX.sub('', line, count=1)
+                   for line in raw.decode('utf-8').splitlines(keepends=True))
+
+
 def build_log_groups(raw):
     """Recover the same original host group bytes without trusting a work copy."""
     common.safe_log_groups(raw)
     current, parts, result = None, [], {}
-    for line in common.strip_timestamps(raw).splitlines(keepends=True):
+    for line in transport_log(raw).splitlines(keepends=True):
         found = re.fullmatch(r'(?:##\[group\]|::group::)composefs-authority-linux73/([^\r\n]+)\r?\n?', line)
         if found:
+            name = found.group(1)
+            require(len(name) <= 256 and re.fullmatch('[A-Za-z0-9_./-]+', name) and
+                    not name.startswith('/') and all(part not in ('', '.', '..') for part in name.split('/')),
+                    'unsafe evidence group path in decoded log')
             require(current is None, 'nested native build evidence group')
-            current, parts = found.group(1), []
+            current, parts = name, []
             require(current not in result, 'duplicate native build evidence group')
         elif current is not None and re.fullmatch(r'(?:##\[endgroup\]|::endgroup::)\r?\n?', line):
             if current in BUILD_FILES:
-                value = ''.join(parts)
-                require(value.endswith('\n'), 'native build group separator is absent')
-                result[current] = value[:-1].encode('utf-8')
+                require(parts and parts[-1] == '\n', 'native build group separator is absent or malformed')
+                result[current] = ''.join(parts[:-1]).encode('ascii')
             current, parts = None, []
         elif current in BUILD_FILES:
+            require(line.isascii() and not LOG_PREFIX.match(line),
+                    'native build payload has a BOM, non-ASCII bytes or repeated transport prefix')
             parts.append(line)
     require(current is None and set(result) == set(BUILD_FILES), 'native build log groups are absent or truncated')
     return result
 
 
 def extract(args):
+    groups = build_log_groups(args.raw_log.read_bytes())
+    # Keep the historical extractor on the original log. Its seven transported
+    # guest files and recorded full-log identity are never rewritten.
     selection.extract(args)
     contract = read_json(args.evidence / 'guest-input.json')
     require(contract.get('format') == 4, 'native Server recovery requires input format 4')
     binding_schema(contract.get('server_startup'), args.root_commit, args.server_commit)
-    for name in BUILD_FILES:
-        raw = (args.work / name).read_bytes()
-        require(len(raw) <= MAX_INVENTORY, 'native build log group exceeds bound')
+    binding = contract['server_startup']
+    for name, key, bound in (('build-inventory.json', 'build_inventory', MAX_INVENTORY),
+                             ('build-receipt.json', 'build_receipt', 16 * 1024),
+                             ('runtime.json', 'runtime_manifest', 1024**2)):
+        raw_binding(groups['server-startup/' + name], binding[key], key, bound)
+    corrected = {}
+    # All three groups must match independently recorded hashes before any is
+    # promoted. A differing fresh historical work copy remains diagnostic data.
+    for name, raw in groups.items():
+        work_copy = args.work / name
+        historical = work_copy.read_bytes()
+        if historical != raw:
+            diagnostic = args.work / 'historical-build-groups' / name
+            write_once(diagnostic, historical)
+            corrected[name] = {'historical_bytes': len(historical), 'historical_sha256': sha(historical),
+                               'bytes': len(raw), 'sha256': sha(raw)}
+            work_copy.unlink()
+            write_once(work_copy, raw)
         write_once(args.evidence / name, raw)
     print(json.dumps({'stage': 'native-build-extracted', 'host_build_groups': list(BUILD_FILES),
-                      'guest_outputs_unchanged': 7}), flush=True)
+                      'corrected_host_groups': corrected, 'guest_outputs_unchanged': 7}), flush=True)
 
 
 def server_summary(value, validator, binding, independent_policy, helper_hash):
@@ -481,7 +515,7 @@ def server_summary(value, validator, binding, independent_policy, helper_hash):
 
 def ci_checks(raw, args):
     """Verify the added suites while reusing the original four-suite check."""
-    log = common.strip_timestamps(raw)
+    log = transport_log(raw)
     suites = list(re.finditer(r'^Ran (\d+) tests in ([0-9.]+)s\n\s*\n(OK[^\n]*)\n', log, re.MULTILINE))
     require(len(suites) == 6, 'native Server CI must report exactly six Python contract suites')
     server, build_suite = suites[2:4]

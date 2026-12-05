@@ -1,0 +1,58 @@
+{
+  "added_ci_or_native_execution": false,
+  "first_failed_recovery": {
+    "evidence": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-evidence",
+    "files_and_mtimes_unchanged": true,
+    "identical_before_after_snapshot": {
+      "bytes": 81021,
+      "sha256": "fcf2fd9f143135012ec385e51401a68728cc783bdaef4e93e3979cf4c1f2d546"
+    },
+    "observed_artifacts": 316,
+    "published_snapshot": "recovery/original-artifacts.json",
+    "refusal_log": {
+      "bytes": 491,
+      "sha256": "eaeb9de7d1a310d566d98f437e70f72a3a7438b84f234f9462b4ab049e046529"
+    },
+    "work": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-work"
+  },
+  "format": 1,
+  "historical_inventory": {
+    "bytes": 1938128,
+    "extra_framing_bytes": 32,
+    "extra_framing_hex": "efbbbf323032362d31322d30355430323a33313a34352e303638383133375a20",
+    "original_prefix_matches_exact_inventory": true,
+    "published_as_blob": false,
+    "retained_path": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-framing-work/historical-build-groups/server-startup/build-inventory.json",
+    "sha256": "97a37c2a49976f5d5f3cbf0a5282be5c2727fe1e4f92003e72855e747286983f"
+  },
+  "kind": "ci5-original-log-and-recovery-preservation",
+  "raw_log": {
+    "bytes": 3245092,
+    "path": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-job-145508034391.log",
+    "published_as_blob": false,
+    "sha256": "51149629dff06082727302996bfb15f35fc8cf1731c4683f513b7a3a1550f737",
+    "unchanged": true
+  },
+  "successful_recovery": {
+    "all_originals_unchanged_after_publication_preparation": true,
+    "evidence": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-framing-evidence",
+    "receipt": {
+      "bytes": 4993,
+      "sha256": "0c728adbb61eed00a439c5156b0217a494925883ad211fca87372e9d17ecab93"
+    },
+    "verification": {
+      "bytes": 180645,
+      "sha256": "f0eedcf602396e2a8d6136b189f579af07218be44ce2b6699aa71ec73f5a8047"
+    },
+    "work": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-framing-work"
+  },
+  "verified_inventory": {
+    "bytes": 1938096,
+    "original_path": "/workspace/scratch/5ab327458473/recovery/server-startup-attempt-5-framing-evidence/server-startup/build-inventory.json",
+    "publication": "server-startup/build-inventory-chunks/index.json",
+    "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+  },
+  "workflow_attempt": 1,
+  "workflow_job": 145508034391,
+  "workflow_run": 47467560941
+}

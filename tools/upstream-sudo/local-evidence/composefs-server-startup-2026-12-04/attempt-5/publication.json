@@ -1,0 +1,425 @@
+{
+  "chunk_byte_limit": 65536,
+  "exact_copies": {
+    "build-report.json": {
+      "bytes": 2505,
+      "sha256": "fb877e19d1bbda67b5b44d94f3582ca07b8940b76988e3ae4472fff44340c83c"
+    },
+    "guest-input.json": {
+      "bytes": 26302,
+      "sha256": "1d24aebdb0be6e040c8ffd126ed2f4037c3e2ef4b1466c1a98f829944d20cc94"
+    },
+    "guest/guest-report.json": {
+      "bytes": 23356,
+      "sha256": "0a73121dbc669e802c7a29aa37a1ba29182870aa16cb0ecbd25d9c02343bc35f"
+    },
+    "guest/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest/tools-before.json": {
+      "bytes": 2620,
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    "probe-runtime.json": {
+      "bytes": 97,
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    "recovery/controls.json": {
+      "bytes": 3303,
+      "sha256": "53ffa5d0d86845d7bbbba4c69f1b76edb63b4e055b7861edbef1fb408025e970"
+    },
+    "recovery/controls.log": {
+      "bytes": 3594,
+      "sha256": "047f8160a018e7c2f64652431f5e98ccb2dbe7c2b4f154010bfbb4dd8a96b3bc"
+    },
+    "recovery/first-refusal.log": {
+      "bytes": 491,
+      "sha256": "eaeb9de7d1a310d566d98f437e70f72a3a7438b84f234f9462b4ab049e046529"
+    },
+    "recovery/original-artifacts.json": {
+      "bytes": 81021,
+      "sha256": "fcf2fd9f143135012ec385e51401a68728cc783bdaef4e93e3979cf4c1f2d546"
+    },
+    "recovery/source-bound-run.json": {
+      "bytes": 4993,
+      "sha256": "0c728adbb61eed00a439c5156b0217a494925883ad211fca87372e9d17ecab93"
+    },
+    "recovery/success.log": {
+      "bytes": 1326,
+      "sha256": "0a194a1873ffe39d785631bc78693e1b51c1178a08ae8f13505e29d3a6046a05"
+    },
+    "report.json": {
+      "bytes": 24024,
+      "sha256": "f146e22b53016a076c5b9a20fd9a1bd11eacfea7751bd1a6a4cf3bc00a6198cb"
+    },
+    "server-startup/build-receipt.json": {
+      "bytes": 1239,
+      "sha256": "92e3131d6998c232b4163ad82eff9fe80cf235077c4b095d16341349905817c1"
+    },
+    "server-startup/runtime.json": {
+      "bytes": 1719,
+      "sha256": "0fef46596bb862303d18e55438cc64e043447e23d9113066303660f9bb9d14a8"
+    },
+    "sources-before.json": {
+      "bytes": 20313,
+      "sha256": "813466eecd956813af88f9fdbd1b152e75f44593b7abfc61da5e88db06ded2a3"
+    },
+    "tools-before.json": {
+      "bytes": 6479,
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    "verification.json": {
+      "bytes": 180645,
+      "sha256": "f0eedcf602396e2a8d6136b189f579af07218be44ce2b6699aa71ec73f5a8047"
+    },
+    "workflow.json": {
+      "bytes": 2514,
+      "sha256": "c3034c50ce7b4aef8644d881b230953b1367f72e313bef05b0616d68a1817e8b"
+    }
+  },
+  "executed_root": "af0820ee6b8c23e14b4151053bc3fafdf51e6c95",
+  "executed_server": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+  "file_byte_limit": 245760,
+  "files": {
+    "README.md": {
+      "bytes": 8856,
+      "sha256": "4273544c24b511c927aaf0868b2903317a57b70000746468d118a7fa17bd56bf"
+    },
+    "build-report.json": {
+      "bytes": 2505,
+      "sha256": "fb877e19d1bbda67b5b44d94f3582ca07b8940b76988e3ae4472fff44340c83c"
+    },
+    "guest-input.json": {
+      "bytes": 26302,
+      "sha256": "1d24aebdb0be6e040c8ffd126ed2f4037c3e2ef4b1466c1a98f829944d20cc94"
+    },
+    "guest/guest-report.json": {
+      "bytes": 23356,
+      "sha256": "0a73121dbc669e802c7a29aa37a1ba29182870aa16cb0ecbd25d9c02343bc35f"
+    },
+    "guest/native-chunks/index.json": {
+      "bytes": 942,
+      "sha256": "2e21287e4dfa25bf6c3830bc80497b8647b695785fd93530f89ab8d932d2c76d"
+    },
+    "guest/native-chunks/part-0000.txt": {
+      "bytes": 65536,
+      "sha256": "b90943012ac59341a68035885e13031152c8be539a998e368397a86981511922"
+    },
+    "guest/native-chunks/part-0001.txt": {
+      "bytes": 65536,
+      "sha256": "43147e67591c04ba29701e319435ef9b57f180c28891d80b4e27910bf83e1f43"
+    },
+    "guest/native-chunks/part-0002.txt": {
+      "bytes": 65536,
+      "sha256": "f5e41063af665232178aaeea5487da2aaf19bdc03fe3e143834b2a360d59578f"
+    },
+    "guest/native-chunks/part-0003.txt": {
+      "bytes": 47515,
+      "sha256": "5b12e9566649439b846208bfb669b025ce4df45b1ced810f65f8c64cf610a75b"
+    },
+    "guest/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest/tools-before.json": {
+      "bytes": 2620,
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    "probe-runtime.json": {
+      "bytes": 97,
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    "recovery/controls.json": {
+      "bytes": 3303,
+      "sha256": "53ffa5d0d86845d7bbbba4c69f1b76edb63b4e055b7861edbef1fb408025e970"
+    },
+    "recovery/controls.log": {
+      "bytes": 3594,
+      "sha256": "047f8160a018e7c2f64652431f5e98ccb2dbe7c2b4f154010bfbb4dd8a96b3bc"
+    },
+    "recovery/first-refusal.log": {
+      "bytes": 491,
+      "sha256": "eaeb9de7d1a310d566d98f437e70f72a3a7438b84f234f9462b4ab049e046529"
+    },
+    "recovery/native-packing.json": {
+      "bytes": 5043,
+      "sha256": "da45fc67568c6e159b852a79462975c12067994dca52cbf1eda55ce04f680a62"
+    },
+    "recovery/native-packing.log": {
+      "bytes": 576,
+      "sha256": "29ad5bac8e5ff9855945ae0067e7d47bab6cc971354b272d9314d44ef04e57ba"
+    },
+    "recovery/original-artifacts.json": {
+      "bytes": 81021,
+      "sha256": "fcf2fd9f143135012ec385e51401a68728cc783bdaef4e93e3979cf4c1f2d546"
+    },
+    "recovery/packing.json": {
+      "bytes": 4152,
+      "sha256": "4a4c1e96dca2bec5450254125c716ffea16e16f326632f2b7d0fed85e0ff01f4"
+    },
+    "recovery/packing.log": {
+      "bytes": 582,
+      "sha256": "b9f6378d52bc8e6d595a058628fdab0ef1ee70f980242908113893f8c4255708"
+    },
+    "recovery/raw-log-identity.json": {
+      "bytes": 2526,
+      "sha256": "a40e7118f3e1115938891d2291ac8765284f1eae489268102157bbc9c5c7b06d"
+    },
+    "recovery/source-bound-run.json": {
+      "bytes": 4993,
+      "sha256": "0c728adbb61eed00a439c5156b0217a494925883ad211fca87372e9d17ecab93"
+    },
+    "recovery/success.log": {
+      "bytes": 1326,
+      "sha256": "0a194a1873ffe39d785631bc78693e1b51c1178a08ae8f13505e29d3a6046a05"
+    },
+    "report.json": {
+      "bytes": 24024,
+      "sha256": "f146e22b53016a076c5b9a20fd9a1bd11eacfea7751bd1a6a4cf3bc00a6198cb"
+    },
+    "server-startup/build-inventory-chunks/index.json": {
+      "bytes": 5455,
+      "sha256": "26b6bbf756bb06a04fa0532ed92dbaced17d1d59b768501c824923e33f08b6a8"
+    },
+    "server-startup/build-inventory-chunks/part-0000.txt": {
+      "bytes": 65536,
+      "sha256": "d88a665151d43c8420b54becf9e0752c0dfaa5d91930e0b45147dd7412d20543"
+    },
+    "server-startup/build-inventory-chunks/part-0001.txt": {
+      "bytes": 65536,
+      "sha256": "71402da5f947517f327d153a22d2f0284b95c948f4b5f39aa2319f54be4bae1e"
+    },
+    "server-startup/build-inventory-chunks/part-0002.txt": {
+      "bytes": 65536,
+      "sha256": "ec7f4f890be8fede7bb20b852fae2e48ca6c498856808abc8476f978ba49f14c"
+    },
+    "server-startup/build-inventory-chunks/part-0003.txt": {
+      "bytes": 65536,
+      "sha256": "c25fd8544dcad759e1243b951d50a660ae811af531972c27a43d9309dda25bd9"
+    },
+    "server-startup/build-inventory-chunks/part-0004.txt": {
+      "bytes": 65536,
+      "sha256": "60636d61948709b78ae6effcab2e7c9228d340e0c7f94b072021aea69785554c"
+    },
+    "server-startup/build-inventory-chunks/part-0005.txt": {
+      "bytes": 65536,
+      "sha256": "c44cccb26a4d31944c63aa04f3710fd8c72f2c19780ab40bc76096513ce30aa3"
+    },
+    "server-startup/build-inventory-chunks/part-0006.txt": {
+      "bytes": 65536,
+      "sha256": "c3bffec227b0d1ca09a18144f24b1101fafdcb2b8eabdcdcf554eed6832a8d54"
+    },
+    "server-startup/build-inventory-chunks/part-0007.txt": {
+      "bytes": 65536,
+      "sha256": "eff2050893ba9759d3d7ffa39e244fa769020f533984b12912b059e37f0892f4"
+    },
+    "server-startup/build-inventory-chunks/part-0008.txt": {
+      "bytes": 65536,
+      "sha256": "6c33dd32fcacfcc3f1961ea5f74600d0bbecd264cee1fd090c5b7ed7b7b75036"
+    },
+    "server-startup/build-inventory-chunks/part-0009.txt": {
+      "bytes": 65536,
+      "sha256": "df3e21d2d50dcfa0145366cca12e79b7db2af868b5843ca262d37ae2659f929b"
+    },
+    "server-startup/build-inventory-chunks/part-0010.txt": {
+      "bytes": 65536,
+      "sha256": "8e74ec2a373f733b3d9c70b58b45dbbe92b1be54214d2512f5f7bc171b1e4c58"
+    },
+    "server-startup/build-inventory-chunks/part-0011.txt": {
+      "bytes": 65536,
+      "sha256": "f424338274753491f0305778779b0a006a66d6b1335c6d09c1863844827b4c6e"
+    },
+    "server-startup/build-inventory-chunks/part-0012.txt": {
+      "bytes": 65536,
+      "sha256": "be1583db0080774134a4fc59ebd5e4884996890202524bd662fb4164b4d72a4c"
+    },
+    "server-startup/build-inventory-chunks/part-0013.txt": {
+      "bytes": 65536,
+      "sha256": "aa1c472e9663c64f886716346d594c1969b1ff9f1b978c76f16a83a92ff8bf73"
+    },
+    "server-startup/build-inventory-chunks/part-0014.txt": {
+      "bytes": 65536,
+      "sha256": "d0749972557a52d2e94592cc22fb8eb060483a645e28726854055f98cb41d62b"
+    },
+    "server-startup/build-inventory-chunks/part-0015.txt": {
+      "bytes": 65536,
+      "sha256": "0621701b7799e8ea5fa4655eae3bf9e07e3b4b63b0a20c711664c6dfe6648d3e"
+    },
+    "server-startup/build-inventory-chunks/part-0016.txt": {
+      "bytes": 65536,
+      "sha256": "c33b3d40c36f7f1f8368b2511178e69151809fcff1f3d22a7344d4178c6b0a2c"
+    },
+    "server-startup/build-inventory-chunks/part-0017.txt": {
+      "bytes": 65536,
+      "sha256": "736114b4d3026e3aceb54038a54ef337cc25931e443d139ab8a6baee0400ea42"
+    },
+    "server-startup/build-inventory-chunks/part-0018.txt": {
+      "bytes": 65536,
+      "sha256": "2ba26c624c74311b19b07ff71ca94e1b4f158973219ca762a28427ad20c55b6a"
+    },
+    "server-startup/build-inventory-chunks/part-0019.txt": {
+      "bytes": 65536,
+      "sha256": "a427f5e7f1dc344ed1a480c8e9c3f8e4f4c570bd12235f1482eaeec62695c59c"
+    },
+    "server-startup/build-inventory-chunks/part-0020.txt": {
+      "bytes": 65536,
+      "sha256": "5655525bfe7e68354a12e7f320e0c511ba234a2d3459fe663995896b4e0bfc90"
+    },
+    "server-startup/build-inventory-chunks/part-0021.txt": {
+      "bytes": 65536,
+      "sha256": "82077959a9ce95647d7230830bf6cf6e9b3b54f51b70da25c61d2122558d58ab"
+    },
+    "server-startup/build-inventory-chunks/part-0022.txt": {
+      "bytes": 65536,
+      "sha256": "ca9662a6859baedba48d246b485d7e1c3e8a56caf154510d81585c3f9f81bcc7"
+    },
+    "server-startup/build-inventory-chunks/part-0023.txt": {
+      "bytes": 65536,
+      "sha256": "133d367856920a925a4f0c6a36e671a80bbb5fdd7e309fd02d6ab813fc2f6081"
+    },
+    "server-startup/build-inventory-chunks/part-0024.txt": {
+      "bytes": 65536,
+      "sha256": "08fabb3b33a53cbeac4fa612b54013bfd2bd627aa545cdd04dfedb3d156d46a3"
+    },
+    "server-startup/build-inventory-chunks/part-0025.txt": {
+      "bytes": 65536,
+      "sha256": "e7a351bcbc596c0ca1a9314d10daf1c7101cc42d7cc08e76e0f451622daff855"
+    },
+    "server-startup/build-inventory-chunks/part-0026.txt": {
+      "bytes": 65536,
+      "sha256": "4dbb6155c351794af79e9b447dddac6da680b90014be62ebde0e550bacba6540"
+    },
+    "server-startup/build-inventory-chunks/part-0027.txt": {
+      "bytes": 65536,
+      "sha256": "61c536620f91bcad34b4949bea4438776778cca12ee19a35435c3bdd2c0bdead"
+    },
+    "server-startup/build-inventory-chunks/part-0028.txt": {
+      "bytes": 65536,
+      "sha256": "b84654a6edeff192d2215d9d060be0942032be3d86c3a6c428e54b9f23c0882b"
+    },
+    "server-startup/build-inventory-chunks/part-0029.txt": {
+      "bytes": 37552,
+      "sha256": "9101d5851cdc05c16627ab4600de214272364a6a4e145c0210e903c6b59664d6"
+    },
+    "server-startup/build-receipt.json": {
+      "bytes": 1239,
+      "sha256": "92e3131d6998c232b4163ad82eff9fe80cf235077c4b095d16341349905817c1"
+    },
+    "server-startup/runtime.json": {
+      "bytes": 1719,
+      "sha256": "0fef46596bb862303d18e55438cc64e043447e23d9113066303660f9bb9d14a8"
+    },
+    "sources-before.json": {
+      "bytes": 20313,
+      "sha256": "813466eecd956813af88f9fdbd1b152e75f44593b7abfc61da5e88db06ded2a3"
+    },
+    "tools-before.json": {
+      "bytes": 6479,
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    "verification.json": {
+      "bytes": 180645,
+      "sha256": "f0eedcf602396e2a8d6136b189f579af07218be44ce2b6699aa71ec73f5a8047"
+    },
+    "workflow.json": {
+      "bytes": 2514,
+      "sha256": "c3034c50ce7b4aef8644d881b230953b1367f72e313bef05b0616d68a1817e8b"
+    }
+  },
+  "format": 1,
+  "inventory_representation": {
+    "chunks": 30,
+    "index": "server-startup/build-inventory-chunks/index.json",
+    "original": {
+      "bytes": 1938096,
+      "sha256": "737e146533ce42e6d06ccbc925864e45c8af916dc3493020e03f7586ae4ce918"
+    },
+    "original_path": "server-startup/build-inventory.json",
+    "verified_and_reassembled_against_independent_reference": true
+  },
+  "kind": "darling-composefs-ci5-publication-manifest",
+  "manifest_excludes_its_own_file": true,
+  "native_representation": {
+    "chunks": 4,
+    "index": "guest/native-chunks/index.json",
+    "original": {
+      "bytes": 244123,
+      "sha256": "01578fc05cd63db84450c7feb0cffdf32ba1fc2f9bd15010d8d5b654d141b043"
+    },
+    "original_path": "guest/native.json",
+    "original_serialized_tree_payload_bytes": 268001,
+    "verified_and_reassembled_against_independent_reference": true
+  },
+  "original_failed_artifacts_unchanged": true,
+  "original_source_files_unchanged": true,
+  "raw_log_published_as_blob": false,
+  "serialized_tree_payload_byte_limit": 262144,
+  "serialized_tree_payload_bytes": {
+    "README.md": 9248,
+    "build-report.json": 2937,
+    "guest-input.json": 27601,
+    "guest/guest-report.json": 24752,
+    "guest/native-chunks/index.json": 1279,
+    "guest/native-chunks/part-0000.txt": 73576,
+    "guest/native-chunks/part-0001.txt": 72057,
+    "guest/native-chunks/part-0002.txt": 71821,
+    "guest/native-chunks/part-0003.txt": 51265,
+    "guest/native.stderr": 220,
+    "guest/tools-before.json": 3075,
+    "probe-runtime.json": 325,
+    "recovery/controls.json": 3750,
+    "recovery/controls.log": 3842,
+    "recovery/first-refusal.log": 767,
+    "recovery/native-packing.json": 5652,
+    "recovery/native-packing.log": 861,
+    "recovery/original-artifacts.json": 85679,
+    "recovery/packing.json": 4688,
+    "recovery/packing.log": 860,
+    "recovery/raw-log-identity.json": 2945,
+    "recovery/source-bound-run.json": 5509,
+    "recovery/success.log": 1650,
+    "report.json": 25436,
+    "server-startup/build-inventory-chunks/index.json": 6278,
+    "server-startup/build-inventory-chunks/part-0000.txt": 70387,
+    "server-startup/build-inventory-chunks/part-0001.txt": 70312,
+    "server-startup/build-inventory-chunks/part-0002.txt": 69006,
+    "server-startup/build-inventory-chunks/part-0003.txt": 68692,
+    "server-startup/build-inventory-chunks/part-0004.txt": 69136,
+    "server-startup/build-inventory-chunks/part-0005.txt": 69126,
+    "server-startup/build-inventory-chunks/part-0006.txt": 70374,
+    "server-startup/build-inventory-chunks/part-0007.txt": 70372,
+    "server-startup/build-inventory-chunks/part-0008.txt": 70350,
+    "server-startup/build-inventory-chunks/part-0009.txt": 70286,
+    "server-startup/build-inventory-chunks/part-0010.txt": 70372,
+    "server-startup/build-inventory-chunks/part-0011.txt": 70300,
+    "server-startup/build-inventory-chunks/part-0012.txt": 70396,
+    "server-startup/build-inventory-chunks/part-0013.txt": 70806,
+    "server-startup/build-inventory-chunks/part-0014.txt": 71116,
+    "server-startup/build-inventory-chunks/part-0015.txt": 71126,
+    "server-startup/build-inventory-chunks/part-0016.txt": 71142,
+    "server-startup/build-inventory-chunks/part-0017.txt": 70034,
+    "server-startup/build-inventory-chunks/part-0018.txt": 69586,
+    "server-startup/build-inventory-chunks/part-0019.txt": 70016,
+    "server-startup/build-inventory-chunks/part-0020.txt": 70870,
+    "server-startup/build-inventory-chunks/part-0021.txt": 70772,
+    "server-startup/build-inventory-chunks/part-0022.txt": 70844,
+    "server-startup/build-inventory-chunks/part-0023.txt": 70999,
+    "server-startup/build-inventory-chunks/part-0024.txt": 71075,
+    "server-startup/build-inventory-chunks/part-0025.txt": 70885,
+    "server-startup/build-inventory-chunks/part-0026.txt": 70912,
+    "server-startup/build-inventory-chunks/part-0027.txt": 70755,
+    "server-startup/build-inventory-chunks/part-0028.txt": 70094,
+    "server-startup/build-inventory-chunks/part-0029.txt": 40064,
+    "server-startup/build-receipt.json": 1570,
+    "server-startup/runtime.json": 2070,
+    "sources-before.json": 21154,
+    "tools-before.json": 7240,
+    "verification.json": 195373,
+    "workflow.json": 3013
+  },
+  "serialized_tree_payload_checks_exclude_own_manifest_entry": true,
+  "serialized_tree_payload_encoding": "UTF-8 json.dumps ensure_ascii=False separators=(comma,colon), base_tree of 40 zeroes, one tree entry with complete root-relative path, mode 100644, type blob and decoded UTF-8 content",
+  "workflow_job": 145508034391,
+  "workflow_run": 47467560941
+}
