@@ -14,6 +14,13 @@ server-owned open description and cursor. The matching private protocol remains
 version 1 and advertises capability mask 511, including Server-created ordinary
 pipes.
 
+The next source increment adds
+[explicit final-symlink policy](FINAL-SYMLINK-POLICY-2026-12-04.md): capability
+512, total mask 1023. It connects the existing recorded resolver to an appended
+private RPC and dormant adapter entry. Its focused controls pass; its actual
+native gate remains pending. Historical receipts below retain their original
+capability masks and source identities.
+
 The dormant XNU adapter captures a native `F_DUPFD_CLOEXEC` alias before
 negotiation and classification, then retains that same object for managed
 operations or explicit native dispatch. It has no descriptor-number cache,
@@ -72,7 +79,10 @@ are complete. The current state is:
 3. **Source-bound initial Mach-O bootstrap: implemented, runtime pending.**
    The [first hosted attempt](initial-macho/local-evidence/native-attempt-1/README.md)
    failed during core fixture linkage; its scoped-wake extraction is corrected
-   and locally verified. Complete the existing production
+   and locally verified. The second attempt built that target and reached the
+   core mDNSResponder link, exposing a missing core D-Bus wrapper. Its component
+   selection and installation metadata are corrected with 18 focused tests
+   passing; hosted execution still remains. Complete the existing production
    `COMPONENTS=core`, Mach-O-enabled, x86-64 graph: matching `mldr`, dyld,
    libSystem/libsystem_kernel, linker and signer. Build and sign the existing
    `tools/upstream-sudo/policy/command.c` and run its `caller` mode as the first
@@ -216,9 +226,10 @@ limits to newly received leases and retain per-alias descriptor flags.
 - Specify complete guest `stat` identity, timestamps, blocks, flags, and layout
   conversion. The current recorded tuple is not a Darwin stat structure; pipe
   attributes and native-owner substitution do not supply those guest fields.
-- Preserve open flags, final-symlink policy, directory/relative anchors, and
-  special-device routing. The current transport admits only absolute regular
-  read-only opens and carries no public open flags.
+- Preserve open flags, directory/relative anchors and special-device routing.
+  Explicit final Follow/Reject now passes through the private absolute regular
+  read-only open path; its native acceptance remains pending. The transport
+  still carries no public open flags.
 - Complete descriptor limits, per-alias flags, native/managed `dup2` replacement
   and existing close/dup subsystem hooks. The native retained reference for one
   operation does not supply fork/exec inheritance or ordinary FIFO routing.

@@ -226,10 +226,13 @@ class InstalledLibraryMetadata(unittest.TestCase):
                         body += command + '\n'
             if producer == 'xtrace':
                 body += 'endif()\n'
-        if cli and macho:
-            native = (ROOT / 'src/native/CMakeLists.txt').read_text()
-            dbus_call = next(command for command in commands(native, 'wrap_elf') if command.startswith('wrap_elf(dbus '))
-            body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli_gui_common)\n' + dbus_call + '\n'
+        if macho:
+            native = (SOURCE_ROOT / 'src/native/CMakeLists.txt').read_text()
+            # Keep the actual component selection and install owner. Extracting
+            # just the call hid a missing core wrapper from this fixture.
+            start = native.index('# libdbus ')
+            end = native.index('if (COMPONENT_gui)', start)
+            body += native[start:end] + '\n'
         # An intermediate/library-only build target must not acquire a declaration.
         body += 'add_darling_library(uninstalled_firstpass)\n'
         return body
@@ -240,14 +243,12 @@ class InstalledLibraryMetadata(unittest.TestCase):
             path = directory + '/' + name
             result[component][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
         path = 'usr/lib/native/libdbus.dylib'
-        result['cli_gui_common'][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
+        result['core'][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
         for component, (path, target) in ALIASES.items():
             result[component][path] = {'path': path, 'type': 'symlink', 'uid': 0, 'gid': 0,
                                        'mode': '0777', 'target': target}
-        for component, paths in (('core', ('usr/lib', 'usr/lib/system', 'usr/lib/darling')),
-                                 ('cli_gui_common', ('usr/lib/native',))):
-            for path in paths:
-                result[component][path] = {'path': path, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}
+        for path in ('usr/lib', 'usr/lib/system', 'usr/lib/darling', 'usr/lib/native'):
+            result['core'][path] = {'path': path, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}
         return result
 
     def test_actual_producer_installs_preserve_payloads_components_and_explicit_policy(self):
@@ -296,7 +297,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
                             self.assertTrue(stat.S_ISDIR(observed.st_mode))
                 metadata = destination / 'share/darling/guest-metadata'
                 self.assertEqual({p.stem for p in metadata.glob('*.json')}, selected)
-                counts = {'core': 58, 'cli': 5, 'cli_gui_common': 12}
+                counts = {'core': 60, 'cli': 5, 'cli_gui_common': 10}
                 for owner in selected:
                     entries = self.fixture.catalog(destination, owner, installed=True)
                     self.assertEqual(len(entries), counts[owner])
@@ -465,14 +466,11 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 project = self.configure(body)
                 destination = self.fixture.install(project)
                 catalogs = {p.stem for p in (destination / 'share/darling/guest-metadata').glob('*.json')}
-                expected = set() if not macho else ({'core'} if component == 'core' else {'core', 'cli_gui_common'})
+                expected = {'core'} if macho else set()
                 self.assertEqual(catalogs, expected)
                 if macho:
                     core = self.fixture.catalog(destination, 'core', installed=True)
-                    self.assertEqual(set(core), {'usr/lib', 'usr/lib/system', 'usr/lib/darling'})
-                    if 'cli_gui_common' in catalogs:
-                        native = self.fixture.catalog(destination, 'cli_gui_common', installed=True)
-                        self.assertEqual(set(native), {'usr/lib/native'})
+                    self.assertEqual(set(core), {'usr/lib', 'usr/lib/system', 'usr/lib/darling', 'usr/lib/native'})
                     for owner in catalogs:
                         for path, entry in self.fixture.catalog(destination, owner, installed=True).items():
                             self.assertEqual((entry['uid'], entry['gid'], entry['mode']), (0, 0, '0755'))
@@ -487,7 +485,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 self.configure(setup + body, expect=False)
 
     def test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries(self):
-        for cli, x86, macho, count in ((False, True, True, 58), (True, False, True, 74), (True, True, False, 42)):
+        for cli, x86, macho, count in ((False, True, True, 60), (True, False, True, 74), (True, True, False, 42)):
             with self.subTest(cli=cli, x86=x86, macho=macho):
                 project = self.configure(self.composition(cli=cli, x86=x86, macho=macho))
                 all_entries = {}
@@ -495,7 +493,11 @@ class InstalledLibraryMetadata(unittest.TestCase):
                     all_entries.update(self.fixture.catalog(project.build, catalog.stem))
                 self.assertEqual(len(all_entries), count)
                 self.assertEqual('usr/lib/darling/libxtrace.dylib' in all_entries, cli and x86 and macho)
-                self.assertEqual('usr/lib/native/libdbus.dylib' in all_entries, cli and macho)
+                self.assertEqual('usr/lib/native/libdbus.dylib' in all_entries, macho)
+                if macho and not cli:
+                    self.fixture.build(project)
+                    destination = self.fixture.install(project, 'core')
+                    self.assertTrue((destination / 'libexec/darling/usr/lib/native/libdbus.dylib').is_file())
 
     def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
         if DNSSD_PRODUCER != 'external/mDNSResponder':

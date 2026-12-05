@@ -3,18 +3,15 @@ project(native)
 include(wrap_elf)
 find_package(PkgConfig QUIET)
 
-# libdbus is used by CLI-side components too: LaunchServices and usernoted
-# (both in cli_gui_common) and iokitd talk to the host through this wrapper.
+# libdbus is used by the core mDNSResponder daemon, which links this wrapper.
+# LaunchServices, usernoted and iokitd also talk to the host through it.
 # Components load it through the shared loader in src/libdarlingdbus.
 # OPTIONAL, because a host without libdbus-1 (a minimal server or cloud VM image) must still run them: the
 # wrapper opened the library on the first call and aborted when it was missing, so iokitd died at startup
 # and clients waited indefinitely for IOKit. darling_dbus_available() reports whether the host library
 # loaded; the loader and iokitd check it before calling anything.
-if (COMPONENT_cli OR COMPONENT_dev_gui_common OR COMPONENT_iokitd)
-	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli_gui_common")
-
-	wrap_elf(dbus libdbus-1.so OPTIONAL darling_dbus_available)
-endif()
+set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
+wrap_elf(dbus libdbus-1.so OPTIONAL darling_dbus_available)
 
 if (COMPONENT_gui)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "gui")

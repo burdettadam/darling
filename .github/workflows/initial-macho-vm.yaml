@@ -53,6 +53,7 @@ jobs:
       - name: Check initial image contracts and selected native controls
         run: |
           set -euo pipefail
+          python3 -I -B tests/installed-library-metadata.py
           python3 -I -B tools/upstream-sudo/initial-macho/tests.py
           sh src/external/xnu/darling/tests/read-count/run-host.sh cc
           cc -std=c11 -Wall -Wextra -Werror -Isrc/startup/mldr \

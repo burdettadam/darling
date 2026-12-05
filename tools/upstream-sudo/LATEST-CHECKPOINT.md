@@ -10,6 +10,35 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+Recovery continued from the screenshot through the later saved source and
+actual hosted logs. Root `c821a3eafb2951322096f9d6fedee3bcbda4f176` publishes
+the recovered results, kernel-async fixture repair and public read/pread count
+width correction. Its initial Mach-O gate is
+[run 47491650747](https://github.com/burdettadam/darling/actions/runs/47491650747),
+which passed the repaired kernel-async target, mldr and system_kernel before
+failing at the mDNSResponder link: the core selection omitted its D-Bus wrapper.
+The [unchanged failure evidence](initial-macho/local-evidence/native-attempt-2/README.md)
+is preserved; no guest ran. The current root corrects the wrapper and native
+directory's component ownership, with all 18 installation metadata controls
+passing after the baseline regression was reproduced. The full core/guest
+rerun remains required.
+
+The current source also implements
+[explicit final-symlink policy](FINAL-SYMLINK-POLICY-2026-12-04.md) through the
+existing private open path and dormant XNU adapter. Version 1 gains capability
+512 (mask 1023); the original open and previous capability requirements remain
+compatible. Focused controls pass, with the same eight recorded local
+memory-copy EPERM failures as baseline. Actual native policy execution remains
+pending. The continuation report records the required cases and boundaries.
+
+Current component sources are Server
+`9c15691198741caf00cbc71effa090d8e668f9b2` (tree
+`e62c3049853ccc553d0ba1487d8146678cb24b26`) and XNU
+`6e9166f393ecc50cb5a8957bc740ff90e9055b86` (tree
+`5f813db0552af33c68bf24025c6b7daae44d4bc9`). The root gitlinks select these exact
+published fork commits. [Focused evidence](local-evidence/final-symlink-policy-2026-12-04/README.md)
+keeps native execution pending until its own receipt is recovered.
+
 The [counted positional delivery and owned ordinary-pipe milestone](COUNTED-DELIVERY-PIPE-PROVENANCE-2026-12-04.md)
 **passes its actual native Server/VM gate and frozen-source recovery**.
 [Run 47488139366](https://github.com/burdettadam/darling/actions/runs/47488139366),

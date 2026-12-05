@@ -46,7 +46,10 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
 READONLY_PROTOCOL = {'format': 3, 'protocol_version': 1, 'path_maximum': 4095,
-                     'read_limit': 4096, 'capabilities': 511}
+                     'read_limit': 4096, 'capabilities': 1023}
+READONLY_OPEN_POLICY_OBSERVATIONS = ('generated_explicit_open_policy',
+    'final_symlink_refusal', 'prefix_symlink_traversal',
+    'open_policy_failure_outputs_preserved', 'native_adapter_open_policy')
 READONLY_ADAPTER_OBSERVATIONS = ('native_dormant_adapter_chain',
     'adapter_pinned_native_fallback', 'adapter_terminal_refusal')
 READONLY_MEMORY_OBSERVATIONS = ('native_counted_positional_delivery',
@@ -65,7 +68,7 @@ READONLY_OBSERVATIONS = ('generated_status_open_read_at', 'recorded_metadata', '
     'recorded_description_metadata', 'shared_status_flags', 'native_descriptor_classification',
     'unknown_fifo_terminal_refusal', 'classification_reuse_and_alias',
     'rejected_operations_preserve_state') + READONLY_ADAPTER_OBSERVATIONS + \
-    READONLY_MEMORY_OBSERVATIONS + NATIVE_PIPE_OBSERVATIONS
+    READONLY_MEMORY_OBSERVATIONS + NATIVE_PIPE_OBSERVATIONS + READONLY_OPEN_POLICY_OBSERVATIONS
 READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'public_sequential_read_qualified',
                        'public_guest_memory_delivery', 'public_native_pipe_abi', 'fork_exec_inheritance')
 

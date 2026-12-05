@@ -583,6 +583,30 @@ def server_summary(value, validator, binding, independent_policy, helper_hash):
     return {'present': True, 'validated': complete, 'proof': value}
 
 
+def authority_actors(namespace, authority):
+    # freeze() loaded this author and all its dependencies from the executed Git
+    # tuple. Payload bytes affect file contents, not the authored membership;
+    # an inert nonempty payload avoids claiming that an executable was recovered.
+    entry_counts = []
+    for generation in ('a', 'b'):
+        policy, _, _ = authority.backing.fixture_module.authored(
+            b'offline membership only', generation, authority=True)
+        entries = policy['entries']
+        require(isinstance(entries, list) and 0 < len(entries) <= 256,
+                'frozen authority fixture membership is unbounded')
+        entry_counts.append(len(entries))
+    actors = {}
+    for name in ('actor', 'confinement_loss_actor', 'capture_drop_actor'):
+        if name in namespace:
+            actors[name] = namespace[name]
+            if name == 'capture_drop_actor':
+                authority.validate_transition_observations(actors[name]['observations'], entry_counts[0])
+            else:
+                authority.validate_observations(actors[name]['observations'], entry_counts,
+                                                withdrawal=name == 'confinement_loss_actor')
+    return actors
+
+
 def ci_checks(raw, args, *, counted_controls=False):
     """Verify the added suites while reusing the original four-suite check."""
     log = transport_log(raw)
@@ -677,6 +701,7 @@ def verify(args):
     readonly_adapter = bool(getattr(server, 'READONLY_ADAPTER_OBSERVATIONS', ()))
     readonly_memory = bool(getattr(server, 'READONLY_MEMORY_OBSERVATIONS', ()))
     native_pipes = bool(getattr(server, 'NATIVE_PIPE_OBSERVATIONS', ()))
+    readonly_open_policy = bool(getattr(server, 'READONLY_OPEN_POLICY_OBSERVATIONS', ()))
     build = build_evidence(args, contract, builder, readonly_transport=readonly_transport,
                           readonly_adapter=readonly_adapter, readonly_memory=readonly_memory,
                           native_pipes=native_pipes)
@@ -716,14 +741,7 @@ def verify(args):
     fault_summary = common.source_fd_summary(namespace.get('source_fd_contract'), faults, helper_hash)
     layers = {'host': host, 'guest': guest, 'native': native, 'namespace': namespace}
     flags = common.qualification_checks(api, layers, startup, namespace.get('source_fd_contract'))
-    actors = {}
-    for name in ('actor', 'confinement_loss_actor', 'capture_drop_actor'):
-        if name in namespace:
-            actors[name] = namespace[name]
-            if name == 'capture_drop_actor':
-                authority.validate_transition_observations(actors[name]['observations'], 12)
-            else:
-                authority.validate_observations(actors[name]['observations'], [12, 12], withdrawal=name == 'confinement_loss_actor')
+    actors = authority_actors(namespace, authority)
     completed = native['status'] == 'completed'
     actors, denials = common.actor_checks({'actors': actors}, startup, completed)
     cleanup = {label: {key: row.get(key) for key in fields} for label, row, fields in (
@@ -769,6 +787,7 @@ def verify(args):
                   'native_dormant_readonly_adapter_validated': readonly_adapter and continuation['validated'],
                   'native_counted_positional_delivery_validated': readonly_memory and continuation['validated'],
                   'native_owned_pipe_provenance_validated': native_pipes and continuation['validated'],
+                  'native_final_symlink_policy_validated': readonly_open_policy and continuation['validated'],
                   'production_selection_enabled': False, 'launchd_executed': False, 'macho_guest_executed': False,
                   'actual_launchd_descendants_qualified': False, 'public_guest_syscalls_qualified': False,
                   'authenticated_guest_routing_qualified': False},

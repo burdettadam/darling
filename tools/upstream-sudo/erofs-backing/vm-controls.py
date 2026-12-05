@@ -115,7 +115,10 @@ class Controls(unittest.TestCase):
         self.assertEqual(variant[2]['link']['target'], 'bin/task')
         self.assertEqual(variant[2]['absolute-link']['target'], '/bin/task')
         self.assertEqual(variant[2]['bin/up-link']['target'], '../bin/task')
-        self.assertEqual(set(variant[2]) - set(baseline[2]), {'absolute-link', 'bin/up-link'})
+        self.assertEqual(variant[2]['config-link']['target'], 'private/config')
+        self.assertEqual(variant[2]['private-link']['target'], 'private')
+        self.assertEqual(set(variant[2]) - set(baseline[2]),
+                         {'absolute-link', 'bin/up-link', 'config-link', 'private-link'})
         self.assertEqual(baseline[2]['private/config'], variant[2]['private/config'])
         self.assertEqual(baseline[1], variant[1])
 

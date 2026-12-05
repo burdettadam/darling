@@ -1,0 +1,600 @@
+o
+[ 16%] Building C object src/external/libc/emulated/CMakeFiles/libc-emulated.dir/brk.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c.o
+[ 16%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/setrgid.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strstr.c.o
+[ 16%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/setruid.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/getmcontext.c.o
+[ 16%] Building C object src/external/libc/emulated/CMakeFiles/libc-emulated.dir/bsd_signal.c.o
+In file included from /home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c:21:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/mach/impl/mach_traps.h:8:42: warning: redefinition of typedef 'voucher_mach_msg_state_t' is a C11 feature [-Wtypedef-redefinition]
+    8 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach.h:158:42: note: previous definition is here
+  158 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+[ 16%] Built target libc-compat
+[ 16%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-dmisc.c.o
+[ 17%] Building C object src/external/libc/emulated/CMakeFiles/libc-emulated.dir/lchflags.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/makecontext.c.o
+[ 17%] Building C object src/external/libc/emulated/CMakeFiles/libc-emulated.dir/lchmod.c.o
+[ 18%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/setcontext.c.o
+1 warning generated.
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-dtoa.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_open.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/conf/fpathconf.c.o
+[ 18%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/ucontext/generic/swapcontext.c.o
+[ 18%] Building C object src/external/libc/emulated/CMakeFiles/libc-emulated.dir/lutimes.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/conf/pathconf.c.o
+[ 18%] Built target platform_obj
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-gdtoa.c.o
+[ 18%] Building C object src/external/libc/emulated/CMakeFiles/libc-emulated.dir/statvfs.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/dirent/getdirentries.c.o
+[ 18%] Building C object src/external/libc/emulated/CMakeFiles/libc-emulated.dir/tcgetsid.c.o
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-gethex.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/fcntl/fcntl.c.o
+[ 18%] Built target libc-emulated
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-gmisc.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/fcntl/open.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/authentication.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/fcntl/openat.c.o
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-hd_init.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/backtrace.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/lockf.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/guarded/change_fdguard_np.c.o
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-hexnan.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/nanosleep.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/guarded/guarded_close_np.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/guarded/guarded_kqueue_np.c.o
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-misc.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/clock_gettime.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/guarded/guarded_open_np.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/pause.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/hfs/stub.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/sleep.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/ioctl/ioctl.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/confstr.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/kqueue/kevent.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/termios.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/kqueue/kevent64.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/crypt.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/usleep.c.o
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-smisc.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/kqueue/kevent_qos.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/wait.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/devname.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_cancelable.dir/FreeBSD/waitpid.c.o
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtod.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/kqueue/kqueue.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/abort_with_payload.c.o
+[ 18%] Built target libc-gen_cancelable
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/dirfd.c.o
+[ 18%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/mremap_encrypted.c.o
+[ 18%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtodg.c.o
+[ 18%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/disklabel.c.o
+[ 19%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/clonefile.c.o
+[ 19%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/csops.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/errlst.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/csrctl.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/seekdir.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/filesec.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/readdir.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/fileport_makefd.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/fts.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/fileport_makeport.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/scandir.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtof.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/fsctl.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/rewinddir.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/telldir.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/fsctl.c:28:9: warning: 'BSD_AT_SYMLINK_NOFOLLOW' macro redefined [-Wmacro-redefined]
+   28 | #define BSD_AT_SYMLINK_NOFOLLOW 0x0020
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/conversion/common_at.h:14:9: note: previous definition is here
+   14 | #define BSD_AT_SYMLINK_NOFOLLOW         0x20
+      |         ^
+1 warning generated.
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/fsgetpath.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/fts.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtopdd.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/getentropy.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/gethostuuid.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/getlogin.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/getrlimit.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtopx.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/get_compat.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/getrusage.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/iopolicysys.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/getloadavg.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-strtord.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/getttyent.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/kdebug_trace.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-sum.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/getmntinfo.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/mac_syscall.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/gdtoa-ulp.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/glob.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/proc_info.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/glue.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/getusershell.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/_hdtoa.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/FreeBSD/opendir.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/getvfsbyname.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/_ldtoa.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_noinode64.dir/nftw.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/nanosleep.c.o
+[ 20%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa.dir/FreeBSD/machdep_ldisx.c.o
+[ 20%] Built target libc-gen_noinode64
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/ptrace.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/nftw.c.o
+[ 20%] Built target libc-gdtoa
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/reboot.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/nlist.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_extsn.dir/FreeBSD/popen.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/raise.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_pre1050.dir/FreeBSD/daemon.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/setlogin.c.o
+[ 20%] Built target libc-gen_pre1050
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/sigsetops.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/setlogin.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/setrlimit.c.o
+[ 20%] Built target libc-gen_extsn
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/strtofflags.c.o
+[ 20%] Building C object src/external/libc/gmon/CMakeFiles/libc-gmon.dir/gmon.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/shared_region_check_np.c.o
+[ 20%] Building C object src/external/libc/os/CMakeFiles/libc-os.dir/assumes.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/syscall.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/syscall.c:21:12: warning: passing arguments to a function without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   21 |         return ptr(a1, a2, a3, a4, a5, a6);
+      |                   ^
+1 warning generated.
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/sync_volume_np.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/sysctl.c.o
+In file included from /home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/sysctl.c:10:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/conversion/misc/sysctl_inc.h:44:9: warning: 'HW_MAXID' macro redefined [-Wmacro-redefined]
+   44 | #define HW_MAXID        26
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/sysctl.h:1188:9: note: previous definition is here
+ 1188 | #define HW_MAXID        28              /* number of valid hw ids */
+      |         ^
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/thread_stack_pcs.c.o
+1 warning generated.
+[ 20%] Built target libc-gmon
+[ 20%] Building C object src/external/libc/os/CMakeFiles/libc-os.dir/debug_private.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/thread_selfcounts.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/thread_selfid.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/misc/thread_selfusage.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/uname.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/mman/madvise.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/clear.c.o
+[ 20%] Built target libc-os
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/fparseln.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/compare.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/utmpx-darwin.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/mman/mman.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/mman/mman.c:118:42: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+  118 |                 ret = (void*)(long) errno_linux_to_bsd((int) ret);
+      |                                                        ^~~~~~~~~
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/copy.c.o
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/login_tty.c.o
+1 warning generated.
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/mman/msync.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/gen_uuid.c.o
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/login.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/mount/unmount.c.o
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/logout.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/accept.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/pack.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/bind.c.o
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/logwtmp.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/alarm.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/parse.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/arc4random.c.o
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/mkpath_np.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/connect.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/isnull.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/network/connect.c:126:59: warning: passing 'const void *' to parameter of type 'struct iovec *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  126 |                 long bytes = (ret == -EINPROGRESS) ? 0 : sys_writev(fd, iov, iovcnt);
+      |                                                                         ^~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/unistd/writev.h:6:39: note: passing argument to parameter 'iovp' here
+    6 | long sys_writev(int fd, struct iovec* iovp, unsigned int len);
+      |                                       ^
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/opendev.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/unpack.c.o
+1 warning generated.
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/getpeername.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/assert.c.o
+[ 20%] Building C object src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/unparse.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/getsockname.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/basename.c.o
+[ 20%] Built target libc-uuid
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/getsockopt.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/clock.c.o
+[ 20%] Building C object src/external/libc/util/CMakeFiles/libc-util.dir/pty.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/listen.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/closedir.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/bcopy.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/recvfrom.c.o
+[ 20%] Built target libc-util
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ctermid.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/stpcpy.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/recvmsg.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/sendmsg.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/daemon.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/stpncpy.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/getdate.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/sendfile.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/strcat.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/dirname.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/strncat.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/msg_x.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/timezone_unix03.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/memmem.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/sendto.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/drand48.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/asctime.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/rindex.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/setsockopt.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/erand48.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/rpmatch.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/difftime.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/shutdown.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/err.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcasecmp.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/ftime.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/socket.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/localtime.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/network/socketpair.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/exec.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/execve.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcasestr.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/fmtcheck.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/strftime.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strchrnul.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcoll.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/fmtmsg.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/strptime.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strcspn.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/fork.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/fnmatch.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strdup.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/time32.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strerror.c.o
+[ 20%] Building C object src/external/libc/stdtime/CMakeFiles/libc-stdtime.dir/FreeBSD/timelocal.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/getpriority.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strmode.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ftok.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/posix_spawn.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getbsize.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strndup.c.o
+[ 20%] Built target libc-stdtime
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/process_policy.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strnstr.c.o
+[ 20%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getcap.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/posix_spawn.c:343:34: warning: passing 'char **' to parameter of type 'const char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  343 |                 ret = sys_execve((char*) path, argvp, envp);
+      |                                                ^~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/process/execve.h:4:49: note: passing argument to parameter 'argvp' here
+    4 | long sys_execve(const char* fname, const char** argvp, const char** envp);
+      |                                                 ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/posix_spawn.c:343:41: warning: passing 'char **' to parameter of type 'const char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+  343 |                 ret = sys_execve((char*) path, argvp, envp);
+      |                                                       ^~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/bsd/impl/process/execve.h:4:69: note: passing argument to parameter 'envp' here
+    4 | long sys_execve(const char* fname, const char** argvp, const char** envp);
+      |                                                                     ^
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strpbrk.c.o
+[ 20%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/crt_externs.c.o
+2 warnings generated.
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/setpriority.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strrchr.c.o
+[ 20%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/fork.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/task_inspect_for_pid.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strsep.c.o
+[ 20%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/getgroups.c.o
+[ 20%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/task_read_for_pid.c.o
+[ 20%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strsignal.c.o
+[ 20%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/gettimeofday.c.o
+[ 21%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/vfork.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/chmodx_np.c.o
+[ 21%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/wait4.c.o
+[ 21%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strspn.c.o
+[ 21%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getcwd.c.o
+[ 21%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strtok.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/_libc_fork_child.c.o
+[ 21%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/process/waitid.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/_libc_init.c.o
+[ 21%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/strxfrm.c.o
+[ 21%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvbroad.c.o
+[ 21%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/gethostname.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/msgctl.c.o
+[ 21%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvclrprepost.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/openx_np.c.o
+[ 21%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getlogin.c.o
+[ 21%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/swab.c.o
+[ 21%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvsignal.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/OSMemoryNotification.c.o
+[ 21%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getmntinfo.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/OSThermalNotification.c.o
+[ 21%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/timingsafe_bcmp.c.o
+[ 21%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_cvwait.c.o
+[ 21%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/posix_spawn.c.o
+[ 21%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getmntinfo64.c.o
+[ 22%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcpcpy.c.o
+[ 22%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_inproc.c.o
+[ 22%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getpagesize.c.o
+[ 22%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/semctl.c.o
+[ 22%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/settimeofday.c.o
+[ 22%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcpncpy.c.o
+[ 22%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getpeereid.c.o
+[ 22%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/getprogname.c.o
+[ 23%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/shmctl.c.o
+[ 23%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/kern_synch.c.o
+[ 23%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/sigaction.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/glob.c.o
+[ 23%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscasecmp.c.o
+[ 23%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/statx_np.c.o
+[ 23%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/umaskx_np.c.o
+[ 23%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscat.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/isatty.c.o
+[ 23%] Building C object src/external/libc/sys/CMakeFiles/libc-sys.dir/OpenBSD/stack_protector.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/jrand48.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/lcong48.c.o
+[ 23%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscmp.c.o
+[ 23%] Built target libc-sys
+[ 23%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscoll.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/lockf.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/lrand48.c.o
+[ 23%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscpy.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/mrand48.c.o
+[ 23%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_kern.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/nice.c.o
+[ 23%] Building C object src/external/libc/sys/CMakeFiles/libc-sys_noinode64.dir/statx_np.c.o
+[ 23%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcscspn.c.o
+[ 23%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/nrand48.c.o
+[ 23%] Built target libc-sys_noinode64
+[ 24%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/opendir.c.o
+[ 24%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/a64l.c.o
+[ 24%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsdup.c.o
+[ 24%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/grantpt.c.o
+[ 24%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/pause.c.o
+[ 24%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_jmp.S.o
+[ 24%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/popen.c.o
+[ 24%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/l64a.c.o
+[ 24%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexdrop.c.o
+[ 24%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcschr.c.o
+[ 24%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/qsort_b.c.o
+[ 24%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexwait.c.o
+[ 24%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/psignal.c.o
+[ 24%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/_Exit_.c.o
+[ 24%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_rdlock.c.o
+[ 24%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcslcat.c.o
+[ 24%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/_rand48.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/abort.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_unlock.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/readdir.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/abs.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_wrlock.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcslcpy.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/readpassphrase.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atexit.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wait.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wake.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcslen.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atof.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/select/poll.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/rewinddir.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/select/pselect.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/scandir_b.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncasecmp.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atoi.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/scandir.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/select/select.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/seed48.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atol.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncat.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/seekdir.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sethostname.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/kill.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/atoll.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncmp.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/sigaction.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/setmode.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/sigaltstack.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/bsearch.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsncpy.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/sigpending.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/setprogname.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/div.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/sigprocmask.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/siginterrupt.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/sigreturn.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/exit.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/siglist.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsnlen.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/sigsuspend.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getenv.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/signal.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/signal/sigwait.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sleep.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/fstat.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getopt_long.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcspbrk.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/srand48.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/fstat64_extended.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/stringlist.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/fstatat.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/fstatfs.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysconf.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsrchr.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getopt.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/getfsstat.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/lstat.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysctlbyname.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/getsubopt.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsspn.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysctl.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/lstat64_extended.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/hcreate.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/mkdir.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/sysctlnametomib.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/heapsort_b.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsstr.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/telldir.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/mkdirat.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/termios.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/mkfifo.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/heapsort_r.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/mkfifoat.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/time.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcstok.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/mount_table.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/times.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/timespec_get.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/heapsort.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ttyname.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/rmdir.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcswidth.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ttyslot.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/stat.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/imaxabs.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ualarm.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wcsxfrm.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/imaxdiv.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/ulimit.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/insque.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/stat64_extended.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/stat/statfs.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/unvis.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/labs.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemcmp.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/ldiv.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/synch/semwait_signal.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/llabs.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/sysv_sem/semctl.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/lldiv.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemcpy.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/usleep.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/sysv_sem/semget.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/utime.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/sysv_sem/semop.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/lsearch.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/time/futimes.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/vis.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/merge_b.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemchr.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/time/getitimer.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/time/gettimeofday.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/time/ntp_adjtime.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemmove.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/time/ntp_gettime.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/time/setitimer.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/wait.c.o
+[ 25%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/time/utimes.c.o
+[ 25%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/FreeBSD/wmemset.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/waitpid.c.o
+[ 25%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/merge.c.o
+[ 25%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/wait3.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/access.c.o
+[ 26%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/FreeBSD/wordexp.c.o
+[ 26%] Building C object src/external/libc/string/CMakeFiles/libc-string.dir/NetBSD/memset_s.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/chdir.c.o
+[ 26%] Built target libc-string
+[ 26%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/NetBSD/rb.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/chflags.c.o
+[ 26%] Building C object src/external/libc/gen/CMakeFiles/libc-gen.dir/NetBSD/utmpx.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/psort_b.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_cancelable.dir/FreeBSD/system.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/chmod.c.o
+[ 26%] Built target libc-stdlib_cancelable
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/psort_r.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/chmod_extended.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/psort.c.o
+[ 26%] Built target libc-gen
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_extsn.dir/FreeBSD/realpath.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/chown.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/chroot.c.o
+[ 26%] Built target libc-stdlib_extsn
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/putenv.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_all_in_one.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/close.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_comp.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/dup.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_domain.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/dup2.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio_extsn.dir/FreeBSD/fopen.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/exit.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/qsort_r.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/faccessat.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fchdir.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/xprintf_exec.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio_extsn.dir/FreeBSD/fdopen.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fchflags.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fchmod.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fchmodat.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fchmod_extended.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/_flock_stub.c.o
+[ 26%] Built target libc-stdio_extsn
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/qsort.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fchown.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fchownat.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/asprintf.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fdatasync.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/flock.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/fsync.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/radixsort.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/ftruncate.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/clrerr.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getdtablesize.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/dprintf.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getegid.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/geteuid.c.o
+[ 26%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/chk_fail.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fclose.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getgid.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/rand.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getgroups.c.o
+[ 26%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/memcpy_chk.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/random.c.o
+[ 26%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fdopen.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getpgid.c.o
+[ 26%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/memmove_chk.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getpgrp.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/reallocf.c.o
+[ 26%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/memset_chk.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getpid.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getppid.c.o
+[ 26%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/realpath.c.o
+[ 26%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/snprintf_chk.c.o
+[ 26%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getsid.c.o
+[ 27%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/feof.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/sprintf_chk.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/gettid.c.o
+[ 27%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/remque.c.o
+[ 27%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/ferror.c.o
+[ 27%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/setenv.c.o
+[ 27%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fflush.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/getuid.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/stpcpy_chk.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/stpncpy_chk.c.o
+[ 27%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strhash.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/initgroups.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/issetugid.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/strcat_chk.c.o
+[ 27%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetc.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/lchown.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/strcpy_chk.c.o
+[ 27%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtoimax.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/strlcpy_chk.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/link.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/memccpy_chk.c.o
+[ 27%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetln.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/strlcat_chk.c.o
+[ 27%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib.dir/FreeBSD/strtol.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/linkat.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/strncat_chk.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/lseek.c.o
+[ 27%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/fgetpos.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/mknod.c.o
+[ 27%] Building C object src/external/libc/secure/CMakeFiles/libc-secure.dir/strncpy_chk.c.o
+[ 27%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/unistd/mknodat.c.o

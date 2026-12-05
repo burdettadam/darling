@@ -1,0 +1,757 @@
+eveloper/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/plist.m:32:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/hypot.S.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/ilogb.S.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log10f.S.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log2f.S.o
+[ 48%] Building C object src/external/Libinfo/util.subproj/CMakeFiles/info-util.dir/hton.c.o
+2 warnings generated.
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log2.S.o
+[ 48%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/pointer.m.o
+[ 48%] Building C object src/external/Libinfo/util.subproj/CMakeFiles/info-util.dir/rcmd.c.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/logf.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/pointer.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:153:1: note: expanded from here
+  153 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/log.S.o
+OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/pointer.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 48%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/runtime.m.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lrintl.S.o
+[ 48%] Built target info-util
+[ 48%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-loadmethod.mm.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lroundf.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/runtime.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lroundl.S.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/lround.S.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/modff.S.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/modfl.S.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/modf.S.o
+1 warning generated.
+[ 48%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/serialization.m.o
+[ 48%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nearbyintf.S.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nearbyintl.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/serialization.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/internal.h:25:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/serialization.m:22:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/activity.h:33:1: warning: duplicate protocol definition of 'OS_xpc_activity' is ignored [-Wduplicate-protocol]
+   33 | XPC_DECL(xpc_activity);
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/prefix.h:41:24: note: expanded from macro 'XPC_DECL'
+   41 | #define XPC_DECL(name) OS_OBJECT_DECL_SUBCLASS(name, xpc_object)
+      |                        ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:143:3: note: expanded from macro 'OS_OBJECT_DECL_SUBCLASS'
+  143 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <OS_OBJECT_CLASS(super)>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:93:1: note: expanded from here
+   93 | OS_xpc_activity
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/activity.h:26:1: note: previous definition is here
+   26 | XPC_CLASS_DECL(activity);
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:50:30: note: expanded from macro 'XPC_CLASS_DECL'
+   50 | #define XPC_CLASS_DECL(name) OS_OBJECT_DECL_SUBCLASS(xpc_ ## name, xpc_object)
+      |                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:143:3: note: expanded from macro 'OS_OBJECT_DECL_SUBCLASS'
+  143 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <OS_OBJECT_CLASS(super)>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:178:1: note: expanded from here
+  178 | OS_xpc_activity
+      | ^
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nearbyint.S.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nextafterf.S.o
+2 warnings generated.
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/service_instance.m.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nextafterl.S.o
+[ 49%] Building C object src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/herror.c.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/nextafter.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/service_instance.m:21:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:133:1: note: expanded from here
+  133 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/service_instance.m:23:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 49%] Building C object src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/res_comp.c.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/rintf.S.o
+2 warnings generated.
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/service.m.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/rintl.S.o
+[ 49%] Building C object src/external/Libinfo/dns.subproj/CMakeFiles/info-dns.dir/res_query.c.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/service.m:22:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:12:1: note: expanded from here
+   12 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/rint.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/service.m:22:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/shmem.m.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/roundf.S.o
+[ 49%] Built target info-dns
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/roundl.S.o
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/string.m.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/shmem.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:151:1: note: expanded from here
+  151 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/shmem.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/round.S.o
+[ 49%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-load.mm.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_atan.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/string.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:3:1: note: expanded from here
+    3 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/scalbnf.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/string.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/scalbnl.S.o
+2 warnings generated.
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/transaction.m.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/scalbn.S.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_cosisin.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/transaction.m:24:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/type.m.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_cos.S.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/sinfcosf.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/type.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/sinhf.S.o
+[ 49%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/getdomainname.c.o
+1 warning generated.
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/uint64.m.o
+[ 49%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/innetgr.c.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/sinh.S.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_log1p.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/uint64.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:153:1: note: expanded from here
+  153 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/uint64.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 49%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/setdomainname.c.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_rint.S.o
+2 warnings generated.
+[ 49%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/uuid.m.o
+[ 49%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_domainname.c.o
+[ 49%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_sin.S.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_keydat.c.o
+[ 50%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/s_tan.S.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/uuid.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:151:1: note: expanded from here
+  151 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/uuid.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_mapname.c.o
+2 warnings generated.
+[ 50%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/tanf.S.o
+[ 50%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/util.m.o
+[ 50%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/tanhf.S.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_peername.c.o
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/util.m:20:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:144:1: note: expanded from here
+  144 | OS_xpc_object
+      | ^
+/home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+[ 50%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/tanh.S.o
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /home/runner/work/darling/darling/src/external/libxpc/src/util.m:20:
+In file included from /home/runner/work/darling/darling/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_valdat.c.o
+[ 50%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/truncf.S.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_binding.c.o
+2 warnings generated.
+[ 50%] Built target xpc_obj
+[ 50%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/truncl.S.o
+[ 50%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-lockdebug.mm.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_resp.c.o
+[ 50%] Building ASM object src/libm/CMakeFiles/system_m_x86_64.dir/Source/Intel/trunc.S.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_resptype.c.o
+[ 50%] Built target system_m_x86_64
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypbind_setdom.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_none.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypmaplist.c.o
+[ 50%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-opt.mm.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_unix.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypreq_key.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypreq_nokey.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/authunix_prot.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/bindresvport.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_all.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_generic.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_key_val.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_perror.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_maplist.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_raw.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_master.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_order.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_simple.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypresp_val.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_tcp.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_ypstat.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_all.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_udp.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_bind.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/get_myaddress.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcent.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_first.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_get_default_domain.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcport.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_clnt.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_maplist.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getmaps.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_master.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getport.c.o
+[ 50%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/cache_module.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yp_order.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot2.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yperr_string.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_rmt.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/ypmatch_cache.c.o
+[ 50%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/ds_module.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_wakeup.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/yppasswdd_xdr.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_callmsg.c.o
+[ 50%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/ypprot_err.c.o
+[ 50%] Built target info-nis
+[ 50%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-os.mm.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_commondata.c.o
+[ 50%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/file_module.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_dtablesize.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_prot.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_auth.c.o
+[ 50%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_auth_unix.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_raw.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_run.c.o
+[ 51%] Building C object src/external/Libinfo/membership.subproj/CMakeFiles/info-membership.dir/membership.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_simple.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_tcp.c.o
+[ 51%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/getnameinfo_link.c.o
+[ 51%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/ils.c.o
+[ 51%] Built target info-membership
+[ 51%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-references.mm.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_udp.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr.c.o
+[ 51%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/kvbuf.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_array.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_float.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_mem.c.o
+[ 51%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/libinfo.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_rec.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_reference.c.o
+[ 51%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-runtime.mm.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_sizeof.c.o
+[ 51%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_stdio.c.o
+[ 51%] Built target info-rpc
+[ 51%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/mdns_module.c.o
+[ 51%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/muser_module.c.o
+[ 52%] Generating notify_ipcUser.c, notify_ipc.h, notify_ipcServer.c, notify_ipcServer.h, notify_ipcXtraceMig.c
+[ 52%] Building C object src/external/libnotify/CMakeFiles/system_notify_obj.dir/libnotify.c.o
+[ 52%] Building C object src/external/libnotify/CMakeFiles/system_notify_obj.dir/notify_client.c.o
+[ 52%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/search_module.c.o
+[ 52%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_compare.c.o
+[ 52%] Building C object src/external/libnotify/CMakeFiles/system_notify_obj.dir/table.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cc.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccdigest.c.o
+[ 52%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_data.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccmd2.c.o
+[ 52%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_getaddrinfo.c.o
+[ 52%] Building C object src/external/libnotify/CMakeFiles/system_notify_obj.dir/notify_ipcUser.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccmd4.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccmd5.c.o
+[ 52%] Built target system_notify_obj
+[ 52%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-runtime-new.mm.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccder.c.o
+[ 52%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-dmisc.c.o
+[ 52%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/si_module.c.o
+[ 52%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-dtoa.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccec.c.o
+[ 52%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-gdtoa.c.o
+[ 52%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/thread_data.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccdh.c.o
+[ 52%] Built target info-lookup
+[ 52%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-gethex.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccdh_gp.c.o
+[ 52%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/objc-runtime-old.mm.o
+[ 52%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/arc4random.c.o
+[ 52%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccaes.c.o
+[ 52%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-gmisc.c.o
+[ 52%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/closedir.c.o
+[ 52%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-hd_init.c.o
+[ 52%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/dirfd.c.o
+[ 52%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-hexnan.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/getcwd.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccsha2xx.c.o
+[ 53%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-misc.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccsha3xx.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/getpagesize.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/nanosleep.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cczp.c.o
+[ 53%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-smisc.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccsha1.c.o
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-runtime-new.mm:770:9: warning: array designators are a C99 extension [-Wc99-designator]
+  770 |         [AWZ]  = "CUSTOM AWZ",
+      |         ^~~~~
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/opendir.c.o
+[ 53%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtod.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/readdir.c.o
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-runtime-new.mm:6172:2: warning: fixme build and search caches [-W#warnings]
+ 6172 | #warning fixme build and search caches
+      |  ^
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-runtime-new.mm:6177:2: warning: fixme build and search caches [-W#warnings]
+ 6177 | #warning fixme build and search caches
+      |  ^
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/scandir.c.o
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-runtime-new.mm:8076:2: warning: fixme optimize class_createInstances [-W#warnings]
+ 8076 | #warning fixme optimize class_createInstances
+      |  ^
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/sysctl.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/sysctlbyname.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccrsa.c.o
+[ 53%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtodg.c.o
+/home/runner/work/darling/darling/src/external/corecrypto/src/ccrsa.c:57:7: warning: nonnull parameter 'der' will evaluate to 'true' on first encounter [-Wpointer-bool-conversion]
+   57 |         if (!der)
+      |             ~^~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccrsa.h:105:20: note: declared 'nonnull' here
+  105 | CC_NONNULL_TU((1)) CC_NONNULL((3))
+      |                    ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/cc_config.h:374:39: note: expanded from macro 'CC_NONNULL'
+  374 |  #define CC_NONNULL(N) __attribute__((__nonnull__ N))
+      |                                       ^
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/telldir.c.o
+1 warning generated.
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccrng.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/usleep.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccrng_system.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/sysconf.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccrc4.c.o
+[ 53%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccn.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/isatty.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/termios.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/getprogname.c.o
+[ 53%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtof.c.o
+[ 53%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/vis.c.o
+[ 53%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtopdd.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccmode.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccdes.c.o
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtopx.c.o
+[ 54%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/FreeBSD/err.c.o
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-strtord.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccrsa_priv.c.o
+[ 54%] Building C object src/external/libc/gen/CMakeFiles/libc-gen_dyld.dir/errlst.c.o
+[ 54%] Built target libc-gen_dyld
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-sum.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/strcat.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cccast.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/strncat.c.o
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/gdtoa-ulp.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccrc2.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strdup.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccblowfish.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strrchr.c.o
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/glue.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strtok.c.o
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/_hdtoa.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccnistkdf.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcscpy.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccz.c.o
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/_ldtoa.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcslen.c.o
+[ 54%] Building C object src/external/libc/gdtoa/CMakeFiles/libc-gdtoa_dyld.dir/FreeBSD/machdep_ldisx.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcsncmp.c.o
+[ 54%] Built target libc-gdtoa_dyld
+[ 54%] Building C object src/external/libc/sys/CMakeFiles/libc-sys_dyld.dir/gettimeofday.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cccmac.c.o
+[ 54%] Building C object src/external/libc/sys/CMakeFiles/libc-sys_dyld.dir/crt_externs.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccripemd.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/wcsncpy.c.o
+[ 54%] Building C object src/external/libc/sys/CMakeFiles/libc-sys_dyld.dir/sigaction.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cchkdf.c.o
+[ 54%] Built target libc-sys_dyld
+[ 54%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/atexit.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/cchmac.c.o
+[ 54%] Building C object src/external/libc/string/CMakeFiles/libc-string_dyld.dir/FreeBSD/strerror.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccpad.c.o
+[ 54%] Built target libc-string_dyld
+[ 54%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/exit.c.o
+[ 54%] Linking ASM static library liblibc_static64.a
+[ 54%] Built target libc_static64
+[ 54%] Building C object src/external/libc/stdlib/CMakeFiles/libc-stdlib_dyld.dir/FreeBSD/heapsort.c.o
+[ 54%] Building C object src/external/corecrypto/CMakeFiles/corecrypto_obj.dir/src/ccpbkdf2.c.o
+[ 54%] Building CXX ob

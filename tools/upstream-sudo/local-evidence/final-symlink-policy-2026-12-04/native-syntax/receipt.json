@@ -1,0 +1,86 @@
+{
+  "kind": "g++-production-fixture-syntax-only",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "configuration": "Reuses prior production full-TU g++ syntax recipe and generated config/rtsig headers; current isolated Server RPC generation and real Server/XNU headers. No stubs, Clang build reproduction, linking or runtime execution.",
+  "prior_recipe": {
+    "path": "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/receipt.json",
+    "sha256": "23fc8dcbf9d657b4d4001b2580f9d8e942a16b4e1ec7db361ecd190e9f311f55"
+  },
+  "commands": [
+    {
+      "name": "generate-rpc",
+      "command": [
+        "python3",
+        "/workspace/scratch/ad610829ee8d/server-open-policy/scripts/generate-rpc-wrappers.py",
+        "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/include/darlingserver/rpc.h",
+        "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/internal-include/darlingserver/rpc.internal.h",
+        "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/src/rpc.c",
+        "\"../include/darlingserver/rpc.h\""
+      ],
+      "cwd": "/workspace/scratch/ad610829ee8d/server-open-policy",
+      "exit_code": 0,
+      "elapsed_seconds": 0.056
+    },
+    {
+      "name": "syntax-server_startup_test.cpp",
+      "command": [
+        "/usr/bin/g++",
+        "-DDARLING",
+        "-DDARLING_GUEST_METADATA_PATH=\"/usr/local/share/darling/guest-metadata\"",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-Wno-attributes",
+        "-pthread",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_UBSAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-I",
+        "/workspace/scratch/ad610829ee8d/server-open-policy/include",
+        "-I",
+        "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include",
+        "-I",
+        "/workspace/scratch/ad610829ee8d/server-open-policy/duct-tape/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/libsimple/include",
+        "-I",
+        "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/include",
+        "-I",
+        "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/internal-include",
+        "-I",
+        "/workspace/scratch/ad610829ee8d/open-policy-native-syntax",
+        "-idirafter",
+        "/workspace/scratch/ad610829ee8d/server-open-policy/duct-tape/xnu/osfmk",
+        "-idirafter",
+        "/workspace/scratch/ad610829ee8d/server-open-policy/duct-tape/xnu/bsd",
+        "-I",
+        "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/readonly-adapter-include",
+        "/workspace/scratch/ad610829ee8d/server-open-policy/tests/host/server_startup_test.cpp"
+      ],
+      "cwd": "/workspace/scratch/ad610829ee8d/server-open-policy",
+      "exit_code": 0,
+      "elapsed_seconds": 2.345
+    }
+  ],
+  "before": {
+    "/workspace/scratch/ad610829ee8d/server-open-policy/tests/host/server_startup_test.cpp": "4d3f880dae767eba06a7cc4f719197976ee86b1be432a7dc14c43c26d2f1ecfe",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/include/darlingserver/readonly-filesystem-protocol.h": "89b91c76c7d716e13d1a26dffc421faed0b0b501d13f8b73a9f13bc86bdda840",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/process.hpp": "edf77f1473433023e2eecc9b7d6029adcafe17040d411fa5636c2e690c6b1a54",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/scripts/generate-rpc-wrappers.py": "d53eb37a16217dc8433930321b6a175c78b4f8447b29c3dd50b64c658b8b216b",
+    "/workspace/scratch/ad610829ee8d/xnu-open-policy/darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/readonly_descriptor.h": "a1b27accbfc2e51c4d67106b657a8392224dc0f62e23279453800672fbadafed"
+  },
+  "after": {
+    "/workspace/scratch/ad610829ee8d/server-open-policy/tests/host/server_startup_test.cpp": "4d3f880dae767eba06a7cc4f719197976ee86b1be432a7dc14c43c26d2f1ecfe",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/include/darlingserver/readonly-filesystem-protocol.h": "89b91c76c7d716e13d1a26dffc421faed0b0b501d13f8b73a9f13bc86bdda840",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/process.hpp": "edf77f1473433023e2eecc9b7d6029adcafe17040d411fa5636c2e690c6b1a54",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/scripts/generate-rpc-wrappers.py": "d53eb37a16217dc8433930321b6a175c78b4f8447b29c3dd50b64c658b8b216b",
+    "/workspace/scratch/ad610829ee8d/xnu-open-policy/darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/readonly_descriptor.h": "a1b27accbfc2e51c4d67106b657a8392224dc0f62e23279453800672fbadafed"
+  },
+  "generated_sha256": {
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/darling-config.h": "c12abb8637472e0df205b152cfdcaa59f8612dbf826e203ce655056d9b092747",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/rtsig.h": "7081f10cdbbc84d86f11885def7ee9b05674d820f606a9f69c08261502dc22e9",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/include/darlingserver/rpc.h": "2ddec9c06088a9b539041260f7b4197c93b290dcc15d33295ee3d151ada33de4",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/internal-include/darlingserver/rpc.internal.h": "6c3cdbb2a2fffe3b2b2b4b6010ff62ef67533555fc30202a02ba7ffed9e680d6",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/src/rpc.c": "74d2c503f3bc944a12fc74d1c2d20f2dfa94dc8750554cfb328714afc72d55bd"
+  }
+}

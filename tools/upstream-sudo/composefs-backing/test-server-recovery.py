@@ -602,6 +602,38 @@ class ServerRecovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'GC observation differs'):
             recovery.server_summary(changed, validator, {}, policy, helper)
 
+    def test_actor_counts_follow_frozen_authorship_for_old_and_expanded_fixtures(self):
+        validators = recovery.load('authority_membership_controls', HERE / 'authority.py')
+        common = {'runtime_admitted': False, 'descriptors_retired': True, 'checks': 1,
+                  'explicit_guest_policy_enforced': True, 'shared_paths_and_descriptions': True}
+        for count in (12, 14):
+            calls = []
+            def authored(payload, generation, *, authority):
+                calls.append((generation, authority))
+                return {'entries': [{'path': str(index)} for index in range(count)]}, {}, {}
+            frozen = SimpleNamespace(backing=SimpleNamespace(fixture_module=SimpleNamespace(authored=authored)),
+                validate_observations=validators.validate_observations,
+                validate_transition_observations=validators.validate_transition_observations)
+            namespace = {
+                'actor': {'observations': {**common, 'entry_counts': [count, count],
+                    'idle_backing_descriptors': 2, 'cross_generation_refused': True,
+                    'policy_only_isolation': True, 'old_description_lifetime': True,
+                    'native_fid_collision_observed': False}},
+                'capture_drop_actor': {'observations': {**common, 'entry_count': count,
+                    'idle_backing_descriptors': 1, 'production_startup': False,
+                    'native_transition_completed': True, 'signal_mask_restored': True}}}
+            with self.subTest(authored_count=count):
+                before = copy.deepcopy(namespace)
+                self.assertEqual(recovery.authority_actors(namespace, frozen), namespace)
+                self.assertEqual(namespace, before)
+                self.assertEqual(calls, [('a', True), ('b', True)])
+                for name, field, value in (('actor', 'entry_counts', [count + 1, count + 1]),
+                                           ('capture_drop_actor', 'entry_count', count + 1)):
+                    changed = copy.deepcopy(namespace)
+                    changed[name]['observations'][field] = value
+                    with self.subTest(actor=name), self.assertRaises(ValueError):
+                        recovery.authority_actors(changed, frozen)
+
     def test_duplicate_json_members_and_old_input_format_are_refused(self):
         path = Path(self.work.name) / 'ambiguous.json'
         path.write_bytes(b'{"format":1,"format":2}\n')

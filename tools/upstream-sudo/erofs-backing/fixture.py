@@ -150,7 +150,9 @@ def authored_inputs(payload, spec, *, authority=False):
                     entry['target'] = 'bin/task'
         catalogs['core'].extend((
             spec.entry('absolute-link', 'symlink', 0, 0, '0777', target='/bin/task'),
-            spec.entry('bin/up-link', 'symlink', 0, 0, '0777', target='../bin/task')))
+            spec.entry('bin/up-link', 'symlink', 0, 0, '0777', target='../bin/task'),
+            spec.entry('config-link', 'symlink', 501, 502, '0777', target='private/config'),
+            spec.entry('private-link', 'symlink', 501, 502, '0777', target='private')))
     for entries in catalogs.values():
         entries.sort(key=lambda item: item['path'])
     contents = {name: payload for name in EXECUTABLES}

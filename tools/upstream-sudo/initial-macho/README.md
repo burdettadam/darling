@@ -9,7 +9,11 @@ unsigned and modified copies refused by the existing signing gate.
 The first hosted attempt failed during the core build before guest execution.
 The missing scoped-wake implementations in its kernel-async fixture are now
 included from the production Server source. The focused test and actual CMake
-target pass; the full hosted initial-execution gate remains pending.
+target pass. The second hosted attempt passed that target, mldr and
+system_kernel, then exposed a missing core D-Bus wrapper producer at the
+mDNSResponder link. That component selection and its explicit installation
+metadata are now corrected; the full hosted initial-execution gate remains
+pending.
 Local contract controls do **not** qualify a Mach-O launch. A successful hosted
 receipt must separately bind the built core, native Server fixture, selected
 startup observations, actual policy output, signing state and final cleanup.
@@ -30,6 +34,18 @@ preserved with source/workflow bindings. The
 reproduces that link failure before the change, passes all 16 existing async
 checks after it, and builds the actual CMake target with its CTest passing.
 These controls qualify the fixture repair, not Mach-O guest execution.
+
+[Run 47491650747](https://github.com/burdettadam/darling/actions/runs/47491650747)
+at root `c821a3eafb2951322096f9d6fedee3bcbda4f176` reached 84% and failed
+linking core-selected mDNSResponder with `ld: library not found for -ldbus`.
+The [original second failure](local-evidence/native-attempt-2/README.md) is
+preserved as lossless bounded build-log chunks and original workflow metadata.
+Its guest step was skipped. The
+[component repair](local-evidence/core-component-repair/README.md) makes the
+existing optional wrapper and shared native library directory core-owned.
+The strengthened baseline regression fails as expected; all 18 installed
+library metadata tests pass after the correction. Their native fixture does
+not replace the full core build or guest gate.
 
 ## Ownership and signing boundary
 
