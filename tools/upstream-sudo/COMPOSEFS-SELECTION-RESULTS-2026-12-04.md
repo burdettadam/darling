@@ -3,7 +3,7 @@
 4 December 2026, America/Denver. This continues the recovered, fully published
 [protected coordinator checkpoint](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md).
 It implements trusted selection and connects it to the real parent startup
-point. Native execution of this new source is pending. **Unchanged upstream sudo
+point. Its complete Linux 7.3 native component profile passes. **Unchanged upstream sudo
 remains NOT_QUALIFIED**; the last full guest ledger is still **9 passed / 10 failed
 / 5 not run**.
 
@@ -66,14 +66,55 @@ preserves commands, source bindings and receipts. Local controls do not supply n
 Darwin execution or a fully linked Darling build. The ordinary writer's positive
 controls deliberately emit a development record kind that the runtime refuses.
 
-## Native profile prepared for this source
+## Verified native source and profile
 
-The Linux 7.3 component profile invokes the actual native installer writer and
+[Run 47454186300](https://github.com/burdettadam/darling/actions/runs/47454186300),
+workflow attempt 1, job `145463346879`, completed successfully on observed Linux
+`7.3.7-070307-generic`. It ran once on the new source; no previous successful run
+was substituted for this change.
+
+| Source binding | Exact identity |
+| --- | --- |
+| Root commit | `489c189b781c5929cec77bbeda8b62af2bb22692` |
+| Root tree | `7a0fae4fb3b2262c991621a5c1998b1a45d69062` |
+| Server commit and root gitlink | `6c4c5c77bbf338f95f161080e74333d34ebcc255` |
+| Server tree | `af77a0f244701139229e7011d611dc79a1225324` |
+| Dedicated static helper SHA-256 | `6e331fe5ae023cb7d0d574dfba414ddfc877abbaff71b92150cd39ff4564d7d6` |
+| Native authority consumer SHA-256 | `4e8dd98c68f0b9a3e19c07e4c398df79b7d408ecac8545eeab1363a5787a1bb0` |
+| Verification receipt SHA-256 | `0aa1c10f0a0a021d7d272025e0bee44237c1c3d9b88ccb05aed06659caf949b6` |
+
+The Linux 7.3 component profile invoked the actual native installer writer and
 server selector, then the existing static helper, authority capture/drop and
 startup owner. It preserves all eleven prior lifecycle cases and adds missing
 selection, malformed selection, unauthorized launcher, wrong helper digest and
 same-byte selector inode replacement. The six required joins include the new
-`installed_selector_joined` outcome. A configured selector cannot enable guest
+`installed_selector_joined` outcome. All six joins are true through the host,
+guest, native and namespace receipts. All sixteen cases completed with required
+cleanup. Normal and namespace-pin each report 274 native assertions.
+
+The five added selector controls observed their exact expected refusal:
+
+| Controlled condition | Native result |
+| --- | --- |
+| Missing required record | `-ENOENT` (`-2`) |
+| Malformed record | `-EINVAL` (`-22`) |
+| Unauthorized native launcher | `-EPERM` (`-1`) |
+| Installed helper hash mismatch | `-ESTALE` (`-116`) |
+| Same record bytes under a substituted inode | `-ESTALE` (`-116`) |
+
+Each of those controls reports actual selector invocation, no helper launch or
+capture entry, child reaping and descriptor retirement. The original eleven
+cases still cover ordinary startup, helper failure/timeout/parent death,
+image-policy capture refusal, parent death, retained namespace lifetime and
+protected-code/ancestry/runtime/volume refusal.
+
+The original authority, confinement-loss and capture/drop actors still report
+466, 205 and 273 assertions. Their access denials and the startup denials total
+32 same-UID refusals, all `EACCES`. The dedicated helper's source-FD injection
+cases preserve errno 22, 95 and 5 before fallback or attachment, with required
+descriptor and image-lock retirement. Native source and runtime inventories
+remain stable. All child, fixture, namespace, proc-mount and outer-mount cleanup
+gates pass. A configured selector cannot enable guest
 authority; `guest_activation` remains false.
 
 Repeated provenance details are deduplicated by exact value and SHA-256 only.
@@ -85,9 +126,24 @@ executed Git source, requires the six joins and sixteen cases, and checks all
 seven transport files, actual native publication, helper/image/launcher binding,
 the original access-denial actors, source-FD refusals and complete cleanup.
 
-The native run, exact published source and source-bound results will be recorded
-here after execution. No previous successful run is substituted for this changed
-source.
+CI reports zero skips: 23 VM, 47 startup, 11 dependency and 19 source-FD contract
+tests, plus 71 coordinator checks. These are distinct from the local selector,
+writer and recovery controls above.
+
+The [preserved original receipts and verification](local-evidence/composefs-selection-2026-12-04/attempt-1/verification.json)
+bind all 50 root and 90 server inputs, the exact gitlink and seven transported
+guest outputs. Recovery uses only validators reconstructed from those executed
+Git blobs. It also joins each selector's policy to the outer independent policy
+A selection, including the intentional policy-A/image-B capture refusal. All
+final inventories were observed; no missing inventory was inferred.
+
+The actual lifecycle receipt is 159,008 bytes within its unchanged 160 KiB limit;
+exact expansion restores 242,164 bytes. All 118 detail-table entries are used and
+their hashes verify. The original native transport is 221,922 bytes, within its
+unchanged 250 KiB limit. Full decoded logs remain in recovery scratch; the
+completed job log was fetched once. No Actions artifact or cache was used. The
+recorded static link closure and binary hash do not constitute an inventory of
+every linked system archive's bytes.
 
 ## Remaining boundaries
 

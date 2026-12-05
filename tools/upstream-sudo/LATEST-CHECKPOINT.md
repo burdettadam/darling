@@ -21,12 +21,41 @@ The real parent adopts the waiting child and re-establishes non-dumpability
 before opening protected inputs and calling the existing coordinator.
 
 Focused local tests, the linked native consumer and both real main translation
-unit configurations pass. The next native profile extends all eleven preserved
-lifecycle cases with five actual selector refusals, uses the real native
-installer writer, and requires six component joins. Its execution and evidence
-recovery are pending publication of this exact source. Full Server/launchd
+unit configurations pass. The actual Linux 7.3 native profile extends all eleven
+preserved lifecycle cases with five selector refusals, uses the real native
+installer writer, and passes all sixteen cases and six component joins.
+[Run 47454186300](https://github.com/burdettadam/darling/actions/runs/47454186300),
+attempt 1, job `145463346879`, executed root
+`489c189b781c5929cec77bbeda8b62af2bb22692`, tree
+`7a0fae4fb3b2262c991621a5c1998b1a45d69062`, and server
+`6c4c5c77bbf338f95f161080e74333d34ebcc255`, tree
+`af77a0f244701139229e7011d611dc79a1225324`, on observed Linux
+`7.3.7-070307-generic`. The native test branch remains on that exact source;
+the following work-branch commit records results only.
+
+CI passes with zero skips: 23 VM, 47 startup, 11 dependency and 19 source-FD
+tests, plus 71 coordinator checks. Normal and namespace-pin each report 274
+native assertions. All 32 sibling access denials remain `EACCES`; the helper's
+three source-FD injected errors and all required cleanup/input-stability gates
+pass. Frozen-source recovery verifies 50 root and 90 server inputs, the gitlink,
+all seven transported outputs, and independent policy/helper/image/launcher
+bindings. The [verification receipt](local-evidence/composefs-selection-2026-12-04/attempt-1/verification.json)
+has SHA-256 `0aa1c10f0a0a021d7d272025e0bee44237c1c3d9b88ccb05aed06659caf949b6`.
+
+Full Server/launchd
 construction, authenticated guest routing and unchanged sudo remain unqualified;
 the guest ledger remains **9 passed / 10 failed / 5 not run**.
+Next complete the full startup join between the selected private view and Server
+installation declarations, then connect authenticated guest open/read routing
+before Darwin set-ID exec and unchanged sudo acceptance. The configured selector
+does not activate guest authority. SQLite persistence and database/native-file
+recovery remain separate work.
+
+The completed source journals are
+`/workspace/scratch/5ab327458473/publish-composefs-selection-server` and
+`/workspace/scratch/5ab327458473/publish-composefs-selection-root`; do not replay
+them. The results publication journal is
+`/workspace/scratch/5ab327458473/publish-composefs-selection-results`.
 
 ### Previous verified coordinator checkpoint
 
@@ -41,8 +70,9 @@ The exact tested root is `fa2260ddbcc55441c7781faa43981c7432ae8d05`, tree
 `4ab74d24b9172bde12d3cea75846ca6c4bf614a4`.
 [Run 47448337650](https://github.com/burdettadam/darling/actions/runs/47448337650),
 workflow attempt 1, job `145443420826`, passes on observed Linux
-`7.3.7-070307-generic`. The native test branch remains on that exact source;
-subsequent work-branch changes record results and architecture only.
+`7.3.7-070307-generic`. At that checkpoint the native test branch remained on that
+exact source and subsequent work-branch changes recorded results and architecture
+only. The selection run above is the newer executed source.
 
 All five component joins are true through all four receipt layers. All eleven
 startup cases pass, including protected-input refusals, actual helper failure

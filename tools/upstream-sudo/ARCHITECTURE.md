@@ -69,8 +69,12 @@ non-dumpability before selection, then calls the existing coordinator. This
 configured component path does not activate guest authority or replace the
 legacy Server installation declarations with private-image declarations.
 
-The remaining joins are native qualification of this selection continuation and
-complete production startup, followed by
+The complete Linux 7.3 selector component profile now passes all sixteen native
+lifecycle cases and six component joins with actual installer publication,
+required cleanup and exact source/transport recovery. It preserves the original
+source-FD and access-denial controls. This is a component qualification.
+
+The remaining joins are complete production startup, followed by
 an authenticated guest descriptor route and Darwin set-ID exec completion.
 **Unchanged upstream sudo remains NOT_QUALIFIED.** The last full guest ledger
 remains **9 passed / 10 failed / 5 not run**; the component work does not replace it.
