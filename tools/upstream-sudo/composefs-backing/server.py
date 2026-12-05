@@ -171,6 +171,16 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
     require(startup.namespace_identity(actor.pid) == startup.namespace_identity(actor.launchd_pid) == namespace,
             'actual Server left its established instance mount namespace')
     prefix_state = (Path('/proc', str(actor.pid), 'root') / str(prefix / 'mount').lstrip('/')).stat()
+    lower_state = Path('/proc', str(actor.pid), 'fd', str(legacy[0])).stat()
+    require(shared.identity(lower_state) == shared.identity(inputs['legacy_lower'].stat()),
+            'actual Server lower descriptor does not identify the fresh empty legacy input')
+    private_copy = Path('/proc', str(actor.pid), 'root') / str(prefix / 'mount/private/config').lstrip('/')
+    try:
+        private_copy.lstat()
+    except OSError as error:
+        require(error.errno == errno.ENOENT, 'legacy prefix absence observation failed for another reason')
+    else:
+        raise ValueError('legacy prefix exposes a second copy of the selected private payload')
     socket_state = (prefix / 'upper/.darlingserver.sock').lstat()
     require(prefix_state.st_uid == prefix_state.st_gid == socket_state.st_uid == socket_state.st_gid == uid and
             stat.S_IMODE(prefix_state.st_mode) == 0o700 and stat.S_ISDIR(prefix_state.st_mode) and
@@ -183,6 +193,7 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             [0, 1, 2, initial['child_control_fd']], socket_fds=[initial['child_control_fd']]),
         'namespace_unchanged': True, 'initial_process_lifetime_retained': True,
         'legacy_directories_separate_from_private_image': True, 'client_has_no_backing_descriptor': True,
+        'legacy_prefix_has_no_private_payload': True, 'legacy_lower_identity': list(shared.identity(lower_state)),
         'prefix': {'uid': prefix_state.st_uid, 'gid': prefix_state.st_gid,
                    'mode': stat.S_IMODE(prefix_state.st_mode), 'socket_mode': stat.S_IMODE(socket_state.st_mode)},
         'same_uid_sibling': native.sibling(uid, gid, inputs['target'], ready)}
@@ -264,7 +275,8 @@ def validate_result(value, binding=None):
             all(value.get(key) is False for key in QUALIFICATIONS) and
             all(value.get(key) is True for key in ('all_children_reaped', 'namespace_retired',
                 'root_fixture_removed', 'prefix_fixture_removed', 'outside_mountpoint_empty',
-                'outer_mounts_unchanged', 'executables_unchanged', 'supervisor_teardown_observed')),
+                'outer_mounts_unchanged', 'executables_unchanged', 'supervisor_teardown_observed',
+                'legacy_lower_unchanged')),
             'actual Server proof is incomplete or expands guest qualification')
     validate_build(value.get('build'), binding)
     validate_final({'passed': True, 'observations': value.get('observations')})
@@ -272,9 +284,20 @@ def validate_result(value, binding=None):
     startup.validate_selector(value, invocation='--installed')
     owner = value['owner']
     require(all(owner.get(key) is True for key in ('namespace_unchanged', 'initial_process_lifetime_retained',
-                'legacy_directories_separate_from_private_image', 'client_has_no_backing_descriptor')) and
+                'legacy_directories_separate_from_private_image', 'client_has_no_backing_descriptor',
+                'legacy_prefix_has_no_private_payload')) and
             owner.get('prefix') == {'uid': 1001, 'gid': 1001, 'mode': 0o700, 'socket_mode': 0o600},
             'actual Server independent ownership proof is incomplete')
+    lower = value.get('legacy_lower', {})
+    require(lower.get('path') == str(Path(value['fixture']['path']) / 'legacy-lower') and
+            lower.get('uid') == lower.get('gid') == 0 and type(lower.get('mode')) is int and
+            lower['mode'] == 0o700 and lower.get('entries') == [] and
+            isinstance(lower.get('identity'), list) and len(lower['identity']) == 2 and
+            all(type(number) is int and number >= 0 for number in lower['identity']) and
+            owner.get('legacy_lower_identity') == lower['identity'] and
+            owner['descriptors']['targets'].get(str(value['ready']['startup_directory_fds'][0])) == lower['path'] and
+            value['command'][value['command'].index('--installed') + 10] == lower['path'],
+            'legacy prefix lower is not the independently observed empty protected fixture')
     for credentials in (owner.get('independent_credentials'), owner.get('client_credentials')):
         require(isinstance(credentials, dict) and credentials.get('uids') == credentials.get('gids') == [1001] * 4 and
                 credentials.get('groups') == [1001] and credentials.get('no_new_privileges') == 1 and
@@ -339,6 +362,16 @@ def run_case(root, fixture, uid, gid):
         namespace = startup.namespace_identity('self')
         probe = backing.Probe(fixture['probe'], fixture['runtime'], result['commands'])
         inputs = startup.installation_fixture(case_root, fixture, probe, 'normal', uid, gid)
+        # The writable ordinary-owned legacy prefix must not expose another
+        # copy of image A's private payload. Keep the real overlay/pinned pair,
+        # using a separate empty lower solely for Server socket/log ownership.
+        inputs['legacy_lower'] = case_root / 'legacy-lower'
+        inputs['legacy_lower'].mkdir(mode=0o700)
+        lower_state = inputs['legacy_lower'].stat()
+        result['legacy_lower'] = {'path': str(inputs['legacy_lower']),
+            'identity': list(shared.identity(lower_state)), 'uid': lower_state.st_uid,
+            'gid': lower_state.st_gid, 'mode': stat.S_IMODE(lower_state.st_mode),
+            'entries': sorted(os.listdir(inputs['legacy_lower']))}
         image, selection = inputs['image'], inputs['selection']
         result.update(build_images=inputs['built'], external_objects=inputs['parts'], selector=inputs['selector'],
             independently_selected_digest=image['digest'], installed_helper_sha256=inputs['helper_sha256'])
@@ -375,8 +408,10 @@ def run_case(root, fixture, uid, gid):
                 backing.read_regular(receipt_path, MAX_RECEIPT) == receipt_raw and
                 sha256(backing.read_regular(inputs['helper'], backing.MAX_PROBE)) == inputs['helper_sha256'],
                 'actual Server build inputs or fixed helper changed')
+        require(shared.identity(inputs['legacy_lower'].stat()) == shared.identity(lower_state) and
+                not os.listdir(inputs['legacy_lower']), 'empty legacy lower changed during actual Server execution')
         result.update(namespace_retired=True, outside_mountpoint_empty=True, outer_mounts_unchanged=True,
-                      executables_unchanged=True, status='completed')
+                      executables_unchanged=True, legacy_lower_unchanged=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result.update(error=type(error).__name__ + ': ' + str(error))
         if actor is not None:

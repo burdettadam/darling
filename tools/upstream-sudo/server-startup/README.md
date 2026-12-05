@@ -71,6 +71,15 @@ actual startup directory references. Its logical prefix root is owned by the
 specified ordinary native UID/GID with mode 0700. The selected immutable
 Composefs installation remains separately protected by native root.
 
+The actual-Server case supplies a separate empty, root-owned mode-0700 lower
+directory. It does not reuse image A's native projection as this exposed lower:
+that would make a second copy of `private/config` readable through the ordinary
+prefix, independently of the selected authority's policy. The outer observer
+binds the retained lower FD to its exact path/device/inode, observes `ENOENT`
+for `prefix/private/config`, and verifies the lower remains empty after the
+processes retire. The earlier sixteen coordinator cases retain their original
+inputs and meanings.
+
 The fixture starts as native root in an existing private mount namespace. It
 clones an ordinary native ELF client as PID 1 of a child PID namespace before
 opening protected selection inputs. Its three stdout records are:

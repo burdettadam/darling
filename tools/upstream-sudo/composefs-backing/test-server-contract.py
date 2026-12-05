@@ -56,6 +56,8 @@ def model():
     selected = 'a' * 64
     root = '/root/darling-image-control-server-normal'
     installed = root + '/installed'
+    lower = {'path': root + '/legacy-lower', 'identity': [10, 21],
+             'uid': 0, 'gid': 0, 'mode': 0o700, 'entries': []}
     initial = {'phase': 'instance', 'host_pid': 40, 'launchd_pid': 41, 'native_client_pid': 41,
                'protocol_fds': [4], 'child_control_fd': 5, 'startup_directory_fds': [5, 6]}
     ready = {key: True for key in ('ready', 'native_transition', 'startup_owner',
@@ -70,11 +72,12 @@ def model():
         'no_new_privileges': 1, 'capabilities': {'effective': 0, 'permitted': 0, 'inheritable': 0,
                                                'ambient': 0, 'bounding': 0}}
     owner = {key: True for key in ('namespace_unchanged', 'initial_process_lifetime_retained',
-        'legacy_directories_separate_from_private_image', 'client_has_no_backing_descriptor')}
+        'legacy_directories_separate_from_private_image', 'client_has_no_backing_descriptor',
+        'legacy_prefix_has_no_private_payload')}
     owner.update(independent_credentials=copy.deepcopy(credentials), client_credentials=copy.deepcopy(credentials),
         prefix={'uid': 1001, 'gid': 1001, 'mode': 0o700, 'socket_mode': 0o600},
-        pidfd_processes={'7': 41, '8': 41},
-        descriptors={'descriptors': list(range(13)), 'targets': {'9': 'socket:[100]',
+        pidfd_processes={'7': 41, '8': 41}, legacy_lower_identity=list(lower['identity']),
+        descriptors={'descriptors': list(range(13)), 'targets': {'5': lower['path'], '9': 'socket:[100]',
             '10': 'anon_inode:[eventfd]', '11': 'anon_inode:[eventpoll]', '12': 'anon_inode:[timerfd]'}},
         same_uid_sibling={'observations': {'denials': {name: errno.EACCES for name in
             ('direct_tree', 'direct_payload', 'broker_root_fd', 'broker_proc_root')}}})
@@ -82,8 +85,9 @@ def model():
         'server_startup_joined': True, **api.QUALIFICATIONS,
         **{key: True for key in ('all_children_reaped', 'namespace_retired', 'root_fixture_removed',
             'prefix_fixture_removed', 'outside_mountpoint_empty', 'outer_mounts_unchanged',
-            'executables_unchanged', 'supervisor_teardown_observed')},
+            'executables_unchanged', 'supervisor_teardown_observed', 'legacy_lower_unchanged')},
         'build': build_model(), 'initial': initial, 'ready': ready, 'owner': owner,
+        'legacy_lower': lower,
         'observations': {**{key: True for key in api.OBSERVATIONS},
                          **{key: False for key in api.FINAL_FALSE}, 'checks': 40, 'client_status': 0},
         'fixture': {'path': root}, 'selector': selector_controls.model_selector('server-normal'),
@@ -91,7 +95,7 @@ def model():
         'build_images': {'images': {'a': {'digest': selected}, 'b': {'digest': 'b' * 64}}},
         'command': ['/modeled-loader', '--library-path', '/modeled-runtime', '/modeled-fixture', '--installed',
             installed + '/generation', 'a' * 32, 'b' * 64, installed + '/image', selected,
-            installed + '/mount', '1001', '1001', installed, '/modeled-lower', '/modeled-prefix'],
+            installed + '/mount', '1001', '1001', installed, lower['path'], '/modeled-prefix'],
         'terminal': {'returncode': -signal.SIGKILL, 'parent_reaped': True, 'terminal_stdout_empty': True,
                      'stdout_records': 3, 'launchd': {'pid': 41, 'reaped': True,
                          'adopted_by_observer': False, 'returncode': None}},
@@ -185,6 +189,37 @@ class ActualServerEvidence(unittest.TestCase):
                 descriptors['descriptors'].remove(3)
             else:
                 descriptors['targets']['9' if change == 'socket' else '12'] = 'anon_inode:[eventpoll]'
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_result(value)
+
+    def test_empty_legacy_lower_cannot_reexpose_the_private_projection(self):
+        for change in ('projected-path', 'nonempty', 'uid', 'gid', 'mode', 'identity',
+                       'descriptor-target', 'command-path', 'missing-absence', 'changed-lower'):
+            value = model()
+            lower, owner = value['legacy_lower'], value['owner']
+            lower_argument = value['command'].index('--installed') + 10
+            if change == 'projected-path':
+                # Refuse even a coherent pathname substitution: the lower must
+                # be the separately created empty input, never a payload tree.
+                projected = value['fixture']['path'] + '/projected-tree'
+                lower['path'] = owner['descriptors']['targets']['5'] = projected
+                value['command'][lower_argument] = projected
+            elif change == 'nonempty':
+                lower['entries'] = ['private']
+            elif change in ('uid', 'gid'):
+                lower[change] = 1001
+            elif change == 'mode':
+                lower['mode'] = 0o755
+            elif change == 'identity':
+                owner['legacy_lower_identity'][1] += 1
+            elif change == 'descriptor-target':
+                owner['descriptors']['targets']['5'] = '/modeled-projected-tree'
+            elif change == 'command-path':
+                value['command'][lower_argument] = '/modeled-projected-tree'
+            elif change == 'missing-absence':
+                del owner['legacy_prefix_has_no_private_payload']
+            else:
+                value['legacy_lower_unchanged'] = False
             with self.subTest(change=change), self.assertRaises(ValueError):
                 api.validate_result(value)
 

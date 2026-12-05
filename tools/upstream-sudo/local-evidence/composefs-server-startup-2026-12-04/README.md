@@ -42,3 +42,17 @@ filesystem syscall or unchanged sudo. Runtime qualification requires the new
 source-bound Linux 7.3 run and frozen-source recovery described in
 [the native build contract](../../server-startup/README.md) and
 [the recovery contract](../../composefs-backing/recover-server.md).
+
+## Pre-run fixture correction
+
+Read-only review found that reusing image A's native projection as the writable
+legacy prefix lower would expose a second copy of the private payload through
+that prefix. This was corrected before the new VM run: only the actual-Server
+case now uses a fresh empty root-owned lower. The independent observation requires
+its exact descriptor identity, an `ENOENT` result for the potential private copy,
+and an unchanged empty lower after execution. The selected image and all sixteen
+existing coordinator cases are unchanged. The separate
+[empty-lower receipt](local/server-empty-lower-contract.json) records **11 passed
+controls**, including ten negative substitutions within the new test. It binds
+the exact before/after controller and test bytes and does not supersede earlier
+logs. The actual Server execution gate remains pending.
